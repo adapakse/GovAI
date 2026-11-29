@@ -19,11 +19,12 @@ Bezpośrednio na `master` tylko hotfix produkcyjny.
 **Gałąź PROD = `master`** (decyzja Adama, jak CRMtree). Zmiana nazwy `main` → `master` zrobiona 2026-11-07
 (gałąź domyślna w GitHub; lokalnie: `git branch -m main master && git fetch origin && git branch -u origin/master master`).
 
-### Stan obecny (do wygaszenia po migracji)
-INT działa dziś na **VM** (`rg-govai-int`: `vm-govai-int` 74.248.18.114, `kv-govai-int`, Bicep `infra/`,
-deploy `deploy.yml` → `az vm run-command` → `deploy-remote.sh` → docker compose z Caddy) i **obsługuje publiczne
-`govai.pl` / `app.govai.pl`**. Model VM zostaje w repo jako wzorzec **instancji dedykowanej** (klient na własnym
-Azure / on-prem), ale INT i PROD przechodzą na Container Apps.
+### Stan poprzedni (wygaszony 2026-11-29)
+Do listopada 2026 INT działał na **VM** w starej subskrypcji (`rg-govai-int`: `vm-govai-int`, `kv-govai-int`,
+deploy `deploy.yml` → `az vm run-command` → `deploy-remote.sh`) i obsługiwał `govai.pl` / `app.govai.pl`.
+Po przeniesieniu danych na nowy INT i przełączeniu DNS grupa `rg-govai-int`, tożsamość `oidc-msi-govai` i workflow
+`deploy.yml` zostały usunięte. Model VM (`infra/instance.bicep`, `deploy-remote.sh`) zostaje w repo jako wzorzec
+**instancji dedykowanej** (klient na własnym Azure / on-prem).
 
 ## 2. Zasoby Azure (wzór CRMtree)
 
@@ -200,7 +201,7 @@ Jak CRMtree (`deploy-int.yml` na push `develop`, `deploy.yml` na push `master`),
 `ACA_INT_ENABLED=true` / `ACA_PROD_ENABLED=true` (`gh variable set ACA_INT_ENABLED -R adapakse/GovAI --body true`).
 Przełączenie INT: najpierw sekrety środowiska `int` na nową subskrypcję (te same wartości co w `prod`), potem zmienna.
 Ręczne uruchomienie z `build_only=true` buduje i wypycha obrazy bez migracji i aktualizacji aplikacji; gdy aplikacji
-`govai-*` jeszcze nie ma, workflow i tak kończy na obrazach. Stary `deploy.yml` (VM) — do usunięcia po przełączeniu.
+`govai-*` jeszcze nie ma, workflow i tak kończy na obrazach. Stary `deploy.yml` (VM) usunięty 2026-11-29.
 
 Obecne `ci.yml` (i18n, build obrazów, testy izolacji na pełnym stosie docker compose) zostaje bez zmian.
 
@@ -216,9 +217,9 @@ Obecne `ci.yml` (i18n, build obrazów, testy izolacji na pełnym stosie docker c
    `deploy-int.yml`. Test: logowanie, `govai-demo`, testy izolacji przeciw INT (opcjonalnie).
 5. Przełączenie publicznego `govai.pl` z VM na `govai-edge` (PROD) — dopiero gdy PROD działa; do tego czasu
    landing może zostać na VM.
-6. PROD: baza PROD na `vm-govai-data`, aplikacje, domeny, `deploy.yml` (gałąź `master`), organizacja **Gessel** (`gessel.govai.pl`)
+6. PROD: baza PROD na `vm-govai-data`, aplikacje, domeny, `deploy-aca-prod.yml` (gałąź `master`), organizacja **Gessel** (`gessel.govai.pl`)
    z panelu super-admina, zmiana hasła admina platformy.
-7. Wygaszenie VM INT (`rg-govai-int`) po migracji; Bicep VM zostaje jako szablon instancji dedykowanej.
+7. ✅ Wygaszenie VM INT — `rg-govai-int`, `kv-govai-int` i `oidc-msi-govai` usunięte 2026-11-29; Bicep VM zostaje jako szablon instancji dedykowanej.
 
 ## 8. Uprawnienia agentów Claude
 W CRMtree agent ma osobny service principal `sp-claude-agent-crmtree` (Reader na grupie, Contributor tylko na
