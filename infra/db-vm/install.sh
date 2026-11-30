@@ -81,8 +81,48 @@ TimeoutStartSec=900
 [Install]
 WantedBy=multi-user.target
 EOF
+# ── systemd: harmonogram INT (pn–pt 09:05–18:05 Europe/Warsaw) ──────────────
+# Na VM, a nie w GitHub Actions: cron GitHuba bywa opóźniony o godziny albo pomijany.
+# Strefa w OnCalendar obsługuje zmianę czasu; Persistent=false — pominięte terminy nie są nadrabiane.
+for action in start stop; do
+  cat > "/etc/systemd/system/govai-int-$action.service" <<EOF
+[Unit]
+Description=GovAI — INT $action (Postgres/Redis INT)
+Requires=docker.service
+After=docker.service govai-data.service
+
+[Service]
+Type=oneshot
+ExecStart=/bin/bash $DIR/govai-data.sh int-$action
+TimeoutStartSec=900
+EOF
+done
+cat > /etc/systemd/system/govai-int-start.timer <<EOF
+[Unit]
+Description=GovAI — start INT w dni robocze o 09:05 (Europe/Warsaw)
+
+[Timer]
+OnCalendar=Mon..Fri 09:05 Europe/Warsaw
+Persistent=false
+
+[Install]
+WantedBy=timers.target
+EOF
+cat > /etc/systemd/system/govai-int-stop.timer <<EOF
+[Unit]
+Description=GovAI — backup i stop INT w dni robocze o 18:05 (Europe/Warsaw)
+
+[Timer]
+OnCalendar=Mon..Fri 18:05 Europe/Warsaw
+Persistent=false
+
+[Install]
+WantedBy=timers.target
+EOF
+
 systemctl daemon-reload
 systemctl enable govai-data.service >/dev/null
+systemctl enable --now govai-int-start.timer govai-int-stop.timer >/dev/null
 # --no-block: cloud-init nie czeka na start (ten może czekać na role managed identity).
 systemctl restart --no-block govai-data.service
 log "Gotowe — govai-data.service uruchomiona (journalctl -u govai-data -f)"

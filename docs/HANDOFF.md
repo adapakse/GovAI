@@ -33,7 +33,7 @@ Pierwszy klient SaaS: **Gessel** (kancelaria) → organizacja `gessel`, adres do
 **Obecnie (Container Apps od 2026-11-23, migracja zakończona 2026-11-29):**
 - **Lokalnie**: docker compose (`ENVIRONMENTS.md`, `CLAUDE.md` → „Lokalnie”).
 - **INT** (`develop`): Container Apps `govai-*-int` w `rg-govai` (subskrypcja GovAI `5e23c5f2-…`),
-  `https://app.int.govai.pl`, działa pon–pt 9–18 (`int-schedule.yml`).
+  `https://app.int.govai.pl`, działa pon–pt 9–18 (timery systemd na `vm-govai-data`; aplikacje INT skalują się do zera).
 - **PROD** (`master`): Container Apps `govai-*`, `https://app.govai.pl`, organizacja Gessel: `gessel.govai.pl`.
 - Bazy i Redis obu środowisk: VM `vm-govai-data` w VNet, backup dobowy do Blob (`infra/db-vm/README.md`).
 - Landing `govai.pl` / `www`: Cloudflare Pages (`deploy-landing.yml`); DNS `govai.pl` w Cloudflare (DNS-only),

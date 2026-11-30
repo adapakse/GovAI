@@ -124,8 +124,9 @@ Central zablokowany dla subskrypcji (restricted). Zamiast PG Flexible i Azure Ca
   TLS: certyfikat samopodpisany, aplikacje `sslmode=require`.
 - **Migracje:** runner GitHub nie ma dostępu do VNet → **Container Apps Job** `govai-migrate[-int]` (obraz
   `infra/migrate/Dockerfile`, `migrate.sh` w trybie zdalnym, sekrety jako referencje Key Vault) — §6.
-- **INT tylko w godzinach pracy** (pn–pt 09–18 Europe/Warsaw): `int-schedule.yml` zatrzymuje `pg-int`/`redis-int`
-  (po backupie) i skaluje aplikacje `-int` do min. 0 replik, rano odwrotnie.
+- **INT tylko w godzinach pracy** (pn–pt 09–18 Europe/Warsaw): timery systemd na VM (`govai-int-start/stop.timer`,
+  Europe/Warsaw) zatrzymują `pg-int`/`redis-int` po backupie i rano je uruchamiają; aplikacje `-int` zawsze skalują
+  się do zera. (2026-11-30: cron GitHub Actions okazał się zawodny — opóźnienia o godziny, pominięte uruchomienia.)
 - `max_connections` = 100 (domyślne) → pule API/gateway `DB_POOL_MAX=8` na replikę.
 
 ### Backup i odtwarzanie
@@ -190,7 +191,7 @@ Jak CRMtree (`deploy-int.yml` na push `develop`, `deploy.yml` na push `master`),
 5. GitHub Environments: `int` (bez zatwierdzeń), `prod` (wymagane zatwierdzenie Adama).
 6. Rollback: `az containerapp update --image <poprzedni tag>` (ACR trzyma numerowane tagi); bazy — odtworzenie
    z backupu dobowego (`infra/db-vm/restore.sh`, §4).
-7. Workflowy harmonogramowe (działają tylko z gałęzi domyślnej): `int-schedule.yml` (INT w godzinach pracy,
+7. Workflowy harmonogramowe (działają tylko z gałęzi domyślnej): `int-schedule.yml` (tylko ręczny start/stop INT,
    zmienna `ACA_INT_ENABLED`), `backup-check.yml` i `restore-test.yml` (zmienna `DATAVM_ENABLED`), `renew-certs.yml`.
    Logują się środowiskiem `prod` (środowisko `int` do przełączenia trzyma sekrety starej subskrypcji); gdy `prod`
    dostanie wymagane zatwierdzenia, harmonogramy czekałyby na akceptację — wtedy środowisko GitHub `ops`
