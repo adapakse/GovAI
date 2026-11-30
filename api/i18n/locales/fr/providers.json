@@ -1,5 +1,7 @@
 {
   "errors": {
+    "azure_key_config": "Azure OpenAI : indiquez le point de terminaison de la ressource (base_url) avec la clé propre de l’organisation, ou utilisez la clé de plateforme AZURE_OPENAI_API_KEY sans base_url. La clé AZURE_OPENAI_API_KEY ne fonctionne qu’avec le type azure.",
+    "invalid_api_version": "api_version non valide — format attendu AAAA-MM-JJ ou AAAA-MM-JJ-preview.",
     "invalid_sensitivity": "max_data_sensitivity invalide. Valeurs autorisées : {allowed}",
     "invalid_type": "provider_type inconnu. Valeurs autorisées : {allowed}",
     "key_and_key_env": "Une clé propre (api_key) ne peut pas être combinée avec une clé de la plateforme (api_key_env).",

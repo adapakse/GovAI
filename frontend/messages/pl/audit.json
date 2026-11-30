@@ -5,16 +5,29 @@
     "errorDetails": "Szczegóły błędu",
     "fields": {
       "agent": "Agent",
+      "apiKeyId": "Klucz API",
       "callId": "Call ID",
+      "client": "Aplikacja klienta",
       "cost": "Koszt",
+      "endUser": "Użytkownik końcowy",
       "eventType": "Typ zdarzenia",
+      "feature": "Funkcja aplikacji",
+      "hasImages": "Obrazy w żądaniu",
       "inputHash": "Skrót wejścia",
       "latency": "Latencja",
+      "openaiUser": "Pole user",
       "piiCategories": "PII kategorie",
+      "piiMode": "Tryb PII",
       "result": "Wynik",
       "taskId": "Task ID"
     },
-    "title": "Szczegóły wywołania"
+    "piiModes": {
+      "audit": "tylko audyt",
+      "block": "blokada",
+      "mask": "maskowanie"
+    },
+    "title": "Szczegóły wywołania",
+    "yes": "tak"
   },
   "filters": {
     "days": {

@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useParams } from 'next/navigation';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
-import { api, Agent, AiActRequirement, ComplianceReport, ComplianceDecl, DeclStatus } from '@/lib/api';
+import { api, Agent, AiActRequirement, ComplianceReport, ComplianceDecl, DeclStatus, PiiMode } from '@/lib/api';
 import RiskBadge from '@/components/RiskBadge';
 import { useFormat } from '@/lib/format';
 
@@ -46,6 +46,13 @@ const GDPR_BASES = [
   'consent', 'contract', 'legal_obligation', 'vital_interests', 'public_task', 'legitimate_interest',
 ];
 
+// Etykiety: agents.options.piiMode.<mode>
+const PII_MODES: PiiMode[] = ['mask', 'audit', 'block'];
+
+function splitLines(value: string): string[] {
+  return value.split('\n').map(s => s.trim()).filter(Boolean);
+}
+
 // ── Zakładka Rejestr ──────────────────────────────────────────────────────────
 
 function RegistryTab({ agent, onSaved }: { agent: Agent; onSaved: (updated: Agent) => void }) {
@@ -74,7 +81,10 @@ function RegistryTab({ agent, onSaved }: { agent: Agent; onSaved: (updated: Agen
     compliance_officer_email: agent.compliance_officer_email ?? '',
     monthly_budget_eur:       String(agent.monthly_budget_eur ?? 0),
     cost_alert_threshold_eur: String(agent.cost_alert_threshold_eur ?? ''),
+    allowed_models:           (agent.allowed_models?.length ? agent.allowed_models : [agent.model_id]).join('\n'),
+    pii_mode:                 (agent.pii_mode ?? 'mask') as PiiMode,
   });
+  const initialGateway = useRef({ allowed_models: form.allowed_models, pii_mode: form.pii_mode });
 
   const [decl, setDecl] = useState<ComplianceDecl>(agent.compliance_decl ?? {});
   const [requirements, setRequirements] = useState<AiActRequirement[]>([]);
@@ -101,8 +111,13 @@ function RegistryTab({ agent, onSaved }: { agent: Agent; onSaved: (updated: Agen
   async function save() {
     setSaving(true);
     try {
+      // Ustawienia bramki wysyłane tylko po zmianie — API pozwala na nie wyłącznie
+      // partnerowi i administratorowi IT, a reszta rejestru zostaje dostępna dla innych ról.
+      const { allowed_models, pii_mode, ...registry } = form;
       const body = {
-        ...form,
+        ...registry,
+        ...(allowed_models !== initialGateway.current.allowed_models ? { allowed_models: splitLines(allowed_models) } : {}),
+        ...(pii_mode !== initialGateway.current.pii_mode ? { pii_mode } : {}),
         data_retention_days:      form.data_retention_days ? parseInt(form.data_retention_days) : null,
         monthly_budget_eur:       parseFloat(form.monthly_budget_eur) || 0,
         cost_alert_threshold_eur: form.cost_alert_threshold_eur ? parseFloat(form.cost_alert_threshold_eur) : null,
@@ -114,6 +129,7 @@ function RegistryTab({ agent, onSaved }: { agent: Agent; onSaved: (updated: Agen
         compliance_decl:          decl,
       };
       const updated = await api.agents.updateRegistry(agent.id, body);
+      initialGateway.current = { allowed_models, pii_mode };
       onSaved(updated as Agent);
       setSaved(true);
       setTimeout(() => setSaved(false), 3000);
@@ -303,6 +319,28 @@ function RegistryTab({ agent, onSaved }: { agent: Agent; onSaved: (updated: Agen
             placeholder={t('registry.fields.integrationPointsPlaceholder')}
             value={form.integration_points}
             onChange={e => setForm(f => ({ ...f, integration_points: e.target.value }))} />
+        </div>
+      </Section>
+
+      {/* Sekcja: Bramka (integracja aplikacji) */}
+      <Section title={t('registry.sections.gateway')}>
+        <div className="grid grid-cols-2 gap-4">
+          <div>
+            <label className="text-xs text-mgray mb-1 block">{t('registry.fields.allowedModels')}</label>
+            <textarea rows={3} className="w-full bg-dark border border-blue/30 rounded-lg px-3 py-2 text-sm text-white font-mono focus:outline-none focus:border-teal resize-none"
+              value={form.allowed_models}
+              onChange={e => setForm(f => ({ ...f, allowed_models: e.target.value }))} />
+            <p className="text-xs text-mgray/50 mt-1">{t('registry.fields.allowedModelsHint', { model: agent.model_id })}</p>
+          </div>
+          <div>
+            <label className="text-xs text-mgray mb-1 block">{t('registry.fields.piiMode')}</label>
+            <select className="w-full bg-dark border border-blue/30 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-teal"
+              value={form.pii_mode}
+              onChange={e => setForm(f => ({ ...f, pii_mode: e.target.value as PiiMode }))}>
+              {PII_MODES.map(m => <option key={m} value={m}>{t(`options.piiMode.${m}`)}</option>)}
+            </select>
+            <p className="text-xs text-mgray/50 mt-1">{t(`registry.fields.piiModeHint.${form.pii_mode}`)}</p>
+          </div>
         </div>
       </Section>
 

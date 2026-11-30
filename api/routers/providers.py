@@ -9,6 +9,7 @@ odczytu (403); super-admin zmienia je w trybie platformy (platform_db).
 from __future__ import annotations
 
 import logging
+import re
 from contextlib import nullcontext
 from typing import Optional
 
@@ -29,13 +30,33 @@ _WRITE_ROLES = require_role("partner", "it_admin")
 # ── Schematy ───────────────────────────────────────────────────────────────────
 
 VALID_SENSITIVITY = {"public", "internal", "confidential", "privileged"}
-VALID_TYPES = {"openai", "anthropic", "deepseek", "google", "bielik", "ollama", "vllm", "custom"}
+VALID_TYPES = {"openai", "anthropic", "deepseek", "google", "bielik", "ollama", "vllm", "custom", "azure"}
 
 # Zmienne środowiskowe z kluczami platformy, do których provider może się odwołać
 # (api_key_env). Bez białej listy dowolna zmienna procesu gatewaya (np. JWT_SECRET,
 # DB_PASSWORD) mogła trafić do dostawcy jako klucz. Trzymaj w synchronizacji z
 # gateway/models.py (PLATFORM_KEY_ENVS).
-PLATFORM_KEY_ENVS = {"ANTHROPIC_API_KEY", "OPENAI_API_KEY", "DEEPSEEK_API_KEY", "GOOGLE_API_KEY"}
+PLATFORM_KEY_ENVS = {"ANTHROPIC_API_KEY", "OPENAI_API_KEY", "DEEPSEEK_API_KEY", "GOOGLE_API_KEY", "AZURE_OPENAI_API_KEY"}
+
+# Azure OpenAI (provider_type 'azure'): klucz platformy działa tylko z endpointem
+# platformy z env bramki (AZURE_OPENAI_ENDPOINT), więc bez base_url; własny klucz
+# organizacji — z base_url zasobu Azure. model_ids = nazwy wdrożeń (deployment).
+AZURE_PLATFORM_KEY_ENV = "AZURE_OPENAI_API_KEY"
+_API_VERSION_RE = re.compile(r"^[0-9]{4}-[0-9]{2}-[0-9]{2}(-preview)?$")
+
+
+def _validate_azure(provider_type: str, api_key_env: Optional[str], base_url: Optional[str],
+                    api_version: Optional[str]) -> None:
+    if api_key_env == AZURE_PLATFORM_KEY_ENV and provider_type != "azure":
+        raise HTTPException(400, t("providers.errors.azure_key_config"))
+    if provider_type != "azure":
+        return
+    if api_key_env and api_key_env != AZURE_PLATFORM_KEY_ENV:
+        raise HTTPException(400, t("providers.errors.azure_key_config"))
+    if not api_key_env and not base_url:
+        raise HTTPException(400, t("providers.errors.azure_key_config"))
+    if api_version and not _API_VERSION_RE.match(api_version):
+        raise HTTPException(400, t("providers.errors.invalid_api_version"))
 
 
 def _validate_key_config(api_key_env: Optional[str], base_url: Optional[str]) -> None:
@@ -71,6 +92,8 @@ class ProviderCreate(BaseModel):
     max_data_sensitivity: str = "internal"
     priority: int = 100
     notes: Optional[str] = None
+    # Azure OpenAI: api-version (np. 2024-10-21); puste = domyślna bramki
+    api_version: Optional[str] = None
     # true = provider platformy (wspólny dla wszystkich organizacji) — tylko super-admin
     is_platform: bool = False
 
@@ -87,6 +110,8 @@ class ProviderUpdate(BaseModel):
     active: Optional[bool] = None
     is_healthy: Optional[bool] = None
     notes: Optional[str] = None
+    # None = bez zmian, "" = domyślna bramki
+    api_version: Optional[str] = None
 
 
 # ── Helpers ────────────────────────────────────────────────────────────────────
@@ -158,6 +183,7 @@ async def create_provider(
         raise HTTPException(400, t("providers.errors.invalid_sensitivity", allowed=sorted(VALID_SENSITIVITY)))
     _validate_key_config(body.api_key_env, body.base_url)
     _validate_own_key(body.api_key_env, bool(body.api_key))
+    _validate_azure(body.provider_type, body.api_key_env, body.base_url, body.api_version)
     if body.is_platform:
         _deny_platform_write(user)
     encrypted = _encrypt_key(body.api_key) if body.api_key else None
@@ -176,6 +202,7 @@ async def create_provider(
             notes=body.notes,
             created_by=user.id,
             api_key_encrypted=encrypted,
+            api_version=body.api_version or None,
         )
     logger.info("Provider '%s' utworzony przez %s (platforma: %s)", body.name, user.email, body.is_platform)
     return _row_to_dict(row)
@@ -201,6 +228,12 @@ async def update_provider(
         effective_key_env,
         bool(body.api_key) if body.api_key is not None else bool(existing["has_api_key"]),
     )
+    _validate_azure(
+        existing["provider_type"],
+        effective_key_env,
+        body.base_url if body.base_url is not None else existing["base_url"],
+        body.api_version if body.api_version is not None else existing["api_version"],
+    )
     if body.api_key is None:
         new_key = None
     elif body.api_key == "":
@@ -221,6 +254,7 @@ async def update_provider(
             model_ids=body.model_ids,
             max_data_sensitivity=body.max_data_sensitivity,
             api_key_encrypted=new_key,
+            api_version=body.api_version,
         )
     if row is None:
         return _row_to_dict(existing)

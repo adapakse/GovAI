@@ -5,16 +5,29 @@
     "errorDetails": "Error details",
     "fields": {
       "agent": "Agent",
+      "apiKeyId": "API key",
       "callId": "Call ID",
+      "client": "Client application",
       "cost": "Cost",
+      "endUser": "End user",
       "eventType": "Event type",
+      "feature": "Application feature",
+      "hasImages": "Images in request",
       "inputHash": "Input hash",
       "latency": "Latency",
+      "openaiUser": "user field",
       "piiCategories": "PII categories",
+      "piiMode": "PII mode",
       "result": "Result",
       "taskId": "Task ID"
     },
-    "title": "Call details"
+    "piiModes": {
+      "audit": "audit only",
+      "block": "block",
+      "mask": "mask"
+    },
+    "title": "Call details",
+    "yes": "yes"
   },
   "filters": {
     "days": {

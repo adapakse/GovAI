@@ -1,5 +1,7 @@
 {
   "errors": {
+    "azure_key_config": "Azure OpenAI: navedite krajnju točku resursa (base_url) s vlastitim ključem organizacije ili upotrijebite ključ platforme AZURE_OPENAI_API_KEY bez base_url. Ključ AZURE_OPENAI_API_KEY radi samo s tipom azure.",
+    "invalid_api_version": "Nevažeća api_version — očekivani format GGGG-MM-DD ili GGGG-MM-DD-preview.",
     "invalid_sensitivity": "Neispravan max_data_sensitivity. Dopuštene vrijednosti: {allowed}",
     "invalid_type": "Nepoznat provider_type. Dopuštene vrijednosti: {allowed}",
     "key_and_key_env": "Vlastiti ključ (api_key) ne može se kombinirati s ključem platforme (api_key_env).",

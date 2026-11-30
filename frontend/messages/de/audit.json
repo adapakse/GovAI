@@ -5,16 +5,29 @@
     "errorDetails": "Fehlerdetails",
     "fields": {
       "agent": "KI-Agent",
+      "apiKeyId": "API-Schlüssel",
       "callId": "Call ID",
+      "client": "Client-Anwendung",
       "cost": "Kosten",
+      "endUser": "Endnutzer",
       "eventType": "Ereignistyp",
+      "feature": "Anwendungsfunktion",
+      "hasImages": "Bilder in der Anfrage",
       "inputHash": "Eingabe-Hash",
       "latency": "Latenz",
+      "openaiUser": "Feld user",
       "piiCategories": "Kategorien personenbez. Daten",
+      "piiMode": "PII-Modus",
       "result": "Ergebnis",
       "taskId": "Task ID"
     },
-    "title": "Aufrufdetails"
+    "piiModes": {
+      "audit": "nur Audit",
+      "block": "Blockierung",
+      "mask": "Maskierung"
+    },
+    "title": "Aufrufdetails",
+    "yes": "ja"
   },
   "filters": {
     "days": {

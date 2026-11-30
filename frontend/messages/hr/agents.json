@@ -135,6 +135,11 @@
       "public_task": "Zadaća od javnog interesa (čl. 6. st. 1. t. (e))",
       "vital_interests": "Zaštita ključnih interesa (t. (d))"
     },
+    "piiMode": {
+      "audit": "Samo revizija",
+      "block": "Blokiraj",
+      "mask": "Maskiraj"
+    },
     "requirementStatus": {
       "na": "Nije primjenjivo",
       "no": "Nedostatak",
@@ -161,6 +166,8 @@
     "automatic": "automatski",
     "declarationsIntro": "Ocjena svakog zahtjeva od strane odgovorne osobe — vidljiva u PDF izvješćima i procjeni usklađenosti. Popis potječe iz kataloga zahtjeva EU AI Acta (Pravila → Zahtjevi EU AI Acta) za razinu rizika „{risk}”.",
     "fields": {
+      "allowedModels": "Dopušteni modeli (jedan po retku)",
+      "allowedModelsHint": "Aplikacija bira model poljem „model” zahtjeva. Bez polja — {model} (uvijek dopušten). Model izvan popisa → pogreška 400.",
       "complianceOfficer": "Službenik za usklađenost",
       "costAlertThreshold": "Prag upozorenja o proračunu (EUR)",
       "costAlertThresholdPlaceholder": "npr. 160 = upozorenje pri 80 %",
@@ -182,6 +189,12 @@
       "monthlyBudget": "Mjesečni proračun (EUR)",
       "nextReviewDate": "Planirana sljedeća provjera",
       "outputModalities": "Izlazni modaliteti (popis)",
+      "piiMode": "Postupanje s osobnim podacima (PII)",
+      "piiModeHint": {
+        "audit": "Sadržaj stiže do modela nepromijenjen; otkrivene kategorije bilježe se u revizijskom dnevniku.",
+        "block": "Zahtjev s osobnim podacima odbija se (pogreška 403) i ne stiže do modela.",
+        "mask": "Osobni podaci maskiraju se prije slanja modelu (zadano)."
+      },
       "processesPersonalData": "Sustav obrađuje osobne podatke",
       "selectPlaceholder": "— odaberite —",
       "technicalContact": "Tehnički kontakt",
@@ -198,6 +211,7 @@
     "sections": {
       "contactsBudget": "Kontakti i proračun",
       "declarations": "Izjave o usklađenosti s EU AI Actom",
+      "gateway": "Pristupnik — integracija aplikacija",
       "personalData": "Osobni podaci i OUZP",
       "technical": "Tehnički podaci",
       "versionReviews": "Verzija i provjere"
