@@ -15,11 +15,13 @@ class GovAIConfig:
     api_url      — adres API panelu (domyślnie localhost:8000)
     agent_id     — UUID agenta zarejestrowanego w GovAI (wymagany)
     api_token    — JWT do API panelu (potrzebny do pollingu oversight)
+    api_key      — klucz API bramki (gai_…), wysyłany jako Authorization: Bearer
     """
     gateway_url: str = "http://localhost:8001"
     api_url: str = "http://localhost:8000"
     agent_id: str = ""
     api_token: str = ""
+    api_key: str = ""
 
     @property
     def gateway_v1(self) -> str:
