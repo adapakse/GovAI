@@ -7,13 +7,21 @@
     "invalidApiKey": "Klucz API nieprawidłowy lub wygasły",
     "invalidToken": "Token nieprawidłowy lub wygasły",
     "missing": "Brak autoryzacji",
-    "missingDetail": "Wymagany nagłówek Authorization: Bearer <token> lub X-API-Key: <key>",
+    "missingDetail": "Wymagany nagłówek Authorization: Bearer <klucz gai_… lub token> albo X-API-Key: <klucz>",
     "passwordChangeRequired": "Wymagana zmiana hasła — ustaw nowe hasło w panelu GovAI, zanim skorzystasz z bramki.",
     "tenantInactive": "Organizacja jest zawieszona lub usunięta — dostęp zablokowany.",
     "userInactive": "Konto użytkownika jest zablokowane lub nie istnieje."
   },
+  "internal": "Wewnętrzny błąd bramki GovAI.",
+  "invalidJson": "Treść żądania musi być obiektem JSON.",
+  "invalidParam": "Nieprawidłowa wartość parametru '{param}'.",
   "llmError": "Błąd modelu językowego: {error}",
+  "llmTimeout": "Model językowy nie odpowiedział w ciągu {seconds} s.",
   "missingAgentId": "Brak nagłówka X-Agent-ID",
   "missingMessages": "Brak wiadomości w żądaniu",
-  "policiesUnavailable": "Polityki organizacji są chwilowo niedostępne — spróbuj ponownie później."
+  "modelNotAllowed": "Model '{model}' nie jest dozwolony dla agenta '{agent}'. Dozwolone modele: {allowed}.",
+  "piiBlocked": "Żądanie zawiera dane osobowe ({categories}) — agent ma tryb PII „block”, wywołanie odrzucone.",
+  "policiesUnavailable": "Polityki organizacji są chwilowo niedostępne — spróbuj ponownie później.",
+  "streamNotSupported": "Strumieniowanie (stream=true) nie jest obsługiwane przez bramkę GovAI — wyślij żądanie bez stream.",
+  "unsupportedN": "Bramka GovAI obsługuje tylko n=1."
 }

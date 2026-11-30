@@ -135,6 +135,11 @@
       "public_task": "Wahrnehmung einer Aufgabe im öffentlichen Interesse (Art. 6 Abs. 1 lit. e)",
       "vital_interests": "Schutz lebenswichtiger Interessen (lit. d)"
     },
+    "piiMode": {
+      "audit": "Nur Audit",
+      "block": "Blockieren",
+      "mask": "Maskieren"
+    },
     "requirementStatus": {
       "na": "Nicht zutreffend",
       "no": "Lücke",
@@ -161,6 +166,8 @@
     "automatic": "automatisch",
     "declarationsIntro": "Bewertung jeder Anforderung durch die verantwortliche Person — sichtbar in den PDF-Berichten und in der Konformitätsbewertung. Die Liste stammt aus dem Anforderungskatalog des EU AI Act (Richtlinien → Anforderungen des EU AI Act) für die Risikostufe „{risk}“.",
     "fields": {
+      "allowedModels": "Zulässige Modelle (eines pro Zeile)",
+      "allowedModelsHint": "Die Anwendung wählt das Modell über das Feld „model“ der Anfrage. Ohne das Feld — {model} (immer zulässig). Modell außerhalb der Liste → Fehler 400.",
       "complianceOfficer": "Compliance Officer",
       "costAlertThreshold": "Budget-Warnschwelle (EUR)",
       "costAlertThresholdPlaceholder": "z. B. 160 = Warnung bei 80 %",
@@ -182,6 +189,12 @@
       "monthlyBudget": "Monatsbudget (EUR)",
       "nextReviewDate": "Geplante nächste Überprüfung",
       "outputModalities": "Ausgabemodalitäten (Liste)",
+      "piiMode": "Umgang mit personenbezogenen Daten (PII)",
+      "piiModeHint": {
+        "audit": "Der Inhalt gelangt unverändert zum Modell; erkannte Kategorien werden im Audit-Protokoll erfasst.",
+        "block": "Eine Anfrage mit personenbezogenen Daten wird abgelehnt (Fehler 403) und erreicht das Modell nicht.",
+        "mask": "Personenbezogene Daten werden vor dem Senden an das Modell maskiert (Standard)."
+      },
       "processesPersonalData": "Das System verarbeitet personenbezogene Daten",
       "selectPlaceholder": "— auswählen —",
       "technicalContact": "Technischer Ansprechpartner",
@@ -198,6 +211,7 @@
     "sections": {
       "contactsBudget": "Ansprechpartner und Budget",
       "declarations": "Konformitätserklärungen zum EU AI Act",
+      "gateway": "Gateway — Anwendungsintegration",
       "personalData": "Personenbezogene Daten und DSGVO",
       "technical": "Technische Daten",
       "versionReviews": "Version und Überprüfungen"

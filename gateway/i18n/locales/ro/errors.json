@@ -7,13 +7,21 @@
     "invalidApiKey": "Cheie API nevalidă sau expirată",
     "invalidToken": "Token nevalid sau expirat",
     "missing": "Lipsește autorizarea",
-    "missingDetail": "Este necesar antetul Authorization: Bearer <token> sau X-API-Key: <key>",
+    "missingDetail": "Este necesar antetul Authorization: Bearer <cheie gai_… sau token> sau X-API-Key: <cheie>",
     "passwordChangeRequired": "Este necesară schimbarea parolei — setați o parolă nouă în panoul GovAI înainte de a folosi gateway-ul.",
     "tenantInactive": "Organizația este suspendată sau ștearsă — acces blocat.",
     "userInactive": "Contul de utilizator este blocat sau nu există."
   },
+  "internal": "Eroare internă a gateway-ului GovAI.",
+  "invalidJson": "Corpul cererii trebuie să fie un obiect JSON.",
+  "invalidParam": "Valoare nevalidă a parametrului '{param}'.",
   "llmError": "Eroare a modelului lingvistic: {error}",
+  "llmTimeout": "Modelul lingvistic nu a răspuns în {seconds} s.",
   "missingAgentId": "Lipsește antetul X-Agent-ID",
   "missingMessages": "Solicitarea nu conține mesaje",
-  "policiesUnavailable": "Politicile organizației sunt temporar indisponibile — încercați din nou mai târziu."
+  "modelNotAllowed": "Modelul '{model}' nu este permis pentru agentul '{agent}'. Modele permise: {allowed}.",
+  "piiBlocked": "Cererea conține date personale ({categories}) — modul PII al agentului este „block”, apel respins.",
+  "policiesUnavailable": "Politicile organizației sunt temporar indisponibile — încercați din nou mai târziu.",
+  "streamNotSupported": "Streamingul (stream=true) nu este acceptat de gateway-ul GovAI — trimiteți cererea fără stream.",
+  "unsupportedN": "Gateway-ul GovAI acceptă doar n=1."
 }

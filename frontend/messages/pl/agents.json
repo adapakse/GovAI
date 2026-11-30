@@ -135,6 +135,11 @@
       "public_task": "Zadanie publiczne (art. 6 ust. 1 lit. e)",
       "vital_interests": "Ochrona żywotnych interesów (lit. d)"
     },
+    "piiMode": {
+      "audit": "Tylko audyt",
+      "block": "Blokuj",
+      "mask": "Maskuj"
+    },
     "requirementStatus": {
       "na": "Nie dotyczy",
       "no": "Luka",
@@ -161,6 +166,8 @@
     "automatic": "automatyczne",
     "declarationsIntro": "Ocena każdego wymagania przez odpowiedzialną osobę — widoczna w raportach PDF i ocenie zgodności. Lista pochodzi z katalogu wymagań EU AI Act (Polityki → Wymagania EU AI Act) dla poziomu ryzyka „{risk}”.",
     "fields": {
+      "allowedModels": "Dozwolone modele (po jednym w wierszu)",
+      "allowedModelsHint": "Aplikacja wybiera model polem „model” żądania. Bez pola — {model} (zawsze dozwolony). Model spoza listy → błąd 400.",
       "complianceOfficer": "Oficer compliance",
       "costAlertThreshold": "Próg alertu budżetowego (EUR)",
       "costAlertThresholdPlaceholder": "np. 160 = alert przy 80%",
@@ -182,6 +189,12 @@
       "monthlyBudget": "Miesięczny budżet (EUR)",
       "nextReviewDate": "Planowany następny przegląd",
       "outputModalities": "Modalności wyjściowe (lista)",
+      "piiMode": "Obsługa danych osobowych (PII)",
+      "piiModeHint": {
+        "audit": "Treść trafia do modelu bez zmian; wykryte kategorie są zapisywane w dzienniku audytowym.",
+        "block": "Żądanie z danymi osobowymi jest odrzucane (błąd 403) i nie trafia do modelu.",
+        "mask": "Dane osobowe są maskowane przed wysłaniem do modelu (domyślnie)."
+      },
       "processesPersonalData": "System przetwarza dane osobowe",
       "selectPlaceholder": "— wybierz —",
       "technicalContact": "Kontakt techniczny",
@@ -198,6 +211,7 @@
     "sections": {
       "contactsBudget": "Kontakty i budżet",
       "declarations": "Deklaracje zgodności EU AI Act",
+      "gateway": "Bramka — integracja aplikacji",
       "personalData": "Dane osobowe i RODO",
       "technical": "Dane techniczne",
       "versionReviews": "Wersja i przeglądy"

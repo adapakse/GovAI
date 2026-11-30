@@ -6,6 +6,9 @@
     "summary_major_gaps": "Resne vrzeli, ki jih je treba odpraviti: {count}"
   },
   "errors": {
+    "gateway_settings_forbidden": "Način PII in dovoljene modele agenta lahko spreminja samo partner ali skrbnik IT.",
+    "invalid_allowed_models": "Neveljaven seznam modelov: največ {max} imen, vsako do 100 znakov.",
+    "invalid_pii_mode": "Neveljaven način PII. Dovoljeni: {allowed}",
     "invalid_status": "Neveljaven status. Dovoljeno: {allowed}",
     "name_empty": "Ime agenta ne sme biti prazno",
     "not_found": "Agent '{agent_id}' ne obstaja"

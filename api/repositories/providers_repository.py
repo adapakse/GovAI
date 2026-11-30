@@ -26,7 +26,7 @@ def _notes_col() -> str:
 def _columns() -> str:
     """Kolumny zwracane do API. is_platform = wiersz platformy (tenant_id NULL),
     dla organizacji tylko do odczytu. api_key_encrypted nigdy nie wychodzi z bazy."""
-    return f"""id, name, provider_type, model_ids, base_url, api_key_env,
+    return f"""id, name, provider_type, model_ids, base_url, api_key_env, api_version,
                max_data_sensitivity, active, priority, is_healthy,
                last_health_check_at, {_notes_col()}, created_by, created_at, updated_at,
                (tenant_id IS NULL) AS is_platform,
@@ -67,13 +67,14 @@ async def insert_provider(
     notes: Optional[str],
     created_by: Any,
     api_key_encrypted: Optional[str] = None,
+    api_version: Optional[str] = None,
 ):
     pool = get_pool()
     return await pool.fetchrow(
         f"""INSERT INTO providers
                (name, provider_type, model_ids, base_url, api_key_env,
-                max_data_sensitivity, priority, notes, created_by, api_key_encrypted)
-           VALUES ($1, $2, $3, $4, $5, $6::data_sensitivity_level, $7, $8, $9, $10)
+                max_data_sensitivity, priority, notes, created_by, api_key_encrypted, api_version)
+           VALUES ($1, $2, $3, $4, $5, $6::data_sensitivity_level, $7, $8, $9, $10, $11)
            RETURNING {_columns()}""",
         name,
         provider_type,
@@ -85,6 +86,7 @@ async def insert_provider(
         notes,
         created_by,
         api_key_encrypted,
+        api_version,
     )
 
 
@@ -106,12 +108,17 @@ async def update_provider(
     model_ids: Optional[list[str]] = None,
     max_data_sensitivity: Optional[str] = None,
     api_key_encrypted: Any = None,
+    api_version: Optional[str] = None,
 ):
-    """Dynamiczny UPDATE pól opcjonalnych. Zwraca None gdy brak pól do zmiany.
+    """Dynamiczny UPDATE pól opcjonalnych. api_version: "" = NULL (domyślna bramki). Zwraca None gdy brak pól do zmiany.
     api_key_encrypted: None = bez zmian, CLEAR = usunięcie klucza, str = nowy szyfrogram."""
     pool = get_pool()
     updates, params = [], []
     idx = 1
+
+    if api_version == "":
+        updates.append("api_version = NULL")
+        api_version = None
 
     if api_key_encrypted is CLEAR:
         updates.append("api_key_encrypted = NULL")
@@ -127,6 +134,7 @@ async def update_provider(
         ("priority", priority),
         ("active", active),
         ("is_healthy", is_healthy),
+        ("api_version", api_version),
     ]
     # Notatka w języku innym niż polski trafia do notes_i18n[locale] — kolumna
     # bazowa (polski, źródło tłumaczeń) zostaje nietknięta.

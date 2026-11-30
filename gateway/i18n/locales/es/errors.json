@@ -7,13 +7,21 @@
     "invalidApiKey": "Clave API no válida o caducada",
     "invalidToken": "Token no válido o caducado",
     "missing": "Falta la autorización",
-    "missingDetail": "Se requiere la cabecera Authorization: Bearer <token> o X-API-Key: <key>",
+    "missingDetail": "Se requiere la cabecera Authorization: Bearer <clave gai_… o token> o X-API-Key: <clave>",
     "passwordChangeRequired": "Se requiere cambiar la contraseña: establezca una nueva contraseña en el panel de GovAI antes de usar la pasarela.",
     "tenantInactive": "La organización está suspendida o eliminada — acceso bloqueado.",
     "userInactive": "La cuenta de usuario está bloqueada o no existe."
   },
+  "internal": "Error interno de la pasarela GovAI.",
+  "invalidJson": "El cuerpo de la solicitud debe ser un objeto JSON.",
+  "invalidParam": "Valor no válido del parámetro '{param}'.",
   "llmError": "Error del modelo de lenguaje: {error}",
+  "llmTimeout": "El modelo de lenguaje no respondió en {seconds} s.",
   "missingAgentId": "Falta la cabecera X-Agent-ID",
   "missingMessages": "No hay mensajes en la solicitud",
-  "policiesUnavailable": "Las políticas de la organización no están disponibles temporalmente — inténtelo de nuevo más tarde."
+  "modelNotAllowed": "El modelo '{model}' no está permitido para el agente '{agent}'. Modelos permitidos: {allowed}.",
+  "piiBlocked": "La solicitud contiene datos personales ({categories}): el modo PII del agente es «block», llamada rechazada.",
+  "policiesUnavailable": "Las políticas de la organización no están disponibles temporalmente — inténtelo de nuevo más tarde.",
+  "streamNotSupported": "El streaming (stream=true) no es compatible con la pasarela GovAI: envía la solicitud sin stream.",
+  "unsupportedN": "La pasarela GovAI solo admite n=1."
 }

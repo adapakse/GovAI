@@ -20,6 +20,42 @@ router = APIRouter(prefix="/agents", tags=["agents"])
 
 # ── Schematy ──────────────────────────────────────────────────────────────────
 
+PII_MODES = ("mask", "audit", "block")
+# Ustawienia bramki (tryb PII, dozwolone modele) zmieniają poziom ochrony danych —
+# tylko role administracyjne.
+_GATEWAY_SETTINGS_ROLES = {"partner", "it_admin"}
+_MAX_ALLOWED_MODELS = 50
+
+
+def _validate_pii_mode(v: Optional[str]) -> Optional[str]:
+    if v is not None and v not in PII_MODES:
+        raise ValueError(t("agents.errors.invalid_pii_mode", allowed=", ".join(PII_MODES)))
+    return v
+
+
+def _normalize_models(v: Optional[list[str]]) -> Optional[list[str]]:
+    """Lista modeli: bez pustych i duplikatów, nazwy do 100 znaków (jak agents.model_id)."""
+    if v is None:
+        return None
+    result: list[str] = []
+    for m in v:
+        m = (m or "").strip()
+        if not m:
+            continue
+        if len(m) > 100:
+            raise ValueError(t("agents.errors.invalid_allowed_models", max=_MAX_ALLOWED_MODELS))
+        if m not in result:
+            result.append(m)
+    if len(result) > _MAX_ALLOWED_MODELS:
+        raise ValueError(t("agents.errors.invalid_allowed_models", max=_MAX_ALLOWED_MODELS))
+    return result
+
+
+def _require_gateway_settings_role(user: CurrentUser) -> None:
+    if user.role not in _GATEWAY_SETTINGS_ROLES:
+        raise HTTPException(403, t("agents.errors.gateway_settings_forbidden"))
+
+
 class AgentCreate(BaseModel):
     name: str
     description: str
@@ -30,6 +66,19 @@ class AgentCreate(BaseModel):
     monthly_budget_eur: Optional[float] = None  # domyślny z parametrów (budget.default_monthly_eur)
     allowed_data_cats: list[str] = []
     allowed_tools: list[str] = []
+    # Bramka: modele do wyboru polem "model" (domyślnie [model_id]) i tryb PII
+    allowed_models: Optional[list[str]] = None
+    pii_mode: str = "mask"
+
+    @field_validator("pii_mode")
+    @classmethod
+    def valid_pii_mode(cls, v: Optional[str]) -> Optional[str]:
+        return _validate_pii_mode(v)
+
+    @field_validator("allowed_models")
+    @classmethod
+    def valid_models(cls, v: Optional[list[str]]) -> Optional[list[str]]:
+        return _normalize_models(v)
 
     @field_validator("name")
     @classmethod
@@ -73,6 +122,20 @@ class AgentRegistryUpdate(BaseModel):
     monthly_budget_eur:       Optional[float] = None
     cost_alert_threshold_eur: Optional[float] = None
 
+    # Bramka (tylko partner / it_admin)
+    allowed_models:           Optional[list[str]] = None
+    pii_mode:                 Optional[str]   = None
+
+    @field_validator("pii_mode")
+    @classmethod
+    def valid_pii_mode(cls, v: Optional[str]) -> Optional[str]:
+        return _validate_pii_mode(v)
+
+    @field_validator("allowed_models")
+    @classmethod
+    def valid_models(cls, v: Optional[list[str]]) -> Optional[list[str]]:
+        return _normalize_models(v)
+
 
 class AgentStatusUpdate(BaseModel):
     status: str
@@ -111,6 +174,11 @@ async def register_agent(
     """
     model_id = data.model_id or settings_service.get_str(
         "models.default_agent_model", "claude-haiku-4-5-20251001")
+    if data.pii_mode != "mask" or data.allowed_models:
+        _require_gateway_settings_role(user)
+    allowed_models = data.allowed_models or [model_id]
+    if model_id not in allowed_models:
+        allowed_models = [model_id, *allowed_models]
     monthly_budget = (
         data.monthly_budget_eur if data.monthly_budget_eur is not None
         else settings_service.get_number("budget.default_monthly_eur", 0.0)
@@ -129,6 +197,7 @@ async def register_agent(
         classification.risk_level, classification.annex_iii_cat, classification.legal_basis,
         classification.requires_oversight, model_id, monthly_budget,
         data.allowed_data_cats, data.allowed_tools,
+        allowed_models, data.pii_mode,
     )
 
     row = await agents_repo.get_agent_by_id(agent_id)
@@ -188,9 +257,12 @@ async def update_registry(
         "processes_personal_data", "gdpr_legal_basis", "data_retention_days",
         "intended_purpose", "intended_users", "geographic_scope",
         "model_version", "technical_contact_email", "compliance_officer_email",
-        "monthly_budget_eur", "cost_alert_threshold_eur",
+        "monthly_budget_eur", "cost_alert_threshold_eur", "pii_mode",
     ]
-    array_fields = ["input_modalities", "output_modalities", "integration_points"]
+    array_fields = ["input_modalities", "output_modalities", "integration_points", "allowed_models"]
+
+    if data.pii_mode is not None or data.allowed_models is not None:
+        _require_gateway_settings_role(user)
 
     simple_values = {}
     for field in simple_fields:

@@ -93,6 +93,11 @@ services:
       REDIS_URL: redis://redis:6379
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
       DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
+      # Azure OpenAI platformy (provider typu azure z api_key_env=AZURE_OPENAI_API_KEY, bez base_url)
+      AZURE_OPENAI_API_KEY: ${AZURE_OPENAI_API_KEY:-}
+      AZURE_OPENAI_ENDPOINT: ${AZURE_OPENAI_ENDPOINT:-}
+      # Limit czasu wywołania modelu (s) — po nim 504
+      LLM_TIMEOUT_SECONDS: ${LLM_TIMEOUT_SECONDS:-120}
       LOG_LEVEL: ${LOG_LEVEL:-INFO}
       DEMO_MODE: ${DEMO_MODE:-false}
       DB_POOL_MAX: ${GATEWAY_DB_POOL_MAX:-10}

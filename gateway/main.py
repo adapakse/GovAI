@@ -5,12 +5,14 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
+from starlette.exceptions import HTTPException as StarletteHTTPException
 
 import app_settings
 from auth_middleware import AuthMiddleware
 from config import settings
 from database import close_pool, fetch_active_policies, init_pool
-from i18n import DEFAULT_LOCALE, match_locale, set_locale
+from i18n import DEFAULT_LOCALE, match_locale, set_locale, t
+from openai_compat import GatewayError, error_response, from_http_exception
 from oversight import close_redis, init_redis, ttl_monitor_loop
 from pii_scanner import PIIScanner
 from policy_engine import PolicyEngine
@@ -109,15 +111,38 @@ app.add_middleware(
 )
 
 
+# ── Błędy w formacie OpenAI: {"error": {"message", "type", "code", ...}} ──────────
+# Pole "detail" zostaje (zgodność wsteczna z dotychczasowym formatem FastAPI).
+
+@app.exception_handler(GatewayError)
+async def _gateway_error_handler(request: Request, exc: GatewayError):
+    return exc.to_response()
+
+
+@app.exception_handler(StarletteHTTPException)
+async def _http_error_handler(request: Request, exc: StarletteHTTPException):
+    return from_http_exception(exc.status_code, exc.detail, headers=getattr(exc, "headers", None))
+
+
+@app.exception_handler(Exception)
+async def _unexpected_error_handler(request: Request, exc: Exception):
+    logger.exception("Nieobsłużony błąd bramki: %s", exc)
+    return error_response(500, t("errors.internal"), code="internal_error")
+
+
 @app.post("/v1/chat/completions")
 async def chat_completions(request: Request):
     """
     Główny endpoint bramki — kompatybilny z OpenAI Chat Completions API.
-    Agenci wysyłają tu wywołania zamiast bezpośrednio do dostawcy modelu.
+    Opis integracji: docs/gateway-api.md.
 
-    Wymagane nagłówki:
-    - X-Agent-ID: UUID agenta z rejestru GovAI
+    Uwierzytelnienie: Authorization: Bearer gai_… (klucz API), X-API-Key: gai_…
+    albo Authorization: Bearer <JWT panelu>.
+    Nagłówki:
+    - X-Agent-ID: UUID agenta (opcjonalny przy kluczu przypisanym do agenta)
     - X-Task-ID: (opcjonalny) identyfikator zadania dla korelacji logów
+    - X-GovAI-Feature / X-GovAI-End-User / X-GovAI-Client: (opcjonalne) atrybucja w audycie
+    Odpowiedzi: 200 chat.completion, 202 oczekuje na nadzór człowieka, błędy {"error": {...}}.
     """
     return await handle_chat_completion(request)
 

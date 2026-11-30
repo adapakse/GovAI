@@ -33,7 +33,7 @@ def _call(gateway, *, key=None, token=None, agent_id=None, text="Dzień dobry, s
     if agent_id:
         headers["X-Agent-ID"] = agent_id
     r = gateway.post("/v1/chat/completions", headers=headers, json={
-        "model": "test", "max_tokens": 8, "messages": [{"role": "user", "content": text}],
+        "max_tokens": 8, "messages": [{"role": "user", "content": text}],
     })
     return r, task_id
 

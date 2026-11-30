@@ -5,16 +5,29 @@
     "errorDetails": "Podrobnosti napake",
     "fields": {
       "agent": "Agent",
+      "apiKeyId": "Ključ API",
       "callId": "Call ID",
+      "client": "Odjemalska aplikacija",
       "cost": "Strošek",
+      "endUser": "Končni uporabnik",
       "eventType": "Vrsta dogodka",
+      "feature": "Funkcija aplikacije",
+      "hasImages": "Slike v zahtevi",
       "inputHash": "Zgoščena vrednost vhoda",
       "latency": "Zakasnitev",
+      "openaiUser": "Polje user",
       "piiCategories": "Kategorije PII",
+      "piiMode": "Način PII",
       "result": "Rezultat",
       "taskId": "Task ID"
     },
-    "title": "Podrobnosti klica"
+    "piiModes": {
+      "audit": "samo revizija",
+      "block": "blokada",
+      "mask": "zakrivanje"
+    },
+    "title": "Podrobnosti klica",
+    "yes": "da"
   },
   "filters": {
     "days": {

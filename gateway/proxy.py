@@ -1,18 +1,44 @@
+import asyncio
+import contextvars
 import hashlib
+import json
 import logging
+import os
 import time
-from typing import Any, Optional
+from concurrent.futures import ThreadPoolExecutor
+from typing import Any, Callable, Optional
 from uuid import uuid4
 
 import litellm
-from fastapi import HTTPException, Request
+from fastapi import Request
+from fastapi.encoders import jsonable_encoder
+from fastapi.responses import JSONResponse
 
 import app_settings
 from audit_logger import write_audit_fire_and_forget
 from config import settings
 from database import fetch_active_policies, get_agent
 from i18n import t
-from models import AgentRecord, AuditEntry, PIIScanResult, PolicyDecision, ProviderRecord
+from message_content import has_images, message_text, response_texts
+from models import (
+    AZURE_PLATFORM_ENDPOINT_ENV,
+    AZURE_PLATFORM_KEY_ENV,
+    PII_MODES,
+    AgentRecord,
+    AuditEntry,
+    PIIScanResult,
+    PolicyDecision,
+    ProviderRecord,
+)
+from openai_compat import (
+    SOFT_PARAMS,
+    GatewayError,
+    build_attribution,
+    extract_llm_params,
+    oversight_pending_body,
+    pseudonymize_user,
+    wants_json,
+)
 from oversight import push_oversight_task
 from pii_scanner import PIIScanner
 from policy_engine import PolicyEngine
@@ -24,6 +50,22 @@ logger = logging.getLogger(__name__)
 _pii_scanner: PIIScanner | None = None
 _policy_engine: PolicyEngine | None = None
 _sensitivity_classifier: DataSensitivityClassifier = DataSensitivityClassifier()
+
+# Analiza PII (Presidio + spaCy) jest synchroniczna i obciąża CPU — wykonywana
+# poza pętlą zdarzeń, żeby jedno długie żądanie nie blokowało pozostałych
+# (ani /health). Osobna pula zamiast wielu workerów uvicorn: workerzy mnożyliby
+# pamięć modeli spaCy i zadania tła (pętla TTL nadzoru, odświeżanie polityk).
+# Domyślnie 1 wątek — analizy są szeregowane (bez założeń o współbieżności spaCy).
+_pii_executor = ThreadPoolExecutor(max_workers=max(1, settings.pii_scan_threads), thread_name_prefix="pii")
+
+
+async def _run_pii(fn: Callable[..., Any], *args: Any, **kwargs: Any) -> Any:
+    """Uruchamia analizę PII w puli wątków z kontekstem żądania (contextvars:
+    organizacja → próg PII z app_settings, język)."""
+    ctx = contextvars.copy_context()
+    loop = asyncio.get_running_loop()
+    return await loop.run_in_executor(_pii_executor, lambda: ctx.run(fn, *args, **kwargs))
+
 
 # ── Tryb demo — gotowe odpowiedzi bez wywoływania Anthropic ───────────────────
 # agent_id → klucz tekstu w gateway/i18n/locales/<locale>/demo.json
@@ -38,7 +80,7 @@ def _demo_response(agent_id: str, messages: list[dict]) -> str:
     """Zwraca gotową odpowiedź dla trybu demo (w języku żądania)."""
     if agent_id in _DEMO_RESPONSE_KEYS:
         return t(_DEMO_RESPONSE_KEYS[agent_id])
-    system = next((m.get("content", "") for m in messages if m.get("role") == "system"), "")
+    system = next((message_text(m) for m in messages if m.get("role") == "system"), "")
     if any(k in system.lower() for k in ["kredyt", "ocena", "wniosek"]):
         return t("demo.responses.creditScoring")
     if any(k in system.lower() for k in ["cv", "rekrut", "kandydat"]):
@@ -101,7 +143,23 @@ _LITELLM_PREFIX = {
     "deepseek":  "deepseek",
     "google":    "gemini",
     "bielik":    "ollama",
+    # Azure OpenAI: nazwa modelu = nazwa wdrożenia (deployment) w zasobie Azure.
+    "azure":     "azure",
 }
+
+
+def _provider_model_name(provider: ProviderRecord, preferred_model: str) -> str:
+    return preferred_model if preferred_model in provider.model_ids else (
+        provider.model_ids[0] if provider.model_ids else preferred_model
+    )
+
+
+def _litellm_provider(provider: ProviderRecord) -> Optional[str]:
+    if provider.provider_type in ('ollama', 'bielik'):
+        return "ollama"
+    if provider.provider_type in ('vllm', 'custom') and provider.base_url:
+        return "openai"
+    return _LITELLM_PREFIX.get(provider.provider_type)
 
 
 def _build_litellm_model(provider: ProviderRecord, preferred_model: str) -> str:
@@ -111,31 +169,80 @@ def _build_litellm_model(provider: ProviderRecord, preferred_model: str) -> str:
     "standardowych" (Anthropic/OpenAI/DeepSeek/Google), bo LiteLLM inaczej
     próbuje zgadywać dostawcę po nazwie modelu z własnego statycznego rejestru.
     """
-    model_name = preferred_model if preferred_model in provider.model_ids else (
-        provider.model_ids[0] if provider.model_ids else preferred_model
-    )
-    if provider.provider_type in ('ollama', 'bielik'):
-        return f"ollama/{model_name}"
-    if provider.provider_type in ('vllm', 'custom') and provider.base_url:
-        return f"openai/{model_name}"
-    prefix = _LITELLM_PREFIX.get(provider.provider_type)
+    model_name = _provider_model_name(provider, preferred_model)
+    prefix = _litellm_provider(provider)
     return f"{prefix}/{model_name}" if prefix else model_name
 
 
-async def handle_chat_completion(request: Request) -> dict[str, Any]:
+def _provider_call_kwargs(provider: ProviderRecord) -> dict[str, Any]:
+    """api_base / api_key / api_version dla LiteLLM.
+
+    Zasada kluczy: własny klucz organizacji (zaszyfrowany) może iść na własny
+    base_url; klucz platformy (env, biała lista) — nigdy na base_url providera.
+    Azure OpenAI z kluczem platformy używa wyłącznie endpointu platformy z env.
+    """
+    kwargs: dict[str, Any] = {}
+    if provider.base_url:
+        kwargs["api_base"] = provider.base_url
+
+    api_key = provider.resolve_api_key()
+    if api_key:
+        kwargs["api_key"] = api_key
+    # Domyślny klucz platformy tylko dla oficjalnego endpointu dostawcy — nigdy
+    # dla providera z własnym base_url (klucz trafiłby na dowolny serwer).
+    elif provider.base_url:
+        pass
+    elif provider.provider_type == "anthropic" and settings.anthropic_api_key:
+        kwargs["api_key"] = settings.anthropic_api_key
+    elif provider.provider_type == "deepseek" and settings.deepseek_api_key:
+        kwargs["api_key"] = settings.deepseek_api_key
+
+    if provider.provider_type == "azure":
+        kwargs["api_version"] = provider.api_version or settings.azure_api_version
+        if not provider.base_url and provider.api_key_env == AZURE_PLATFORM_KEY_ENV:
+            endpoint = os.environ.get(AZURE_PLATFORM_ENDPOINT_ENV)
+            if endpoint:
+                kwargs["api_base"] = endpoint
+    return kwargs
+
+
+def _supported_params(model_name: str, provider: Optional[str]) -> Optional[set[str]]:
+    try:
+        supported = litellm.get_supported_openai_params(model=model_name, custom_llm_provider=provider)
+        return set(supported) if supported else None
+    except Exception:
+        return None
+
+
+def _llm_error_status(exc: Exception) -> tuple[int, str]:
+    """(status HTTP, code) dla błędu wywołania modelu."""
+    if isinstance(exc, (litellm.exceptions.Timeout, asyncio.TimeoutError, TimeoutError)):
+        return 504, "timeout"
+    status = getattr(exc, "status_code", None)
+    if status in (400, 404, 422):
+        # Odrzucone przez dostawcę parametry żądania (np. schemat response_format).
+        return 400, "provider_invalid_request"
+    if status == 429:
+        return 429, "provider_rate_limited"
+    return 502, "provider_error"
+
+
+async def handle_chat_completion(request: Request) -> Any:
     """
     Główna ścieżka bramki — każde wywołanie agenta przechodzi tu.
 
     Kolejność sprawdzeń:
-    1. Weryfikacja agenta (rejestr)
-    2. Skan PII wejścia (Presidio)
+    1. Weryfikacja agenta (rejestr) i wybór modelu (pole "model" z allowed_models agenta)
+    2. Skan PII wejścia (Presidio) wg agents.pii_mode: mask | audit | block
     3. Ocena polityk (reguły) — blocked/oversight_required kończą tu, PRZED wyborem
        providera (decyzja polityki musi wygrywać z awarią routingu, nie odwrotnie)
     3.5. Klasyfikacja wrażliwości danych
     3.6. Wybór providera LLM — tylko dla zapytań "allowed"
-    4. Wywołanie modelu LLM (LiteLLM) lub kolejka nadzoru
-    5. Skan PII wyjścia
-    6. Zapis do dziennika audytowego (asynchroniczny)
+    4. Wywołanie modelu LLM (LiteLLM) lub kolejka nadzoru (HTTP 202)
+    5. Skan PII wyjścia (treść + argumenty tool_calls)
+    6. Zapis do dziennika audytowego (asynchroniczny, z atrybucją wywołania)
+
+    Błędy: GatewayError → format OpenAI {"error": {...}} (main.py).
     """
     call_id = str(uuid4())
     task_id = request.headers.get("X-Task-ID", str(uuid4()))
@@ -150,16 +257,28 @@ async def handle_chat_completion(request: Request) -> dict[str, Any]:
             agent_id = key_agent_id
         elif agent_id != key_agent_id:
             logger.warning("Klucz API agenta %s użyty dla X-Agent-ID %s — odrzucono", key_agent_id, agent_id)
-            raise HTTPException(status_code=403, detail=t("errors.apiKeyAgentMismatch", agent_id=agent_id))
+            raise GatewayError(403, t("errors.apiKeyAgentMismatch", agent_id=agent_id),
+                               code="api_key_agent_mismatch")
 
     if not agent_id:
-        raise HTTPException(status_code=400, detail=t("errors.missingAgentId"))
+        raise GatewayError(400, t("errors.missingAgentId"), code="missing_agent_id")
 
-    body = await request.json()
-    messages = body.get("messages", [])
+    try:
+        body = await request.json()
+    except Exception:
+        body = None
+    if not isinstance(body, dict):
+        raise GatewayError(400, t("errors.invalidJson"), code="invalid_json")
 
-    if not messages:
-        raise HTTPException(status_code=400, detail=t("errors.missingMessages"))
+    messages = body.get("messages")
+    if not messages or not isinstance(messages, list) or not all(isinstance(m, dict) for m in messages):
+        raise GatewayError(400, t("errors.missingMessages"), code="missing_messages", param="messages")
+
+    llm_params = extract_llm_params(body)
+    requested_model = body.get("model")
+    if requested_model is not None and not isinstance(requested_model, str):
+        raise GatewayError(400, t("errors.invalidParam", param="model"), code="invalid_value", param="model")
+    requested_model = (requested_model or "").strip()
 
     # ── 1. Weryfikacja agenta ──────────────────────────────────────────────────
     # Organizacja ustalona w AuthMiddleware (klucz API / JWT). Agent spoza
@@ -167,59 +286,109 @@ async def handle_chat_completion(request: Request) -> dict[str, Any]:
     tenant_id: str = request.state.tenant_id
     agent = await get_agent(tenant_id, agent_id)
 
+    # Metadane wspólne dla wszystkich wpisów audytu tego wywołania.
+    common_metadata: dict[str, Any] = {}
+    attribution = build_attribution(request.headers, body, request.state)
+    if attribution:
+        common_metadata["attribution"] = attribution
+    images = has_images(messages)
+    if images:
+        common_metadata["has_images"] = True
+
+    def audit(**fields: Any) -> None:
+        metadata = {**common_metadata, **(fields.pop("metadata", None) or {})}
+        fields.setdefault("pii_categories", [])
+        fields.setdefault("pii_count", 0)
+        fields.setdefault("input_hash", None)
+        fields.setdefault("model_used", None)
+        write_audit_fire_and_forget(AuditEntry(
+            tenant_id=tenant_id, task_id=task_id, call_id=call_id, metadata=metadata, **fields,
+        ))
+
     if agent is None:
         logger.warning("Nieznany agent: %s", agent_id)
-        write_audit_fire_and_forget(AuditEntry(
-            tenant_id=tenant_id,
+        audit(
             agent_id=agent_id,
             agent_name=t("audit.unknownAgentName"),
-            task_id=task_id,
-            call_id=call_id,
             event_type="unknown_agent",
             policy_result="blocked",
-            pii_categories=[],
-            pii_count=0,
-            input_hash=None,
-            model_used=None,
             **_block_reason("unknown_agent", agent_id=agent_id),
-        ))
-        raise HTTPException(
-            status_code=403,
-            detail=t("errors.agentNotRegistered", agent_id=agent_id),
         )
+        raise GatewayError(403, t("errors.agentNotRegistered", agent_id=agent_id), code="agent_not_registered")
 
     if agent.status != "active":
         logger.warning("Agent %s ma status: %s", agent.name, agent.status)
-        write_audit_fire_and_forget(AuditEntry(
-            tenant_id=tenant_id,
+        audit(
             agent_id=agent.id,
             agent_name=agent.name,
-            task_id=task_id,
-            call_id=call_id,
             event_type="agent_inactive",
             policy_result="blocked",
-            pii_categories=[],
-            pii_count=0,
-            input_hash=None,
             model_used=agent.model_id,
             **_block_reason("agent_inactive", status=agent.status),
-        ))
-        raise HTTPException(
-            status_code=403,
-            detail=t("errors.agentInactive", agent=agent.name, status=agent.status),
+        )
+        raise GatewayError(403, t("errors.agentInactive", agent=agent.name, status=agent.status),
+                           code="agent_inactive")
+
+    pii_mode = agent.pii_mode if agent.pii_mode in PII_MODES else "mask"
+    common_metadata["pii_mode"] = pii_mode
+
+    # ── 1.5. Wybór modelu: pole "model" z listy dozwolonych agenta ─────────────
+    # Brak pola (albo "default") = model agenta. Spoza listy → 400, bez cichej podmiany.
+    allowed_models = agent.effective_allowed_models()
+    if not requested_model or requested_model == "default":
+        model_id = agent.model_id
+    elif requested_model in allowed_models:
+        model_id = requested_model
+    else:
+        audit(
+            agent_id=agent.id,
+            agent_name=agent.name,
+            event_type="model_not_allowed",
+            policy_result="blocked",
+            model_used=requested_model[:100],
+            **_block_reason("model_not_allowed", model=requested_model[:100]),
+        )
+        raise GatewayError(
+            400,
+            t("errors.modelNotAllowed", model=requested_model[:100], agent=agent.name,
+              allowed=", ".join(allowed_models)),
+            code="model_not_found", param="model",
+            extra={"allowed_models": allowed_models},
         )
 
     # ── 2. Skan PII ────────────────────────────────────────────────────────────
-    pii_result: PIIScanResult = _pii_scanner.scan(messages)
+    pii_result: PIIScanResult = await _run_pii(_pii_scanner.scan, messages, mask=(pii_mode == "mask"))
     input_hash = _hash(str(messages))
 
     if pii_result.has_pii:
         logger.info(
-            "PII wykryte dla agenta %s: %s (%d encji)",
-            agent.name, pii_result.pii_categories, pii_result.pii_count,
+            "PII wykryte dla agenta %s: %s (%d encji, tryb %s)",
+            agent.name, pii_result.pii_categories, pii_result.pii_count, pii_mode,
         )
 
+    # mask: zamaskowane; audit/block: oryginalne (block i tak kończy tu przy PII).
     clean_messages = pii_result.redacted_messages
+    pii_fields = {
+        "pii_categories": pii_result.pii_categories,
+        "pii_count": pii_result.pii_count,
+        "input_hash": input_hash,
+    }
+
+    if pii_mode == "block" and pii_result.has_pii:
+        categories = ", ".join(pii_result.pii_categories)
+        audit(
+            agent_id=agent.id,
+            agent_name=agent.name,
+            event_type="blocked",
+            policy_result="blocked",
+            model_used=model_id,
+            **pii_fields,
+            **_block_reason("pii_blocked", categories=categories),
+        )
+        raise GatewayError(
+            403, t("errors.piiBlocked", categories=categories), code="pii_detected",
+            extra={"pii_categories": pii_result.pii_categories, "call_id": call_id},
+        )
 
     # ── 3. Ocena polityk ────────────────────────────────────────────────────────
     try:
@@ -227,7 +396,7 @@ async def handle_chat_completion(request: Request) -> dict[str, Any]:
     except Exception as exc:
         # Fail closed — bez reguł organizacji nie przepuszczamy wywołania.
         logger.error("Nie można załadować polityk organizacji %s: %s", tenant_id, exc)
-        raise HTTPException(status_code=503, detail=t("errors.policiesUnavailable")) from exc
+        raise GatewayError(503, t("errors.policiesUnavailable"), code="policies_unavailable") from exc
     decision: PolicyDecision = _policy_engine.evaluate(agent, clean_messages, pii_result)
 
     # ── 3.5. Klasyfikacja wrażliwości danych ────────────────────────────────────
@@ -248,139 +417,143 @@ async def handle_chat_completion(request: Request) -> dict[str, Any]:
     # potrzebują wybranego providera, więc provider_id w audycie zostaje puste — do
     # tego etapu bramka nawet nie próbowała szukać providera.
     if decision.result == "blocked":
-        write_audit_fire_and_forget(AuditEntry(
-            tenant_id=tenant_id,
+        audit(
             agent_id=agent.id,
             agent_name=agent.name,
-            task_id=task_id,
-            call_id=call_id,
             event_type="blocked",
             policy_result="blocked",
             policy_id=decision.policy_id,
-            pii_categories=pii_result.pii_categories,
-            pii_count=pii_result.pii_count,
-            input_hash=input_hash,
-            model_used=agent.model_id,
+            model_used=model_id,
+            **pii_fields,
             block_reason=decision.reason,
             block_reason_code=decision.reason_code,
             block_reason_params=decision.reason_params,
             data_sensitivity=sensitivity.level,
             provider_id=None,
-        ))
-        raise HTTPException(
-            status_code=403,
-            detail={
-                "error": "call_blocked",
-                "reason": decision.reason,
-                "policy_id": decision.policy_id,
-                "agent": agent.name,
-                "call_id": call_id,
-            },
+        )
+        legacy = {
+            "error": "call_blocked",
+            "reason": decision.reason,
+            "policy_id": decision.policy_id,
+            "agent": agent.name,
+            "call_id": call_id,
+        }
+        raise GatewayError(
+            403, decision.reason, code="call_blocked",
+            extra={"policy_id": decision.policy_id, "agent": agent.name, "call_id": call_id},
+            legacy_detail=legacy,
         )
 
     if decision.result == "oversight_required":
         oversight_id = await push_oversight_task(agent, clean_messages, task_id, input_hash)
 
-        write_audit_fire_and_forget(AuditEntry(
-            tenant_id=tenant_id,
+        audit(
             agent_id=agent.id,
             agent_name=agent.name,
-            task_id=task_id,
-            call_id=call_id,
             event_type="oversight_required",
             policy_result="oversight_required",
             policy_id=decision.policy_id,
-            pii_categories=pii_result.pii_categories,
-            pii_count=pii_result.pii_count,
-            input_hash=input_hash,
-            model_used=agent.model_id,
+            model_used=model_id,
+            **pii_fields,
             data_sensitivity=sensitivity.level,
             provider_id=None,
             metadata={"oversight_id": oversight_id},
-        ))
+        )
 
-        return {
-            "status": "awaiting_oversight",
-            "oversight_id": oversight_id,
-            "message": t("oversight.awaitingMessage", agent=agent.name),
-            "call_id": call_id,
-            "task_id": task_id,
-        }
+        # HTTP 202 — przyjęte, odpowiedź modelu dopiero po decyzji człowieka
+        # (status: GET /oversight/{oversight_id} w API panelu). Zob. docs/gateway-api.md.
+        return JSONResponse(
+            status_code=202,
+            content=oversight_pending_body(
+                oversight_id=oversight_id, call_id=call_id, task_id=task_id, model=model_id,
+                message=t("oversight.awaitingMessage", agent=agent.name),
+            ),
+            headers={"X-GovAI-Call-ID": call_id, "X-GovAI-Oversight-ID": oversight_id},
+        )
 
     # ── 3.6. Wybór providera (tylko dla zapytań "allowed") ──────────────────────
     selected_provider: Optional[ProviderRecord] = None
     if not settings.demo_mode:
-        selected_provider = await select_provider(tenant_id, agent.model_id, sensitivity.level)
+        selected_provider = await select_provider(tenant_id, model_id, sensitivity.level)
         if selected_provider is None:
             block = _block_reason(
-                "no_eligible_provider", model=agent.model_id, sensitivity=sensitivity.level,
+                "no_eligible_provider", model=model_id, sensitivity=sensitivity.level,
             )
             reason = block["block_reason"]
-            write_audit_fire_and_forget(AuditEntry(
-                tenant_id=tenant_id,
+            audit(
                 agent_id=agent.id,
                 agent_name=agent.name,
-                task_id=task_id,
-                call_id=call_id,
                 event_type="no_eligible_provider",
                 policy_result="error",
-                pii_categories=pii_result.pii_categories,
-                pii_count=pii_result.pii_count,
-                input_hash=input_hash,
-                model_used=agent.model_id,
+                model_used=model_id,
+                **pii_fields,
                 **block,
                 data_sensitivity=sensitivity.level,
-            ))
-            raise HTTPException(
-                status_code=503,
-                detail={
-                    "error": "no_eligible_provider",
-                    "sensitivity_level": sensitivity.level,
-                    "requested_model": agent.model_id,
-                    "message": reason,
-                },
+            )
+            legacy = {
+                "error": "no_eligible_provider",
+                "sensitivity_level": sensitivity.level,
+                "requested_model": model_id,
+                "message": reason,
+            }
+            raise GatewayError(
+                503, reason, code="no_eligible_provider",
+                extra={"sensitivity_level": sensitivity.level, "requested_model": model_id},
+                legacy_detail=legacy,
             )
         logger.info(
             "Wybrany provider: %s (max_sensitivity=%s, priority=%d)",
             selected_provider.name, selected_provider.max_data_sensitivity, selected_provider.priority,
         )
 
+    # Pole OpenAI "user" trafia do dostawcy tylko bez danych osobowych (inaczej
+    # stabilny pseudonim) — w trybie audit bez zmian, jak reszta żądania.
+    if "user" in llm_params and pii_mode != "audit":
+        user_pii = await _run_pii(_pii_scanner.scan_text, llm_params["user"])
+        if user_pii:
+            llm_params["user"] = pseudonymize_user(llm_params["user"])
+
+    temperature = body.get("temperature", app_settings.get_number("models.default_temperature", 0.7))
+    max_tokens = body.get("max_tokens") or body.get("max_completion_tokens") \
+        or app_settings.get_int("models.default_max_tokens", 1024)
+
     # ── 4. Wywołanie modelu LLM ─────────────────────────────────────────────────
     t0 = time.monotonic()
+    response_headers = {"X-GovAI-Call-ID": call_id}
 
     if settings.demo_mode:
         response_text = _demo_response(agent.id, clean_messages)
+        if wants_json(llm_params):
+            # Tryb demo nie generuje treści wg schematu — poprawny JSON, żeby
+            # klient z response_format mógł sparsować odpowiedź.
+            response_text = json.dumps({"demo_response": response_text}, ensure_ascii=False)
         latency_ms = 120
-        tokens_in  = sum(len(str(m.get("content", ""))) // 4 for m in clean_messages)
+        tokens_in  = sum(len(message_text(m)) // 4 for m in clean_messages)
         tokens_out = len(response_text) // 4
-        cost_eur   = _estimate_cost(agent.model_id, tokens_in, tokens_out)
+        cost_eur   = _estimate_cost(model_id, tokens_in, tokens_out)
         output_hash = _hash(response_text)
 
-        write_audit_fire_and_forget(AuditEntry(
-            tenant_id=tenant_id,
+        audit(
             agent_id=agent.id,
             agent_name=agent.name,
-            task_id=task_id,
-            call_id=call_id,
             event_type="call_completed",
             policy_result="allowed",
-            pii_categories=pii_result.pii_categories,
-            pii_count=pii_result.pii_count,
-            input_hash=input_hash,
+            **pii_fields,
             output_hash=output_hash,
-            model_used=agent.model_id,
+            model_used=model_id,
             latency_ms=latency_ms,
             tokens_in=tokens_in,
             tokens_out=tokens_out,
             cost_eur=cost_eur,
             data_sensitivity=sensitivity.level,
             metadata={"demo_mode": True},
-        ))
+        )
 
-        return {
+        return JSONResponse(content={
             "id": f"demo-{call_id}",
             "object": "chat.completion",
-            "model": f"{agent.model_id}-demo",
+            "created": int(time.time()),
+            "model": f"{model_id}-demo",
             "choices": [{
                 "index": 0,
                 "message": {"role": "assistant", "content": response_text},
@@ -391,61 +564,61 @@ async def handle_chat_completion(request: Request) -> dict[str, Any]:
                 "completion_tokens": tokens_out,
                 "total_tokens": tokens_in + tokens_out,
             },
-        }
+        }, headers=response_headers)
 
     # Zbuduj kwargs dla LiteLLM na podstawie wybranego providera
-    model_to_call = _build_litellm_model(selected_provider, agent.model_id)
-    extra_kwargs: dict = {}
+    model_to_call = _build_litellm_model(selected_provider, model_id)
+    extra_kwargs = _provider_call_kwargs(selected_provider)
 
-    if selected_provider.base_url:
-        extra_kwargs["api_base"] = selected_provider.base_url
-
-    api_key = selected_provider.resolve_api_key()
-    if api_key:
-        extra_kwargs["api_key"] = api_key
-    # Domyślny klucz platformy tylko dla oficjalnego endpointu dostawcy — nigdy
-    # dla providera z własnym base_url (klucz trafiłby na dowolny serwer).
-    elif selected_provider.base_url:
-        pass
-    elif selected_provider.provider_type == "anthropic" and settings.anthropic_api_key:
-        extra_kwargs["api_key"] = settings.anthropic_api_key
-    elif selected_provider.provider_type == "deepseek" and settings.deepseek_api_key:
-        extra_kwargs["api_key"] = settings.deepseek_api_key
+    # Parametry "miękkie" (seed, user, parallel_tool_calls), których dostawca nie
+    # obsługuje, pomijamy — LiteLLM odrzuciłby całe wywołanie. Pozostałe
+    # (response_format, tools, ...) idą zawsze; odrzucenie przez dostawcę → 400.
+    supported = _supported_params(
+        _provider_model_name(selected_provider, model_id), _litellm_provider(selected_provider),
+    )
+    if supported is not None:
+        for name in [p for p in llm_params if p in SOFT_PARAMS and p not in supported]:
+            logger.info("Parametr '%s' pominięty — nieobsługiwany przez %s", name, selected_provider.name)
+            llm_params.pop(name)
 
     try:
         response = await litellm.acompletion(
             model=model_to_call,
             messages=clean_messages,
-            temperature=body.get("temperature", app_settings.get_number("models.default_temperature", 0.7)),
-            max_tokens=body.get("max_tokens", app_settings.get_int("models.default_max_tokens", 1024)),
+            temperature=temperature,
+            max_tokens=max_tokens,
+            timeout=settings.llm_timeout_seconds,
+            **llm_params,
             **extra_kwargs,
         )
     except Exception as exc:
+        status, code = _llm_error_status(exc)
         logger.exception("Błąd wywołania LLM dla agenta %s (provider: %s)", agent.name, selected_provider.name)
-        write_audit_fire_and_forget(AuditEntry(
-            tenant_id=tenant_id,
+        audit(
             agent_id=agent.id,
             agent_name=agent.name,
-            task_id=task_id,
-            call_id=call_id,
             event_type="llm_error",
             policy_result="error",
-            pii_categories=pii_result.pii_categories,
-            pii_count=pii_result.pii_count,
-            input_hash=input_hash,
-            model_used=model_to_call,
+            **pii_fields,
+            model_used=model_to_call[:100],
             **_block_reason("llm_error", provider=selected_provider.name, error=str(exc)),
             data_sensitivity=sensitivity.level,
             provider_id=selected_provider.id,
-        ))
-        raise HTTPException(status_code=502, detail=t("errors.llmError", error=exc)) from exc
+            metadata={"http_status": status},
+        )
+        if status == 504:
+            message = t("errors.llmTimeout", seconds=int(settings.llm_timeout_seconds))
+        else:
+            message = t("errors.llmError", error=exc)
+        raise GatewayError(status, message, code=code, extra={"call_id": call_id}) from exc
 
     latency_ms = int((time.monotonic() - t0) * 1000)
 
-    # ── 5. Skan PII w odpowiedzi ────────────────────────────────────────────────
-    response_text = response.choices[0].message.content or ""
-    output_pii = _pii_scanner.scan_text(response_text)
-    output_hash = _hash(response_text)
+    # ── 5. Skan PII w odpowiedzi (treść może być None przy tool_calls) ──────────
+    choices = getattr(response, "choices", None) or []
+    texts = response_texts(choices[0].message if choices else None)
+    output_pii = await _run_pii(_pii_scanner.scan_texts, texts)
+    output_hash = _hash("\n".join(texts))
 
     if output_pii:
         logger.warning(
@@ -456,22 +629,17 @@ async def handle_chat_completion(request: Request) -> dict[str, Any]:
     usage = getattr(response, "usage", None)
     tokens_in  = getattr(usage, "prompt_tokens", None)
     tokens_out = getattr(usage, "completion_tokens", None)
-    cost_eur   = _estimate_cost(agent.model_id, tokens_in or 0, tokens_out or 0)
+    cost_eur   = _estimate_cost(model_id, tokens_in or 0, tokens_out or 0)
 
     # ── 6. Dziennik audytowy ────────────────────────────────────────────────────
-    write_audit_fire_and_forget(AuditEntry(
-        tenant_id=tenant_id,
+    audit(
         agent_id=agent.id,
         agent_name=agent.name,
-        task_id=task_id,
-        call_id=call_id,
         event_type="call_completed",
         policy_result="allowed",
-        pii_categories=pii_result.pii_categories,
-        pii_count=pii_result.pii_count,
-        input_hash=input_hash,
+        **pii_fields,
         output_hash=output_hash,
-        model_used=agent.model_id,
+        model_used=model_id,
         latency_ms=latency_ms,
         tokens_in=tokens_in,
         tokens_out=tokens_out,
@@ -479,6 +647,6 @@ async def handle_chat_completion(request: Request) -> dict[str, Any]:
         data_sensitivity=sensitivity.level,
         provider_id=selected_provider.id,
         metadata={"output_pii": output_pii},
-    ))
+    )
 
-    return response.model_dump()
+    return JSONResponse(content=jsonable_encoder(response.model_dump()), headers=response_headers)

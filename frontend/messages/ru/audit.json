@@ -5,16 +5,29 @@
     "errorDetails": "Сведения об ошибке",
     "fields": {
       "agent": "Агент",
+      "apiKeyId": "Ключ API",
       "callId": "Call ID",
+      "client": "Клиентское приложение",
       "cost": "Стоимость",
+      "endUser": "Конечный пользователь",
       "eventType": "Тип события",
+      "feature": "Функция приложения",
+      "hasImages": "Изображения в запросе",
       "inputHash": "Хеш входных данных",
       "latency": "Задержка",
+      "openaiUser": "Поле user",
       "piiCategories": "Категории ПДн",
+      "piiMode": "Режим PII",
       "result": "Результат",
       "taskId": "Task ID"
     },
-    "title": "Сведения о вызове"
+    "piiModes": {
+      "audit": "только аудит",
+      "block": "блокировка",
+      "mask": "маскирование"
+    },
+    "title": "Сведения о вызове",
+    "yes": "да"
   },
   "filters": {
     "days": {

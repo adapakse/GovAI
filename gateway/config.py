@@ -17,6 +17,17 @@ class Settings(BaseSettings):
     # Minimalna liczba sekund przeglądu — poniżej: alert o pozornym nadzorze
     min_review_seconds: int = 10
 
+    # Limit czasu wywołania modelu LLM (sekundy) — po nim 504 (OpenAI-style, code "timeout").
+    llm_timeout_seconds: float = 120.0
+
+    # Domyślne api-version Azure OpenAI (provider_type 'azure' bez providers.api_version).
+    azure_api_version: str = "2024-10-21"
+
+    # Wątki analizy PII (Presidio/spaCy, CPU) poza pętlą zdarzeń. 1 = analizy
+    # szeregowane w jednym wątku (bezpieczne wobec współbieżności spaCy; pętla
+    # asyncio pozostaje wolna dla innych żądań i health checków).
+    pii_scan_threads: int = 1
+
     # Tryb demo — zwraca gotowe odpowiedzi zamiast wywoływać Anthropic API
     demo_mode: bool = False
 

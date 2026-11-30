@@ -7,13 +7,21 @@
     "invalidApiKey": "API-Schlüssel ungültig oder abgelaufen",
     "invalidToken": "Token ungültig oder abgelaufen",
     "missing": "Keine Autorisierung",
-    "missingDetail": "Header Authorization: Bearer <token> oder X-API-Key: <key> erforderlich",
+    "missingDetail": "Header Authorization: Bearer <gai_…-Schlüssel oder Token> oder X-API-Key: <Schlüssel> erforderlich",
     "passwordChangeRequired": "Passwortänderung erforderlich — legen Sie im GovAI-Panel ein neues Passwort fest, bevor Sie das Gateway nutzen.",
     "tenantInactive": "Die Organisation ist gesperrt oder gelöscht — Zugriff blockiert.",
     "userInactive": "Das Benutzerkonto ist gesperrt oder existiert nicht."
   },
+  "internal": "Interner Fehler des GovAI-Gateways.",
+  "invalidJson": "Der Anfragetext muss ein JSON-Objekt sein.",
+  "invalidParam": "Ungültiger Wert des Parameters '{param}'.",
   "llmError": "Fehler des Sprachmodells: {error}",
+  "llmTimeout": "Das Sprachmodell hat nicht innerhalb von {seconds} s geantwortet.",
   "missingAgentId": "Header X-Agent-ID fehlt",
   "missingMessages": "Keine Nachrichten in der Anfrage",
-  "policiesUnavailable": "Die Richtlinien der Organisation sind vorübergehend nicht verfügbar — bitte später erneut versuchen."
+  "modelNotAllowed": "Modell '{model}' ist für den Agenten '{agent}' nicht zulässig. Zulässige Modelle: {allowed}.",
+  "piiBlocked": "Die Anfrage enthält personenbezogene Daten ({categories}) — der PII-Modus des Agenten ist „block“, Aufruf abgelehnt.",
+  "policiesUnavailable": "Die Richtlinien der Organisation sind vorübergehend nicht verfügbar — bitte später erneut versuchen.",
+  "streamNotSupported": "Streaming (stream=true) wird vom GovAI-Gateway nicht unterstützt — senden Sie die Anfrage ohne stream.",
+  "unsupportedN": "Das GovAI-Gateway unterstützt nur n=1."
 }

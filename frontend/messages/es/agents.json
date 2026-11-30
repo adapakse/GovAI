@@ -135,6 +135,11 @@
       "public_task": "Misión de interés público (art. 6, apartado 1, letra e)",
       "vital_interests": "Protección de intereses vitales (letra d)"
     },
+    "piiMode": {
+      "audit": "Solo auditoría",
+      "block": "Bloquear",
+      "mask": "Enmascarar"
+    },
     "requirementStatus": {
       "na": "No aplicable",
       "no": "Carencia",
@@ -161,6 +166,8 @@
     "automatic": "automático",
     "declarationsIntro": "Evaluación de cada requisito por la persona responsable — visible en los informes PDF y en la evaluación de la conformidad. La lista procede del catálogo de requisitos del EU AI Act (Políticas → Requisitos del EU AI Act) para el nivel de riesgo «{risk}».",
     "fields": {
+      "allowedModels": "Modelos permitidos (uno por línea)",
+      "allowedModelsHint": "La aplicación elige el modelo con el campo «model» de la solicitud. Sin el campo — {model} (siempre permitido). Modelo fuera de la lista → error 400.",
       "complianceOfficer": "Responsable de cumplimiento",
       "costAlertThreshold": "Umbral de alerta presupuestaria (EUR)",
       "costAlertThresholdPlaceholder": "p. ej., 160 = alerta al 80 %",
@@ -182,6 +189,12 @@
       "monthlyBudget": "Presupuesto mensual (EUR)",
       "nextReviewDate": "Próxima revisión prevista",
       "outputModalities": "Modalidades de salida (lista)",
+      "piiMode": "Tratamiento de datos personales (PII)",
+      "piiModeHint": {
+        "audit": "El contenido llega al modelo sin cambios; las categorías detectadas se registran en el registro de auditoría.",
+        "block": "Una solicitud con datos personales se rechaza (error 403) y no llega al modelo.",
+        "mask": "Los datos personales se enmascaran antes de enviarse al modelo (predeterminado)."
+      },
       "processesPersonalData": "El sistema trata datos personales",
       "selectPlaceholder": "— seleccione —",
       "technicalContact": "Contacto técnico",
@@ -198,6 +211,7 @@
     "sections": {
       "contactsBudget": "Contactos y presupuesto",
       "declarations": "Declaraciones de conformidad con el EU AI Act",
+      "gateway": "Pasarela — integración de aplicaciones",
       "personalData": "Datos personales y RGPD",
       "technical": "Datos técnicos",
       "versionReviews": "Versión y revisiones"

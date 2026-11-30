@@ -1,0 +1,216 @@
+# GovAI — integracja aplikacji z bramką (API zgodne z OpenAI)
+
+Bramka GovAI udostępnia endpoint zgodny z **OpenAI Chat Completions**. Aplikacja, która
+dziś woła OpenAI / Azure OpenAI / DeepSeek / Anthropic (przez SDK OpenAI albo LiteLLM),
+przełącza się na GovAI zmianą `baseURL` i klucza — reszta kodu zostaje bez zmian.
+Każde wywołanie przechodzi przez: rejestr agenta → wybór modelu → skan PII → polityki →
+klasyfikację wrażliwości → wybór providera → model → skan PII odpowiedzi → dziennik audytowy.
+
+| | |
+|---|---|
+| Base URL (PROD) | `https://app.govai.pl/gateway/v1` |
+| Endpoint | `POST /chat/completions` |
+| Lokalnie | `https://localhost:8443/gateway/v1` (certyfikat Caddy niezaufany) |
+
+## 1. Przygotowanie w panelu
+
+1. **Agent** (Rejestr agentów) — jeden agent na aplikację / funkcję o wspólnym profilu ryzyka.
+   W zakładce *Rejestr → Bramka* (partner / administrator IT):
+   - **Dozwolone modele** — lista modeli, które aplikacja może wybrać polem `model`.
+     `model_id` agenta jest zawsze dozwolony.
+   - **Obsługa PII** — `mask` / `audit` / `block` (sekcja 5).
+2. **Provider** (Providerzy) z tymi modelami na liście `model_ids` i odpowiednim poziomem
+   wrażliwości danych. Dla Azure OpenAI — patrz sekcja 7.
+3. **Klucz API** (Klucze API) przypisany do agenta. Klucz (`gai_…`) jest pokazywany raz.
+   Klucz przypisany do agenta działa wyłącznie za tego agenta — nagłówek `X-Agent-ID`
+   jest wtedy zbędny.
+
+## 2. Uwierzytelnienie
+
+Dowolny z wariantów:
+
+- `Authorization: Bearer gai_…` — tak klucz wysyłają SDK OpenAI (`apiKey`),
+- `X-API-Key: gai_…` — dotychczasowy nagłówek (bez zmian),
+- `Authorization: Bearer <JWT panelu>` — wywołania w imieniu zalogowanego użytkownika
+  (wtedy `X-Agent-ID` jest wymagany).
+
+Bearer, który nie jest JWT ani kluczem `gai_…` (np. `api_key="govai"` w starszych
+przykładach LangChain), jest pomijany, jeśli w żądaniu jest `X-API-Key`.
+
+## 3. Przykład — Node.js (oficjalny SDK `openai`)
+
+```js
+import OpenAI from 'openai';
+
+const govai = new OpenAI({
+  baseURL: 'https://app.govai.pl/gateway/v1',
+  apiKey: process.env.GOVAI_API_KEY,              // gai_… → Authorization: Bearer
+  timeout: 130_000,                                // > LLM_TIMEOUT_SECONDS bramki (120 s)
+  maxRetries: 1,
+  defaultHeaders: {
+    'X-GovAI-Client': 'crm-backend/2.3',           // atrybucja w audycie (opcjonalnie)
+  },
+});
+
+const res = await govai.chat.completions.create(
+  {
+    model: 'gpt-4o-mini',                          // z listy dozwolonych modeli agenta
+    messages: [{ role: 'user', content: 'Oceń lead: …' }],
+    response_format: {
+      type: 'json_schema',
+      json_schema: {
+        name: 'lead_score', strict: true,
+        schema: {
+          type: 'object',
+          properties: { score: { type: 'integer' }, reason: { type: 'string' } },
+          required: ['score', 'reason'], additionalProperties: false,
+        },
+      },
+    },
+    user: 'crm-user-1842',                         // nieprzejrzysty identyfikator, nie e-mail
+  },
+  { headers: { 'X-GovAI-Feature': 'lead-scoring', 'X-GovAI-End-User': 'user-1842' } },
+);
+
+if (res.choices[0].finish_reason === 'oversight_pending') {
+  // HTTP 202 — sekcja 8
+} else {
+  const lead = JSON.parse(res.choices[0].message.content);
+}
+```
+
+NestJS (BFF): ten sam klient jako provider modułu (`useFactory: () => new OpenAI({...})`),
+klucz z konfiguracji/Key Vault — nigdy w repozytorium.
+
+LiteLLM (Python/proxy): `model="openai/gpt-4o-mini"`, `api_base="https://app.govai.pl/gateway/v1"`,
+`api_key="gai_…"`.
+
+## 4. Pola żądania
+
+| Pole | Obsługa |
+|---|---|
+| `messages` | wymagane; `content` jako tekst, `null` (asystent z `tool_calls`) albo lista części `[{type:"text"}, {type:"image_url"}]` |
+| `model` | z listy dozwolonych modeli agenta; brak (lub `"default"`) = `model_id` agenta; inny → **400** `model_not_found` |
+| `response_format` | `text`, `json_object`, `json_schema` (także `strict`) — przekazywane do modelu |
+| `tools`, `tool_choice`, `parallel_tool_calls` | przekazywane; `tool_calls` w odpowiedzi bez zmian |
+| `temperature`, `max_tokens` / `max_completion_tokens`, `top_p`, `stop`, `seed` | przekazywane |
+| `user` | zapisywany w audycie; do dostawcy trafia tylko bez danych osobowych (inaczej pseudonim `govai-…`) i tylko gdy dostawca go obsługuje |
+| `n` | tylko `1` (inna wartość → 400) |
+| `stream` | **nieobsługiwane** — `stream: true` → 400 `stream_not_supported` |
+
+`seed`, `user` i `parallel_tool_calls` są pomijane, gdy dostawca ich nie obsługuje.
+Pozostałe parametry odrzucone przez dostawcę (np. schemat nieobsługiwany przez model) → **400**
+`provider_invalid_request` z komunikatem dostawcy.
+
+Obrazy (`image_url`) trafiają do modelu bez zmian — nie są skanowane (PII w obrazach nie
+jest wykrywane); wpis audytu ma wtedy `metadata.has_images = true`.
+
+## 5. Dane osobowe — `pii_mode` agenta
+
+Skanowane są: tekst wiadomości, części tekstowe listy `content` i argumenty `tool_calls`.
+
+| Tryb | Zachowanie |
+|---|---|
+| `mask` (domyślny) | PII zastępowane znacznikami (`[PL_PESEL]`, `[EMAIL_ADDRESS]` …) przed wysłaniem do modelu |
+| `audit` | treść idzie do modelu bez zmian; wykryte kategorie zapisywane w audycie |
+| `block` | żądanie z PII odrzucane: **403** `pii_detected` (`error.pii_categories`), nic nie trafia do modelu |
+
+Polityki organizacji (słowa kluczowe, nadzór człowieka) działają w każdym trybie.
+Odpowiedź modelu (treść i argumenty `tool_calls`) jest skanowana — kategorie trafiają do
+`metadata.output_pii` audytu (odpowiedź nie jest modyfikowana).
+
+## 6. Atrybucja wywołań
+
+Nagłówki opcjonalne, zapisywane w `audit_log.metadata.attribution` (razem z `api_key_id`
+klucza i polem `user`) i widoczne w szczegółach wpisu dziennika audytowego:
+
+| Nagłówek | Przykład |
+|---|---|
+| `X-GovAI-Feature` | `lead-scoring`, `email-draft` |
+| `X-GovAI-End-User` | identyfikator użytkownika aplikacji (najlepiej nieprzejrzysty) |
+| `X-GovAI-Client` | `crm-backend/2.3` |
+| `X-Task-ID` | korelacja wielu wywołań jednego zadania |
+
+Wartości są przycinane do 128 znaków; zostają litery, cyfry i `_ . - : @ / + = #` oraz spacja.
+Odpowiedź ma nagłówek `X-GovAI-Call-ID` (identyfikator wpisu audytu).
+
+## 7. Azure OpenAI jako provider
+
+Typ providera `azure`:
+- **Modele** (`model_ids`) = nazwy wdrożeń (deployment) w zasobie Azure — tych nazw
+  używają agenci i pole `model`.
+- **Wersja API** (`api_version`, np. `2024-10-21`) — puste = domyślna bramki
+  (`AZURE_API_VERSION`, domyślnie `2024-10-21`).
+- **Klucz**: własny klucz organizacji (szyfrowany, nigdy nie wraca z API) + **URL zasobu**
+  (`https://<zasób>.openai.azure.com`), albo klucz platformy `AZURE_OPENAI_API_KEY`
+  **bez** URL — wtedy bramka używa endpointu platformy `AZURE_OPENAI_ENDPOINT`.
+  Klucz platformy nigdy nie jest wysyłany na URL wpisany w providerze.
+
+## 8. Nadzór człowieka — HTTP 202
+
+Agent z wymaganym nadzorem nie dostaje odpowiedzi modelu od razu:
+
+```http
+HTTP/1.1 202 Accepted
+X-GovAI-Oversight-ID: 5f0c…
+```
+```json
+{
+  "id": "govai-oversight-5f0c…",
+  "object": "chat.completion",
+  "model": "gpt-4o-mini",
+  "choices": [{"index": 0, "message": {"role": "assistant", "content": null},
+               "finish_reason": "oversight_pending"}],
+  "usage": {"prompt_tokens": 0, "completion_tokens": 0, "total_tokens": 0},
+  "status": "awaiting_oversight",
+  "oversight_id": "5f0c…",
+  "message": "…",
+  "call_id": "…",
+  "task_id": "…"
+}
+```
+
+SDK OpenAI traktują 202 jako sukces — **sprawdzaj `finish_reason === "oversight_pending"`**
+(albo `status`) przed użyciem treści. Status decyzji: `GET /api/oversight/{oversight_id}`
+(JWT panelu; `govai_sdk.GovAIClient.wait_for_oversight`).
+
+## 9. Błędy
+
+Format OpenAI (SDK zamieniają go na wyjątki z `status`, `code`, `type`):
+
+```json
+{"error": {"message": "…", "type": "invalid_request_error", "param": "model", "code": "model_not_found"},
+ "detail": "…"}
+```
+
+Pole `detail` to dotychczasowa treść błędu (zgodność wsteczna). Komunikaty w języku
+z `Accept-Language` (11 języków), inaczej w domyślnym języku organizacji.
+
+| HTTP | `code` | Kiedy |
+|---|---|---|
+| 400 | `invalid_json`, `missing_messages`, `invalid_value`, `unsupported_value`, `stream_not_supported` | nieprawidłowe żądanie |
+| 400 | `model_not_found` | model spoza listy agenta (`error.allowed_models`) |
+| 400 | `provider_invalid_request` | dostawca odrzucił parametry |
+| 401 | `missing_auth`, `invalid_api_key`, `invalid_token` | uwierzytelnienie |
+| 403 | `api_key_agent_mismatch`, `agent_not_registered`, `agent_inactive`, `tenant_inactive` | dostęp |
+| 403 | `call_blocked` | polityka organizacji (`error.policy_id`, `error.call_id`) |
+| 403 | `pii_detected` | `pii_mode = block` |
+| 429 | `provider_rate_limited` | limit dostawcy |
+| 502 | `provider_error` | błąd dostawcy |
+| 503 | `no_eligible_provider`, `policies_unavailable` | brak providera dla modelu / wrażliwości danych |
+| 504 | `timeout` | model nie odpowiedział w `LLM_TIMEOUT_SECONDS` (domyślnie 120 s) |
+
+Ponawiaj tylko 429/502/503/504 (z backoffem); 4xx wymagają zmiany żądania lub konfiguracji.
+
+## 10. Konfiguracja bramki (zmienne środowiskowe)
+
+| Zmienna | Domyślnie | Opis |
+|---|---|---|
+| `LLM_TIMEOUT_SECONDS` | `120` | limit czasu wywołania modelu |
+| `AZURE_API_VERSION` | `2024-10-21` | api-version dla providerów `azure` bez własnej |
+| `AZURE_OPENAI_API_KEY`, `AZURE_OPENAI_ENDPOINT` | — | klucz i endpoint Azure OpenAI platformy |
+| `PII_SCAN_THREADS` | `1` | wątki analizy PII poza pętlą zdarzeń |
+
+Analiza PII (Presidio/spaCy, CPU) działa w osobnej puli wątków — długi skan nie blokuje
+innych żądań ani `/health`. Bramka działa w jednym procesie uvicorn (więcej workerów
+powielałoby modele spaCy w pamięci i zadania tła); skalowanie — repliki kontenera.

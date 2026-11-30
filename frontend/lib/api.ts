@@ -97,6 +97,9 @@ export interface Agent {
   model_id: string;
   monthly_budget_eur: number;
   allowed_data_cats: string[];
+  // Bramka: modele do wyboru polem "model" (model_id zawsze dozwolony) i obsługa PII
+  allowed_models?: string[];
+  pii_mode?: PiiMode;
   created_at: string;
   updated_at: string;
   // v3 registry fields
@@ -133,6 +136,19 @@ export interface OversightTask {
   created_at: string;
 }
 
+export type PiiMode = 'mask' | 'audit' | 'block';
+
+// Atrybucja wywołania bramki (audit_log.metadata.attribution)
+export interface AuditAttribution {
+  feature?: string;
+  end_user?: string;
+  client?: string;
+  user?: string;
+  api_key_id?: string;
+  auth_via?: string;
+  user_id?: string;
+}
+
 export interface AuditEntry {
   time: string;
   id: string;
@@ -148,6 +164,9 @@ export interface AuditEntry {
   cost_eur: number | null;
   block_reason: string | null;
   input_hash: string | null;
+  attribution?: AuditAttribution;
+  has_images?: boolean;
+  pii_mode?: PiiMode;
 }
 
 export interface DashboardSummary {
@@ -194,7 +213,7 @@ export interface AiActRequirement {
 }
 
 export type DataSensitivityLevel = 'public' | 'internal' | 'confidential' | 'privileged';
-export type ProviderType = 'openai' | 'anthropic' | 'deepseek' | 'google' | 'bielik' | 'ollama' | 'vllm' | 'custom';
+export type ProviderType = 'openai' | 'anthropic' | 'deepseek' | 'google' | 'bielik' | 'ollama' | 'vllm' | 'custom' | 'azure';
 
 export interface Provider {
   id: string;
@@ -203,6 +222,8 @@ export interface Provider {
   model_ids: string[];
   base_url: string | null;
   api_key_env: string | null;
+  // Azure OpenAI: api-version (null = domyślna bramki)
+  api_version?: string | null;
   max_data_sensitivity: DataSensitivityLevel;
   active: boolean;
   priority: number;

@@ -10,6 +10,7 @@ from presidio_anonymizer.entities import OperatorConfig
 
 import app_settings
 from config import settings
+from message_content import iter_text_segments, replace_segment
 from models import PIIScanResult
 
 logger = logging.getLogger(__name__)
@@ -110,66 +111,62 @@ class PIIScanner:
         self._anonymizer = AnonymizerEngine()
         logger.info("PIIScanner zainicjalizowany (pl + en)")
 
-    def scan(self, messages: list[dict], lang: str = "pl") -> PIIScanResult:
-        """Skanuje wiadomości i zwraca wynik z oczyszczonymi wiadomościami."""
-        all_texts = [m.get("content", "") for m in messages if isinstance(m.get("content"), str)]
-        combined = " ".join(all_texts)
-
-        if not combined.strip():
-            return PIIScanResult(has_pii=False, redacted_messages=messages)
-
-        findings = self._analyzer.analyze(
-            text=combined,
-            language=lang,
-            entities=self.SUPPORTED_ENTITIES,
-            score_threshold=app_settings.get_number("security.pii_confidence_threshold", settings.pii_confidence_threshold),
-        )
-
-        if not findings:
-            return PIIScanResult(has_pii=False, redacted_messages=messages)
-
-        categories = list({f.entity_type for f in findings})
-
-        # Anonimizacja każdej wiadomości z osobna
-        redacted_messages = []
-        for msg in messages:
-            content = msg.get("content", "")
-            if not isinstance(content, str) or not content.strip():
-                redacted_messages.append(msg)
-                continue
-
-            msg_findings = self._analyzer.analyze(
-                text=content,
-                language=lang,
-                entities=self.SUPPORTED_ENTITIES,
-                score_threshold=app_settings.get_number("security.pii_confidence_threshold", settings.pii_confidence_threshold),
-            )
-            if msg_findings:
-                anonymized = self._anonymizer.anonymize(
-                    text=content,
-                    analyzer_results=msg_findings,
-                    operators={
-                        entity: OperatorConfig("replace", {"new_value": f"[{entity}]"})
-                        for entity in self.SUPPORTED_ENTITIES
-                    },
-                )
-                redacted_messages.append({**msg, "content": anonymized.text})
-            else:
-                redacted_messages.append(msg)
-
-        return PIIScanResult(
-            has_pii=True,
-            pii_categories=categories,
-            pii_count=len(findings),
-            redacted_messages=redacted_messages,
-        )
-
-    def scan_text(self, text: str, lang: str = "pl") -> list[str]:
-        """Skanuje pojedynczy tekst — zwraca listę wykrytych kategorii."""
-        findings = self._analyzer.analyze(
+    def _analyze(self, text: str, lang: str) -> list[RecognizerResult]:
+        return self._analyzer.analyze(
             text=text,
             language=lang,
             entities=self.SUPPORTED_ENTITIES,
             score_threshold=app_settings.get_number("security.pii_confidence_threshold", settings.pii_confidence_threshold),
         )
-        return list({f.entity_type for f in findings})
+
+    def scan(self, messages: list[dict], lang: str = "pl", mask: bool = True) -> PIIScanResult:
+        """Skanuje wiadomości (tekst, części tekstowe listy content, argumenty
+        tool_calls — bez obrazów). mask=True: redacted_messages z zamaskowanym PII;
+        mask=False (pii_mode audit/block): tylko wykrycie, wiadomości bez zmian."""
+        categories: set[str] = set()
+        count = 0
+        redacted_messages: list[dict] = []
+
+        for msg in messages:
+            new_msg = msg
+            for path, text in iter_text_segments(msg):
+                if not text.strip():
+                    continue
+                findings = self._analyze(text, lang)
+                if not findings:
+                    continue
+                categories.update(f.entity_type for f in findings)
+                count += len(findings)
+                if mask:
+                    anonymized = self._anonymizer.anonymize(
+                        text=text,
+                        analyzer_results=findings,
+                        operators={
+                            entity: OperatorConfig("replace", {"new_value": f"[{entity}]"})
+                            for entity in self.SUPPORTED_ENTITIES
+                        },
+                    )
+                    new_msg = replace_segment(new_msg, path, anonymized.text)
+            redacted_messages.append(new_msg)
+
+        if not count:
+            return PIIScanResult(has_pii=False, redacted_messages=messages)
+        return PIIScanResult(
+            has_pii=True,
+            pii_categories=sorted(categories),
+            pii_count=count,
+            redacted_messages=redacted_messages if mask else messages,
+        )
+
+    def scan_text(self, text: Optional[str], lang: str = "pl") -> list[str]:
+        """Skanuje pojedynczy tekst — zwraca listę wykrytych kategorii (None/pusty → [])."""
+        if not text or not text.strip():
+            return []
+        return sorted({f.entity_type for f in self._analyze(text, lang)})
+
+    def scan_texts(self, texts: list[str], lang: str = "pl") -> list[str]:
+        """Kategorie PII w kilku tekstach (np. content + argumenty tool_calls odpowiedzi)."""
+        categories: set[str] = set()
+        for text in texts:
+            categories.update(self.scan_text(text, lang))
+        return sorted(categories)

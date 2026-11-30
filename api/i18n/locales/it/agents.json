@@ -6,6 +6,9 @@
     "summary_major_gaps": "{count} lacune rilevanti da colmare"
   },
   "errors": {
+    "gateway_settings_forbidden": "Solo un partner o un amministratore IT può modificare la modalità PII e i modelli consentiti dell’agente.",
+    "invalid_allowed_models": "Elenco di modelli non valido: al massimo {max} nomi, ciascuno fino a 100 caratteri.",
+    "invalid_pii_mode": "Modalità PII non valida. Consentite: {allowed}",
     "invalid_status": "Stato non valido. Valori consentiti: {allowed}",
     "name_empty": "Il nome dell'agente non può essere vuoto",
     "not_found": "L'agente '{agent_id}' non esiste"

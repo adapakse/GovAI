@@ -7,13 +7,21 @@
     "invalidApiKey": "Chiave API non valida o scaduta",
     "invalidToken": "Token non valido o scaduto",
     "missing": "Autorizzazione mancante",
-    "missingDetail": "È richiesta l'intestazione Authorization: Bearer <token> oppure X-API-Key: <key>",
+    "missingDetail": "Intestazione Authorization: Bearer <chiave gai_… o token> oppure X-API-Key: <chiave> obbligatoria",
     "passwordChangeRequired": "È richiesta la modifica della password — imposta una nuova password nel pannello GovAI prima di usare il gateway.",
     "tenantInactive": "L'organizzazione è sospesa o eliminata — accesso bloccato.",
     "userInactive": "L'account utente è bloccato o non esiste."
   },
+  "internal": "Errore interno del gateway GovAI.",
+  "invalidJson": "Il corpo della richiesta deve essere un oggetto JSON.",
+  "invalidParam": "Valore non valido del parametro '{param}'.",
   "llmError": "Errore del modello linguistico: {error}",
+  "llmTimeout": "Il modello linguistico non ha risposto entro {seconds} s.",
   "missingAgentId": "Intestazione X-Agent-ID mancante",
   "missingMessages": "Nessun messaggio nella richiesta",
-  "policiesUnavailable": "Le policy dell'organizzazione sono temporaneamente non disponibili — riprova più tardi."
+  "modelNotAllowed": "Il modello '{model}' non è consentito per l’agente '{agent}'. Modelli consentiti: {allowed}.",
+  "piiBlocked": "La richiesta contiene dati personali ({categories}) — la modalità PII dell’agente è «block», chiamata rifiutata.",
+  "policiesUnavailable": "Le policy dell'organizzazione sono temporaneamente non disponibili — riprova più tardi.",
+  "streamNotSupported": "Lo streaming (stream=true) non è supportato dal gateway GovAI — invia la richiesta senza stream.",
+  "unsupportedN": "Il gateway GovAI supporta solo n=1."
 }

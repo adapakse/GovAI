@@ -135,6 +135,11 @@
       "public_task": "Naloga v javnem interesu (člen 6(1)(e))",
       "vital_interests": "Zaščita življenjskih interesov (točka (d))"
     },
+    "piiMode": {
+      "audit": "Samo revizija",
+      "block": "Blokiraj",
+      "mask": "Zakrij"
+    },
     "requirementStatus": {
       "na": "Se ne uporablja",
       "no": "Vrzel",
@@ -161,6 +166,8 @@
     "automatic": "samodejno",
     "declarationsIntro": "Ocena vsake zahteve s strani odgovorne osebe — vidna v poročilih PDF in oceni skladnosti. Seznam izhaja iz kataloga zahtev EU AI Act (Pravilniki → Zahteve EU AI Act) za stopnjo tveganja »{risk}«.",
     "fields": {
+      "allowedModels": "Dovoljeni modeli (eden na vrstico)",
+      "allowedModelsHint": "Aplikacija izbere model s poljem »model« v zahtevi. Brez polja — {model} (vedno dovoljen). Model zunaj seznama → napaka 400.",
       "complianceOfficer": "Pooblaščenec za skladnost",
       "costAlertThreshold": "Prag opozorila o proračunu (EUR)",
       "costAlertThresholdPlaceholder": "npr. 160 = opozorilo pri 80 %",
@@ -182,6 +189,12 @@
       "monthlyBudget": "Mesečni proračun (EUR)",
       "nextReviewDate": "Načrtovani naslednji pregled",
       "outputModalities": "Izhodne modalnosti (seznam)",
+      "piiMode": "Obravnava osebnih podatkov (PII)",
+      "piiModeHint": {
+        "audit": "Vsebina pride do modela nespremenjena; zaznane kategorije se zapišejo v revizijski dnevnik.",
+        "block": "Zahteva z osebnimi podatki je zavrnjena (napaka 403) in ne pride do modela.",
+        "mask": "Osebni podatki so pred pošiljanjem modelu zakriti (privzeto)."
+      },
       "processesPersonalData": "Sistem obdeluje osebne podatke",
       "selectPlaceholder": "— izberite —",
       "technicalContact": "Tehnični kontakt",
@@ -198,6 +211,7 @@
     "sections": {
       "contactsBudget": "Kontakti in proračun",
       "declarations": "Izjave o skladnosti z EU AI Act",
+      "gateway": "Prehod — integracija aplikacij",
       "personalData": "Osebni podatki in GDPR",
       "technical": "Tehnični podatki",
       "versionReviews": "Različica in pregledi"

@@ -190,7 +190,7 @@ async def _create_org(label: str, run_id: str, shared_email: str, provider_model
     api_key_id, oversight_id, audit_id, audit_call_id = (str(uuid.uuid4()) for _ in range(4))
     keyword = f"isokw{lo}{run_id}"
     policy_code = f"ISO-{label}-{run_id}"
-    api_key = f"govai_iso_{lo}_{secrets.token_hex(24)}"
+    api_key = f"gai_iso_{lo}_{secrets.token_hex(24)}"  # format kluczy z API (auth_service: gai_…)
     agent_name = f"{marker} agent"
 
     conn = await asyncpg.connect(admin_dsn())

@@ -21,11 +21,12 @@ const SENSITIVITY_STYLE: Record<DataSensitivityLevel, string> = {
   privileged:   'text-purple-300 border-purple-800 bg-purple-900/20',
 };
 
-const PROVIDER_TYPES: ProviderType[] = ['anthropic', 'openai', 'deepseek', 'google', 'ollama', 'vllm', 'bielik', 'custom'];
+const PROVIDER_TYPES: ProviderType[] = ['anthropic', 'openai', 'azure', 'deepseek', 'google', 'ollama', 'vllm', 'bielik', 'custom'];
 
 const TYPE_ICON: Record<string, string> = {
   anthropic: '◈',
   openai:    '◇',
+  azure:     '◫',
   deepseek:  '◆',
   google:    '◉',
   ollama:    '⬡',
@@ -48,6 +49,7 @@ const EMPTY_FORM = {
   max_data_sensitivity: 'internal' as DataSensitivityLevel,
   priority: '10',
   notes: '',
+  api_version: '',
 };
 
 function AddProviderForm({ onSaved }: { onSaved: () => void }) {
@@ -75,6 +77,7 @@ function AddProviderForm({ onSaved }: { onSaved: () => void }) {
         max_data_sensitivity: form.max_data_sensitivity,
         priority:             parseInt(form.priority) || 10,
         notes:                form.notes || null,
+        ...(form.provider_type === 'azure' && form.api_version ? { api_version: form.api_version } : {}),
       });
       setOpen(false);
       setForm(EMPTY_FORM);
@@ -97,7 +100,8 @@ function AddProviderForm({ onSaved }: { onSaved: () => void }) {
     );
   }
 
-  const needsUrl = ['ollama', 'vllm', 'custom'].includes(form.provider_type);
+  const needsUrl = ['ollama', 'vllm', 'custom', 'azure'].includes(form.provider_type);
+  const isAzure = form.provider_type === 'azure';
 
   return (
     <div className="bg-dark/60 border border-blue/30 rounded-xl p-5 space-y-4">
@@ -156,10 +160,11 @@ function AddProviderForm({ onSaved }: { onSaved: () => void }) {
         <textarea
           rows={3}
           className="w-full bg-navy border border-blue/30 rounded-lg px-3 py-2 text-sm text-white font-mono focus:outline-none focus:border-teal resize-none"
-          placeholder={"claude-sonnet-4-6\nclaude-haiku-4-5-20251001"}
+          placeholder={isAzure ? 'gpt-4o-crm' : "claude-sonnet-4-6\nclaude-haiku-4-5-20251001"}
           value={form.model_ids}
           onChange={e => f('model_ids', e.target.value)}
         />
+        {isAzure && <p className="text-xs text-mgray/50 mt-1">{t('form.azureModelsHint')}</p>}
       </div>
 
       {needsUrl && (
@@ -167,10 +172,23 @@ function AddProviderForm({ onSaved }: { onSaved: () => void }) {
           <label className="text-xs text-mgray mb-1 block">{t('form.baseUrl')}</label>
           <input
             className="w-full bg-navy border border-blue/30 rounded-lg px-3 py-2 text-sm text-white font-mono focus:outline-none focus:border-teal"
-            placeholder="http://ollama:11434"
+            placeholder={isAzure ? 'https://<resource>.openai.azure.com' : 'http://ollama:11434'}
             value={form.base_url}
             onChange={e => f('base_url', e.target.value)}
           />
+        </div>
+      )}
+
+      {isAzure && (
+        <div>
+          <label className="text-xs text-mgray mb-1 block">{t('form.apiVersion')}</label>
+          <input
+            className="w-full bg-navy border border-blue/30 rounded-lg px-3 py-2 text-sm text-white font-mono focus:outline-none focus:border-teal"
+            placeholder="2024-10-21"
+            value={form.api_version}
+            onChange={e => f('api_version', e.target.value)}
+          />
+          <p className="text-xs text-mgray/50 mt-1">{t('form.apiVersionHint')}</p>
         </div>
       )}
 
@@ -252,6 +270,7 @@ function ProviderCard({ provider, onChanged }: { provider: Provider; onChanged: 
     max_data_sensitivity: provider.max_data_sensitivity,
     priority:             String(provider.priority),
     notes:                provider.notes ?? '',
+    api_version:          provider.api_version ?? '',
   });
   const [removingKey, setRemovingKey] = useState(false);
 
@@ -292,6 +311,8 @@ function ProviderCard({ provider, onChanged }: { provider: Provider; onChanged: 
         max_data_sensitivity: form.max_data_sensitivity as DataSensitivityLevel,
         priority:             parseInt(form.priority) || 10,
         notes:                form.notes || null,
+        // "" = domyślna api-version bramki
+        ...(provider.provider_type === 'azure' ? { api_version: form.api_version } : {}),
       });
       f('api_key', '');
       setEditing(false);
@@ -436,6 +457,17 @@ function ProviderCard({ provider, onChanged }: { provider: Provider; onChanged: 
               />
             </div>
           </div>
+          {provider.provider_type === 'azure' && (
+            <div>
+              <label className="text-xs text-mgray mb-1 block">{t('form.apiVersion')}</label>
+              <input
+                className="w-full bg-navy border border-blue/30 rounded-lg px-3 py-1.5 text-sm text-white font-mono focus:outline-none focus:border-teal"
+                placeholder="2024-10-21"
+                value={form.api_version}
+                onChange={e => f('api_version', e.target.value)}
+              />
+            </div>
+          )}
           {!provider.is_platform && (
             <div>
               <label className="text-xs text-mgray mb-1 flex items-center gap-2">
@@ -517,6 +549,9 @@ function ProviderCard({ provider, onChanged }: { provider: Provider; onChanged: 
           <div className="flex gap-4 text-xs text-mgray/60">
             {provider.base_url && (
               <span>{t.rich('card.url', { url: provider.base_url, code: (c) => <code className="text-blue-300">{c}</code> })}</span>
+            )}
+            {provider.api_version && (
+              <span>{t.rich('card.apiVersion', { version: provider.api_version, code: (c) => <code className="text-blue-300">{c}</code> })}</span>
             )}
             {provider.api_key_env && (
               <span>{t.rich('card.key', { env: provider.api_key_env, code: (c) => <code className="text-teal/70">{c}</code> })}</span>

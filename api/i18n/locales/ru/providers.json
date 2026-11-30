@@ -1,5 +1,7 @@
 {
   "errors": {
+    "azure_key_config": "Azure OpenAI: укажите адрес ресурса (base_url) с собственным ключом организации или используйте ключ платформы AZURE_OPENAI_API_KEY без base_url. Ключ AZURE_OPENAI_API_KEY работает только с типом azure.",
+    "invalid_api_version": "Недопустимая api_version — ожидается формат ГГГГ-ММ-ДД или ГГГГ-ММ-ДД-preview.",
     "invalid_sensitivity": "Недопустимое значение max_data_sensitivity. Допустимые значения: {allowed}",
     "invalid_type": "Неизвестный provider_type. Допустимые значения: {allowed}",
     "key_and_key_env": "Собственный ключ (api_key) нельзя сочетать с ключом платформы (api_key_env).",

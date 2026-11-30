@@ -5,16 +5,29 @@
     "errorDetails": "Detaliile erorii",
     "fields": {
       "agent": "Agent",
+      "apiKeyId": "Cheie API",
       "callId": "Call ID",
+      "client": "Aplicația client",
       "cost": "Cost",
+      "endUser": "Utilizator final",
       "eventType": "Tipul evenimentului",
+      "feature": "Funcția aplicației",
+      "hasImages": "Imagini în cerere",
       "inputHash": "Hash-ul intrării",
       "latency": "Latență",
+      "openaiUser": "Câmpul user",
       "piiCategories": "Categorii de date personale",
+      "piiMode": "Mod PII",
       "result": "Rezultat",
       "taskId": "Task ID"
     },
-    "title": "Detaliile apelului"
+    "piiModes": {
+      "audit": "doar audit",
+      "block": "blocare",
+      "mask": "mascare"
+    },
+    "title": "Detaliile apelului",
+    "yes": "da"
   },
   "filters": {
     "days": {
