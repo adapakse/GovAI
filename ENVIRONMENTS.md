@@ -39,7 +39,7 @@ Oba wołają `_deploy-aca.yml`: logowanie OIDC (`id-govai-github`), build i push
 w tabeli `schema_migrations`, każda migracja w jednej transakcji z `ON_ERROR_STOP` — błąd przerywa deploy;
 migracje pisz idempotentnie: `IF NOT EXISTS`, `ON CONFLICT ...`), aktualizacja aplikacji, smoke test
 `/healthz` i `/api/health`. Ręcznie: Actions → *Deploy ACA INT/PROD* → Run workflow (`build_only` = same
-obrazy). INT poza godzinami pracy: deploy sam uruchamia bazy INT na czas migracji (`int-schedule.yml`).
+obrazy). INT poza godzinami pracy: deploy zawsze upewnia się, że bazy INT działają (harmonogram: timery systemd na VM).
 
 ## Lokalne uruchomienie
 

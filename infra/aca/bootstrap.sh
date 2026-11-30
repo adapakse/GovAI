@@ -490,10 +490,12 @@ step_apps() {
   log "Container Apps ($env) w $ENV_NAME"
   # Rozmiary wg zmierzonego zużycia (2026-11-22: api ~90 MB, frontend ~60 MB, edge ~25 MB,
   # gateway ~380 MB ze spaCy/Presidio) — dozwolone pary ACA: 0.25/0.5Gi, 0.5/1Gi, …
-  create_app "govai-api$sfx"      8000 internal 1 3 0.25 0.5Gi
-  create_app "govai-gateway$sfx"  8001 internal 1 3 0.5  1.0Gi
-  create_app "govai-frontend$sfx" 3000 internal "$([ "$env" = prod ] && echo 1 || echo 0)" 3 0.25 0.5Gi
-  create_app "govai-edge$sfx"     80   external 1 3 0.25 0.5Gi
+  # PROD: min. 1 replika (bez zimnego startu); INT: 0 — skaluje do zera, gdy nikt nie testuje.
+  local min; min=$([ "$env" = prod ] && echo 1 || echo 0)
+  create_app "govai-api$sfx"      8000 internal "$min" 3 0.25 0.5Gi
+  create_app "govai-gateway$sfx"  8001 internal "$min" 3 0.5  1.0Gi
+  create_app "govai-frontend$sfx" 3000 internal "$min" 3 0.25 0.5Gi
+  create_app "govai-edge$sfx"     80   external "$min" 3 0.25 0.5Gi
   create_migrate_job
 
   echo "  Czekam na propagację ról (60 s) przed podpięciem sekretów Key Vault…"

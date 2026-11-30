@@ -13,10 +13,10 @@
 # Działa tylko przy zmiennej repo ACA_INT_ENABLED=true (jak deploy INT).
 name: INT schedule
 
+# Harmonogram dzienny działa na VM (timery systemd govai-int-start/stop, infra/db-vm/install.sh) —
+# cron GitHuba był opóźniany o godziny i pomijany. Ten workflow służy już tylko do ręcznego
+# start/stop (np. testy poza godzinami pracy).
 on:
-  schedule:
-    - cron: '5 7,8 * * 1-5'     # start (09:05 Warsaw latem / zimą)
-    - cron: '5 16,17 * * 1-5'   # stop (18:05 Warsaw latem / zimą)
   workflow_dispatch:
     inputs:
       action:
@@ -37,8 +37,8 @@ concurrency:
 env:
   SUBSCRIPTION: 5e23c5f2-d269-41d3-b558-7d65dad68f1e
   RESOURCE_GROUP: rg-govai
-  # Minimalne repliki w godzinach pracy (jak w infra/aca/bootstrap.sh apps int); poza nimi 0.
-  INT_MIN_REPLICAS: 'api=1 gateway=1 frontend=0 edge=1'
+  # Aplikacje INT skalują się do zera zawsze (zimny start kilka–kilkanaście sekund na INT jest OK).
+  INT_MIN_REPLICAS: 'api=0 gateway=0 frontend=0 edge=0'
 
 jobs:
   int:
