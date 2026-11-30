@@ -7,7 +7,17 @@ from uuid import UUID
 
 # Zmienne środowiskowe z kluczami platformy, do których może się odwołać provider
 # (providers.api_key_env). Trzymaj w synchronizacji z api/routers/providers.py.
-PLATFORM_KEY_ENVS = frozenset({"ANTHROPIC_API_KEY", "OPENAI_API_KEY", "DEEPSEEK_API_KEY", "GOOGLE_API_KEY"})
+PLATFORM_KEY_ENVS = frozenset({
+    "ANTHROPIC_API_KEY", "OPENAI_API_KEY", "DEEPSEEK_API_KEY", "GOOGLE_API_KEY", "AZURE_OPENAI_API_KEY",
+})
+
+# Klucz platformy Azure OpenAI działa wyłącznie z endpointem platformy z env
+# (AZURE_OPENAI_ENDPOINT) — nigdy z base_url providera (zob. api_key_from_env).
+AZURE_PLATFORM_KEY_ENV = "AZURE_OPENAI_API_KEY"
+AZURE_PLATFORM_ENDPOINT_ENV = "AZURE_OPENAI_ENDPOINT"
+
+# Obsługa PII w wejściu agenta (agents.pii_mode, migracja 019).
+PII_MODES = ("mask", "audit", "block")
 
 
 @dataclass
@@ -25,6 +35,18 @@ class AgentRecord:
     annex_iii_cat: Optional[str] = None
     # Organizacja agenta (multitenancy) — None tylko w testach jednostkowych.
     tenant_id: Optional[str] = None
+    # Modele do wyboru polem "model" żądania (model_id zawsze dozwolony).
+    allowed_models: list[str] = field(default_factory=list)
+    # mask (domyślnie) | audit | block
+    pii_mode: str = "mask"
+
+    def effective_allowed_models(self) -> list[str]:
+        """Modele, które aplikacja może wskazać polem "model": model_id + allowed_models."""
+        result = [self.model_id]
+        for m in self.allowed_models:
+            if m and m not in result:
+                result.append(m)
+        return result
 
 
 @dataclass
@@ -59,6 +81,8 @@ class ProviderRecord:
     # klucz organizacji (providers.api_key_encrypted) — nigdy nie logowany (repr=False).
     tenant_id: Optional[str] = None
     own_api_key: Optional[str] = field(default=None, repr=False)
+    # api-version Azure OpenAI (provider_type 'azure'); None = settings.azure_api_version.
+    api_version: Optional[str] = None
 
     def resolve_api_key(self) -> Optional[str]:
         """Klucz do wywołania: własny klucz organizacji (także z base_url — należy

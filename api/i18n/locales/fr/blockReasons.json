@@ -1,7 +1,9 @@
 {
   "agent_inactive": "L’agent a le statut '{status}' — appel rejeté avant traitement",
   "llm_error": "Erreur du modèle de langage ({provider}) : {error}",
+  "model_not_allowed": "Le modèle '{model}' ne figure pas dans la liste des modèles autorisés de l’agent",
   "no_eligible_provider": "Aucun fournisseur de modèles n’est en mesure de traiter le modèle '{model}' de l’agent au niveau de sensibilité des données requis '{sensitivity}'. Soit aucun fournisseur actif ne prend en charge ce niveau de sensibilité, soit aucun des fournisseurs éligibles ne propose ce modèle (la passerelle ne le remplace volontairement pas en silence par un autre modèle). Veuillez contacter l’administrateur — activez un fournisseur prenant en charge ce modèle et ce niveau de sensibilité, ou abaissez la sensibilité des données de la requête.",
+  "pii_blocked": "Données personnelles dans la requête ({categories}) — mode PII de l’agent : block",
   "policy_custom": "{reason}",
   "policy_default": "Bloqué par la politique de sécurité",
   "unknown_agent": "agent_id inconnu : {agent_id} — absent du registre GovAI"

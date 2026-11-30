@@ -7,13 +7,21 @@
     "invalidApiKey": "Ключ API недействителен или истёк",
     "invalidToken": "Токен недействителен или истёк",
     "missing": "Отсутствует авторизация",
-    "missingDetail": "Требуется заголовок Authorization: Bearer <token> или X-API-Key: <key>",
+    "missingDetail": "Требуется заголовок Authorization: Bearer <ключ gai_… или токен> или X-API-Key: <ключ>",
     "passwordChangeRequired": "Требуется смена пароля — задайте новый пароль в панели GovAI, прежде чем использовать шлюз.",
     "tenantInactive": "Организация приостановлена или удалена — доступ заблокирован.",
     "userInactive": "Учётная запись пользователя заблокирована или не существует."
   },
+  "internal": "Внутренняя ошибка шлюза GovAI.",
+  "invalidJson": "Тело запроса должно быть объектом JSON.",
+  "invalidParam": "Недопустимое значение параметра '{param}'.",
   "llmError": "Ошибка языковой модели: {error}",
+  "llmTimeout": "Языковая модель не ответила в течение {seconds} с.",
   "missingAgentId": "Отсутствует заголовок X-Agent-ID",
   "missingMessages": "В запросе отсутствуют сообщения",
-  "policiesUnavailable": "Политики организации временно недоступны — повторите попытку позже."
+  "modelNotAllowed": "Модель '{model}' не разрешена для агента '{agent}'. Разрешённые модели: {allowed}.",
+  "piiBlocked": "Запрос содержит персональные данные ({categories}) — режим PII агента «block», вызов отклонён.",
+  "policiesUnavailable": "Политики организации временно недоступны — повторите попытку позже.",
+  "streamNotSupported": "Потоковая передача (stream=true) не поддерживается шлюзом GovAI — отправьте запрос без stream.",
+  "unsupportedN": "Шлюз GovAI поддерживает только n=1."
 }

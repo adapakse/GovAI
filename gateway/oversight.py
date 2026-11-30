@@ -11,6 +11,7 @@ import app_settings
 from config import settings
 from database import platform_conn, tenant_conn
 from i18n import t
+from message_content import message_text
 from models import AgentRecord
 
 logger = logging.getLogger(__name__)
@@ -59,7 +60,7 @@ async def push_oversight_task(
     user_content = ""
     for msg in reversed(messages):
         if msg.get("role") in ("user", "human"):
-            user_content = msg.get("content", "")[:500]
+            user_content = message_text(msg)[:500]  # bez obrazów; None-safe
             break
 
     agent_decision = t("oversight.agentDecision", agent=agent.name, content=user_content[:200])
