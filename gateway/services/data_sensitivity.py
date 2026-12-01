@@ -16,6 +16,8 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, field
 
+from message_content import messages_text
+
 # ── Hierarchia ─────────────────────────────────────────────────────────────────
 LEVELS = ['public', 'internal', 'confidential', 'privileged']
 
@@ -189,9 +191,9 @@ class DataSensitivityClassifier:
     """Klasyfikuje wrażliwość danych na podstawie reguł (bez zewnętrznych wywołań)."""
 
     def classify(self, messages: list[dict]) -> SensitivityResult:
-        combined = ' '.join(
-            str(m.get('content') or '') for m in messages
-        )
+        # Tylko tekst (także części tekstowe listy content) — obrazy base64 nigdy
+        # nie są zamieniane na tekst (fałszywe trafienia wzorców, koszt regexów).
+        combined = messages_text(messages)
         combined_lower = combined.lower()
 
         reasons: list[str] = []

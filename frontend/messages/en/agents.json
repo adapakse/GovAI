@@ -135,6 +135,11 @@
       "public_task": "Public task (Art. 6(1)(e))",
       "vital_interests": "Protection of vital interests (point (d))"
     },
+    "piiMode": {
+      "audit": "Audit only",
+      "block": "Block",
+      "mask": "Mask"
+    },
     "requirementStatus": {
       "na": "Not applicable",
       "no": "Gap",
@@ -161,6 +166,8 @@
     "automatic": "automatic",
     "declarationsIntro": "Assessment of each requirement by the responsible person — shown in PDF reports and in the compliance assessment. The list comes from the EU AI Act requirements catalogue (Policies → EU AI Act requirements) for the “{risk}” risk level.",
     "fields": {
+      "allowedModels": "Allowed models (one per line)",
+      "allowedModelsHint": "The application chooses the model with the request’s “model” field. Without it — {model} (always allowed). A model outside the list → error 400.",
       "complianceOfficer": "Compliance officer",
       "costAlertThreshold": "Budget alert threshold (EUR)",
       "costAlertThresholdPlaceholder": "e.g. 160 = alert at 80%",
@@ -182,6 +189,12 @@
       "monthlyBudget": "Monthly budget (EUR)",
       "nextReviewDate": "Next scheduled review",
       "outputModalities": "Output modalities (list)",
+      "piiMode": "Personal data (PII) handling",
+      "piiModeHint": {
+        "audit": "Content reaches the model unchanged; detected categories are recorded in the audit log.",
+        "block": "A request containing personal data is rejected (error 403) and never reaches the model.",
+        "mask": "Personal data is masked before being sent to the model (default)."
+      },
       "processesPersonalData": "The system processes personal data",
       "selectPlaceholder": "— select —",
       "technicalContact": "Technical contact",
@@ -198,6 +211,7 @@
     "sections": {
       "contactsBudget": "Contacts and budget",
       "declarations": "EU AI Act compliance declarations",
+      "gateway": "Gateway — application integration",
       "personalData": "Personal data and GDPR",
       "technical": "Technical details",
       "versionReviews": "Version and reviews"

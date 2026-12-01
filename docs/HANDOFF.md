@@ -11,7 +11,7 @@ GovAI = platforma nadzoru i zgodności agentów AI z **EU AI Act** dla kancelari
 - **bramka bezpieczeństwa** (OpenAI-compatible `/gateway/v1/chat/completions`): skan PII (Presidio + spaCy),
   silnik polityk (słowa kluczowe → blokada / nadzór), routing do dostawcy wg wrażliwości danych, budżety;
 - **nadzór człowieka** (kolejka do akceptacji, art. 14), **niezmienny dziennik audytowy**, raporty PDF;
-- panel w 10 językach, landing `govai.pl` (+ blog, polityka prywatności) w 11 językach.
+- panel i landing `govai.pl` (+ blog, polityka prywatności) w 11 językach (z pt).
 
 Pierwszy klient SaaS: **Gessel** (kancelaria) → organizacja `gessel`, adres docelowy `gessel.govai.pl` na PROD.
 
@@ -19,38 +19,41 @@ Pierwszy klient SaaS: **Gessel** (kancelaria) → organizacja `gessel`, adres do
 
 | Obszar | Stan | Gdzie |
 |---|---|---|
-| Wielojęzyczność (pl, en, de, it, es, fr, ro, ru, sl, hr; landing + pt) | **na INT** | `docs/i18n.md` |
+| Wielojęzyczność (pl, en, de, it, es, fr, ro, ru, sl, hr, pt) | **na INT** (pt w aplikacji: gałąź `feature/pt-locale-change-password`) | `docs/i18n.md` |
 | Multitenancy etap 0 — bezpieczeństwo (WS z tokenem, klucz API ↔ agent, biała lista kluczy providerów, rejestr migracji) | **na INT** (PR #7) | |
 | Multitenancy etapy 1–3 — organizacje, **RLS**, rola `govai_app`, API i gateway per organizacja, 194 testy izolacji w CI | **na INT** (PR #8) | `docs/multitenancy-plan.md` |
 | Multitenancy etap 4 — panel super-admina (`/platform/*`: organizacje, wejście w organizację, dziennik platformy), hasła tymczasowe + wymuszona zmiana, UI użytkowników i kluczy API, szyfrowane własne klucze LLM organizacji, gateway sprawdza użytkownika | **gotowe, NIESCALONE — PR #9** (CI zielone, 224 testy) | PR #9 |
 | Multitenancy etap 5 — subdomeny (Caddy wildcard DNS-01 z Cloudflare, adresy względne we frontendzie, CORS) | **gotowe w PR #9**, wymaga DNS w Cloudflare | `docs/multitenancy-plan.md` |
 
-**Pierwszy krok Kacpra: przejrzeć i (po akceptacji Adama) scalić PR #9 do `develop`, deploy na INT**
-(`Actions → Deploy → environment: int`, gałąź `develop`).
+**Deploy:** INT automatycznie po merge do `develop` (`deploy-aca-int.yml`), PROD po merge do `master`
+(`deploy-aca-prod.yml`) — szczegóły w `ENVIRONMENTS.md`.
 
-## 3. Środowiska — stan obecny vs docelowy
+## 3. Środowiska
 
-**Obecnie:**
+**Obecnie (Container Apps od 2026-11-23, migracja zakończona 2026-11-29):**
 - **Lokalnie**: docker compose (`ENVIRONMENTS.md`, `CLAUDE.md` → „Lokalnie”).
-- **INT** (`develop`): VM `vm-govai-int` w `rg-govai-int` (74.248.18.114), Key Vault `kv-govai-int`, Bicep `infra/`,
-  deploy: GitHub Actions `deploy.yml` (ręczny `workflow_dispatch`, OIDC `oidc-msi-govai`) → `az vm run-command` →
-  `infra/scripts/deploy-remote.sh`. **INT obsługuje dziś publiczne `govai.pl` i `app.govai.pl`.**
-- **PROD**: nie istnieje (jest tylko `infra/params/prod.bicepparam` dla modelu VM).
+- **INT** (`develop`): Container Apps `govai-*-int` w `rg-govai` (subskrypcja GovAI `5e23c5f2-…`),
+  `https://app.int.govai.pl`, działa pon–pt 9–18 (timery systemd na `vm-govai-data`; aplikacje INT skalują się do zera).
+- **PROD** (`master`): Container Apps `govai-*`, `https://app.govai.pl`, organizacja Gessel: `gessel.govai.pl`.
+- Bazy i Redis obu środowisk: VM `vm-govai-data` w VNet, backup dobowy do Blob (`infra/db-vm/README.md`).
+- Landing `govai.pl` / `www`: Cloudflare Pages (`deploy-landing.yml`); DNS `govai.pl` w Cloudflare (DNS-only),
+  certyfikaty Let's Encrypt odnawiane przez `renew-certs.yml`.
+- Stary INT na VM (`rg-govai-int`, stara subskrypcja CRMtree) — **usunięty 2026-11-29**.
 
-**Docelowo (decyzja Adama):** 3 środowiska — lokalne, **INT na `develop`**, **PROD na `master`** — na
+**Założenia (decyzja Adama):** 3 środowiska — lokalne, **INT na `develop`**, **PROD na `master`** — na
 **Azure Container Apps wzorem CRMtree** (ta sama subskrypcja; CRMtree: `rg-crmtree-prod`, `crmtree-env`,
 `crmtreeregistry`, `crmtree-vault`, `crmtree-db`, aplikacje PROD i `-int` obok siebie, deploy GitHub Actions
-`deploy-int.yml`/`deploy.yml` → ACR → `az containerapp update`). Pełny plan, nazwy zasobów, różnice i poprawki
+`deploy-int.yml`/`deploy.yml` → ACR; w GovAI: `deploy-aca-int.yml`/`deploy-aca-prod.yml` → `az containerapp update`). Pełny plan, nazwy zasobów, różnice i poprawki
 względem CRMtree: **`docs/azure-environments-plan.md`**. Model VM zostaje jako szablon instancji dedykowanej (klient on-prem / własny Azure).
 
 ## 4. Plan prac (kolejność)
 
 ### P0 — natychmiast
-1. **Zmienić hasło `admin@kancelaria.local` na INT** — repozytorium jest **publiczne**, hasło startowe jest w
-   `db/migrations/002_auth.sql`, a INT obsługuje publiczne `app.govai.pl`. (Po wdrożeniu PR #9 — w UI; przed — `POST /auth/me/password`.)
-2. PR #9 → `develop` → deploy INT; zalogować się ponownie (stare tokeny są nieważne).
-3. (Adam) Przeniesienie strefy DNS `govai.pl` z home.pl do Cloudflare — rekordy Zoho (MX/SPF/DKIM) bez zmian
-   (lista w `docs/azure-environments-plan.md` §3).
+1. **Hasło `admin@kancelaria.local`** — repozytorium jest **publiczne**, hasło startowe jest w
+   `db/migrations/002_auth.sql`. PROD: zmienione 2026-11-27. INT (dane przeniesione ze starego INT) — zmienić,
+   jeśli jeszcze obowiązuje hasło startowe (menu → „Zmień hasło”).
+2. ✅ PR #9 → `develop` → deploy INT.
+3. ✅ Strefa DNS `govai.pl` w Cloudflare (2026-11-23) — rekordy Zoho (MX/SPF/DKIM) bez zmian.
 
 ### P1 — infrastruktura INT/PROD na Container Apps (`docs/azure-environments-plan.md` §7)
 4. ~~Gałąź PROD: `main` → `master`~~ — zrobione 2026-11-07 (lokalnie: `git branch -m main master && git fetch origin && git branch -u origin/master master`).
@@ -66,10 +69,11 @@ względem CRMtree: **`docs/azure-environments-plan.md`**. Model VM zostaje jako 
    > (PROD + INT) w kontenerach na VM `vm-govai-data` w prywatnym VNet, migracje przez Container Apps Job,
    > backup do Storage + test odtworzenia: `infra/db-vm/README.md`, `docs/azure-environments-plan.md` §4.
 7. INT na Container Apps: baza i Redis INT na `vm-govai-data` (Postgres 16 + TimescaleDB, `init.sql` + migracje przez job `govai-migrate-int`), aplikacje `-int`,
-   domeny `app.int.govai.pl`, `*.int.govai.pl` (Cloudflare DNS-only + Let's Encrypt odnawiany przez `renew-certs.yml`), workflow `deploy-int.yml` (push `develop`).
-8. PROD: baza i Redis PROD na `vm-govai-data`, aplikacje, domeny `govai.pl`, `app.govai.pl`, `*.govai.pl`, workflow `deploy.yml`
+   domeny `app.int.govai.pl`, `*.int.govai.pl` (Cloudflare DNS-only + Let's Encrypt odnawiany przez `renew-certs.yml`), workflow `deploy-aca-int.yml` (push `develop`). ✅ 2026-11-23.
+8. ✅ PROD: baza i Redis PROD na `vm-govai-data`, aplikacje, domeny `app.govai.pl`, `*.govai.pl` (landing `govai.pl` na Cloudflare Pages), workflow `deploy-aca-prod.yml`
    (push `master`, GitHub Environment `prod` z zatwierdzeniem Adama), backup bazy (dobowy, 7 dni, RPO 24 h — `infra/db-vm/README.md`).
-9. Przełączenie `govai.pl` z VM na PROD; organizacja **Gessel** z panelu super-admina; hasło admina platformy PROD.
+9. ✅ Przełączenie `govai.pl` z VM na PROD (2026-11-27), organizacja **Gessel**, zmiana hasła admina platformy PROD;
+   stary INT (`rg-govai-int`, `kv-govai-int`, `oidc-msi-govai`) i workflow `deploy.yml` usunięte 2026-11-29.
 10. Wygaszenie VM INT po migracji.
 
 ### P2 — dokończenie multitenancy i produktu
@@ -125,8 +129,8 @@ docker compose up -d --build --no-deps api gateway frontend caddy
 node scripts/i18n-check.mjs
 (cd frontend && npx tsc --noEmit -p tsconfig.json)
 sh tests/isolation/run.sh
-# deploy INT (obecny model VM) — z GitHub Actions: Deploy → environment=int, ref=develop
-gh workflow run deploy.yml --ref develop -f environment=int
+# deploy INT/PROD — automatycznie po push do develop/master; ręcznie np. same obrazy:
+gh workflow run deploy-aca-int.yml -R adapakse/GovAI --ref develop -f build_only=true
 # Azure — zawsze z jawną subskrypcją
 az containerapp list --subscription 5e23c5f2-d269-41d3-b558-7d65dad68f1e -g rg-govai -o table   # GovAI (AZURE_CONFIG_DIR=C:/Users/apt/.azure-govai)
 ```

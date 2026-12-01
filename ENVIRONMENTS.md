@@ -8,12 +8,14 @@ wdrożenia" niżej).
 | Środowisko | Branch    | Gdzie                                   | Domena      |
 |------------|-----------|------------------------------------------|-------------|
 | lokalne    | dowolny (feature / `develop` / `master`) | maszyna developera, `docker compose` | — (`localhost`) |
-| INT        | `develop` | Azure: `vm-govai-int` w `rg-govai-int`   | brak (wewnętrzne) |
-| PROD       | `master`  | Azure: `vm-govai-prod` w `rg-govai-prod` | `govai.pl`  |
+| INT        | `develop` | Azure Container Apps `govai-*-int` (`rg-govai`) | `app.int.govai.pl`, `*.int.govai.pl` (pon–pt 9–18) |
+| PROD       | `master`  | Azure Container Apps `govai-*` (`rg-govai`) | `app.govai.pl`, `*.govai.pl` |
 
-Parametry instancji Azure: `infra/params/int.bicepparam`,
-`infra/params/prod.bicepparam` (szablon: `infra/instance.bicep`). Region
-`polandcentral`, VM `Standard_D2s_v3` (quota B-series = 0 na subskrypcji).
+Subskrypcja GovAI `5e23c5f2-…` (konto adamgmanka), region `polandcentral`. Bazy i Redis obu środowisk na VM
+`vm-govai-data` w prywatnym VNet (`infra/db-vm/README.md`). Landing `govai.pl` / `www`: Cloudflare Pages
+(`.github/workflows/deploy-landing.yml`). Infrastruktura: `infra/aca/bootstrap.sh`, plan:
+`docs/azure-environments-plan.md`. Stary INT na VM (`rg-govai-int`, stara subskrypcja) usunięty 2026-11-29;
+szablon VM (`infra/instance.bicep`) zostaje dla instancji dedykowanych.
 
 ## Przepływ pracy
 
@@ -27,23 +29,17 @@ stosu (`govai-int`) na maszynie developera; INT żyje na Azure.
 
 ## Deploy na INT / PROD
 
-Ręcznie przez GitHub Actions: **Actions → Deploy → Run workflow**
-(`.github/workflows/deploy.yml`):
+Automatycznie przez GitHub Actions (Azure Container Apps):
 
-- `Use workflow from` = branch do wdrożenia (`develop` dla INT, `master` dla PROD),
-- `environment` = `int` albo `prod` (GitHub Environment + nazwa RG/VM).
+- **INT**: push do `develop` → `.github/workflows/deploy-aca-int.yml` (włączany zmienną repo `ACA_INT_ENABLED`),
+- **PROD**: push do `master` → `.github/workflows/deploy-aca-prod.yml` (`ACA_PROD_ENABLED`).
 
-Workflow loguje się do Azure przez OIDC i przez `az vm run-command` robi na
-VM: `git reset --hard origin/<branch>` w `/opt/govai`, a potem
-`infra/scripts/deploy-remote.sh`, który:
-
-1. pobiera sekrety z Azure Key Vault do `/opt/govai/.env`
-   (`infra/scripts/fetch-secrets.sh`, tożsamość zarządzana VM),
-2. startuje Postgresa i stosuje **niewykonane** migracje z `db/migrations/`
-   (`infra/scripts/migrate.sh`: rejestr w tabeli `schema_migrations`, każda
-   migracja w jednej transakcji z `ON_ERROR_STOP` — błąd przerywa deploy;
-   migracje i tak pisz idempotentnie: `IF NOT EXISTS`, `ON CONFLICT ...`),
-3. `docker compose up -d --build`, restart Caddy (odświeża landing page).
+Oba wołają `_deploy-aca.yml`: logowanie OIDC (`id-govai-github`), build i push obrazów do `govaicr`,
+**migracje** przez Container Apps Job `govai-migrate(-int)` w VNet (`infra/scripts/migrate.sh`: rejestr
+w tabeli `schema_migrations`, każda migracja w jednej transakcji z `ON_ERROR_STOP` — błąd przerywa deploy;
+migracje pisz idempotentnie: `IF NOT EXISTS`, `ON CONFLICT ...`), aktualizacja aplikacji, smoke test
+`/healthz` i `/api/health`. Ręcznie: Actions → *Deploy ACA INT/PROD* → Run workflow (`build_only` = same
+obrazy). INT poza godzinami pracy: deploy zawsze upewnia się, że bazy INT działają (harmonogram: timery systemd na VM).
 
 ## Lokalne uruchomienie
 

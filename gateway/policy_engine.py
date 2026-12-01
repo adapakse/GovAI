@@ -4,17 +4,15 @@ import time
 from typing import Awaitable, Callable, Optional
 
 from i18n import t
+from message_content import messages_text
 from models import AgentRecord, PIIScanResult, PolicyDecision
 
 logger = logging.getLogger(__name__)
 
 
 def _text_from_messages(messages: list[dict]) -> str:
-    return " ".join(
-        m.get("content", "")
-        for m in messages
-        if isinstance(m.get("content"), str)
-    ).lower()
+    # Tekst, części tekstowe listy content i argumenty tool_calls — bez obrazów.
+    return messages_text(messages).lower()
 
 
 class PolicyEngine:

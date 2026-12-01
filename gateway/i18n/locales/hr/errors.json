@@ -7,13 +7,21 @@
     "invalidApiKey": "API ključ je neispravan ili je istekao",
     "invalidToken": "Token je neispravan ili je istekao",
     "missing": "Nedostaje autorizacija",
-    "missingDetail": "Potrebno je zaglavlje Authorization: Bearer <token> ili X-API-Key: <key>",
+    "missingDetail": "Potrebno je zaglavlje Authorization: Bearer <ključ gai_… ili token> ili X-API-Key: <ključ>",
     "passwordChangeRequired": "Potrebna je promjena lozinke — postavite novu lozinku u GovAI panelu prije korištenja pristupnika.",
     "tenantInactive": "Organizacija je suspendirana ili izbrisana — pristup je blokiran.",
     "userInactive": "Korisnički račun je blokiran ili ne postoji."
   },
+  "internal": "Interna pogreška GovAI pristupnika.",
+  "invalidJson": "Tijelo zahtjeva mora biti JSON objekt.",
+  "invalidParam": "Nevažeća vrijednost parametra '{param}'.",
   "llmError": "Pogreška jezičnog modela: {error}",
+  "llmTimeout": "Jezični model nije odgovorio unutar {seconds} s.",
   "missingAgentId": "Nedostaje zaglavlje X-Agent-ID",
   "missingMessages": "U zahtjevu nema poruka",
-  "policiesUnavailable": "Pravila organizacije privremeno su nedostupna — pokušajte ponovno kasnije."
+  "modelNotAllowed": "Model '{model}' nije dopušten za agenta '{agent}'. Dopušteni modeli: {allowed}.",
+  "piiBlocked": "Zahtjev sadrži osobne podatke ({categories}) — PII način agenta je „block”, poziv odbijen.",
+  "policiesUnavailable": "Pravila organizacije privremeno su nedostupna — pokušajte ponovno kasnije.",
+  "streamNotSupported": "Strujanje (stream=true) nije podržano u GovAI pristupniku — pošaljite zahtjev bez stream.",
+  "unsupportedN": "GovAI pristupnik podržava samo n=1."
 }

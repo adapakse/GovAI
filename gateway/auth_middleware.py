@@ -6,6 +6,8 @@ i ustala organizację żądania (multitenancy).
 Wszystkie pozostałe wymagają tokenu.
 
 Przepływ:
+  0. Authorization: Bearer gai_…  → klucz API (tak klucz wysyłają SDK OpenAI) — jak X-API-Key.
+                                     Bearer nie-JWT (np. "govai" z langchain) + X-API-Key → X-API-Key.
   1. Authorization: Bearer <jwt>  → weryfikacja JWT, user_id + role + organizacja (claim tenant_id;
                                      token bez tenant_id → 401). Konto z "sub" sprawdzane w bazie
                                      (tryb platformy, cache ~30 s): istnieje, należy do organizacji
@@ -27,7 +29,6 @@ import time
 from typing import Optional
 
 from fastapi import Request
-from fastapi.responses import JSONResponse
 from jose import JWTError, jwt
 from starlette.middleware.base import BaseHTTPMiddleware
 
@@ -35,6 +36,7 @@ import app_settings
 from config import settings
 from database import fetch_tenant_status, fetch_user_auth, is_uuid, platform_conn, set_request_tenant
 from i18n import DEFAULT_LOCALE, match_locale, set_locale, t
+from openai_compat import API_KEY_PREFIX, error_response
 
 logger = logging.getLogger(__name__)
 
@@ -93,10 +95,19 @@ class AuthMiddleware(BaseHTTPMiddleware):
             return await call_next(request)
 
         auth_header = request.headers.get("Authorization", "")
-        api_key_header = request.headers.get("X-API-Key", "")
+        api_key_header = request.headers.get("X-API-Key", "").strip()
+        bearer = auth_header[7:].strip() if auth_header.startswith("Bearer ") else ""
 
-        if auth_header.startswith("Bearer "):
-            token = auth_header[7:]
+        # Klucz API w Authorization: Bearer (SDK OpenAI) — rozpoznawany po prefiksie.
+        # Bearer, który nie wygląda na JWT, przy obecnym X-API-Key — liczy się X-API-Key
+        # (np. ChatOpenAI z api_key="govai" i kluczem w nagłówku).
+        if bearer.startswith(API_KEY_PREFIX):
+            api_key_header, bearer = bearer, ""
+        elif bearer and api_key_header and bearer.count(".") != 2:
+            bearer = ""
+
+        if bearer:
+            token = bearer
             try:
                 payload = jwt.decode(
                     token,
@@ -115,9 +126,8 @@ class AuthMiddleware(BaseHTTPMiddleware):
                     raise JWTError("Nieprawidłowy act_tenant_id w tokenie")
             except JWTError as exc:
                 logger.warning("Gateway: odrzucono JWT: %s", exc)
-                return JSONResponse(
-                    status_code=401,
-                    content={"error": t("errors.auth.invalidToken"), "detail": str(exc)},
+                return error_response(
+                    401, t("errors.auth.invalidToken"), code="invalid_token", legacy_detail=str(exc),
                 )
 
             user_id = str(payload["sub"])
@@ -133,7 +143,7 @@ class AuthMiddleware(BaseHTTPMiddleware):
                 status, msg_key = _USER_REJECTIONS[verdict]
                 logger.warning("Gateway: odrzucono JWT użytkownika %s (%s)", user_id, verdict)
                 headers = {"X-GovAI-Error": "password_change_required"} if verdict == "password_change" else None
-                return JSONResponse(status_code=status, content={"error": t(msg_key)}, headers=headers)
+                return error_response(status, t(msg_key), code=verdict, headers=headers)
 
             request.state.auth_user_id = user_id
             request.state.auth_role = payload.get("role")
@@ -144,23 +154,17 @@ class AuthMiddleware(BaseHTTPMiddleware):
         elif api_key_header:
             key_data = await _verify_api_key(api_key_header)
             if not key_data:
-                logger.warning("Gateway: odrzucono X-API-Key (nieznany lub wygasły)")
-                return JSONResponse(
-                    status_code=401,
-                    content={"error": t("errors.auth.invalidApiKey")},
-                )
+                logger.warning("Gateway: odrzucono klucz API (nieznany lub wygasły)")
+                return error_response(401, t("errors.auth.invalidApiKey"), code="invalid_api_key")
             request.state.auth_api_key_id = key_data["key_id"]
             request.state.auth_agent_id = key_data["agent_id"]
             request.state.auth_via = "api_key"
             tenant_id = key_data["tenant_id"]
 
         else:
-            return JSONResponse(
-                status_code=401,
-                content={
-                    "error": t("errors.auth.missing"),
-                    "detail": t("errors.auth.missingDetail"),
-                },
+            return error_response(
+                401, t("errors.auth.missing"), code="missing_auth",
+                legacy_detail=t("errors.auth.missingDetail"),
             )
 
         # ── Organizacja: musi istnieć i być aktywna ─────────────────────────────
@@ -171,10 +175,7 @@ class AuthMiddleware(BaseHTTPMiddleware):
             tenant = None
         if tenant is None or tenant["status"] != "active" or tenant["deleted"]:
             logger.warning("Gateway: organizacja %s nieaktywna lub nieistniejąca — odrzucono", tenant_id)
-            return JSONResponse(
-                status_code=403,
-                content={"error": t("errors.auth.tenantInactive")},
-            )
+            return error_response(403, t("errors.auth.tenantInactive"), code="tenant_inactive")
 
         request.state.tenant_id = tenant_id
         set_request_tenant(tenant_id)

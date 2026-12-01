@@ -42,7 +42,7 @@ async def list_agents(
         f"""SELECT id, name, description, owner_name, owner_email, team,
                    risk_level, annex_iii_cat, legal_basis, status,
                    requires_oversight, model_id, monthly_budget_eur,
-                   allowed_data_cats, created_at, updated_at
+                   allowed_data_cats, allowed_models, pii_mode, created_at, updated_at
             FROM agents
             WHERE {where}
             ORDER BY name""",
@@ -65,25 +65,29 @@ async def insert_agent(
     monthly_budget: Any,
     allowed_data_cats: list,
     allowed_tools: list,
+    allowed_models: Optional[list] = None,
+    pii_mode: str = "mask",
 ) -> str:
-    """Wstawia nowego agenta (status 'active'). Zwraca status z asyncpg.execute."""
+    """Wstawia nowego agenta (status 'active'). Zwraca status z asyncpg.execute.
+    allowed_models domyślnie [model_id] (migracja 019)."""
     pool = get_pool()
     return await pool.execute(
         """INSERT INTO agents (
                id, name, description, owner_name, owner_email, team,
                risk_level, annex_iii_cat, legal_basis, status,
                requires_oversight, model_id, monthly_budget_eur,
-               allowed_data_cats, allowed_tools
+               allowed_data_cats, allowed_tools, allowed_models, pii_mode
            ) VALUES (
                $1, $2, $3, $4, $5, $6,
                $7::risk_level, $8, $9, 'active'::agent_status,
                $10, $11, $12,
-               $13, $14
+               $13, $14, $15, $16
            )""",
         agent_id, name, description, owner_name, owner_email, team,
         risk_level, annex_iii_cat, legal_basis,
         requires_oversight, model_id, monthly_budget,
         allowed_data_cats, allowed_tools,
+        allowed_models if allowed_models else [model_id], pii_mode,
     )
 
 

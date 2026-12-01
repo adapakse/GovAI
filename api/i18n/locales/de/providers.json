@@ -1,5 +1,7 @@
 {
   "errors": {
+    "azure_key_config": "Azure OpenAI: Geben Sie den Ressourcen-Endpunkt (base_url) mit dem eigenen Schlüssel der Organisation an oder verwenden Sie den Plattformschlüssel AZURE_OPENAI_API_KEY ohne base_url. Der Schlüssel AZURE_OPENAI_API_KEY funktioniert nur mit dem Typ azure.",
+    "invalid_api_version": "Ungültige api_version — erwartetes Format JJJJ-MM-TT oder JJJJ-MM-TT-preview.",
     "invalid_sensitivity": "Ungültiger max_data_sensitivity. Zulässig: {allowed}",
     "invalid_type": "Unbekannter provider_type. Zulässig: {allowed}",
     "key_and_key_env": "Ein eigener Schlüssel (api_key) kann nicht mit einem Plattformschlüssel (api_key_env) kombiniert werden.",

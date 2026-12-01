@@ -69,9 +69,10 @@ bash infra/db-vm/vm-run.sh 'journalctl -u govai-data -n 50 --no-pager; echo GOVA
 bash infra/db-vm/vm-run.sh 'docker logs --tail 50 govai-backup; echo GOVAI_RESULT=OK'
 bash infra/db-vm/vm-run.sh 'systemctl restart govai-data && echo GOVAI_RESULT=OK'   # nowe hasła z KV / nowy obraz backupu
 ```
-- **INT tylko w godzinach pracy** (pn–pt 09–18 Europe/Warsaw): `.github/workflows/int-schedule.yml`
-  (backup INT → stop `pg-int`/`redis-int`, aplikacje `-int` z min. replik 0; rano odwrotnie). Deploy INT poza
-  godzinami sam uruchamia i zatrzymuje bazy. Po restarcie VM `boot` uruchamia INT tylko w godzinach pracy.
+- **INT tylko w godzinach pracy** (pn–pt 09:05–18:05 Europe/Warsaw): timery systemd na VM
+  `govai-int-start.timer` / `govai-int-stop.timer` (backup INT → stop `pg-int`/`redis-int`; rano start).
+  Aplikacje `-int` zawsze skalują się do zera. Ręcznie: workflow `int-schedule.yml` (start/stop). Deploy INT zawsze
+  upewnia się, że bazy działają, a poza godzinami pracy zatrzymuje je po deployu. Po restarcie VM `boot` uruchamia INT tylko w godzinach pracy.
 - **Rotacja haseł:** hasło superużytkownika i Redisa w kontenerze pochodzi z pliku env; Postgres czyta je
   tylko przy inicjalizacji klastra. Zmiana: nowy sekret w KV → `ALTER ROLE govai PASSWORD ...` w kontenerze
   → `systemctl restart govai-data` → aktualizacja `database-admin-url[-int]`. `govai_app`: nowy

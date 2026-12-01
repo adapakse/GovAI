@@ -1,5 +1,7 @@
 {
   "errors": {
+    "azure_key_config": "Azure OpenAI: podaj adres zasobu (base_url) z własnym kluczem organizacji albo użyj klucza platformy AZURE_OPENAI_API_KEY bez base_url. Klucz AZURE_OPENAI_API_KEY działa tylko z typem azure.",
+    "invalid_api_version": "Nieprawidłowe api_version — oczekiwany format RRRR-MM-DD lub RRRR-MM-DD-preview.",
     "invalid_sensitivity": "Nieprawidłowy max_data_sensitivity. Dozwolone: {allowed}",
     "invalid_type": "Nieznany provider_type. Dozwolone: {allowed}",
     "key_and_key_env": "Własnego klucza (api_key) nie można łączyć z kluczem platformy (api_key_env).",

@@ -1,5 +1,7 @@
 {
   "errors": {
+    "azure_key_config": "Azure OpenAI: indicați endpointul resursei (base_url) cu cheia proprie a organizației sau folosiți cheia platformei AZURE_OPENAI_API_KEY fără base_url. Cheia AZURE_OPENAI_API_KEY funcționează doar cu tipul azure.",
+    "invalid_api_version": "api_version nevalidă — format așteptat AAAA-LL-ZZ sau AAAA-LL-ZZ-preview.",
     "invalid_sensitivity": "max_data_sensitivity nevalid. Valori permise: {allowed}",
     "invalid_type": "provider_type necunoscut. Valori permise: {allowed}",
     "key_and_key_env": "O cheie proprie (api_key) nu poate fi combinată cu o cheie a platformei (api_key_env).",

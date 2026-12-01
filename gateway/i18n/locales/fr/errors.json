@@ -7,13 +7,21 @@
     "invalidApiKey": "Clé API invalide ou expirée",
     "invalidToken": "Jeton invalide ou expiré",
     "missing": "Autorisation manquante",
-    "missingDetail": "En-tête requis : Authorization: Bearer <token> ou X-API-Key: <key>",
+    "missingDetail": "En-tête Authorization: Bearer <clé gai_… ou jeton> ou X-API-Key: <clé> requis",
     "passwordChangeRequired": "Changement de mot de passe requis — définissez un nouveau mot de passe dans le panneau GovAI avant d'utiliser la passerelle.",
     "tenantInactive": "L'organisation est suspendue ou supprimée — accès bloqué.",
     "userInactive": "Le compte utilisateur est bloqué ou n'existe pas."
   },
+  "internal": "Erreur interne de la passerelle GovAI.",
+  "invalidJson": "Le corps de la requête doit être un objet JSON.",
+  "invalidParam": "Valeur non valide du paramètre '{param}'.",
   "llmError": "Erreur du modèle de langage : {error}",
+  "llmTimeout": "Le modèle de langage n’a pas répondu dans un délai de {seconds} s.",
   "missingAgentId": "En-tête X-Agent-ID manquant",
   "missingMessages": "Aucun message dans la requête",
-  "policiesUnavailable": "Les politiques de l'organisation sont temporairement indisponibles — veuillez réessayer plus tard."
+  "modelNotAllowed": "Le modèle '{model}' n’est pas autorisé pour l’agent '{agent}'. Modèles autorisés : {allowed}.",
+  "piiBlocked": "La requête contient des données personnelles ({categories}) — le mode PII de l’agent est « block », appel rejeté.",
+  "policiesUnavailable": "Les politiques de l'organisation sont temporairement indisponibles — veuillez réessayer plus tard.",
+  "streamNotSupported": "Le streaming (stream=true) n’est pas pris en charge par la passerelle GovAI — envoyez la requête sans stream.",
+  "unsupportedN": "La passerelle GovAI ne prend en charge que n=1."
 }

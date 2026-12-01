@@ -1,5 +1,5 @@
 #!/bin/sh
-# Uruchamiany NA VM przez `az vm run-command` z .github/workflows/deploy.yml.
+# Uruchamiany NA VM (model instancji dedykowanej, infra/instance.bicep) przez `az vm run-command`.
 # Zakłada, że repo w /opt/govai jest już na właściwym branchu (checkout robi
 # wywołujący, przed odpaleniem tego skryptu).
 set -e

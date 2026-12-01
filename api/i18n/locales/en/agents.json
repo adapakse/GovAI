@@ -6,6 +6,9 @@
     "summary_major_gaps": "{count} major gaps to be addressed"
   },
   "errors": {
+    "gateway_settings_forbidden": "Only a partner or IT administrator can change the agent's PII mode and allowed models.",
+    "invalid_allowed_models": "Invalid model list: at most {max} names, each up to 100 characters.",
+    "invalid_pii_mode": "Invalid PII mode. Allowed: {allowed}",
     "invalid_status": "Invalid status. Allowed: {allowed}",
     "name_empty": "Agent name cannot be empty",
     "not_found": "Agent '{agent_id}' does not exist"

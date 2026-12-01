@@ -1,0 +1,436 @@
+"""Testy ścieżki /v1/chat/completions jako API zgodnego z OpenAI (bez bazy i sieci).
+
+Baza, Redis i dostawca LLM są podmienione (monkeypatch); skaner PII jest prawdziwy
+(Presidio + spaCy), tak jak w test_pii_scanner.py.
+"""
+import os
+import sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
+
+import asyncio
+
+import litellm
+import pytest
+from fastapi.testclient import TestClient
+
+import auth_middleware
+import main
+import proxy
+from config import settings
+from models import AgentRecord, ProviderRecord
+from pii_scanner import PIIScanner
+from policy_engine import PolicyEngine
+
+TENANT = "11111111-1111-1111-1111-111111111111"
+AGENT_ID = "22222222-2222-2222-2222-222222222222"
+KEY_ID = "33333333-3333-3333-3333-333333333333"
+GOOD_KEY = "gai_test_key"
+JSON_SCHEMA_FORMAT = {
+    "type": "json_schema",
+    "json_schema": {
+        "name": "lead",
+        "strict": True,
+        "schema": {"type": "object", "properties": {"score": {"type": "integer"}},
+                   "required": ["score"], "additionalProperties": False},
+    },
+}
+
+
+@pytest.fixture(scope="module")
+def scanner():
+    return PIIScanner()
+
+
+class Env:
+    def __init__(self):
+        self.agent = AgentRecord(
+            id=AGENT_ID, name="CRM", status="active", risk_level="limited",
+            requires_oversight=False, model_id="gpt-4o", allowed_data_cats=[],
+            owner_email="o@example.com", team="CRM", monthly_budget_eur=0.0,
+            tenant_id=TENANT, allowed_models=["gpt-4o", "gpt-4o-mini"], pii_mode="mask",
+        )
+        self.provider = ProviderRecord(
+            id="44444444-4444-4444-4444-444444444444", name="OpenAI", provider_type="openai",
+            model_ids=["gpt-4o", "gpt-4o-mini"], max_data_sensitivity="privileged", priority=1,
+        )
+        self.audits = []
+        self.llm_calls = []
+        self.selected_models = []
+        self.rules = []
+        self.llm_response = None
+        self.llm_error = None
+
+
+def _response(content="ok", tool_calls=None):
+    message = {"role": "assistant", "content": content}
+    if tool_calls:
+        message["tool_calls"] = tool_calls
+    return litellm.ModelResponse(
+        id="chatcmpl-test", model="gpt-4o",
+        choices=[{"index": 0, "message": message, "finish_reason": "tool_calls" if tool_calls else "stop"}],
+        usage={"prompt_tokens": 10, "completion_tokens": 5, "total_tokens": 15},
+    )
+
+
+@pytest.fixture
+def env(monkeypatch, scanner):
+    e = Env()
+
+    async def verify_key(raw):
+        if raw == GOOD_KEY:
+            return {"key_id": KEY_ID, "agent_id": AGENT_ID, "tenant_id": TENANT, "name": "k"}
+        return None
+
+    async def tenant_status(tenant_id):
+        return {"status": "active", "deleted": False}
+
+    async def get_agent(tenant_id, agent_id):
+        return e.agent if agent_id == AGENT_ID and tenant_id == TENANT else None
+
+    async def fetch_policies(tenant_id):
+        return e.rules
+
+    async def select(tenant_id, model_id, sensitivity):
+        e.selected_models.append(model_id)
+        return e.provider
+
+    async def acompletion(**kwargs):
+        e.llm_calls.append(kwargs)
+        if e.llm_error:
+            raise e.llm_error
+        return e.llm_response or _response()
+
+    async def push_oversight(agent, messages, task_id, input_hash):
+        return "55555555-5555-5555-5555-555555555555"
+
+    monkeypatch.setattr(auth_middleware, "_verify_api_key", verify_key)
+    monkeypatch.setattr(auth_middleware, "fetch_tenant_status", tenant_status)
+    monkeypatch.setattr(proxy, "get_agent", get_agent)
+    monkeypatch.setattr(proxy, "fetch_active_policies", fetch_policies)
+    monkeypatch.setattr(proxy, "select_provider", select)
+    monkeypatch.setattr(proxy.litellm, "acompletion", acompletion)
+    monkeypatch.setattr(proxy, "write_audit_fire_and_forget", e.audits.append)
+    monkeypatch.setattr(proxy, "push_oversight_task", push_oversight)
+    monkeypatch.setattr(settings, "demo_mode", False)
+    proxy.init_components(scanner, PolicyEngine())
+    return e
+
+
+@pytest.fixture
+def client():
+    # Bez "with" — lifespan (pula bazy, Redis) się nie uruchamia.
+    return TestClient(main.app, raise_server_exceptions=False)
+
+
+def _post(client, json_body, headers=None, auth=True):
+    h = {"Authorization": f"Bearer {GOOD_KEY}"} if auth else {}
+    h.update(headers or {})
+    return client.post("/v1/chat/completions", json=json_body, headers=h)
+
+
+MSG = [{"role": "user", "content": "Ocen lead: firma szuka 3 licencji."}]
+
+
+# ── 1. Uwierzytelnienie ─────────────────────────────────────────────────────
+
+def test_bearer_api_key_accepted(env, client):
+    r = _post(client, {"messages": MSG})
+    assert r.status_code == 200, r.text
+    assert r.json()["choices"][0]["message"]["content"] == "ok"
+    assert r.headers.get("X-GovAI-Call-ID")
+
+
+def test_x_api_key_still_works(env, client):
+    r = _post(client, {"messages": MSG}, headers={"X-API-Key": GOOD_KEY}, auth=False)
+    assert r.status_code == 200, r.text
+
+
+def test_non_jwt_bearer_with_x_api_key_uses_x_api_key(env, client):
+    r = client.post("/v1/chat/completions", json={"messages": MSG},
+                    headers={"Authorization": "Bearer govai", "X-API-Key": GOOD_KEY})
+    assert r.status_code == 200, r.text
+
+
+def test_unknown_bearer_key_rejected_openai_format(env, client):
+    r = client.post("/v1/chat/completions", json={"messages": MSG},
+                    headers={"Authorization": "Bearer gai_wrong"})
+    assert r.status_code == 401
+    err = r.json()["error"]
+    assert err["type"] == "authentication_error" and err["code"] == "invalid_api_key" and err["message"]
+
+
+def test_invalid_jwt_rejected_openai_format(env, client):
+    r = client.post("/v1/chat/completions", json={"messages": MSG},
+                    headers={"Authorization": "Bearer a.b.c"})
+    assert r.status_code == 401
+    assert r.json()["error"]["code"] == "invalid_token"
+
+
+def test_missing_auth(env, client):
+    r = _post(client, {"messages": MSG}, auth=False)
+    assert r.status_code == 401
+    body = r.json()
+    assert body["error"]["code"] == "missing_auth" and "detail" in body
+
+
+# ── 2. Parametry przekazywane do modelu ────────────────────────────────────
+
+def test_passthrough_params(env, client):
+    tools = [{"type": "function", "function": {"name": "lookup", "parameters": {"type": "object"}}}]
+    r = _post(client, {
+        "model": "gpt-4o", "messages": MSG, "response_format": JSON_SCHEMA_FORMAT,
+        "tools": tools, "tool_choice": "auto", "top_p": 0.5, "stop": ["END"], "seed": 7,
+        "user": "crm-user-17", "n": 1, "temperature": 0.1, "max_tokens": 50,
+    })
+    assert r.status_code == 200, r.text
+    call = env.llm_calls[-1]
+    assert call["response_format"] == JSON_SCHEMA_FORMAT
+    assert call["tools"] == tools and call["tool_choice"] == "auto"
+    assert call["top_p"] == 0.5 and call["stop"] == ["END"] and call["seed"] == 7
+    assert call["user"] == "crm-user-17"
+    assert call["temperature"] == 0.1 and call["max_tokens"] == 50
+    assert call["timeout"] == settings.llm_timeout_seconds
+    assert call["model"] == "openai/gpt-4o"
+
+
+def test_user_with_pii_is_pseudonymized(env, client):
+    r = _post(client, {"messages": MSG, "user": "jan.kowalski@firma.pl"})
+    assert r.status_code == 200, r.text
+    assert env.llm_calls[-1]["user"].startswith("govai-")
+
+
+@pytest.mark.parametrize("body,param", [
+    ({"n": 2}, "n"),
+    ({"stream": True}, "stream"),
+    ({"response_format": {"type": "xml"}}, "response_format"),
+    ({"response_format": {"type": "json_schema"}}, "response_format"),
+    ({"tools": "x"}, "tools"),
+    ({"stop": [1]}, "stop"),
+])
+def test_invalid_params_400(env, client, body, param):
+    r = _post(client, {"messages": MSG, **body})
+    assert r.status_code == 400, r.text
+    err = r.json()["error"]
+    assert err["type"] == "invalid_request_error" and err["param"] == param
+    assert not env.llm_calls
+
+
+def test_invalid_json_400(env, client):
+    r = client.post("/v1/chat/completions", content=b"not json",
+                    headers={"Authorization": f"Bearer {GOOD_KEY}", "Content-Type": "application/json"})
+    assert r.status_code == 400 and r.json()["error"]["code"] == "invalid_json"
+
+
+# ── 4. Wybór modelu ────────────────────────────────────────────────────────
+
+def test_model_absent_uses_agent_model(env, client):
+    assert _post(client, {"messages": MSG}).status_code == 200
+    assert env.selected_models[-1] == "gpt-4o"
+
+
+def test_model_from_allowed_list(env, client):
+    r = _post(client, {"model": "gpt-4o-mini", "messages": MSG})
+    assert r.status_code == 200, r.text
+    assert env.selected_models[-1] == "gpt-4o-mini"
+    assert env.llm_calls[-1]["model"] == "openai/gpt-4o-mini"
+    assert env.audits[-1].model_used == "gpt-4o-mini"
+
+
+def test_model_not_allowed_400(env, client):
+    r = _post(client, {"model": "gpt-5-turbo", "messages": MSG})
+    assert r.status_code == 400
+    err = r.json()["error"]
+    assert err["code"] == "model_not_found" and err["param"] == "model"
+    assert "gpt-4o-mini" in err["allowed_models"]
+    assert not env.llm_calls
+    assert env.audits[-1].event_type == "model_not_allowed"
+    assert env.audits[-1].block_reason_code == "model_not_allowed"
+
+
+def test_agent_model_allowed_even_if_not_listed(env, client):
+    env.agent.allowed_models = []
+    assert _post(client, {"model": "gpt-4o", "messages": MSG}).status_code == 200
+
+
+# ── 5. Tryb PII ────────────────────────────────────────────────────────────
+
+PII_MSG = [{"role": "user", "content": "Klient Jan Kowalski, PESEL 90010112345, email jan@test.pl"}]
+
+
+def test_pii_mask_default(env, client):
+    assert _post(client, {"messages": PII_MSG}).status_code == 200
+    sent = env.llm_calls[-1]["messages"][0]["content"]
+    assert "90010112345" not in sent and "jan@test.pl" not in sent
+    audit = env.audits[-1]
+    assert audit.pii_count > 0 and audit.metadata["pii_mode"] == "mask"
+
+
+def test_pii_audit_passes_unmodified(env, client):
+    env.agent.pii_mode = "audit"
+    assert _post(client, {"messages": PII_MSG}).status_code == 200
+    assert env.llm_calls[-1]["messages"] == PII_MSG
+    audit = env.audits[-1]
+    assert "PL_PESEL" in audit.pii_categories and audit.metadata["pii_mode"] == "audit"
+
+
+def test_pii_block_rejects(env, client):
+    env.agent.pii_mode = "block"
+    r = _post(client, {"messages": PII_MSG})
+    assert r.status_code == 403
+    err = r.json()["error"]
+    assert err["code"] == "pii_detected" and "PL_PESEL" in err["pii_categories"]
+    assert not env.llm_calls
+    assert env.audits[-1].block_reason_code == "pii_blocked"
+
+
+def test_pii_block_without_pii_passes(env, client):
+    env.agent.pii_mode = "block"
+    assert _post(client, {"messages": MSG}).status_code == 200
+
+
+def test_policies_apply_in_audit_mode(env, client):
+    env.agent.pii_mode = "audit"
+    env.rules = [{"rule_type": "deny", "policy_code": "P-1",
+                  "condition_json": {"keywords": ["usuń konto"]}, "action_json": {}}]
+    r = _post(client, {"messages": [{"role": "user", "content": "Proszę usuń konto klienta"}]})
+    assert r.status_code == 403
+    body = r.json()
+    assert body["error"]["code"] == "call_blocked" and body["error"]["policy_id"] == "P-1"
+    assert body["detail"]["error"] == "call_blocked"  # zgodność wsteczna
+
+
+# ── 6. Treść jako lista części ─────────────────────────────────────────────
+
+IMG = {"type": "image_url", "image_url": {"url": "data:image/png;base64,TkRBIFBFU0VMOjkwMDEwMTEyMzQ1"}}
+
+
+def test_list_content_masked_and_images_kept(env, client):
+    msgs = [{"role": "user", "content": [{"type": "text", "text": "PESEL 90010112345, opisz zdjęcie"}, IMG]}]
+    assert _post(client, {"messages": msgs}).status_code == 200
+    sent = env.llm_calls[-1]["messages"][0]["content"]
+    assert "90010112345" not in sent[0]["text"]
+    assert sent[1] == IMG
+    assert env.audits[-1].metadata["has_images"] is True
+
+
+def test_list_content_policy_applies(env, client):
+    env.rules = [{"rule_type": "deny", "policy_code": "P-2",
+                  "condition_json": {"keywords": ["transfer funds"]}, "action_json": {}}]
+    msgs = [{"role": "user", "content": [{"type": "text", "text": "please transfer funds now"}]}]
+    assert _post(client, {"messages": msgs}).status_code == 403
+
+
+# ── 7. Atrybucja ───────────────────────────────────────────────────────────
+
+def test_attribution_in_audit(env, client):
+    r = _post(client, {"messages": MSG, "user": "u-42"}, headers={
+        "X-GovAI-Feature": "lead-scoring<script>",
+        "X-GovAI-End-User": "user-17",
+        "X-GovAI-Client": "crm-backend/1.4",
+    })
+    assert r.status_code == 200
+    attr = env.audits[-1].metadata["attribution"]
+    assert attr["feature"] == "lead-scoringscript"
+    assert attr["end_user"] == "user-17" and attr["client"] == "crm-backend/1.4"
+    assert attr["user"] == "u-42" and attr["api_key_id"] == KEY_ID and attr["auth_via"] == "api_key"
+
+
+# ── 8. Nadzór (202), błędy modelu ──────────────────────────────────────────
+
+def test_oversight_returns_202(env, client):
+    env.agent.requires_oversight = True
+    r = _post(client, {"messages": MSG})
+    assert r.status_code == 202
+    body = r.json()
+    assert body["oversight_id"] == "55555555-5555-5555-5555-555555555555"
+    assert body["status"] == "awaiting_oversight"
+    assert body["choices"][0]["finish_reason"] == "oversight_pending"
+    assert body["choices"][0]["message"]["content"] is None
+    assert r.headers["X-GovAI-Oversight-ID"] == body["oversight_id"]
+    assert not env.llm_calls
+
+
+def test_llm_timeout_504(env, client):
+    env.llm_error = litellm.exceptions.Timeout(message="t", model="gpt-4o", llm_provider="openai")
+    r = _post(client, {"messages": MSG})
+    assert r.status_code == 504 and r.json()["error"]["code"] == "timeout"
+    assert env.audits[-1].event_type == "llm_error"
+
+
+def test_provider_bad_request_400(env, client):
+    env.llm_error = litellm.exceptions.BadRequestError(message="bad schema", model="gpt-4o", llm_provider="openai")
+    r = _post(client, {"messages": MSG})
+    assert r.status_code == 400 and r.json()["error"]["code"] == "provider_invalid_request"
+
+
+def test_tool_calls_with_null_content(env, client):
+    env.llm_response = _response(content=None, tool_calls=[{
+        "id": "call_1", "type": "function",
+        "function": {"name": "notify", "arguments": "{\"email\": \"jan.kowalski@firma.pl\"}"},
+    }])
+    r = _post(client, {"messages": MSG})
+    assert r.status_code == 200, r.text
+    msg = r.json()["choices"][0]["message"]
+    assert msg["content"] is None and msg["tool_calls"][0]["function"]["name"] == "notify"
+    assert "EMAIL_ADDRESS" in env.audits[-1].metadata["output_pii"]
+
+
+def test_demo_mode_json_response(env, client, monkeypatch):
+    monkeypatch.setattr(settings, "demo_mode", True)
+    r = _post(client, {"messages": MSG, "response_format": JSON_SCHEMA_FORMAT})
+    assert r.status_code == 200
+    import json
+    assert "demo_response" in json.loads(r.json()["choices"][0]["message"]["content"])
+
+
+# ── 3. Azure OpenAI ────────────────────────────────────────────────────────
+
+def test_azure_own_key_kwargs():
+    p = ProviderRecord(id="p", name="Azure", provider_type="azure", model_ids=["crm-gpt4o"],
+                       max_data_sensitivity="confidential", priority=1,
+                       base_url="https://crm.openai.azure.com", tenant_id=TENANT,
+                       own_api_key="secret", api_version="2024-08-01-preview")
+    assert proxy._build_litellm_model(p, "crm-gpt4o") == "azure/crm-gpt4o"
+    kw = proxy._provider_call_kwargs(p)
+    assert kw == {"api_base": "https://crm.openai.azure.com", "api_key": "secret",
+                  "api_version": "2024-08-01-preview"}
+
+
+def test_azure_platform_key_uses_platform_endpoint(monkeypatch):
+    monkeypatch.setenv("AZURE_OPENAI_API_KEY", "platform-key")
+    monkeypatch.setenv("AZURE_OPENAI_ENDPOINT", "https://platform.openai.azure.com")
+    p = ProviderRecord(id="p", name="Azure", provider_type="azure", model_ids=["gpt-4o"],
+                       max_data_sensitivity="internal", priority=1, api_key_env="AZURE_OPENAI_API_KEY")
+    kw = proxy._provider_call_kwargs(p)
+    assert kw["api_key"] == "platform-key"
+    assert kw["api_base"] == "https://platform.openai.azure.com"
+    assert kw["api_version"] == settings.azure_api_version
+
+
+def test_platform_key_never_sent_to_custom_base_url(monkeypatch):
+    monkeypatch.setenv("AZURE_OPENAI_API_KEY", "platform-key")
+    p = ProviderRecord(id="p", name="Azure", provider_type="azure", model_ids=["gpt-4o"],
+                       max_data_sensitivity="internal", priority=1, api_key_env="AZURE_OPENAI_API_KEY",
+                       base_url="https://evil.example.com")
+    kw = proxy._provider_call_kwargs(p)
+    assert "api_key" not in kw
+
+
+def test_pii_runs_off_event_loop(scanner):
+    """Analiza PII w puli wątków nie blokuje pętli zdarzeń."""
+    async def run():
+        ticks = 0
+
+        async def ticker():
+            nonlocal ticks
+            while True:
+                ticks += 1
+                await asyncio.sleep(0)
+
+        task = asyncio.create_task(ticker())
+        await proxy._run_pii(scanner.scan, PII_MSG)
+        task.cancel()
+        return ticks
+
+    assert asyncio.run(run()) > 1

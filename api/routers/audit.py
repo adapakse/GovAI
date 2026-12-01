@@ -69,7 +69,17 @@ def _row_to_dict(row, keep_metadata: bool = True) -> dict:
     if "block_reason" in d:
         d["block_reason"] = localize_block_reason(d["block_reason"], metadata)
     if not keep_metadata:
+        # Lista: bez pełnych metadanych, ale z atrybucją wywołania bramki
+        # (X-GovAI-Feature/-End-User/-Client, user, api_key_id) do widoku szczegółów.
         d.pop("metadata", None)
+        if metadata:
+            attribution = metadata.get("attribution")
+            if isinstance(attribution, dict):
+                d["attribution"] = attribution
+            if metadata.get("has_images"):
+                d["has_images"] = True
+            if isinstance(metadata.get("pii_mode"), str):
+                d["pii_mode"] = metadata["pii_mode"]
     for k, v in d.items():
         if hasattr(v, 'isoformat'):
             d[k] = v.isoformat()

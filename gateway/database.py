@@ -172,7 +172,7 @@ async def get_providers_for_sensitivity(tenant_id: str, sensitivity_level: str) 
             """
             SELECT id, name, provider_type, model_ids, base_url,
                    api_key_env, api_key_encrypted, tenant_id,
-                   max_data_sensitivity, priority
+                   max_data_sensitivity, priority, api_version
             FROM providers
             WHERE active = true AND is_healthy = true
               AND (tenant_id IS NULL OR tenant_id = $1)
@@ -208,6 +208,7 @@ async def get_providers_for_sensitivity(tenant_id: str, sensitivity_level: str) 
             priority=row['priority'],
             tenant_id=owner,
             own_api_key=own_key,
+            api_version=row['api_version'],
         ))
     return result
 
@@ -221,7 +222,7 @@ async def get_agent(tenant_id: str, agent_id: str) -> Optional[AgentRecord]:
             """
             SELECT id, name, status, risk_level, requires_oversight, model_id,
                    allowed_data_cats, owner_email, team, monthly_budget_eur, annex_iii_cat,
-                   tenant_id
+                   tenant_id, allowed_models, pii_mode
             FROM agents
             WHERE id = $1 AND tenant_id = $2
             """,
@@ -243,4 +244,6 @@ async def get_agent(tenant_id: str, agent_id: str) -> Optional[AgentRecord]:
         monthly_budget_eur=float(row["monthly_budget_eur"] or 0),
         annex_iii_cat=row["annex_iii_cat"],
         tenant_id=str(row["tenant_id"]),
+        allowed_models=list(row["allowed_models"] or []),
+        pii_mode=row["pii_mode"] or "mask",
     )

@@ -1,0 +1,66 @@
+{
+  "count": "{count, plural, one {# entrada} other {# entradas}}",
+  "details": {
+    "blockReason": "Motivo do bloqueio",
+    "errorDetails": "Detalhes do erro",
+    "fields": {
+      "agent": "Agente",
+      "apiKeyId": "Chave de API",
+      "callId": "ID da chamada",
+      "client": "Aplicação cliente",
+      "cost": "Custo",
+      "endUser": "Utilizador final",
+      "eventType": "Tipo de evento",
+      "feature": "Funcionalidade da aplicação",
+      "hasImages": "Imagens no pedido",
+      "inputHash": "Hash da entrada",
+      "latency": "Latência",
+      "openaiUser": "Campo user",
+      "piiCategories": "Categorias de PII",
+      "piiMode": "Modo PII",
+      "result": "Resultado",
+      "taskId": "ID da tarefa"
+    },
+    "piiModes": {
+      "audit": "apenas auditoria",
+      "block": "bloqueio",
+      "mask": "mascaramento"
+    },
+    "title": "Detalhes da chamada",
+    "yes": "sim"
+  },
+  "filters": {
+    "days": {
+      "1": "Último dia",
+      "7": "Últimos 7 dias",
+      "30": "Últimos 30 dias"
+    },
+    "pii": {
+      "all": "Todas (PII)",
+      "with": "Com PII detetados",
+      "without": "Sem PII"
+    },
+    "result": {
+      "all": "Todos os resultados"
+    }
+  },
+  "header": {
+    "subtitle": "Registo imutável de todas as chamadas de agentes de IA",
+    "title": "Registo de auditoria"
+  },
+  "table": {
+    "columns": {
+      "agent": "Agente",
+      "details": "Detalhes",
+      "eventType": "Tipo de evento",
+      "latency": "Latência",
+      "pii": "PII",
+      "result": "Resultado",
+      "time": "Hora"
+    },
+    "empty": "Sem entradas neste período",
+    "loading": "A carregar...",
+    "piiEntities": "{count, plural, one {# entidade} other {# entidades}}",
+    "show": "Mostrar"
+  }
+}

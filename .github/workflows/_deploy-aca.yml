@@ -88,19 +88,20 @@ jobs:
             echo "### Tylko obrazy ($TAG) — build_only albo brak aplikacji govai-*$SUFFIX" >> "$GITHUB_STEP_SUMMARY"
           fi
 
-      # Bazy INT działają tylko pn–pt 09–18 Europe/Warsaw (int-schedule.yml). Deploy poza tymi
-      # godzinami uruchamia je na czas migracji i smoke testu, a na końcu zatrzymuje ponownie.
-      - name: INT poza godzinami pracy — start baz
+      # Bazy INT działają pn–pt 09–18 Europe/Warsaw (timery systemd na VM: govai-int-start/stop).
+      # Deploy NIE zakłada, że w godzinach pracy działają — zawsze uruchamia je na czas migracji
+      # (int-start jest idempotentne), a poza godzinami pracy na końcu zatrzymuje ponownie.
+      - name: INT — upewnij się, że bazy działają
         id: intdb
         if: steps.apps.outputs.deploy == 'true' && inputs.suffix == '-int'
         run: |
           set -euo pipefail
+          bash infra/db-vm/vm-run.sh 'bash /opt/govai-data/govai-data.sh int-start' | tail -n 10
           dow=$(TZ=Europe/Warsaw date +%u); hm=$(TZ=Europe/Warsaw date +%H%M)
           if [ "$dow" -le 5 ] && [ "$((10#$hm))" -ge 900 ] && [ "$((10#$hm))" -lt 1800 ]; then
-            echo "Godziny pracy — bazy INT działają"
+            echo "Godziny pracy — bazy INT zostają włączone"
             echo "started=false" >> "$GITHUB_OUTPUT"
           else
-            bash infra/db-vm/vm-run.sh 'bash /opt/govai-data/govai-data.sh int-start' | tail -n 10
             echo "started=true" >> "$GITHUB_OUTPUT"
           fi
 

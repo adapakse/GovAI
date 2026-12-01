@@ -3,6 +3,11 @@
 Przewodnik jak podłączyć agentów zbudowanych na popularnych frameworkach do bramki GovAI
 bez przepisywania logiki agenta.
 
+> Integracja zwykłej aplikacji (backend, BFF, CRM) przez SDK OpenAI — uwierzytelnienie
+> kluczem `gai_…`, wybór modelu, tryb PII, atrybucja, format błędów, HTTP 202 przy nadzorze:
+> **[docs/gateway-api.md](gateway-api.md)**. W przykładach niżej `api_key` to klucz API
+> bramki (`gai_…`, wysyłany jako `Authorization: Bearer`).
+
 ---
 
 ## Dlaczego integracja jest nietrywalna
@@ -67,7 +72,7 @@ from langchain_openai import ChatOpenAI
 llm = ChatOpenAI(
     model="claude-sonnet-4-6",
     base_url="http://localhost:8001/v1",
-    api_key="govai",                          # bramka ignoruje; autoryzacja przez nagłówek
+    api_key="gai_...",                        # klucz API bramki (Authorization: Bearer)
     default_headers={"X-Agent-ID": "a1000000-0000-0000-0000-000000000001"},
 )
 
@@ -85,7 +90,7 @@ from langchain_openai import ChatOpenAI
 llm = ChatOpenAI(
     model="claude-sonnet-4-6",
     base_url="http://localhost:8001/v1",
-    api_key="govai",
+    api_key="gai_...",
     default_headers={"X-Agent-ID": "a2000000-0000-0000-0000-000000000002"},
 )
 
@@ -106,7 +111,7 @@ from semantic_kernel import Kernel
 
 client = AsyncOpenAI(
     base_url="http://localhost:8001/v1",
-    api_key="govai",
+    api_key="gai_...",
     default_headers={"X-Agent-ID": "a1000000-0000-0000-0000-000000000001"},
 )
 

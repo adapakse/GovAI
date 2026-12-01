@@ -135,6 +135,11 @@
       "public_task": "Sarcină de interes public (art. 6 alin. (1) lit. (e))",
       "vital_interests": "Protejarea intereselor vitale (lit. (d))"
     },
+    "piiMode": {
+      "audit": "Doar audit",
+      "block": "Blochează",
+      "mask": "Maschează"
+    },
     "requirementStatus": {
       "na": "Nu se aplică",
       "no": "Lacună",
@@ -161,6 +166,8 @@
     "automatic": "automat",
     "declarationsIntro": "Evaluarea fiecărei cerințe de către persoana responsabilă — vizibilă în rapoartele PDF și în evaluarea conformității. Lista provine din catalogul de cerințe EU AI Act (Politici → Cerințe EU AI Act) pentru nivelul de risc „{risk}”.",
     "fields": {
+      "allowedModels": "Modele permise (câte unul pe rând)",
+      "allowedModelsHint": "Aplicația alege modelul prin câmpul „model” al cererii. Fără câmp — {model} (permis întotdeauna). Model din afara listei → eroare 400.",
       "complianceOfficer": "Responsabil de conformitate",
       "costAlertThreshold": "Prag de alertă bugetară (EUR)",
       "costAlertThresholdPlaceholder": "ex. 160 = alertă la 80%",
@@ -182,6 +189,12 @@
       "monthlyBudget": "Buget lunar (EUR)",
       "nextReviewDate": "Următoarea revizuire planificată",
       "outputModalities": "Modalități de ieșire (listă)",
+      "piiMode": "Tratarea datelor personale (PII)",
+      "piiModeHint": {
+        "audit": "Conținutul ajunge la model nemodificat; categoriile detectate sunt înregistrate în jurnalul de audit.",
+        "block": "O cerere cu date personale este respinsă (eroare 403) și nu ajunge la model.",
+        "mask": "Datele personale sunt mascate înainte de trimiterea către model (implicit)."
+      },
       "processesPersonalData": "Sistemul prelucrează date cu caracter personal",
       "selectPlaceholder": "— selectați —",
       "technicalContact": "Contact tehnic",
@@ -198,6 +211,7 @@
     "sections": {
       "contactsBudget": "Contacte și buget",
       "declarations": "Declarații de conformitate EU AI Act",
+      "gateway": "Gateway — integrarea aplicațiilor",
       "personalData": "Date cu caracter personal și RGPD",
       "technical": "Date tehnice",
       "versionReviews": "Versiune și revizuiri"

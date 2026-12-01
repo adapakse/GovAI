@@ -163,6 +163,16 @@ export default function AuditPage() {
                 [t('details.fields.inputHash'),     selected.input_hash ?? '—'],
                 [t('details.fields.latency'),       selected.latency_ms ? `${selected.latency_ms} ms` : '—'],
                 [t('details.fields.cost'),          selected.cost_eur ? `${Number(selected.cost_eur).toFixed(6)} EUR` : '—'],
+                // Atrybucja wywołania bramki — tylko gdy aplikacja ją przekazała
+                ...([
+                  [t('details.fields.feature'),    selected.attribution?.feature],
+                  [t('details.fields.endUser'),    selected.attribution?.end_user],
+                  [t('details.fields.client'),     selected.attribution?.client],
+                  [t('details.fields.openaiUser'), selected.attribution?.user],
+                  [t('details.fields.apiKeyId'),   selected.attribution?.api_key_id],
+                  [t('details.fields.piiMode'),    selected.pii_mode ? t(`details.piiModes.${selected.pii_mode}`) : undefined],
+                  [t('details.fields.hasImages'),  selected.has_images ? t('details.yes') : undefined],
+                ].filter(([, value]) => !!value) as [string, string][]),
               ].map(([label, value]) => (
                 <div key={label} className="flex gap-3">
                   <span className="text-mgray w-32 flex-shrink-0">{label}:</span>

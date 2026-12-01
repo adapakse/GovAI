@@ -46,7 +46,8 @@ def create_govai_llm(
     return ChatOpenAI(
         model=model,
         base_url=config.gateway_v1,
-        api_key="govai",  # bramka ignoruje api_key; autoryzacja przez X-Agent-ID
+        # Klucz bramki (gai_…) idzie jako Authorization: Bearer; bez klucza — JWT z api_token.
+        api_key=config.api_key or config.api_token or "govai",
         default_headers={"X-Agent-ID": config.agent_id},
         **kwargs,
     )
