@@ -2,6 +2,9 @@
   "Anthropic Claude (Cloud)": {
     "notes": "Provider zewnętrzny. Wymaga DPA. Nie używać dla danych objętych tajemnicą adwokacką."
   },
+  "Azure OpenAI (GovAI, UE)": {
+    "notes": "Azure OpenAI w subskrypcji platformy GovAI — wdrożenie regionalne w Szwecji (przetwarzanie wyłącznie w UE, umowa powierzenia Microsoft). Odpowiedni dla danych wewnętrznych i poufnych; nie dla danych objętych tajemnicą zawodową."
+  },
   "Bielik On-Prem (Local)": {
     "notes": "Model lokalny — tajemnica adwokacka OK. Aktywuj po uruchomieniu serwera Ollama."
   },

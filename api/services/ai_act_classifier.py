@@ -63,6 +63,21 @@ class ClassificationResult:
     key_obligations: list[str] = field(default_factory=list)
 
 
+def _parse_classification_json(raw: str) -> dict:
+    """JSON z odpowiedzi modelu — także w bloku ```json … ``` i z tekstem wokół."""
+    text = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw.strip(), flags=re.IGNORECASE)
+    json_match = re.search(r"\{.*\}", text, re.DOTALL)
+    if not json_match:
+        raise ValueError(f"Brak JSON w odpowiedzi klasyfikatora: {raw[:200]}")
+    try:
+        data = json.loads(json_match.group())
+    except json.JSONDecodeError as exc:
+        raise ValueError(f"Niepoprawny JSON klasyfikatora: {exc}") from exc
+    if data.get("risk_level") not in {"minimal", "limited", "high", "unacceptable"}:
+        raise ValueError(f"Nieznany risk_level: {data.get('risk_level')!r}")
+    return data
+
+
 async def classify_risk(description: str) -> ClassificationResult:
     """
     Klasyfikuje agenta AI według EU AI Act na podstawie opisu.
@@ -71,24 +86,29 @@ async def classify_risk(description: str) -> ClassificationResult:
     client = await anthropic_client()
 
     try:
-        response = await client.messages.create(
-            model=settings_service.get_str("models.classifier_model", settings.classifier_model),
-            max_tokens=600,
-            system=CLASSIFICATION_PROMPT + _LANGUAGE_INSTRUCTION.format(language=language_name_en()),
-            messages=[{
-                "role": "user",
-                "content": f"Opisz i sklasyfikuj następujący system AI:\n\n{description}",
-            }],
-        )
+        # Dwie próby: odpowiedź ucięta przez limit tokenów albo bez poprawnego JSON nie może
+        # po cichu skończyć się klasyfikacją „minimal” (2026-12-02: limit 600 ucinał JSON po polsku).
+        data = None
+        for attempt in (1, 2):
+            response = await client.messages.create(
+                model=settings_service.get_str("models.classifier_model", settings.classifier_model),
+                max_tokens=2000,
+                system=CLASSIFICATION_PROMPT + _LANGUAGE_INSTRUCTION.format(language=language_name_en()),
+                messages=[{
+                    "role": "user",
+                    "content": f"Opisz i sklasyfikuj następujący system AI:\n\n{description}",
+                }],
+            )
+            raw = response.content[0].text.strip()
+            try:
+                data = _parse_classification_json(raw)
+                break
+            except ValueError:
+                if attempt == 2:
+                    raise
+                logger.warning("Klasyfikator AI Act: niepoprawna odpowiedź (stop=%s) — ponawiam",
+                               getattr(response, "stop_reason", None))
 
-        raw = response.content[0].text.strip()
-
-        # Wyciągnij JSON z odpowiedzi (zabezpieczenie na wypadek dodatkowego tekstu)
-        json_match = re.search(r'\{.*\}', raw, re.DOTALL)
-        if not json_match:
-            raise ValueError(f"Brak JSON w odpowiedzi klasyfikatora: {raw[:200]}")
-
-        data = json.loads(json_match.group())
         return ClassificationResult(
             risk_level=data.get("risk_level", "minimal"),
             annex_iii_cat=data.get("annex_iii_cat") or None,

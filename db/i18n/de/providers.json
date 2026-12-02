@@ -2,6 +2,9 @@
   "Anthropic Claude (Cloud)": {
     "notes": "Externer Modellanbieter. Erfordert einen AVV (DPA). Nicht für Daten verwenden, die dem Anwaltsgeheimnis unterliegen."
   },
+  "Azure OpenAI (GovAI, UE)": {
+    "notes": "Azure OpenAI im Abonnement der GovAI-Plattform — regionale Bereitstellung in Schweden (Verarbeitung ausschließlich in der EU, Microsoft-AVV). Geeignet für interne und vertrauliche Daten; nicht für Daten unter Berufsgeheimnis."
+  },
   "Bielik On-Prem (Local)": {
     "notes": "Lokales Modell — für Daten unter Anwaltsgeheimnis geeignet. Nach dem Start des Ollama-Servers aktivieren."
   },
