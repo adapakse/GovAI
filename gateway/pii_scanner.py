@@ -67,16 +67,41 @@ def _make_pl_id_card_recognizer() -> PatternRecognizer:
 
 def _make_pl_phone_recognizer() -> PatternRecognizer:
     """Polskie numery telefonów."""
+    # Score = próg wykrywania (security.pii_confidence_threshold, domyślnie 0.7): przy 0.65 numer bez
+    # słowa kontekstu nigdy nie był wykrywany; kontekst („tel.”, „zadzwoń”) dodatkowo podbija wynik.
     pattern = Pattern(
         name="PL_PHONE",
-        regex=r"\b(?:\+48[\s-]?)?(?:\d{3}[\s-]?\d{3}[\s-]?\d{3}|\d{2}[\s-]?\d{3}[\s-]?\d{2}[\s-]?\d{2})\b",
-        score=0.65,
+        regex=r"(?<![\w+])(?:\+48[\s-]?)?(?:\d{3}[\s-]?\d{3}[\s-]?\d{3}|\d{2}[\s-]?\d{3}[\s-]?\d{2}[\s-]?\d{2})\b",
+        score=0.7,
     )
     return PatternRecognizer(
         supported_entity="PHONE_NUMBER",
         patterns=[pattern],
         supported_language="pl",
+        context=["tel", "telefon", "telefonu", "komórka", "komórkowy", "numer", "zadzwoń", "dzwonić",
+                 "oddzwonić", "oddzwoń", "sms", "phone", "mobile"],
     )
+
+
+# Polski model spaCy (pl_core_news_sm, NKJP) oznacza encje persName/placeName/geogName/orgName —
+# domyślne mapowanie Presidio zna tylko etykiety angielskie (PER, LOC, GPE…), więc bez tej mapy
+# nazwiska i miejsca w polskim tekście były odrzucane (wykryto 2026-12-02 na PROD: pii_count=0
+# dla „Jan Kowalski”). Daty z NER polskiego modelu celowo pominięte (labels_to_ignore) — nie
+# zmieniamy zachowania maskowania dat.
+_NER_MODEL_CONFIGURATION = {
+    "model_to_presidio_entity_mapping": {
+        "PER": "PERSON", "PERSON": "PERSON", "persName": "PERSON",
+        "LOC": "LOCATION", "GPE": "LOCATION", "LOCATION": "LOCATION", "FAC": "LOCATION",
+        "placeName": "LOCATION", "geogName": "LOCATION",
+        "DATE": "DATE_TIME", "TIME": "DATE_TIME",
+        "NORP": "NRP", "ORG": "ORGANIZATION", "orgName": "ORGANIZATION",
+    },
+    "labels_to_ignore": ["orgName", "ORG", "ORGANIZATION", "date", "time", "CARDINAL", "ORDINAL",
+                         "QUANTITY", "MONEY", "PERCENT", "PRODUCT", "EVENT", "WORK_OF_ART", "LAW",
+                         "LANGUAGE", "NORP"],
+    "low_confidence_score_multiplier": 0.4,
+    "low_score_entity_names": [],
+}
 
 
 class PIIScanner:
@@ -95,6 +120,7 @@ class PIIScanner:
                 {"lang_code": "pl", "model_name": "pl_core_news_sm"},
                 {"lang_code": "en", "model_name": "en_core_web_sm"},
             ],
+            "ner_model_configuration": _NER_MODEL_CONFIGURATION,
         }
         provider = NlpEngineProvider(nlp_configuration=config)
         nlp_engine = provider.create_engine()
