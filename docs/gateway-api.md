@@ -148,7 +148,11 @@ Typ providera `azure`:
 
 ## 8. Nadzór człowieka — HTTP 202
 
-Agent z wymaganym nadzorem nie dostaje odpowiedzi modelu od razu:
+Dotyczy agentów **wysokiego ryzyka** (art. 14 AI Act) z flagą nadzoru w rejestrze. Przy ryzyku
+ograniczonym i minimalnym flaga nadzoru oznacza środki organizacyjne (monitoring, wyłącznik, przegląd
+skutków) i **nie wstrzymuje** pojedynczych wywołań.
+
+Taki agent nie dostaje odpowiedzi modelu od razu:
 
 ```http
 HTTP/1.1 202 Accepted
