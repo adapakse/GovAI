@@ -11,6 +11,7 @@
 #   bash infra/aca/bootstrap.sh github       # tożsamość OIDC dla GitHub Actions + role
 #   bash infra/aca/bootstrap.sh apps int     # Container Apps + job migracji (obrazy startowe; CI podmienia)
 #   bash infra/aca/bootstrap.sh openai       # Azure OpenAI platformy (gpt-4.1-mini, region UE) + podpięcie do bramek
+#   bash infra/aca/bootstrap.sh privatelink <nazwa> <id-zasobu-AI-organizacji>  # prywatny endpoint do zasobu klienta
 #
 # Idempotentny: istniejące zasoby są pomijane, istniejące sekrety nie są nadpisywane.
 # Hasła generuje skrypt i zapisuje wyłącznie w Key Vault (nie wypisuje ich).
@@ -34,6 +35,7 @@ DB_ADMIN=govai                      # superużytkownik Postgresa w kontenerze (P
 VNET=vnet-govai;   VNET_PREFIX=10.50.0.0/16
 SNET_ACA=snet-aca; SNET_ACA_PREFIX=10.50.0.0/23     # delegowana do Microsoft.App/environments
 SNET_DATA=snet-data; SNET_DATA_PREFIX=10.50.2.0/27
+SNET_PE=snet-pe;   SNET_PE_PREFIX=10.50.2.32/27     # prywatne endpointy do zasobów AI organizacji
 NSG_DATA=nsg-govai-data
 DATA_IP=10.50.2.10
 # VM danych (quota subskrypcji: tylko rodziny BS i DSv3) — rozmiar nadpisywalny, np. Standard_D2s_v3
@@ -529,8 +531,8 @@ TRUST_FORWARDED_HOST=true DB_POOL_MAX=8 LOG_LEVEL=INFO"
 }
 
 # ── openai ───────────────────────────────────────────────────────────────────
-# Azure OpenAI platformy GovAI (decyzja 2026-12-02): tani model z UE dla organizacji, np. analiza
-# transkrypcji rozmów Worktrips. Wdrożenie REGIONALNE (sku Standard) w Sweden Central — przetwarzanie
+# Azure OpenAI platformy GovAI: model z UE wyłącznie dla klasyfikatora AI Act i trybu demo — organizacje
+# używają własnych zasobów AI (provider organizacji; łączność np. krokiem privatelink). Wdrożenie REGIONALNE (sku Standard) w Sweden Central — przetwarzanie
 # tylko w tym regionie UE; DataZoneStandard ma w nowej subskrypcji limit 0 (Poland Central też).
 # Bramka widzi go jako klucz platformy AZURE_OPENAI_API_KEY + AZURE_OPENAI_ENDPOINT (gateway/models.py);
 # provider w panelu platformy: typ azure, model_ids = nazwy wdrożeń, api_key_env = AZURE_OPENAI_API_KEY.
@@ -574,7 +576,50 @@ step_openai() {
   echo "  Provider w panelu platformy: typ azure, model_ids: $dep, api_key_env: AZURE_OPENAI_API_KEY (bez base_url)."
 }
 
+# ── privatelink ──────────────────────────────────────────────────────────────
+# Prywatny endpoint z vnet-govai do zasobu AI organizacji-klienta (np. Azure OpenAI z wyłączonym dostępem
+# publicznym). Modele platformy GovAI służą tylko klasyfikatorowi i trybowi demo — ruch produkcyjny klienta
+# idzie do JEGO zasobu (provider organizacji w panelu: typ azure, base_url = endpoint, własny klucz).
+# Zasób klienta jest zwykle w innym tenancie Entra: endpoint powstaje jako żądanie ręczne, które klient
+# zatwierdza na swoim zasobie (Sieć → Połączenia prywatnych punktów końcowych). Identyfikatora zasobu
+# klienta nie zapisujemy w repozytorium (repo publiczne) — podawany jako argument.
+# Rozpoznawanie nazw: strefa privatelink.openai.azure.com połączona z vnet-govai; rekord A dodawany
+# po zatwierdzeniu (ponowne uruchomienie kroku).
+step_privatelink() {
+  local name="${1:?nazwa endpointu, np. worktrips-openai}" target="${2:?id zasobu Azure klienta}"
+  local subres="${GOVAI_PE_SUBRESOURCE:-account}" zone="${GOVAI_PE_DNS_ZONE:-privatelink.openai.azure.com}"
+  local pe="pe-govai-$name"
+
+  log "Prywatny endpoint $pe → zasób klienta ($subres)"
+  $AZ network vnet subnet show -g "$RG" --vnet-name "$VNET" -n "$SNET_PE" --output none 2>/dev/null \
+    || $AZ network vnet subnet create -g "$RG" --vnet-name "$VNET" -n "$SNET_PE" \
+         --address-prefixes "$SNET_PE_PREFIX" --output none
+  $AZ network private-dns zone show -g "$RG" -n "$zone" --output none 2>/dev/null \
+    || $AZ network private-dns zone create -g "$RG" -n "$zone" --output none
+  $AZ network private-dns link vnet show -g "$RG" -z "$zone" -n "link-$VNET" --output none 2>/dev/null \
+    || $AZ network private-dns link vnet create -g "$RG" -z "$zone" -n "link-$VNET" \
+         --virtual-network "$VNET" --registration-enabled false --output none
+  $AZ network private-endpoint show -g "$RG" -n "$pe" --output none 2>/dev/null \
+    || $AZ network private-endpoint create -g "$RG" -n "$pe" -l "$LOC" --vnet-name "$VNET" --subnet "$SNET_PE" \
+         --private-connection-resource-id "$target" --group-id "$subres" --connection-name "$pe" \
+         --manual-request true --request-message "GovAI — bramka nadzoru AI ($name)" --output none
+
+  local state
+  state=$($AZ network private-endpoint show -g "$RG" -n "$pe" \
+    --query "manualPrivateLinkServiceConnections[0].privateLinkServiceConnectionState.status" -o tsv)
+  echo "  stan połączenia: $state"
+  if [ "$state" != "Approved" ]; then
+    echo "  Klient zatwierdza połączenie na swoim zasobie; potem uruchom ten krok ponownie (rekord DNS)."
+    return 0
+  fi
+  $AZ network private-endpoint dns-zone-group show -g "$RG" --endpoint-name "$pe" -n default --output none 2>/dev/null \
+    || $AZ network private-endpoint dns-zone-group create -g "$RG" --endpoint-name "$pe" -n default \
+         --private-dns-zone "$zone" --zone-name openai --output none
+  echo "  DNS: $($AZ network private-dns record-set a list -g "$RG" -z "$zone" --query "[].{n:name,ip:aRecords[0].ipv4Address}" -o tsv | tr '\n' ' ')"
+}
+
 case "${1:-}" in
+  privatelink) step_privatelink "${2:-}" "${3:-}" ;;
   openai)  step_openai ;;
   base)    step_base ;;
   network) step_network ;;
@@ -583,5 +628,5 @@ case "${1:-}" in
   datavm)  step_datavm ;;
   github)  step_github ;;
   apps)    step_apps "${2:?int|prod}" ;;
-  *) sed -n '2,18p' "$0"; exit 2 ;;
+  *) sed -n '2,19p' "$0"; exit 2 ;;
 esac
