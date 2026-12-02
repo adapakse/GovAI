@@ -6,6 +6,8 @@
     "summary_major_gaps": "{count} ważnych luk do uzupełnienia"
   },
   "errors": {
+    "delete_has_history": "Agent ma historię wywołań lub decyzji nadzoru — nie można go usunąć. AI Act wymaga przechowywania dokumentacji i logów; agent pozostaje wycofany.",
+    "delete_not_retired": "Usunąć można tylko agenta wycofanego. Najpierw zmień status na „Wycofany”.",
     "gateway_settings_forbidden": "Tryb PII i dozwolone modele agenta może zmieniać tylko partner lub administrator IT.",
     "invalid_allowed_models": "Nieprawidłowa lista modeli: najwyżej {max} nazw, każda do 100 znaków.",
     "invalid_pii_mode": "Nieprawidłowy tryb PII. Dozwolone: {allowed}",

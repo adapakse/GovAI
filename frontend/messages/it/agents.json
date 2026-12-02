@@ -88,7 +88,11 @@
   "list": {
     "actions": {
       "activate": "Attiva",
+      "delete": "Elimina",
+      "deleteConfirm": "Eliminare definitivamente l’agente “{name}” dal registro? L’operazione è irreversibile. Le chiavi API dell’agente saranno revocate.",
       "details": "Dettagli",
+      "retire": "Ritira",
+      "retireConfirm": "Ritirare l’agente “{name}”? Il gateway smetterà di accettarne le chiamate. Cronologia e documentazione restano.",
       "suspend": "Sospendi"
     },
     "annexIII": "Allegato III: {category}",

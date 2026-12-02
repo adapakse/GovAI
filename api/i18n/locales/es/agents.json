@@ -6,6 +6,8 @@
     "summary_major_gaps": "{count} carencias graves pendientes de subsanar"
   },
   "errors": {
+    "delete_has_history": "El agente tiene historial de llamadas o de supervisión y no puede eliminarse. La Ley de IA exige conservar la documentación y los registros; el agente sigue retirado.",
+    "delete_not_retired": "Solo se puede eliminar un agente retirado. Cambia primero su estado a «Retirado».",
     "gateway_settings_forbidden": "Solo un socio o un administrador de TI puede cambiar el modo PII y los modelos permitidos del agente.",
     "invalid_allowed_models": "Lista de modelos no válida: como máximo {max} nombres, cada uno de hasta 100 caracteres.",
     "invalid_pii_mode": "Modo PII no válido. Permitidos: {allowed}",

@@ -88,7 +88,11 @@
   "list": {
     "actions": {
       "activate": "Activate",
+      "delete": "Delete",
+      "deleteConfirm": "Permanently delete agent “{name}” from the registry? This cannot be undone. The agent’s API keys will be revoked.",
       "details": "Details",
+      "retire": "Retire",
+      "retireConfirm": "Retire agent “{name}”? The gateway will stop accepting its calls. History and documentation are kept.",
       "suspend": "Suspend"
     },
     "annexIII": "Annex III: {category}",

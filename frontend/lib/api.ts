@@ -280,6 +280,8 @@ export const api = {
     get: (id: string) => get<Agent>(`/agents/${id}`),
     create: (body: unknown) => post<Agent>('/agents', body),
     updateStatus: (id: string, status: AgentStatus) => patch(`/agents/${id}/status`, { status }),
+    // Tylko wycofany agent bez historii (API zwraca 409 z wyjaśnieniem)
+    delete: (id: string) => del<{ deleted: string; name: string }>(`/agents/${id}`),
     updateRegistry: (id: string, body: unknown) => patch(`/agents/${id}/registry`, body),
     compliance: (id: string) => get<ComplianceReport>(`/agents/${id}/compliance`),
     stats: (id: string, days = 30) => get<Record<string, unknown>>(`/agents/${id}/stats?days=${days}`),

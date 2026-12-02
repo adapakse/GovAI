@@ -146,6 +146,13 @@ Typ providera `azure`:
   **bez** URL — wtedy bramka używa endpointu platformy `AZURE_OPENAI_ENDPOINT`.
   Klucz platformy nigdy nie jest wysyłany na URL wpisany w providerze.
 
+**Modele platformy GovAI** (Anthropic, Azure OpenAI platformy itd.) służą klasyfikatorowi AI Act i trybowi
+demo. Organizacja podłącza **własny** zasób AI jako provider organizacji (własny klucz + URL). Gdy zasób
+ma wyłączony dostęp publiczny, GovAI łączy się prywatnym endpointem z sieci bramki:
+`bash infra/aca/bootstrap.sh privatelink <nazwa> <id-zasobu>` → organizacja zatwierdza połączenie na swoim
+zasobie (Sieć → Połączenia prywatnych punktów końcowych) → ponowne uruchomienie kroku dodaje rekord DNS.
+Priorytet providera organizacji niższy (= ważniejszy) niż providera platformy z tym samym modelem.
+
 ## 8. Nadzór człowieka — HTTP 202
 
 Dotyczy agentów **wysokiego ryzyka** (art. 14 AI Act) z flagą nadzoru w rejestrze. Przy ryzyku

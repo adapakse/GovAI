@@ -226,3 +226,47 @@ def test_demo_forbidden_for_regular_tenant(api, org_a, method, path):
     r = api.request(method, path, headers=auth(org_a.token), json={} if method == "POST" else None)
     assert r.status_code == 403, f"{method} {path} → {r.status_code}: {r.text[:300]}"
     assert snapshot(org_a.id) == before
+
+
+# ── Usuwanie agenta: tylko wycofany i bez historii ───────────────────────────
+
+def _insert_agent(org, status: str) -> str:
+    agent_id = str(uuid.uuid4())
+    admin_fetch(
+        """INSERT INTO agents (id, tenant_id, name, description, owner_name, owner_email,
+                               risk_level, status, requires_oversight, model_id)
+           VALUES ($1, $2, $3, 'Test usuwania', 'owner', 'owner@test.invalid',
+                   'minimal', $4::agent_status, false, 'test-model')""",
+        uuid.UUID(agent_id), uuid.UUID(org.id), f"delete-test {status} {agent_id[:8]}", status)
+    return agent_id
+
+
+def test_delete_retired_agent_without_history(api, org_a):
+    agent_id = _insert_agent(org_a, "retired")
+    key_id = uuid.uuid4()
+    admin_fetch(
+        """INSERT INTO api_keys (id, tenant_id, name, key_hash, key_prefix, agent_id)
+           VALUES ($1, $2, 'delete-test key', $3, 'gai_test', $4)""",
+        key_id, uuid.UUID(org_a.id), uuid.uuid4().hex, uuid.UUID(agent_id))
+    r = api.delete(f"/agents/{agent_id}", headers=auth(org_a.token))
+    assert r.status_code == 200, r.text
+    assert admin_val("SELECT count(*) FROM agents WHERE id = $1", uuid.UUID(agent_id)) == 0
+    assert admin_val("SELECT active FROM api_keys WHERE id = $1", key_id) is False
+
+
+def test_delete_active_agent_refused(api, org_a):
+    agent_id = _insert_agent(org_a, "active")
+    r = api.delete(f"/agents/{agent_id}", headers=auth(org_a.token))
+    assert r.status_code == 409, r.text
+    assert admin_val("SELECT count(*) FROM agents WHERE id = $1", uuid.UUID(agent_id)) == 1
+
+
+def test_delete_agent_with_audit_history_refused(api, org_a):
+    agent_id = _insert_agent(org_a, "retired")
+    admin_fetch(
+        """INSERT INTO audit_log (time, agent_id, call_id, event_type, policy_result, pii_count, tenant_id)
+           VALUES (NOW(), $1, $2, 'call_completed', 'allowed', 0, $3)""",
+        uuid.UUID(agent_id), uuid.uuid4(), uuid.UUID(org_a.id))
+    r = api.delete(f"/agents/{agent_id}", headers=auth(org_a.token))
+    assert r.status_code == 409, r.text
+    assert admin_val("SELECT count(*) FROM agents WHERE id = $1", uuid.UUID(agent_id)) == 1

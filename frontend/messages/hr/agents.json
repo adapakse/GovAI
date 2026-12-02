@@ -88,7 +88,11 @@
   "list": {
     "actions": {
       "activate": "Aktiviraj",
+      "delete": "Izbriši",
+      "deleteConfirm": "Trajno izbrisati agenta „{name}” iz registra? Radnja se ne može poništiti. API ključevi agenta bit će opozvani.",
       "details": "Pojedinosti",
+      "retire": "Povuci",
+      "retireConfirm": "Povući agenta „{name}”? Pristupnik više neće prihvaćati njegove pozive. Povijest i dokumentacija ostaju.",
       "suspend": "Suspendiraj"
     },
     "annexIII": "Prilog III.: {category}",
