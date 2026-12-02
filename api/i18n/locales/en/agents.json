@@ -6,6 +6,8 @@
     "summary_major_gaps": "{count} major gaps to be addressed"
   },
   "errors": {
+    "delete_has_history": "The agent has call or oversight history and cannot be deleted. The AI Act requires keeping documentation and logs; the agent stays retired.",
+    "delete_not_retired": "Only a retired agent can be deleted. Change its status to “Retired” first.",
     "gateway_settings_forbidden": "Only a partner or IT administrator can change the agent's PII mode and allowed models.",
     "invalid_allowed_models": "Invalid model list: at most {max} names, each up to 100 characters.",
     "invalid_pii_mode": "Invalid PII mode. Allowed: {allowed}",

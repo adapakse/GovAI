@@ -6,6 +6,7 @@ import { useTranslations } from 'next-intl';
 import { api, Agent, AgentStatus, RiskLevel, Provider } from '@/lib/api';
 import RiskBadge from '@/components/RiskBadge';
 import SearchBox from '@/components/SearchBox';
+import { useAuth } from '@/components/AuthProvider';
 import { matchesQuery, providerFieldsForModel } from '@/lib/search';
 
 const STATUS_STYLE: Record<AgentStatus, string> = {
@@ -31,6 +32,9 @@ const COLUMNS = ['name', 'risk', 'status', 'owner', 'model', 'oversight', 'actio
 export default function AgentsPage() {
   const t = useTranslations('agents');
   const tc = useTranslations('common');
+  const { user } = useAuth();
+  // Wycofanie i usunięcie — jak w API: partner / administrator IT
+  const isOrgAdmin = user?.role === 'partner' || user?.role === 'it_admin';
   const [agents, setAgents] = useState<Agent[]>([]);
   const [providers, setProviders] = useState<Provider[]>([]);
   const [loading, setLoading] = useState(true);
@@ -60,6 +64,25 @@ export default function AgentsPage() {
   async function changeStatus(id: string, status: AgentStatus) {
     await api.agents.updateStatus(id, status);
     load();
+  }
+
+  async function retire(a: Agent) {
+    if (!confirm(t('list.actions.retireConfirm', { name: a.name }))) return;
+    try {
+      await changeStatus(a.id, 'retired');
+    } catch (e) {
+      alert(e instanceof Error ? e.message : String(e));
+    }
+  }
+
+  async function remove(a: Agent) {
+    if (!confirm(t('list.actions.deleteConfirm', { name: a.name }))) return;
+    try {
+      await api.agents.delete(a.id);
+      load();
+    } catch (e) {
+      alert(e instanceof Error ? e.message : String(e));
+    }
   }
 
   return (
@@ -171,6 +194,22 @@ export default function AgentsPage() {
                         className="text-xs text-green-400 border border-green-700/50 px-2 py-1 rounded hover:bg-green-900/30 transition-colors"
                       >
                         {t('list.actions.activate')}
+                      </button>
+                    )}
+                    {isOrgAdmin && (a.status === 'active' || a.status === 'suspended') && (
+                      <button
+                        onClick={() => retire(a)}
+                        className="text-xs text-mgray border border-mgray/30 px-2 py-1 rounded hover:bg-blue/20 transition-colors"
+                      >
+                        {t('list.actions.retire')}
+                      </button>
+                    )}
+                    {isOrgAdmin && a.status === 'retired' && (
+                      <button
+                        onClick={() => remove(a)}
+                        className="text-xs text-red-400 border border-red-700/50 px-2 py-1 rounded hover:bg-red-900/30 transition-colors"
+                      >
+                        {t('list.actions.delete')}
                       </button>
                     )}
                     <Link

@@ -88,7 +88,11 @@
   "list": {
     "actions": {
       "activate": "Activer",
+      "delete": "Supprimer",
+      "deleteConfirm": "Supprimer définitivement l’agent « {name} » du registre ? Cette action est irréversible. Les clés API de l’agent seront révoquées.",
       "details": "Détails",
+      "retire": "Retirer",
+      "retireConfirm": "Retirer l’agent « {name} » ? La passerelle n’acceptera plus ses appels. L’historique et la documentation sont conservés.",
       "suspend": "Suspendre"
     },
     "annexIII": "Annexe III : {category}",

@@ -88,7 +88,11 @@
   "list": {
     "actions": {
       "activate": "Aktywuj",
+      "delete": "Usuń",
+      "deleteConfirm": "Trwale usunąć agenta „{name}” z rejestru? Operacji nie można cofnąć. Klucze API agenta zostaną unieważnione.",
       "details": "Szczegóły",
+      "retire": "Wycofaj",
+      "retireConfirm": "Wycofać agenta „{name}”? Bramka przestanie przyjmować jego wywołania. Historia i dokumentacja zostają.",
       "suspend": "Zawieś"
     },
     "annexIII": "Aneks III: {category}",

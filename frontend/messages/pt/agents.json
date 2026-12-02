@@ -88,7 +88,11 @@
   "list": {
     "actions": {
       "activate": "Ativar",
+      "delete": "Eliminar",
+      "deleteConfirm": "Eliminar definitivamente o agente «{name}» do registo? Esta ação não pode ser anulada. As chaves API do agente serão revogadas.",
       "details": "Detalhes",
+      "retire": "Retirar",
+      "retireConfirm": "Retirar o agente «{name}»? O gateway deixará de aceitar as suas chamadas. O histórico e a documentação mantêm-se.",
       "suspend": "Suspender"
     },
     "annexIII": "Anexo III: {category}",
