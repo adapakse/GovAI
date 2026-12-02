@@ -339,6 +339,7 @@ def test_attribution_in_audit(env, client):
 # ── 8. Nadzór (202), błędy modelu ──────────────────────────────────────────
 
 def test_oversight_returns_202(env, client):
+    env.agent.risk_level = "high"
     env.agent.requires_oversight = True
     r = _post(client, {"messages": MSG})
     assert r.status_code == 202
@@ -349,6 +350,14 @@ def test_oversight_returns_202(env, client):
     assert body["choices"][0]["message"]["content"] is None
     assert r.headers["X-GovAI-Oversight-ID"] == body["oversight_id"]
     assert not env.llm_calls
+
+
+def test_oversight_flag_below_high_risk_does_not_hold_call(env, client):
+    # Ryzyko ograniczone: flaga nadzoru to środek organizacyjny — odpowiedź modelu od razu.
+    env.agent.requires_oversight = True
+    r = _post(client, {"messages": MSG})
+    assert r.status_code == 200
+    assert env.llm_calls
 
 
 def test_llm_timeout_504(env, client):
