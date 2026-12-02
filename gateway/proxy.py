@@ -150,6 +150,29 @@ _LITELLM_PREFIX = {
 }
 
 
+_JSON_ONLY_INSTRUCTION = "Respond with a single valid JSON object only, with no text before or after it."
+
+
+def _anthropic_json_object_as_instruction(llm_params: dict, messages: list[dict]) -> list[dict]:
+    """
+    response_format {"type": "json_object"} (bez schematu) dla Anthropic: LiteLLM zamienia go na
+    wymuszone narzędzie json_tool_call z pustym schematem — model zwraca wtedy pusty obiekt {},
+    a definicja narzędzia dokłada setki tokenów (2026-12-02, Worktrips CRM, Claude Haiku).
+    Zamiast tego: bez response_format, polecenie zwrócenia samego JSON w wiadomości systemowej.
+    json_schema zostaje bez zmian (schemat trafia do narzędzia i działa).
+    """
+    rf = llm_params.get("response_format")
+    if not isinstance(rf, dict) or rf.get("type") != "json_object":
+        return messages
+    llm_params.pop("response_format")
+    out = [dict(m) for m in messages]
+    for m in out:
+        if m.get("role") == "system" and isinstance(m.get("content"), str):
+            m["content"] = f"{m['content']}\n\n{_JSON_ONLY_INSTRUCTION}"
+            return out
+    return [{"role": "system", "content": _JSON_ONLY_INSTRUCTION}, *out]
+
+
 def _provider_model_name(provider: ProviderRecord, preferred_model: str) -> str:
     return preferred_model if preferred_model in provider.model_ids else (
         provider.model_ids[0] if provider.model_ids else preferred_model
@@ -582,6 +605,9 @@ async def handle_chat_completion(request: Request) -> Any:
         for name in [p for p in llm_params if p in SOFT_PARAMS and p not in supported]:
             logger.info("Parametr '%s' pominięty — nieobsługiwany przez %s", name, selected_provider.name)
             llm_params.pop(name)
+
+    if selected_provider.provider_type == "anthropic":
+        clean_messages = _anthropic_json_object_as_instruction(llm_params, clean_messages)
 
     try:
         response = await litellm.acompletion(

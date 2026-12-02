@@ -443,3 +443,29 @@ def test_pii_runs_off_event_loop(scanner):
         return ticks
 
     assert asyncio.run(run()) > 1
+
+
+# ── Anthropic: json_object bez schematu jako polecenie, nie wymuszone narzędzie ──
+
+def test_anthropic_json_object_becomes_instruction(env, client):
+    env.provider.provider_type = "anthropic"
+    r = _post(client, {"messages": [{"role": "system", "content": "Oceń firmę."}, *MSG],
+                       "response_format": {"type": "json_object"}})
+    assert r.status_code == 200, r.text
+    call = env.llm_calls[-1]
+    assert "response_format" not in call
+    assert call["messages"][0]["role"] == "system"
+    assert "JSON" in call["messages"][0]["content"] and call["messages"][0]["content"].startswith("Oceń firmę.")
+
+
+def test_anthropic_json_schema_passed_through(env, client):
+    env.provider.provider_type = "anthropic"
+    r = _post(client, {"messages": MSG, "response_format": JSON_SCHEMA_FORMAT})
+    assert r.status_code == 200, r.text
+    assert env.llm_calls[-1]["response_format"] == JSON_SCHEMA_FORMAT
+
+
+def test_openai_json_object_unchanged(env, client):
+    r = _post(client, {"messages": MSG, "response_format": {"type": "json_object"}})
+    assert r.status_code == 200, r.text
+    assert env.llm_calls[-1]["response_format"] == {"type": "json_object"}
