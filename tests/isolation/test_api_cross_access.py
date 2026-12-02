@@ -17,6 +17,7 @@ CROSS_CALLS = [
     ("GET",    "/agents/{agent_id}/report", None),
     ("GET",    "/agents/{agent_id}/report/pdf", None),
     ("PATCH",  "/agents/{agent_id}/status", {"status": "suspended"}),
+    ("DELETE", "/agents/{agent_id}", None),
     ("PATCH",  "/agents/{agent_id}/registry", {"version": "6.6.6", "intended_purpose": "hacked"}),
     ("PUT",    "/policies/{policy_id}", {"name": "hacked", "active": False}),
     ("PATCH",  "/policies/{policy_id}/keywords", {"keywords": ["hacked"]}),

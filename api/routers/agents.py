@@ -237,6 +237,31 @@ async def update_status(
     return {"agent_id": agent_id, "name": row["name"], "old_status": row["status"], "new_status": body.status}
 
 
+@router.delete("/{agent_id}")
+async def delete_agent(
+    agent_id: str,
+    user: CurrentUser = Depends(require_role("partner", "it_admin")),
+):
+    """
+    Usunięcie agenta z rejestru — tylko wycofanego (retired) i bez historii (wywołania w dzienniku
+    audytu, kolejka nadzoru), np. duplikat albo pomyłkowa rejestracja. Agent z historią zostaje
+    wycofany: AI Act wymaga przechowywania dokumentacji i logów (art. 12, 19, 26 ust. 6).
+    """
+    row = await agents_repo.get_agent_status(agent_id)
+    if not row:
+        raise HTTPException(404, t("agents.errors.not_found", agent_id=agent_id))
+    if row["status"] != "retired":
+        raise HTTPException(409, t("agents.errors.delete_not_retired"))
+    if await agents_repo.agent_has_history(agent_id):
+        raise HTTPException(409, t("agents.errors.delete_has_history"))
+
+    deleted = await agents_repo.delete_retired_agent(agent_id)
+    if not deleted:
+        raise HTTPException(409, t("agents.errors.delete_has_history"))
+    logger.info("Agent %s (%s) usunięty z rejestru przez %s", deleted["name"], agent_id, user.email)
+    return {"deleted": str(deleted["id"]), "name": deleted["name"]}
+
+
 @router.patch("/{agent_id}/registry")
 async def update_registry(
     agent_id: str,

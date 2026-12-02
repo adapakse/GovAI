@@ -112,6 +112,36 @@ async def update_status(agent_id: str, status: str) -> str:
     )
 
 
+async def agent_has_history(agent_id: str) -> bool:
+    """Czy agent ma wpisy w dzienniku audytu lub kolejce nadzoru (wtedy nie wolno go usunąć)."""
+    pool = get_pool()
+    return await pool.fetchval(
+        "SELECT EXISTS (SELECT 1 FROM audit_log WHERE agent_id = $1)"
+        " OR EXISTS (SELECT 1 FROM oversight_queue WHERE agent_id = $1)",
+        agent_id,
+    )
+
+
+async def delete_retired_agent(agent_id: str):
+    """
+    Usuwa wycofanego agenta bez historii; klucze API agenta są unieważniane (FK ustawia agent_id
+    na NULL — nieaktywny klucz bez agenta nie przejdzie przez bramkę). Warunki powtórzone w DELETE,
+    żeby wywołanie zapisane między sprawdzeniem a usunięciem nie zostało osierocone. Record|None.
+    """
+    pool = get_pool()
+    async with pool.acquire() as conn:
+        async with conn.transaction():
+            await conn.execute("UPDATE api_keys SET active = false WHERE agent_id = $1", agent_id)
+            return await conn.fetchrow(
+                """DELETE FROM agents a
+                    WHERE a.id = $1 AND a.status = 'retired'
+                      AND NOT EXISTS (SELECT 1 FROM audit_log WHERE agent_id = a.id)
+                      AND NOT EXISTS (SELECT 1 FROM oversight_queue WHERE agent_id = a.id)
+                RETURNING a.id, a.name""",
+                agent_id,
+            )
+
+
 async def get_agent_id_only(agent_id: str):
     """Zwraca wyłącznie id agenta (sprawdzenie istnienia). Record|None."""
     pool = get_pool()

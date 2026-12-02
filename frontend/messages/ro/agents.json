@@ -88,7 +88,11 @@
   "list": {
     "actions": {
       "activate": "Activare",
+      "delete": "Șterge",
+      "deleteConfirm": "Ștergeți definitiv agentul „{name}” din registru? Operațiunea nu poate fi anulată. Cheile API ale agentului vor fi revocate.",
       "details": "Detalii",
+      "retire": "Retrage",
+      "retireConfirm": "Retrageți agentul „{name}”? Gateway-ul nu va mai accepta apelurile lui. Istoricul și documentația se păstrează.",
       "suspend": "Suspendare"
     },
     "annexIII": "Anexa III: {category}",

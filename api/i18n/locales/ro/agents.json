@@ -6,6 +6,8 @@
     "summary_major_gaps": "{count} lacune majore de remediat"
   },
   "errors": {
+    "delete_has_history": "Agentul are istoric de apeluri sau de supraveghere și nu poate fi șters. AI Act impune păstrarea documentației și a jurnalelor; agentul rămâne retras.",
+    "delete_not_retired": "Doar un agent retras poate fi șters. Schimbați mai întâi starea în „Retras”.",
     "gateway_settings_forbidden": "Doar un partener sau un administrator IT poate modifica modul PII și modelele permise ale agentului.",
     "invalid_allowed_models": "Listă de modele nevalidă: cel mult {max} nume, fiecare de până la 100 de caractere.",
     "invalid_pii_mode": "Mod PII nevalid. Permise: {allowed}",

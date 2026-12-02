@@ -6,6 +6,8 @@
     "summary_major_gaps": "{count} lacune(s) majeure(s) à combler"
   },
   "errors": {
+    "delete_has_history": "L’agent a un historique d’appels ou de supervision et ne peut pas être supprimé. L’AI Act impose de conserver la documentation et les journaux ; l’agent reste retiré.",
+    "delete_not_retired": "Seul un agent retiré peut être supprimé. Passez d’abord son statut à « Retiré ».",
     "gateway_settings_forbidden": "Seul un associé ou un administrateur informatique peut modifier le mode PII et les modèles autorisés de l’agent.",
     "invalid_allowed_models": "Liste de modèles non valide : au plus {max} noms, chacun de 100 caractères maximum.",
     "invalid_pii_mode": "Mode PII non valide. Autorisés : {allowed}",

@@ -6,6 +6,8 @@
     "summary_major_gaps": "ozbiljni nedostaci koje treba otkloniti: {count}"
   },
   "errors": {
+    "delete_has_history": "Agent ima povijest poziva ili nadzora i ne može se izbrisati. Akt o UI zahtijeva čuvanje dokumentacije i zapisa; agent ostaje povučen.",
+    "delete_not_retired": "Izbrisati se može samo povučeni agent. Najprije promijenite status u „Povučen”.",
     "gateway_settings_forbidden": "PII način i dopuštene modele agenta može mijenjati samo partner ili IT administrator.",
     "invalid_allowed_models": "Nevažeći popis modela: najviše {max} naziva, svaki do 100 znakova.",
     "invalid_pii_mode": "Nevažeći PII način. Dopušteni: {allowed}",

@@ -88,7 +88,11 @@
   "list": {
     "actions": {
       "activate": "Activar",
+      "delete": "Eliminar",
+      "deleteConfirm": "¿Eliminar definitivamente el agente «{name}» del registro? No se puede deshacer. Se revocarán las claves API del agente.",
       "details": "Detalles",
+      "retire": "Retirar",
+      "retireConfirm": "¿Retirar el agente «{name}»? La pasarela dejará de aceptar sus llamadas. El historial y la documentación se conservan.",
       "suspend": "Suspender"
     },
     "annexIII": "Anexo III: {category}",
