@@ -612,7 +612,8 @@ step_privatelink() {
     echo "  Klient zatwierdza połączenie na swoim zasobie; potem uruchom ten krok ponownie (rekord DNS)."
     return 0
   fi
-  $AZ network private-endpoint dns-zone-group show -g "$RG" --endpoint-name "$pe" -n default --output none 2>/dev/null \
+  # show dla nieistniejącej grupy nie zwraca błędu — sprawdzamy listę
+  [ -n "$($AZ network private-endpoint dns-zone-group list -g "$RG" --endpoint-name "$pe" --query "[?name=='default'].name" -o tsv)" ] \
     || $AZ network private-endpoint dns-zone-group create -g "$RG" --endpoint-name "$pe" -n default \
          --private-dns-zone "$zone" --zone-name openai --output none
   echo "  DNS: $($AZ network private-dns record-set a list -g "$RG" -z "$zone" --query "[].{n:name,ip:aRecords[0].ipv4Address}" -o tsv | tr '\n' ' ')"
