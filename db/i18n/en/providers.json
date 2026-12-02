@@ -2,6 +2,9 @@
   "Anthropic Claude (Cloud)": {
     "notes": "External provider. Requires a DPA. Do not use for data covered by legal professional privilege."
   },
+  "Azure OpenAI (GovAI, UE)": {
+    "notes": "Azure OpenAI in the GovAI platform subscription — regional deployment in Sweden (processing within the EU only, Microsoft DPA). Suitable for internal and confidential data; not for data covered by professional secrecy."
+  },
   "Bielik On-Prem (Local)": {
     "notes": "Local model — suitable for data covered by legal professional privilege. Activate once the Ollama server is running."
   },

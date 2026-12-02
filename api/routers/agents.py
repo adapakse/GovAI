@@ -4,7 +4,7 @@ from typing import Optional
 from uuid import uuid4
 
 from fastapi import APIRouter, Depends, HTTPException, Query
-from pydantic import BaseModel, field_validator
+from pydantic import BaseModel, Field, field_validator
 
 from dependencies.auth import CurrentUser, get_current_user, require_role
 from i18n import t
@@ -100,19 +100,19 @@ class AgentRegistryUpdate(BaseModel):
 
     # Dane i prywatność
     processes_personal_data:  Optional[bool]  = None
-    gdpr_legal_basis:         Optional[str]   = None
+    gdpr_legal_basis:         Optional[str]   = Field(None, max_length=2000)
     data_retention_days:      Optional[int]   = None
 
     # Przeznaczenie
-    intended_purpose:         Optional[str]   = None
-    intended_users:           Optional[str]   = None
-    geographic_scope:         Optional[str]   = None
+    intended_purpose:         Optional[str]   = Field(None, max_length=5000)
+    intended_users:           Optional[str]   = Field(None, max_length=2000)
+    geographic_scope:         Optional[str]   = Field(None, max_length=500)
 
     # Techniczne
     input_modalities:         Optional[list[str]] = None
     output_modalities:        Optional[list[str]] = None
     integration_points:       Optional[list[str]] = None
-    model_version:            Optional[str]   = None
+    model_version:            Optional[str]   = Field(None, max_length=500)
 
     # Kontakty
     technical_contact_email:  Optional[str]   = None

@@ -10,6 +10,7 @@
 #   bash infra/aca/bootstrap.sh datavm       # VM z Postgres+TimescaleDB i Redis (PROD+INT), role, pliki na VM
 #   bash infra/aca/bootstrap.sh github       # tożsamość OIDC dla GitHub Actions + role
 #   bash infra/aca/bootstrap.sh apps int     # Container Apps + job migracji (obrazy startowe; CI podmienia)
+#   bash infra/aca/bootstrap.sh openai       # Azure OpenAI platformy (gpt-4.1-mini, region UE) + podpięcie do bramek
 #
 # Idempotentny: istniejące zasoby są pomijane, istniejące sekrety nie są nadpisywane.
 # Hasła generuje skrypt i zapisuje wyłącznie w Key Vault (nie wypisuje ich).
@@ -527,7 +528,54 @@ TRUST_FORWARDED_HOST=true DB_POOL_MAX=8 LOG_LEVEL=INFO"
   echo "  Adres techniczny edge: https://$($AZ containerapp show -g "$RG" -n "govai-edge$sfx" --query properties.configuration.ingress.fqdn -o tsv)"
 }
 
+# ── openai ───────────────────────────────────────────────────────────────────
+# Azure OpenAI platformy GovAI (decyzja 2026-12-02): tani model z UE dla organizacji, np. analiza
+# transkrypcji rozmów Worktrips. Wdrożenie REGIONALNE (sku Standard) w Sweden Central — przetwarzanie
+# tylko w tym regionie UE; DataZoneStandard ma w nowej subskrypcji limit 0 (Poland Central też).
+# Bramka widzi go jako klucz platformy AZURE_OPENAI_API_KEY + AZURE_OPENAI_ENDPOINT (gateway/models.py);
+# provider w panelu platformy: typ azure, model_ids = nazwy wdrożeń, api_key_env = AZURE_OPENAI_API_KEY.
+step_openai() {
+  local acc="oai-govai-$(printf '%s' "$SUB" | sha256sum | cut -c1-6)"
+  local loc="${GOVAI_OPENAI_LOCATION:-swedencentral}"
+  local dep="${GOVAI_OPENAI_DEPLOYMENT:-gpt-4.1-mini}" ver="${GOVAI_OPENAI_MODEL_VERSION:-2025-04-14}"
+  local cap="${GOVAI_OPENAI_TPM_K:-50}"   # tysiące tokenów na minutę (limit regionu: 200)
+
+  log "Azure OpenAI $acc ($loc), wdrożenie $dep (Standard, ${cap}k TPM)"
+  $AZ cognitiveservices account show -g "$RG" -n "$acc" --output none 2>/dev/null \
+    || $AZ cognitiveservices account create -g "$RG" -n "$acc" -l "$loc" --kind OpenAI --sku S0 \
+         --custom-domain "$acc" --yes --output none
+  $AZ cognitiveservices account deployment show -g "$RG" -n "$acc" --deployment-name "$dep" --output none 2>/dev/null \
+    || $AZ cognitiveservices account deployment create -g "$RG" -n "$acc" --deployment-name "$dep" \
+         --model-name "$dep" --model-version "$ver" --model-format OpenAI \
+         --sku-name Standard --sku-capacity "$cap" --output none
+
+  local endpoint key
+  endpoint=$($AZ cognitiveservices account show -g "$RG" -n "$acc" --query properties.endpoint -o tsv)
+  key=$($AZ cognitiveservices account keys list -g "$RG" -n "$acc" --query key1 -o tsv)
+  # Zapis tylko przy zmianie (np. po rotacji klucza); wartości nie są wypisywane.
+  if ! kv_has azure-openai-api-key || [ "$(kv_get azure-openai-api-key)" != "$key" ]; then
+    $AZ keyvault secret set --vault-name "$KV" -n azure-openai-api-key --value "$key" --output none
+    echo "  sekret azure-openai-api-key — ustawiony"
+  else
+    echo "  sekret azure-openai-api-key — bez zmian"
+  fi
+  key=""
+
+  local kv_uri="https://$KV.vault.azure.net/secrets" sfx app
+  for sfx in "" "-int"; do
+    app="govai-gateway$sfx"
+    $AZ containerapp show -g "$RG" -n "$app" --output none 2>/dev/null || { echo "  $app — brak (pomijam)"; continue; }
+    $AZ containerapp secret set -g "$RG" -n "$app" \
+      --secrets "azure-openai-api-key=keyvaultref:$kv_uri/azure-openai-api-key,identityref:system" --output none
+    $AZ containerapp update -g "$RG" -n "$app" --set-env-vars \
+      AZURE_OPENAI_API_KEY=secretref:azure-openai-api-key AZURE_OPENAI_ENDPOINT="$endpoint" --output none
+    echo "  $app — podpięty ($endpoint)"
+  done
+  echo "  Provider w panelu platformy: typ azure, model_ids: $dep, api_key_env: AZURE_OPENAI_API_KEY (bez base_url)."
+}
+
 case "${1:-}" in
+  openai)  step_openai ;;
   base)    step_base ;;
   network) step_network ;;
   backup)  step_backup ;;
@@ -535,5 +583,5 @@ case "${1:-}" in
   datavm)  step_datavm ;;
   github)  step_github ;;
   apps)    step_apps "${2:?int|prod}" ;;
-  *) sed -n '2,17p' "$0"; exit 2 ;;
+  *) sed -n '2,18p' "$0"; exit 2 ;;
 esac

@@ -2,6 +2,9 @@
   "Anthropic Claude (Cloud)": {
     "notes": "Fournisseur externe. Nécessite un DPA. Ne pas utiliser pour des données couvertes par le secret professionnel de l’avocat."
   },
+  "Azure OpenAI (GovAI, UE)": {
+    "notes": "Azure OpenAI dans l’abonnement de la plateforme GovAI — déploiement régional en Suède (traitement uniquement dans l’UE, DPA Microsoft). Adapté aux données internes et confidentielles ; pas aux données couvertes par le secret professionnel."
+  },
   "Bielik On-Prem (Local)": {
     "notes": "Modèle local — compatible avec le secret professionnel de l’avocat. À activer après le démarrage du serveur Ollama."
   },
