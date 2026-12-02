@@ -2,6 +2,9 @@
   "Anthropic Claude (Cloud)": {
     "notes": "Zunanji dobavitelj. Zahteva DPA. Ne uporabljajte za podatke, zaščitene z odvetniško tajnostjo."
   },
+  "Azure OpenAI (GovAI, UE)": {
+    "notes": "Azure OpenAI v naročnini platforme GovAI — regionalna namestitev na Švedskem (obdelava izključno v EU, Microsoftova pogodba o obdelavi). Primeren za notranje in zaupne podatke; ne za podatke, zaščitene s poklicno skrivnostjo."
+  },
   "Bielik On-Prem (Local)": {
     "notes": "Lokalni model — primeren za podatke pod odvetniško tajnostjo. Aktivirajte ga po zagonu strežnika Ollama."
   },
