@@ -9,6 +9,11 @@ from models import AgentRecord, PIIScanResult, PolicyDecision
 
 logger = logging.getLogger(__name__)
 
+# Akceptacja człowieka przed każdym wywołaniem tylko dla wysokiego ryzyka (art. 14 AI Act). Przy
+# limited/minimal flaga requires_oversight z rejestru to środek organizacyjny (monitoring, wyłącznik,
+# przegląd skutków) — widoczny w rejestrze i raportach, ale nie wstrzymuje pojedynczych wywołań.
+PER_CALL_OVERSIGHT_RISK_LEVELS = frozenset({"high", "unacceptable"})
+
 
 def _text_from_messages(messages: list[dict]) -> str:
     # Tekst, części tekstowe listy content i argumenty tool_calls — bez obrazów.
@@ -25,7 +30,7 @@ class PolicyEngine:
     Ocena żądania (evaluate) jest synchroniczna i używa wyłącznie reguł organizacji
     agenta (agent.tenant_id) — reguły jednej organizacji nigdy nie trafiają do innej.
 
-    Kolejność: deny rules (wg priorytetu) → oversight_required (flaga agenta) → allowed.
+    Kolejność: deny rules (wg priorytetu) → oversight_required (flaga agenta, tylko wysokie ryzyko) → allowed.
     """
 
     def __init__(self) -> None:
@@ -102,8 +107,8 @@ class PolicyEngine:
                         reason_params=reason_params,
                     )
 
-        # ── Nadzór człowieka (flaga agenta z rejestru) ────────────────────────
-        if agent.requires_oversight:
+        # ── Nadzór człowieka (flaga agenta z rejestru, tylko wysokie ryzyko) ──
+        if agent.requires_oversight and agent.risk_level in PER_CALL_OVERSIGHT_RISK_LEVELS:
             logger.info(
                 "Agent %s wymaga nadzoru człowieka (ryzyko: %s)", agent.id, agent.risk_level
             )

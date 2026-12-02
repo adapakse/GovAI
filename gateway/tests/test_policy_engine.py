@@ -92,6 +92,15 @@ def test_requires_oversight_for_high_risk(engine):
     assert decision.policy_id == "A-001"
 
 
+@pytest.mark.parametrize("risk_level", ["limited", "minimal"])
+def test_oversight_flag_does_not_hold_calls_below_high_risk(engine, risk_level):
+    """Przy limited/minimal flaga nadzoru jest środkiem organizacyjnym — wywołanie przechodzi."""
+    agent = make_agent(risk_level=risk_level, requires_oversight=True)
+    messages = [{"role": "user", "content": "Przeanalizuj transkrypcję rozmowy handlowej"}]
+    decision = engine.evaluate(agent, messages, make_pii())
+    assert decision.result == "allowed"
+
+
 def test_high_risk_injection_blocked_before_oversight(engine):
     """Reguły globalne mają wyższy priorytet niż wymóg nadzoru."""
     agent = make_agent(risk_level="high", requires_oversight=True)
