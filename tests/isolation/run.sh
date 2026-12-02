@@ -42,6 +42,9 @@ fi
 
 echo "Sieć: $NETWORK; TENANT_BASE_DOMAINS='${TENANT_BASE_DOMAINS}'"
 
+# Pobranie obrazu bez szumu w logu („Unable to find image… Pulling”) — to nie błąd.
+docker image inspect python:3.12-slim >/dev/null 2>&1 || docker pull -q python:3.12-slim >/dev/null
+
 MSYS_NO_PATHCONV=1 docker run --rm \
     --network "$NETWORK" \
     -v "$TESTS_DIR:/tests" \
