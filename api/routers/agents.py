@@ -122,7 +122,8 @@ class AgentRegistryUpdate(BaseModel):
     monthly_budget_eur:       Optional[float] = None
     cost_alert_threshold_eur: Optional[float] = None
 
-    # Bramka (tylko partner / it_admin)
+    # Bramka (tylko partner / it_admin); model_id — domyślny model agenta, zawsze dozwolony w bramce
+    model_id:                 Optional[str]   = Field(None, min_length=1, max_length=100)
     allowed_models:           Optional[list[str]] = None
     pii_mode:                 Optional[str]   = None
 
@@ -282,11 +283,11 @@ async def update_registry(
         "processes_personal_data", "gdpr_legal_basis", "data_retention_days",
         "intended_purpose", "intended_users", "geographic_scope",
         "model_version", "technical_contact_email", "compliance_officer_email",
-        "monthly_budget_eur", "cost_alert_threshold_eur", "pii_mode",
+        "monthly_budget_eur", "cost_alert_threshold_eur", "pii_mode", "model_id",
     ]
     array_fields = ["input_modalities", "output_modalities", "integration_points", "allowed_models"]
 
-    if data.pii_mode is not None or data.allowed_models is not None:
+    if data.pii_mode is not None or data.allowed_models is not None or data.model_id is not None:
         _require_gateway_settings_role(user)
 
     simple_values = {}
