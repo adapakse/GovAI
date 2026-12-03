@@ -100,6 +100,7 @@ export interface Agent {
   // Bramka: modele do wyboru polem "model" (model_id zawsze dozwolony) i obsługa PII
   allowed_models?: string[];
   pii_mode?: PiiMode;
+  pii_profile?: PiiProfile | null;
   created_at: string;
   updated_at: string;
   // v3 registry fields
@@ -137,6 +138,23 @@ export interface OversightTask {
 }
 
 export type PiiMode = 'mask' | 'audit' | 'block';
+
+// Profil PII agenta (kategoria × źródło → akcja); null = profil z pii_mode
+export type PiiAction = 'allow' | 'audit' | 'pseudonymize' | 'mask' | 'block';
+export interface PiiProfile {
+  template?: string;
+  default: PiiAction;
+  by_category: Record<string, PiiAction>;
+  by_source?: Record<string, Record<string, PiiAction>>;
+  allowlist?: string[];
+  shadow?: boolean;
+}
+export interface PiiProfileTemplates {
+  templates: Record<string, PiiProfile>;
+  categories: string[];
+  sources: string[];
+  actions: PiiAction[];
+}
 
 // Atrybucja wywołania bramki (audit_log.metadata.attribution)
 export interface AuditAttribution {
@@ -283,6 +301,7 @@ export const api = {
     // Tylko wycofany agent bez historii (API zwraca 409 z wyjaśnieniem)
     delete: (id: string) => del<{ deleted: string; name: string }>(`/agents/${id}`),
     updateRegistry: (id: string, body: unknown) => patch(`/agents/${id}/registry`, body),
+    piiProfileTemplates: () => get<PiiProfileTemplates>('/agents/pii-profile-templates'),
     compliance: (id: string) => get<ComplianceReport>(`/agents/${id}/compliance`),
     stats: (id: string, days = 30) => get<Record<string, unknown>>(`/agents/${id}/stats?days=${days}`),
   },

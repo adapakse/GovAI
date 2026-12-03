@@ -10,6 +10,7 @@ from dependencies.auth import CurrentUser, get_current_user, require_role
 from i18n import t
 from repositories import agents_repository as agents_repo
 from repositories import compliance_repository as compliance_repo
+from services import pii_profile as pii_profile_service
 from services import settings_service
 from services.ai_act_classifier import classify_risk
 from services.compliance import assess_compliance
@@ -126,6 +127,18 @@ class AgentRegistryUpdate(BaseModel):
     model_id:                 Optional[str]   = Field(None, min_length=1, max_length=100)
     allowed_models:           Optional[list[str]] = None
     pii_mode:                 Optional[str]   = None
+    # Profil PII (E1.6): kategoria × źródło → akcja; {} = usuń profil (powrót do pii_mode)
+    pii_profile:              Optional[dict]  = None
+
+    @field_validator("pii_profile")
+    @classmethod
+    def valid_pii_profile(cls, v: Optional[dict]) -> Optional[dict]:
+        if v is None or v == {}:
+            return v
+        errors = pii_profile_service.validate_config(v)
+        if errors:
+            raise ValueError(t("agents.errors.invalid_pii_profile", fields=", ".join(errors)))
+        return v
 
     @field_validator("pii_mode")
     @classmethod
@@ -151,6 +164,17 @@ class AgentStatusUpdate(BaseModel):
 
 
 # ── Endpointy ─────────────────────────────────────────────────────────────────
+
+@router.get("/pii-profile-templates")
+async def pii_profile_templates(user: CurrentUser = Depends(get_current_user)):
+    """Szablony profili PII (§8.2) do wyboru w panelu + słowniki kategorii/źródeł/akcji."""
+    return {
+        "templates": {name: pii_profile_service.template_config(name) for name in pii_profile_service.TEMPLATES},
+        "categories": list(pii_profile_service.CATEGORIES),
+        "sources": [s for s in pii_profile_service.SOURCES if s != "system"],
+        "actions": list(pii_profile_service.ACTIONS),
+    }
+
 
 @router.get("")
 async def list_agents(
@@ -287,7 +311,8 @@ async def update_registry(
     ]
     array_fields = ["input_modalities", "output_modalities", "integration_points", "allowed_models"]
 
-    if data.pii_mode is not None or data.allowed_models is not None or data.model_id is not None:
+    if (data.pii_mode is not None or data.allowed_models is not None or data.model_id is not None
+            or data.pii_profile is not None):
         _require_gateway_settings_role(user)
 
     simple_values = {}
@@ -314,11 +339,13 @@ async def update_registry(
     # json.dumps, bo podwójnie zakoduje wartość jako string JSON).
     compliance_decl_native = data.compliance_decl
 
-    if not simple_values and not array_values and compliance_decl_native is None:
+    if (not simple_values and not array_values and compliance_decl_native is None
+            and data.pii_profile is None):
         raise HTTPException(400, t("common.errors.no_fields_to_update"))
 
     await agents_repo.update_registry(
         agent_id, simple_values, array_values, compliance_decl_native,
+        pii_profile=data.pii_profile,
     )
     row = await agents_repo.get_agent_by_id(agent_id)
     return _row_to_dict(row)
@@ -409,11 +436,12 @@ def _row_to_dict(row) -> dict:
             d[k] = list(v)
     d["id"] = str(d["id"])
     # asyncpg zwraca JSONB jako string — odkoduj
-    if isinstance(d.get("compliance_decl"), str):
-        try:
-            d["compliance_decl"] = _json.loads(d["compliance_decl"])
-        except Exception:
-            d["compliance_decl"] = {}
+    for key, fallback in (("compliance_decl", {}), ("pii_profile", None)):
+        if isinstance(d.get(key), str):
+            try:
+                d[key] = _json.loads(d[key])
+            except Exception:
+                d[key] = fallback
     return d
 
 

@@ -11,6 +11,7 @@
     "gateway_settings_forbidden": "Nur ein Partner oder IT-Administrator kann den PII-Modus und die zulässigen Modelle des Agenten ändern.",
     "invalid_allowed_models": "Ungültige Modellliste: höchstens {max} Namen mit jeweils bis zu 100 Zeichen.",
     "invalid_pii_mode": "Ungültiger PII-Modus. Zulässig: {allowed}",
+    "invalid_pii_profile": "Ungültiges PII-Profil — Felder: {fields}",
     "invalid_status": "Ungültiger Status. Zulässig: {allowed}",
     "name_empty": "Der Name des KI-Agenten darf nicht leer sein",
     "not_found": "KI-Agent '{agent_id}' existiert nicht"

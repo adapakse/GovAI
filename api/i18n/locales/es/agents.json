@@ -11,6 +11,7 @@
     "gateway_settings_forbidden": "Solo un socio o un administrador de TI puede cambiar el modo PII y los modelos permitidos del agente.",
     "invalid_allowed_models": "Lista de modelos no válida: como máximo {max} nombres, cada uno de hasta 100 caracteres.",
     "invalid_pii_mode": "Modo PII no válido. Permitidos: {allowed}",
+    "invalid_pii_profile": "Perfil PII no válido — campos: {fields}",
     "invalid_status": "Estado no válido. Valores permitidos: {allowed}",
     "name_empty": "El nombre del agente no puede estar vacío",
     "not_found": "El agente '{agent_id}' no existe"
