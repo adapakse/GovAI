@@ -17,6 +17,7 @@ from fastapi.testclient import TestClient
 import auth_middleware
 import main
 import proxy
+import runtime
 from config import settings
 from models import AgentRecord, ProviderRecord
 from pii_scanner import PIIScanner
@@ -77,19 +78,35 @@ def _response(content="ok", tool_calls=None):
 def env(monkeypatch, scanner):
     e = Env()
 
-    async def verify_key(raw):
-        if raw == GOOD_KEY:
-            return {"key_id": KEY_ID, "agent_id": AGENT_ID, "tenant_id": TENANT, "name": "k"}
-        return None
+    class FakeConfig:
+        # Źródło konfiguracji (runtime.ConfigSource) — zamiast bazy platformy.
+        async def verify_api_key(self, key_hash):
+            if key_hash == auth_middleware._hash_key(GOOD_KEY):
+                return {"key_id": KEY_ID, "agent_id": AGENT_ID, "tenant_id": TENANT, "name": "k"}
+            return None
 
-    async def tenant_status(tenant_id):
-        return {"status": "active", "deleted": False}
+        async def tenant_status(self, tenant_id):
+            return {"status": "active", "deleted": False}
 
-    async def get_agent(tenant_id, agent_id):
-        return e.agent if agent_id == AGENT_ID and tenant_id == TENANT else None
+        async def user_auth(self, user_id):
+            return None
 
-    async def fetch_policies(tenant_id):
-        return e.rules
+        async def agent(self, tenant_id, agent_id):
+            return e.agent if agent_id == AGENT_ID and tenant_id == TENANT else None
+
+        async def active_policies(self, tenant_id):
+            return e.rules
+
+        async def providers(self, tenant_id, sensitivity_level):
+            return [e.provider]
+
+    class FakeEvents:
+        # Ujście zdarzeń (runtime.EventSink) — zamiast bazy i Redisa.
+        def audit(self, entry):
+            e.audits.append(entry)
+
+        async def oversight(self, agent, messages, task_id, input_hash):
+            return "55555555-5555-5555-5555-555555555555"
 
     async def select(tenant_id, model_id, sensitivity):
         e.selected_models.append(model_id)
@@ -101,17 +118,10 @@ def env(monkeypatch, scanner):
             raise e.llm_error
         return e.llm_response or _response()
 
-    async def push_oversight(agent, messages, task_id, input_hash):
-        return "55555555-5555-5555-5555-555555555555"
-
-    monkeypatch.setattr(auth_middleware, "_verify_api_key", verify_key)
-    monkeypatch.setattr(auth_middleware, "fetch_tenant_status", tenant_status)
-    monkeypatch.setattr(proxy, "get_agent", get_agent)
-    monkeypatch.setattr(proxy, "fetch_active_policies", fetch_policies)
+    monkeypatch.setattr(runtime, "config", FakeConfig())
+    monkeypatch.setattr(runtime, "events", FakeEvents())
     monkeypatch.setattr(proxy, "select_provider", select)
     monkeypatch.setattr(proxy.litellm, "acompletion", acompletion)
-    monkeypatch.setattr(proxy, "write_audit_fire_and_forget", e.audits.append)
-    monkeypatch.setattr(proxy, "push_oversight_task", push_oversight)
     monkeypatch.setattr(settings, "demo_mode", False)
     proxy.init_components(scanner, PolicyEngine())
     return e

@@ -1,0 +1,154 @@
+"""
+Źródło konfiguracji i ujście zdarzeń bramki (plan local-gateway, etap E1.2).
+
+Logika bramki (uwierzytelnianie, PII, polityki, wybór dostawcy, audyt, nadzór) nie sięga
+bezpośrednio do bazy ani Redisa — wyłącznie przez dwa interfejsy:
+
+  ConfigSource — skąd bramka bierze stan: klucze API, organizacje, użytkowników, agentów,
+                 polityki, dostawców, parametry;
+  EventSink    — dokąd oddaje zdarzenia: wpisy audytu, sprawy nadzoru.
+
+Bramka hostowana: implementacje bazodanowe (DbConfigSource, DbEventSink) — zachowanie bez zmian.
+Local Gateway (etap E3): pakiet konfiguracji z dysku i lokalny bufor zdarzeń (outbox).
+"""
+from __future__ import annotations
+
+import asyncio
+import logging
+from typing import Any, Optional, Protocol
+
+from models import AgentRecord, AuditEntry, ProviderRecord
+
+logger = logging.getLogger(__name__)
+
+
+class ConfigSource(Protocol):
+    async def start(self) -> None: ...
+    async def stop(self) -> None: ...
+
+    async def verify_api_key(self, key_hash: str) -> Optional[dict]:
+        """{key_id, agent_id, tenant_id, name} dla aktywnego, ważnego klucza albo None."""
+
+    async def tenant_status(self, tenant_id: str) -> Optional[dict]: ...
+    async def user_auth(self, user_id: str) -> Optional[dict]: ...
+    async def agent(self, tenant_id: str, agent_id: str) -> Optional[AgentRecord]: ...
+    async def active_policies(self, tenant_id: str) -> list[dict]: ...
+    async def providers(self, tenant_id: str, sensitivity_level: str) -> list[ProviderRecord]: ...
+
+    async def settings_snapshot(self) -> tuple[dict[str, Any], dict[str, dict[str, Any]]]:
+        """(wartości domyślne, nadpisania per organizacja) parametrów bramki."""
+
+    async def health(self) -> dict[str, str]:
+        """Stan zależności źródła konfiguracji ({nazwa: "ok" | "error: …"})."""
+
+
+class EventSink(Protocol):
+    async def start(self) -> None: ...
+    async def stop(self) -> None: ...
+
+    def audit(self, entry: AuditEntry) -> None:
+        """Zapis wpisu audytu — nie może blokować ani wywracać ścieżki odpowiedzi."""
+
+    async def oversight(self, agent: AgentRecord, messages: list[dict], task_id: str, input_hash: str) -> str:
+        """Nowa sprawa nadzoru; zwraca oversight_id."""
+
+    async def health(self) -> dict[str, str]: ...
+
+
+# ── Implementacje bazodanowe (bramka hostowana) ───────────────────────────────
+
+class DbConfigSource:
+    async def start(self) -> None:
+        from database import init_pool
+        await init_pool()
+
+    async def stop(self) -> None:
+        from database import close_pool
+        await close_pool()
+
+    async def verify_api_key(self, key_hash: str) -> Optional[dict]:
+        from database import find_active_api_key
+        return await find_active_api_key(key_hash)
+
+    async def tenant_status(self, tenant_id: str) -> Optional[dict]:
+        from database import fetch_tenant_status
+        return await fetch_tenant_status(tenant_id)
+
+    async def user_auth(self, user_id: str) -> Optional[dict]:
+        from database import fetch_user_auth
+        return await fetch_user_auth(user_id)
+
+    async def agent(self, tenant_id: str, agent_id: str) -> Optional[AgentRecord]:
+        from database import get_agent
+        return await get_agent(tenant_id, agent_id)
+
+    async def active_policies(self, tenant_id: str) -> list[dict]:
+        from database import fetch_active_policies
+        return await fetch_active_policies(tenant_id)
+
+    async def providers(self, tenant_id: str, sensitivity_level: str) -> list[ProviderRecord]:
+        from database import get_providers_for_sensitivity
+        return await get_providers_for_sensitivity(tenant_id, sensitivity_level)
+
+    async def settings_snapshot(self) -> tuple[dict[str, Any], dict[str, dict[str, Any]]]:
+        from database import fetch_settings_snapshot
+        return await fetch_settings_snapshot()
+
+    async def health(self) -> dict[str, str]:
+        from database import raw_pool
+        try:
+            await raw_pool().fetchval("SELECT 1")
+            return {"postgres": "ok"}
+        except Exception as exc:
+            return {"postgres": f"error: {exc}"}
+
+
+class DbEventSink:
+    """Audyt i nadzór w bazie platformy + zdarzenia live feed w Redis. Pętla wygaszania spraw
+    nadzoru (TTL) działa tu do czasu przeniesienia jej do API (etap E2.4)."""
+
+    def __init__(self) -> None:
+        self._ttl_task: Optional[asyncio.Task] = None
+
+    async def start(self) -> None:
+        from oversight import init_redis, ttl_monitor_loop
+        await init_redis()
+        self._ttl_task = asyncio.create_task(ttl_monitor_loop())
+
+    async def stop(self) -> None:
+        from oversight import close_redis
+        if self._ttl_task:
+            self._ttl_task.cancel()
+            try:
+                await self._ttl_task
+            except asyncio.CancelledError:
+                pass
+        await close_redis()
+
+    def audit(self, entry: AuditEntry) -> None:
+        from audit_logger import write_audit_fire_and_forget
+        write_audit_fire_and_forget(entry)
+
+    async def oversight(self, agent: AgentRecord, messages: list[dict], task_id: str, input_hash: str) -> str:
+        from oversight import push_oversight_task
+        return await push_oversight_task(agent, messages, task_id, input_hash)
+
+    async def health(self) -> dict[str, str]:
+        from oversight import get_redis
+        try:
+            await get_redis().ping()
+            return {"redis": "ok"}
+        except Exception as exc:
+            return {"redis": f"error: {exc}"}
+
+
+# ── Bieżące implementacje ─────────────────────────────────────────────────────
+
+config: ConfigSource = DbConfigSource()
+events: EventSink = DbEventSink()
+
+
+def use(config_source: ConfigSource, event_sink: EventSink) -> None:
+    """Podmiana implementacji (Local Gateway, testy)."""
+    global config, events
+    config, events = config_source, event_sink

@@ -11,11 +11,11 @@ wartością domyślną — działa też zanim cache się załaduje (fallback do 
 """
 from __future__ import annotations
 
-import json
 import logging
 from typing import Any
 
-from database import platform_conn, request_tenant_id
+import runtime
+from database import request_tenant_id
 
 logger = logging.getLogger(__name__)
 
@@ -27,16 +27,7 @@ async def load() -> None:
     """Ładuje wartości domyślne i nadpisania wszystkich organizacji (start + odświeżanie)."""
     global _defaults, _overrides
     try:
-        async with platform_conn() as conn:
-            rows = await conn.fetch("SELECT key, value::text AS value FROM app_settings")
-            override_rows = await conn.fetch(
-                "SELECT tenant_id, key, value::text AS value FROM app_settings_values"
-            )
-        defaults = {r["key"]: json.loads(r["value"]) for r in rows}
-        overrides: dict[str, dict[str, Any]] = {}
-        for r in override_rows:
-            overrides.setdefault(str(r["tenant_id"]), {})[r["key"]] = json.loads(r["value"])
-        _defaults, _overrides = defaults, overrides
+        _defaults, _overrides = await runtime.config.settings_snapshot()
     except Exception as exc:
         logger.error("Bramka: błąd ładowania parametrów z DB: %s", exc)
 

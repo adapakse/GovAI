@@ -16,9 +16,8 @@ from fastapi.encoders import jsonable_encoder
 from fastapi.responses import JSONResponse
 
 import app_settings
-from audit_logger import write_audit_fire_and_forget
 from config import settings
-from database import fetch_active_policies, get_agent
+import runtime
 from i18n import t
 from message_content import has_images, message_text, response_texts
 from models import (
@@ -40,7 +39,6 @@ from openai_compat import (
     pseudonymize_user,
     wants_json,
 )
-from oversight import push_oversight_task
 from pii_scanner import PIIScanner
 from policy_engine import PolicyEngine
 from services.data_sensitivity import DataSensitivityClassifier
@@ -332,7 +330,7 @@ async def handle_chat_completion(request: Request) -> Any:
     # Organizacja ustalona w AuthMiddleware (klucz API / JWT). Agent spoza
     # organizacji jest dla niej nieznany.
     tenant_id: str = request.state.tenant_id
-    agent = await get_agent(tenant_id, agent_id)
+    agent = await runtime.config.agent(tenant_id, agent_id)
 
     # Metadane wspólne dla wszystkich wpisów audytu tego wywołania.
     common_metadata: dict[str, Any] = {}
@@ -349,7 +347,7 @@ async def handle_chat_completion(request: Request) -> Any:
         fields.setdefault("pii_count", 0)
         fields.setdefault("input_hash", None)
         fields.setdefault("model_used", None)
-        write_audit_fire_and_forget(AuditEntry(
+        runtime.events.audit(AuditEntry(
             tenant_id=tenant_id, task_id=task_id, call_id=call_id, metadata=metadata, **fields,
         ))
 
@@ -440,7 +438,7 @@ async def handle_chat_completion(request: Request) -> Any:
 
     # ── 3. Ocena polityk ────────────────────────────────────────────────────────
     try:
-        await _policy_engine.ensure_loaded(tenant_id, fetch_active_policies)
+        await _policy_engine.ensure_loaded(tenant_id, runtime.config.active_policies)
     except Exception as exc:
         # Fail closed — bez reguł organizacji nie przepuszczamy wywołania.
         logger.error("Nie można załadować polityk organizacji %s: %s", tenant_id, exc)
@@ -496,7 +494,7 @@ async def handle_chat_completion(request: Request) -> Any:
         )
 
     if decision.result == "oversight_required":
-        oversight_id = await push_oversight_task(agent, clean_messages, task_id, input_hash)
+        oversight_id = await runtime.events.oversight(agent, clean_messages, task_id, input_hash)
 
         audit(
             agent_id=agent.id,
