@@ -480,3 +480,17 @@ def test_policy_keyword_matches_text_masked_as_pii(env, client):
     assert r.status_code == 403, r.text
     assert r.json()["error"]["policy_id"] == "P-3"
     assert not env.llm_calls
+
+
+def test_json_object_with_system_instruction_in_mask_mode(env, client):
+    # Zgłoszenie z PROD 2026-12-03: „JSON” w instrukcji systemowej maskowany jako [LOCATION] → Azure odrzucał
+    # json_object („messages must contain the word 'json'”).
+    env.agent.pii_mode = "mask"
+    system = "Analizujesz rozmowy handlowe. Zwróć wynik jako JSON."
+    r = _post(client, {"messages": [{"role": "system", "content": system},
+                                    {"role": "user", "content": "Rozmowa z Janem Kowalskim, tel. 600 700 800."}],
+                       "response_format": {"type": "json_object"}})
+    assert r.status_code == 200, r.text
+    sent = env.llm_calls[-1]["messages"]
+    assert sent[0]["content"] == system
+    assert "Kowalski" not in sent[1]["content"] and "600 700 800" not in sent[1]["content"]
