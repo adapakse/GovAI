@@ -422,7 +422,10 @@ async def handle_chat_completion(request: Request) -> Any:
         # Fail closed — bez reguł organizacji nie przepuszczamy wywołania.
         logger.error("Nie można załadować polityk organizacji %s: %s", tenant_id, exc)
         raise GatewayError(503, t("errors.policiesUnavailable"), code="policies_unavailable") from exc
-    decision: PolicyDecision = _policy_engine.evaluate(agent, clean_messages, pii_result)
+    # Polityki na ORYGINALNYM tekście: po zamaskowaniu PII słowo kluczowe uznane za osobę/miejsce
+    # (nazwisko klienta, nazwa projektu, miasto) znikało i reguła nie działała. Do modelu idzie nadal
+    # clean_messages (zamaskowane w trybie mask).
+    decision: PolicyDecision = _policy_engine.evaluate(agent, messages, pii_result)
 
     # ── 3.5. Klasyfikacja wrażliwości danych ────────────────────────────────────
     sensitivity = _sensitivity_classifier.classify(clean_messages)
