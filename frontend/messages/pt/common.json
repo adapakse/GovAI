@@ -57,6 +57,10 @@
     "pending": "Pendente",
     "rejected": "Rejeitada"
   },
+  "password": {
+    "hide": "Ocultar palavra-passe",
+    "show": "Mostrar palavra-passe"
+  },
   "platform": {
     "badge": "Plataforma",
     "rowHint": "Esta entrada é gerida pela GovAI — é partilhada por todas as organizações e só de leitura."
