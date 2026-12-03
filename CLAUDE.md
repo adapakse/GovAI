@@ -72,7 +72,7 @@ izolowane przez Row Level Security) + opcjonalnie instancje dedykowane.
 ## Weryfikacja przed PR (CI robi to samo)
 1. `node scripts/i18n-check.mjs`
 2. `cd frontend && npx tsc --noEmit -p tsconfig.json`
-3. Testy gatewaya: `docker compose build gateway && docker run --rm govai-gateway sh -c "pip install -q pytest && python -m pytest tests/ -q"`
+3. Testy gatewaya: `docker compose build gateway && docker run --rm -u 0 govai-gateway sh -c "pip install -q pytest && python -m pytest tests/ -q"`
 4. Testy izolacji (stos musi działać): `sh tests/isolation/run.sh` — wszystkie muszą przejść.
 
 ## Git i środowiska
