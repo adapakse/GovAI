@@ -164,8 +164,11 @@ _SENSITIVITY_ORDER = {
 
 
 async def get_providers_for_sensitivity(tenant_id: str, sensitivity_level: str) -> list[ProviderRecord]:
-    """Zwraca aktywnych, zdrowych providerów (platformy + własnych organizacji)
-    obsługujących wymagany poziom wrażliwości."""
+    """Zwraca aktywnych, zdrowych providerów obsługujących wymagany poziom wrażliwości:
+    własnych organizacji, a providerów platformy — tylko organizacjom demo.
+
+    Modele platformy GovAI służą klasyfikatorowi AI Act (API, nie bramka) i trybowi demo;
+    organizacje-klienci podłączają własne zasoby AI (decyzja 2026-12-02)."""
     required_order = _SENSITIVITY_ORDER.get(sensitivity_level, 0)
     async with tenant_conn(tenant_id) as conn:
         rows = await conn.fetch(
@@ -175,7 +178,9 @@ async def get_providers_for_sensitivity(tenant_id: str, sensitivity_level: str) 
                    max_data_sensitivity, priority, api_version
             FROM providers
             WHERE active = true AND is_healthy = true
-              AND (tenant_id IS NULL OR tenant_id = $1)
+              AND (tenant_id = $1
+                   OR (tenant_id IS NULL
+                       AND EXISTS (SELECT 1 FROM tenants t WHERE t.id = $1 AND t.is_demo)))
             ORDER BY priority ASC
             """,
             tenant_id,

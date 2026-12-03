@@ -270,3 +270,19 @@ def test_delete_agent_with_audit_history_refused(api, org_a):
     r = api.delete(f"/agents/{agent_id}", headers=auth(org_a.token))
     assert r.status_code == 409, r.text
     assert admin_val("SELECT count(*) FROM agents WHERE id = $1", uuid.UUID(agent_id)) == 1
+
+
+# ── Zmiana domyślnego modelu agenta (ustawienie bramki) ──────────────────────
+
+def test_partner_can_change_agent_model_id(api, org_a):
+    agent_id = admin_val("SELECT id::text FROM agents WHERE tenant_id = $1 AND status = 'active' LIMIT 1",
+                         uuid.UUID(org_a.id))
+    before = admin_val("SELECT model_id FROM agents WHERE id = $1", uuid.UUID(agent_id))
+    try:
+        r = api.patch(f"/agents/{agent_id}/registry", headers=auth(org_a.token),
+                      json={"model_id": "test-model-change", "allowed_models": ["test-model-change"]})
+        assert r.status_code == 200, r.text
+        assert r.json()["model_id"] == "test-model-change"
+    finally:
+        admin_fetch("UPDATE agents SET model_id = $1, allowed_models = '{}' WHERE id = $2",
+                    before, uuid.UUID(agent_id))

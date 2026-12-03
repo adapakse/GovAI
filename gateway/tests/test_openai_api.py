@@ -443,3 +443,40 @@ def test_pii_runs_off_event_loop(scanner):
         return ticks
 
     assert asyncio.run(run()) > 1
+
+
+# ── Anthropic: json_object bez schematu jako polecenie, nie wymuszone narzędzie ──
+
+def test_anthropic_json_object_becomes_instruction(env, client):
+    env.provider.provider_type = "anthropic"
+    r = _post(client, {"messages": [{"role": "system", "content": "Oceń firmę."}, *MSG],
+                       "response_format": {"type": "json_object"}})
+    assert r.status_code == 200, r.text
+    call = env.llm_calls[-1]
+    assert "response_format" not in call
+    assert call["messages"][0]["role"] == "system"
+    assert "JSON" in call["messages"][0]["content"] and call["messages"][0]["content"].startswith("Oceń firmę.")
+
+
+def test_anthropic_json_schema_passed_through(env, client):
+    env.provider.provider_type = "anthropic"
+    r = _post(client, {"messages": MSG, "response_format": JSON_SCHEMA_FORMAT})
+    assert r.status_code == 200, r.text
+    assert env.llm_calls[-1]["response_format"] == JSON_SCHEMA_FORMAT
+
+
+def test_openai_json_object_unchanged(env, client):
+    r = _post(client, {"messages": MSG, "response_format": {"type": "json_object"}})
+    assert r.status_code == 200, r.text
+    assert env.llm_calls[-1]["response_format"] == {"type": "json_object"}
+
+
+def test_policy_keyword_matches_text_masked_as_pii(env, client):
+    # Słowo kluczowe rozpoznane jako PII (tu nazwisko) — po maskowaniu znikało i polityka nie działała.
+    env.agent.pii_mode = "mask"
+    env.rules = [{"rule_type": "deny", "policy_code": "P-3",
+                  "condition_json": {"keywords": ["kowalski"]}, "action_json": {}}]
+    r = _post(client, {"messages": [{"role": "user", "content": "Przygotuj ofertę dla Jana Kowalskiego"}]})
+    assert r.status_code == 403, r.text
+    assert r.json()["error"]["policy_id"] == "P-3"
+    assert not env.llm_calls

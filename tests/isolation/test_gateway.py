@@ -197,3 +197,15 @@ def test_live_feed_rejects_invalid_token():
             return True
         return False
     assert asyncio.run(scenario()), "WebSocket przyjął nieprawidłowy token"
+
+
+# ── Providerzy platformy tylko dla organizacji demo ──────────────────────────
+
+def test_platform_provider_not_used_by_non_demo_tenant(gateway, org_a):
+    """Organizacje testów nie są demo, a model agenta (DEFAULT_MODEL) obsługuje tylko provider
+    platformy → bramka nie może go użyć (503 no_eligible_provider), zamiast iść na klucz platformy."""
+    r, task = _call(gateway, key=org_a.api_key, agent_id=org_a.agent_id)
+    assert r.status_code == 503, f"{r.status_code}: {r.text[:300]}"
+    rows = _audit(task)
+    assert rows and rows[0]["event_type"] == "no_eligible_provider", rows
+    assert all(row["provider_id"] is None for row in rows), rows
