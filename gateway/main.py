@@ -10,10 +10,9 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 import app_settings
 from auth_middleware import AuthMiddleware
 from config import settings
-from database import close_pool, fetch_active_policies, init_pool
+import runtime
 from i18n import DEFAULT_LOCALE, match_locale, set_locale, t
 from openai_compat import GatewayError, error_response, from_http_exception
-from oversight import close_redis, init_redis, ttl_monitor_loop
 from pii_scanner import PIIScanner
 from policy_engine import PolicyEngine
 from proxy import handle_chat_completion, init_components
@@ -31,15 +30,16 @@ async def _policy_refresh_loop(policy_engine: PolicyEngine) -> None:
     while True:
         await asyncio.sleep(app_settings.get_int("intervals.policy_refresh_seconds", 60))
         await app_settings.load()
-        await policy_engine.refresh_all(fetch_active_policies)
+        await policy_engine.refresh_all(runtime.config.active_policies)
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     logger.info("GovAI Gateway uruchamiana...")
 
-    await init_pool()
-    await init_redis()
+    # Źródło konfiguracji i ujście zdarzeń (runtime.py) — w bramce hostowanej baza i Redis.
+    await runtime.config.start()
+    await runtime.events.start()
     await app_settings.load()
 
     pii = PIIScanner()
@@ -48,22 +48,19 @@ async def lifespan(app: FastAPI):
 
     init_components(pii, policy)
 
-    monitor_task = asyncio.create_task(ttl_monitor_loop())
     refresh_task = asyncio.create_task(_policy_refresh_loop(policy))
     logger.info("GovAI Gateway gotowa — nasłuchuje na porcie 8001")
 
     yield
 
-    monitor_task.cancel()
     refresh_task.cancel()
-    for t in (monitor_task, refresh_task):
-        try:
-            await t
-        except asyncio.CancelledError:
-            pass
+    try:
+        await refresh_task
+    except asyncio.CancelledError:
+        pass
 
-    await close_pool()
-    await close_redis()
+    await runtime.events.stop()
+    await runtime.config.stop()
     logger.info("GovAI Gateway zatrzymana")
 
 
@@ -150,24 +147,7 @@ async def chat_completions(request: Request):
 @app.get("/health")
 async def health():
     """Status zdrowia bramki i jej zależności."""
-    from database import raw_pool
-    from oversight import get_redis
-
-    checks = {}
-
-    try:
-        await raw_pool().fetchval("SELECT 1")
-        checks["postgres"] = "ok"
-    except Exception as exc:
-        checks["postgres"] = f"error: {exc}"
-
-    try:
-        redis = get_redis()
-        await redis.ping()
-        checks["redis"] = "ok"
-    except Exception as exc:
-        checks["redis"] = f"error: {exc}"
-
+    checks = {**await runtime.config.health(), **await runtime.events.health()}
     checks["pii_scanner"] = "ok"
     checks["policy_engine"] = "ok"
 

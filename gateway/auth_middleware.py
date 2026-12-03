@@ -34,7 +34,8 @@ from starlette.middleware.base import BaseHTTPMiddleware
 
 import app_settings
 from config import settings
-from database import fetch_tenant_status, fetch_user_auth, is_uuid, platform_conn, set_request_tenant
+import runtime
+from database import is_uuid, set_request_tenant
 from i18n import DEFAULT_LOCALE, match_locale, set_locale, t
 from openai_compat import API_KEY_PREFIX, error_response
 
@@ -65,7 +66,7 @@ async def _check_user(user_id: str, token_tenant_id: str, act_tenant_id: Optiona
     if cached and cached[0] > now:
         return cached[1]
 
-    user = await fetch_user_auth(user_id)
+    user = await runtime.config.user_auth(user_id)
     if user is None or user["status"] != "active":
         verdict: Optional[str] = "inactive"
     elif act_tenant_id:
@@ -169,7 +170,7 @@ class AuthMiddleware(BaseHTTPMiddleware):
 
         # ── Organizacja: musi istnieć i być aktywna ─────────────────────────────
         try:
-            tenant = await fetch_tenant_status(tenant_id)
+            tenant = await runtime.config.tenant_status(tenant_id)
         except Exception as exc:
             logger.error("Gateway: błąd odczytu organizacji %s: %s", tenant_id, exc)
             tenant = None
@@ -190,27 +191,8 @@ class AuthMiddleware(BaseHTTPMiddleware):
 async def _verify_api_key(raw: str) -> dict | None:
     """Wyszukuje klucz po hashu w trybie platformy (organizacja nie jest jeszcze
     znana) — zwraca też organizację, do której klucz należy."""
-    key_hash = _hash_key(raw)
     try:
-        async with platform_conn() as conn:
-            row = await conn.fetchrow(
-                """SELECT id, name, agent_id, tenant_id FROM api_keys
-                   WHERE key_hash = $1
-                     AND active = true
-                     AND (expires_at IS NULL OR expires_at > NOW())""",
-                key_hash,
-            )
-            if not row:
-                return None
-            await conn.execute(
-                "UPDATE api_keys SET last_used_at = NOW() WHERE id = $1", row["id"]
-            )
-        return {
-            "key_id": str(row["id"]),
-            "agent_id": str(row["agent_id"]) if row["agent_id"] else None,
-            "tenant_id": str(row["tenant_id"]),
-            "name": row["name"],
-        }
+        return await runtime.config.verify_api_key(_hash_key(raw))
     except Exception as exc:
         logger.error("Gateway: błąd weryfikacji klucza API: %s", exc)
         return None

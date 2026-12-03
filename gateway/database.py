@@ -121,6 +121,40 @@ async def fetch_user_auth(user_id: str) -> Optional[dict]:
     }
 
 
+async def find_active_api_key(key_hash: str) -> Optional[dict]:
+    """Aktywny, ważny klucz API po skrócie — w trybie platformy (organizacja nie jest jeszcze
+    znana); zwraca też organizację klucza. Aktualizuje last_used_at."""
+    async with platform_conn() as conn:
+        row = await conn.fetchrow(
+            """SELECT id, name, agent_id, tenant_id FROM api_keys
+               WHERE key_hash = $1
+                 AND active = true
+                 AND (expires_at IS NULL OR expires_at > NOW())""",
+            key_hash,
+        )
+        if not row:
+            return None
+        await conn.execute("UPDATE api_keys SET last_used_at = NOW() WHERE id = $1", row["id"])
+    return {
+        "key_id": str(row["id"]),
+        "agent_id": str(row["agent_id"]) if row["agent_id"] else None,
+        "tenant_id": str(row["tenant_id"]),
+        "name": row["name"],
+    }
+
+
+async def fetch_settings_snapshot() -> tuple[dict, dict]:
+    """(wartości domyślne, nadpisania per organizacja) parametrów — tryb platformy."""
+    async with platform_conn() as conn:
+        rows = await conn.fetch("SELECT key, value::text AS value FROM app_settings")
+        override_rows = await conn.fetch("SELECT tenant_id, key, value::text AS value FROM app_settings_values")
+    defaults = {r["key"]: _json.loads(r["value"]) for r in rows}
+    overrides: dict[str, dict] = {}
+    for r in override_rows:
+        overrides.setdefault(str(r["tenant_id"]), {})[r["key"]] = _json.loads(r["value"])
+    return defaults, overrides
+
+
 async def fetch_tenant_status(tenant_id: str) -> Optional[dict]:
     """Status organizacji (None = nie istnieje). Organizacja widzi samą siebie."""
     async with tenant_conn(tenant_id) as conn:
