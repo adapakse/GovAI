@@ -503,3 +503,15 @@ def test_content_hash_is_keyed_per_tenant(monkeypatch):
     assert a == proxy._hash("tak", "tenant-a")
     import hashlib
     assert a[:16] != hashlib.sha256(b"tak").hexdigest()[:16]
+
+
+def test_personal_end_user_pseudonymized_in_audit(env, client):
+    r = _post(client, {"messages": MSG, "user": "jan.kowalski@firma.pl"},
+              headers={"X-GovAI-End-User": "Jan Kowalski"})
+    assert r.status_code == 200
+    attr = env.audits[-1].metadata["attribution"]
+    assert attr["end_user"].startswith("p:") and "Kowalski" not in attr["end_user"]
+    assert attr["user"].startswith("p:") and "@" not in attr["user"]
+    # stały pseudonim w obrębie organizacji (korelacja wywołań bez danych osobowych)
+    _post(client, {"messages": MSG}, headers={"X-GovAI-End-User": "Jan Kowalski"})
+    assert env.audits[-1].metadata["attribution"]["end_user"] == attr["end_user"]
