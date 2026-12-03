@@ -155,7 +155,7 @@ def _write_scope(is_platform: bool):
 @router.get("")
 async def list_providers(
     active_only: bool = False,
-    user: CurrentUser = Depends(get_current_user),
+    user: CurrentUser = Depends(get_current_user, scope="function"),
 ):
     rows = await providers_repo.list_providers(active_only=active_only)
     return [_row_to_dict(r) for r in rows]
@@ -164,7 +164,7 @@ async def list_providers(
 @router.get("/{provider_id}")
 async def get_provider(
     provider_id: str,
-    user: CurrentUser = Depends(get_current_user),
+    user: CurrentUser = Depends(get_current_user, scope="function"),
 ):
     row = await providers_repo.get_provider(provider_id)
     if not row:

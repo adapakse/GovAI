@@ -5,7 +5,7 @@ Użycie w routerach:
     from dependencies.auth import get_current_user, require_role, CurrentUser
 
     @router.get("/")
-    async def list_items(user: CurrentUser = Depends(get_current_user)):
+    async def list_items(user: CurrentUser = Depends(get_current_user, scope="function")):
         ...
 
     @router.post("/")
@@ -148,6 +148,9 @@ async def authenticate_token(token: str, host: Optional[str] = None) -> CurrentU
     return current
 
 
+# Zależność otwiera transakcję organizacji (tenant_db) i zatwierdza ją po yield. Od FastAPI 0.121
+# domyślny zakres "request" wykonuje kod po yield dopiero PO wysłaniu odpowiedzi — klient mógł nie
+# widzieć właśnie zapisanych danych. Dlatego wszędzie Depends(get_current_user, scope="function").
 async def get_current_user(
     request: Request,
     credentials: HTTPAuthorizationCredentials | None = Depends(_bearer),
@@ -185,7 +188,7 @@ def require_role(*roles: str) -> Callable:
 
     Przykład: Depends(require_role("partner", "it_admin"))
     """
-    async def _check(user: CurrentUser = Depends(get_current_user)) -> CurrentUser:
+    async def _check(user: CurrentUser = Depends(get_current_user, scope="function")) -> CurrentUser:
         if user.role not in roles:
             raise HTTPException(
                 status_code=status.HTTP_403_FORBIDDEN,
@@ -200,7 +203,7 @@ def require_min_level(min_role: str) -> Callable:
     Dependency sprawdzające minimalny poziom roli w hierarchii.
     Przydatne gdy chcemy „partner lub wyżej".
     """
-    async def _check(user: CurrentUser = Depends(get_current_user)) -> CurrentUser:
+    async def _check(user: CurrentUser = Depends(get_current_user, scope="function")) -> CurrentUser:
         if not user.has_min_level(min_role):
             raise HTTPException(
                 status_code=status.HTTP_403_FORBIDDEN,
@@ -210,7 +213,7 @@ def require_min_level(min_role: str) -> Callable:
     return _check
 
 
-async def require_super_admin(user: CurrentUser = Depends(get_current_user)) -> CurrentUser:
+async def require_super_admin(user: CurrentUser = Depends(get_current_user, scope="function")) -> CurrentUser:
     """Super-admin platformy (zarządzanie organizacjami, parametry platformy)."""
     if not user.is_super_admin:
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail=t("auth.errors.super_admin_required"))

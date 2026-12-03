@@ -33,7 +33,7 @@ def _attachment(filename: str) -> dict[str, str]:
 @router.get("/reports/enterprise/pdf")
 async def download_enterprise_pdf(
     days: int = Query(30, ge=7, le=90),
-    user: CurrentUser = Depends(get_current_user),
+    user: CurrentUser = Depends(get_current_user, scope="function"),
 ):
     data = await collect_enterprise_data(days)
     narrative = await generate_enterprise_narrative(data)
@@ -49,7 +49,7 @@ async def download_enterprise_pdf(
 @router.get("/reports/enterprise")
 async def get_enterprise_summary(
     days: int = Query(30, ge=7, le=90),
-    user: CurrentUser = Depends(get_current_user),
+    user: CurrentUser = Depends(get_current_user, scope="function"),
 ):
     """Dane do podglądu na stronie /reports (bez generowania PDF)."""
     data = await collect_enterprise_data(days)
@@ -72,7 +72,7 @@ async def get_enterprise_summary(
 
 
 @router.get("/agents/{agent_id}/report")
-async def get_agent_report(agent_id: str, user: CurrentUser = Depends(get_current_user)):
+async def get_agent_report(agent_id: str, user: CurrentUser = Depends(get_current_user, scope="function")):
     data = await get_agent_report_data(agent_id)
     if not data:
         raise HTTPException(404, t("reports.errors.agent_not_found"))
@@ -82,7 +82,7 @@ async def get_agent_report(agent_id: str, user: CurrentUser = Depends(get_curren
 
 
 @router.get("/agents/{agent_id}/report/pdf")
-async def download_agent_report_pdf(agent_id: str, user: CurrentUser = Depends(get_current_user)):
+async def download_agent_report_pdf(agent_id: str, user: CurrentUser = Depends(get_current_user, scope="function")):
     data = await get_agent_report_data(agent_id)
     if not data:
         raise HTTPException(404, t("reports.errors.agent_not_found"))
