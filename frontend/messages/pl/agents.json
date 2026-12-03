@@ -164,6 +164,58 @@
       "minor": "Drobna"
     }
   },
+  "piiProfile": {
+    "actions": {
+      "allow": "bez zmian",
+      "audit": "tylko audyt",
+      "block": "blokuj",
+      "mask": "maskuj",
+      "pseudonymize": "pseudonimizuj (odwracalnie)"
+    },
+    "allowlist": "Wyjątki organizacji (jedna wartość na wiersz)",
+    "allowlistHint": "Nazwy produktów, kody wewnętrzne — nigdy nie są traktowane jako dane osobowe.",
+    "categories": {
+      "business_id": "Identyfikatory firm (NIP, REGON, KRS)",
+      "datetime": "Daty",
+      "financial": "Dane finansowe (karta, IBAN)",
+      "location": "Lokalizacja / adres",
+      "person_contact": "Dane kontaktowe osób",
+      "person_id": "Identyfikatory osób (PESEL, dowód)"
+    },
+    "categoryHints": {
+      "business_id": "Dane rejestrowe firm — zwykle nie są danymi osobowymi.",
+      "datetime": "Daty i godziny.",
+      "financial": "Numery kart i rachunków.",
+      "location": "Miejscowości i adresy (bez rozróżnienia firma / osoba).",
+      "person_contact": "Imię i nazwisko, e-mail, telefon.",
+      "person_id": "Numery identyfikacyjne osób fizycznych."
+    },
+    "default": "Domyślna akcja",
+    "inherit": "jak domyślna ({action})",
+    "loading": "Wczytywanie szablonów…",
+    "shadow": "Tryb cienia (tylko raportuj)",
+    "shadowHint": "Profil jest oceniany i zapisywany w audycie („co by się stało”), ale treść idzie do modelu bez zmian i bez blokady. Zalecany przy włączaniu nowego profilu.",
+    "template": "Szablon profilu",
+    "templateHints": {
+      "b2b_enrichment": "Dane firm bez zmian, kontakty osób tylko audyt, identyfikatory osób maskowane, dane finansowe blokowane.",
+      "conversation_analysis": "Nazwiska i kontakty pseudonimizowane odwracalnie (model ich nie widzi, aplikacja dostaje oryginał), identyfikatory maskowane.",
+      "custom": "Akcje ustawione ręcznie per kategoria.",
+      "employee_assistant": "Kontakty pseudonimizowane odwracalnie, identyfikatory maskowane, dane finansowe blokowane.",
+      "legacy": "Dotychczasowe zachowanie: jedna akcja (maskuj / audyt / blokuj) na całą treść.",
+      "strict": "Pseudonimizacja wszystkiego; identyfikatory osób i dane finansowe blokują wywołanie.",
+      "travel_documents": "Dane pasażera są celem (audyt), dokumenty tożsamości pseudonimizowane, karty płatnicze blokowane."
+    },
+    "templates": {
+      "b2b_enrichment": "Pozyskiwanie danych B2B z internetu",
+      "conversation_analysis": "Analiza treści rozmów i maili",
+      "custom": "Własny",
+      "employee_assistant": "Asystent dla pracownika",
+      "legacy": "Brak profilu — tryb PII (powyżej)",
+      "strict": "Ścisła poufność",
+      "travel_documents": "Ekstrakcja z dokumentów podróżnych"
+    },
+    "title": "Profil ochrony danych osobowych (według celu przetwarzania)"
+  },
   "registry": {
     "autoStatusGap": "✗ Luka",
     "autoStatusMet": "✓ Spełnione",

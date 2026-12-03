@@ -176,3 +176,27 @@ def test_source_override_tool_vs_user(scanner):
     res = scanner.scan_with_profile(msgs, profile)
     assert "Nowak" not in res.messages[0]["content"]
     assert res.messages[1]["content"] == msgs[1]["content"]
+
+
+# ── E1.6: profil z JSONB agenta i tryb cienia ──────────────────────────────────
+
+from pii_profile import from_agent_config, template_config, validate_config
+
+
+def test_from_agent_config_defaults_and_shadow():
+    profile, shadow = from_agent_config(None, "block")
+    assert profile.name == "legacy:block" and not shadow
+    profile, shadow = from_agent_config({"template": "b2b_enrichment", "default": "audit",
+                                         "by_category": {"business_id": "allow", "bogus": "mask"},
+                                         "by_source": {"system": {"person_contact": "block"}, "tool": {"financial": "allow"}},
+                                         "shadow": True}, "mask")
+    assert shadow and profile.name == "b2b_enrichment"
+    assert profile.action("PL_NIP", "user") == "allow" and profile.action("PERSON", "user") == "audit"
+    assert "system" not in profile.by_source and profile.action("IBAN_CODE", "tool") == "allow"
+
+
+def test_validate_config_reports_fields():
+    assert validate_config(template_config("strict")) == []
+    errors = validate_config({"default": "x", "by_category": {"nope": "mask", "financial": "y"},
+                              "by_source": {"system": {}}, "template": "ghost"})
+    assert {"default", "by_category.nope", "by_category.financial", "by_source.system", "template"} <= set(errors)

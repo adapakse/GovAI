@@ -555,8 +555,8 @@ def test_nip_passes_in_mask_mode_person_masked(env, client):
 
 
 def test_pseudonyms_restored_in_response(env, client, monkeypatch):
-    from pii_profile import TEMPLATES
-    monkeypatch.setattr(proxy, "from_legacy_mode", lambda mode: TEMPLATES["conversation_analysis"])
+    from pii_profile import template_config
+    env.agent.pii_profile = template_config("conversation_analysis", shadow=False)
 
     async def acompletion(**kwargs):
         env.llm_calls.append(kwargs)
@@ -569,3 +569,28 @@ def test_pseudonyms_restored_in_response(env, client, monkeypatch):
     assert r.status_code == 200, r.text
     assert "Kowalski" not in env.llm_calls[-1]["messages"][0]["content"]
     assert "Jan Kowalski" in r.json()["choices"][0]["message"]["content"]
+
+
+def test_shadow_profile_reports_without_changing_content(env, client):
+    # Tryb cienia: profil „strict” blokowałby, ale treść idzie bez zmian, a audyt mówi co by się stało.
+    env.agent.pii_mode = "audit"
+    env.agent.pii_profile = {"template": "strict", "default": "pseudonymize",
+                             "by_category": {"person_id": "block", "financial": "block"}, "shadow": True}
+    text = "Pasażer Jan Kowalski, PESEL 80031307910."
+    r = _post(client, {"messages": [{"role": "user", "content": text}]})
+    assert r.status_code == 200, r.text
+    assert env.llm_calls[-1]["messages"][0]["content"] == text
+    meta = env.audits[-1].metadata
+    assert meta["pii_shadow"] is True and "PL_PESEL" in meta["pii_shadow_would_block"]
+    assert meta["pii_actions"]["PERSON"] == "pseudonymize"
+
+
+def test_agent_profile_overrides_pii_mode(env, client):
+    env.agent.pii_mode = "mask"
+    env.agent.pii_profile = {"template": "b2b_enrichment", "default": "audit",
+                             "by_category": {"business_id": "allow"}, "shadow": False}
+    r = _post(client, {"messages": [{"role": "user", "content": "Prezes Jan Kowalski, NIP 5252248481."}]})
+    assert r.status_code == 200, r.text
+    sent = env.llm_calls[-1]["messages"][0]["content"]
+    assert "Kowalski" in sent and "5252248481" in sent      # audit/allow — bez maskowania
+    assert env.audits[-1].metadata["pii_profile"] == "b2b_enrichment"

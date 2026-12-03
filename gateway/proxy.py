@@ -39,7 +39,7 @@ from openai_compat import (
     pseudonymize_user,
     wants_json,
 )
-from pii_profile import from_legacy_mode
+from pii_profile import from_agent_config
 from pii_scanner import PIIScanner
 from policy_engine import PolicyEngine
 from services.data_sensitivity import DataSensitivityClassifier
@@ -378,9 +378,12 @@ async def handle_chat_completion(request: Request) -> Any:
 
     pii_mode = agent.pii_mode if agent.pii_mode in PII_MODES else "mask"
     common_metadata["pii_mode"] = pii_mode
-    # Profil PII (E1.4): kategoria × źródło → akcja. Do czasu profilu per agent (E1.6) — z pii_mode.
-    pii_profile = from_legacy_mode(pii_mode)
+    # Profil PII (E1.4/E1.6): kategoria × źródło → akcja — z agents.pii_profile, a bez niego z pii_mode.
+    # Tryb cienia: skan i audyt „co by się stało”, treść bez zmian i bez blokady (§8.4).
+    pii_profile, pii_shadow = from_agent_config(agent.pii_profile, pii_mode)
     common_metadata["pii_profile"] = pii_profile.name
+    if pii_shadow:
+        common_metadata["pii_shadow"] = True
 
     # ── 1.5. Wybór modelu: pole "model" z listy dozwolonych agenta ─────────────
     # Brak pola (albo "default") = model agenta. Spoza listy → 400, bez cichej podmiany.
@@ -418,16 +421,18 @@ async def handle_chat_completion(request: Request) -> Any:
             profile_scan.actions,
         )
 
-    # Treść po akcjach profilu (pseudonymize/mask); audit → bez zmian.
-    clean_messages = profile_scan.messages
+    # Treść po akcjach profilu (pseudonymize/mask); audit → bez zmian. Tryb cienia: oryginał.
+    clean_messages = messages if pii_shadow else profile_scan.messages
     pii_fields = {
         "pii_categories": pii_result.pii_categories,
         "pii_count": pii_result.pii_count,
         "input_hash": input_hash,
     }
     common_metadata["pii_actions"] = profile_scan.actions
+    if pii_shadow and profile_scan.blocking:
+        common_metadata["pii_shadow_would_block"] = profile_scan.blocking
 
-    if profile_scan.blocking:
+    if profile_scan.blocking and not pii_shadow:
         categories = ", ".join(profile_scan.blocking)
         audit(
             agent_id=agent.id,
@@ -710,7 +715,7 @@ async def handle_chat_completion(request: Request) -> Any:
 
     payload = jsonable_encoder(response.model_dump())
     # Pseudonimizacja odwracalna: aplikacja dostaje oryginalne wartości, model ich nie widział.
-    if profile_scan.pseudonymizer.used:
+    if profile_scan.pseudonymizer.used and not pii_shadow:
         payload = _restore_pseudonyms(payload, profile_scan.pseudonymizer)
     return JSONResponse(content=payload, headers=response_headers)
 

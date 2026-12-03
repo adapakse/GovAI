@@ -286,3 +286,34 @@ def test_partner_can_change_agent_model_id(api, org_a):
     finally:
         admin_fetch("UPDATE agents SET model_id = $1, allowed_models = '{}' WHERE id = $2",
                     before, uuid.UUID(agent_id))
+
+
+# ── Profil PII agenta (E1.6) ─────────────────────────────────────────────────
+
+def test_pii_profile_templates_endpoint(api, org_a):
+    r = api.get("/agents/pii-profile-templates", headers=auth(org_a.token))
+    assert r.status_code == 200, r.text
+    body = r.json()
+    assert "conversation_analysis" in body["templates"] and "business_id" in body["categories"]
+    assert "system" not in body["sources"] and "pseudonymize" in body["actions"]
+
+
+def test_pii_profile_set_and_clear(api, org_a):
+    agent_id = admin_val("SELECT id::text FROM agents WHERE tenant_id = $1 AND status = 'active' LIMIT 1",
+                         uuid.UUID(org_a.id))
+    profile = {"template": "b2b_enrichment", "default": "audit",
+               "by_category": {"business_id": "allow", "financial": "block"}, "shadow": True}
+    try:
+        r = api.patch(f"/agents/{agent_id}/registry", headers=auth(org_a.token), json={"pii_profile": profile})
+        assert r.status_code == 200, r.text
+        assert r.json()["pii_profile"]["by_category"]["financial"] == "block"
+        assert admin_val("SELECT pii_profile->>'template' FROM agents WHERE id = $1", uuid.UUID(agent_id)) == "b2b_enrichment"
+
+        bad = api.patch(f"/agents/{agent_id}/registry", headers=auth(org_a.token),
+                        json={"pii_profile": {"default": "destroy", "by_category": {"aliens": "mask"}}})
+        assert bad.status_code == 422, bad.text
+
+        r = api.patch(f"/agents/{agent_id}/registry", headers=auth(org_a.token), json={"pii_profile": {}})
+        assert r.status_code == 200 and r.json()["pii_profile"] is None
+    finally:
+        admin_fetch("UPDATE agents SET pii_profile = NULL WHERE id = $1", uuid.UUID(agent_id))

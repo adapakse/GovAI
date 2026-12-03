@@ -162,6 +162,7 @@ async def update_registry(
     simple_values: dict,
     array_values: dict,
     compliance_decl: Optional[dict],
+    pii_profile: Optional[dict] = None,
 ) -> str:
     """
     Partial update danych rejestru agenta.
@@ -193,6 +194,14 @@ async def update_registry(
     if compliance_decl is not None:
         updates.append(f"compliance_decl = ${idx}::jsonb")
         params.append(compliance_decl); idx += 1
+
+    # Profil PII (E1.6): natywny dict (kodek jsonb); {} = NULL — powrót do profilu z pii_mode.
+    if pii_profile is not None:
+        if pii_profile == {}:
+            updates.append("pii_profile = NULL")
+        else:
+            updates.append(f"pii_profile = ${idx}::jsonb")
+            params.append(pii_profile); idx += 1
 
     updates.append("updated_at = NOW()")
     params.append(agent_id)

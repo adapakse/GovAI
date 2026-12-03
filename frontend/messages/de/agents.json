@@ -164,6 +164,58 @@
       "minor": "Geringfügig"
     }
   },
+  "piiProfile": {
+    "actions": {
+      "allow": "unverändert",
+      "audit": "nur Audit",
+      "block": "blockieren",
+      "mask": "maskieren",
+      "pseudonymize": "pseudonymisieren (reversibel)"
+    },
+    "allowlist": "Ausnahmen der Organisation (ein Wert pro Zeile)",
+    "allowlistHint": "Produktnamen, interne Codes — nie als personenbezogene Daten behandelt.",
+    "categories": {
+      "business_id": "Firmenkennungen (Steuer-/Registernummern)",
+      "datetime": "Daten",
+      "financial": "Finanzdaten (Karte, IBAN)",
+      "location": "Ort / Adresse",
+      "person_contact": "Kontaktdaten von Personen",
+      "person_id": "Personenkennungen (Ausweis, Personenkennzahl)"
+    },
+    "categoryHints": {
+      "business_id": "Registerdaten von Firmen — meist keine personenbezogenen Daten.",
+      "datetime": "Datum und Uhrzeit.",
+      "financial": "Karten- und Kontonummern.",
+      "location": "Orte und Adressen (ohne Unterscheidung Firma / Person).",
+      "person_contact": "Name, E-Mail, Telefon.",
+      "person_id": "Identifikationsnummern natürlicher Personen."
+    },
+    "default": "Standardaktion",
+    "inherit": "wie Standard ({action})",
+    "loading": "Vorlagen werden geladen…",
+    "shadow": "Schattenmodus (nur melden)",
+    "shadowHint": "Das Profil wird ausgewertet und im Audit protokolliert („was passieren würde“), der Inhalt geht aber unverändert an das Modell, nichts wird blockiert. Empfohlen beim Aktivieren eines neuen Profils.",
+    "template": "Profilvorlage",
+    "templateHints": {
+      "b2b_enrichment": "Firmendaten unverändert, Personenkontakte nur Audit, Personenkennungen maskiert, Finanzdaten blockiert.",
+      "conversation_analysis": "Namen und Kontakte reversibel pseudonymisiert (das Modell sieht sie nicht, die Anwendung erhält das Original), Kennungen maskiert.",
+      "custom": "Aktionen manuell je Kategorie.",
+      "employee_assistant": "Kontakte reversibel pseudonymisiert, Kennungen maskiert, Finanzdaten blockiert.",
+      "legacy": "Bisheriges Verhalten: eine Aktion (maskieren / Audit / blockieren) für den gesamten Inhalt.",
+      "strict": "Alles pseudonymisiert; Personenkennungen und Finanzdaten blockieren den Aufruf.",
+      "travel_documents": "Passagierdaten sind der Zweck (Audit), Ausweisdokumente pseudonymisiert, Zahlungskarten blockiert."
+    },
+    "templates": {
+      "b2b_enrichment": "B2B-Datenerhebung aus dem Internet",
+      "conversation_analysis": "Analyse von Gesprächs- und E-Mail-Inhalten",
+      "custom": "Benutzerdefiniert",
+      "employee_assistant": "Mitarbeiterassistent",
+      "legacy": "Kein Profil — PII-Modus (oben)",
+      "strict": "Strenge Vertraulichkeit",
+      "travel_documents": "Extraktion aus Reisedokumenten"
+    },
+    "title": "Schutzprofil für personenbezogene Daten (nach Verarbeitungszweck)"
+  },
   "registry": {
     "autoStatusGap": "✗ Lücke",
     "autoStatusMet": "✓ Erfüllt",
