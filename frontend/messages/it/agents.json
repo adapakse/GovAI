@@ -164,6 +164,58 @@
       "minor": "Lieve"
     }
   },
+  "piiProfile": {
+    "actions": {
+      "allow": "inalterato",
+      "audit": "solo audit",
+      "block": "blocca",
+      "mask": "maschera",
+      "pseudonymize": "pseudonimizza (reversibile)"
+    },
+    "allowlist": "Eccezioni dell’organizzazione (un valore per riga)",
+    "allowlistHint": "Nomi di prodotti, codici interni — mai trattati come dati personali.",
+    "categories": {
+      "business_id": "Identificativi aziendali (partita IVA, registro)",
+      "datetime": "Date",
+      "financial": "Dati finanziari (carta, IBAN)",
+      "location": "Località / indirizzo",
+      "person_contact": "Dati di contatto personali",
+      "person_id": "Identificativi personali (codice fiscale, documento)"
+    },
+    "categoryHints": {
+      "business_id": "Dati di registro delle aziende — di norma non dati personali.",
+      "datetime": "Date e orari.",
+      "financial": "Numeri di carte e conti.",
+      "location": "Luoghi e indirizzi (senza distinzione azienda / persona).",
+      "person_contact": "Nome, e-mail, telefono.",
+      "person_id": "Numeri identificativi di persone fisiche."
+    },
+    "default": "Azione predefinita",
+    "inherit": "come predefinita ({action})",
+    "loading": "Caricamento modelli…",
+    "shadow": "Modalità ombra (solo segnalazione)",
+    "shadowHint": "Il profilo viene valutato e registrato nell’audit («cosa succederebbe»), ma il contenuto arriva al modello inalterato e nulla viene bloccato. Consigliata quando si attiva un nuovo profilo.",
+    "template": "Modello di profilo",
+    "templateHints": {
+      "b2b_enrichment": "Dati aziendali inalterati, contatti personali solo audit, identificativi personali mascherati, dati finanziari bloccati.",
+      "conversation_analysis": "Nomi e contatti pseudonimizzati in modo reversibile (il modello non li vede, l’applicazione riceve l’originale), identificativi mascherati.",
+      "custom": "Azioni impostate manualmente per categoria.",
+      "employee_assistant": "Contatti pseudonimizzati in modo reversibile, identificativi mascherati, dati finanziari bloccati.",
+      "legacy": "Comportamento precedente: una sola azione (maschera / audit / blocca) su tutto il contenuto.",
+      "strict": "Tutto pseudonimizzato; identificativi personali e dati finanziari bloccano la chiamata.",
+      "travel_documents": "I dati del passeggero sono la finalità (audit), documenti d’identità pseudonimizzati, carte di pagamento bloccate."
+    },
+    "templates": {
+      "b2b_enrichment": "Raccolta dati B2B dal web",
+      "conversation_analysis": "Analisi di conversazioni ed e-mail",
+      "custom": "Personalizzato",
+      "employee_assistant": "Assistente per dipendenti",
+      "legacy": "Nessun profilo — modalità PII (sopra)",
+      "strict": "Riservatezza rigorosa",
+      "travel_documents": "Estrazione da documenti di viaggio"
+    },
+    "title": "Profilo di protezione dei dati personali (per finalità del trattamento)"
+  },
   "registry": {
     "autoStatusGap": "✗ Lacuna",
     "autoStatusMet": "✓ Soddisfatto",

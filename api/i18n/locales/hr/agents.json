@@ -11,6 +11,7 @@
     "gateway_settings_forbidden": "PII način i dopuštene modele agenta može mijenjati samo partner ili IT administrator.",
     "invalid_allowed_models": "Nevažeći popis modela: najviše {max} naziva, svaki do 100 znakova.",
     "invalid_pii_mode": "Nevažeći PII način. Dopušteni: {allowed}",
+    "invalid_pii_profile": "Nevažeći PII profil — polja: {fields}",
     "invalid_status": "Neispravan status. Dopuštene vrijednosti: {allowed}",
     "name_empty": "Naziv agenta ne smije biti prazan",
     "not_found": "Agent '{agent_id}' ne postoji"

@@ -164,6 +164,58 @@
       "minor": "Mineure"
     }
   },
+  "piiProfile": {
+    "actions": {
+      "allow": "inchangé",
+      "audit": "audit seul",
+      "block": "bloquer",
+      "mask": "masquer",
+      "pseudonymize": "pseudonymiser (réversible)"
+    },
+    "allowlist": "Exceptions de l’organisation (une valeur par ligne)",
+    "allowlistHint": "Noms de produits, codes internes — jamais traités comme des données personnelles.",
+    "categories": {
+      "business_id": "Identifiants d’entreprise (SIREN, TVA)",
+      "datetime": "Dates",
+      "financial": "Données financières (carte, IBAN)",
+      "location": "Lieu / adresse",
+      "person_contact": "Coordonnées personnelles",
+      "person_id": "Identifiants personnels (pièce d’identité)"
+    },
+    "categoryHints": {
+      "business_id": "Données de registre des entreprises — généralement pas des données personnelles.",
+      "datetime": "Dates et heures.",
+      "financial": "Numéros de carte et de compte.",
+      "location": "Lieux et adresses (sans distinction entreprise / personne).",
+      "person_contact": "Nom, e-mail, téléphone.",
+      "person_id": "Numéros d’identification de personnes physiques."
+    },
+    "default": "Action par défaut",
+    "inherit": "comme par défaut ({action})",
+    "loading": "Chargement des modèles…",
+    "shadow": "Mode ombre (signaler seulement)",
+    "shadowHint": "Le profil est évalué et consigné dans l’audit (« ce qui se passerait »), mais le contenu parvient au modèle inchangé et rien n’est bloqué. Recommandé lors de l’activation d’un nouveau profil.",
+    "template": "Modèle de profil",
+    "templateHints": {
+      "b2b_enrichment": "Données d’entreprise inchangées, contacts personnels audit seul, identifiants personnels masqués, données financières bloquées.",
+      "conversation_analysis": "Noms et contacts pseudonymisés de façon réversible (le modèle ne les voit pas, l’application reçoit l’original), identifiants masqués.",
+      "custom": "Actions définies manuellement par catégorie.",
+      "employee_assistant": "Contacts pseudonymisés de façon réversible, identifiants masqués, données financières bloquées.",
+      "legacy": "Comportement précédent : une seule action (masquer / audit / bloquer) sur tout le contenu.",
+      "strict": "Tout est pseudonymisé ; identifiants personnels et données financières bloquent l’appel.",
+      "travel_documents": "Les données du passager sont la finalité (audit), documents d’identité pseudonymisés, cartes de paiement bloquées."
+    },
+    "templates": {
+      "b2b_enrichment": "Collecte de données B2B sur Internet",
+      "conversation_analysis": "Analyse du contenu des appels et e-mails",
+      "custom": "Personnalisé",
+      "employee_assistant": "Assistant pour les employés",
+      "legacy": "Aucun profil — mode PII (ci-dessus)",
+      "strict": "Confidentialité stricte",
+      "travel_documents": "Extraction de documents de voyage"
+    },
+    "title": "Profil de protection des données personnelles (selon la finalité)"
+  },
   "registry": {
     "autoStatusGap": "✗ Lacune",
     "autoStatusMet": "✓ Satisfaite",

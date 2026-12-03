@@ -164,6 +164,58 @@
       "minor": "Leve"
     }
   },
+  "piiProfile": {
+    "actions": {
+      "allow": "sin cambios",
+      "audit": "solo auditoría",
+      "block": "bloquear",
+      "mask": "enmascarar",
+      "pseudonymize": "seudonimizar (reversible)"
+    },
+    "allowlist": "Excepciones de la organización (un valor por línea)",
+    "allowlistHint": "Nombres de productos, códigos internos — nunca se tratan como datos personales.",
+    "categories": {
+      "business_id": "Identificadores de empresas (NIF, registro)",
+      "datetime": "Fechas",
+      "financial": "Datos financieros (tarjeta, IBAN)",
+      "location": "Ubicación / dirección",
+      "person_contact": "Datos de contacto personales",
+      "person_id": "Identificadores personales (DNI, documento)"
+    },
+    "categoryHints": {
+      "business_id": "Datos registrales de empresas — normalmente no son datos personales.",
+      "datetime": "Fechas y horas.",
+      "financial": "Números de tarjeta y cuenta.",
+      "location": "Lugares y direcciones (sin distinguir empresa / persona).",
+      "person_contact": "Nombre, correo, teléfono.",
+      "person_id": "Números de identificación de personas físicas."
+    },
+    "default": "Acción predeterminada",
+    "inherit": "igual que la predeterminada ({action})",
+    "loading": "Cargando plantillas…",
+    "shadow": "Modo sombra (solo informar)",
+    "shadowHint": "El perfil se evalúa y se registra en la auditoría («qué pasaría»), pero el contenido llega al modelo sin cambios y no se bloquea nada. Recomendado al activar un perfil nuevo.",
+    "template": "Plantilla de perfil",
+    "templateHints": {
+      "b2b_enrichment": "Datos de empresas sin cambios, contactos personales solo auditoría, identificadores personales enmascarados, datos financieros bloqueados.",
+      "conversation_analysis": "Nombres y contactos seudonimizados de forma reversible (el modelo no los ve, la aplicación recibe el original), identificadores enmascarados.",
+      "custom": "Acciones definidas manualmente por categoría.",
+      "employee_assistant": "Contactos seudonimizados de forma reversible, identificadores enmascarados, datos financieros bloqueados.",
+      "legacy": "Comportamiento anterior: una sola acción (enmascarar / auditar / bloquear) para todo el contenido.",
+      "strict": "Todo seudonimizado; identificadores personales y datos financieros bloquean la llamada.",
+      "travel_documents": "Los datos del pasajero son la finalidad (auditoría), documentos de identidad seudonimizados, tarjetas de pago bloqueadas."
+    },
+    "templates": {
+      "b2b_enrichment": "Obtención de datos B2B de internet",
+      "conversation_analysis": "Análisis de conversaciones y correos",
+      "custom": "Personalizado",
+      "employee_assistant": "Asistente para empleados",
+      "legacy": "Sin perfil — modo PII (arriba)",
+      "strict": "Confidencialidad estricta",
+      "travel_documents": "Extracción de documentos de viaje"
+    },
+    "title": "Perfil de protección de datos personales (según la finalidad)"
+  },
   "registry": {
     "autoStatusGap": "✗ Carencia",
     "autoStatusMet": "✓ Cumplido",

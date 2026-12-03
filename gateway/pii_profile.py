@@ -173,3 +173,57 @@ def stable_pseudonym(entity_type: str, value: str, key: bytes) -> str:
     """Pseudonim stały między żądaniami (do korelacji w audycie, nie do treści) — HMAC-like."""
     digest = hashlib.sha256(key + b"\x00" + entity_type.encode() + b"\x00" + _normalize(value).lower().encode()).hexdigest()
     return f"{PSEUDONYM_LABEL.get(entity_type, entity_type)}:{digest[:12]}"
+
+
+# ── Profil z JSONB agenta (E1.6) ────────────────────────────────────────────────────────────
+
+def from_agent_config(config: Optional[dict], legacy_mode: str) -> tuple[PIIProfile, bool]:
+    """Profil z agents.pii_profile (JSONB) albo — gdy brak — z pii_mode. Zwraca (profil, tryb cienia).
+    Nieznane kategorie/źródła/akcje są pomijane (API je waliduje; bramka nie może paść na danych)."""
+    if not isinstance(config, dict) or not config:
+        return from_legacy_mode(legacy_mode), False
+
+    def act(value: object, fallback: Action) -> Action:
+        return value if value in ACTIONS else fallback  # type: ignore[return-value]
+
+    default = act(config.get("default"), "mask")
+    by_category = {c: act(a, default) for c, a in (config.get("by_category") or {}).items() if c in CATEGORIES}
+    by_source: dict[str, dict[str, Action]] = {}
+    for src, cats in (config.get("by_source") or {}).items():
+        if src in SOURCES and src != "system" and isinstance(cats, dict):
+            by_source[src] = {c: act(a, default) for c, a in cats.items() if c in CATEGORIES}
+    allowlist = frozenset(str(v) for v in (config.get("allowlist") or []) if isinstance(v, str) and v.strip())
+    name = str(config.get("template") or "custom")
+    profile = PIIProfile(name=name, default=default, by_category=by_category, by_source=by_source, allowlist=allowlist)
+    return profile, bool(config.get("shadow"))
+
+
+def validate_config(config: dict) -> list[str]:
+    """Błędy walidacji JSON profilu (puste = OK) — używane przez API."""
+    errors: list[str] = []
+    if not isinstance(config, dict):
+        return ["profile must be an object"]
+    if config.get("default") not in ACTIONS:
+        errors.append("default")
+    for c, a in (config.get("by_category") or {}).items():
+        if c not in CATEGORIES or a not in ACTIONS:
+            errors.append(f"by_category.{c}")
+    for src, cats in (config.get("by_source") or {}).items():
+        if src not in SOURCES or src == "system" or not isinstance(cats, dict):
+            errors.append(f"by_source.{src}")
+            continue
+        for c, a in cats.items():
+            if c not in CATEGORIES or a not in ACTIONS:
+                errors.append(f"by_source.{src}.{c}")
+    if not isinstance(config.get("allowlist", []), list):
+        errors.append("allowlist")
+    if "template" in config and config["template"] not in (*TEMPLATES, "custom"):
+        errors.append("template")
+    return errors
+
+
+def template_config(name: str, shadow: bool = True) -> dict:
+    """JSON profilu dla szablonu — do zapisania w agents.pii_profile (panel: wybór szablonu)."""
+    p = TEMPLATES[name]
+    return {"template": name, "default": p.default, "by_category": dict(p.by_category),
+            "by_source": {s: dict(m) for s, m in p.by_source.items()}, "allowlist": [], "shadow": shadow}

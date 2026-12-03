@@ -164,6 +164,58 @@
       "minor": "Minor"
     }
   },
+  "piiProfile": {
+    "actions": {
+      "allow": "unchanged",
+      "audit": "audit only",
+      "block": "block",
+      "mask": "mask",
+      "pseudonymize": "pseudonymise (reversible)"
+    },
+    "allowlist": "Organisation exceptions (one value per line)",
+    "allowlistHint": "Product names, internal codes — never treated as personal data.",
+    "categories": {
+      "business_id": "Company identifiers (tax/registry numbers)",
+      "datetime": "Dates",
+      "financial": "Financial data (card, IBAN)",
+      "location": "Location / address",
+      "person_contact": "Personal contact data",
+      "person_id": "Personal identifiers (national ID, ID card)"
+    },
+    "categoryHints": {
+      "business_id": "Company registry data — usually not personal data.",
+      "datetime": "Dates and times.",
+      "financial": "Card and account numbers.",
+      "location": "Places and addresses (no company / person distinction).",
+      "person_contact": "Name, e-mail, phone.",
+      "person_id": "Identification numbers of natural persons."
+    },
+    "default": "Default action",
+    "inherit": "same as default ({action})",
+    "loading": "Loading templates…",
+    "shadow": "Shadow mode (report only)",
+    "shadowHint": "The profile is evaluated and logged in the audit (“what would happen”), but content reaches the model unchanged and nothing is blocked. Recommended when enabling a new profile.",
+    "template": "Profile template",
+    "templateHints": {
+      "b2b_enrichment": "Company data unchanged, personal contacts audit only, personal identifiers masked, financial data blocked.",
+      "conversation_analysis": "Names and contacts pseudonymised reversibly (the model does not see them, the application gets the original), identifiers masked.",
+      "custom": "Actions set manually per category.",
+      "employee_assistant": "Contacts pseudonymised reversibly, identifiers masked, financial data blocked.",
+      "legacy": "Previous behaviour: one action (mask / audit / block) for the whole content.",
+      "strict": "Everything pseudonymised; personal identifiers and financial data block the call.",
+      "travel_documents": "Passenger data is the purpose (audit), identity documents pseudonymised, payment cards blocked."
+    },
+    "templates": {
+      "b2b_enrichment": "B2B data gathering from the web",
+      "conversation_analysis": "Analysis of call and e-mail content",
+      "custom": "Custom",
+      "employee_assistant": "Employee assistant",
+      "legacy": "No profile — PII mode (above)",
+      "strict": "Strict confidentiality",
+      "travel_documents": "Extraction from travel documents"
+    },
+    "title": "Personal data protection profile (by processing purpose)"
+  },
   "registry": {
     "autoStatusGap": "✗ Gap",
     "autoStatusMet": "✓ Met",

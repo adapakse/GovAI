@@ -164,6 +164,58 @@
       "minor": "Manja"
     }
   },
+  "piiProfile": {
+    "actions": {
+      "allow": "nepromijenjeno",
+      "audit": "samo revizija",
+      "block": "blokiraj",
+      "mask": "maskiraj",
+      "pseudonymize": "pseudonimiziraj (reverzibilno)"
+    },
+    "allowlist": "Iznimke organizacije (jedna vrijednost po retku)",
+    "allowlistHint": "Nazivi proizvoda, interni kodovi — nikad se ne tretiraju kao osobni podaci.",
+    "categories": {
+      "business_id": "Identifikatori tvrtki (OIB, registar)",
+      "datetime": "Datumi",
+      "financial": "Financijski podaci (kartica, IBAN)",
+      "location": "Lokacija / adresa",
+      "person_contact": "Kontaktni podaci osoba",
+      "person_id": "Osobni identifikatori (OIB, osobna iskaznica)"
+    },
+    "categoryHints": {
+      "business_id": "Registarski podaci tvrtki — obično nisu osobni podaci.",
+      "datetime": "Datumi i vremena.",
+      "financial": "Brojevi kartica i računa.",
+      "location": "Mjesta i adrese (bez razlike tvrtka / osoba).",
+      "person_contact": "Ime, e-pošta, telefon.",
+      "person_id": "Identifikacijski brojevi fizičkih osoba."
+    },
+    "default": "Zadana radnja",
+    "inherit": "kao zadana ({action})",
+    "loading": "Učitavanje predložaka…",
+    "shadow": "Način sjene (samo izvještavanje)",
+    "shadowHint": "Profil se ocjenjuje i bilježi u reviziji („što bi se dogodilo”), ali sadržaj dolazi do modela nepromijenjen i ništa se ne blokira. Preporučeno pri uključivanju novog profila.",
+    "template": "Predložak profila",
+    "templateHints": {
+      "b2b_enrichment": "Podaci tvrtki nepromijenjeni, osobni kontakti samo revizija, osobni identifikatori maskirani, financijski podaci blokirani.",
+      "conversation_analysis": "Imena i kontakti reverzibilno pseudonimizirani (model ih ne vidi, aplikacija dobiva izvornik), identifikatori maskirani.",
+      "custom": "Radnje postavljene ručno po kategorijama.",
+      "employee_assistant": "Kontakti reverzibilno pseudonimizirani, identifikatori maskirani, financijski podaci blokirani.",
+      "legacy": "Prethodno ponašanje: jedna radnja (maskiraj / revizija / blokiraj) za cijeli sadržaj.",
+      "strict": "Sve pseudonimizirano; osobni identifikatori i financijski podaci blokiraju poziv.",
+      "travel_documents": "Podaci putnika su svrha (revizija), osobni dokumenti pseudonimizirani, platne kartice blokirane."
+    },
+    "templates": {
+      "b2b_enrichment": "Prikupljanje B2B podataka s interneta",
+      "conversation_analysis": "Analiza sadržaja poziva i e-pošte",
+      "custom": "Prilagođeno",
+      "employee_assistant": "Asistent za zaposlenike",
+      "legacy": "Bez profila — način PII (iznad)",
+      "strict": "Stroga povjerljivost",
+      "travel_documents": "Izvlačenje iz putnih dokumenata"
+    },
+    "title": "Profil zaštite osobnih podataka (prema svrsi obrade)"
+  },
   "registry": {
     "autoStatusGap": "✗ Nedostatak",
     "autoStatusMet": "✓ Ispunjeno",
