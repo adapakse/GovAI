@@ -57,6 +57,10 @@
     "pending": "Pending",
     "rejected": "Rejected"
   },
+  "password": {
+    "hide": "Hide password",
+    "show": "Show password"
+  },
   "platform": {
     "badge": "Platform",
     "rowHint": "This entry is managed by GovAI — it is shared by all organisations and read-only."

@@ -57,6 +57,10 @@
     "pending": "In attesa",
     "rejected": "Rifiutato"
   },
+  "password": {
+    "hide": "Nascondi password",
+    "show": "Mostra password"
+  },
   "platform": {
     "badge": "Piattaforma",
     "rowHint": "Questa voce è gestita da GovAI: è comune a tutte le organizzazioni e di sola lettura."

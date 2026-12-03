@@ -57,6 +57,10 @@
     "pending": "Ausstehend",
     "rejected": "Abgelehnt"
   },
+  "password": {
+    "hide": "Passwort verbergen",
+    "show": "Passwort anzeigen"
+  },
   "platform": {
     "badge": "Plattform",
     "rowHint": "Dieser Eintrag wird von GovAI verwaltet — er gilt für alle Organisationen und ist schreibgeschützt."
