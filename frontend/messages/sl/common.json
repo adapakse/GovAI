@@ -57,6 +57,10 @@
     "pending": "Na čakanju",
     "rejected": "Zavrnjeno"
   },
+  "password": {
+    "hide": "Skrij geslo",
+    "show": "Pokaži geslo"
+  },
   "platform": {
     "badge": "Platforma",
     "rowHint": "Ta vnos upravlja GovAI — skupen je vsem organizacijam in je samo za branje."

@@ -6,6 +6,7 @@ import { apiLogin, apiPublicTenant, apiSetLocale, saveSession, type PublicTenant
 import { effectiveLocale, getActiveLocale, getLocaleCookie, setLocaleCookie } from '@/lib/locale';
 import { isLocale } from '@/i18n/locales';
 import LanguagePicker from '@/components/LanguagePicker';
+import PasswordInput from '@/components/PasswordInput';
 
 export default function LoginPage() {
   const t = useTranslations('auth.login');
@@ -115,14 +116,14 @@ export default function LoginPage() {
             <label className="block text-xs text-mgray/70 mb-1.5 uppercase tracking-wider font-semibold">
               {t('password')}
             </label>
-            <input
-              type="password"
+            <PasswordInput
               value={password}
               onChange={e => setPassword(e.target.value)}
               required
               className="w-full px-4 py-2.5 rounded-lg bg-dark border border-blue/40
                          text-white placeholder-mgray/30 focus:outline-none
                          focus:border-teal focus:ring-1 focus:ring-teal/50 transition-colors"
+              autoComplete="current-password"
               placeholder="••••••••••••"
             />
           </div>

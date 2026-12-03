@@ -57,6 +57,10 @@
     "pending": "În așteptare",
     "rejected": "Respinse"
   },
+  "password": {
+    "hide": "Ascunde parola",
+    "show": "Afișează parola"
+  },
   "platform": {
     "badge": "Platformă",
     "rowHint": "Această intrare este gestionată de GovAI — este comună tuturor organizațiilor și doar pentru citire."

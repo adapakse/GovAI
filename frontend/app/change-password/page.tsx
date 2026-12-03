@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { useAuth } from '@/components/AuthProvider';
+import PasswordInput from '@/components/PasswordInput';
 import { apiChangeOwnPassword, apiLogin, saveSession } from '@/lib/auth';
 
 const MIN_LENGTH = 12;
@@ -65,7 +66,7 @@ export default function ChangePasswordPage() {
             <label className="block text-xs text-mgray/70 mb-1.5 uppercase tracking-wider font-semibold">
               {t('newPassword')}
             </label>
-            <input type="password" value={password} onChange={e => setPassword(e.target.value)}
+            <PasswordInput value={password} onChange={e => setPassword(e.target.value)}
               required autoFocus autoComplete="new-password" className={INPUT} />
             <p className={`text-xs mt-1 ${tooShort ? 'text-red-300' : 'text-mgray/50'}`}>
               {t('hint', { min: MIN_LENGTH })}
@@ -75,7 +76,7 @@ export default function ChangePasswordPage() {
             <label className="block text-xs text-mgray/70 mb-1.5 uppercase tracking-wider font-semibold">
               {t('repeatPassword')}
             </label>
-            <input type="password" value={repeat} onChange={e => setRepeat(e.target.value)}
+            <PasswordInput value={repeat} onChange={e => setRepeat(e.target.value)}
               required autoComplete="new-password" className={INPUT} />
             {mismatch && <p className="text-xs mt-1 text-red-300">{t('mismatch')}</p>}
           </div>
