@@ -17,6 +17,7 @@ from fastapi.testclient import TestClient
 import auth_middleware
 import main
 import proxy
+import runtime
 from config import settings
 from models import AgentRecord, ProviderRecord
 from pii_scanner import PIIScanner
@@ -77,19 +78,35 @@ def _response(content="ok", tool_calls=None):
 def env(monkeypatch, scanner):
     e = Env()
 
-    async def verify_key(raw):
-        if raw == GOOD_KEY:
-            return {"key_id": KEY_ID, "agent_id": AGENT_ID, "tenant_id": TENANT, "name": "k"}
-        return None
+    class FakeConfig:
+        # Źródło konfiguracji (runtime.ConfigSource) — zamiast bazy platformy.
+        async def verify_api_key(self, key_hash):
+            if key_hash == auth_middleware._hash_key(GOOD_KEY):
+                return {"key_id": KEY_ID, "agent_id": AGENT_ID, "tenant_id": TENANT, "name": "k"}
+            return None
 
-    async def tenant_status(tenant_id):
-        return {"status": "active", "deleted": False}
+        async def tenant_status(self, tenant_id):
+            return {"status": "active", "deleted": False}
 
-    async def get_agent(tenant_id, agent_id):
-        return e.agent if agent_id == AGENT_ID and tenant_id == TENANT else None
+        async def user_auth(self, user_id):
+            return None
 
-    async def fetch_policies(tenant_id):
-        return e.rules
+        async def agent(self, tenant_id, agent_id):
+            return e.agent if agent_id == AGENT_ID and tenant_id == TENANT else None
+
+        async def active_policies(self, tenant_id):
+            return e.rules
+
+        async def providers(self, tenant_id, sensitivity_level):
+            return [e.provider]
+
+    class FakeEvents:
+        # Ujście zdarzeń (runtime.EventSink) — zamiast bazy i Redisa.
+        def audit(self, entry):
+            e.audits.append(entry)
+
+        async def oversight(self, agent, messages, task_id, input_hash):
+            return "55555555-5555-5555-5555-555555555555"
 
     async def select(tenant_id, model_id, sensitivity):
         e.selected_models.append(model_id)
@@ -101,17 +118,10 @@ def env(monkeypatch, scanner):
             raise e.llm_error
         return e.llm_response or _response()
 
-    async def push_oversight(agent, messages, task_id, input_hash):
-        return "55555555-5555-5555-5555-555555555555"
-
-    monkeypatch.setattr(auth_middleware, "_verify_api_key", verify_key)
-    monkeypatch.setattr(auth_middleware, "fetch_tenant_status", tenant_status)
-    monkeypatch.setattr(proxy, "get_agent", get_agent)
-    monkeypatch.setattr(proxy, "fetch_active_policies", fetch_policies)
+    monkeypatch.setattr(runtime, "config", FakeConfig())
+    monkeypatch.setattr(runtime, "events", FakeEvents())
     monkeypatch.setattr(proxy, "select_provider", select)
     monkeypatch.setattr(proxy.litellm, "acompletion", acompletion)
-    monkeypatch.setattr(proxy, "write_audit_fire_and_forget", e.audits.append)
-    monkeypatch.setattr(proxy, "push_oversight_task", push_oversight)
     monkeypatch.setattr(settings, "demo_mode", False)
     proxy.init_components(scanner, PolicyEngine())
     return e
@@ -480,3 +490,52 @@ def test_policy_keyword_matches_text_masked_as_pii(env, client):
     assert r.status_code == 403, r.text
     assert r.json()["error"]["policy_id"] == "P-3"
     assert not env.llm_calls
+
+
+def test_json_object_with_system_instruction_in_mask_mode(env, client):
+    # Zgłoszenie z PROD 2026-12-03: „JSON” w instrukcji systemowej maskowany jako [LOCATION] → Azure odrzucał
+    # json_object („messages must contain the word 'json'”).
+    env.agent.pii_mode = "mask"
+    system = "Analizujesz rozmowy handlowe. Zwróć wynik jako JSON."
+    r = _post(client, {"messages": [{"role": "system", "content": system},
+                                    {"role": "user", "content": "Rozmowa z Janem Kowalskim, tel. 600 700 800."}],
+                       "response_format": {"type": "json_object"}})
+    assert r.status_code == 200, r.text
+    sent = env.llm_calls[-1]["messages"]
+    assert sent[0]["content"] == system
+    assert "Kowalski" not in sent[1]["content"] and "600 700 800" not in sent[1]["content"]
+
+
+# ── Higiena metadanych (E1.1) ────────────────────────────────────────────────
+
+def test_llm_error_audit_without_provider_message(env, client):
+    # Komunikat dostawcy może cytować prompt — do audytu tylko typ błędu i kod HTTP.
+    env.llm_error = litellm.exceptions.BadRequestError(
+        message="Invalid request: 'Jan Kowalski, tajny projekt Orzeł'", model="gpt-4o", llm_provider="openai")
+    r = _post(client, {"messages": MSG})
+    assert r.status_code == 400
+    entry = env.audits[-1]
+    stored = f"{entry.block_reason} {entry.block_reason_params}"
+    assert "Kowalski" not in stored and "Orzeł" not in stored
+    assert "BadRequestError" in entry.block_reason_params["error"]
+
+
+def test_content_hash_is_keyed_per_tenant(monkeypatch):
+    monkeypatch.setattr(proxy, "_CONTENT_HASH_KEY", b"k" * 32)
+    a = proxy._hash("tak", "tenant-a")
+    assert a != proxy._hash("tak", "tenant-b")
+    assert a == proxy._hash("tak", "tenant-a")
+    import hashlib
+    assert a[:16] != hashlib.sha256(b"tak").hexdigest()[:16]
+
+
+def test_personal_end_user_pseudonymized_in_audit(env, client):
+    r = _post(client, {"messages": MSG, "user": "jan.kowalski@firma.pl"},
+              headers={"X-GovAI-End-User": "Jan Kowalski"})
+    assert r.status_code == 200
+    attr = env.audits[-1].metadata["attribution"]
+    assert attr["end_user"].startswith("p:") and "Kowalski" not in attr["end_user"]
+    assert attr["user"].startswith("p:") and "@" not in attr["user"]
+    # stały pseudonim w obrębie organizacji (korelacja wywołań bez danych osobowych)
+    _post(client, {"messages": MSG}, headers={"X-GovAI-End-User": "Jan Kowalski"})
+    assert env.audits[-1].metadata["attribution"]["end_user"] == attr["end_user"]

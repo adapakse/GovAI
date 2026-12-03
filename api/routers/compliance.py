@@ -53,7 +53,7 @@ class RequirementUpdate(BaseModel):
 async def list_requirements(
     risk_level: Optional[str] = Query(None),
     active_only: bool = Query(False),
-    user: CurrentUser = Depends(get_current_user),
+    user: CurrentUser = Depends(get_current_user, scope="function"),
 ):
     """Lista wymagań EU AI Act — opcjonalnie filtrowana wg risk_level."""
     rows = await compliance_repo.list_requirements(risk_level=risk_level, active_only=active_only)

@@ -108,4 +108,25 @@ jobs:
 
       - name: Testy jednostkowe (gateway)
         if: matrix.service == 'gateway'
-        run: docker run --rm govai-gateway:ci sh -c "pip install --quiet pytest && python -m pytest tests/ -q"
+        run: docker run --rm -u 0 govai-gateway:ci sh -c "pip install --quiet pytest && python -m pytest tests/ -q"
+
+      # Łańcuch dostaw (plan local-gateway, E1.3): SBOM i skan podatności każdego obrazu.
+      # Akcje firm trzecich przypięte po skrócie commita (tag można nadpisać).
+      - name: SBOM (${{ matrix.service }})
+        uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
+        with:
+          image: govai-${{ matrix.service }}:ci
+          format: spdx-json
+          artifact-name: sbom-${{ matrix.service }}.spdx.json
+
+      # Tryb raportujący do czasu aktualizacji zależności z podatnościami (litellm, python-jose,
+      # starlette) — potem exit-code 1 dla CRITICAL.
+      - name: Skan podatności (${{ matrix.service }})
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          image-ref: govai-${{ matrix.service }}:ci
+          scanners: vuln
+          ignore-unfixed: true
+          severity: HIGH,CRITICAL
+          format: table
+          exit-code: '0'

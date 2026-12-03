@@ -1,6 +1,7 @@
 import asyncio
 import contextvars
 import hashlib
+import hmac
 import json
 import logging
 import os
@@ -15,9 +16,8 @@ from fastapi.encoders import jsonable_encoder
 from fastapi.responses import JSONResponse
 
 import app_settings
-from audit_logger import write_audit_fire_and_forget
 from config import settings
-from database import fetch_active_policies, get_agent
+import runtime
 from i18n import t
 from message_content import has_images, message_text, response_texts
 from models import (
@@ -39,7 +39,6 @@ from openai_compat import (
     pseudonymize_user,
     wants_json,
 )
-from oversight import push_oversight_task
 from pii_scanner import PIIScanner
 from policy_engine import PolicyEngine
 from services.data_sensitivity import DataSensitivityClassifier
@@ -106,8 +105,30 @@ def _block_reason(code: str, **params: Any) -> dict[str, Any]:
     }
 
 
-def _hash(text: str) -> str:
+def _content_hash_key() -> Optional[bytes]:
+    # Klucz skrótów treści wyprowadzony z sekretu bramki (w LGW — sekret lokalny klienta).
+    secret = os.environ.get("PROVIDER_KEYS_SECRET", "")
+    return hmac.new(secret.encode(), b"govai-content-hash-v1", hashlib.sha256).digest() if secret else None
+
+
+_CONTENT_HASH_KEY = _content_hash_key()
+
+
+def _hash(text: str, tenant_id: str = "") -> str:
+    """Skrót treści do audytu (bez treści). HMAC kluczem bramki i organizacji — goły SHA-256 krótkiego
+    promptu dało się odgadnąć słownikowo. Bez sekretu (testy lokalne) — SHA-256 jak dotąd."""
+    data = f"{tenant_id}\x00{text}".encode()
+    if _CONTENT_HASH_KEY:
+        return hmac.new(_CONTENT_HASH_KEY, data, hashlib.sha256).hexdigest()[:32]
     return hashlib.sha256(text.encode()).hexdigest()[:16]
+
+
+def _safe_error(exc: Exception, status: int) -> str:
+    """Opis błędu dostawcy do audytu i metadanych — bez treści wyjątku (komunikat dostawcy może
+    cytować prompt). Pełny komunikat tylko w logu bramki."""
+    provider_status = getattr(exc, "status_code", None)
+    suffix = f", HTTP {provider_status}" if provider_status else ""
+    return f"{type(exc).__name__}{suffix} → {status}"
 
 
 _DEFAULT_RATES = {
@@ -309,7 +330,7 @@ async def handle_chat_completion(request: Request) -> Any:
     # Organizacja ustalona w AuthMiddleware (klucz API / JWT). Agent spoza
     # organizacji jest dla niej nieznany.
     tenant_id: str = request.state.tenant_id
-    agent = await get_agent(tenant_id, agent_id)
+    agent = await runtime.config.agent(tenant_id, agent_id)
 
     # Metadane wspólne dla wszystkich wpisów audytu tego wywołania.
     common_metadata: dict[str, Any] = {}
@@ -326,7 +347,7 @@ async def handle_chat_completion(request: Request) -> Any:
         fields.setdefault("pii_count", 0)
         fields.setdefault("input_hash", None)
         fields.setdefault("model_used", None)
-        write_audit_fire_and_forget(AuditEntry(
+        runtime.events.audit(AuditEntry(
             tenant_id=tenant_id, task_id=task_id, call_id=call_id, metadata=metadata, **fields,
         ))
 
@@ -383,7 +404,7 @@ async def handle_chat_completion(request: Request) -> Any:
 
     # ── 2. Skan PII ────────────────────────────────────────────────────────────
     pii_result: PIIScanResult = await _run_pii(_pii_scanner.scan, messages, mask=(pii_mode == "mask"))
-    input_hash = _hash(str(messages))
+    input_hash = _hash(str(messages), tenant_id)
 
     if pii_result.has_pii:
         logger.info(
@@ -417,7 +438,7 @@ async def handle_chat_completion(request: Request) -> Any:
 
     # ── 3. Ocena polityk ────────────────────────────────────────────────────────
     try:
-        await _policy_engine.ensure_loaded(tenant_id, fetch_active_policies)
+        await _policy_engine.ensure_loaded(tenant_id, runtime.config.active_policies)
     except Exception as exc:
         # Fail closed — bez reguł organizacji nie przepuszczamy wywołania.
         logger.error("Nie można załadować polityk organizacji %s: %s", tenant_id, exc)
@@ -473,7 +494,7 @@ async def handle_chat_completion(request: Request) -> Any:
         )
 
     if decision.result == "oversight_required":
-        oversight_id = await push_oversight_task(agent, clean_messages, task_id, input_hash)
+        oversight_id = await runtime.events.oversight(agent, clean_messages, task_id, input_hash)
 
         audit(
             agent_id=agent.id,
@@ -559,7 +580,7 @@ async def handle_chat_completion(request: Request) -> Any:
         tokens_in  = sum(len(message_text(m)) // 4 for m in clean_messages)
         tokens_out = len(response_text) // 4
         cost_eur   = _estimate_cost(model_id, tokens_in, tokens_out)
-        output_hash = _hash(response_text)
+        output_hash = _hash(response_text, tenant_id)
 
         audit(
             agent_id=agent.id,
@@ -632,7 +653,7 @@ async def handle_chat_completion(request: Request) -> Any:
             policy_result="error",
             **pii_fields,
             model_used=model_to_call[:100],
-            **_block_reason("llm_error", provider=selected_provider.name, error=str(exc)),
+            **_block_reason("llm_error", provider=selected_provider.name, error=_safe_error(exc, status)),
             data_sensitivity=sensitivity.level,
             provider_id=selected_provider.id,
             metadata={"http_status": status},
@@ -649,7 +670,7 @@ async def handle_chat_completion(request: Request) -> Any:
     choices = getattr(response, "choices", None) or []
     texts = response_texts(choices[0].message if choices else None)
     output_pii = await _run_pii(_pii_scanner.scan_texts, texts)
-    output_hash = _hash("\n".join(texts))
+    output_hash = _hash("\n".join(texts), tenant_id)
 
     if output_pii:
         logger.warning(

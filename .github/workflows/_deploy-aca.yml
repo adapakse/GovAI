@@ -74,6 +74,19 @@ jobs:
             docker push "$REGISTRY/govai-$app:$TAG"
           done
 
+      # Podpis obrazów (plan local-gateway, E1.3): cosign bez klucza — tożsamość OIDC tego workflow
+      # (Sigstore), podpis po skrócie obrazu (tag można nadpisać). Weryfikacja:
+      #   cosign verify --certificate-identity-regexp 'github.com/adapakse/GovAI' \
+      #     --certificate-oidc-issuer https://token.actions.githubusercontent.com <obraz@sha256:…>
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+      - name: Podpis obrazów
+        run: |
+          set -e
+          for app in edge api gateway frontend migrate backup; do
+            digest=$(docker inspect --format '{{index .RepoDigests 0}}' "$REGISTRY/govai-$app:$TAG")
+            cosign sign --yes "$digest"
+          done
+
       # Przed bootstrapem (krok apps) aplikacji jeszcze nie ma — wtedy kończymy na obrazach.
       - name: Czy aplikacje istnieją
         id: apps

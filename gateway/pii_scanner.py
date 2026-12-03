@@ -104,6 +104,27 @@ _NER_MODEL_CONFIGURATION = {
 }
 
 
+# Fałszywe alarmy NER (2026-12-03): „JSON” w instrukcji systemowej maskowany jako [LOCATION] psuł
+# response_format json_object (Azure wymaga słowa „json” w wiadomościach). Osoby/miejsca z NER, które są
+# terminem technicznym, skrótowcem pisanym wielkimi literami albo zawierają cyfry/podkreślenie — odrzucane.
+# Docelowo: profile PII według celu (docs/local-gateway-design.md §8).
+_NER_ENTITY_TYPES = frozenset({"PERSON", "LOCATION"})
+_TECH_TERMS = frozenset({
+    "json", "jsonl", "xml", "yaml", "csv", "html", "pdf", "api", "url", "uri", "http", "https", "sql",
+    "id", "uuid", "utf", "ascii", "markdown", "schema", "crm", "erp", "ai", "llm", "gpt", "pii", "rodo",
+    "gdpr", "nip", "regon", "krs", "vat", "pesel", "iban", "swift", "pnr", "gds", "sms", "mpk", "b2b", "b2c",
+})
+_ACRONYM = re.compile(r"^[A-ZĄĆĘŁŃÓŚŹŻ0-9_./-]{2,6}$")
+
+
+def _is_ner_false_positive(entity_type: str, value: str) -> bool:
+    if entity_type not in _NER_ENTITY_TYPES:
+        return False
+    v = value.strip()
+    return (v.lower() in _TECH_TERMS or bool(_ACRONYM.match(v))
+            or any(ch.isdigit() for ch in v) or "_" in v)
+
+
 class PIIScanner:
     """Wykrywanie i anonimizacja danych osobowych z obsługą języka polskiego."""
 
@@ -138,23 +159,29 @@ class PIIScanner:
         logger.info("PIIScanner zainicjalizowany (pl + en)")
 
     def _analyze(self, text: str, lang: str) -> list[RecognizerResult]:
-        return self._analyzer.analyze(
+        results = self._analyzer.analyze(
             text=text,
             language=lang,
             entities=self.SUPPORTED_ENTITIES,
             score_threshold=app_settings.get_number("security.pii_confidence_threshold", settings.pii_confidence_threshold),
         )
+        return [r for r in results if not _is_ner_false_positive(r.entity_type, text[r.start:r.end])]
 
     def scan(self, messages: list[dict], lang: str = "pl", mask: bool = True) -> PIIScanResult:
         """Skanuje wiadomości (tekst, części tekstowe listy content, argumenty
         tool_calls — bez obrazów). mask=True: redacted_messages z zamaskowanym PII;
-        mask=False (pii_mode audit/block): tylko wykrycie, wiadomości bez zmian."""
+        mask=False (pii_mode audit/block): tylko wykrycie, wiadomości bez zmian.
+        Wiadomości roli system (instrukcje dewelopera aplikacji) są pomijane — ich maskowanie
+        psuło polecenia (np. format odpowiedzi JSON), a liczenie blokowałoby tryb block."""
         categories: set[str] = set()
         count = 0
         redacted_messages: list[dict] = []
 
         for msg in messages:
             new_msg = msg
+            if msg.get("role") == "system":
+                redacted_messages.append(msg)
+                continue
             for path, text in iter_text_segments(msg):
                 if not text.strip():
                     continue

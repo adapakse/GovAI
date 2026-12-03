@@ -45,8 +45,8 @@ async def select_provider(
     2. Preferowany ten, który ma model_id agenta w swojej liście
     3. Przy remisie — niższy priorytet wygrywa
     """
-    from database import get_providers_for_sensitivity
-    providers = await get_providers_for_sensitivity(tenant_id, sensitivity_level)
+    import runtime
+    providers = await runtime.config.providers(tenant_id, sensitivity_level)
 
     if not providers:
         logger.warning(
