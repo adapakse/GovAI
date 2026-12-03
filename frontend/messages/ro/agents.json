@@ -164,6 +164,58 @@
       "minor": "Minoră"
     }
   },
+  "piiProfile": {
+    "actions": {
+      "allow": "neschimbat",
+      "audit": "doar audit",
+      "block": "blocare",
+      "mask": "mascare",
+      "pseudonymize": "pseudonimizare (reversibilă)"
+    },
+    "allowlist": "Excepții ale organizației (o valoare pe rând)",
+    "allowlistHint": "Nume de produse, coduri interne — niciodată tratate ca date personale.",
+    "categories": {
+      "business_id": "Identificatori de firmă (CUI, registru)",
+      "datetime": "Date",
+      "financial": "Date financiare (card, IBAN)",
+      "location": "Locație / adresă",
+      "person_contact": "Date de contact personale",
+      "person_id": "Identificatori personali (CNP, act de identitate)"
+    },
+    "categoryHints": {
+      "business_id": "Date de registru ale firmelor — de regulă nu sunt date personale.",
+      "datetime": "Date și ore.",
+      "financial": "Numere de card și de cont.",
+      "location": "Localități și adrese (fără distincție firmă / persoană).",
+      "person_contact": "Nume, e-mail, telefon.",
+      "person_id": "Numere de identificare ale persoanelor fizice."
+    },
+    "default": "Acțiune implicită",
+    "inherit": "ca implicită ({action})",
+    "loading": "Se încarcă șabloanele…",
+    "shadow": "Mod umbră (doar raportare)",
+    "shadowHint": "Profilul este evaluat și înregistrat în audit („ce s-ar întâmpla”), dar conținutul ajunge la model neschimbat și nimic nu este blocat. Recomandat la activarea unui profil nou.",
+    "template": "Șablon de profil",
+    "templateHints": {
+      "b2b_enrichment": "Date de firmă neschimbate, contacte personale doar audit, identificatori personali mascați, date financiare blocate.",
+      "conversation_analysis": "Nume și contacte pseudonimizate reversibil (modelul nu le vede, aplicația primește originalul), identificatori mascați.",
+      "custom": "Acțiuni setate manual pe categorie.",
+      "employee_assistant": "Contacte pseudonimizate reversibil, identificatori mascați, date financiare blocate.",
+      "legacy": "Comportament anterior: o singură acțiune (mascare / audit / blocare) pentru tot conținutul.",
+      "strict": "Totul pseudonimizat; identificatorii personali și datele financiare blochează apelul.",
+      "travel_documents": "Datele pasagerului sunt scopul (audit), documente de identitate pseudonimizate, carduri de plată blocate."
+    },
+    "templates": {
+      "b2b_enrichment": "Colectare date B2B de pe internet",
+      "conversation_analysis": "Analiza conținutului apelurilor și e-mailurilor",
+      "custom": "Personalizat",
+      "employee_assistant": "Asistent pentru angajați",
+      "legacy": "Fără profil — mod PII (mai sus)",
+      "strict": "Confidențialitate strictă",
+      "travel_documents": "Extragere din documente de călătorie"
+    },
+    "title": "Profil de protecție a datelor personale (după scopul prelucrării)"
+  },
   "registry": {
     "autoStatusGap": "✗ Lacună",
     "autoStatusMet": "✓ Îndeplinit",

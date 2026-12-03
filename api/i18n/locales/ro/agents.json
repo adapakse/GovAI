@@ -11,6 +11,7 @@
     "gateway_settings_forbidden": "Doar un partener sau un administrator IT poate modifica modul PII și modelele permise ale agentului.",
     "invalid_allowed_models": "Listă de modele nevalidă: cel mult {max} nume, fiecare de până la 100 de caractere.",
     "invalid_pii_mode": "Mod PII nevalid. Permise: {allowed}",
+    "invalid_pii_profile": "Profil PII invalid — câmpuri: {fields}",
     "invalid_status": "Stare nevalidă. Valori permise: {allowed}",
     "name_empty": "Numele agentului nu poate fi gol",
     "not_found": "Agentul '{agent_id}' nu există"

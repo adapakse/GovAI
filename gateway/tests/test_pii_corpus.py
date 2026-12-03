@@ -12,12 +12,14 @@ from pii_corpus.metrics import evaluate
 # Minimalna czułość per kategoria (udział wykrytych wartości).
 # Pomiar 2026-12-03 (detektor po E0): wszystkie kategorie 100% — próg 95% zostawia margines na
 # wariancję korpusu, nie na regresję.
-RECALL_FLOOR = {cat: 0.95 for cat in ("PERSON", "PHONE_NUMBER", "EMAIL_ADDRESS", "PL_PESEL", "CREDIT_CARD", "IBAN_CODE")}
+RECALL_FLOOR = {cat: 0.95 for cat in ("PERSON", "PHONE_NUMBER", "EMAIL_ADDRESS", "PL_PESEL", "CREDIT_CARD", "IBAN_CODE", "PL_NIP")}
 # Maksymalny udział wartości not_pii (terminy techniczne, NIP, firmy, miasta w treści biznesowej)
 # oznaczonych jako PII. Pomiar 2026-12-03: 31,7% — cztery źródła: rola „Handlowiec:” jako osoba,
 # miasta w transkrypcjach, NIP firm, nazwy firm/miast w danych z WWW. Obecny detektor nie zna
 # kategorii danych firm (docelowo §8.2) — próg odzwierciedla stan i będzie obniżany w E1.4.
-NOISE_CEILING = 0.40
+# E1.4 (2026-12-03): słownik ról + NIP jako kategoria business_id → 17,7%; reszta to miasta w treści
+# biznesowej (LOCATION) — rozstrzyga profil (location: allow w szablonach B2B), nie detektor.
+NOISE_CEILING = 0.25
 
 
 @pytest.fixture(scope="module")

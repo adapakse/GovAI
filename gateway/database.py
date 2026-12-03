@@ -261,7 +261,7 @@ async def get_agent(tenant_id: str, agent_id: str) -> Optional[AgentRecord]:
             """
             SELECT id, name, status, risk_level, requires_oversight, model_id,
                    allowed_data_cats, owner_email, team, monthly_budget_eur, annex_iii_cat,
-                   tenant_id, allowed_models, pii_mode
+                   tenant_id, allowed_models, pii_mode, pii_profile::text AS pii_profile
             FROM agents
             WHERE id = $1 AND tenant_id = $2
             """,
@@ -270,6 +270,8 @@ async def get_agent(tenant_id: str, agent_id: str) -> Optional[AgentRecord]:
         )
     if row is None:
         return None
+    # Pula bramki nie ma kodeka jsonb — kolumna jako ::text, parsowana tutaj.
+    pii_profile = _json.loads(row["pii_profile"]) if row["pii_profile"] else None
     return AgentRecord(
         id=str(row["id"]),
         name=row["name"],
@@ -285,4 +287,5 @@ async def get_agent(tenant_id: str, agent_id: str) -> Optional[AgentRecord]:
         tenant_id=str(row["tenant_id"]),
         allowed_models=list(row["allowed_models"] or []),
         pii_mode=row["pii_mode"] or "mask",
+        pii_profile=pii_profile if isinstance(pii_profile, dict) else None,
     )

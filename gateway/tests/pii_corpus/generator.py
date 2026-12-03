@@ -105,9 +105,11 @@ def gen_company_web(rng: random.Random) -> Example:
             f"{rng.randint(10, 99):02d}-{rng.randint(100, 999)} {city}, tel. 22 {rng.randint(100, 999)} "
             f"{rng.randint(10, 99)} {rng.randint(10, 99)}, biuro@{company.lower().replace(' ', '')}.pl. "
             f"Prezes zarządu: {first} {last}.")
+    # NIP ma być WYKRYTY (kategoria business_id — profil decyduje, zwykle audit/allow), nazwa firmy
+    # i miasto w treści biznesowej nie są PII.
     return Example("company_web", "tool", text,
-                   expected={"PERSON": [f"{first} {last}"]},
-                   not_pii=[company, n, city])
+                   expected={"PERSON": [f"{first} {last}"], "PL_NIP": [n]},
+                   not_pii=[company, city])
 
 
 def gen_travel_document(rng: random.Random) -> Example:

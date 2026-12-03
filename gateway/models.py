@@ -39,6 +39,8 @@ class AgentRecord:
     allowed_models: list[str] = field(default_factory=list)
     # mask (domyślnie) | audit | block
     pii_mode: str = "mask"
+    # Profil PII (E1.6, agents.pii_profile JSONB) — None = profil z pii_mode.
+    pii_profile: Optional[dict] = None
 
     def effective_allowed_models(self) -> list[str]:
         """Modele, które aplikacja może wskazać polem "model": model_id + allowed_models."""

@@ -12,7 +12,7 @@ from pii_scanner import PIIScanner
 from services.data_sensitivity import DataSensitivityClassifier
 
 # base64 zawiera ciąg, który jako tekst trafiłby we wzorce (NDA, PESEL-like)
-IMG = {"type": "image_url", "image_url": {"url": "data:image/png;base64,NDA 90010112345 AAAA"}}
+IMG = {"type": "image_url", "image_url": {"url": "data:image/png;base64,NDA 80031307910 AAAA"}}
 
 
 def test_messages_text_skips_images_and_reads_tool_calls():
@@ -52,21 +52,21 @@ def scanner():
 
 def test_scan_list_content_and_tool_args(scanner):
     msgs = [
-        {"role": "user", "content": [{"type": "text", "text": "PESEL klienta: 90010112345"}, IMG]},
+        {"role": "user", "content": [{"type": "text", "text": "PESEL klienta: 80031307910"}, IMG]},
         {"role": "assistant", "content": None, "tool_calls": [{"id": "1", "type": "function",
          "function": {"name": "mail", "arguments": "{\"to\": \"jan.kowalski@bank.pl\"}"}}]},
     ]
     result = scanner.scan(msgs)
     assert {"PL_PESEL", "EMAIL_ADDRESS"} <= set(result.pii_categories)
     red = result.redacted_messages
-    assert "90010112345" not in red[0]["content"][0]["text"]
+    assert "80031307910" not in red[0]["content"][0]["text"]
     assert red[0]["content"][1] == IMG
     assert "jan.kowalski@bank.pl" not in red[1]["tool_calls"][0]["function"]["arguments"]
     assert red[1]["content"] is None
 
 
 def test_scan_without_mask_keeps_messages(scanner):
-    msgs = [{"role": "user", "content": "PESEL 90010112345"}]
+    msgs = [{"role": "user", "content": "PESEL 80031307910"}]
     result = scanner.scan(msgs, mask=False)
     assert result.has_pii and result.redacted_messages == msgs
 

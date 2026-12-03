@@ -265,13 +265,13 @@ def test_agent_model_allowed_even_if_not_listed(env, client):
 
 # ── 5. Tryb PII ────────────────────────────────────────────────────────────
 
-PII_MSG = [{"role": "user", "content": "Klient Jan Kowalski, PESEL 90010112345, email jan@test.pl"}]
+PII_MSG = [{"role": "user", "content": "Klient Jan Kowalski, PESEL 80031307910, email jan@test.pl"}]
 
 
 def test_pii_mask_default(env, client):
     assert _post(client, {"messages": PII_MSG}).status_code == 200
     sent = env.llm_calls[-1]["messages"][0]["content"]
-    assert "90010112345" not in sent and "jan@test.pl" not in sent
+    assert "80031307910" not in sent and "jan@test.pl" not in sent
     audit = env.audits[-1]
     assert audit.pii_count > 0 and audit.metadata["pii_mode"] == "mask"
 
@@ -316,10 +316,10 @@ IMG = {"type": "image_url", "image_url": {"url": "data:image/png;base64,TkRBIFBF
 
 
 def test_list_content_masked_and_images_kept(env, client):
-    msgs = [{"role": "user", "content": [{"type": "text", "text": "PESEL 90010112345, opisz zdjęcie"}, IMG]}]
+    msgs = [{"role": "user", "content": [{"type": "text", "text": "PESEL 80031307910, opisz zdjęcie"}, IMG]}]
     assert _post(client, {"messages": msgs}).status_code == 200
     sent = env.llm_calls[-1]["messages"][0]["content"]
-    assert "90010112345" not in sent[0]["text"]
+    assert "80031307910" not in sent[0]["text"]
     assert sent[1] == IMG
     assert env.audits[-1].metadata["has_images"] is True
 
@@ -539,3 +539,58 @@ def test_personal_end_user_pseudonymized_in_audit(env, client):
     # stały pseudonim w obrębie organizacji (korelacja wywołań bez danych osobowych)
     _post(client, {"messages": MSG}, headers={"X-GovAI-End-User": "Jan Kowalski"})
     assert env.audits[-1].metadata["attribution"]["end_user"] == attr["end_user"]
+
+
+# ── E1.4: profil PII w ścieżce żądania ─────────────────────────────────────────
+
+def test_nip_passes_in_mask_mode_person_masked(env, client):
+    env.agent.pii_mode = "mask"
+    r = _post(client, {"messages": [{"role": "user", "content": "Znajdź konkurencję firmy o NIP 5252248481, prezes Jan Kowalski."}]})
+    assert r.status_code == 200, r.text
+    sent = env.llm_calls[-1]["messages"][0]["content"]
+    assert "5252248481" in sent and "Kowalski" not in sent
+    entry = env.audits[-1]
+    assert "PL_NIP" in entry.pii_categories and entry.metadata["pii_actions"]["PL_NIP"] == "audit"
+    assert entry.metadata["pii_profile"] == "legacy:mask"
+
+
+def test_pseudonyms_restored_in_response(env, client, monkeypatch):
+    from pii_profile import template_config
+    env.agent.pii_profile = template_config("conversation_analysis", shadow=False)
+
+    async def acompletion(**kwargs):
+        env.llm_calls.append(kwargs)
+        text = kwargs["messages"][0]["content"]
+        token = next(t for t in text.split() if t.startswith("[OSOBA_"))
+        return _response(content=f"Klient {token.rstrip(',.')} prosi o kontakt.")
+    monkeypatch.setattr(proxy.litellm, "acompletion", acompletion)
+
+    r = _post(client, {"messages": [{"role": "user", "content": "Rozmowa z Jan Kowalski, prosi o kontakt."}]})
+    assert r.status_code == 200, r.text
+    assert "Kowalski" not in env.llm_calls[-1]["messages"][0]["content"]
+    assert "Jan Kowalski" in r.json()["choices"][0]["message"]["content"]
+
+
+def test_shadow_profile_reports_without_changing_content(env, client):
+    # Tryb cienia: profil „strict” blokowałby, ale treść idzie bez zmian, a audyt mówi co by się stało.
+    env.agent.pii_mode = "audit"
+    env.agent.pii_profile = {"template": "strict", "default": "pseudonymize",
+                             "by_category": {"person_id": "block", "financial": "block"}, "shadow": True}
+    text = "Pasażer Jan Kowalski, PESEL 80031307910."
+    r = _post(client, {"messages": [{"role": "user", "content": text}]})
+    assert r.status_code == 200, r.text
+    assert env.llm_calls[-1]["messages"][0]["content"] == text
+    meta = env.audits[-1].metadata
+    assert meta["pii_shadow"] is True and "PL_PESEL" in meta["pii_shadow_would_block"]
+    assert meta["pii_actions"]["PERSON"] == "pseudonymize"
+
+
+def test_agent_profile_overrides_pii_mode(env, client):
+    env.agent.pii_mode = "mask"
+    env.agent.pii_profile = {"template": "b2b_enrichment", "default": "audit",
+                             "by_category": {"business_id": "allow"}, "shadow": False}
+    r = _post(client, {"messages": [{"role": "user", "content": "Prezes Jan Kowalski, NIP 5252248481."}]})
+    assert r.status_code == 200, r.text
+    sent = env.llm_calls[-1]["messages"][0]["content"]
+    assert "Kowalski" in sent and "5252248481" in sent      # audit/allow — bez maskowania
+    assert env.audits[-1].metadata["pii_profile"] == "b2b_enrichment"
