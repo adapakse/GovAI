@@ -157,7 +157,7 @@ async def list_agents(
     risk_level: Optional[str] = Query(None),
     status: Optional[str] = Query(None),
     team: Optional[str] = Query(None),
-    user: CurrentUser = Depends(get_current_user),
+    user: CurrentUser = Depends(get_current_user, scope="function"),
 ):
     """Lista wszystkich agentów z opcjonalnym filtrowaniem."""
     rows = await agents_repo.list_agents(risk_level, status, team)
@@ -211,7 +211,7 @@ async def register_agent(
 
 
 @router.get("/{agent_id}")
-async def get_agent(agent_id: str, user: CurrentUser = Depends(get_current_user)):
+async def get_agent(agent_id: str, user: CurrentUser = Depends(get_current_user, scope="function")):
     """Szczegóły agenta."""
     row = await agents_repo.get_agent_by_id(agent_id)
     if not row:
@@ -325,7 +325,7 @@ async def update_registry(
 
 
 @router.get("/{agent_id}/compliance")
-async def get_compliance(agent_id: str, user: CurrentUser = Depends(get_current_user)):
+async def get_compliance(agent_id: str, user: CurrentUser = Depends(get_current_user, scope="function")):
     """
     Ocena zgodności agenta z EU AI Act — w pełni dynamiczna.
 
@@ -374,7 +374,7 @@ async def get_compliance(agent_id: str, user: CurrentUser = Depends(get_current_
 async def get_stats(
     agent_id: str,
     days: Optional[int] = Query(None, ge=1),
-    user: CurrentUser = Depends(get_current_user),
+    user: CurrentUser = Depends(get_current_user, scope="function"),
 ):
     """Statystyki wywołań agenta z dziennika audytowego (ostatnie N dni)."""
     max_days = settings_service.get_int("pagination.stats_max_days", 90)

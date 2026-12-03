@@ -56,7 +56,7 @@ async def list_policies(
     level: Optional[str] = Query(None),
     agent_id: Optional[str] = Query(None),
     active_only: bool = Query(True),
-    user: CurrentUser = Depends(get_current_user),
+    user: CurrentUser = Depends(get_current_user, scope="function"),
 ):
     """Lista polityk z filtrowaniem."""
     rows = await policies_repo.list_policies(level, agent_id, active_only)

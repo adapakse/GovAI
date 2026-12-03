@@ -23,7 +23,7 @@ class ReviewSubmit(BaseModel):
 
 
 @router.get("/pending")
-async def list_pending(user: CurrentUser = Depends(get_current_user)):
+async def list_pending(user: CurrentUser = Depends(get_current_user, scope="function")):
     """Zadania oczekujące na decyzję recenzenta."""
     rows = await oversight_repo.fetch_pending()
     return [_row_to_dict(r) for r in rows]
@@ -35,7 +35,7 @@ async def list_history(
     days: Optional[int] = Query(None, ge=1),
     status: Optional[str] = Query(None),
     agent_id: Optional[str] = Query(None),
-    user: CurrentUser = Depends(get_current_user),
+    user: CurrentUser = Depends(get_current_user, scope="function"),
 ):
     """Historia wszystkich decyzji nadzorczych."""
     max_days = settings_service.get_int("oversight.history_max_days", 90)
@@ -59,7 +59,7 @@ def _row_to_dict(row) -> dict:
 
 
 @router.get("/{oversight_id}")
-async def get_oversight(oversight_id: str, user: CurrentUser = Depends(get_current_user)):
+async def get_oversight(oversight_id: str, user: CurrentUser = Depends(get_current_user, scope="function")):
     """Status pojedynczego zadania nadzoru — używane przez govai-sdk do pollingu."""
     row = await oversight_repo.fetch_with_agent(oversight_id)
     if not row:
