@@ -39,6 +39,7 @@ from openai_compat import (
     pseudonymize_user,
     wants_json,
 )
+from pii_profile import from_legacy_mode
 from pii_scanner import PIIScanner
 from policy_engine import PolicyEngine
 from services.data_sensitivity import DataSensitivityClassifier
@@ -377,6 +378,9 @@ async def handle_chat_completion(request: Request) -> Any:
 
     pii_mode = agent.pii_mode if agent.pii_mode in PII_MODES else "mask"
     common_metadata["pii_mode"] = pii_mode
+    # Profil PII (E1.4): kategoria × źródło → akcja. Do czasu profilu per agent (E1.6) — z pii_mode.
+    pii_profile = from_legacy_mode(pii_mode)
+    common_metadata["pii_profile"] = pii_profile.name
 
     # ── 1.5. Wybór modelu: pole "model" z listy dozwolonych agenta ─────────────
     # Brak pola (albo "default") = model agenta. Spoza listy → 400, bez cichej podmiany.
@@ -403,25 +407,28 @@ async def handle_chat_completion(request: Request) -> Any:
         )
 
     # ── 2. Skan PII ────────────────────────────────────────────────────────────
-    pii_result: PIIScanResult = await _run_pii(_pii_scanner.scan, messages, mask=(pii_mode == "mask"))
+    profile_scan = await _run_pii(_pii_scanner.scan_with_profile, messages, pii_profile)
+    pii_result: PIIScanResult = profile_scan.as_scan_result()
     input_hash = _hash(str(messages), tenant_id)
 
     if pii_result.has_pii:
         logger.info(
-            "PII wykryte dla agenta %s: %s (%d encji, tryb %s)",
-            agent.name, pii_result.pii_categories, pii_result.pii_count, pii_mode,
+            "PII wykryte dla agenta %s: %s (%d encji, profil %s, akcje %s)",
+            agent.name, pii_result.pii_categories, pii_result.pii_count, pii_profile.name,
+            profile_scan.actions,
         )
 
-    # mask: zamaskowane; audit/block: oryginalne (block i tak kończy tu przy PII).
-    clean_messages = pii_result.redacted_messages
+    # Treść po akcjach profilu (pseudonymize/mask); audit → bez zmian.
+    clean_messages = profile_scan.messages
     pii_fields = {
         "pii_categories": pii_result.pii_categories,
         "pii_count": pii_result.pii_count,
         "input_hash": input_hash,
     }
+    common_metadata["pii_actions"] = profile_scan.actions
 
-    if pii_mode == "block" and pii_result.has_pii:
-        categories = ", ".join(pii_result.pii_categories)
+    if profile_scan.blocking:
+        categories = ", ".join(profile_scan.blocking)
         audit(
             agent_id=agent.id,
             agent_name=agent.name,
@@ -701,4 +708,19 @@ async def handle_chat_completion(request: Request) -> Any:
         metadata={"output_pii": output_pii},
     )
 
-    return JSONResponse(content=jsonable_encoder(response.model_dump()), headers=response_headers)
+    payload = jsonable_encoder(response.model_dump())
+    # Pseudonimizacja odwracalna: aplikacja dostaje oryginalne wartości, model ich nie widział.
+    if profile_scan.pseudonymizer.used:
+        payload = _restore_pseudonyms(payload, profile_scan.pseudonymizer)
+    return JSONResponse(content=payload, headers=response_headers)
+
+
+def _restore_pseudonyms(payload: Any, pseudonymizer: Any) -> Any:
+    """Przywraca wartości w polach tekstowych odpowiedzi (content, argumenty narzędzi)."""
+    if isinstance(payload, str):
+        return pseudonymizer.restore(payload)
+    if isinstance(payload, list):
+        return [_restore_pseudonyms(x, pseudonymizer) for x in payload]
+    if isinstance(payload, dict):
+        return {k: _restore_pseudonyms(v, pseudonymizer) for k, v in payload.items()}
+    return payload

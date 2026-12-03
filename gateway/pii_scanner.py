@@ -12,8 +12,40 @@ import app_settings
 from config import settings
 from message_content import iter_text_segments, replace_segment
 from models import PIIScanResult
+from pii_profile import ENTITY_CATEGORY, PIIProfile, Pseudonymizer, mask_token
 
 logger = logging.getLogger(__name__)
+
+
+# ── Walidacja sum kontrolnych (E1.4): ciąg cyfr pasujący do wzoru, ale z błędną sumą, nie jest
+# numerem — eliminuje większość fałszywych trafień „ciągów cyfr” (numery zamówień, kody).
+
+def pesel_valid(digits: str) -> bool:
+    d = [int(c) for c in digits if c.isdigit()]
+    if len(d) != 11:
+        return False
+    weights = (1, 3, 7, 9, 1, 3, 7, 9, 1, 3)
+    return (10 - sum(a * b for a, b in zip(d, weights)) % 10) % 10 == d[10]
+
+
+def nip_valid(digits: str) -> bool:
+    d = [int(c) for c in digits if c.isdigit()]
+    if len(d) != 10:
+        return False
+    ctrl = sum(a * b for a, b in zip(d, (6, 5, 7, 2, 3, 4, 5, 6, 7))) % 11
+    return ctrl != 10 and ctrl == d[9]
+
+
+_CHECKSUM_VALIDATORS = {"PL_PESEL": pesel_valid, "PL_NIP": nip_valid}
+
+# Słowa-role i nagłówki transkrypcji na początku wypowiedzi („Handlowiec:”, „Klient:”) — polski NER
+# bierze je za nazwiska. Porównanie bez wielkości liter; dopuszczamy końcówkę fleksyjną.
+_ROLE_WORDS = frozenset({
+    "handlowiec", "klient", "klientka", "konsultant", "konsultantka", "agent", "agentka", "doradca",
+    "operator", "pracownik", "pracownica", "kierownik", "dyrektor", "prezes", "użytkownik", "asystent",
+    "asystentka", "rozmówca", "sprzedawca", "kupujący", "pasażer", "pasażerka", "wnioskodawca", "odbiorca",
+    "nadawca", "system", "model", "bot", "ai", "user", "assistant", "customer", "sales", "support",
+})
 
 
 def _make_pl_pesel_recognizer() -> PatternRecognizer:
@@ -121,8 +153,41 @@ def _is_ner_false_positive(entity_type: str, value: str) -> bool:
     if entity_type not in _NER_ENTITY_TYPES:
         return False
     v = value.strip()
+    if entity_type == "PERSON" and len(v.split()) == 1 and v.lower().rstrip(":") in _ROLE_WORDS:
+        return True
     return (v.lower() in _TECH_TERMS or bool(_ACRONYM.match(v))
             or any(ch.isdigit() for ch in v) or "_" in v)
+
+
+def _is_checksum_false_positive(entity_type: str, value: str) -> bool:
+    validator = _CHECKSUM_VALIDATORS.get(entity_type)
+    return bool(validator) and not validator(value)
+
+
+class ProfileScanResult:
+    """Wynik scan_with_profile. `categories`/`count` — encje, na które profil zareagował (audit lub
+    mocniej); `actions` — encja → zastosowana akcja; `blocking` — encje z akcją block."""
+
+    def __init__(self, messages, categories, count, actions, blocking, pseudonymizer):
+        self.messages = messages
+        self.categories = categories
+        self.count = count
+        self.actions = actions
+        self.blocking = blocking
+        self.pseudonymizer = pseudonymizer
+
+    @property
+    def has_pii(self) -> bool:
+        return self.count > 0
+
+    @property
+    def groups(self) -> list[str]:
+        """Kategorie profilu (business_id, person_contact…) dla wykrytych encji."""
+        return sorted({ENTITY_CATEGORY.get(e, "person_contact") for e in self.categories})
+
+    def as_scan_result(self) -> PIIScanResult:
+        return PIIScanResult(has_pii=self.has_pii, pii_categories=self.categories,
+                             pii_count=self.count, redacted_messages=self.messages)
 
 
 class PIIScanner:
@@ -165,7 +230,64 @@ class PIIScanner:
             entities=self.SUPPORTED_ENTITIES,
             score_threshold=app_settings.get_number("security.pii_confidence_threshold", settings.pii_confidence_threshold),
         )
-        return [r for r in results if not _is_ner_false_positive(r.entity_type, text[r.start:r.end])]
+        return [r for r in results
+                if not _is_ner_false_positive(r.entity_type, text[r.start:r.end])
+                and not _is_checksum_false_positive(r.entity_type, text[r.start:r.end])]
+
+    # ── Skan według profilu (E1.4) ──────────────────────────────────────────────
+
+    def scan_with_profile(self, messages: list[dict], profile: PIIProfile, lang: str = "pl") -> "ProfileScanResult":
+        """Skan z macierzą profilu: kategoria × źródło (rola wiadomości) → akcja.
+        Zwraca wiadomości po transformacji (pseudonymize/mask), kategorie do audytu,
+        kategorie blokujące i pseudonimizator do przywrócenia wartości w odpowiedzi."""
+        pseudo = Pseudonymizer()
+        counts: dict[str, int] = {}
+        actions_taken: dict[str, str] = {}
+        blocking: set[str] = set()
+        out: list[dict] = []
+
+        for msg in messages:
+            source = msg.get("role") if isinstance(msg, dict) else None
+            source = source if source in ("system", "user", "tool", "assistant") else "user"
+            new_msg = msg
+            if source == "system":
+                out.append(msg)
+                continue
+            for path, text in iter_text_segments(msg):
+                if not text.strip():
+                    continue
+                findings = self._analyze(text, lang)
+                if not findings:
+                    continue
+                # Transformacja od końca — pozycje wcześniejszych fragmentów się nie przesuwają.
+                pieces = text
+                for r in sorted(findings, key=lambda f: f.start, reverse=True):
+                    value = text[r.start:r.end]
+                    if value in profile.allowlist:
+                        continue
+                    act = profile.action(r.entity_type, source)
+                    if act == "allow":
+                        continue
+                    counts[r.entity_type] = counts.get(r.entity_type, 0) + 1
+                    actions_taken[r.entity_type] = act
+                    if act == "block":
+                        blocking.add(r.entity_type)
+                    elif act == "pseudonymize":
+                        pieces = pieces[:r.start] + pseudo.token(r.entity_type, value) + pieces[r.end:]
+                    elif act == "mask":
+                        pieces = pieces[:r.start] + mask_token(r.entity_type) + pieces[r.end:]
+                if pieces != text:
+                    new_msg = replace_segment(new_msg, path, pieces)
+            out.append(new_msg)
+
+        return ProfileScanResult(
+            messages=out,
+            categories=sorted(counts),
+            count=sum(counts.values()),
+            actions=actions_taken,
+            blocking=sorted(blocking),
+            pseudonymizer=pseudo,
+        )
 
     def scan(self, messages: list[dict], lang: str = "pl", mask: bool = True) -> PIIScanResult:
         """Skanuje wiadomości (tekst, części tekstowe listy content, argumenty

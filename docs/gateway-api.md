@@ -116,6 +116,12 @@ Skanowane są: tekst wiadomości, części tekstowe listy `content` i argumenty 
 | `block` | żądanie z PII odrzucane: **403** `pii_detected` (`error.pii_categories`), nic nie trafia do modelu |
 
 Polityki organizacji (słowa kluczowe, nadzór człowieka) działają w każdym trybie.
+
+**Kategorie danych (od E1.4):** identyfikatory firm (NIP, REGON, KRS) nie są danymi osobowymi — w trybie
+`mask` i `block` są tylko odnotowywane w audycie, nie maskowane ani blokowane (wyszukiwanie firm po NIP działa).
+Instrukcje roli `system` nie są transformowane. Numery PESEL/NIP bez poprawnej sumy kontrolnej nie są
+traktowane jako dane osobowe. Docelowo: profil PII agenta (kategoria × źródło → akcja, odwracalna
+pseudonimizacja) — `docs/local-gateway-design.md` §8.
 Odpowiedź modelu (treść i argumenty `tool_calls`) jest skanowana — kategorie trafiają do
 `metadata.output_pii` audytu (odpowiedź nie jest modyfikowana).
 
