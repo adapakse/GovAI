@@ -247,7 +247,7 @@ async def refresh(body: RefreshRequest, request: Request):
 # ── Endpointy wymagające JWT ───────────────────────────────────────────────────
 
 @router.post("/logout")
-async def logout(body: RefreshRequest, user: CurrentUser = Depends(get_current_user)):
+async def logout(body: RefreshRequest, user: CurrentUser = Depends(get_current_user, scope="function")):
     """Unieważnia refresh token (wylogowanie)."""
     async with _own_account_scope(user):
         await revoke_refresh_token(body.refresh_token)
@@ -263,7 +263,7 @@ def _own_account_scope(user: CurrentUser):
 
 
 @router.get("/me")
-async def me(user: CurrentUser = Depends(get_current_user)):
+async def me(user: CurrentUser = Depends(get_current_user, scope="function")):
     """Dane aktualnie zalogowanego użytkownika."""
     async with _own_account_scope(user):
         full = await get_user_by_id(user.id)
@@ -280,7 +280,7 @@ async def me(user: CurrentUser = Depends(get_current_user)):
 
 
 @router.put("/me/locale")
-async def set_my_locale(body: LocaleUpdate, user: CurrentUser = Depends(get_current_user)):
+async def set_my_locale(body: LocaleUpdate, user: CurrentUser = Depends(get_current_user, scope="function")):
     """Zmiana języka interfejsu zalogowanego użytkownika (null = domyślny instancji)."""
     async with _own_account_scope(user):
         await update_user_locale(user.id, body.locale)
@@ -378,7 +378,7 @@ async def reset_password(
 @router.post("/me/password")
 async def change_own_password(
     body: PasswordChange,
-    user: CurrentUser = Depends(get_current_user),
+    user: CurrentUser = Depends(get_current_user, scope="function"),
 ):
     """Zmiana własnego hasła przez zalogowanego użytkownika (zeruje wymóg zmiany hasła)."""
     async with _own_account_scope(user):

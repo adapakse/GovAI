@@ -26,7 +26,7 @@ router = APIRouter(prefix="/settings", tags=["settings"])
 _IT_ADMIN = require_role("it_admin")
 
 
-async def _ADMIN(user: CurrentUser = Depends(get_current_user)) -> CurrentUser:
+async def _ADMIN(user: CurrentUser = Depends(get_current_user, scope="function")) -> CurrentUser:
     """it_admin organizacji albo super-admin platformy (niezależnie od roli
     w swojej organizacji — parametry platformy zmienia tylko on)."""
     if user.is_super_admin:
@@ -53,7 +53,7 @@ def _row_to_dict(row: dict) -> dict:
 
 
 @router.get("")
-async def list_settings(user: CurrentUser = Depends(get_current_user)):
+async def list_settings(user: CurrentUser = Depends(get_current_user, scope="function")):
     """Parametry pogrupowane wg kategorii — do renderowania panelu."""
     rows = await repo.fetch_all()
     grouped: dict[str, list] = {}
@@ -63,7 +63,7 @@ async def list_settings(user: CurrentUser = Depends(get_current_user)):
 
 
 @router.get("/{key}")
-async def get_setting(key: str, user: CurrentUser = Depends(get_current_user)):
+async def get_setting(key: str, user: CurrentUser = Depends(get_current_user, scope="function")):
     row = await repo.fetch_one(key)
     if not row:
         raise HTTPException(404, t("settings.errors.not_found", key=key))
@@ -72,7 +72,7 @@ async def get_setting(key: str, user: CurrentUser = Depends(get_current_user)):
 
 @router.get("/{key}/history")
 async def get_setting_history(
-    key: str, limit: int = 20, user: CurrentUser = Depends(get_current_user)
+    key: str, limit: int = 20, user: CurrentUser = Depends(get_current_user, scope="function")
 ):
     """Ostatnie zmiany wartości parametru (stara → nowa, kto, kiedy)."""
     rows = await repo.fetch_history(key, limit)

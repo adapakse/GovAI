@@ -26,7 +26,7 @@ def set_redis(r) -> None:
 @router.get("/dashboard/summary")
 async def dashboard_summary(
     days: Optional[int] = Query(None, ge=1),
-    user: CurrentUser = Depends(get_current_user),
+    user: CurrentUser = Depends(get_current_user, scope="function"),
 ):
     """
     Agregaty dla pulpitu operacyjnego.
@@ -55,7 +55,7 @@ async def dashboard_summary(
 @router.get("/dashboard/timeline")
 async def dashboard_timeline(
     hours: Optional[int] = Query(None, ge=1),
-    user: CurrentUser = Depends(get_current_user),
+    user: CurrentUser = Depends(get_current_user, scope="function"),
 ):
     """Godzinowe zestawienie wywołań agentów (ostatnie N godzin)."""
     max_hours = settings_service.get_int("pagination.timeline_max_hours", 72)

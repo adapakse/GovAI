@@ -28,7 +28,7 @@ from config import settings
 from i18n import t
 from repositories import demo_repository as demo_repo
 
-async def _require_demo_tenant(user: CurrentUser = Depends(get_current_user)) -> CurrentUser:
+async def _require_demo_tenant(user: CurrentUser = Depends(get_current_user, scope="function")) -> CurrentUser:
     if not user.tenant_is_demo:
         raise HTTPException(403, t("demo.errors.notDemoTenant"))
     return user
@@ -660,7 +660,7 @@ async def reset_demo_data(user: CurrentUser = Depends(require_role("partner", "i
 
 
 @router.get("/seed/status")
-async def seed_status(user: CurrentUser = Depends(get_current_user)):
+async def seed_status(user: CurrentUser = Depends(get_current_user, scope="function")):
     """Sprawdza czy dane demo są zasiane."""
     ids  = [_A1, _A2, _A3]
 
@@ -678,7 +678,7 @@ async def seed_status(user: CurrentUser = Depends(get_current_user)):
 # ── Symulator scenariuszy ──────────────────────────────────────────────────────
 
 @router.get("/scenarios")
-async def list_scenarios(user: CurrentUser = Depends(get_current_user)):
+async def list_scenarios(user: CurrentUser = Depends(get_current_user, scope="function")):
     return {
         agent_id: {
             key: {
@@ -698,7 +698,7 @@ class RunRequest(BaseModel):
 
 
 @router.post("/run")
-async def run_scenario(req: RunRequest, user: CurrentUser = Depends(get_current_user)):
+async def run_scenario(req: RunRequest, user: CurrentUser = Depends(get_current_user, scope="function")):
     """Wywołuje gateway z prawdziwym modelem (claude-haiku-4-5)."""
     agent_scenarios = SCENARIOS.get(req.agent_id)
     if not agent_scenarios:
