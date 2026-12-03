@@ -132,6 +132,9 @@ klucza i polem `user`) i widoczne w szczegółach wpisu dziennika audytowego:
 | `X-Task-ID` | korelacja wielu wywołań jednego zadania |
 
 Wartości są przycinane do 128 znaków; zostają litery, cyfry i `_ . - : @ / + = #` oraz spacja.
+`X-GovAI-End-User` i pole `user`, które wyglądają na dane osobowe (e-mail, imię i nazwisko, numer
+telefonu), są zapisywane w audycie jako **pseudonim** `p:…` (HMAC kluczem bramki, stały w obrębie organizacji).
+Nieprzejrzyste identyfikatory (np. UUID, `user-17`) zostają bez zmian — tych zalecamy używać.
 Odpowiedź ma nagłówek `X-GovAI-Call-ID` (identyfikator wpisu audytu).
 
 ## 7. Azure OpenAI jako provider

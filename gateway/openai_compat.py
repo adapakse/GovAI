@@ -10,6 +10,8 @@ Pole "detail" zostaje dla zgodności wstecznej z klientami czytającymi format F
 from __future__ import annotations
 
 import hashlib
+import hmac
+import os
 import re
 import time
 from typing import Any, Optional
@@ -210,16 +212,40 @@ def sanitize_attribution(value: Any) -> Optional[str]:
     return cleaned or None
 
 
+# Identyfikatory użytkowników aplikacji (end_user, user), które wyglądają na dane osobowe — e-mail,
+# imię i nazwisko (spacja), numer telefonu — trafiają do audytu jako pseudonim HMAC kluczem bramki
+# i organizacji (stały w obrębie organizacji). Nieprzejrzyste identyfikatory (UUID, user-17) bez zmian.
+_PHONE_LIKE = re.compile(r"(?:\d[\s\-]?){7,}")
+_ATTR_PSEUDONYM_KEY = (
+    hmac.new(os.environ["PROVIDER_KEYS_SECRET"].encode(), b"govai-attribution-v1", hashlib.sha256).digest()
+    if os.environ.get("PROVIDER_KEYS_SECRET") else b""
+)
+
+
+def _looks_personal(value: str) -> bool:
+    return "@" in value or " " in value.strip() or bool(_PHONE_LIKE.search(value))
+
+
+def pseudonymize_attribution(value: str, tenant_id: str) -> str:
+    if not _looks_personal(value):
+        return value
+    data = f"{tenant_id}\x00{value.strip().lower()}".encode()
+    digest = (hmac.new(_ATTR_PSEUDONYM_KEY, data, hashlib.sha256) if _ATTR_PSEUDONYM_KEY
+              else hashlib.sha256(data)).hexdigest()
+    return "p:" + digest[:20]
+
+
 def build_attribution(headers: Any, body: dict[str, Any], state: Any) -> dict[str, str]:
     """Atrybucja z nagłówków X-GovAI-*, pola OpenAI "user" i uwierzytelnienia."""
     result: dict[str, str] = {}
+    tenant_id = str(getattr(state, "tenant_id", "") or "")
     for key, header in ATTRIBUTION_HEADERS.items():
         value = sanitize_attribution(headers.get(header))
         if value:
-            result[key] = value
+            result[key] = pseudonymize_attribution(value, tenant_id) if key == "end_user" else value
     user = sanitize_attribution(body.get("user"))
     if user:
-        result["user"] = user
+        result["user"] = pseudonymize_attribution(user, tenant_id)
     for key, attr in (("api_key_id", "auth_api_key_id"), ("auth_via", "auth_via"), ("user_id", "auth_user_id")):
         value = getattr(state, attr, None)
         if value:

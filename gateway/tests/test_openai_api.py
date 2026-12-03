@@ -494,3 +494,38 @@ def test_json_object_with_system_instruction_in_mask_mode(env, client):
     sent = env.llm_calls[-1]["messages"]
     assert sent[0]["content"] == system
     assert "Kowalski" not in sent[1]["content"] and "600 700 800" not in sent[1]["content"]
+
+
+# ── Higiena metadanych (E1.1) ────────────────────────────────────────────────
+
+def test_llm_error_audit_without_provider_message(env, client):
+    # Komunikat dostawcy może cytować prompt — do audytu tylko typ błędu i kod HTTP.
+    env.llm_error = litellm.exceptions.BadRequestError(
+        message="Invalid request: 'Jan Kowalski, tajny projekt Orzeł'", model="gpt-4o", llm_provider="openai")
+    r = _post(client, {"messages": MSG})
+    assert r.status_code == 400
+    entry = env.audits[-1]
+    stored = f"{entry.block_reason} {entry.block_reason_params}"
+    assert "Kowalski" not in stored and "Orzeł" not in stored
+    assert "BadRequestError" in entry.block_reason_params["error"]
+
+
+def test_content_hash_is_keyed_per_tenant(monkeypatch):
+    monkeypatch.setattr(proxy, "_CONTENT_HASH_KEY", b"k" * 32)
+    a = proxy._hash("tak", "tenant-a")
+    assert a != proxy._hash("tak", "tenant-b")
+    assert a == proxy._hash("tak", "tenant-a")
+    import hashlib
+    assert a[:16] != hashlib.sha256(b"tak").hexdigest()[:16]
+
+
+def test_personal_end_user_pseudonymized_in_audit(env, client):
+    r = _post(client, {"messages": MSG, "user": "jan.kowalski@firma.pl"},
+              headers={"X-GovAI-End-User": "Jan Kowalski"})
+    assert r.status_code == 200
+    attr = env.audits[-1].metadata["attribution"]
+    assert attr["end_user"].startswith("p:") and "Kowalski" not in attr["end_user"]
+    assert attr["user"].startswith("p:") and "@" not in attr["user"]
+    # stały pseudonim w obrębie organizacji (korelacja wywołań bez danych osobowych)
+    _post(client, {"messages": MSG}, headers={"X-GovAI-End-User": "Jan Kowalski"})
+    assert env.audits[-1].metadata["attribution"]["end_user"] == attr["end_user"]
