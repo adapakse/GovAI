@@ -1,0 +1,12 @@
+{
+  "errors": {
+    "already_enrolled": "Gateway-ul este deja înregistrat — nu este necesar un token nou. Pentru reînregistrare, revocați-l și creați unul nou.",
+    "already_revoked": "Gateway-ul este deja revocat.",
+    "enrollment_rejected": "Înregistrare respinsă: token invalid, expirat sau deja folosit.",
+    "invalid_deployment_kind": "Tip de implementare invalid. Permise: {allowed}",
+    "invalid_name": "Nume: 2–63 caractere, litere mici, cifre și cratime, începând cu literă sau cifră.",
+    "invalid_pubkey": "Cheie publică invalidă ({field}) — se așteaptă 32 de octeți în base64.",
+    "name_taken": "Un gateway numit „{name}” există deja în această organizație.",
+    "not_found": "Gateway-ul nu a fost găsit."
+  }
+}

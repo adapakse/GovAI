@@ -1,0 +1,12 @@
+{
+  "errors": {
+    "already_enrolled": "Prehod je že registriran — nov žeton ni potreben. Za ponovno registracijo ga prekličite in ustvarite novega.",
+    "already_revoked": "Prehod je že preklican.",
+    "enrollment_rejected": "Registracija zavrnjena: žeton neveljaven, potekel ali že uporabljen.",
+    "invalid_deployment_kind": "Neveljavna vrsta namestitve. Dovoljene: {allowed}",
+    "invalid_name": "Ime: 2–63 znakov, male črke, števke in vezaji, začne se s črko ali števko.",
+    "invalid_pubkey": "Neveljaven javni ključ ({field}) — pričakovanih 32 bajtov v base64.",
+    "name_taken": "Prehod z imenom »{name}« v tej organizaciji že obstaja.",
+    "not_found": "Prehod ni bil najden."
+  }
+}
