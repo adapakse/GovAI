@@ -86,3 +86,24 @@ def test_audit_mode_detects_without_masking(scanner):
     result = scanner.scan([{"role": "user", "content": text}], mask=False)
     assert result.pii_count >= 2
     assert result.redacted_messages[0]["content"] == text
+
+
+# ── E0 (2026-12-03): rola system bez transformacji, terminy techniczne nie są PII ──
+
+def test_system_message_not_masked_nor_counted(scanner):
+    system = {"role": "system", "content": "Zwróć wynik jako JSON. Kontakt do autora: Jan Kowalski, 600 700 800."}
+    user = {"role": "user", "content": "Streść rozmowę z Anną Nowak."}
+    result = scanner.scan([system, user])
+    assert result.redacted_messages[0] == system
+    assert "Nowak" not in result.redacted_messages[1]["content"]
+    assert result.pii_count >= 1
+
+
+@pytest.mark.parametrize("text", [
+    "Zwróć odpowiedź w formacie JSON z polami summary i score.",
+    "Wyślij raport PDF przez API do systemu ERP.",
+    "Identyfikator zadania job_42_crm, kod ISO-A1, schemat XML.",
+])
+def test_technical_terms_not_detected(scanner, text):
+    result = scanner.scan([{"role": "user", "content": text}])
+    assert result.redacted_messages[0]["content"] == text, result.pii_categories
