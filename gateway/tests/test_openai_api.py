@@ -480,3 +480,26 @@ def test_policy_keyword_matches_text_masked_as_pii(env, client):
     assert r.status_code == 403, r.text
     assert r.json()["error"]["policy_id"] == "P-3"
     assert not env.llm_calls
+
+
+# ── Higiena metadanych (E1.1) ────────────────────────────────────────────────
+
+def test_llm_error_audit_without_provider_message(env, client):
+    # Komunikat dostawcy może cytować prompt — do audytu tylko typ błędu i kod HTTP.
+    env.llm_error = litellm.exceptions.BadRequestError(
+        message="Invalid request: 'Jan Kowalski, tajny projekt Orzeł'", model="gpt-4o", llm_provider="openai")
+    r = _post(client, {"messages": MSG})
+    assert r.status_code == 400
+    entry = env.audits[-1]
+    stored = f"{entry.block_reason} {entry.block_reason_params}"
+    assert "Kowalski" not in stored and "Orzeł" not in stored
+    assert "BadRequestError" in entry.block_reason_params["error"]
+
+
+def test_content_hash_is_keyed_per_tenant(monkeypatch):
+    monkeypatch.setattr(proxy, "_CONTENT_HASH_KEY", b"k" * 32)
+    a = proxy._hash("tak", "tenant-a")
+    assert a != proxy._hash("tak", "tenant-b")
+    assert a == proxy._hash("tak", "tenant-a")
+    import hashlib
+    assert a[:16] != hashlib.sha256(b"tak").hexdigest()[:16]
