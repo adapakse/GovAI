@@ -147,7 +147,8 @@ Typ providera `azure`:
   Klucz platformy nigdy nie jest wysyłany na URL wpisany w providerze.
 
 **Modele platformy GovAI** (Anthropic, Azure OpenAI platformy itd.) służą klasyfikatorowi AI Act i trybowi
-demo. Organizacja podłącza **własny** zasób AI jako provider organizacji (własny klucz + URL). Gdy zasób
+demo — bramka udostępnia providerów platformy **wyłącznie organizacjom demo** (`tenants.is_demo`); dla
+pozostałych model bez własnego providera kończy się 503 `no_eligible_provider`. Organizacja podłącza **własny** zasób AI jako provider organizacji (własny klucz + URL). Gdy zasób
 ma wyłączony dostęp publiczny, GovAI łączy się prywatnym endpointem z sieci bramki:
 `bash infra/aca/bootstrap.sh privatelink <nazwa> <id-zasobu>` → organizacja zatwierdza połączenie na swoim
 zasobie (Sieć → Połączenia prywatnych punktów końcowych) → ponowne uruchomienie kroku dodaje rekord DNS.
