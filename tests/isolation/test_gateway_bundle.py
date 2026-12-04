@@ -19,6 +19,8 @@ def _canonical(obj) -> bytes:
 
 def _bundle(api, org):
     r = api.get("/gateways/bundle/preview", headers=auth(org.admin_token))
+    assert r.status_code != 503, (
+        "API nie ma klucza podpisu pakietów — ustaw BUNDLE_SIGNING_KEY (openssl rand -hex 32) w .env stosu testowego")
     assert r.status_code == 200, r.text
     return r.json()
 
