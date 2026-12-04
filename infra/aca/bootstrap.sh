@@ -250,6 +250,8 @@ step_secrets() {
   log "Sekrety ($env) w $KV — bazy na $DATA_IP:$pg_port, Redis $DATA_IP:$redis_port"
   kv_set_if_missing "jwt-secret$sfx" "$(rand 32)"
   kv_set_if_missing "provider-keys-secret$sfx" "$(rand 32)"
+  # Klucz podpisu pakietów konfiguracji Local Gateway (Ed25519 seed; D21 — klucz programowy w KV Standard).
+  kv_set_if_missing "bundle-signing-key$sfx" "$(rand 32)"
   kv_set_if_missing "db-admin-password$sfx" "$(rand 24)"
   kv_set_if_missing "db-app-password$sfx" "$(rand 24)"
   kv_set_if_missing "redis-password$sfx" "$(rand 24)"
@@ -508,7 +510,7 @@ redis-url=keyvaultref:$kv_uri/redis-url$sfx,identityref:system \
 jwt-secret=keyvaultref:$kv_uri/jwt-secret$sfx,identityref:system \
 provider-keys-secret=keyvaultref:$kv_uri/provider-keys-secret$sfx,identityref:system \
 anthropic-api-key=keyvaultref:$kv_uri/anthropic-api-key$sfx,identityref:system \
-deepseek-api-key=keyvaultref:$kv_uri/deepseek-api-key$sfx,identityref:system"
+deepseek-api-key=keyvaultref:$kv_uri/deepseek-api-key$sfx,identityref:system \nbundle-signing-key=keyvaultref:$kv_uri/bundle-signing-key$sfx,identityref:system"
   local common_env="DATABASE_URL=secretref:database-url REDIS_URL=secretref:redis-url JWT_SECRET=secretref:jwt-secret \
 PROVIDER_KEYS_SECRET=secretref:provider-keys-secret ANTHROPIC_API_KEY=secretref:anthropic-api-key \
 DEEPSEEK_API_KEY=secretref:deepseek-api-key ALLOWED_ORIGINS=https://app.$domain TENANT_BASE_DOMAINS=$domain \
@@ -519,6 +521,8 @@ TRUST_FORWARDED_HOST=true DB_POOL_MAX=8 LOG_LEVEL=INFO"
     # shellcheck disable=SC2086
     $AZ containerapp update -g "$RG" -n "$app" --set-env-vars $common_env GATEWAY_URL="http://govai-gateway$sfx" --output none
   done
+  # Tylko API podpisuje pakiety konfiguracji — bramka hostowana ich nie potrzebuje.
+  $AZ containerapp update -g "$RG" -n "govai-api$sfx" --set-env-vars BUNDLE_SIGNING_KEY=secretref:bundle-signing-key --output none
   $AZ containerapp update -g "$RG" -n "govai-edge$sfx" --set-env-vars \
     API_UPSTREAM="http://govai-api$sfx" GATEWAY_UPSTREAM="http://govai-gateway$sfx" \
     FRONTEND_UPSTREAM="http://govai-frontend$sfx" SITE_HOSTS="$base_hosts" DOMAIN_NAME="$domain" --output none

@@ -7,6 +7,7 @@
     "invalid_name": "Nazwa: 2–63 znaki, małe litery, cyfry i myślniki, zaczyna się od litery lub cyfry.",
     "invalid_pubkey": "Nieprawidłowy klucz publiczny ({field}) — oczekiwane 32 bajty w base64.",
     "name_taken": "Bramka o nazwie „{name}” już istnieje w tej organizacji.",
-    "not_found": "Bramka nie istnieje."
+    "not_found": "Bramka nie istnieje.",
+    "signing_unavailable": "Podpisywanie pakietów konfiguracji jest niedostępne — brak klucza podpisu na platformie."
   }
 }

@@ -7,6 +7,7 @@
     "invalid_name": "Name: 2–63 characters, lowercase letters, digits and hyphens, starting with a letter or digit.",
     "invalid_pubkey": "Invalid public key ({field}) — expected 32 bytes in base64.",
     "name_taken": "A gateway named “{name}” already exists in this organisation.",
-    "not_found": "Gateway not found."
+    "not_found": "Gateway not found.",
+    "signing_unavailable": "Configuration bundle signing is unavailable — the platform has no signing key."
   }
 }

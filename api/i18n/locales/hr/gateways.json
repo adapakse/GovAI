@@ -7,6 +7,7 @@
     "invalid_name": "Naziv: 2–63 znaka, mala slova, znamenke i spojnice, počinje slovom ili znamenkom.",
     "invalid_pubkey": "Nevažeći javni ključ ({field}) — očekuje se 32 bajta u base64.",
     "name_taken": "Pristupnik naziva „{name}” već postoji u ovoj organizaciji.",
-    "not_found": "Pristupnik nije pronađen."
+    "not_found": "Pristupnik nije pronađen.",
+    "signing_unavailable": "Potpisivanje konfiguracijskih paketa nije dostupno — platforma nema ključ za potpisivanje."
   }
 }

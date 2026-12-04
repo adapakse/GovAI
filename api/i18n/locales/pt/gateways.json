@@ -7,6 +7,7 @@
     "invalid_name": "Nome: 2–63 caracteres, minúsculas, dígitos e hífenes, começando por letra ou dígito.",
     "invalid_pubkey": "Chave pública inválida ({field}) — esperados 32 bytes em base64.",
     "name_taken": "Já existe um gateway chamado «{name}» nesta organização.",
-    "not_found": "Gateway não encontrado."
+    "not_found": "Gateway não encontrado.",
+    "signing_unavailable": "A assinatura de pacotes de configuração não está disponível — a plataforma não tem chave de assinatura."
   }
 }

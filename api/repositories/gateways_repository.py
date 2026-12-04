@@ -95,3 +95,45 @@ async def complete_enrollment(token_id: str, gateway_id: str, signing_pubkey: st
                     RETURNING {_GATEWAY_COLUMNS}""",
                 gateway_id, signing_pubkey, encryption_pubkey, deployment_kind, gateway_version,
             )
+
+
+# ── Pakiet konfiguracji (E2.2) — stan organizacji w jej kontekście RLS ─────────────────
+
+async def bundle_tenant():
+    pool = get_pool()
+    return await pool.fetchrow("SELECT id, slug, status, is_demo FROM tenants WHERE id = current_tenant_id()")
+
+
+async def bundle_agents():
+    pool = get_pool()
+    return await pool.fetch(
+        """SELECT id, name, status, risk_level, requires_oversight, model_id, allowed_models, pii_mode,
+                  pii_profile, allowed_data_cats, monthly_budget_eur, annex_iii_cat, owner_email, team
+           FROM agents WHERE status <> 'retired' ORDER BY id""")
+
+
+async def bundle_policies():
+    pool = get_pool()
+    return await pool.fetch(
+        """SELECT policy_code, name, rule_type, priority, condition_json, action_json
+           FROM policies WHERE active = true ORDER BY priority, policy_code""")
+
+
+async def bundle_api_keys():
+    pool = get_pool()
+    return await pool.fetch(
+        """SELECT id, key_hash, agent_id, expires_at FROM api_keys
+           WHERE active = true AND (expires_at IS NULL OR expires_at > NOW()) ORDER BY id""")
+
+
+async def bundle_providers():
+    """Dostawcy widoczni organizacji — własni (bez kluczy) i platformy tylko dla demo (zasada bramki)."""
+    pool = get_pool()
+    return await pool.fetch(
+        """SELECT p.id, p.name, p.provider_type, p.model_ids, p.base_url, p.max_data_sensitivity,
+                  p.priority, p.api_version
+           FROM providers p
+           WHERE p.active = true AND p.is_healthy = true
+             AND (p.tenant_id = current_tenant_id()
+                  OR (p.tenant_id IS NULL AND EXISTS (SELECT 1 FROM tenants t WHERE t.id = current_tenant_id() AND t.is_demo)))
+           ORDER BY p.id""")

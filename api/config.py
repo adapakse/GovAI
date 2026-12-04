@@ -14,6 +14,8 @@ class Settings(BaseSettings):
     # JWT — wygeneruj własny sekret: python -c "import secrets; print(secrets.token_hex(32))"
     jwt_secret: str = "ZMIEN_MNIE_NA_LOSOWY_32_BAJTOWY_KLUCZ_HEX"
     jwt_algorithm: str = "HS256"
+    # Podpis pakietów konfiguracji Local Gateway (Ed25519 seed, 32 bajty hex); pusty = pakiety niewydawane
+    bundle_signing_key: str = ""
     access_token_expire_minutes: int = 60
     refresh_token_expire_days: int = 7
 

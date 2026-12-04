@@ -7,6 +7,7 @@
     "invalid_name": "Name: 2–63 Zeichen, Kleinbuchstaben, Ziffern und Bindestriche, beginnend mit Buchstabe oder Ziffer.",
     "invalid_pubkey": "Ungültiger öffentlicher Schlüssel ({field}) — erwartet 32 Byte in Base64.",
     "name_taken": "Ein Gateway namens „{name}“ existiert bereits in dieser Organisation.",
-    "not_found": "Gateway nicht gefunden."
+    "not_found": "Gateway nicht gefunden.",
+    "signing_unavailable": "Das Signieren von Konfigurationspaketen ist nicht verfügbar — die Plattform hat keinen Signaturschlüssel."
   }
 }

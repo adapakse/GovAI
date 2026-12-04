@@ -7,6 +7,7 @@
     "invalid_name": "Nom : 2 à 63 caractères, minuscules, chiffres et tirets, commençant par une lettre ou un chiffre.",
     "invalid_pubkey": "Clé publique invalide ({field}) — 32 octets en base64 attendus.",
     "name_taken": "Une passerelle nommée « {name} » existe déjà dans cette organisation.",
-    "not_found": "Passerelle introuvable."
+    "not_found": "Passerelle introuvable.",
+    "signing_unavailable": "La signature des paquets de configuration est indisponible — la plateforme n’a pas de clé de signature."
   }
 }
