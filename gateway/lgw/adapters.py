@@ -40,6 +40,8 @@ class BundleConfigSource:
         self.store, self.cfg = store, cfg
         self.identity_tenant_id = identity_tenant_id
         self._allowed_hosts: Optional[set[str]] = None
+        self._allowed_mtime: Optional[float] = None
+        self._last_stale_warning = 0.0
 
     async def start(self) -> None:
         self._allowed_hosts = self._load_allowed_hosts()
@@ -58,16 +60,47 @@ class BundleConfigSource:
         if not b:
             return None
         if b.is_stale() and self.cfg.stale_behaviour == "reject":
-            logger.error("Pakiet starszy niż %d dni i STALE_BEHAVIOUR=reject — odrzucam wywołania", b.max_stale_days)
             return None
+        self._warn_if_aging(b)
         return b
 
+    def _warn_if_aging(self, b: LoadedBundle) -> None:
+        """Ostrzeżenie w logu (raz na godzinę), gdy pakiet zbliża się do limitu albo go przekroczył
+        w trybie continue — administrator klienta ma czas przywrócić łączność."""
+        age, limit = b.age_days(), b.max_stale_days
+        if age <= 0.8 * limit or time.time() - self._last_stale_warning < 3600:
+            return
+        self._last_stale_warning = time.time()
+        if age > limit:
+            logger.error("Pakiet konfiguracji ma %.1f dnia (limit %d) — działam dalej (STALE_BEHAVIOUR=continue); "
+                         "sprawdź łączność z platformą", age, limit)
+        else:
+            logger.warning("Pakiet konfiguracji ma %.1f dnia (limit %d) — brak nowego pakietu z platformy", age, limit)
+
+    async def unavailable(self) -> Optional[str]:
+        b = self.store.current()
+        if not b:
+            return "brak pakietu konfiguracji (bramka niezarejestrowana albo pakiet nie został jeszcze pobrany)"
+        if b.is_stale() and self.cfg.stale_behaviour == "reject":
+            return f"pakiet starszy niż {b.max_stale_days} dni (STALE_BEHAVIOUR=reject)"
+        return None
+
     def _load_allowed_hosts(self) -> Optional[set[str]]:
+        """Przypięta lista hostów dostawców (plik klienta). Brak pliku = bez ograniczeń; pusty plik =
+        żaden dostawca (fail closed). Przeładowanie po zmianie mtime — bez restartu."""
         p = self.cfg.allowed_providers_file
-        if not p.exists():
+        try:
+            mtime = p.stat().st_mtime
+        except FileNotFoundError:
+            if self._allowed_mtime is not None:
+                logger.warning("Przypięta lista dostawców %s zniknęła — bez ograniczeń hostów", p)
+            self._allowed_mtime = None
             return None
+        if mtime == self._allowed_mtime and self._allowed_hosts is not None:
+            return self._allowed_hosts
         hosts = {line.strip().lower() for line in p.read_text(encoding="utf-8").splitlines()
                  if line.strip() and not line.strip().startswith("#")}
+        self._allowed_mtime = mtime
         logger.info("Przypięta lista dostawców: %d hostów", len(hosts))
         return hosts
 
@@ -152,6 +185,7 @@ class BundleConfigSource:
         return sorted(out, key=lambda r: r.priority)
 
     def _host_allowed(self, provider: dict) -> bool:
+        self._allowed_hosts = self._load_allowed_hosts()
         if self._allowed_hosts is None:
             return True
         host = urlparse(provider.get("base_url") or "").hostname
@@ -171,7 +205,10 @@ class BundleConfigSource:
         if not b:
             return {"bundle": "error: brak pakietu"}
         if b.is_stale():
-            return {"bundle": f"error: pakiet starszy niż {b.max_stale_days} dni"}
+            mode = "wywołania odrzucane" if self.cfg.stale_behaviour == "reject" else "działam na ostatnim pakiecie"
+            return {"bundle": f"error: pakiet starszy niż {b.max_stale_days} dni — {mode}"}
+        if b.age_days() > 0.8 * b.max_stale_days:
+            return {"bundle": f"warning: pakiet ma {b.age_days():.1f} dnia (limit {b.max_stale_days})"}
         return {"bundle": "ok"}
 
 

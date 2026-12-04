@@ -12,6 +12,7 @@
     "tenantInactive": "The organisation is suspended or deleted — access blocked.",
     "userInactive": "The user account is blocked or does not exist."
   },
+  "configUnavailable": "Gateway configuration is unavailable (no configuration bundle or bundle expired) — try again later.",
   "internal": "Internal GovAI gateway error.",
   "invalidJson": "The request body must be a JSON object.",
   "invalidParam": "Invalid value of parameter '{param}'.",

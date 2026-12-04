@@ -61,6 +61,7 @@ class Env:
         self.rules = []
         self.llm_response = None
         self.llm_error = None
+        self.unavailable_reason = None   # ConfigSource.unavailable(): Local Gateway bez pakietu / po max_stale
 
 
 def _response(content="ok", tool_calls=None):
@@ -87,6 +88,9 @@ def env(monkeypatch, scanner):
 
         async def tenant_status(self, tenant_id):
             return {"status": "active", "deleted": False}
+
+        async def unavailable(self):
+            return e.unavailable_reason
 
         async def user_auth(self, user_id):
             return None
@@ -143,6 +147,18 @@ MSG = [{"role": "user", "content": "Ocen lead: firma szuka 3 licencji."}]
 
 
 # ── 1. Uwierzytelnienie ─────────────────────────────────────────────────────
+
+def test_config_unavailable_returns_503_before_auth(env, client):
+    # Źródło konfiguracji zgłasza niedostępność (LGW bez pakietu / pakiet po max_stale w trybie reject):
+    # 503 config_unavailable z Retry-After zamiast mylącego 401 — także dla poprawnego klucza, bez audytu.
+    env.unavailable_reason = "brak pakietu konfiguracji"
+    r = _post(client, {"messages": MSG})
+    assert r.status_code == 503, r.text
+    assert r.json()["error"]["code"] == "config_unavailable" and r.headers["Retry-After"] == "60"
+    assert env.audits == [] and env.llm_calls == []
+    env.unavailable_reason = None
+    assert _post(client, {"messages": MSG}).status_code == 200
+
 
 def test_bearer_api_key_accepted(env, client):
     r = _post(client, {"messages": MSG})

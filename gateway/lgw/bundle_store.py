@@ -35,18 +35,37 @@ def canonical(obj: Any) -> bytes:
     return json.dumps(obj, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
 
 
-def verify_bundle(bundle: dict, platform_pubkey_b64: str) -> None:
+def signed_message(digest: str, issued_at: str) -> bytes:
+    """Identycznie jak api/services/bundle.signed_message: domena + skrót + czas wydania."""
+    return BUNDLE_DOMAIN + digest.encode() + b"\n" + issued_at.encode()
+
+
+def _verifies(bundle: dict, pubkey_b64: str) -> bool:
     try:
-        payload, digest, signature = bundle["payload"], bundle["digest"], bundle["signature"]
+        Ed25519PublicKey.from_public_bytes(base64.b64decode(pubkey_b64)).verify(
+            base64.b64decode(bundle["signature"]), signed_message(bundle["digest"], bundle["issued_at"]))
+        return True
+    except Exception:
+        return False
+
+
+def verify_bundle(bundle: dict, platform_pubkey_b64: str) -> None:
+    """Weryfikacja jednym kluczem (bez rotacji) — testy i użycie pomocnicze; BundleStore.accept
+    obsługuje też klucz następny."""
+    _check_shape(bundle)
+    if not _verifies(bundle, platform_pubkey_b64):
+        raise BundleRejected("zły podpis platformy")
+
+
+def _check_shape(bundle: dict) -> None:
+    try:
+        payload, digest, _sig, issued_at = bundle["payload"], bundle["digest"], bundle["signature"], bundle["issued_at"]
     except (KeyError, TypeError) as exc:
         raise BundleRejected("niekompletny pakiet") from exc
+    if not isinstance(issued_at, str) or not issued_at:
+        raise BundleRejected("brak czasu wydania")
     if hashlib.sha256(canonical(payload)).hexdigest() != digest:
         raise BundleRejected("skrót nie zgadza się z treścią")
-    try:
-        Ed25519PublicKey.from_public_bytes(base64.b64decode(platform_pubkey_b64)).verify(
-            base64.b64decode(signature), BUNDLE_DOMAIN + digest.encode())
-    except Exception as exc:
-        raise BundleRejected("zły podpis platformy") from exc
     if payload.get("schema") not in SUPPORTED_SCHEMAS:
         raise BundleRejected(f"nieobsługiwany schemat {payload.get('schema')}")
 
@@ -63,6 +82,10 @@ class LoadedBundle:
     @property
     def digest(self) -> str:
         return self.bundle["digest"]
+
+    @property
+    def issued_at(self) -> str:
+        return self.bundle.get("issued_at") or ""
 
     @property
     def tenant_id(self) -> str:
@@ -87,21 +110,50 @@ class BundleStore:
 
     # ── klucz platformy ────────────────────────────────────────────────────────
 
-    def platform_pubkey(self) -> Optional[str]:
+    def platform_keys(self) -> Optional[dict]:
+        """{key_id, public_key, pinned_at, next: {key_id, public_key, pinned_at} | None}"""
         if not self.platform_key_path.exists():
             return None
         with open(self.platform_key_path, encoding="utf-8") as f:
-            return json.load(f).get("public_key")
+            return json.load(f)
+
+    def platform_pubkey(self) -> Optional[str]:
+        keys = self.platform_keys()
+        return keys.get("public_key") if keys else None
 
     def pin_platform_key(self, key_id: str, public_key_b64: str) -> None:
         """Przypięcie przy rejestracji. Zmiana klucza później = tylko przez pakiet podpisany
-        STARYM kluczem, który niesie nowy (rotacja, E3.3) — nigdy przez samo pobranie."""
+        STARYM kluczem, który niesie nowy (rotacja — accept) — nigdy przez samo pobranie."""
         if self.platform_key_path.exists():
             raise RuntimeError("Klucz platformy już przypięty — rotacja wymaga podpisanego pakietu")
+        self._write_keys({"key_id": key_id, "public_key": public_key_b64, "pinned_at": time.time(), "next": None})
+
+    def _write_keys(self, keys: dict) -> None:
         self.platform_key_path.parent.mkdir(parents=True, exist_ok=True)
-        with open(self.platform_key_path, "w", encoding="utf-8") as f:
-            json.dump({"key_id": key_id, "public_key": public_key_b64, "pinned_at": time.time()}, f)
-        os.chmod(self.platform_key_path, 0o600)
+        tmp = self.platform_key_path.with_suffix(".tmp")
+        with open(tmp, "w", encoding="utf-8") as f:
+            json.dump(keys, f)
+        os.chmod(tmp, 0o600)
+        os.replace(tmp, self.platform_key_path)
+
+    def _verify_with_rotation(self, bundle: dict, keys: dict) -> None:
+        """Podpis bieżącym kluczem → OK (i ewentualne zapamiętanie klucza następnego z treści).
+        Podpis kluczem następnym → awans następnego na bieżący. Inny → odrzucenie."""
+        if _verifies(bundle, keys["public_key"]):
+            nxt = bundle["payload"].get("platform_key_next")
+            if nxt and nxt.get("public_key") and nxt["public_key"] != keys["public_key"] \
+                    and (keys.get("next") or {}).get("public_key") != nxt["public_key"]:
+                keys["next"] = {"key_id": nxt.get("key_id"), "public_key": nxt["public_key"], "pinned_at": time.time()}
+                self._write_keys(keys)
+                logger.warning("Platforma zapowiada rotację klucza podpisu: następny klucz %s zapamiętany", nxt.get("key_id"))
+            return
+        nxt = keys.get("next")
+        if nxt and _verifies(bundle, nxt["public_key"]):
+            self._write_keys({"key_id": nxt.get("key_id"), "public_key": nxt["public_key"], "pinned_at": time.time(),
+                              "next": None, "previous_key_id": keys.get("key_id")})
+            logger.warning("Rotacja klucza platformy zakończona: bieżący klucz %s (poprzedni %s)", nxt.get("key_id"), keys.get("key_id"))
+            return
+        raise BundleRejected("zły podpis platformy")
 
     # ── pakiet ────────────────────────────────────────────────────────────────
 
@@ -120,10 +172,11 @@ class BundleStore:
 
     def accept(self, bundle: dict, expected_tenant_id: Optional[str], gateway_id: Optional[str]) -> LoadedBundle:
         """Weryfikuje i zapisuje nowy pakiet (poprzedni → bundle.prev.json). Rzuca BundleRejected."""
-        key = self.platform_pubkey()
-        if not key:
+        keys = self.platform_keys()
+        if not keys:
             raise BundleRejected("brak przypiętego klucza platformy — najpierw enroll")
-        verify_bundle(bundle, key)
+        _check_shape(bundle)
+        self._verify_with_rotation(bundle, keys)
         payload = bundle["payload"]
         if expected_tenant_id and payload["tenant"]["id"] != expected_tenant_id:
             raise BundleRejected("pakiet innej organizacji")
@@ -132,6 +185,10 @@ class BundleStore:
         cur = self.current()
         if cur and cur.digest == bundle["digest"]:
             return cur
+        # Ochrona przed podstawieniem starszego (ale poprawnie podpisanego) pakietu: czas wydania jest
+        # podpisany przez platformę, porównujemy dwa znaczniki platformy — lokalny zegar bez znaczenia.
+        if cur and bundle["issued_at"] < cur.issued_at:
+            raise BundleRejected(f"pakiet starszy niż bieżący ({bundle['issued_at']} < {cur.issued_at})")
         data = {"bundle": bundle, "received_at": time.time()}
         self.path.parent.mkdir(parents=True, exist_ok=True)
         tmp = self.path.with_suffix(".tmp")

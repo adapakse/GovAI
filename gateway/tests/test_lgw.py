@@ -6,6 +6,7 @@ import os
 import sys
 import time
 import uuid
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
@@ -39,10 +40,13 @@ class Platform:
         return base64.b64encode(self.key.public_key().public_bytes(
             serialization.Encoding.Raw, serialization.PublicFormat.Raw)).decode()
 
-    def sign(self, payload: dict) -> dict:
+    def sign(self, payload: dict, issued_at: str | None = None) -> dict:
+        # jak api/services/bundle.sign: podpis nad domeną + skrótem + czasem wydania
         digest = hashlib.sha256(canonical(payload)).hexdigest()
-        sig = self.key.sign(b"govai-bundle-v1\x00" + digest.encode())
-        return {"payload": payload, "digest": digest, "signature": base64.b64encode(sig).decode(), "key_id": "k"}
+        issued_at = issued_at or datetime.now(timezone.utc).isoformat()
+        sig = self.key.sign(b"govai-bundle-v1\x00" + digest.encode() + b"\n" + issued_at.encode())
+        return {"payload": payload, "digest": digest, "signature": base64.b64encode(sig).decode(), "key_id": "k",
+                "issued_at": issued_at}
 
 
 def payload(gateway_id=GW, tenant=TENANT, **over):
@@ -326,3 +330,94 @@ def test_cli_parser_and_errors(cfg, capsys):
     assert "enroll" in capsys.readouterr().err
     with pytest.raises(SystemExit):
         cli.main(["enroll", "t", "--deployment", "cokolwiek"])
+
+
+# ── E3.3: offline i zaufanie ───────────────────────────────────────────────────
+
+def test_bundle_store_rejects_older_and_unsigned_issued_at(store):
+    pf = Platform(); store.pin_platform_key("k", pf.pub_b64)
+    now = datetime.now(timezone.utc)
+    cur = store.accept(pf.sign(payload(), issued_at=now.isoformat()), TENANT, GW)
+    # ten sam skrót wydany ponownie — bez zmian
+    assert store.accept(pf.sign(payload(), issued_at=(now + timedelta(hours=1)).isoformat()), TENANT, GW).digest == cur.digest
+    # poprawnie podpisany, ale STARSZY pakiet (podstawienie) — odrzucony
+    with pytest.raises(BundleRejected, match="starszy"):
+        store.accept(pf.sign(payload(max_stale_days=30), issued_at=(now - timedelta(days=1)).isoformat()), TENANT, GW)
+    assert store.current().max_stale_days == 7
+    # czas wydania podmieniony po podpisaniu — zły podpis; brak czasu wydania — niekompletny
+    b = pf.sign(payload(max_stale_days=30)); b["issued_at"] = (now + timedelta(days=2)).isoformat()
+    with pytest.raises(BundleRejected, match="podpis"):
+        store.accept(b, TENANT, GW)
+    b = pf.sign(payload(max_stale_days=30)); del b["issued_at"]
+    with pytest.raises(BundleRejected, match="niekompletny"):
+        store.accept(b, TENANT, GW)
+    # nowszy — przyjęty
+    assert store.accept(pf.sign(payload(max_stale_days=30)), TENANT, GW).max_stale_days == 30
+
+
+def test_platform_key_rotation_via_signed_bundle(store):
+    old, new, evil = Platform(), Platform(), Platform()
+    store.pin_platform_key("k-old", old.pub_b64)
+    # pakiet podpisany kluczem, którego bramka nie zna — odrzucony (następnego nie da się wstrzyknąć bez starego)
+    with pytest.raises(BundleRejected):
+        store.accept(new.sign(payload()), TENANT, GW)
+    # okres przejściowy: stary klucz podpisuje pakiet niosący nowy klucz publiczny → zapamiętany jako następny
+    store.accept(old.sign(payload(platform_key_next={"key_id": "k-new", "public_key": new.pub_b64})), TENANT, GW)
+    keys = store.platform_keys()
+    assert keys["public_key"] == old.pub_b64 and keys["next"]["public_key"] == new.pub_b64
+    # obcy klucz nadal odrzucany
+    with pytest.raises(BundleRejected):
+        store.accept(evil.sign(payload(max_stale_days=9)), TENANT, GW)
+    # po przełączeniu platformy: pakiet podpisany nowym kluczem → awans, stary klucz przestaje działać
+    store.accept(new.sign(payload(max_stale_days=9)), TENANT, GW)
+    keys = store.platform_keys()
+    assert keys["public_key"] == new.pub_b64 and keys["next"] is None and keys["previous_key_id"] == "k-old"
+    with pytest.raises(BundleRejected):
+        store.accept(old.sign(payload(max_stale_days=10)), TENANT, GW)
+    assert store.accept(new.sign(payload(max_stale_days=10)), TENANT, GW).max_stale_days == 10
+
+
+def test_stale_bundle_behaviour(cfg, store, monkeypatch):
+    return asyncio.run(_test_stale_bundle_behaviour(cfg, store, monkeypatch))
+
+
+async def _test_stale_bundle_behaviour(cfg, store, monkeypatch):
+    pf = Platform(); store.pin_platform_key("k", pf.pub_b64)
+    store.accept(pf.sign(payload(max_stale_days=2)), TENANT, GW)
+    key_hash = hashlib.sha256(RAW_KEY.encode()).hexdigest()
+    # continue (domyślnie): pakiet przeterminowany nadal obsługuje ruch, health = error z informacją
+    src = BundleConfigSource(store, cfg, TENANT); await src.start()
+    assert await src.unavailable() is None
+    monkeypatch.setattr(time, "time", lambda: store.current().received_at + 3 * 86400)
+    assert await src.unavailable() is None and (await src.verify_api_key(key_hash)) is not None
+    assert (await src.health())["bundle"].startswith("error") and "ostatnim pakiecie" in (await src.health())["bundle"]
+    # reject: wywołania odrzucane (503 w auth_middleware), health = error
+    monkeypatch.setenv("GOVAI_LGW_STALE_BEHAVIOUR", "reject")
+    src2 = BundleConfigSource(store, LgwSettings(), TENANT); await src2.start()
+    assert "reject" in (await src2.unavailable()) and await src2.verify_api_key(key_hash) is None
+    assert "odrzucane" in (await src2.health())["bundle"]
+    # zbliżanie się do limitu (>80%) — ostrzeżenie w health, ruch obsługiwany
+    monkeypatch.setattr(time, "time", lambda: store.current().received_at + 1.8 * 86400)
+    assert (await src.health())["bundle"].startswith("warning") and await src.unavailable() is None
+
+
+def test_allowed_providers_file_reload_and_empty_fails_closed(cfg, store):
+    return asyncio.run(_test_allowed_providers_file(cfg, store))
+
+
+async def _test_allowed_providers_file(cfg, store):
+    pf = Platform(); store.pin_platform_key("k", pf.pub_b64); store.accept(pf.sign(payload()), TENANT, GW)
+    src = BundleConfigSource(store, cfg, TENANT); await src.start()
+    assert [p.id for p in await src.providers(TENANT, "internal")] == ["p-azure-1"]
+    # pusty plik = żaden dostawca (fail closed); zmiana widoczna bez restartu
+    cfg.allowed_providers_file.write_text("# nic\n", encoding="utf-8")
+    os.utime(cfg.allowed_providers_file, (time.time() + 5, time.time() + 5))
+    assert await src.providers(TENANT, "internal") == []
+    # brak pliku = bez ograniczeń (Azure z kluczem obecny; obcy bez klucza nadal pomijany)
+    cfg.allowed_providers_file.unlink()
+    assert [p.id for p in await src.providers(TENANT, "internal")] == ["p-azure-1"]
+
+
+def test_config_source_without_bundle_reports_unavailable(cfg, store):
+    src = BundleConfigSource(store, cfg, TENANT)
+    assert "brak pakietu" in asyncio.run(src.unavailable())

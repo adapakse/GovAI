@@ -41,6 +41,11 @@ class ConfigSource(Protocol):
     async def health(self) -> dict[str, str]:
         """Stan zależności źródła konfiguracji ({nazwa: "ok" | "error: …"})."""
 
+    async def unavailable(self) -> Optional[str]:
+        """Powód, dla którego konfiguracja jest niedostępna i wywołania mają być odrzucane 503
+        (np. Local Gateway bez pakietu albo z pakietem po max_stale przy STALE_BEHAVIOUR=reject);
+        None = działamy. Sprawdzane przed uwierzytelnieniem (auth_middleware)."""
+
 
 class EventSink(Protocol):
     async def start(self) -> None: ...
@@ -93,6 +98,9 @@ class DbConfigSource:
     async def settings_snapshot(self) -> tuple[dict[str, Any], dict[str, dict[str, Any]]]:
         from database import fetch_settings_snapshot
         return await fetch_settings_snapshot()
+
+    async def unavailable(self) -> Optional[str]:
+        return None   # bramka hostowana: brak bazy objawia się błędami per zapytanie (fail closed w auth)
 
     async def health(self) -> dict[str, str]:
         from database import raw_pool

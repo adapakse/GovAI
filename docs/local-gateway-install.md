@@ -89,7 +89,7 @@ Zdarzenie audytu pojawia się w panelu (Dziennik audytu, z oznaczeniem bramki) w
 | `PROVIDER_KEY_<ID>` / `PROVIDER_KEY_<TYP>` | — | klucz dostawcy z pakietu (`<ID>` = pierwsze 8 znaków id bez myślników, wielkimi — `govai-lgw status` podaje dokładną nazwę; `<TYP>` np. `AZURE`, `OPENAI`, `ANTHROPIC`) |
 | `AZURE_MANAGED_IDENTITY` | — | `1` = Azure OpenAI tożsamością zarządzaną (E3.5) |
 | `STALE_BEHAVIOUR` | `continue` | po przekroczeniu `max_stale_days` z pakietu: `continue` (dalej na ostatnim pakiecie) albo `reject` |
-| `ALLOWED_PROVIDERS_FILE` | `/etc/govai/allowed-providers.txt` | **przypięta lista** hostów dostawców (jeden na wiersz; dla dostawców bez `base_url` — typ, np. `anthropic`). Jeśli plik istnieje, dostawca spoza listy jest pomijany nawet gdy pakiet go zawiera — ochrona przed błędną konfiguracją w panelu |
+| `ALLOWED_PROVIDERS_FILE` | `/etc/govai/allowed-providers.txt` | **przypięta lista** hostów dostawców (jeden na wiersz, `#` komentarz; dla dostawców bez `base_url` — typ, np. `anthropic`). Jeśli plik istnieje, dostawca spoza listy jest pomijany nawet gdy pakiet go zawiera — ochrona przed błędną konfiguracją w panelu. Brak pliku = bez ograniczeń; **pusty plik = żaden dostawca**. Zmiany pliku są podchwytywane bez restartu |
 | `BUNDLE_POLL_SECONDS` / `EVENTS_FLUSH_SECONDS` / `HEARTBEAT_SECONDS` | 60 / 10 / 60 | interwały łącznika |
 | `OUTBOX_MAX_BYTES` | 2 GiB | alarm w logu i `health` powyżej 80 % |
 
@@ -108,9 +108,25 @@ Zdarzenie audytu pojawia się w panelu (Dziennik audytu, z oznaczeniem bramki) w
 
 Utrata połączenia z platformą nie zatrzymuje ruchu: bramka działa na ostatnim pakiecie, zdarzenia
 gromadzą się w outboxie (SQLite, numerowane; platforma wykrywa luki) i są dosyłane po powrocie łączności.
-Po `max_stale_days` (domyślnie 7, ustawiane przez administratora w panelu) — zachowanie wg `STALE_BEHAVIOUR`.
+Po `max_stale_days` (domyślnie 7, ustawiane przez administratora w panelu) — zachowanie wg `STALE_BEHAVIOUR`:
+`continue` obsługuje ruch dalej (log ERROR co godzinę, `health` → `bundle: error … działam na ostatnim pakiecie`),
+`reject` odrzuca każde wywołanie odpowiedzią **503 `config_unavailable`** (z `Retry-After`) — ten sam kod zwraca
+bramka bez pakietu (przed pierwszym pobraniem). Od 80 % limitu `health` pokazuje `bundle: warning …`.
 Odrzucone przez platformę partie (np. zdarzenia agenta usuniętego z rejestru) lądują w `DATA_DIR/quarantine/`
 zamiast blokować kolejkę — `status` je zlicza.
+
+Co bramka **odrzuca** (stan bez zmian, powód w logu): pakiet ze złym podpisem lub podmienioną treścią, pakiet
+innej organizacji lub innej bramki, pakiet **starszy** niż bieżący (czas wydania jest podpisany przez platformę,
+więc podstawienie poprawnie podpisanego, ale starego pakietu nie działa — także przez `apply`), nieobsługiwany schemat.
+Wiek pakietu liczy się od chwili zapisu na dysku bramki, nie od zegara platformy.
+
+## 9. Rotacja klucza platformy
+
+Bramka weryfikuje pakiety wyłącznie kluczem przypiętym przy rejestracji. Gdy GovAI rotuje klucz podpisu, przez okres
+przejściowy pakiety (podpisane dotychczasowym kluczem) niosą klucz następny — bramka zapamiętuje go
+(`govai-lgw status`: „rotacja w toku, następny: …”). Pierwszy pakiet podpisany nowym kluczem awansuje go na bieżący;
+stary przestaje działać. Bramka, która przez cały okres przejściowy nie pobrała żadnego pakietu, odrzuci nowe pakiety
+(`zły podpis platformy` w logu) — wtedy: nowa bramka w panelu i `govai-lgw enroll <token> --force`.
 
 ## 8. Unieważnienie
 

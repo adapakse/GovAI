@@ -182,6 +182,7 @@ async def build_signed_bundle(gateway_id: Optional[str] = None) -> dict:
         providers=await gateways_repo.bundle_providers(),
         settings=settings,
         gateway_id=gateway_id,
+        platform_key_next=bundle_service.next_platform_key(),
     )
     return bundle_service.sign(payload)
 

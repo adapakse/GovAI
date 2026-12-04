@@ -100,8 +100,8 @@ def cmd_status(cfg: LgwSettings) -> dict:
         "identity": None if not ident else {
             "enrolled": ident.enrolled, "gateway_id": ident.gateway_id, "tenant_id": ident.tenant_id,
             "enrolled_at": ident.enrolled_at, "signing_pubkey": ident.signing_pubkey_b64},
-        "platform_key": None if not key else {"key_id": key.get("key_id"),
-                                              "pinned_at": _iso(key.get("pinned_at"))},
+        "platform_key": None if not key else {"key_id": key.get("key_id"), "pinned_at": _iso(key.get("pinned_at")),
+                                              "next_key_id": (key.get("next") or {}).get("key_id")},
         "bundle": None,
         "outbox": None,
         "providers": [],
@@ -111,7 +111,7 @@ def cmd_status(cfg: LgwSettings) -> dict:
     if b:
         p = b.payload
         out["bundle"] = {
-            "digest": b.digest, "created_at": b.bundle.get("created_at"), "received_at": _iso(b.received_at),
+            "digest": b.digest, "issued_at": b.issued_at, "received_at": _iso(b.received_at),
             "age_days": round(b.age_days(), 2), "max_stale_days": b.max_stale_days, "stale": b.is_stale(),
             "stale_behaviour": cfg.stale_behaviour, "gateway_specific": p.get("gateway_id") is not None,
             "tenant_status": (p.get("tenant") or {}).get("status"),
@@ -146,13 +146,15 @@ def _print_status(s: dict) -> None:
         print("Tożsamość:   utworzona, NIEZAREJESTROWANA — govai-lgw enroll <token>")
     else:
         print(f"Tożsamość:   bramka {ident['gateway_id']}  organizacja {ident['tenant_id']}  (od {ident['enrolled_at']})")
-    print(f"Klucz platformy: {'przypięty, id ' + s['platform_key']['key_id'] if s['platform_key'] else 'BRAK'}")
+    pk = s["platform_key"]
+    nxt = f" (rotacja w toku, następny: {pk['next_key_id']})" if pk and pk.get("next_key_id") else ""
+    print(f"Klucz platformy: {'przypięty, id ' + pk['key_id'] + nxt if pk else 'BRAK'}")
     if not b:
         print("Pakiet:      BRAK — wywołania odrzucane")
     else:
         flag = "  PRZETERMINOWANY" if b["stale"] else ""
-        print(f"Pakiet:      {b['digest'][:16]}…  wiek {b['age_days']} dnia (limit {b['max_stale_days']}, "
-              f"po limicie: {b['stale_behaviour']}){flag}")
+        print(f"Pakiet:      {b['digest'][:16]}…  wydany {b['issued_at'][:19]}, wiek {b['age_days']} dnia "
+              f"(limit {b['max_stale_days']}, po limicie: {b['stale_behaviour']}){flag}")
         print(f"             agentów {b['agents']}, kluczy API {b['api_keys']}, polityk {b['policies']}, "
               f"dostawców {b['providers']}, organizacja: {b['tenant_status']}")
     for p in s["providers"]:
