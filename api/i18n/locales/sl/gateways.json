@@ -7,6 +7,7 @@
     "invalid_name": "Ime: 2–63 znakov, male črke, števke in vezaji, začne se s črko ali števko.",
     "invalid_pubkey": "Neveljaven javni ključ ({field}) — pričakovanih 32 bajtov v base64.",
     "name_taken": "Prehod z imenom »{name}« v tej organizaciji že obstaja.",
-    "not_found": "Prehod ni bil najden."
+    "not_found": "Prehod ni bil najden.",
+    "signing_unavailable": "Podpisovanje konfiguracijskih paketov ni na voljo — platforma nima podpisnega ključa."
   }
 }

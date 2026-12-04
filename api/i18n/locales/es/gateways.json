@@ -7,6 +7,7 @@
     "invalid_name": "Nombre: 2–63 caracteres, minúsculas, dígitos y guiones, empezando por letra o dígito.",
     "invalid_pubkey": "Clave pública no válida ({field}) — se esperan 32 bytes en base64.",
     "name_taken": "Ya existe una pasarela llamada «{name}» en esta organización.",
-    "not_found": "Pasarela no encontrada."
+    "not_found": "Pasarela no encontrada.",
+    "signing_unavailable": "La firma de paquetes de configuración no está disponible — la plataforma no tiene clave de firma."
   }
 }

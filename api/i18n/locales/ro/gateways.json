@@ -7,6 +7,7 @@
     "invalid_name": "Nume: 2–63 caractere, litere mici, cifre și cratime, începând cu literă sau cifră.",
     "invalid_pubkey": "Cheie publică invalidă ({field}) — se așteaptă 32 de octeți în base64.",
     "name_taken": "Un gateway numit „{name}” există deja în această organizație.",
-    "not_found": "Gateway-ul nu a fost găsit."
+    "not_found": "Gateway-ul nu a fost găsit.",
+    "signing_unavailable": "Semnarea pachetelor de configurare nu este disponibilă — platforma nu are cheie de semnare."
   }
 }

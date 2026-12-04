@@ -122,6 +122,8 @@ services:
       TENANT_BASE_DOMAINS: ${TENANT_BASE_DOMAINS:-}
       # Szyfrowanie własnych kluczy LLM organizacji (AES-GCM, klucz wyprowadzany z tej wartości)
       PROVIDER_KEYS_SECRET: ${PROVIDER_KEYS_SECRET:-}
+      # Podpis pakietów konfiguracji Local Gateway (Ed25519 seed, hex) — tylko API
+      BUNDLE_SIGNING_KEY: ${BUNDLE_SIGNING_KEY:-}
       REDIS_URL: redis://redis:6379
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
       JWT_SECRET: ${JWT_SECRET:-ZMIEN_MNIE_NA_LOSOWY_32_BAJTOWY_KLUCZ_HEX}

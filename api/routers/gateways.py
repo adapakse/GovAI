@@ -28,6 +28,8 @@ from database import platform_db, tenant_db
 from dependencies.auth import CurrentUser, get_current_user, require_role
 from i18n import t
 from repositories import gateways_repository as gateways_repo
+from repositories import settings_repository as settings_repo
+from services import bundle as bundle_service
 
 logger = logging.getLogger(__name__)
 router = APIRouter(tags=["gateways"])
@@ -162,6 +164,57 @@ async def _issue_token(gateway_id: str, user: CurrentUser) -> str:
         datetime.now(timezone.utc) + timedelta(hours=ENROLLMENT_TOKEN_HOURS), user.id,
     )
     return raw
+
+
+# ── Pakiet konfiguracji (E2.2) ─────────────────────────────────────────────────
+
+async def build_signed_bundle(gateway_id: Optional[str] = None) -> dict:
+    """Pakiet organizacji bieżącego kontekstu (RLS) — wspólny dla podglądu w panelu i pobrania
+    przez bramkę (E2.3). Rzuca BundleSigningUnavailable bez klucza podpisu."""
+    tenant = await gateways_repo.bundle_tenant()
+    settings_rows = await settings_repo.fetch_all()
+    settings = {r["key"]: _jsonb_value(r["value"]) for r in settings_rows}
+    payload = bundle_service.build_payload(
+        tenant=tenant,
+        agents=await gateways_repo.bundle_agents(),
+        policies=await gateways_repo.bundle_policies(),
+        api_keys=await gateways_repo.bundle_api_keys(),
+        providers=await gateways_repo.bundle_providers(),
+        settings=settings,
+        gateway_id=gateway_id,
+    )
+    return bundle_service.sign(payload)
+
+
+def _jsonb_value(v):
+    if isinstance(v, str):
+        try:
+            import json as _json
+            return _json.loads(v)
+        except ValueError:
+            return v
+    return v
+
+
+@router.get("/gateways/bundle/preview")
+async def preview_bundle(user: CurrentUser = Depends(_WRITE_ROLES)):
+    """Podgląd pakietu, który dostałyby bramki organizacji: treść, skrót (wersja) i podpis.
+    Do panelu „Bramki” (E2.5) i do diagnostyki „dlaczego bramka widzi X”."""
+    try:
+        return await build_signed_bundle()
+    except bundle_service.BundleSigningUnavailable:
+        raise HTTPException(503, t("gateways.errors.signing_unavailable"))
+
+
+@router.get("/edge/v1/bundle-key")
+async def bundle_public_key():
+    """Klucz publiczny podpisu pakietów (bez uwierzytelnienia — bramka przypina go przy rejestracji
+    i weryfikuje nim każdy pakiet; zmiana klucza = rotacja z okresem przejściowym, E2.3)."""
+    try:
+        return {"key_id": bundle_service.key_id(), "algorithm": "Ed25519",
+                "public_key": bundle_service.public_key_b64(), "schema": bundle_service.SCHEMA_VERSION}
+    except bundle_service.BundleSigningUnavailable:
+        raise HTTPException(503, t("gateways.errors.signing_unavailable"))
 
 
 # ── Rejestracja z bramki (bez JWT) ─────────────────────────────────────────────
