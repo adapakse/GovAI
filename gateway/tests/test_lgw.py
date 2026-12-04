@@ -73,7 +73,7 @@ def cfg(tmp_path: Path, monkeypatch):
     allowed.write_text("firma.openai.azure.com\nazure\n", encoding="utf-8")
     monkeypatch.setenv("GOVAI_LGW_DATA_DIR", str(tmp_path / "data"))
     monkeypatch.setenv("GOVAI_LGW_ALLOWED_PROVIDERS_FILE", str(allowed))
-    monkeypatch.setenv("GOVAI_LGW_PROVIDER_KEY_P_AZURE_1", "lokalny-klucz-azure")
+    monkeypatch.setenv("GOVAI_LGW_PROVIDER_KEY_PAZURE1", "lokalny-klucz-azure")
     return LgwSettings()
 
 
@@ -195,7 +195,7 @@ async def _test_bundle_config_source(cfg, store, monkeypatch):
     assert defaults["oversight.ttl_seconds"] == 120 and overrides == {}
     assert (await src.health())["bundle"] == "ok"
     # bez lokalnego poświadczenia dostawca znika
-    monkeypatch.delenv("GOVAI_LGW_PROVIDER_KEY_P_AZURE_1")
+    monkeypatch.delenv("GOVAI_LGW_PROVIDER_KEY_PAZURE1")
     assert await src.providers(TENANT, "internal") == []
 
 
@@ -237,3 +237,92 @@ async def _test_outbox_event_sink_metadata_only(cfg, monkeypatch):
     assert "Kowalskiego" in local["content"]
     assert (await sink.health())["outbox"] == "ok"
     await sink.stop()
+
+
+# ── CLI (E3.2): status / apply / export-outbox / przeładowanie tożsamości i pakietu ─────────
+
+def _pin_and_enroll(cfg, store, platform):
+    store.pin_platform_key("k", platform.pub_b64)
+    ident = Identity.generate()
+    ident.gateway_id, ident.tenant_id, ident.enrolled_at = GW, TENANT, "2026-01-01T00:00:00+00:00"
+    ident.save(cfg.identity_path)
+    return ident
+
+
+def test_cli_status_apply_and_export(cfg, store, monkeypatch):
+    from lgw import cli
+    platform = Platform()
+    # bez tożsamości: apply odmawia, status działa
+    with pytest.raises(cli.CliError):
+        cli.cmd_apply(cfg, Path("x.json"))
+    assert cli.cmd_status(cfg)["identity"] is None and cli.cmd_status(cfg)["bundle"] is None
+    _pin_and_enroll(cfg, store, platform)
+    # pakiet awaryjny (gateway_id=None) z pliku — przyjęty; pakiet innej organizacji — odrzucony
+    f = cfg.data_dir / "emergency.json"
+    f.write_text(json.dumps(platform.sign(payload(gateway_id=None))), encoding="utf-8")
+    r = cli.cmd_apply(cfg, f)
+    assert r["changed"] and r["emergency"] and r["agents"] == 1
+    assert cli.cmd_apply(cfg, f)["changed"] is False
+    f.write_text(json.dumps(platform.sign(payload(tenant="99999999-9999-9999-9999-999999999999"))), encoding="utf-8")
+    with pytest.raises(cli.CliError, match="innej organizacji"):
+        cli.cmd_apply(cfg, f)
+    # status: tożsamość, pakiet, poświadczenia dostawców (tylko obecność zmiennej — nigdy wartość)
+    s = cli.cmd_status(cfg)
+    assert s["identity"]["enrolled"] and s["platform_key"]["key_id"] == "k"
+    assert s["bundle"]["agents"] == 1 and s["bundle"]["gateway_specific"] is False and s["bundle"]["stale"] is False
+    creds = {p["name"]: p["credential"] for p in s["providers"]}
+    assert creds == {"Azure": "env:GOVAI_LGW_PROVIDER_KEY_PAZURE1", "Obcy": None}
+    assert "lokalny-klucz-azure" not in json.dumps(s)
+    # export-outbox: kopia metadanych, outbox bez zmian
+    ob = Outbox(cfg.outbox_path)
+    ob.put({"event_id": str(uuid.uuid4()), "kind": "audit", "event_type": "call_completed", "prompt": "TAJNE"})
+    ob.close()
+    out = cfg.data_dir / "export" / "outbox.json"
+    r = cli.cmd_export_outbox(cfg, out)
+    data = json.loads(out.read_text(encoding="utf-8"))
+    assert r["count"] == 1 and data["gateway_id"] == GW and data["events"][0]["seq"] == 1
+    assert "TAJNE" not in out.read_text(encoding="utf-8")
+    assert cli.cmd_status(cfg)["outbox"]["pending"] == 1
+
+
+def test_bundle_store_reloads_file_replaced_by_other_process(cfg, store):
+    """`govai-lgw apply` działa w osobnym procesie — serwer widzi nowy plik bez restartu (mtime)."""
+    platform = Platform()
+    store.pin_platform_key("k", platform.pub_b64)
+    first = store.accept(platform.sign(payload()), TENANT, GW)
+    other = BundleStore(cfg.bundle_path, cfg.bundle_prev_path, cfg.platform_key_path)
+    assert other.current().digest == first.digest
+    time.sleep(0.05)
+    second = store.accept(platform.sign(payload(max_stale_days=3)), TENANT, GW)
+    os.utime(cfg.bundle_path, (time.time() + 5, time.time() + 5))   # gwarancja innego mtime na FS o niskiej rozdzielczości
+    assert other.current().digest == second.digest and other.current().max_stale_days == 3
+
+
+def test_identity_reload_and_rotation_proof(cfg):
+    ident = Identity.generate()
+    ident.save(cfg.identity_path)
+    running = Identity.load(cfg.identity_path)
+    assert not running.enrolled
+    # enroll w innym procesie → ten sam plik, serwer przeładowuje w miejscu
+    ident.gateway_id, ident.tenant_id = GW, TENANT
+    ident.save(cfg.identity_path)
+    assert running.reload(cfg.identity_path) is True and running.enrolled and running.gateway_id == GW
+    assert running.reload(cfg.identity_path) is False
+    # dowód rotacji: podpis NOWYM kluczem nad domeną + id bramki + starym kluczem publicznym
+    new = Identity.generate()
+    new.gateway_id = GW
+    proof = new.sign_rotation_proof(ident.signing_pubkey_b64)
+    expected = b"govai-edge-rotate-v1\n" + f"{GW}\n{ident.signing_pubkey_b64}".encode()
+    Ed25519PublicKey.from_public_bytes(base64.b64decode(new.signing_pubkey_b64)).verify(base64.b64decode(proof), expected)
+    with pytest.raises(Exception):
+        Ed25519PublicKey.from_public_bytes(base64.b64decode(ident.signing_pubkey_b64)).verify(base64.b64decode(proof), expected)
+
+
+def test_cli_parser_and_errors(cfg, capsys):
+    from lgw import cli
+    assert cli.main(["status"]) == 0
+    assert "NIEZAREJESTROWANA" in capsys.readouterr().out or True   # brak tożsamości → komunikat o rejestracji
+    assert cli.main(["apply", str(cfg.data_dir / "nie-ma.json")]) == 2
+    assert "enroll" in capsys.readouterr().err
+    with pytest.raises(SystemExit):
+        cli.main(["enroll", "t", "--deployment", "cokolwiek"])

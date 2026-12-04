@@ -70,6 +70,22 @@ class Connector:
         self.store.pin_platform_key(k["key_id"], k["public_key"])
         return data
 
+    async def rotate_identity(self, new_identity: Identity) -> None:
+        """Rotacja kluczy bramki (CLI `rotate-identity`): żądanie podpisane STARYM kluczem niesie nowe
+        klucze publiczne i dowód posiadania nowego klucza. Po sukcesie nowa tożsamość trafia na dysk,
+        stara do identity.prev.json (odzyskanie, gdyby zapis się nie powiódł)."""
+        new_identity.gateway_id, new_identity.tenant_id = self.identity.gateway_id, self.identity.tenant_id
+        new_identity.enrolled_at = self.identity.enrolled_at
+        r = await self._request("POST", "/rotate-key", {
+            "signing_pubkey": new_identity.signing_pubkey_b64,
+            "encryption_pubkey": new_identity.encryption_pubkey_b64,
+            "proof": new_identity.sign_rotation_proof(self.identity.signing_pubkey_b64)})
+        if r.status_code != 200:
+            raise RuntimeError(f"rotacja odrzucona: HTTP {r.status_code}")
+        self.identity.save(self.cfg.identity_path.with_name("identity.prev.json"))
+        new_identity.save(self.cfg.identity_path)
+        self.identity.reload(self.cfg.identity_path)
+
     # ── pętle ──────────────────────────────────────────────────────────────────
 
     async def fetch_bundle(self) -> bool:
@@ -163,8 +179,13 @@ class Connector:
                 backoff = interval
             except PermissionError as exc:
                 self.last_error = str(exc)
-                logger.error("[%s] %s", name, exc)
-                backoff = min(backoff * 2, 3600)
+                # Klucze mógł podmienić `govai-lgw rotate-identity` w osobnym procesie — przeładowanie z dysku.
+                if self.identity.reload(self.cfg.identity_path):
+                    logger.info("[%s] tożsamość przeładowana z dysku po odrzuceniu podpisu", name)
+                    backoff = interval
+                else:
+                    logger.error("[%s] %s", name, exc)
+                    backoff = min(backoff * 2, 3600)
             except Exception as exc:
                 self.last_error = f"{type(exc).__name__}: {exc}"
                 logger.warning("[%s] brak łączności z platformą: %s — ponowienie za %ds", name, self.last_error, backoff)

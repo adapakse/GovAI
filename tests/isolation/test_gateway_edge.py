@@ -161,6 +161,26 @@ def test_oversight_event_creates_case_without_content(api, org_a, lgw):
     admin_fetch("DELETE FROM oversight_queue WHERE id = $1", uuid.UUID(oid))
 
 
+def test_rotate_key_requires_old_signature_and_new_proof(api, lgw):
+    new_key = Ed25519PrivateKey.generate()
+    new_pub = base64.b64encode(new_key.public_key().public_bytes(
+        serialization.Encoding.Raw, serialization.PublicFormat.Raw)).decode()
+    proof = base64.b64encode(new_key.sign(b"govai-edge-rotate-v1\n" + f"{lgw.gateway_id}\n{lgw.pubkey_b64()}".encode())).decode()
+    # zły dowód (podpis innym kluczem niż zgłaszany) → 401, klucz bez zmian
+    other = Ed25519PrivateKey.generate()
+    bad_proof = base64.b64encode(other.sign(b"govai-edge-rotate-v1\n" + f"{lgw.gateway_id}\n{lgw.pubkey_b64()}".encode())).decode()
+    r = lgw.request("POST", "/edge/v1/rotate-key", {"signing_pubkey": new_pub, "encryption_pubkey": new_pub, "proof": bad_proof})
+    assert r.status_code == 401
+    assert lgw.request("GET", "/edge/v1/commands").status_code == 200
+    # poprawna rotacja: stary klucz przestaje działać, nowy działa
+    r = lgw.request("POST", "/edge/v1/rotate-key", {"signing_pubkey": new_pub, "encryption_pubkey": new_pub, "proof": proof})
+    assert r.status_code == 200, r.text
+    assert lgw.request("GET", "/edge/v1/commands").status_code == 401
+    lgw.key = new_key
+    assert lgw.request("GET", "/edge/v1/commands").status_code == 200
+    assert admin_fetch("SELECT signing_pubkey FROM gateways WHERE id = $1", uuid.UUID(lgw.gateway_id))[0]["signing_pubkey"] == new_pub
+
+
 def test_heartbeat_updates_state(api, lgw):
     r = lgw.request("POST", "/edge/v1/heartbeat", {"gateway_version": "0.1.0", "outbox_pending": 3, "bundle_digest": "f" * 64})
     assert r.status_code == 200, r.text

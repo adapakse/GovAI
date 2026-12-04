@@ -1,6 +1,7 @@
 """Złożenie trybu LGW: tożsamość, magazyn pakietu, outbox, adaptery, łącznik. Wywoływane z main.py."""
 from __future__ import annotations
 
+import asyncio
 import logging
 from typing import Optional
 
@@ -16,6 +17,7 @@ from lgw.settings import settings as cfg
 logger = logging.getLogger(__name__)
 
 _connector: Optional[Connector] = None
+_watch_task: Optional[asyncio.Task] = None
 
 
 def build() -> tuple[BundleConfigSource, OutboxEventSink, Connector, Identity]:
@@ -55,18 +57,36 @@ def build() -> tuple[BundleConfigSource, OutboxEventSink, Connector, Identity]:
 
 
 async def start() -> None:
-    global _connector
+    global _connector, _watch_task
     config, events, connector, identity = build()
     runtime.use(config, events)
     _connector = connector
     if identity.enrolled:
-        connector.start()
-        logger.info("Local Gateway %s (organizacja %s) — łącznik uruchomiony → %s",
-                    identity.gateway_id, identity.tenant_id, cfg.platform_url)
+        _start_connector(connector, identity)
     else:
         logger.warning("Local Gateway niezarejestrowana — łącznik nieaktywny; działa tylko pakiet awaryjny z dysku")
+        _watch_task = asyncio.create_task(_await_enrollment(connector, identity))
+
+
+def _start_connector(connector: Connector, identity: Identity) -> None:
+    connector.start()
+    logger.info("Local Gateway %s (organizacja %s) — łącznik uruchomiony → %s",
+                identity.gateway_id, identity.tenant_id, cfg.platform_url)
+
+
+async def _await_enrollment(connector: Connector, identity: Identity) -> None:
+    """`govai-lgw enroll` działa w osobnym procesie i zapisuje tożsamość na dysk — serwer podchwytuje
+    ją bez restartu."""
+    while True:
+        await asyncio.sleep(5)
+        identity.reload(cfg.identity_path)
+        if identity.enrolled:
+            _start_connector(connector, identity)
+            return
 
 
 async def stop() -> None:
+    if _watch_task:
+        _watch_task.cancel()
     if _connector:
         await _connector.stop()

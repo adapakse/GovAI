@@ -1,0 +1,118 @@
+# Local Gateway — instalacja i obsługa (`govai-lgw`)
+
+Instrukcja dla administratora po stronie klienta: od zera do pierwszego wywołania w ~15 minut.
+Architektura i decyzje: `local-gateway-design.md`; plan prac: `local-gateway-plan.md`.
+Gotowe paczki wdrożeniowe (compose z systemd, Helm) — etap E3.6; poniżej minimalny, ręczny wariant.
+
+## Co dostaje klient
+
+- Publiczny, podpisany obraz bramki (ten sam co bramka hostowana) uruchomiony z `GOVAI_MODE=lgw`.
+- Bramka **nie łączy się z bazą ani Redisem GovAI**. Potrzebuje: wolumenu danych (`/var/lib/govai`),
+  wychodzącego HTTPS do platformy (`app.govai.pl`) i do dostawców modeli klienta.
+- Do platformy trafiają wyłącznie metadane audytu (lista pól: `gateway/lgw/outbox.py`). Treść zapytań
+  i odpowiedzi nie opuszcza sieci klienta.
+
+## 1. Bramka w panelu (administrator organizacji, 2 min)
+
+Panel → **Bramki** → *Dodaj bramkę* (nazwa, środowisko). Panel pokazuje **jednorazowy token rejestracji**
+(ważny krótko, widoczny raz). Przekaż go administratorowi infrastruktury kanałem zaufanym.
+
+## 2. Uruchomienie kontenera (5 min)
+
+Minimalny `docker-compose.yml` na VM:
+
+```yaml
+services:
+  lgw:
+    image: ghcr.io/adapakse/govai-gateway:<wersja>
+    restart: always
+    environment:
+      GOVAI_MODE: lgw
+      GOVAI_LGW_PLATFORM_URL: https://app.govai.pl/api
+      # poświadczenia dostawców — WYŁĄCZNIE lokalnie (nigdy w platformie), nazwy: govai-lgw status
+      GOVAI_LGW_PROVIDER_KEY_AZURE: ${AZURE_OPENAI_KEY}
+      # albo tożsamość zarządzana Azure (E3.5): GOVAI_LGW_AZURE_MANAGED_IDENTITY: "1"
+    volumes:
+      - govai-lgw-data:/var/lib/govai
+      - ./allowed-providers.txt:/etc/govai/allowed-providers.txt:ro   # opcjonalnie, patrz §5
+    ports:
+      - "127.0.0.1:8001:8001"   # aplikacje klienta → bramka; wystaw dalej przez własny reverse proxy/TLS
+volumes:
+  govai-lgw-data:
+```
+
+```sh
+docker compose up -d
+docker compose logs lgw | tail -3      # „Local Gateway niezarejestrowana — … govai-lgw enroll <token>”
+```
+
+Kontener działa jako użytkownik `appuser` (uid 10001), nie root. Wolumen nazwany (jak wyżej) dostaje
+właściwe uprawnienia automatycznie; przy bind-mouncie katalogu z hosta: `chown 10001:10001 <katalog> && chmod 700 <katalog>`.
+
+## 3. Rejestracja (1 min)
+
+```sh
+docker compose exec lgw govai-lgw enroll <token> --deployment vm-compose
+```
+
+CLI generuje parę kluczy bramki (zostaje na wolumenie, uprawnienia 0600), rejestruje klucze publiczne
+w platformie, **przypina klucz publiczny platformy** (od tej chwili tylko nim weryfikuje pakiety) i pobiera
+pierwszy pakiet konfiguracji. Działający serwer podchwytuje rejestrację w kilka sekund — bez restartu.
+
+```sh
+docker compose exec lgw govai-lgw status
+```
+
+Oczekiwane: tożsamość zarejestrowana, klucz platformy przypięty, pakiet obecny, każdy dostawca
+z poświadczeniem (`env:GOVAI_LGW_PROVIDER_KEY_…` lub `managed-identity`). Dostawca **bez** poświadczenia
+jest pomijany przy wyborze modelu — `status` pokazuje oczekiwaną nazwę zmiennej.
+
+## 4. Pierwsze wywołanie (2 min)
+
+Klucz API agenta tworzy się w panelu jak dla bramki hostowanej; trafia do bramki w pakiecie (jako skrót).
+
+```sh
+curl -s http://127.0.0.1:8001/v1/chat/completions \
+  -H "Authorization: Bearer gai_…" -H "Content-Type: application/json" \
+  -d '{"messages":[{"role":"user","content":"Test"}],"max_tokens":20}'
+```
+
+Zdarzenie audytu pojawia się w panelu (Dziennik audytu, z oznaczeniem bramki) w ciągu kilkunastu sekund.
+`GET /health` bramki: `bundle`, `outbox`, `pii_scanner`, `policy_engine`.
+
+## 5. Zmienne i pliki
+
+| Zmienna (`GOVAI_LGW_…`) | Domyślnie | Znaczenie |
+|---|---|---|
+| `PLATFORM_URL` | `https://app.govai.pl/api` | adres platformy (tylko wychodzące) |
+| `DATA_DIR` | `/var/lib/govai` | tożsamość, pakiet (+ poprzedni), outbox, kwarantanna, sprawy nadzoru |
+| `PROVIDER_KEY_<ID>` / `PROVIDER_KEY_<TYP>` | — | klucz dostawcy z pakietu (`<ID>` = pierwsze 8 znaków id bez myślników, wielkimi — `govai-lgw status` podaje dokładną nazwę; `<TYP>` np. `AZURE`, `OPENAI`, `ANTHROPIC`) |
+| `AZURE_MANAGED_IDENTITY` | — | `1` = Azure OpenAI tożsamością zarządzaną (E3.5) |
+| `STALE_BEHAVIOUR` | `continue` | po przekroczeniu `max_stale_days` z pakietu: `continue` (dalej na ostatnim pakiecie) albo `reject` |
+| `ALLOWED_PROVIDERS_FILE` | `/etc/govai/allowed-providers.txt` | **przypięta lista** hostów dostawców (jeden na wiersz; dla dostawców bez `base_url` — typ, np. `anthropic`). Jeśli plik istnieje, dostawca spoza listy jest pomijany nawet gdy pakiet go zawiera — ochrona przed błędną konfiguracją w panelu |
+| `BUNDLE_POLL_SECONDS` / `EVENTS_FLUSH_SECONDS` / `HEARTBEAT_SECONDS` | 60 / 10 / 60 | interwały łącznika |
+| `OUTBOX_MAX_BYTES` | 2 GiB | alarm w logu i `health` powyżej 80 % |
+
+## 6. Polecenia `govai-lgw`
+
+| Polecenie | Działanie |
+|---|---|
+| `enroll <token> [--deployment vm-compose\|k8s-helm\|other] [--force]` | rejestracja; `--force` = nowa tożsamość (stara → `identity.prev.json`), wymaga nowej bramki/tokenu w panelu |
+| `status [--json]` | tożsamość, klucz platformy, pakiet (skrót, wiek, limit), liczby agentów/kluczy/polityk, poświadczenia dostawców (obecność), outbox, kwarantanna |
+| `apply <plik>` | **pakiet awaryjny** otrzymany od GovAI poza siecią (np. platforma niedostępna, a trzeba unieważnić klucz): plik podpisany kluczem platformy; pakiet innej organizacji/bramki lub ze złym podpisem jest odrzucany. Serwer widzi zmianę bez restartu |
+| `export-outbox <plik>` | kopia oczekujących zdarzeń (tylko metadane) — do diagnostyki / ręcznego przekazania; outbox bez zmian |
+| `rotate-identity` | nowa para kluczy; żądanie podpisane starym kluczem + dowód nowym; stary klucz przestaje działać natychmiast, serwer przeładowuje tożsamość sam |
+| `diagnostics [--out plik]` | zrzut do zgłoszenia: wersje, ustawienia (bez sekretów), `status`, miejsce na dysku, osiągalność platformy, `health` serwera. **Nie zawiera treści** |
+
+## 7. Praca bez łączności
+
+Utrata połączenia z platformą nie zatrzymuje ruchu: bramka działa na ostatnim pakiecie, zdarzenia
+gromadzą się w outboxie (SQLite, numerowane; platforma wykrywa luki) i są dosyłane po powrocie łączności.
+Po `max_stale_days` (domyślnie 7, ustawiane przez administratora w panelu) — zachowanie wg `STALE_BEHAVIOUR`.
+Odrzucone przez platformę partie (np. zdarzenia agenta usuniętego z rejestru) lądują w `DATA_DIR/quarantine/`
+zamiast blokować kolejkę — `status` je zlicza.
+
+## 8. Unieważnienie
+
+Panel → Bramki → *Unieważnij*: platforma odrzuca podpis bramki (401), bramka loguje błąd i działa na ostatnim
+pakiecie do `max_stale_days`. Żeby zatrzymać ruch natychmiast — zatrzymaj kontener albo usuń pakiet z wolumenu.

@@ -28,9 +28,9 @@ _SENSITIVITY_ORDER = {"public": 0, "internal": 1, "confidential": 2, "privileged
 
 
 def _env_token(value: str) -> str:
-    """Nazwa zmiennej środowiskowej z id/typu dostawcy: pierwsze 10 znaków, znaki spoza [A-Z0-9] → '_'.
-    Np. id 'p-azure-1…' → GOVAI_LGW_PROVIDER_KEY_P_AZURE_1; typ 'azure' → …_AZURE."""
-    return "".join(ch if ch.isalnum() else "_" for ch in value[:10].upper()).strip("_")
+    """Nazwa zmiennej środowiskowej z id/typu dostawcy: tylko [A-Z0-9], pierwsze 8 znaków.
+    Np. id '060f3b0f-…' → GOVAI_LGW_PROVIDER_KEY_060F3B0F; typ 'azure' → …_AZURE."""
+    return "".join(ch for ch in value.upper() if ch.isalnum())[:8]
 
 
 class BundleConfigSource:

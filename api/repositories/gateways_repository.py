@@ -148,6 +148,15 @@ async def gateway_auth_record(gateway_id: str):
         "SELECT id, tenant_id, status, signing_pubkey, log_level FROM gateways WHERE id = $1", gateway_id)
 
 
+async def rotate_gateway_keys(gateway_id: str, signing_pubkey: str, encryption_pubkey: str):
+    """Rotacja kluczy bramki (żądanie podpisane starym kluczem — routers/edge.py). Tylko bramka aktywna."""
+    pool = get_pool()
+    return await pool.fetchrow(
+        f"""UPDATE gateways SET signing_pubkey = $2, encryption_pubkey = $3, updated_at = NOW()
+            WHERE id = $1 AND status = 'active' RETURNING {_GATEWAY_COLUMNS}""",
+        gateway_id, signing_pubkey, encryption_pubkey)
+
+
 async def register_nonce(gateway_id: str, nonce: str) -> bool:
     """True = nonce nowy (zapisany); False = powtórzenie. Stare nonce sprzątane przy okazji."""
     pool = get_pool()

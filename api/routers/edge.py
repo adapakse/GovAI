@@ -10,6 +10,7 @@ w kontekście jej organizacji (RLS).
   POST /edge/v1/events                 partia zdarzeń audytu/nadzoru — tylko metadane (D1),
                                        idempotentna po event_id, numerowana sekwencyjnie
   POST /edge/v1/heartbeat              wersja, pakiet w użyciu, stan outboxu
+  POST /edge/v1/rotate-key             rotacja kluczy bramki (podpis starym + dowód nowym)
 """
 from __future__ import annotations
 
@@ -324,6 +325,32 @@ async def heartbeat(body: Heartbeat, gw: GatewayContext = Depends(signed_gateway
     return {"ok": True, "server_time": datetime.now(timezone.utc).isoformat(),
             "bundle_current": current is not None and body.bundle_digest == current,
             "log_level": gw.log_level}
+
+
+# ── Rotacja kluczy bramki (E3.2, `govai-lgw rotate-identity`) ──────────────────
+
+class RotateKeys(BaseModel):
+    signing_pubkey: str = Field(min_length=40, max_length=100)
+    encryption_pubkey: str = Field(min_length=40, max_length=100)
+    # podpis NOWYM kluczem nad rotation_proof_payload — żądanie samo jest podpisane STARYM
+    proof: str = Field(min_length=40, max_length=200)
+
+
+@router.post("/rotate-key")
+async def rotate_key(body: RotateKeys, gw: GatewayContext = Depends(signed_gateway)):
+    """Bramka podmienia swoje klucze publiczne: żądanie podpisane dotychczasowym kluczem (zależność
+    signed_gateway) + dowód posiadania nowego. Stary klucz przestaje działać natychmiast."""
+    async with platform_db():
+        old = await gateways_repo.gateway_auth_record(gw.gateway_id)
+    proof_payload = edge_auth.rotation_proof_payload(gw.gateway_id, old["signing_pubkey"])
+    if not edge_auth.verify_signature(body.signing_pubkey, proof_payload, body.proof):
+        _reject(f"zły dowód rotacji (bramka {gw.gateway_id})")
+    async with tenant_db(gw.tenant_id):
+        row = await gateways_repo.rotate_gateway_keys(gw.gateway_id, body.signing_pubkey, body.encryption_pubkey)
+    if not row:
+        _reject(f"rotacja: bramka {gw.gateway_id} nieaktywna")
+    logger.info("Bramka %s (%s): rotacja kluczy", row["name"], gw.gateway_id)
+    return {"ok": True, "rotated_at": row["updated_at"].isoformat()}
 
 
 def _jsonb(v):

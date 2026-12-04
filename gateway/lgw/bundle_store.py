@@ -83,6 +83,7 @@ class BundleStore:
     def __init__(self, path: Path, prev_path: Path, platform_key_path: Path):
         self.path, self.prev_path, self.platform_key_path = path, prev_path, platform_key_path
         self._current: Optional[LoadedBundle] = None
+        self._mtime: Optional[float] = None
 
     # ── klucz platformy ────────────────────────────────────────────────────────
 
@@ -105,10 +106,16 @@ class BundleStore:
     # ── pakiet ────────────────────────────────────────────────────────────────
 
     def current(self) -> Optional[LoadedBundle]:
-        if self._current is None and self.path.exists():
+        # Plik może podmienić inny proces (`govai-lgw apply` z pakietem awaryjnym) — odświeżenie po mtime.
+        try:
+            mtime = self.path.stat().st_mtime
+        except FileNotFoundError:
+            return self._current
+        if self._current is None or mtime != self._mtime:
             with open(self.path, encoding="utf-8") as f:
                 data = json.load(f)
             self._current = LoadedBundle(bundle=data["bundle"], received_at=data["received_at"])
+            self._mtime = mtime
         return self._current
 
     def accept(self, bundle: dict, expected_tenant_id: Optional[str], gateway_id: Optional[str]) -> LoadedBundle:
@@ -134,6 +141,7 @@ class BundleStore:
             os.replace(self.path, self.prev_path)
         os.replace(tmp, self.path)
         self._current = LoadedBundle(bundle=bundle, received_at=data["received_at"])
+        self._mtime = self.path.stat().st_mtime
         logger.info("Nowy pakiet konfiguracji %s… (agentów: %d, polityk: %d)",
                     bundle["digest"][:12], len(payload.get("agents", [])), len(payload.get("policies", [])))
         return self._current

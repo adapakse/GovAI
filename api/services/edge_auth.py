@@ -31,6 +31,7 @@ logger = logging.getLogger(__name__)
 MAX_SKEW_SECONDS = 300
 NONCE_MIN_LEN = 16
 DOMAIN = b"govai-edge-v1\n"
+ROTATION_DOMAIN = b"govai-edge-rotate-v1\n"
 
 H_GATEWAY, H_TS, H_NONCE, H_SIG = "X-GovAI-Gateway", "X-GovAI-Timestamp", "X-GovAI-Nonce", "X-GovAI-Signature"
 
@@ -64,6 +65,12 @@ def parse_headers(headers) -> Optional[SignedRequest]:
 
 def within_window(timestamp: int, now: Optional[float] = None) -> bool:
     return abs((now or time.time()) - timestamp) <= MAX_SKEW_SECONDS
+
+
+def rotation_proof_payload(gateway_id: str, old_signing_pubkey_b64: str) -> bytes:
+    """Dowód posiadania nowego klucza przy rotacji (podpis NOWYM kluczem) — ta sama funkcja w LGW
+    (gateway/lgw/identity.py sign_rotation_proof)."""
+    return ROTATION_DOMAIN + f"{gateway_id}\n{old_signing_pubkey_b64}".encode()
 
 
 def verify_signature(public_b64: str, payload: bytes, signature_b64: str) -> bool:

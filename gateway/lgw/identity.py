@@ -23,6 +23,7 @@ from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 from cryptography.hazmat.primitives.asymmetric.x25519 import X25519PrivateKey
 
 DOMAIN = b"govai-edge-v1\n"
+ROTATION_DOMAIN = b"govai-edge-rotate-v1\n"
 
 
 def _b64(raw: bytes) -> str:
@@ -93,6 +94,24 @@ class Identity:
             signing_key=Ed25519PrivateKey.from_private_bytes(base64.b64decode(data["signing_key"])),
             encryption_key=X25519PrivateKey.from_private_bytes(base64.b64decode(data["encryption_key"])),
         )
+
+    def reload(self, path: Path) -> bool:
+        """Podmienia stan w miejscu z pliku (po `govai-lgw enroll` / `rotate-identity` z osobnego procesu).
+        Zwraca True, gdy coś się zmieniło."""
+        fresh = Identity.load(path)
+        if not fresh:
+            return False
+        changed = (fresh.gateway_id, fresh.tenant_id, fresh.signing_pubkey_b64) != \
+                  (self.gateway_id, self.tenant_id, self.signing_pubkey_b64)
+        self.gateway_id, self.tenant_id, self.enrolled_at = fresh.gateway_id, fresh.tenant_id, fresh.enrolled_at
+        self.signing_key, self.encryption_key = fresh.signing_key, fresh.encryption_key
+        return changed
+
+    def sign_rotation_proof(self, old_signing_pubkey_b64: str) -> str:
+        """Dowód posiadania NOWEGO klucza przy rotacji: podpis nowym kluczem nad domeną + id bramki
+        + starym kluczem publicznym (platforma weryfikuje: api/routers/edge.py rotate-key)."""
+        payload = ROTATION_DOMAIN + f"{self.gateway_id}\n{old_signing_pubkey_b64}".encode()
+        return _b64(self.signing_key.sign(payload))
 
     @classmethod
     def generate(cls) -> "Identity":
