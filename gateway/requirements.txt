@@ -10,3 +10,5 @@ pydantic-settings==2.16.4
 python-dotenv==1.2.4
 python-jose[cryptography]==3.5.0
 cryptography>=43
+# Local Gateway: Azure OpenAI tożsamością zarządzaną / workload identity (lgw/adapters.py, import leniwy)
+azure-identity>=1.19

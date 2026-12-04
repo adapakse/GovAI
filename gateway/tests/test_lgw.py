@@ -522,3 +522,40 @@ async def _test_outbox_sink_writes_content_only_to_journal(cfg, monkeypatch):
     assert not (cfg.data_dir / "oversight").exists()
     assert (await sink.health())["journal"] == "ok"
     await sink.stop()
+
+
+# ── E3.5: dostęp do modeli — Azure OpenAI tożsamością Entra ID ─────────────────
+
+def test_azure_managed_identity_provider_and_litellm_kwargs(cfg, store, monkeypatch):
+    return asyncio.run(_test_azure_managed_identity(cfg, store, monkeypatch))
+
+
+async def _test_azure_managed_identity(cfg, store, monkeypatch):
+    import lgw.adapters as adapters
+    from proxy import _provider_call_kwargs
+    pf = Platform(); store.pin_platform_key("k", pf.pub_b64); store.accept(pf.sign(payload()), TENANT, GW)
+    src = BundleConfigSource(store, cfg, TENANT); await src.start()
+    monkeypatch.delenv("GOVAI_LGW_PROVIDER_KEY_PAZURE1")
+    assert await src.providers(TENANT, "internal") == []                      # bez klucza i bez tożsamości — pominięty
+    fake_token = lambda: "eyJ.token"
+    monkeypatch.setattr(adapters, "azure_token_provider", lambda: fake_token)
+    monkeypatch.setenv("GOVAI_LGW_AZURE_MANAGED_IDENTITY", "1")
+    provs = await src.providers(TENANT, "internal")
+    assert [p.id for p in provs] == ["p-azure-1"] and provs[0].own_api_key is None
+    assert provs[0].azure_ad_token_provider is fake_token
+    assert "token" not in repr(provs[0])                                       # repr=False
+    kw = _provider_call_kwargs(provs[0])
+    assert kw["azure_ad_token_provider"] is fake_token and kw["api_base"] == "https://firma.openai.azure.com"
+    assert kw["api_version"] == "2024-10-21" and "api_key" not in kw
+    # klucz lokalny ma pierwszeństwo przed tożsamością
+    monkeypatch.setenv("GOVAI_LGW_PROVIDER_KEY_PAZURE1", "k-lokalny")
+    provs = await src.providers(TENANT, "internal")
+    assert provs[0].own_api_key == "k-lokalny" and provs[0].azure_ad_token_provider is None
+    assert _provider_call_kwargs(provs[0])["api_key"] == "k-lokalny"
+
+
+def test_azure_token_provider_builds_default_credential(monkeypatch):
+    import lgw.adapters as adapters
+    monkeypatch.setattr(adapters, "_azure_token_provider", None)
+    tp = adapters.azure_token_provider()
+    assert callable(tp) and adapters.azure_token_provider() is tp            # jedna instancja na proces

@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import os
 from dataclasses import dataclass, field
-from typing import Any, Literal, Optional
+from typing import Any, Callable, Literal, Optional
 from uuid import UUID
 
 # Zmienne środowiskowe z kluczami platformy, do których może się odwołać provider
@@ -85,6 +85,9 @@ class ProviderRecord:
     own_api_key: Optional[str] = field(default=None, repr=False)
     # api-version Azure OpenAI (provider_type 'azure'); None = settings.azure_api_version.
     api_version: Optional[str] = None
+    # Azure OpenAI bez klucza (Local Gateway, E3.5): funkcja zwracająca token Entra ID
+    # (tożsamość zarządzana VM / workload identity AKS) — LiteLLM: azure_ad_token_provider.
+    azure_ad_token_provider: Optional[Callable[[], str]] = field(default=None, repr=False, compare=False)
 
     def resolve_api_key(self) -> Optional[str]:
         """Klucz do wywołania: własny klucz organizacji (także z base_url — należy

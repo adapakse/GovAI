@@ -87,7 +87,7 @@ Zdarzenie audytu pojawia się w panelu (Dziennik audytu, z oznaczeniem bramki) w
 | `PLATFORM_URL` | `https://app.govai.pl/api` | adres platformy (tylko wychodzące) |
 | `DATA_DIR` | `/var/lib/govai` | tożsamość, pakiet (+ poprzedni), outbox, kwarantanna, sprawy nadzoru |
 | `PROVIDER_KEY_<ID>` / `PROVIDER_KEY_<TYP>` | — | klucz dostawcy z pakietu (`<ID>` = pierwsze 8 znaków id bez myślników, wielkimi — `govai-lgw status` podaje dokładną nazwę; `<TYP>` np. `AZURE`, `OPENAI`, `ANTHROPIC`) |
-| `AZURE_MANAGED_IDENTITY` | — | `1` = Azure OpenAI tożsamością zarządzaną (E3.5) |
+| `AZURE_MANAGED_IDENTITY` | — | `1` = dostawcy Azure OpenAI **bez klucza**, tokenem Entra ID (`DefaultAzureCredential`: tożsamość zarządzana VM, workload identity AKS, zmienne `AZURE_CLIENT_ID`/`AZURE_TENANT_ID`/`AZURE_FEDERATED_TOKEN_FILE`). Tożsamość potrzebuje roli **Cognitive Services OpenAI User** na zasobie Azure OpenAI; dostawca w panelu musi mieć endpoint (`base_url`). Podany klucz `PROVIDER_KEY_…` ma pierwszeństwo |
 | `STALE_BEHAVIOUR` | `continue` | po przekroczeniu `max_stale_days` z pakietu: `continue` (dalej na ostatnim pakiecie) albo `reject` |
 | `ALLOWED_PROVIDERS_FILE` | `/etc/govai/allowed-providers.txt` | **przypięta lista** hostów dostawców (jeden na wiersz, `#` komentarz; dla dostawców bez `base_url` — typ, np. `anthropic`). Jeśli plik istnieje, dostawca spoza listy jest pomijany nawet gdy pakiet go zawiera — ochrona przed błędną konfiguracją w panelu. Brak pliku = bez ograniczeń; **pusty plik = żaden dostawca**. Zmiany pliku są podchwytywane bez restartu |
 | `BUNDLE_POLL_SECONDS` / `EVENTS_FLUSH_SECONDS` / `HEARTBEAT_SECONDS` | 60 / 10 / 60 | interwały łącznika |

@@ -33,6 +33,27 @@ def _env_token(value: str) -> str:
     return "".join(ch for ch in value.upper() if ch.isalnum())[:8]
 
 
+AZURE_COGNITIVE_SCOPE = "https://cognitiveservices.azure.com/.default"
+_azure_token_provider = None
+
+
+def azure_identity_enabled() -> bool:
+    """GOVAI_LGW_AZURE_MANAGED_IDENTITY=1 — Azure OpenAI bez klucza: tożsamość zarządzana VM, workload identity
+    AKS albo inne źródło DefaultAzureCredential (E3.5). Klucz dostawcy, jeśli podany, ma pierwszeństwo."""
+    return os.environ.get("GOVAI_LGW_AZURE_MANAGED_IDENTITY", "").lower() in ("1", "true", "yes")
+
+
+def azure_token_provider():
+    """Funkcja zwracająca token Entra ID dla Azure OpenAI (LiteLLM: azure_ad_token_provider); jedna na proces,
+    azure-identity odświeża token sam. Import leniwy — bramka hostowana nie potrzebuje azure-identity."""
+    global _azure_token_provider
+    if _azure_token_provider is None:
+        from azure.identity import DefaultAzureCredential, get_bearer_token_provider
+        _azure_token_provider = get_bearer_token_provider(DefaultAzureCredential(), AZURE_COGNITIVE_SCOPE)
+        logger.info("Azure OpenAI: uwierzytelnianie tożsamością Entra ID (DefaultAzureCredential)")
+    return _azure_token_provider
+
+
 class BundleConfigSource:
     """Stan organizacji z podpisanego pakietu. Jedna organizacja na bramkę: tenant_id z pakietu."""
 
@@ -173,14 +194,20 @@ class BundleConfigSource:
                 continue
             key = (os.environ.get(f"GOVAI_LGW_PROVIDER_KEY_{_env_token(p['id'])}")
                    or os.environ.get(f"GOVAI_LGW_PROVIDER_KEY_{_env_token(p['provider_type'])}"))
-            managed = p["provider_type"] == "azure" and os.environ.get("GOVAI_LGW_AZURE_MANAGED_IDENTITY") == "1"
-            if not key and not managed:
+            token_provider = None
+            if not key and p["provider_type"] == "azure" and azure_identity_enabled():
+                if not p.get("base_url"):
+                    logger.warning("Dostawca %s: tożsamość Azure wymaga endpointu (base_url) w konfiguracji — pominięty", p["name"])
+                    continue
+                token_provider = azure_token_provider()
+            if not key and token_provider is None:
                 logger.warning("Dostawca %s bez lokalnego poświadczenia — pominięty", p["name"])
                 continue
             out.append(ProviderRecord(
                 id=p["id"], name=p["name"], provider_type=p["provider_type"], model_ids=list(p["model_ids"]),
                 max_data_sensitivity=p["max_data_sensitivity"], priority=p["priority"], base_url=p.get("base_url"),
                 api_key_env=None, tenant_id=b.tenant_id, own_api_key=key, api_version=p.get("api_version"),
+                azure_ad_token_provider=token_provider,
             ))
         return sorted(out, key=lambda r: r.priority)
 

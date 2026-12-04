@@ -26,7 +26,7 @@ from typing import Any, Optional
 
 import httpx
 
-from lgw.adapters import _env_token
+from lgw.adapters import _env_token, azure_identity_enabled
 from lgw.bundle_store import BundleRejected, BundleStore
 from lgw.connector import GATEWAY_VERSION, Connector
 from lgw.identity import Identity
@@ -122,7 +122,7 @@ def cmd_status(cfg: LgwSettings) -> dict:
         }
         for prov in p.get("providers", []):
             by_id, by_type = f"GOVAI_LGW_PROVIDER_KEY_{_env_token(prov['id'])}", f"GOVAI_LGW_PROVIDER_KEY_{_env_token(prov['provider_type'])}"
-            managed = prov["provider_type"] == "azure" and os.environ.get("GOVAI_LGW_AZURE_MANAGED_IDENTITY") == "1"
+            managed = prov["provider_type"] == "azure" and azure_identity_enabled() and bool(prov.get("base_url"))
             out["providers"].append({
                 "name": prov["name"], "type": prov["provider_type"], "models": len(prov.get("model_ids", [])),
                 "credential": ("env:" + by_id if os.environ.get(by_id) else "env:" + by_type if os.environ.get(by_type)

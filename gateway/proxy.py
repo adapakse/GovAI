@@ -233,6 +233,12 @@ def _provider_call_kwargs(provider: ProviderRecord) -> dict[str, Any]:
     if provider.base_url:
         kwargs["api_base"] = provider.base_url
 
+    if provider.provider_type == "azure" and provider.azure_ad_token_provider is not None:
+        # Azure OpenAI tożsamością Entra ID (Local Gateway): token zamiast klucza — klucz nie istnieje.
+        kwargs["azure_ad_token_provider"] = provider.azure_ad_token_provider
+        kwargs["api_version"] = provider.api_version or settings.azure_api_version
+        return kwargs
+
     api_key = provider.resolve_api_key()
     if api_key:
         kwargs["api_key"] = api_key
