@@ -1,0 +1,82 @@
+{
+  "actions": {
+    "newToken": "Novi token",
+    "revoke": "Opozovi"
+  },
+  "adminOnly": "Pristupnicima upravlja partner ili IT administrator.",
+  "bundle": {
+    "contents": "Sadržaj: {agents} agenata, {policies} politika, {keys} API ključeva (samo sažeci), {providers} pružatelja (bez tajni).",
+    "days": "{count} dana",
+    "digest": "Sažetak (verzija)",
+    "download": "Preuzmi paket (.govai)",
+    "hint": "Isti potpisani paket koji pristupnici preuzimaju s platforme. Datoteka .govai je paket za hitne slučajeve za pristupnike bez veze: govai-lgw apply PLIK.govai.",
+    "issuedAt": "Generiran",
+    "keyId": "Ključ potpisa",
+    "maxStale": "Rad bez veze",
+    "preview": "Konfiguracijski paket",
+    "title": "Konfiguracijski paket organizacije"
+  },
+  "columns": {
+    "actions": "Radnje",
+    "deployment": "Implementacija",
+    "lastSeen": "Zadnji kontakt",
+    "name": "Pristupnik",
+    "outbox": "Outbox",
+    "status": "Stanje",
+    "version": "Verzija"
+  },
+  "commands": {
+    "hint": "Stalni skup naredbi poznatog ponašanja koje pristupnik preuzima izlaznim kanalom. Udaljene skripte nisu podržane.",
+    "history": "Povijest naredbi",
+    "names": {
+      "diagnostics": "Dijagnostika",
+      "flush": "Pošalji outbox",
+      "reload": "Ponovno učitaj konfiguraciju",
+      "restart": "Ponovno pokretanje",
+      "set_log_level": "Postavi razinu zapisivanja"
+    },
+    "none": "Nema naredbi.",
+    "status": {
+      "acked": "izvršena",
+      "delivered": "isporučena",
+      "expired": "istekla",
+      "failed": "greška",
+      "pending": "čeka"
+    },
+    "title": "Naredbe"
+  },
+  "create": {
+    "environment": "Okolina (npr. prod, test)",
+    "hint": "Registracijski token vrijedi 24 h i prikazuje se samo jednom. Na klijentovom VM-u ili klasteru: govai-lgw enroll TOKEN.",
+    "name": "Naziv (npr. prod-aks)",
+    "submit": "Stvori i prikaži token",
+    "title": "Novi pristupnik"
+  },
+  "details": {
+    "bundleVersion": "Paket u upotrebi",
+    "enrolledAt": "Registriran",
+    "gaps": "Praznine u slijedu",
+    "lastSeq": "Zadnji slijed događaja",
+    "title": "Pristupnik {name}"
+  },
+  "empty": "Nema pristupnika. Stvorite prvi da biste dobili registracijski token.",
+  "gaps": "praznine u slijedu događaja: {count}",
+  "loading": "Učitavanje…",
+  "revoke": {
+    "message": "Platforma više neće prihvaćati pristupnik „{name}”: neće preuzeti konfiguracijski paket ni slati događaje. Radnja se ne može poništiti — za ponovnu implementaciju stvorite novi pristupnik.",
+    "title": "Opozvati pristupnik?"
+  },
+  "stale": "bez kontakta > {minutes} min",
+  "status": {
+    "active": "aktivan",
+    "pending": "čeka registraciju",
+    "revoked": "opozvan"
+  },
+  "subtitle": "Pristupnici u infrastrukturi organizacije: registracija, stanje, naredbe i konfiguracijski paket.",
+  "title": "Lokalni pristupnici",
+  "token": {
+    "description": "Jednokratan, vrijedi do {expires}. Predajte ga administratoru infrastrukture sigurnim kanalom; pristupnik se njime registrira jednom, nakon čega token prestaje vrijediti.",
+    "label": "Token",
+    "title": "Registracijski token — {name}"
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "actions": {
+    "newToken": "Nowy token",
+    "revoke": "Unieważnij"
+  },
+  "adminOnly": "Bramkami zarządza partner lub administrator IT.",
+  "bundle": {
+    "contents": "Zawartość: {agents} agentów, {policies} polityk, {keys} kluczy API (tylko skróty), {providers} dostawców (bez sekretów).",
+    "days": "{count} dni",
+    "digest": "Skrót (wersja)",
+    "download": "Pobierz pakiet (.govai)",
+    "hint": "Ten sam podpisany pakiet, który bramki pobierają z platformy. Plik .govai służy jako pakiet awaryjny dla bramek bez łączności: govai-lgw apply PLIK.govai.",
+    "issuedAt": "Wygenerowany",
+    "keyId": "Klucz podpisu",
+    "maxStale": "Praca bez łączności",
+    "preview": "Pakiet konfiguracji",
+    "title": "Pakiet konfiguracji organizacji"
+  },
+  "columns": {
+    "actions": "Akcje",
+    "deployment": "Wdrożenie",
+    "lastSeen": "Ostatni kontakt",
+    "name": "Bramka",
+    "outbox": "Outbox",
+    "status": "Stan",
+    "version": "Wersja"
+  },
+  "commands": {
+    "hint": "Stały zestaw poleceń o znanym działaniu, pobieranych przez bramkę kanałem wychodzącym. Zdalne skrypty nie są obsługiwane.",
+    "history": "Historia poleceń",
+    "names": {
+      "diagnostics": "Diagnostyka",
+      "flush": "Wyślij outbox",
+      "reload": "Przeładuj konfigurację",
+      "restart": "Restart",
+      "set_log_level": "Ustaw poziom logów"
+    },
+    "none": "Brak poleceń.",
+    "status": {
+      "acked": "wykonane",
+      "delivered": "dostarczone",
+      "expired": "wygasło",
+      "failed": "błąd",
+      "pending": "oczekuje"
+    },
+    "title": "Polecenia"
+  },
+  "create": {
+    "environment": "Środowisko (np. prod, test)",
+    "hint": "Token rejestracyjny jest ważny 24 h i widoczny tylko raz. Na VM lub w klastrze klienta: govai-lgw enroll TOKEN.",
+    "name": "Nazwa (np. prod-aks)",
+    "submit": "Utwórz i pokaż token",
+    "title": "Nowa bramka"
+  },
+  "details": {
+    "bundleVersion": "Pakiet w użyciu",
+    "enrolledAt": "Zarejestrowana",
+    "gaps": "Luki w sekwencji",
+    "lastSeq": "Ostatnia sekwencja zdarzeń",
+    "title": "Bramka {name}"
+  },
+  "empty": "Brak bramek. Utwórz pierwszą, żeby otrzymać token rejestracyjny.",
+  "gaps": "luki w sekwencji zdarzeń: {count}",
+  "loading": "Wczytywanie…",
+  "revoke": {
+    "message": "Bramka „{name}” przestanie być akceptowana przez platformę: nie pobierze pakietu konfiguracji ani nie wyśle zdarzeń. Operacji nie można cofnąć — do ponownego wdrożenia utwórz nową bramkę.",
+    "title": "Unieważnić bramkę?"
+  },
+  "stale": "brak kontaktu > {minutes} min",
+  "status": {
+    "active": "aktywna",
+    "pending": "czeka na rejestrację",
+    "revoked": "unieważniona"
+  },
+  "subtitle": "Bramki uruchomione w infrastrukturze organizacji: rejestracja, stan, polecenia i pakiet konfiguracji.",
+  "title": "Bramki Local Gateway",
+  "token": {
+    "description": "Jednorazowy, ważny do {expires}. Przekaż administratorowi infrastruktury bezpiecznym kanałem; bramka rejestruje się nim raz, potem token przestaje działać.",
+    "label": "Token",
+    "title": "Token rejestracyjny — {name}"
+  }
+}

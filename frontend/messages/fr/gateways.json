@@ -1,0 +1,82 @@
+{
+  "actions": {
+    "newToken": "Nouveau jeton",
+    "revoke": "Révoquer"
+  },
+  "adminOnly": "Les passerelles sont gérées par un partenaire ou un administrateur informatique.",
+  "bundle": {
+    "contents": "Contenu : {agents} agents, {policies} politiques, {keys} clés API (empreintes uniquement), {providers} fournisseurs (sans secrets).",
+    "days": "{count} jours",
+    "digest": "Empreinte (version)",
+    "download": "Télécharger le paquet (.govai)",
+    "hint": "Le même paquet signé que les passerelles récupèrent depuis la plateforme. Le fichier .govai est le paquet de secours pour les passerelles sans connectivité : govai-lgw apply PLIK.govai.",
+    "issuedAt": "Généré",
+    "keyId": "Clé de signature",
+    "maxStale": "Fonctionnement hors ligne",
+    "preview": "Paquet de configuration",
+    "title": "Paquet de configuration de l’organisation"
+  },
+  "columns": {
+    "actions": "Actions",
+    "deployment": "Déploiement",
+    "lastSeen": "Dernier contact",
+    "name": "Passerelle",
+    "outbox": "Outbox",
+    "status": "État",
+    "version": "Version"
+  },
+  "commands": {
+    "hint": "Ensemble fixe de commandes au comportement connu, récupérées par la passerelle via son canal sortant. Les scripts distants ne sont pas pris en charge.",
+    "history": "Historique des commandes",
+    "names": {
+      "diagnostics": "Diagnostic",
+      "flush": "Envoyer l’outbox",
+      "reload": "Recharger la configuration",
+      "restart": "Redémarrer",
+      "set_log_level": "Définir le niveau de journal"
+    },
+    "none": "Aucune commande.",
+    "status": {
+      "acked": "exécutée",
+      "delivered": "livrée",
+      "expired": "expirée",
+      "failed": "échec",
+      "pending": "en attente"
+    },
+    "title": "Commandes"
+  },
+  "create": {
+    "environment": "Environnement (ex. prod, test)",
+    "hint": "Le jeton d’enregistrement est valable 24 h et affiché une seule fois. Sur la VM ou le cluster du client : govai-lgw enroll TOKEN.",
+    "name": "Nom (ex. prod-aks)",
+    "submit": "Créer et afficher le jeton",
+    "title": "Nouvelle passerelle"
+  },
+  "details": {
+    "bundleVersion": "Paquet utilisé",
+    "enrolledAt": "Enregistrée",
+    "gaps": "Lacunes de séquence",
+    "lastSeq": "Dernière séquence d’événements",
+    "title": "Passerelle {name}"
+  },
+  "empty": "Aucune passerelle. Créez la première pour recevoir un jeton d’enregistrement.",
+  "gaps": "lacunes dans la séquence d’événements : {count}",
+  "loading": "Chargement…",
+  "revoke": {
+    "message": "La passerelle « {name} » ne sera plus acceptée par la plateforme : elle ne récupérera plus le paquet de configuration et n’enverra plus d’événements. Action irréversible — pour redéployer, créez une nouvelle passerelle.",
+    "title": "Révoquer la passerelle ?"
+  },
+  "stale": "aucun contact > {minutes} min",
+  "status": {
+    "active": "active",
+    "pending": "en attente d’enregistrement",
+    "revoked": "révoquée"
+  },
+  "subtitle": "Passerelles exécutées dans l’infrastructure de l’organisation : enregistrement, état, commandes et paquet de configuration.",
+  "title": "Local Gateways",
+  "token": {
+    "description": "À usage unique, valable jusqu’au {expires}. Remettez-le à l’administrateur de l’infrastructure par un canal sécurisé ; la passerelle s’enregistre une fois, puis il devient inutilisable.",
+    "label": "Jeton",
+    "title": "Jeton d’enregistrement — {name}"
+  }
+}

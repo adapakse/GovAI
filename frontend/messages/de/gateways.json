@@ -1,0 +1,82 @@
+{
+  "actions": {
+    "newToken": "Neues Token",
+    "revoke": "Widerrufen"
+  },
+  "adminOnly": "Gateways verwaltet ein Partner oder IT-Administrator.",
+  "bundle": {
+    "contents": "Inhalt: {agents} Agenten, {policies} Richtlinien, {keys} API-Schlüssel (nur Hashes), {providers} Anbieter (ohne Geheimnisse).",
+    "days": "{count} Tage",
+    "digest": "Prüfsumme (Version)",
+    "download": "Paket herunterladen (.govai)",
+    "hint": "Dasselbe signierte Paket, das Gateways von der Plattform abrufen. Die .govai-Datei ist das Notfallpaket für Gateways ohne Verbindung: govai-lgw apply PLIK.govai.",
+    "issuedAt": "Erstellt",
+    "keyId": "Signaturschlüssel",
+    "maxStale": "Betrieb ohne Verbindung",
+    "preview": "Konfigurationspaket",
+    "title": "Konfigurationspaket der Organisation"
+  },
+  "columns": {
+    "actions": "Aktionen",
+    "deployment": "Bereitstellung",
+    "lastSeen": "Letzter Kontakt",
+    "name": "Gateway",
+    "outbox": "Outbox",
+    "status": "Status",
+    "version": "Version"
+  },
+  "commands": {
+    "hint": "Fester Satz von Befehlen mit bekanntem Verhalten, vom Gateway über den ausgehenden Kanal abgeholt. Remote-Skripte werden nicht unterstützt.",
+    "history": "Befehlsverlauf",
+    "names": {
+      "diagnostics": "Diagnose",
+      "flush": "Outbox senden",
+      "reload": "Konfiguration neu laden",
+      "restart": "Neustart",
+      "set_log_level": "Protokollstufe setzen"
+    },
+    "none": "Keine Befehle.",
+    "status": {
+      "acked": "ausgeführt",
+      "delivered": "zugestellt",
+      "expired": "abgelaufen",
+      "failed": "fehlgeschlagen",
+      "pending": "ausstehend"
+    },
+    "title": "Befehle"
+  },
+  "create": {
+    "environment": "Umgebung (z. B. prod, test)",
+    "hint": "Das Registrierungstoken gilt 24 h und wird nur einmal angezeigt. Auf der VM oder im Cluster des Kunden: govai-lgw enroll TOKEN.",
+    "name": "Name (z. B. prod-aks)",
+    "submit": "Anlegen und Token anzeigen",
+    "title": "Neues Gateway"
+  },
+  "details": {
+    "bundleVersion": "Verwendetes Paket",
+    "enrolledAt": "Registriert",
+    "gaps": "Sequenzlücken",
+    "lastSeq": "Letzte Ereignissequenz",
+    "title": "Gateway {name}"
+  },
+  "empty": "Noch keine Gateways. Legen Sie das erste an, um ein Registrierungstoken zu erhalten.",
+  "gaps": "Lücken in der Ereignissequenz: {count}",
+  "loading": "Wird geladen…",
+  "revoke": {
+    "message": "Gateway „{name}“ wird von der Plattform nicht mehr akzeptiert: kein Konfigurationspaket, keine Ereignisse. Nicht rückgängig zu machen — für eine erneute Bereitstellung ein neues Gateway anlegen.",
+    "title": "Gateway widerrufen?"
+  },
+  "stale": "kein Kontakt > {minutes} Min.",
+  "status": {
+    "active": "aktiv",
+    "pending": "wartet auf Registrierung",
+    "revoked": "widerrufen"
+  },
+  "subtitle": "Gateways in der Infrastruktur Ihrer Organisation: Registrierung, Status, Befehle und Konfigurationspaket.",
+  "title": "Local Gateways",
+  "token": {
+    "description": "Einmalig, gültig bis {expires}. Über einen sicheren Kanal an den Infrastruktur-Administrator übergeben; das Gateway registriert sich damit einmal, danach ist es ungültig.",
+    "label": "Token",
+    "title": "Registrierungstoken — {name}"
+  }
+}
