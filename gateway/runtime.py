@@ -104,25 +104,16 @@ class DbConfigSource:
 
 
 class DbEventSink:
-    """Audyt i nadzór w bazie platformy + zdarzenia live feed w Redis. Pętla wygaszania spraw
-    nadzoru (TTL) działa tu do czasu przeniesienia jej do API (etap E2.4)."""
-
-    def __init__(self) -> None:
-        self._ttl_task: Optional[asyncio.Task] = None
+    """Audyt i nadzór w bazie platformy + zdarzenia live feed w Redis. Eskalację przeterminowanych
+    spraw nadzoru (TTL) robi API (api/services/oversight_ttl.py, E2.4) — jedna instancja, także dla
+    spraw z Local Gateway; bramka już jej nie uruchamia."""
 
     async def start(self) -> None:
-        from oversight import init_redis, ttl_monitor_loop
+        from oversight import init_redis
         await init_redis()
-        self._ttl_task = asyncio.create_task(ttl_monitor_loop())
 
     async def stop(self) -> None:
         from oversight import close_redis
-        if self._ttl_task:
-            self._ttl_task.cancel()
-            try:
-                await self._ttl_task
-            except asyncio.CancelledError:
-                pass
         await close_redis()
 
     def audit(self, entry: AuditEntry) -> None:
