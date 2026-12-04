@@ -2,12 +2,19 @@
   "errors": {
     "already_enrolled": "Il gateway è già registrato — nessun nuovo token necessario. Per registrarlo di nuovo, revocalo e creane uno nuovo.",
     "already_revoked": "Il gateway è già revocato.",
+    "command_not_found": "Comando non trovato o già confermato.",
+    "edge_unauthorized": "Richiesta del gateway rifiutata (firma, orario, ripetizione o gateway inattivo).",
     "enrollment_rejected": "Registrazione rifiutata: token non valido, scaduto o già usato.",
+    "invalid_command": "Comando non valido. Ammessi: {allowed}",
     "invalid_deployment_kind": "Tipo di distribuzione non valido. Ammessi: {allowed}",
+    "invalid_log_level": "Livello di log non valido. Ammessi: {allowed}",
     "invalid_name": "Nome: 2–63 caratteri, lettere minuscole, cifre e trattini, che inizia con lettera o cifra.",
     "invalid_pubkey": "Chiave pubblica non valida ({field}) — attesi 32 byte in base64.",
     "name_taken": "Un gateway denominato “{name}” esiste già in questa organizzazione.",
+    "not_active": "Il gateway non è attivo.",
     "not_found": "Gateway non trovato.",
-    "signing_unavailable": "La firma dei pacchetti di configurazione non è disponibile — la piattaforma non ha una chiave di firma."
-  }
+    "signing_unavailable": "La firma dei pacchetti di configurazione non è disponibile — la piattaforma non ha una chiave di firma.",
+    "unknown_agents": "Lotto rifiutato: {count} eventi riguardano agenti sconosciuti in questa organizzazione."
+  },
+  "oversight_remote_summary": "Caso dal gateway locale {gateway} — contenuto della richiesta disponibile nella rete dell’organizzazione."
 }
