@@ -132,3 +132,30 @@ jobs:
           severity: HIGH,CRITICAL
           format: table
           exit-code: '0'
+
+  # Paczki wdrożeniowe Local Gateway (plan local-gateway, E3.6): wykres Helm i compose muszą się walidować.
+  lgw-packages:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      # helm i docker compose są preinstalowane na ubuntu-latest — bez akcji firm trzecich
+      - name: helm lint + template (wartości domyślne i przykładowe)
+        run: |
+          set -e
+          helm version --short
+          cd deploy/lgw/helm
+          helm lint --strict govai-lgw
+          helm lint --strict govai-lgw -f govai-lgw/ci/sample-values.yaml
+          helm template lgw govai-lgw -n govai > /tmp/default.yaml
+          helm template lgw govai-lgw -n govai -f govai-lgw/ci/sample-values.yaml > /tmp/sample.yaml
+          grep -q "readOnlyRootFilesystem: true" /tmp/default.yaml
+          grep -q "kind: NetworkPolicy" /tmp/default.yaml
+          grep -q "kind: PodDisruptionBudget" /tmp/sample.yaml
+          grep -q "govai-gateway@sha256:" /tmp/sample.yaml
+      - name: docker compose config + składnia skryptów
+        run: |
+          set -e
+          cd deploy/lgw/compose
+          touch allowed-providers.txt
+          docker compose --env-file .env.example -f docker-compose.yml config -q
+          bash -n install.sh && bash -n backup.sh

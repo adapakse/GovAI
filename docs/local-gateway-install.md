@@ -19,7 +19,10 @@ Panel → **Bramki** → *Dodaj bramkę* (nazwa, środowisko). Panel pokazuje **
 
 ## 2. Uruchomienie kontenera (5 min)
 
-Minimalny `docker-compose.yml` na VM:
+Gotowe paczki (E3.6): `deploy/lgw/compose/` (VM: `install.sh` → `/opt/govai-lgw`, systemd, kopia zapasowa,
+osobny dysk na stan) i `deploy/lgw/helm/govai-lgw/` (Kubernetes: StatefulSet, NetworkPolicy „zabroń domyślnie”,
+Pod Security *restricted*, workload identity) — opis w `deploy/lgw/README.md`. Wydanie = tag `lgw-vX.Y.Z` → obraz
+w GHCR podpisany cosign + wykres i paczka compose w wydaniu GitHub. Poniżej minimalny, ręczny wariant:
 
 ```yaml
 services:

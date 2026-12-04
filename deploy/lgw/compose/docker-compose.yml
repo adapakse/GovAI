@@ -1,0 +1,50 @@
+# GovAI Local Gateway — VM z Dockerem (docs/local-gateway-install.md, deploy/lgw/README.md)
+# Konfiguracja w .env (wzór: .env.example). Obraz po wersji lub skrócie (GOVAI_LGW_IMAGE).
+services:
+  lgw:
+    image: ${GOVAI_LGW_IMAGE:-ghcr.io/adapakse/govai-gateway:lgw-0.1.0}
+    container_name: govai-lgw
+    restart: always
+    env_file:
+      - path: .env
+        required: false     # walidacja `docker compose config` bez .env; w działaniu .env jest wymagany (install.sh)
+    environment:
+      GOVAI_MODE: lgw
+      GOVAI_LGW_DATA_DIR: /var/lib/govai
+      TMPDIR: /tmp
+    # Zahartowanie: nie-root (appuser 10001), system plików tylko do odczytu poza wolumenem stanu i /tmp,
+    # bez capabilities, bez eskalacji uprawnień.
+    user: "10001:10001"
+    read_only: true
+    tmpfs:
+      - /tmp:rw,size=256m,uid=10001,gid=10001
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    volumes:
+      - govai-lgw-data:/var/lib/govai
+      # Przypięta lista hostów dostawców AI (opcjonalnie; patrz allowed-providers.txt.example)
+      - ${GOVAI_LGW_ALLOWED_PROVIDERS:-./allowed-providers.txt}:/etc/govai/allowed-providers.txt:ro
+    ports:
+      # Tylko lokalnie — aplikacje klienta dochodzą przez własny reverse proxy / TLS albo z tej samej VM.
+      - "${GOVAI_LGW_BIND:-127.0.0.1}:${GOVAI_LGW_PORT:-8001}:8001"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8001/health', timeout=5).status == 200 else 1)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    logging:
+      driver: json-file
+      options:
+        max-size: "50m"
+        max-file: "5"
+    deploy:
+      resources:
+        limits:
+          memory: 2g
+
+volumes:
+  govai-lgw-data:
+    # Zalecane: osobny dysk/partycja pod stan (tożsamość, pakiet, outbox, dziennik treści) — patrz install.sh
+    # (opcja GOVAI_LGW_DATA_DEVICE) i backup.sh.

@@ -1,0 +1,15 @@
+{{- if .Values.lgw.allowedProviders }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "govai-lgw.fullname" . }}-allowed-providers
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "govai-lgw.labels" . | nindent 4 }}
+data:
+  # Przypięta lista hostów dostawców AI — dostawca z pakietu spoza listy jest pomijany.
+  allowed-providers.txt: |
+    {{- range .Values.lgw.allowedProviders }}
+    {{ . }}
+    {{- end }}
+{{- end }}

@@ -119,8 +119,14 @@ class BundleConfigSource:
             return None
         if mtime == self._allowed_mtime and self._allowed_hosts is not None:
             return self._allowed_hosts
-        hosts = {line.strip().lower() for line in p.read_text(encoding="utf-8").splitlines()
-                 if line.strip() and not line.strip().startswith("#")}
+        try:
+            hosts = {line.strip().lower() for line in p.read_text(encoding="utf-8").splitlines()
+                     if line.strip() and not line.strip().startswith("#")}
+        except (OSError, UnicodeDecodeError) as exc:
+            # Np. Docker podstawił katalog zamiast brakującego pliku bind-mount — lista istnieje, ale jest
+            # nieczytelna: fail closed (żaden dostawca), bramka działa i zgłasza błąd zamiast padać.
+            logger.error("Przypięta lista dostawców %s nieczytelna (%s) — żaden dostawca nie jest dozwolony", p, exc)
+            hosts = set()
         self._allowed_mtime = mtime
         logger.info("Przypięta lista dostawców: %d hostów", len(hosts))
         return hosts

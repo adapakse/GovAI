@@ -1,0 +1,25 @@
+GovAI Local Gateway {{ .Chart.AppVersion }} — wydanie {{ .Release.Name }} w przestrzeni nazw {{ .Release.Namespace }}
+Obraz: {{ include "govai-lgw.image" . }}   (replik: {{ .Values.replicaCount }} — każda to osobna bramka w GovAI)
+
+Następne kroki (dla każdej repliki; token rejestracji z panelu GovAI → Bramki):
+  kubectl -n {{ .Release.Namespace }} exec {{ include "govai-lgw.fullname" . }}-0 -- govai-lgw enroll <token> --deployment k8s-helm
+  kubectl -n {{ .Release.Namespace }} exec {{ include "govai-lgw.fullname" . }}-0 -- govai-lgw status
+
+Aplikacje klienta wołają: http://{{ include "govai-lgw.fullname" . }}.{{ .Release.Namespace }}.svc:{{ .Values.service.port }}/v1/chat/completions
+{{- if not .Values.networkPolicy.ingress.namespaces }}
+
+UWAGA: networkPolicy.ingress.namespaces jest puste — przy włączonej NetworkPolicy ŻADNA aplikacja nie dojdzie do bramki.
+{{- end }}
+{{- if and .Values.networkPolicy.egress.enabled (not .Values.networkPolicy.egress.providers) }}
+UWAGA: networkPolicy.egress.providers jest puste — bramka nie dotrze do żadnego dostawcy AI (podaj CIDR-y
+albo egzekwuj wyjście po nazwach mechanizmem klienta i wyłącz egress — odstępstwo w profilu wdrożenia).
+{{- end }}
+{{- if not .Values.lgw.allowedProviders }}
+Zalecenie: lgw.allowedProviders — przypięta lista hostów dostawców AI (ochrona przed błędną konfiguracją w panelu).
+{{- end }}
+{{- if not .Values.existingSecret }}
+Brak existingSecret: dostawcy bez poświadczeń będą pomijani (chyba że azure.workloadIdentity.enabled).
+{{- end }}
+
+Weryfikacja integralności lokalnego dziennika treści: govai-lgw verify-journal
+Instrukcja: docs/local-gateway-install.md

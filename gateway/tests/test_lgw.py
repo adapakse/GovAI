@@ -559,3 +559,31 @@ def test_azure_token_provider_builds_default_credential(monkeypatch):
     monkeypatch.setattr(adapters, "_azure_token_provider", None)
     tp = adapters.azure_token_provider()
     assert callable(tp) and adapters.azure_token_provider() is tp            # jedna instancja na proces
+
+
+# ── E3.6: lokalny sekret skrótów (bez konfiguracji po stronie klienta) ─────────
+
+def test_local_hash_secret_persisted_and_env_wins(cfg, monkeypatch):
+    from lgw.local_secret import ensure_hash_secret
+    monkeypatch.delenv("PROVIDER_KEYS_SECRET", raising=False)
+    assert ensure_hash_secret(cfg.data_dir) == "file"
+    first = os.environ["PROVIDER_KEYS_SECRET"]
+    assert len(first) == 64 and (cfg.data_dir / "hash-salt").read_text().strip() == first
+    monkeypatch.delenv("PROVIDER_KEYS_SECRET")
+    ensure_hash_secret(cfg.data_dir)
+    assert os.environ["PROVIDER_KEYS_SECRET"] == first            # stały między restartami
+    monkeypatch.setenv("PROVIDER_KEYS_SECRET", "z-sejfu")
+    assert ensure_hash_secret(cfg.data_dir) == "env" and os.environ["PROVIDER_KEYS_SECRET"] == "z-sejfu"
+
+
+def test_allowed_providers_unreadable_fails_closed_without_crash(cfg, store):
+    return asyncio.run(_test_allowed_providers_unreadable(cfg, store))
+
+
+async def _test_allowed_providers_unreadable(cfg, store):
+    pf = Platform(); store.pin_platform_key("k", pf.pub_b64); store.accept(pf.sign(payload()), TENANT, GW)
+    cfg.allowed_providers_file.unlink()
+    cfg.allowed_providers_file.mkdir()            # Docker: brakujący plik bind-mount → katalog
+    src = BundleConfigSource(store, cfg, TENANT)
+    await src.start()                             # nie może wywrócić startu bramki
+    assert await src.providers(TENANT, "internal") == []

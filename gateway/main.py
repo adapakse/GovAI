@@ -3,6 +3,13 @@ import logging
 import os
 from contextlib import asynccontextmanager
 
+# Local Gateway: sekret do skrótów treści/pseudonimizacji z wolumenu, gdy klient go nie podał —
+# musi być w środowisku PRZED importem proxy/openai_compat (klucze HMAC liczone przy imporcie).
+if os.environ.get("GOVAI_MODE", "hosted").lower() == "lgw":
+    from lgw.local_secret import ensure_hash_secret
+    from lgw.settings import settings as _lgw_settings
+    ensure_hash_secret(_lgw_settings.data_dir)
+
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse

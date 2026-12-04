@@ -1,0 +1,12 @@
+apiVersion: v2
+name: govai-lgw
+description: GovAI Local Gateway — bramka bezpieczeństwa AI w infrastrukturze klienta (tryb GOVAI_MODE=lgw)
+type: application
+version: 0.1.0
+appVersion: "lgw-0.1.0"
+home: https://github.com/adapakse/GovAI
+sources:
+  - https://github.com/adapakse/GovAI
+keywords: [govai, ai-act, gateway, llm, pii]
+annotations:
+  govai.pl/standard: "docs/local-gateway-design.md §18.4"
