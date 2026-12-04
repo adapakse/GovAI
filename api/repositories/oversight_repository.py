@@ -110,3 +110,13 @@ async def fetch_history(
             LIMIT ${idx}""",
         *params, hist_limit,
     )
+
+
+async def escalate_expired():
+    """Przeterminowane sprawy pending → escalated (tryb platformy — ponad organizacjami).
+    Zwraca wiersze z tenant_id, żeby zdarzenie trafiło na kanał właściwej organizacji."""
+    pool = get_pool()
+    return await pool.fetch(
+        """UPDATE oversight_queue SET status = 'escalated'
+           WHERE status = 'pending' AND ttl_expires_at < NOW()
+           RETURNING id, agent_id, task_id, tenant_id""")
