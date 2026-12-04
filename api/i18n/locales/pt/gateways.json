@@ -2,12 +2,19 @@
   "errors": {
     "already_enrolled": "O gateway já está registado — não é necessário um novo token. Para registar de novo, revogue-o e crie um novo.",
     "already_revoked": "O gateway já está revogado.",
+    "command_not_found": "Comando não encontrado ou já confirmado.",
+    "edge_unauthorized": "Pedido do gateway recusado (assinatura, hora, repetição ou gateway inativo).",
     "enrollment_rejected": "Registo recusado: token inválido, expirado ou já utilizado.",
+    "invalid_command": "Comando inválido. Permitidos: {allowed}",
     "invalid_deployment_kind": "Tipo de implementação inválido. Permitidos: {allowed}",
+    "invalid_log_level": "Nível de registo inválido. Permitidos: {allowed}",
     "invalid_name": "Nome: 2–63 caracteres, minúsculas, dígitos e hífenes, começando por letra ou dígito.",
     "invalid_pubkey": "Chave pública inválida ({field}) — esperados 32 bytes em base64.",
     "name_taken": "Já existe um gateway chamado «{name}» nesta organização.",
+    "not_active": "O gateway não está ativo.",
     "not_found": "Gateway não encontrado.",
-    "signing_unavailable": "A assinatura de pacotes de configuração não está disponível — a plataforma não tem chave de assinatura."
-  }
+    "signing_unavailable": "A assinatura de pacotes de configuração não está disponível — a plataforma não tem chave de assinatura.",
+    "unknown_agents": "Lote recusado: {count} eventos referem-se a agentes desconhecidos nesta organização."
+  },
+  "oversight_remote_summary": "Caso do gateway local {gateway} — conteúdo do pedido disponível na rede da organização."
 }

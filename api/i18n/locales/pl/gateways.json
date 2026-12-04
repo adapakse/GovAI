@@ -2,12 +2,19 @@
   "errors": {
     "already_enrolled": "Bramka jest już zarejestrowana — nowy token nie jest potrzebny. Aby zarejestrować ponownie, unieważnij ją i utwórz nową.",
     "already_revoked": "Bramka jest już unieważniona.",
+    "command_not_found": "Polecenie nie istnieje albo zostało już potwierdzone.",
+    "edge_unauthorized": "Żądanie bramki odrzucone (podpis, czas, powtórzenie albo bramka nieaktywna).",
     "enrollment_rejected": "Rejestracja odrzucona: token nieważny, wygasły lub już użyty.",
+    "invalid_command": "Nieprawidłowe polecenie. Dozwolone: {allowed}",
     "invalid_deployment_kind": "Nieprawidłowy rodzaj wdrożenia. Dozwolone: {allowed}",
+    "invalid_log_level": "Nieprawidłowy poziom logowania. Dozwolone: {allowed}",
     "invalid_name": "Nazwa: 2–63 znaki, małe litery, cyfry i myślniki, zaczyna się od litery lub cyfry.",
     "invalid_pubkey": "Nieprawidłowy klucz publiczny ({field}) — oczekiwane 32 bajty w base64.",
     "name_taken": "Bramka o nazwie „{name}” już istnieje w tej organizacji.",
+    "not_active": "Bramka nie jest aktywna.",
     "not_found": "Bramka nie istnieje.",
-    "signing_unavailable": "Podpisywanie pakietów konfiguracji jest niedostępne — brak klucza podpisu na platformie."
-  }
+    "signing_unavailable": "Podpisywanie pakietów konfiguracji jest niedostępne — brak klucza podpisu na platformie.",
+    "unknown_agents": "Partia odrzucona: {count} zdarzeń dotyczy agentów nieznanych w tej organizacji."
+  },
+  "oversight_remote_summary": "Sprawa z bramki lokalnej {gateway} — treść zapytania dostępna w sieci organizacji."
 }

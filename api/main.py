@@ -12,7 +12,7 @@ from config import settings
 from database import close_pool, init_pool
 from i18n import DEFAULT_LOCALE, match_locale, set_locale
 from routers import (
-    agents, audit, auth, compliance, dashboard, demo, gateways, oversight, platform,
+    agents, audit, auth, compliance, dashboard, demo, edge, gateways, oversight, platform,
     policies, providers, public, reports, settings as settings_router,
 )
 from routers.dashboard import set_redis
@@ -119,6 +119,7 @@ app.include_router(demo.router)
 app.include_router(settings_router.router)
 app.include_router(platform.router)
 app.include_router(gateways.router)
+app.include_router(edge.router)
 app.include_router(public.router)
 
 

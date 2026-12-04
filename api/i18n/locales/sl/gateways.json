@@ -2,12 +2,19 @@
   "errors": {
     "already_enrolled": "Prehod je že registriran — nov žeton ni potreben. Za ponovno registracijo ga prekličite in ustvarite novega.",
     "already_revoked": "Prehod je že preklican.",
+    "command_not_found": "Ukaz ne obstaja ali je že potrjen.",
+    "edge_unauthorized": "Zahteva prehoda zavrnjena (podpis, čas, ponovitev ali neaktiven prehod).",
     "enrollment_rejected": "Registracija zavrnjena: žeton neveljaven, potekel ali že uporabljen.",
+    "invalid_command": "Neveljaven ukaz. Dovoljeni: {allowed}",
     "invalid_deployment_kind": "Neveljavna vrsta namestitve. Dovoljene: {allowed}",
+    "invalid_log_level": "Neveljavna raven beleženja. Dovoljene: {allowed}",
     "invalid_name": "Ime: 2–63 znakov, male črke, števke in vezaji, začne se s črko ali števko.",
     "invalid_pubkey": "Neveljaven javni ključ ({field}) — pričakovanih 32 bajtov v base64.",
     "name_taken": "Prehod z imenom »{name}« v tej organizaciji že obstaja.",
+    "not_active": "Prehod ni aktiven.",
     "not_found": "Prehod ni bil najden.",
-    "signing_unavailable": "Podpisovanje konfiguracijskih paketov ni na voljo — platforma nima podpisnega ključa."
-  }
+    "signing_unavailable": "Podpisovanje konfiguracijskih paketov ni na voljo — platforma nima podpisnega ključa.",
+    "unknown_agents": "Paket zavrnjen: {count} dogodkov se nanaša na agente, neznane v tej organizaciji."
+  },
+  "oversight_remote_summary": "Primer z lokalnega prehoda {gateway} — vsebina zahteve je na voljo v omrežju organizacije."
 }

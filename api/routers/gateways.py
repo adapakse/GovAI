@@ -219,6 +219,54 @@ async def bundle_public_key():
 
 # ── Rejestracja z bramki (bez JWT) ─────────────────────────────────────────────
 
+# ── Polecenia dla bramki (E2.3) ────────────────────────────────────────────────
+
+COMMANDS = {"reload", "restart", "flush", "set_log_level", "diagnostics"}
+LOG_LEVELS = {"DEBUG", "INFO", "WARNING", "ERROR"}
+
+
+class CommandCreate(BaseModel):
+    command: str
+    params: dict = Field(default_factory=dict)
+
+    @field_validator("command")
+    @classmethod
+    def v_command(cls, v: str) -> str:
+        if v not in COMMANDS:
+            raise ValueError(t("gateways.errors.invalid_command", allowed=", ".join(sorted(COMMANDS))))
+        return v
+
+
+@router.post("/gateways/{gateway_id}/commands", status_code=201)
+async def create_command(gateway_id: str, body: CommandCreate, user: CurrentUser = Depends(_WRITE_ROLES)):
+    """Polecenie dla bramki — pobierane przez nią kanałem wychodzącym (GET /edge/v1/commands).
+    Stały zestaw poleceń o znanym działaniu; żadnych zdalnych skryptów (projekt §6)."""
+    row = await gateways_repo.get_gateway(gateway_id)
+    if not row:
+        raise HTTPException(404, t("gateways.errors.not_found"))
+    if row["status"] != "active":
+        raise HTTPException(409, t("gateways.errors.not_active"))
+    params = dict(body.params)
+    if body.command == "set_log_level":
+        level = str(params.get("level", "")).upper()
+        if level not in LOG_LEVELS:
+            raise HTTPException(422, t("gateways.errors.invalid_log_level", allowed=", ".join(sorted(LOG_LEVELS))))
+        params = {"level": level}
+    elif params:
+        params = {}   # pozostałe polecenia nie przyjmują parametrów
+    created = await gateways_repo.insert_command(str(uuid4()), gateway_id, body.command, params, user.id)
+    logger.info("Polecenie %s dla bramki %s od %s", body.command, row["name"], user.email)
+    return _row_to_dict(created)
+
+
+@router.get("/gateways/{gateway_id}/commands")
+async def list_commands(gateway_id: str, user: CurrentUser = Depends(get_current_user)):
+    row = await gateways_repo.get_gateway(gateway_id)
+    if not row:
+        raise HTTPException(404, t("gateways.errors.not_found"))
+    return [_row_to_dict(r) for r in await gateways_repo.list_commands(gateway_id)]
+
+
 @router.post("/edge/v1/enroll")
 async def enroll_gateway(body: EnrollRequest):
     """Bramka przedstawia jednorazowy token i swoje klucze publiczne. Organizacja wynika z tokenu —
