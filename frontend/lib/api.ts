@@ -137,6 +137,44 @@ export interface OversightTask {
   created_at: string;
 }
 
+// Local Gateway — bramki organizacji (rejestr, stan z heartbeat, polecenia, pakiet konfiguracji)
+export type GatewayStatus = 'pending' | 'active' | 'revoked';
+export type GatewayCommandName = 'reload' | 'restart' | 'flush' | 'set_log_level' | 'diagnostics';
+export interface Gateway {
+  id: string;
+  name: string;
+  environment: string;
+  status: GatewayStatus;
+  deployment_kind: string | null;
+  gateway_version: string | null;
+  bundle_version: number | null;
+  outbox_pending: number | null;
+  last_event_seq?: number | null;
+  event_gaps?: number;
+  last_seen_at: string | null;
+  enrolled_at: string | null;
+  revoked_at: string | null;
+  created_at: string;
+}
+export interface GatewayCommand {
+  id: string;
+  command: GatewayCommandName;
+  params: Record<string, string>;
+  status: 'pending' | 'delivered' | 'acked' | 'failed' | 'expired';
+  result: Record<string, unknown> | null;
+  created_at: string;
+  delivered_at: string | null;
+  acked_at: string | null;
+  expires_at: string;
+}
+export interface SignedBundle {
+  payload: { schema: number; tenant: { slug: string }; agents: unknown[]; policies: unknown[]; api_keys: unknown[]; providers: unknown[]; max_stale_days: number };
+  digest: string;
+  signature: string;
+  key_id: string;
+  issued_at: string;
+}
+
 export type PiiMode = 'mask' | 'audit' | 'block';
 
 // Profil PII agenta (kategoria × źródło → akcja); null = profil z pii_mode
@@ -378,6 +416,19 @@ export const api = {
       get<SettingHistoryEntry[]>(`/settings/${encodeURIComponent(key)}/history`),
   },
   // Administracja organizacji (partner / it_admin)
+  gateways: {
+    list: () => get<Gateway[]>('/gateways'),
+    // Token rejestracyjny zwracany TYLKO w tej odpowiedzi (enrollment_token)
+    create: (body: { name: string; environment: string }) =>
+      post<Gateway & { enrollment_token: string; enrollment_expires_at: string }>('/gateways', body),
+    renewToken: (id: string) =>
+      post<{ gateway_id: string; enrollment_token: string; enrollment_expires_at: string }>(`/gateways/${id}/enrollment-token`),
+    revoke: (id: string) => post<Gateway>(`/gateways/${id}/revoke`),
+    commands: (id: string) => get<GatewayCommand[]>(`/gateways/${id}/commands`),
+    sendCommand: (id: string, command: GatewayCommandName, params: Record<string, string> = {}) =>
+      post<GatewayCommand>(`/gateways/${id}/commands`, { command, params }),
+    bundlePreview: () => get<SignedBundle>('/gateways/bundle/preview'),
+  },
   users: {
     list: () => get<OrgUser[]>('/auth/users'),
     // Bez hasła — API generuje tymczasowe (temporary_password, pokazywane raz)

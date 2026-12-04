@@ -1,0 +1,82 @@
+{
+  "actions": {
+    "newToken": "Nuovo token",
+    "revoke": "Revoca"
+  },
+  "adminOnly": "I gateway sono gestiti da un partner o da un amministratore IT.",
+  "bundle": {
+    "contents": "Contenuto: {agents} agenti, {policies} policy, {keys} chiavi API (solo hash), {providers} provider (senza segreti).",
+    "days": "{count} giorni",
+    "digest": "Digest (versione)",
+    "download": "Scarica pacchetto (.govai)",
+    "hint": "Lo stesso pacchetto firmato che i gateway scaricano dalla piattaforma. Il file .govai è il pacchetto di emergenza per gateway senza connettività: govai-lgw apply PLIK.govai.",
+    "issuedAt": "Generato",
+    "keyId": "Chiave di firma",
+    "maxStale": "Funzionamento offline",
+    "preview": "Pacchetto di configurazione",
+    "title": "Pacchetto di configurazione dell’organizzazione"
+  },
+  "columns": {
+    "actions": "Azioni",
+    "deployment": "Distribuzione",
+    "lastSeen": "Ultimo contatto",
+    "name": "Gateway",
+    "outbox": "Outbox",
+    "status": "Stato",
+    "version": "Versione"
+  },
+  "commands": {
+    "hint": "Insieme fisso di comandi dal comportamento noto, recuperati dal gateway sul canale in uscita. Gli script remoti non sono supportati.",
+    "history": "Cronologia comandi",
+    "names": {
+      "diagnostics": "Diagnostica",
+      "flush": "Invia outbox",
+      "reload": "Ricarica configurazione",
+      "restart": "Riavvia",
+      "set_log_level": "Imposta livello di log"
+    },
+    "none": "Nessun comando.",
+    "status": {
+      "acked": "eseguito",
+      "delivered": "consegnato",
+      "expired": "scaduto",
+      "failed": "errore",
+      "pending": "in attesa"
+    },
+    "title": "Comandi"
+  },
+  "create": {
+    "environment": "Ambiente (es. prod, test)",
+    "hint": "Il token di registrazione vale 24 h ed è mostrato una sola volta. Sulla VM o nel cluster del cliente: govai-lgw enroll TOKEN.",
+    "name": "Nome (es. prod-aks)",
+    "submit": "Crea e mostra il token",
+    "title": "Nuovo gateway"
+  },
+  "details": {
+    "bundleVersion": "Pacchetto in uso",
+    "enrolledAt": "Registrato",
+    "gaps": "Lacune nella sequenza",
+    "lastSeq": "Ultima sequenza eventi",
+    "title": "Gateway {name}"
+  },
+  "empty": "Nessun gateway. Crea il primo per ricevere un token di registrazione.",
+  "gaps": "lacune nella sequenza degli eventi: {count}",
+  "loading": "Caricamento…",
+  "revoke": {
+    "message": "Il gateway “{name}” non sarà più accettato dalla piattaforma: non scaricherà il pacchetto di configurazione né invierà eventi. Operazione irreversibile — per ridistribuire, crea un nuovo gateway.",
+    "title": "Revocare il gateway?"
+  },
+  "stale": "nessun contatto > {minutes} min",
+  "status": {
+    "active": "attivo",
+    "pending": "in attesa di registrazione",
+    "revoked": "revocato"
+  },
+  "subtitle": "Gateway in esecuzione nell’infrastruttura dell’organizzazione: registrazione, stato, comandi e pacchetto di configurazione.",
+  "title": "Local Gateway",
+  "token": {
+    "description": "Monouso, valido fino a {expires}. Consegnalo all’amministratore dell’infrastruttura tramite un canale sicuro; il gateway si registra una volta, poi il token smette di funzionare.",
+    "label": "Token",
+    "title": "Token di registrazione — {name}"
+  }
+}

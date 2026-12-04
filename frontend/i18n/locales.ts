@@ -52,6 +52,7 @@ export const NAMESPACES = [
   'agents',
   'policies',
   'providers',
+  'gateways',
   'reports',
   'settings',
   'audit',

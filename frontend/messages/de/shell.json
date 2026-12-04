@@ -16,6 +16,7 @@
     "audit": "Audit-Log",
     "dashboard": "Dashboard",
     "demo": "Simulator",
+    "gateways": "Gateways",
     "oversight": "Aufsicht",
     "platformAudit": "Plattformprotokoll",
     "policies": "Richtlinien",
