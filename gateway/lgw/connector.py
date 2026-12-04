@@ -1,0 +1,182 @@
+"""
+Łącznik Local Gateway ↔ platforma (projekt §6, D3): wyłącznie połączenia wychodzące, HTTPS, każde
+żądanie podpisane kluczem bramki. Trzy pętle: pakiet (ETag), polecenia, zdarzenia; plus heartbeat.
+Błędy łączności nie zatrzymują bramki — działa na ostatnim pakiecie (D4), outbox rośnie.
+"""
+from __future__ import annotations
+
+import asyncio
+import json
+import logging
+import time
+from typing import Awaitable, Callable, Optional
+
+import httpx
+
+from lgw.bundle_store import BundleRejected, BundleStore
+from lgw.identity import Identity
+from lgw.outbox import Outbox
+from lgw.settings import LgwSettings
+
+logger = logging.getLogger(__name__)
+
+GATEWAY_VERSION = "0.1.0"
+
+
+class Connector:
+    def __init__(self, cfg: LgwSettings, identity: Identity, store: BundleStore, outbox: Outbox,
+                 on_bundle: Optional[Callable[[], Awaitable[None]]] = None,
+                 on_command: Optional[Callable[[dict], Awaitable[dict]]] = None):
+        self.cfg, self.identity, self.store, self.outbox = cfg, identity, store, outbox
+        self.on_bundle, self.on_command = on_bundle, on_command
+        self._client = httpx.AsyncClient(base_url=cfg.platform_url, timeout=30.0)
+        self._tasks: list[asyncio.Task] = []
+        self.last_ok: Optional[float] = None
+        self.last_error: Optional[str] = None
+
+    # ── żądania podpisane ──────────────────────────────────────────────────────
+
+    def _path(self, suffix: str) -> str:
+        # Ścieżka w podpisie = ścieżka widziana przez API (za edge: /api/edge/v1/… → API widzi /edge/v1/…)
+        return "/edge/v1" + suffix
+
+    async def _request(self, method: str, suffix: str, body: Optional[dict] = None, headers: Optional[dict] = None):
+        raw = json.dumps(body).encode() if body is not None else b""
+        h = self.identity.sign_headers(method, self._path(suffix), raw)
+        if body is not None:
+            h["Content-Type"] = "application/json"
+        h.update(headers or {})
+        r = await self._client.request(method, self._path(suffix), content=raw if body is not None else None, headers=h)
+        if r.status_code == 401:
+            raise PermissionError("platforma odrzuciła podpis bramki (unieważniona? zły czas?)")
+        return r
+
+    # ── rejestracja ────────────────────────────────────────────────────────────
+
+    async def enroll(self, token: str, deployment_kind: str) -> dict:
+        key = await self._client.get("/edge/v1/bundle-key")
+        key.raise_for_status()
+        k = key.json()
+        r = await self._client.post("/edge/v1/enroll", json={
+            "token": token, "signing_pubkey": self.identity.signing_pubkey_b64,
+            "encryption_pubkey": self.identity.encryption_pubkey_b64,
+            "deployment_kind": deployment_kind, "gateway_version": GATEWAY_VERSION})
+        if r.status_code != 200:
+            raise RuntimeError(f"rejestracja odrzucona ({r.status_code})")
+        data = r.json()
+        self.identity.gateway_id, self.identity.tenant_id = data["gateway_id"], data["tenant_id"]
+        self.identity.enrolled_at = data["enrolled_at"]
+        self.identity.save(self.cfg.identity_path)
+        self.store.pin_platform_key(k["key_id"], k["public_key"])
+        return data
+
+    # ── pętle ──────────────────────────────────────────────────────────────────
+
+    async def fetch_bundle(self) -> bool:
+        cur = self.store.current()
+        headers = {"If-None-Match": f'"{cur.digest}"'} if cur else {}
+        r = await self._request("GET", "/bundle", headers=headers)
+        if r.status_code == 304:
+            self._ok(); return False
+        if r.status_code != 200:
+            raise RuntimeError(f"pakiet: HTTP {r.status_code}")
+        try:
+            self.store.accept(r.json(), self.identity.tenant_id, self.identity.gateway_id)
+        except BundleRejected as exc:
+            logger.error("Pakiet odrzucony: %s — zostaję na poprzednim", exc)
+            return False
+        self._ok()
+        if self.on_bundle:
+            await self.on_bundle()
+        return True
+
+    async def flush_events(self) -> int:
+        batch = self.outbox.peek(self.cfg.events_batch_size)
+        if not batch:
+            return 0
+        r = await self._request("POST", "/events", {"events": batch})
+        if r.status_code == 422:
+            # Platforma odrzuciła partię (np. nieznany agent) — nie blokujemy kolejki w nieskończoność:
+            # odkładamy problematyczne zdarzenia do pliku i usuwamy z outboxu.
+            self._quarantine(batch, r.text[:500])
+            self.outbox.ack([e["event_id"] for e in batch])
+            return 0
+        if r.status_code != 200:
+            raise RuntimeError(f"zdarzenia: HTTP {r.status_code}")
+        self.outbox.ack([e["event_id"] for e in batch])
+        self._ok()
+        res = r.json()
+        if res.get("gaps"):
+            logger.warning("Platforma zgłasza luki w sekwencji: %s", res["gaps"])
+        return int(res.get("imported", 0))
+
+    async def poll_commands(self) -> int:
+        r = await self._request("GET", "/commands")
+        if r.status_code != 200:
+            raise RuntimeError(f"polecenia: HTTP {r.status_code}")
+        self._ok()
+        n = 0
+        for cmd in r.json().get("commands", []):
+            result, ok = {}, True
+            try:
+                if self.on_command:
+                    result = await self.on_command(cmd) or {}
+            except Exception as exc:
+                ok, result = False, {"error": type(exc).__name__}
+            await self._request("POST", f"/commands/{cmd['id']}/ack", {"ok": ok, "result": result})
+            n += 1
+        return n
+
+    async def heartbeat(self) -> dict:
+        cur = self.store.current()
+        r = await self._request("POST", "/heartbeat", {
+            "gateway_version": GATEWAY_VERSION, "bundle_digest": cur.digest if cur else None,
+            "outbox_pending": self.outbox.pending()})
+        if r.status_code != 200:
+            raise RuntimeError(f"heartbeat: HTTP {r.status_code}")
+        self._ok()
+        return r.json()
+
+    def start(self) -> None:
+        self._tasks = [
+            asyncio.create_task(self._loop("pakiet", self.fetch_bundle, self.cfg.bundle_poll_seconds)),
+            asyncio.create_task(self._loop("zdarzenia", self.flush_events, self.cfg.events_flush_seconds)),
+            asyncio.create_task(self._loop("polecenia", self.poll_commands, self.cfg.bundle_poll_seconds)),
+            asyncio.create_task(self._loop("heartbeat", self.heartbeat, self.cfg.heartbeat_seconds)),
+        ]
+
+    async def stop(self) -> None:
+        for t in self._tasks:
+            t.cancel()
+        for t in self._tasks:
+            try:
+                await t
+            except (asyncio.CancelledError, Exception):
+                pass
+        await self._client.aclose()
+
+    async def _loop(self, name: str, fn, interval: int) -> None:
+        backoff = interval
+        while True:
+            try:
+                await fn()
+                backoff = interval
+            except PermissionError as exc:
+                self.last_error = str(exc)
+                logger.error("[%s] %s", name, exc)
+                backoff = min(backoff * 2, 3600)
+            except Exception as exc:
+                self.last_error = f"{type(exc).__name__}: {exc}"
+                logger.warning("[%s] brak łączności z platformą: %s — ponowienie za %ds", name, self.last_error, backoff)
+                backoff = min(backoff * 2, 900)
+            await asyncio.sleep(backoff)
+
+    def _ok(self) -> None:
+        self.last_ok, self.last_error = time.time(), None
+
+    def _quarantine(self, batch: list[dict], reason: str) -> None:
+        p = self.cfg.data_dir / "quarantine"
+        p.mkdir(parents=True, exist_ok=True)
+        f = p / f"{int(time.time())}.json"
+        f.write_text(json.dumps({"reason": reason, "events": batch}, ensure_ascii=False), encoding="utf-8")
+        logger.error("Platforma odrzuciła partię %d zdarzeń (%s) — zapisano w %s", len(batch), reason[:120], f)

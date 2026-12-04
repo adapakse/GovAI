@@ -1,5 +1,6 @@
 import asyncio
 import logging
+import os
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request
@@ -37,7 +38,12 @@ async def _policy_refresh_loop(policy_engine: PolicyEngine) -> None:
 async def lifespan(app: FastAPI):
     logger.info("GovAI Gateway uruchamiana...")
 
-    # Źródło konfiguracji i ujście zdarzeń (runtime.py) — w bramce hostowanej baza i Redis.
+    # Źródło konfiguracji i ujście zdarzeń (runtime.py): bramka hostowana — baza i Redis;
+    # Local Gateway (GOVAI_MODE=lgw) — podpisany pakiet z dysku i outbox (lgw/boot.py).
+    lgw_mode = os.environ.get("GOVAI_MODE", "hosted").lower() == "lgw"
+    if lgw_mode:
+        from lgw import boot as lgw_boot
+        await lgw_boot.start()
     await runtime.config.start()
     await runtime.events.start()
     await app_settings.load()
@@ -59,6 +65,8 @@ async def lifespan(app: FastAPI):
     except asyncio.CancelledError:
         pass
 
+    if lgw_mode:
+        await lgw_boot.stop()
     await runtime.events.stop()
     await runtime.config.stop()
     logger.info("GovAI Gateway zatrzymana")

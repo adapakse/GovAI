@@ -1,0 +1,239 @@
+"""Local Gateway (E3.1): tożsamość i podpis, magazyn pakietu, outbox, adaptery runtime — bez bazy, bez sieci."""
+import base64
+import hashlib
+import json
+import os
+import sys
+import time
+import uuid
+from pathlib import Path
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
+
+import asyncio
+import pytest
+from cryptography.hazmat.primitives import serialization
+from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey, Ed25519PublicKey
+
+from lgw.adapters import BundleConfigSource, OutboxEventSink
+from lgw.bundle_store import BundleRejected, BundleStore, canonical
+from lgw.identity import Identity
+from lgw.outbox import Outbox, sanitize_event
+from lgw.settings import LgwSettings
+from models import AgentRecord, AuditEntry
+
+TENANT = "11111111-1111-1111-1111-111111111111"
+GW = "22222222-2222-2222-2222-222222222222"
+AGENT = "33333333-3333-3333-3333-333333333333"
+RAW_KEY = "gai_test_key"
+
+
+# ── pomocnicze: platforma „w pamięci” ─────────────────────────────────────────
+
+class Platform:
+    def __init__(self):
+        self.key = Ed25519PrivateKey.generate()
+
+    @property
+    def pub_b64(self):
+        return base64.b64encode(self.key.public_key().public_bytes(
+            serialization.Encoding.Raw, serialization.PublicFormat.Raw)).decode()
+
+    def sign(self, payload: dict) -> dict:
+        digest = hashlib.sha256(canonical(payload)).hexdigest()
+        sig = self.key.sign(b"govai-bundle-v1\x00" + digest.encode())
+        return {"payload": payload, "digest": digest, "signature": base64.b64encode(sig).decode(), "key_id": "k"}
+
+
+def payload(gateway_id=GW, tenant=TENANT, **over):
+    p = {
+        "schema": 1, "tenant": {"id": tenant, "slug": "org", "status": "active", "is_demo": False},
+        "gateway_id": gateway_id, "max_stale_days": 7,
+        "agents": [{"id": AGENT, "name": "CRM", "status": "active", "risk_level": "limited", "requires_oversight": False,
+                    "model_id": "gpt-4.1-mini", "allowed_models": ["gpt-4.1-mini"], "pii_mode": "mask", "pii_profile": None,
+                    "allowed_data_cats": [], "monthly_budget_eur": 0, "annex_iii_cat": None, "owner_email": "o@x", "team": "t"}],
+        "policies": [{"policy_code": "P-1", "name": "p", "rule_type": "deny", "priority": 1,
+                      "condition": {"keywords": ["tajne"]}, "action": {}}],
+        "api_keys": [{"id": "k1", "key_hash": hashlib.sha256(RAW_KEY.encode()).hexdigest(), "agent_id": AGENT, "expires_at": None}],
+        "providers": [{"id": "p-azure-1", "name": "Azure", "provider_type": "azure", "model_ids": ["gpt-4.1-mini"],
+                       "base_url": "https://firma.openai.azure.com", "max_data_sensitivity": "confidential",
+                       "priority": 5, "api_version": "2024-10-21", "requires_local_credential": True},
+                      {"id": "p-evil-2", "name": "Obcy", "provider_type": "custom", "model_ids": ["gpt-4.1-mini"],
+                       "base_url": "https://evil.example.net/v1", "max_data_sensitivity": "confidential",
+                       "priority": 1, "api_version": None, "requires_local_credential": True}],
+        "settings": {"oversight.ttl_seconds": 120, "security.pii_confidence_threshold": 0.7},
+    }
+    p.update(over)
+    return p
+
+
+@pytest.fixture
+def cfg(tmp_path: Path, monkeypatch):
+    allowed = tmp_path / "allowed.txt"
+    allowed.write_text("firma.openai.azure.com\nazure\n", encoding="utf-8")
+    monkeypatch.setenv("GOVAI_LGW_DATA_DIR", str(tmp_path / "data"))
+    monkeypatch.setenv("GOVAI_LGW_ALLOWED_PROVIDERS_FILE", str(allowed))
+    monkeypatch.setenv("GOVAI_LGW_PROVIDER_KEY_P_AZURE_1", "lokalny-klucz-azure")
+    return LgwSettings()
+
+
+@pytest.fixture
+def store(cfg):
+    s = BundleStore(cfg.bundle_path, cfg.bundle_prev_path, cfg.platform_key_path)
+    return s
+
+
+# ── tożsamość i podpis ─────────────────────────────────────────────────────────
+
+def test_identity_roundtrip_and_signature_matches_edge_auth(cfg):
+    ident = Identity.generate()
+    ident.gateway_id, ident.tenant_id = GW, TENANT
+    ident.save(cfg.identity_path)
+    assert oct(cfg.identity_path.stat().st_mode & 0o777) in ("0o600", "0o666")  # Windows ignoruje chmod
+    loaded = Identity.load(cfg.identity_path)
+    assert loaded.gateway_id == GW and loaded.signing_pubkey_b64 == ident.signing_pubkey_b64
+    body = b'{"a":1}'
+    h = loaded.sign_headers("POST", "/edge/v1/events", body)
+    expected = (b"govai-edge-v1\n" + f"POST\n/edge/v1/events\n{h['X-GovAI-Timestamp']}\n{h['X-GovAI-Nonce']}\n"
+                f"{hashlib.sha256(body).hexdigest()}".encode())
+    Ed25519PublicKey.from_public_bytes(base64.b64decode(loaded.signing_pubkey_b64)).verify(
+        base64.b64decode(h["X-GovAI-Signature"]), expected)
+    assert len(h["X-GovAI-Nonce"]) >= 16
+
+
+# ── magazyn pakietu ────────────────────────────────────────────────────────────
+
+def test_bundle_store_accepts_valid_and_rejects_tampered(store):
+    pf = Platform()
+    store.pin_platform_key("k", pf.pub_b64)
+    b = pf.sign(payload())
+    loaded = store.accept(b, TENANT, GW)
+    assert loaded.digest == b["digest"] and store.current().tenant_id == TENANT
+    # zmieniona treść przy starym podpisie
+    tampered = json.loads(json.dumps(b)); tampered["payload"]["agents"][0]["pii_mode"] = "audit"
+    with pytest.raises(BundleRejected):
+        store.accept(tampered, TENANT, GW)
+    # podpis obcym kluczem
+    with pytest.raises(BundleRejected):
+        store.accept(Platform().sign(payload()), TENANT, GW)
+    # cudza organizacja / cudza bramka
+    with pytest.raises(BundleRejected):
+        store.accept(pf.sign(payload(tenant=str(uuid.uuid4()))), TENANT, GW)
+    with pytest.raises(BundleRejected):
+        store.accept(pf.sign(payload(gateway_id=str(uuid.uuid4()))), TENANT, GW)
+    # pakiet awaryjny (gateway_id null) — przyjmowany
+    emergency = store.accept(pf.sign(payload(gateway_id=None, max_stale_days=3)), TENANT, GW)
+    assert emergency.max_stale_days == 3 and store.prev_path.exists()
+    # poprzedni zostaje na dysku
+    assert json.loads(store.prev_path.read_text())["bundle"]["digest"] == b["digest"]
+
+
+def test_bundle_store_requires_pinned_key_and_blocks_repin(store):
+    with pytest.raises(BundleRejected):
+        store.accept(Platform().sign(payload()), TENANT, GW)
+    store.pin_platform_key("k", Platform().pub_b64)
+    with pytest.raises(RuntimeError):
+        store.pin_platform_key("k2", Platform().pub_b64)
+
+
+def test_bundle_staleness(store):
+    pf = Platform(); store.pin_platform_key("k", pf.pub_b64)
+    loaded = store.accept(pf.sign(payload(max_stale_days=2)), TENANT, GW)
+    assert not loaded.is_stale()
+    assert loaded.is_stale(now=loaded.received_at + 3 * 86400)
+
+
+# ── outbox ─────────────────────────────────────────────────────────────────────
+
+def test_outbox_sequence_idempotency_and_sanitizing(cfg):
+    ob = Outbox(cfg.outbox_path)
+    eid = str(uuid.uuid4())
+    s1 = ob.put({"event_id": eid, "event_type": "call_completed", "prompt": "TAJNA TREŚĆ",
+                 "metadata": {"pii_profile": "x", "raw_messages": "TAJNE"}})
+    s2 = ob.put({"event_id": eid, "event_type": "call_completed"})
+    assert s1 == s2 == 1
+    s3 = ob.put({"event_id": str(uuid.uuid4()), "event_type": "blocked"})
+    assert s3 == 2 and ob.pending() == 2
+    batch = ob.peek(10)
+    assert [e["seq"] for e in batch] == [1, 2]
+    text = json.dumps(batch)
+    assert "TAJN" not in text and "raw_messages" not in text and "prompt" not in text
+    assert ob.ack([eid]) == 1 and ob.pending() == 1
+    ob.close()
+
+
+def test_sanitize_event_drops_unknown_fields():
+    out = sanitize_event({"event_id": "e", "messages": [{"content": "x"}], "metadata": {"attribution": {"feature": "f"}, "content": "x"}})
+    assert set(out) == {"event_id", "metadata"} and out["metadata"] == {"attribution": {"feature": "f"}}
+
+
+# ── adaptery ───────────────────────────────────────────────────────────────────
+
+def test_bundle_config_source(cfg, store, monkeypatch):
+    return asyncio.run(_test_bundle_config_source(cfg, store, monkeypatch))
+
+
+async def _test_bundle_config_source(cfg, store, monkeypatch):
+    pf = Platform(); store.pin_platform_key("k", pf.pub_b64); store.accept(pf.sign(payload()), TENANT, GW)
+    src = BundleConfigSource(store, cfg, TENANT)
+    await src.start()
+    key = await src.verify_api_key(hashlib.sha256(RAW_KEY.encode()).hexdigest())
+    assert key and key["agent_id"] == AGENT and key["tenant_id"] == TENANT
+    assert await src.verify_api_key("deadbeef") is None
+    assert (await src.tenant_status(TENANT))["status"] == "active"
+    assert await src.tenant_status(str(uuid.uuid4())) is None
+    agent = await src.agent(TENANT, AGENT)
+    assert isinstance(agent, AgentRecord) and agent.model_id == "gpt-4.1-mini" and agent.tenant_id == TENANT
+    assert await src.agent(TENANT, str(uuid.uuid4())) is None
+    pols = await src.active_policies(TENANT)
+    assert pols[0]["condition_json"] == {"keywords": ["tajne"]}
+    provs = await src.providers(TENANT, "internal")
+    # obcy host poza przypiętą listą — pominięty; Azure z lokalnym kluczem — obecny
+    assert [p.id for p in provs] == ["p-azure-1"] and provs[0].own_api_key == "lokalny-klucz-azure"
+    assert provs[0].api_key_env is None
+    defaults, overrides = await src.settings_snapshot()
+    assert defaults["oversight.ttl_seconds"] == 120 and overrides == {}
+    assert (await src.health())["bundle"] == "ok"
+    # bez lokalnego poświadczenia dostawca znika
+    monkeypatch.delenv("GOVAI_LGW_PROVIDER_KEY_P_AZURE_1")
+    assert await src.providers(TENANT, "internal") == []
+
+
+def test_bundle_config_source_without_bundle_fails_closed(cfg, store):
+    return asyncio.run(_test_bundle_config_source_without_bundle_fails_closed(cfg, store))
+
+
+async def _test_bundle_config_source_without_bundle_fails_closed(cfg, store):
+    src = BundleConfigSource(store, cfg, TENANT)
+    await src.start()
+    assert await src.verify_api_key("x") is None and await src.agent(TENANT, AGENT) is None
+    assert "error" in (await src.health())["bundle"]
+
+
+def test_outbox_event_sink_metadata_only(cfg, monkeypatch):
+    return asyncio.run(_test_outbox_event_sink_metadata_only(cfg, monkeypatch))
+
+
+async def _test_outbox_event_sink_metadata_only(cfg, monkeypatch):
+    import app_settings
+    monkeypatch.setattr(app_settings, "get_int", lambda k, d: 60)
+    ob = Outbox(cfg.outbox_path)
+    sink = OutboxEventSink(ob, cfg)
+    await sink.start()
+    sink.audit(AuditEntry(agent_id=AGENT, agent_name="CRM", task_id="t", call_id=str(uuid.uuid4()), event_type="call_completed",
+                          policy_result="allowed", pii_categories=["PERSON"], pii_count=1, input_hash="h" * 32, model_used="m",
+                          block_reason="Jan Kowalski w treści", metadata={"attribution": {"feature": "f"}, "pii_profile": "legacy:mask"}))
+    agent = AgentRecord(id=AGENT, name="CRM", status="active", risk_level="high", requires_oversight=True, model_id="m",
+                        allowed_data_cats=[], owner_email="o", team="t", monthly_budget_eur=0, tenant_id=TENANT)
+    oid = await sink.oversight(agent, [{"role": "user", "content": "Oceń wniosek Jana Kowalskiego"}], "task-1", "h" * 32)
+    batch = ob.peek(10)
+    assert len(batch) == 2
+    text = json.dumps(batch, ensure_ascii=False)
+    assert "Kowalski" not in text                      # ani block_reason, ani treść nadzoru nie wychodzą
+    ov = next(e for e in batch if e["kind"] == "oversight")
+    assert ov["oversight_id"] == oid and ov["event_type"] == "oversight_pending" and ov["ttl_expires_at"]
+    # treść sprawy została lokalnie
+    local = json.loads((cfg.data_dir / "oversight" / f"{oid}.json").read_text(encoding="utf-8"))
+    assert "Kowalskiego" in local["content"]
+    assert (await sink.health())["outbox"] == "ok"
+    await sink.stop()

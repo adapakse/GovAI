@@ -1,0 +1,72 @@
+"""Złożenie trybu LGW: tożsamość, magazyn pakietu, outbox, adaptery, łącznik. Wywoływane z main.py."""
+from __future__ import annotations
+
+import logging
+from typing import Optional
+
+import app_settings
+import runtime
+from lgw.adapters import BundleConfigSource, OutboxEventSink
+from lgw.bundle_store import BundleStore
+from lgw.connector import Connector
+from lgw.identity import Identity
+from lgw.outbox import Outbox
+from lgw.settings import settings as cfg
+
+logger = logging.getLogger(__name__)
+
+_connector: Optional[Connector] = None
+
+
+def build() -> tuple[BundleConfigSource, OutboxEventSink, Connector, Identity]:
+    identity = Identity.load(cfg.identity_path) or Identity.generate()
+    if not cfg.identity_path.exists():
+        identity.save(cfg.identity_path)
+        logger.warning("Local Gateway: nowa tożsamość (niezarejestrowana) — uruchom: govai-lgw enroll <token>")
+    store = BundleStore(cfg.bundle_path, cfg.bundle_prev_path, cfg.platform_key_path)
+    outbox = Outbox(cfg.outbox_path)
+    config = BundleConfigSource(store, cfg, identity.tenant_id)
+    events = OutboxEventSink(outbox, cfg)
+
+    async def on_bundle() -> None:
+        await app_settings.load()      # parametry z nowego pakietu
+
+    async def on_command(cmd: dict) -> dict:
+        name, params = cmd.get("command"), cmd.get("params") or {}
+        if name == "reload":
+            await connector.fetch_bundle(); await app_settings.load(); return {"reloaded": True}
+        if name == "flush":
+            return {"flushed": await connector.flush_events(), "pending": outbox.pending()}
+        if name == "set_log_level":
+            logging.getLogger().setLevel(params.get("level", "INFO")); return {"level": params.get("level")}
+        if name == "diagnostics":
+            b = store.current()
+            return {"version": "0.1.0", "bundle": b.digest[:16] if b else None, "bundle_age_days": round(b.age_days(), 2) if b else None,
+                    "outbox_pending": outbox.pending(), "outbox_bytes": outbox.size_bytes(),
+                    "last_ok": connector.last_ok, "last_error": connector.last_error}
+        if name == "restart":
+            # Proces bezstanowy: zakończenie = restart przez orkiestrator (compose restart: always / K8s)
+            import os, signal
+            os.kill(os.getpid(), signal.SIGTERM); return {"restarting": True}
+        return {"ignored": name}
+
+    connector = Connector(cfg, identity, store, outbox, on_bundle=on_bundle, on_command=on_command)
+    return config, events, connector, identity
+
+
+async def start() -> None:
+    global _connector
+    config, events, connector, identity = build()
+    runtime.use(config, events)
+    _connector = connector
+    if identity.enrolled:
+        connector.start()
+        logger.info("Local Gateway %s (organizacja %s) — łącznik uruchomiony → %s",
+                    identity.gateway_id, identity.tenant_id, cfg.platform_url)
+    else:
+        logger.warning("Local Gateway niezarejestrowana — łącznik nieaktywny; działa tylko pakiet awaryjny z dysku")
+
+
+async def stop() -> None:
+    if _connector:
+        await _connector.stop()
