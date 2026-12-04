@@ -16,7 +16,7 @@ from routers import (
     policies, providers, public, reports, settings as settings_router,
 )
 from routers.dashboard import set_redis
-from services import settings_service
+from services import oversight_ttl, settings_service
 
 logging.basicConfig(
     level=logging.INFO,
@@ -42,14 +42,17 @@ async def lifespan(app: FastAPI):
     set_redis(redis)
 
     refresh_task = asyncio.create_task(_settings_refresh_loop())
+    # Eskalacja przeterminowanych spraw nadzoru — w API, nie w bramce (E2.4; LGW nie ma bazy).
+    ttl_task = asyncio.create_task(oversight_ttl.ttl_loop(redis))
     logger.info("GovAI API gotowa")
     yield
 
-    refresh_task.cancel()
-    try:
-        await refresh_task
-    except asyncio.CancelledError:
-        pass
+    for task in (refresh_task, ttl_task):
+        task.cancel()
+        try:
+            await task
+        except asyncio.CancelledError:
+            pass
 
     await close_pool()
     await redis.aclose()
