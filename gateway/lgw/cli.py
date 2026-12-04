@@ -30,6 +30,7 @@ from lgw.adapters import _env_token
 from lgw.bundle_store import BundleRejected, BundleStore
 from lgw.connector import GATEWAY_VERSION, Connector
 from lgw.identity import Identity
+from lgw.journal import Journal
 from lgw.outbox import Outbox
 from lgw.settings import LgwSettings
 
@@ -106,7 +107,7 @@ def cmd_status(cfg: LgwSettings) -> dict:
         "outbox": None,
         "providers": [],
         "quarantine_files": _count(cfg.data_dir / "quarantine"),
-        "local_oversight_cases": _count(cfg.data_dir / "oversight"),
+        "journal": _journal_status(cfg),
     }
     if b:
         p = b.payload
@@ -165,8 +166,67 @@ def _print_status(s: dict) -> None:
         print(f"Outbox:      oczekujących {ob['pending']}, {ob['bytes']} B ({pct:.1f}% limitu)")
     if s["quarantine_files"]:
         print(f"Kwarantanna: {s['quarantine_files']} plików odrzuconych partii — zgłoś do GovAI")
-    if s["local_oversight_cases"]:
-        print(f"Nadzór:      {s['local_oversight_cases']} spraw z treścią lokalnie")
+    j = s["journal"]
+    if not j["enabled"]:
+        print("Dziennik:    WYŁĄCZONY (GOVAI_LGW_JOURNAL=0) — treść wywołań nie jest zapisywana")
+    elif j.get("error"):
+        print(f"Dziennik:    błąd — {j['error']}")
+    else:
+        print(f"Dziennik:    wpisów {j['entries']}, głowa seq {j['head_seq']} ({j['head_hash'][:16]}…), podstawa seq {j['base_seq']}, "
+              f"{j['bytes']} B, retencja {j['retention_days']} dni, klucz: {j['key_source']}")
+
+
+def _journal_status(cfg: LgwSettings) -> dict:
+    if not cfg.journal_enabled:
+        return {"enabled": False}
+    try:
+        j = _journal(cfg)
+    except Exception as exc:
+        return {"enabled": True, "error": f"{type(exc).__name__}: {exc}"[:200]}
+    try:
+        head_seq, head_hash = j.head()
+        base_seq, _ = j.base()
+        return {"enabled": True, "entries": j.count(), "head_seq": head_seq, "head_hash": head_hash, "base_seq": base_seq,
+                "bytes": j.size_bytes(), "retention_days": j.retention_days(), "key_source": _key_source(cfg)}
+    finally:
+        j.close()
+
+
+def _key_source(cfg: LgwSettings) -> str:
+    return "env" if os.environ.get("GOVAI_LGW_JOURNAL_KEY") else "plik"
+
+
+def _journal(cfg: LgwSettings) -> Journal:
+    from lgw.boot import open_journal
+    return open_journal(cfg)
+
+
+# ── verify-journal ─────────────────────────────────────────────────────────────
+
+async def cmd_verify_journal(cfg: LgwSettings, offline: bool) -> dict:
+    if not cfg.journal_enabled:
+        raise CliError("dziennik treści jest wyłączony (GOVAI_LGW_JOURNAL=0)")
+    ident = Identity.load(cfg.identity_path)
+    anchors: Optional[list[dict]] = None
+    source = "lokalnie"
+    if not offline and ident and ident.enrolled:
+        store, outbox = _store(cfg), Outbox(cfg.outbox_path)
+        conn = Connector(cfg, ident, store, outbox)
+        try:
+            anchors = await conn.fetch_anchors(0)
+            source = f"platforma ({len(anchors)} kotwic)"
+        except Exception as exc:
+            source = f"lokalnie — kotwice niedostępne: {type(exc).__name__}"
+        finally:
+            await conn.stop()
+            outbox.close()
+    j = _journal(cfg)
+    try:
+        report = j.verify(anchors)
+    finally:
+        j.close()
+    report["anchors_source"] = source
+    return report
 
 
 # ── apply ──────────────────────────────────────────────────────────────────────
@@ -288,6 +348,8 @@ def build_parser() -> argparse.ArgumentParser:
     x = sub.add_parser("export-outbox", help="kopia oczekujących zdarzeń do pliku")
     x.add_argument("file", type=Path)
     sub.add_parser("rotate-identity", help="rotacja kluczy bramki")
+    v = sub.add_parser("verify-journal", help="weryfikacja łańcucha skrótów dziennika treści (z kotwicami platformy)")
+    v.add_argument("--offline", action="store_true", help="bez pobierania kotwic z platformy")
     d = sub.add_parser("diagnostics", help="zrzut diagnostyczny (bez treści)")
     d.add_argument("--out", type=Path)
     return p
@@ -316,6 +378,14 @@ def main(argv: Optional[list[str]] = None) -> int:
             r = asyncio.run(cmd_rotate(cfg))
             print(f"Klucze bramki {r['gateway_id']} zrotowane; nowy klucz publiczny: {r['new_signing_pubkey']}")
             print("Działający serwer przeładuje tożsamość przy najbliższym żądaniu do platformy.")
+        elif args.cmd == "verify-journal":
+            r = asyncio.run(cmd_verify_journal(cfg, args.offline))
+            print(f"Dziennik: wpisów {r['entries']}, łańcuch seq {r['base_seq']}→{r['head_seq']}, głowa {r['head_hash'][:16]}…")
+            print(f"Kotwice: {r['anchors_source']}; sprawdzone {r['anchors_checked']}, poza retencją {r['anchors_outside_retention']}")
+            for e in r["errors"]:
+                print(f"  BŁĄD: {e}")
+            print("Wynik: " + ("INTEGRALNOŚĆ POTWIERDZONA" if r["ok"] else "NIEZGODNOŚĆ — dziennik mógł zostać zmieniony"))
+            return 0 if r["ok"] else 1
         elif args.cmd == "diagnostics":
             r = asyncio.run(cmd_diagnostics(cfg))
             text = json.dumps(r, ensure_ascii=False, indent=2)

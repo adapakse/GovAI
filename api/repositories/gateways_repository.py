@@ -148,6 +148,31 @@ async def gateway_auth_record(gateway_id: str):
         "SELECT id, tenant_id, status, signing_pubkey, log_level FROM gateways WHERE id = $1", gateway_id)
 
 
+async def record_journal_anchor(gateway_id: str, seq: int, head: str) -> str:
+    """Kotwica łańcucha skrótów lokalnego dziennika treści (E3.4). Zwraca: new | same | conflict (ten sam seq,
+    inny skrót — dziennik przepisany) | regressed (seq mniejszy niż ostatnia kotwica — dziennik skrócony)."""
+    pool = get_pool()
+    row = await pool.fetchrow(
+        "SELECT head FROM gateway_journal_anchors WHERE gateway_id = $1 AND seq = $2", gateway_id, seq)
+    if row:
+        return "same" if row["head"] == head else "conflict"
+    last = await pool.fetchrow(
+        "SELECT seq FROM gateway_journal_anchors WHERE gateway_id = $1 ORDER BY seq DESC LIMIT 1", gateway_id)
+    if last and last["seq"] > seq:
+        return "regressed"
+    await pool.execute(
+        "INSERT INTO gateway_journal_anchors (gateway_id, seq, head) VALUES ($1, $2, $3) ON CONFLICT DO NOTHING",
+        gateway_id, seq, head)
+    return "new"
+
+
+async def list_journal_anchors(gateway_id: str, after_seq: int = 0, limit: int = 500):
+    pool = get_pool()
+    return await pool.fetch(
+        "SELECT seq, head, received_at FROM gateway_journal_anchors WHERE gateway_id = $1 AND seq > $2 "
+        "ORDER BY seq LIMIT $3", gateway_id, after_seq, limit)
+
+
 async def rotate_gateway_keys(gateway_id: str, signing_pubkey: str, encryption_pubkey: str):
     """Rotacja kluczy bramki (żądanie podpisane starym kluczem — routers/edge.py). Tylko bramka aktywna."""
     pool = get_pool()

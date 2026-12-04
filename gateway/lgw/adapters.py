@@ -17,10 +17,10 @@ import app_settings
 from config import settings as gw_settings
 from i18n import t
 from lgw.bundle_store import BundleStore, LoadedBundle
+from lgw.journal import Journal
 from lgw.outbox import Outbox
 from lgw.settings import LgwSettings
-from message_content import message_text
-from models import AgentRecord, AuditEntry, ProviderRecord
+from models import AgentRecord, AuditEntry, ContentRecord, ProviderRecord
 
 logger = logging.getLogger(__name__)
 
@@ -213,16 +213,40 @@ class BundleConfigSource:
 
 
 class OutboxEventSink:
-    """Audyt i nadzór → outbox (metadane). Sprawa nadzoru: treść zostaje w LGW (podgląd — E4)."""
+    """Audyt i nadzór → outbox (metadane). Treść wywołań i spraw nadzoru → lokalny dziennik treści
+    (journal.py, D11), jeśli włączony; podgląd sprawy w sieci klienta — E4.1."""
 
-    def __init__(self, outbox: Outbox, cfg: LgwSettings):
-        self.outbox, self.cfg = outbox, cfg
+    def __init__(self, outbox: Outbox, cfg: LgwSettings, journal: Optional[Journal] = None):
+        self.outbox, self.cfg, self.journal = outbox, cfg, journal
 
     async def start(self) -> None:
         logger.info("Local Gateway: outbox %s (oczekujących: %d)", self.outbox.path, self.outbox.pending())
+        if self.journal:
+            seq, _ = self.journal.head()
+            logger.info("Local Gateway: dziennik treści %s (wpisów: %d, głowa seq %d)", self.journal.path,
+                        self.journal.count(), seq)
+        else:
+            logger.warning("Local Gateway: dziennik treści WYŁĄCZONY (GOVAI_LGW_JOURNAL=0) — treść wywołań nie jest zapisywana")
 
     async def stop(self) -> None:
         self.outbox.close()
+        if self.journal:
+            self.journal.close()
+
+    def content(self, rec: ContentRecord) -> None:
+        if not self.journal:
+            return
+        try:
+            self.journal.append(rec.call_id, rec.kind, {
+                "event_type": rec.event_type, "agent_name": rec.agent_name, "task_id": rec.task_id, "model": rec.model,
+                "messages_original": rec.messages_original, "messages_forwarded": rec.messages_forwarded,
+                "output_texts": rec.output_texts, "oversight_id": rec.oversight_id,
+            }, agent_id=rec.agent_id, ref=rec.oversight_id)
+        except Exception:
+            logger.exception("Dziennik treści: zapis nie powiódł się (call_id=%s)", rec.call_id)
+        if self.journal.size_bytes() > 0.8 * self.cfg.journal_max_bytes:
+            logger.warning("Dziennik treści %d B przekracza 80%% limitu %d B — skróć retencję", self.journal.size_bytes(),
+                           self.cfg.journal_max_bytes)
 
     def audit(self, entry: AuditEntry) -> None:
         try:
@@ -243,17 +267,22 @@ class OutboxEventSink:
             "oversight_id": oversight_id, "decision_type": t("oversight.decisionType", risk=agent.risk_level.upper()),
             "ttl_expires_at": ttl_expires.isoformat(), "metadata": {"oversight_id": oversight_id},
         })
-        # Treść sprawy (ostatnia wiadomość użytkownika) — tylko lokalnie, do podglądu wariantu A (E4).
-        _store_case_locally(self.cfg, oversight_id, agent, messages)
+        # Treść sprawy trafia do lokalnego dziennika treści przez content() (proxy wywołuje je po oversight()).
         return oversight_id
 
     async def health(self) -> dict[str, str]:
         size = self.outbox.size_bytes()
+        out = {"outbox": "ok"}
         if size > self.cfg.outbox_max_bytes:
-            return {"outbox": f"error: {size} B > limit"}
-        if size > 0.8 * self.cfg.outbox_max_bytes:
-            return {"outbox": f"warning: {size} B (>80% limitu)"}
-        return {"outbox": "ok"}
+            out["outbox"] = f"error: {size} B > limit"
+        elif size > 0.8 * self.cfg.outbox_max_bytes:
+            out["outbox"] = f"warning: {size} B (>80% limitu)"
+        if self.journal:
+            jsize = self.journal.size_bytes()
+            out["journal"] = (f"warning: {jsize} B (>80% limitu)" if jsize > 0.8 * self.cfg.journal_max_bytes else "ok")
+        else:
+            out["journal"] = "disabled"
+        return out
 
     def _check_size(self) -> None:
         size = self.outbox.size_bytes()
@@ -276,17 +305,3 @@ def _entry_to_event(e: AuditEntry) -> dict[str, Any]:
         "data_sensitivity": e.data_sensitivity, "provider_id": e.provider_id, "metadata": meta,
     }
 
-
-def _store_case_locally(cfg: LgwSettings, oversight_id: str, agent: AgentRecord, messages: list[dict]) -> None:
-    """Treść sprawy nadzoru w katalogu danych (plik per sprawa). Podgląd i retencja — E4/E3.4."""
-    try:
-        d = cfg.data_dir / "oversight"
-        d.mkdir(parents=True, exist_ok=True)
-        last_user = next((message_text(m) for m in reversed(messages) if m.get("role") in ("user", "human")), "")
-        path = d / f"{oversight_id}.json"
-        import json
-        path.write_text(json.dumps({"oversight_id": oversight_id, "agent_id": agent.id, "agent_name": agent.name,
-                                    "created_at": time.time(), "content": last_user}, ensure_ascii=False), encoding="utf-8")
-        os.chmod(path, 0o600)
-    except Exception:
-        logger.exception("Nie udało się zapisać treści sprawy nadzoru %s lokalnie", oversight_id)

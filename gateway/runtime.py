@@ -17,7 +17,7 @@ import asyncio
 import logging
 from typing import Any, Optional, Protocol
 
-from models import AgentRecord, AuditEntry, ProviderRecord
+from models import AgentRecord, AuditEntry, ContentRecord, ProviderRecord
 
 logger = logging.getLogger(__name__)
 
@@ -56,6 +56,10 @@ class EventSink(Protocol):
 
     async def oversight(self, agent: AgentRecord, messages: list[dict], task_id: str, input_hash: str) -> str:
         """Nowa sprawa nadzoru; zwraca oversight_id."""
+
+    def content(self, record: ContentRecord) -> None:
+        """Treść wywołania do lokalnego dziennika treści (Local Gateway, D11). Bramka hostowana: nic —
+        treść nigdy nie trafia do platformy. Nie może blokować ani wywracać ścieżki odpowiedzi."""
 
     async def health(self) -> dict[str, str]: ...
 
@@ -131,6 +135,9 @@ class DbEventSink:
     async def oversight(self, agent: AgentRecord, messages: list[dict], task_id: str, input_hash: str) -> str:
         from oversight import push_oversight_task
         return await push_oversight_task(agent, messages, task_id, input_hash)
+
+    def content(self, record: ContentRecord) -> None:
+        return None   # platforma nie przechowuje treści wywołań (D1)
 
     async def health(self) -> dict[str, str]:
         from oversight import get_redis

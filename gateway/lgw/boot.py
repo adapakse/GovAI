@@ -11,6 +11,7 @@ from lgw.adapters import BundleConfigSource, OutboxEventSink
 from lgw.bundle_store import BundleStore
 from lgw.connector import Connector
 from lgw.identity import Identity
+from lgw.journal import Journal, load_key
 from lgw.outbox import Outbox
 from lgw.settings import settings as cfg
 
@@ -28,7 +29,8 @@ def build() -> tuple[BundleConfigSource, OutboxEventSink, Connector, Identity]:
     store = BundleStore(cfg.bundle_path, cfg.bundle_prev_path, cfg.platform_key_path)
     outbox = Outbox(cfg.outbox_path)
     config = BundleConfigSource(store, cfg, identity.tenant_id)
-    events = OutboxEventSink(outbox, cfg)
+    journal = open_journal(cfg) if cfg.journal_enabled else None
+    events = OutboxEventSink(outbox, cfg, journal)
 
     async def on_bundle() -> None:
         await app_settings.load()      # parametry z nowego pakietu
@@ -45,6 +47,8 @@ def build() -> tuple[BundleConfigSource, OutboxEventSink, Connector, Identity]:
             b = store.current()
             return {"version": "0.1.0", "bundle": b.digest[:16] if b else None, "bundle_age_days": round(b.age_days(), 2) if b else None,
                     "outbox_pending": outbox.pending(), "outbox_bytes": outbox.size_bytes(),
+                    "journal_entries": journal.count() if journal else None,
+                    "journal_head_seq": journal.head()[0] if journal else None,
                     "last_ok": connector.last_ok, "last_error": connector.last_error}
         if name == "restart":
             # Proces bezstanowy: zakończenie = restart przez orkiestrator (compose restart: always / K8s)
@@ -52,8 +56,16 @@ def build() -> tuple[BundleConfigSource, OutboxEventSink, Connector, Identity]:
             os.kill(os.getpid(), signal.SIGTERM); return {"restarting": True}
         return {"ignored": name}
 
-    connector = Connector(cfg, identity, store, outbox, on_bundle=on_bundle, on_command=on_command)
+    connector = Connector(cfg, identity, store, outbox, on_bundle=on_bundle, on_command=on_command, journal=journal)
     return config, events, connector, identity
+
+
+def open_journal(cfg) -> Journal:
+    """Dziennik treści; retencja: zmienna klienta → parametr z pakietu (panel) → 90 dni."""
+    key, _source = load_key(cfg.journal_key_path)
+    return Journal(cfg.journal_path, key,
+                   lambda: cfg.journal_retention_days or app_settings.get_int("gateway.journal_retention_days", 90),
+                   cfg.journal_max_bytes)
 
 
 async def start() -> None:

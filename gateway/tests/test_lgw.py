@@ -236,10 +236,10 @@ async def _test_outbox_event_sink_metadata_only(cfg, monkeypatch):
     assert "Kowalski" not in text                      # ani block_reason, ani treść nadzoru nie wychodzą
     ov = next(e for e in batch if e["kind"] == "oversight")
     assert ov["oversight_id"] == oid and ov["event_type"] == "oversight_pending" and ov["ttl_expires_at"]
-    # treść sprawy została lokalnie
-    local = json.loads((cfg.data_dir / "oversight" / f"{oid}.json").read_text(encoding="utf-8"))
-    assert "Kowalskiego" in local["content"]
-    assert (await sink.health())["outbox"] == "ok"
+    # treść sprawy nie ląduje jawnym tekstem na dysku (trafia do zaszyfrowanego dziennika przez content())
+    assert not (cfg.data_dir / "oversight").exists()
+    health = await sink.health()
+    assert health["outbox"] == "ok" and health["journal"] == "disabled"
     await sink.stop()
 
 
@@ -421,3 +421,104 @@ async def _test_allowed_providers_file(cfg, store):
 def test_config_source_without_bundle_reports_unavailable(cfg, store):
     src = BundleConfigSource(store, cfg, TENANT)
     assert "brak pakietu" in asyncio.run(src.unavailable())
+
+
+# ── E3.4: lokalny dziennik treści ──────────────────────────────────────────────
+
+def _journal(cfg, monkeypatch=None, retention=90):
+    from lgw.journal import Journal, load_key
+    key, _ = load_key(cfg.journal_key_path)
+    return Journal(cfg.journal_path, key, lambda: retention)
+
+
+def test_journal_encrypts_chains_and_detects_tampering(cfg):
+    import sqlite3
+    from lgw.journal import GENESIS_HASH
+    j = _journal(cfg)
+    assert j.head() == (0, GENESIS_HASH)
+    s1, h1 = j.append("c1", "call", {"messages_original": [{"role": "user", "content": "Jan Kowalski PESEL 80031307910"}],
+                                     "output_texts": ["ok"]}, agent_id=AGENT)
+    s2, h2 = j.append("c2", "oversight", {"messages_original": [{"role": "user", "content": "TAJNE"}]}, ref="ov-1")
+    assert (s1, s2) == (1, 2) and j.head() == (2, h2) and j.count() == 2
+    assert j.append("c1", "call", {"x": 1}) == (1, h1)           # idempotentne po call_id
+    # treść zaszyfrowana na dysku, odczyt tylko z kluczem; wyszukiwanie sprawy nadzoru po oversight_id
+    raw = cfg.journal_path.read_bytes() + (cfg.journal_path.with_name("journal.sqlite-wal").read_bytes()
+                                           if cfg.journal_path.with_name("journal.sqlite-wal").exists() else b"")
+    assert b"Kowalski" not in raw and b"TAJNE" not in raw
+    assert j.read("c1")["messages_original"][0]["content"].startswith("Jan Kowalski")
+    assert j.find_by_ref("ov-1")["call_id"] == "c2"
+    assert j.verify()["ok"]
+    # kotwice platformy: zgodne → OK; niezgodna → błąd; dalej niż głowa → błąd
+    assert j.verify([{"seq": 1, "head": h1}, {"seq": 2, "head": h2}])["anchors_checked"] == 2
+    assert not j.verify([{"seq": 1, "head": "f" * 64}])["ok"]
+    assert "skrócony" in j.verify([{"seq": 5, "head": "f" * 64}])["errors"][0]
+    j.close()
+    # manipulacja szyfrogramem wpisu 1 → łańcuch wykrywa bez klucza
+    db = sqlite3.connect(str(cfg.journal_path))
+    ct = db.execute("SELECT ciphertext FROM entries WHERE seq = 1").fetchone()[0]
+    db.execute("UPDATE entries SET ciphertext = ? WHERE seq = 1", (bytes([ct[0] ^ 1]) + ct[1:],)); db.commit(); db.close()
+    j = _journal(cfg)
+    rep = j.verify()
+    assert not rep["ok"] and any("wpis 1" in e for e in rep["errors"])
+    with pytest.raises(Exception):
+        j.read("c1")   # AES-GCM: zmieniony szyfrogram nie odszyfruje się
+    j.close()
+
+
+def test_journal_retention_moves_chain_base_and_keeps_anchors_verifiable(cfg):
+    j = _journal(cfg, retention=7)
+    now = time.time()
+    hashes = {}
+    for i in range(1, 6):
+        seq, h = j.append(f"c{i}", "call", {"i": i}, ts=now - (10 - i) * 86400)   # wiek 9..5 dni
+        hashes[seq] = h
+    anchors = [{"seq": s, "head": h} for s, h in hashes.items()]
+    removed = j.prune(now=now)                   # usuwa wpisy starsze niż 7 dni: seq 1 (9 dni), 2 (8 dni)
+    assert removed == 2 and j.base() == (2, hashes[2]) and j.count() == 3
+    rep = j.verify(anchors)
+    assert rep["ok"] and rep["anchors_checked"] == 4 and rep["anchors_outside_retention"] == 1   # seq 1 poza retencją
+    # usunięcie wpisu „od środka” po przycięciu — wykryte jako luka
+    import sqlite3
+    j.close()
+    db = sqlite3.connect(str(cfg.journal_path)); db.execute("DELETE FROM entries WHERE seq = 4"); db.commit(); db.close()
+    rep = _journal(cfg, retention=7).verify()
+    assert not rep["ok"] and any("luka" in e for e in rep["errors"])
+
+
+def test_journal_key_from_env_and_file(cfg, monkeypatch):
+    from lgw.journal import load_key
+    key, src = load_key(cfg.journal_key_path)
+    assert src == "file" and len(key) == 32 and cfg.journal_key_path.exists()
+    assert load_key(cfg.journal_key_path) == (key, "file")
+    monkeypatch.setenv("GOVAI_LGW_JOURNAL_KEY", "ab" * 32)
+    assert load_key(cfg.journal_key_path) == (bytes.fromhex("ab" * 32), "env")
+    monkeypatch.setenv("GOVAI_LGW_JOURNAL_KEY", "abcd")
+    with pytest.raises(ValueError):
+        load_key(cfg.journal_key_path)
+
+
+def test_outbox_sink_writes_content_only_to_journal(cfg, monkeypatch):
+    return asyncio.run(_test_outbox_sink_writes_content_only_to_journal(cfg, monkeypatch))
+
+
+async def _test_outbox_sink_writes_content_only_to_journal(cfg, monkeypatch):
+    from models import ContentRecord
+    j = _journal(cfg)
+    sink = OutboxEventSink(Outbox(cfg.outbox_path), cfg, j)
+    await sink.start()
+    agent = AgentRecord(id=AGENT, name="CRM", status="active", risk_level="high", requires_oversight=True,
+                        model_id="gpt-4.1-mini", allowed_data_cats=[], owner_email="o@x", team="t",
+                        monthly_budget_eur=0, tenant_id=TENANT)
+    monkeypatch.setattr("lgw.adapters.app_settings.get_int", lambda k, d=None: 60)
+    ov = await sink.oversight(agent, [{"role": "user", "content": "TREŚĆ SPRAWY"}], "task", "hash")
+    sink.content(ContentRecord(call_id="call-1", tenant_id=TENANT, agent_id=AGENT, agent_name="CRM", task_id="task",
+                               kind="oversight", event_type="oversight_required", model="gpt-4.1-mini",
+                               messages_original=[{"role": "user", "content": "TREŚĆ SPRAWY"}],
+                               messages_forwarded=[{"role": "user", "content": "<PERSON>"}], oversight_id=ov))
+    # outbox: tylko metadane; dziennik: treść pod oversight_id; brak plików z treścią jawnym tekstem
+    outbox_text = json.dumps(sink.outbox.peek(10), ensure_ascii=False)
+    assert "TREŚĆ" not in outbox_text and ov in outbox_text
+    assert j.find_by_ref(ov)["messages_original"][0]["content"] == "TREŚĆ SPRAWY"
+    assert not (cfg.data_dir / "oversight").exists()
+    assert (await sink.health())["journal"] == "ok"
+    await sink.stop()

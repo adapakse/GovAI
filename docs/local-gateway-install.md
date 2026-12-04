@@ -120,7 +120,27 @@ innej organizacji lub innej bramki, pakiet **starszy** niż bieżący (czas wyda
 więc podstawienie poprawnie podpisanego, ale starego pakietu nie działa — także przez `apply`), nieobsługiwany schemat.
 Wiek pakietu liczy się od chwili zapisu na dysku bramki, nie od zegara platformy.
 
-## 9. Rotacja klucza platformy
+## 9. Lokalny dziennik treści
+
+Domyślnie **włączony** (D11): treść każdego wywołania (wiadomości oryginalne, wiadomości przekazane modelowi po
+akcjach profilu PII, odpowiedź) oraz treść spraw nadzoru trafia do `DATA_DIR/journal.sqlite`, każdy wpis zaszyfrowany
+AES-256-GCM. Do platformy nie trafia nic z tej treści.
+
+- **Klucz szyfrowania**: `GOVAI_LGW_JOURNAL_KEY` (64 znaki hex, np. z sejfu klienta) albo plik `DATA_DIR/journal.key`
+  generowany przy pierwszym użyciu (0600). **Zabezpiecz kopię klucza** — bez niego treść jest nieodczytywalna
+  (`status` pokazuje źródło klucza).
+- **Retencja**: `GOVAI_LGW_JOURNAL_RETENTION_DAYS` (zmienna klienta) → inaczej parametr organizacji w panelu
+  (*Retencja lokalnego dziennika treści*, domyślnie 90 dni). Starsze wpisy są usuwane automatycznie.
+- **Integralność**: wpisy tworzą łańcuch skrótów (po szyfrogramach — weryfikacja nie wymaga klucza). Bramka wysyła
+  w heartbeacie tylko **kotwicę** (numer i skrót głowy łańcucha); platforma zapamiętuje kotwice i zgłasza, gdy
+  kolejna kotwica jest niezgodna z wcześniejszą (`conflict` — dziennik przepisany) lub wsteczna (`regressed` — skrócony).
+  `govai-lgw verify-journal` przelicza łańcuch lokalnie i porównuje z kotwicami platformy (`--offline` — bez platformy);
+  wynik `INTEGRALNOŚĆ POTWIERDZONA` albo lista niezgodności (kod wyjścia 1). Kotwice starsze niż retencja są
+  raportowane jako „poza retencją”.
+- Wyłączenie: `GOVAI_LGW_JOURNAL=0` (ostrzeżenie w logu i `health: journal: disabled`). Limit rozmiaru
+  `GOVAI_LGW_JOURNAL_MAX_BYTES` (domyślnie 10 GiB) — ostrzeżenie od 80 %.
+
+## 10. Rotacja klucza platformy
 
 Bramka weryfikuje pakiety wyłącznie kluczem przypiętym przy rejestracji. Gdy GovAI rotuje klucz podpisu, przez okres
 przejściowy pakiety (podpisane dotychczasowym kluczem) niosą klucz następny — bramka zapamiętuje go

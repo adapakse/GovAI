@@ -268,6 +268,17 @@ async def list_commands(gateway_id: str, user: CurrentUser = Depends(get_current
     return [_row_to_dict(r) for r in await gateways_repo.list_commands(gateway_id)]
 
 
+@router.get("/gateways/{gateway_id}/journal-anchors")
+async def list_journal_anchors(gateway_id: str, after_seq: int = 0, user: CurrentUser = Depends(get_current_user)):
+    """Kotwice lokalnego dziennika treści bramki (E3.4): platforma zna tylko numer i skrót głowy łańcucha —
+    administrator widzi, że dziennik rośnie i kiedy ostatnio zakotwiczono; weryfikacja treści tylko w sieci klienta."""
+    row = await gateways_repo.get_gateway(gateway_id)
+    if not row:
+        raise HTTPException(404, t("gateways.errors.not_found"))
+    rows = await gateways_repo.list_journal_anchors(gateway_id, max(0, after_seq))
+    return [{"seq": r["seq"], "head": r["head"], "received_at": r["received_at"].isoformat()} for r in rows]
+
+
 @router.post("/edge/v1/enroll")
 async def enroll_gateway(body: EnrollRequest):
     """Bramka przedstawia jednorazowy token i swoje klucze publiczne. Organizacja wynika z tokenu —

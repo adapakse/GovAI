@@ -132,3 +132,22 @@ class AuditEntry:
     metadata: dict = field(default_factory=dict)
     # Organizacja, do której należy wpis — wymagana (bez niej wpis nie jest zapisywany).
     tenant_id: Optional[str] = None
+
+
+@dataclass
+class ContentRecord:
+    """Treść wywołania dla lokalnego dziennika treści Local Gateway (projekt §7, D11): oryginalne
+    wiadomości, wiadomości przekazane modelowi (po akcjach profilu PII) i odpowiedź. Bramka hostowana
+    tej treści nie zapisuje (DbEventSink.content jest pusty) — do platformy idą wyłącznie metadane."""
+    call_id: str
+    tenant_id: str
+    agent_id: str
+    agent_name: str
+    task_id: str
+    kind: str                       # call | oversight
+    event_type: str
+    model: Optional[str]
+    messages_original: list[dict]
+    messages_forwarded: list[dict]
+    output_texts: list[str] = field(default_factory=list)
+    oversight_id: Optional[str] = None

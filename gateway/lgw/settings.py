@@ -27,6 +27,11 @@ class LgwSettings:
     outbox_max_bytes: int = field(default_factory=lambda: int(_env("OUTBOX_MAX_BYTES", str(2 * 1024 ** 3))))
     # Przypięta lista dozwolonych hostów dostawców AI (plik klienta, jeden host na wiersz; pusty = brak ograniczeń)
     allowed_providers_file: Path = field(default_factory=lambda: Path(_env("ALLOWED_PROVIDERS_FILE", "/etc/govai/allowed-providers.txt")))
+    # Lokalny dziennik treści (D11): domyślnie włączony; retencja — zmienna klienta, inaczej parametr
+    # gateway.journal_retention_days z pakietu (panel), inaczej 90 dni. Klucz: GOVAI_LGW_JOURNAL_KEY albo plik.
+    journal_enabled: bool = field(default_factory=lambda: _env("JOURNAL", "1") not in ("0", "false", "off"))
+    journal_retention_days: int = field(default_factory=lambda: int(_env("JOURNAL_RETENTION_DAYS", "0")))   # 0 = z pakietu
+    journal_max_bytes: int = field(default_factory=lambda: int(_env("JOURNAL_MAX_BYTES", str(10 * 1024 ** 3))))
 
     @property
     def bundle_path(self) -> Path:
@@ -47,6 +52,14 @@ class LgwSettings:
     @property
     def platform_key_path(self) -> Path:
         return self.data_dir / "platform-key.json"
+
+    @property
+    def journal_path(self) -> Path:
+        return self.data_dir / "journal.sqlite"
+
+    @property
+    def journal_key_path(self) -> Path:
+        return self.data_dir / "journal.key"
 
 
 settings = LgwSettings()

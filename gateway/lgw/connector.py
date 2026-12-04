@@ -15,6 +15,7 @@ import httpx
 
 from lgw.bundle_store import BundleRejected, BundleStore
 from lgw.identity import Identity
+from lgw.journal import Journal
 from lgw.outbox import Outbox
 from lgw.settings import LgwSettings
 
@@ -26,8 +27,9 @@ GATEWAY_VERSION = "0.1.0"
 class Connector:
     def __init__(self, cfg: LgwSettings, identity: Identity, store: BundleStore, outbox: Outbox,
                  on_bundle: Optional[Callable[[], Awaitable[None]]] = None,
-                 on_command: Optional[Callable[[dict], Awaitable[dict]]] = None):
-        self.cfg, self.identity, self.store, self.outbox = cfg, identity, store, outbox
+                 on_command: Optional[Callable[[dict], Awaitable[dict]]] = None,
+                 journal: Optional[Journal] = None):
+        self.cfg, self.identity, self.store, self.outbox, self.journal = cfg, identity, store, outbox, journal
         self.on_bundle, self.on_command = on_bundle, on_command
         self._client = httpx.AsyncClient(base_url=cfg.platform_url, timeout=30.0)
         self._tasks: list[asyncio.Task] = []
@@ -40,13 +42,15 @@ class Connector:
         # Ścieżka w podpisie = ścieżka widziana przez API (za edge: /api/edge/v1/… → API widzi /edge/v1/…)
         return "/edge/v1" + suffix
 
-    async def _request(self, method: str, suffix: str, body: Optional[dict] = None, headers: Optional[dict] = None):
+    async def _request(self, method: str, suffix: str, body: Optional[dict] = None, headers: Optional[dict] = None,
+                       params: Optional[dict] = None):
         raw = json.dumps(body).encode() if body is not None else b""
-        h = self.identity.sign_headers(method, self._path(suffix), raw)
+        h = self.identity.sign_headers(method, self._path(suffix), raw)   # podpis obejmuje ścieżkę bez query
         if body is not None:
             h["Content-Type"] = "application/json"
         h.update(headers or {})
-        r = await self._client.request(method, self._path(suffix), content=raw if body is not None else None, headers=h)
+        r = await self._client.request(method, self._path(suffix), content=raw if body is not None else None,
+                                       headers=h, params=params)
         if r.status_code == 401:
             raise PermissionError("platforma odrzuciła podpis bramki (unieważniona? zły czas?)")
         return r
@@ -145,13 +149,27 @@ class Connector:
 
     async def heartbeat(self) -> dict:
         cur = self.store.current()
-        r = await self._request("POST", "/heartbeat", {
-            "gateway_version": GATEWAY_VERSION, "bundle_digest": cur.digest if cur else None,
-            "outbox_pending": self.outbox.pending()})
+        body = {"gateway_version": GATEWAY_VERSION, "bundle_digest": cur.digest if cur else None,
+                "outbox_pending": self.outbox.pending()}
+        if self.journal:
+            seq, head = self.journal.head()
+            if seq > 0:
+                body["journal_head"] = {"seq": seq, "head": head}   # kotwica łańcucha — bez treści
+        r = await self._request("POST", "/heartbeat", body)
         if r.status_code != 200:
             raise RuntimeError(f"heartbeat: HTTP {r.status_code}")
         self._ok()
-        return r.json()
+        res = r.json()
+        if res.get("journal_anchor") in ("conflict", "regressed"):
+            logger.error("Platforma zgłasza niezgodność kotwicy dziennika treści (%s) — lokalny dziennik mógł zostać "
+                         "zmieniony; uruchom: govai-lgw verify-journal", res["journal_anchor"])
+        return res
+
+    async def fetch_anchors(self, after_seq: int = 0) -> list[dict]:
+        r = await self._request("GET", "/journal-anchors", params={"after_seq": after_seq})
+        if r.status_code != 200:
+            raise RuntimeError(f"kotwice: HTTP {r.status_code}")
+        return r.json().get("anchors", [])
 
     def start(self) -> None:
         self._tasks = [

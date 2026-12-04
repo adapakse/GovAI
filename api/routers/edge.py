@@ -298,12 +298,19 @@ def _publish_live(tenant_id: str, events: list[EdgeEvent]) -> None:
 
 # ── Heartbeat ──────────────────────────────────────────────────────────────────
 
+class JournalHead(BaseModel):
+    """Kotwica lokalnego dziennika treści (E3.4): numer i skrót głowy łańcucha — bez treści."""
+    seq: int = Field(ge=1)
+    head: str = Field(min_length=64, max_length=64, pattern=r"^[0-9a-f]{64}$")
+
+
 class Heartbeat(BaseModel):
     gateway_version: Optional[str] = Field(None, max_length=64)
     bundle_digest: Optional[str] = Field(None, min_length=64, max_length=64)
     outbox_pending: Optional[int] = Field(None, ge=0)
     deployment_kind: Optional[str] = None
     uptime_seconds: Optional[int] = Field(None, ge=0)
+    journal_head: Optional[JournalHead] = None
 
     @field_validator("deployment_kind")
     @classmethod
@@ -322,9 +329,23 @@ async def heartbeat(body: Heartbeat, gw: GatewayContext = Depends(signed_gateway
             current = (await build_signed_bundle(gateway_id=gw.gateway_id))["digest"]
         except bundle_service.BundleSigningUnavailable:
             current = None
+        anchor = None
+        if body.journal_head:
+            anchor = await gateways_repo.record_journal_anchor(gw.gateway_id, body.journal_head.seq, body.journal_head.head)
+            if anchor in ("conflict", "regressed"):
+                logger.warning("Bramka %s: kotwica dziennika treści seq %d — %s (dziennik zmieniony lub skrócony?)",
+                               gw.gateway_id, body.journal_head.seq, anchor)
     return {"ok": True, "server_time": datetime.now(timezone.utc).isoformat(),
             "bundle_current": current is not None and body.bundle_digest == current,
-            "log_level": gw.log_level}
+            "log_level": gw.log_level, "journal_anchor": anchor}
+
+
+@router.get("/journal-anchors")
+async def journal_anchors(gw: GatewayContext = Depends(signed_gateway), after_seq: int = 0, limit: int = 500):
+    """Kotwice tej bramki do `govai-lgw verify-journal` — bramka porównuje je z lokalnym łańcuchem."""
+    async with tenant_db(gw.tenant_id):
+        rows = await gateways_repo.list_journal_anchors(gw.gateway_id, max(0, after_seq), min(max(1, limit), 2000))
+    return {"anchors": [{"seq": r["seq"], "head": r["head"], "received_at": r["received_at"].isoformat()} for r in rows]}
 
 
 # ── Rotacja kluczy bramki (E3.2, `govai-lgw rotate-identity`) ──────────────────

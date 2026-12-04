@@ -187,3 +187,24 @@ def test_heartbeat_updates_state(api, lgw):
     assert r.json()["ok"] is True and r.json()["bundle_current"] is False
     row = admin_fetch("SELECT gateway_version, outbox_pending FROM gateways WHERE id = $1", uuid.UUID(lgw.gateway_id))[0]
     assert row["gateway_version"] == "0.1.0" and row["outbox_pending"] == 3
+
+
+def test_journal_anchors_recorded_and_isolated(api, org_a, org_b, lgw):
+    h1, h2, h1b = "a" * 64, "b" * 64, "c" * 64
+    hb = lambda seq, head: lgw.request("POST", "/edge/v1/heartbeat", {"gateway_version": "0.1.0", "journal_head": {"seq": seq, "head": head}})
+    assert hb(1, h1).json()["journal_anchor"] == "new"
+    assert hb(1, h1).json()["journal_anchor"] == "same"
+    assert hb(1, h1b).json()["journal_anchor"] == "conflict"      # ten sam seq, inny skrót → dziennik przepisany
+    assert hb(2, h2).json()["journal_anchor"] == "new"
+    # kotwica wstecz (dziennik skrócony) — nie nadpisuje, zgłaszana
+    assert hb(1, h1).json()["journal_anchor"] == "same"
+    r = lgw.request("POST", "/edge/v1/heartbeat", {"journal_head": {"seq": 0, "head": h1}})
+    assert r.status_code == 422
+    # bramka pobiera swoje kotwice (verify-journal); zapisane są wyłącznie oryginalne
+    got = lgw.request("GET", "/edge/v1/journal-anchors").json()["anchors"]
+    assert [(a["seq"], a["head"]) for a in got] == [(1, h1), (2, h2)]
+    assert lgw.request("GET", "/edge/v1/journal-anchors", extra=None).status_code == 200
+    # panel: administrator własnej organizacji widzi kotwice; inna organizacja — 404 (RLS)
+    assert len(api.get(f"/gateways/{lgw.gateway_id}/journal-anchors", headers=auth(org_a.token)).json()) == 2
+    assert api.get(f"/gateways/{lgw.gateway_id}/journal-anchors", headers=auth(org_b.admin_token)).status_code == 404
+    assert admin_fetch("SELECT count(*) AS n FROM gateway_journal_anchors WHERE gateway_id = $1", uuid.UUID(lgw.gateway_id))[0]["n"] == 2
