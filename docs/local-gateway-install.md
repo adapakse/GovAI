@@ -102,7 +102,7 @@ Zdarzenie audytu pojawia się w panelu (Dziennik audytu, z oznaczeniem bramki) w
 |---|---|
 | `enroll <token> [--deployment vm-compose\|k8s-helm\|other] [--force]` | rejestracja; `--force` = nowa tożsamość (stara → `identity.prev.json`), wymaga nowej bramki/tokenu w panelu |
 | `status [--json]` | tożsamość, klucz platformy, pakiet (skrót, wiek, limit), liczby agentów/kluczy/polityk, poświadczenia dostawców (obecność), outbox, kwarantanna |
-| `apply <plik>` | **pakiet awaryjny** otrzymany od GovAI poza siecią (np. platforma niedostępna, a trzeba unieważnić klucz): plik podpisany kluczem platformy; pakiet innej organizacji/bramki lub ze złym podpisem jest odrzucany. Serwer widzi zmianę bez restartu |
+| `apply <plik>` | **pakiet awaryjny** otrzymany od GovAI poza siecią (np. platforma niedostępna, a trzeba unieważnić klucz): plik podpisany kluczem platformy; pakiet innej organizacji/bramki, ze złym podpisem lub starszy niż bieżący jest odrzucany. Serwer widzi zmianę bez restartu. Kontener ma system plików tylko do odczytu (`docker cp` nie działa) — plik przez stdin: `docker compose exec -T lgw sh -c 'cat > /tmp/pakiet.json' < pakiet.json && docker compose exec lgw govai-lgw apply /tmp/pakiet.json` |
 | `export-outbox <plik>` | kopia oczekujących zdarzeń (tylko metadane) — do diagnostyki / ręcznego przekazania; outbox bez zmian |
 | `rotate-identity` | nowa para kluczy; żądanie podpisane starym kluczem + dowód nowym; stary klucz przestaje działać natychmiast, serwer przeładowuje tożsamość sam |
 | `diagnostics [--out plik]` | zrzut do zgłoszenia: wersje, ustawienia (bez sekretów), `status`, miejsce na dysku, osiągalność platformy, `health` serwera. **Nie zawiera treści** |

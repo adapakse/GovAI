@@ -72,9 +72,15 @@ jobs:
       - name: Testy izolacji
         run: sh tests/isolation/run.sh
 
+      # E2E Local Gateway (plan local-gateway, E3.7): drugi kontener obrazu bramki w trybie LGW ↔ ten stos.
+      - name: E2E Local Gateway
+        run: sh tests/lgw-e2e/run.sh
+
       - name: Logi przy błędzie
         if: failure()
-        run: docker compose logs --tail 200 api gateway postgres
+        run: |
+          docker compose logs --tail 200 api gateway postgres
+          docker logs --tail 100 govai-lgw-e2e 2>/dev/null || true
 
   build:
     runs-on: ubuntu-latest
