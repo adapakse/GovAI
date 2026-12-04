@@ -1,0 +1,82 @@
+{
+  "actions": {
+    "newToken": "New token",
+    "revoke": "Revoke"
+  },
+  "adminOnly": "Gateways are managed by a partner or IT administrator.",
+  "bundle": {
+    "contents": "Contents: {agents} agents, {policies} policies, {keys} API keys (hashes only), {providers} providers (no secrets).",
+    "days": "{count} days",
+    "digest": "Digest (version)",
+    "download": "Download bundle (.govai)",
+    "hint": "The same signed bundle that gateways fetch from the platform. The .govai file is the emergency bundle for gateways without connectivity: govai-lgw apply PLIK.govai.",
+    "issuedAt": "Issued",
+    "keyId": "Signing key",
+    "maxStale": "Offline operation",
+    "preview": "Configuration bundle",
+    "title": "Organisation configuration bundle"
+  },
+  "columns": {
+    "actions": "Actions",
+    "deployment": "Deployment",
+    "lastSeen": "Last contact",
+    "name": "Gateway",
+    "outbox": "Outbox",
+    "status": "Status",
+    "version": "Version"
+  },
+  "commands": {
+    "hint": "A fixed set of commands with known behaviour, fetched by the gateway over its outbound channel. Remote scripts are not supported.",
+    "history": "Command history",
+    "names": {
+      "diagnostics": "Diagnostics",
+      "flush": "Flush outbox",
+      "reload": "Reload configuration",
+      "restart": "Restart",
+      "set_log_level": "Set log level"
+    },
+    "none": "No commands.",
+    "status": {
+      "acked": "done",
+      "delivered": "delivered",
+      "expired": "expired",
+      "failed": "failed",
+      "pending": "pending"
+    },
+    "title": "Commands"
+  },
+  "create": {
+    "environment": "Environment (e.g. prod, test)",
+    "hint": "The enrollment token is valid for 24 h and shown only once. On the customer VM or cluster: govai-lgw enroll TOKEN.",
+    "name": "Name (e.g. prod-aks)",
+    "submit": "Create and show token",
+    "title": "New gateway"
+  },
+  "details": {
+    "bundleVersion": "Bundle in use",
+    "enrolledAt": "Enrolled",
+    "gaps": "Sequence gaps",
+    "lastSeq": "Last event sequence",
+    "title": "Gateway {name}"
+  },
+  "empty": "No gateways yet. Create the first one to receive an enrollment token.",
+  "gaps": "event sequence gaps: {count}",
+  "loading": "Loading…",
+  "revoke": {
+    "message": "Gateway “{name}” will no longer be accepted by the platform: it will not fetch the configuration bundle or send events. This cannot be undone — to redeploy, create a new gateway.",
+    "title": "Revoke the gateway?"
+  },
+  "stale": "no contact > {minutes} min",
+  "status": {
+    "active": "active",
+    "pending": "awaiting enrollment",
+    "revoked": "revoked"
+  },
+  "subtitle": "Gateways running in your organisation’s infrastructure: enrollment, status, commands and the configuration bundle.",
+  "title": "Local Gateways",
+  "token": {
+    "description": "Single-use, valid until {expires}. Hand it to the infrastructure administrator over a secure channel; the gateway enrols with it once, then it stops working.",
+    "label": "Token",
+    "title": "Enrollment token — {name}"
+  }
+}

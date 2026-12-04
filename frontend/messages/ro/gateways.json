@@ -1,0 +1,82 @@
+{
+  "actions": {
+    "newToken": "Token nou",
+    "revoke": "Revocă"
+  },
+  "adminOnly": "Gateway-urile sunt gestionate de un partener sau de un administrator IT.",
+  "bundle": {
+    "contents": "Conținut: {agents} agenți, {policies} politici, {keys} chei API (doar hash-uri), {providers} furnizori (fără secrete).",
+    "days": "{count} zile",
+    "digest": "Rezumat (versiune)",
+    "download": "Descarcă pachetul (.govai)",
+    "hint": "Același pachet semnat pe care gateway-urile îl descarcă de pe platformă. Fișierul .govai este pachetul de urgență pentru gateway-uri fără conectivitate: govai-lgw apply PLIK.govai.",
+    "issuedAt": "Generat",
+    "keyId": "Cheie de semnare",
+    "maxStale": "Funcționare offline",
+    "preview": "Pachet de configurare",
+    "title": "Pachetul de configurare al organizației"
+  },
+  "columns": {
+    "actions": "Acțiuni",
+    "deployment": "Implementare",
+    "lastSeen": "Ultimul contact",
+    "name": "Gateway",
+    "outbox": "Outbox",
+    "status": "Stare",
+    "version": "Versiune"
+  },
+  "commands": {
+    "hint": "Set fix de comenzi cu comportament cunoscut, preluate de gateway prin canalul de ieșire. Scripturile la distanță nu sunt acceptate.",
+    "history": "Istoricul comenzilor",
+    "names": {
+      "diagnostics": "Diagnosticare",
+      "flush": "Trimite outbox",
+      "reload": "Reîncarcă configurația",
+      "restart": "Repornire",
+      "set_log_level": "Setează nivelul jurnalului"
+    },
+    "none": "Nicio comandă.",
+    "status": {
+      "acked": "executată",
+      "delivered": "livrată",
+      "expired": "expirată",
+      "failed": "eroare",
+      "pending": "în așteptare"
+    },
+    "title": "Comenzi"
+  },
+  "create": {
+    "environment": "Mediu (de ex. prod, test)",
+    "hint": "Tokenul de înregistrare este valabil 24 h și afișat o singură dată. Pe VM-ul sau clusterul clientului: govai-lgw enroll TOKEN.",
+    "name": "Nume (de ex. prod-aks)",
+    "submit": "Creează și afișează tokenul",
+    "title": "Gateway nou"
+  },
+  "details": {
+    "bundleVersion": "Pachet în uz",
+    "enrolledAt": "Înregistrat",
+    "gaps": "Goluri în secvență",
+    "lastSeq": "Ultima secvență de evenimente",
+    "title": "Gateway {name}"
+  },
+  "empty": "Niciun gateway. Creați primul pentru a primi un token de înregistrare.",
+  "gaps": "goluri în secvența de evenimente: {count}",
+  "loading": "Se încarcă…",
+  "revoke": {
+    "message": "Gateway-ul „{name}” nu va mai fi acceptat de platformă: nu va descărca pachetul de configurare și nu va trimite evenimente. Operațiunea nu poate fi anulată — pentru reimplementare, creați un gateway nou.",
+    "title": "Revocați gateway-ul?"
+  },
+  "stale": "fără contact > {minutes} min",
+  "status": {
+    "active": "activ",
+    "pending": "așteaptă înregistrarea",
+    "revoked": "revocat"
+  },
+  "subtitle": "Gateway-uri care rulează în infrastructura organizației: înregistrare, stare, comenzi și pachet de configurare.",
+  "title": "Local Gateway-uri",
+  "token": {
+    "description": "De unică folosință, valabil până la {expires}. Predați-l administratorului infrastructurii printr-un canal securizat; gateway-ul se înregistrează cu el o dată, apoi tokenul nu mai funcționează.",
+    "label": "Token",
+    "title": "Token de înregistrare — {name}"
+  }
+}

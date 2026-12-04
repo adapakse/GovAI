@@ -1,0 +1,82 @@
+{
+  "actions": {
+    "newToken": "Nuevo token",
+    "revoke": "Revocar"
+  },
+  "adminOnly": "Las pasarelas las gestiona un socio o un administrador de TI.",
+  "bundle": {
+    "contents": "Contenido: {agents} agentes, {policies} políticas, {keys} claves API (solo hashes), {providers} proveedores (sin secretos).",
+    "days": "{count} días",
+    "digest": "Resumen (versión)",
+    "download": "Descargar paquete (.govai)",
+    "hint": "El mismo paquete firmado que las pasarelas descargan de la plataforma. El archivo .govai es el paquete de emergencia para pasarelas sin conectividad: govai-lgw apply PLIK.govai.",
+    "issuedAt": "Generado",
+    "keyId": "Clave de firma",
+    "maxStale": "Funcionamiento sin conexión",
+    "preview": "Paquete de configuración",
+    "title": "Paquete de configuración de la organización"
+  },
+  "columns": {
+    "actions": "Acciones",
+    "deployment": "Despliegue",
+    "lastSeen": "Último contacto",
+    "name": "Pasarela",
+    "outbox": "Outbox",
+    "status": "Estado",
+    "version": "Versión"
+  },
+  "commands": {
+    "hint": "Conjunto fijo de comandos de comportamiento conocido, recuperados por la pasarela por su canal de salida. No se admiten scripts remotos.",
+    "history": "Historial de comandos",
+    "names": {
+      "diagnostics": "Diagnóstico",
+      "flush": "Enviar outbox",
+      "reload": "Recargar configuración",
+      "restart": "Reiniciar",
+      "set_log_level": "Fijar nivel de registro"
+    },
+    "none": "Sin comandos.",
+    "status": {
+      "acked": "ejecutado",
+      "delivered": "entregado",
+      "expired": "caducado",
+      "failed": "error",
+      "pending": "pendiente"
+    },
+    "title": "Comandos"
+  },
+  "create": {
+    "environment": "Entorno (p. ej. prod, test)",
+    "hint": "El token de registro es válido 24 h y se muestra una sola vez. En la VM o el clúster del cliente: govai-lgw enroll TOKEN.",
+    "name": "Nombre (p. ej. prod-aks)",
+    "submit": "Crear y mostrar el token",
+    "title": "Nueva pasarela"
+  },
+  "details": {
+    "bundleVersion": "Paquete en uso",
+    "enrolledAt": "Registrada",
+    "gaps": "Huecos en la secuencia",
+    "lastSeq": "Última secuencia de eventos",
+    "title": "Pasarela {name}"
+  },
+  "empty": "Aún no hay pasarelas. Crea la primera para recibir un token de registro.",
+  "gaps": "huecos en la secuencia de eventos: {count}",
+  "loading": "Cargando…",
+  "revoke": {
+    "message": "La pasarela «{name}» dejará de ser aceptada por la plataforma: no descargará el paquete de configuración ni enviará eventos. No se puede deshacer — para volver a desplegar, crea una nueva pasarela.",
+    "title": "¿Revocar la pasarela?"
+  },
+  "stale": "sin contacto > {minutes} min",
+  "status": {
+    "active": "activa",
+    "pending": "pendiente de registro",
+    "revoked": "revocada"
+  },
+  "subtitle": "Pasarelas que se ejecutan en la infraestructura de la organización: registro, estado, comandos y paquete de configuración.",
+  "title": "Local Gateways",
+  "token": {
+    "description": "De un solo uso, válido hasta {expires}. Entrégalo al administrador de infraestructura por un canal seguro; la pasarela se registra con él una vez y después deja de funcionar.",
+    "label": "Token",
+    "title": "Token de registro — {name}"
+  }
+}

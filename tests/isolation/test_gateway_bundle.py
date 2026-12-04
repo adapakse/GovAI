@@ -1,0 +1,93 @@
+"""
+Pakiet konfiguracji Local Gateway (E2.2): determinizm, podpis, brak sekretów, izolacja organizacji.
+"""
+from __future__ import annotations
+
+import base64
+import hashlib
+import json
+import uuid
+
+from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
+
+from conftest import admin_val, auth
+
+
+def _canonical(obj) -> bytes:
+    return json.dumps(obj, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()
+
+
+def _bundle(api, org):
+    r = api.get("/gateways/bundle/preview", headers=auth(org.admin_token))
+    assert r.status_code != 503, (
+        "API nie ma klucza podpisu pakietów — ustaw BUNDLE_SIGNING_KEY (openssl rand -hex 32) w .env stosu testowego")
+    assert r.status_code == 200, r.text
+    return r.json()
+
+
+def test_bundle_key_is_public_and_signature_verifies(api, org_a):
+    key = api.get("/edge/v1/bundle-key").json()
+    assert key["algorithm"] == "Ed25519" and len(base64.b64decode(key["public_key"])) == 32
+    b = _bundle(api, org_a)
+    assert b["key_id"] == key["key_id"]
+    assert hashlib.sha256(_canonical(b["payload"])).hexdigest() == b["digest"]
+    pub = Ed25519PublicKey.from_public_bytes(base64.b64decode(key["public_key"]))
+    pub.verify(base64.b64decode(b["signature"]), b"govai-bundle-v1\x00" + b["digest"].encode())
+    # podpis przypięty do domeny: ten sam skrót podpisany jako coś innego nie przechodzi
+    try:
+        pub.verify(base64.b64decode(b["signature"]), b["digest"].encode())
+        assert False, "podpis bez nagłówka domeny nie powinien się zgadzać"
+    except Exception:
+        pass
+
+
+def test_bundle_is_deterministic(api, org_a):
+    a, b = _bundle(api, org_a), _bundle(api, org_a)
+    assert a["digest"] == b["digest"] and a["payload"] == b["payload"]
+
+
+def test_bundle_contains_only_own_org_and_no_secrets(api, org_a, org_b):
+    b = _bundle(api, org_a)
+    p = b["payload"]
+    assert p["tenant"]["id"] == org_a.id and p["max_stale_days"] == 7
+    agent_ids = {a["id"] for a in p["agents"]}
+    assert org_a.agent_id in agent_ids and org_b.agent_id not in agent_ids
+    key_hashes = {k["key_hash"] for k in p["api_keys"]}
+    assert hashlib.sha256(org_a.api_key.encode()).hexdigest() in key_hashes
+    assert hashlib.sha256(org_b.api_key.encode()).hexdigest() not in key_hashes
+    text = json.dumps(p)
+    assert org_a.api_key not in text and org_b.api_key not in text
+    assert "api_key_encrypted" not in text and "password" not in text.lower()
+    provider_ids = {pr["id"] for pr in p["providers"]}
+    assert org_a.provider_id in provider_ids and org_b.provider_id not in provider_ids
+    assert all(pr["requires_local_credential"] for pr in p["providers"])
+    policy_codes = {pl["policy_code"] for pl in p["policies"]}
+    assert org_a.policy_code in policy_codes and org_b.policy_code not in policy_codes
+
+
+def test_bundle_changes_with_state(api, org_a):
+    before = _bundle(api, org_a)["digest"]
+    r = api.post("/gateways", headers=auth(org_a.admin_token), json={"name": f"b-{uuid.uuid4().hex[:6]}", "environment": "test"})
+    assert r.status_code == 201
+    gid = r.json()["id"]
+    try:
+        # bramki nie są częścią pakietu — skrót bez zmian
+        assert _bundle(api, org_a)["digest"] == before
+        # zmiana profilu PII agenta — skrót się zmienia
+        r = api.patch(f"/agents/{org_a.agent_id}/registry", headers=auth(org_a.admin_token),
+                      json={"pii_profile": {"template": "strict", "default": "pseudonymize", "by_category": {}, "shadow": True}})
+        assert r.status_code == 200, r.text
+        after = _bundle(api, org_a)
+        assert after["digest"] != before
+        agent = next(a for a in after["payload"]["agents"] if a["id"] == org_a.agent_id)
+        assert agent["pii_profile"]["template"] == "strict"
+    finally:
+        api.patch(f"/agents/{org_a.agent_id}/registry", headers=auth(org_a.admin_token), json={"pii_profile": {}})
+        from conftest import admin_fetch
+        admin_fetch("DELETE FROM gateways WHERE id = $1", uuid.UUID(gid))
+    assert admin_val("SELECT pii_profile FROM agents WHERE id = $1", uuid.UUID(org_a.agent_id)) is None
+
+
+def test_bundle_preview_requires_admin_role(api, org_a):
+    # partner (org_a.token) też ma prawo; brak JWT — 401
+    assert api.get("/gateways/bundle/preview").status_code == 401

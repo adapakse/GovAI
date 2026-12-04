@@ -2,11 +2,19 @@
   "errors": {
     "already_enrolled": "La pasarela ya está registrada — no hace falta un nuevo token. Para registrarla de nuevo, revócala y crea una nueva.",
     "already_revoked": "La pasarela ya está revocada.",
+    "command_not_found": "Comando no encontrado o ya confirmado.",
+    "edge_unauthorized": "Solicitud de la pasarela rechazada (firma, hora, repetición o pasarela inactiva).",
     "enrollment_rejected": "Registro rechazado: token no válido, caducado o ya usado.",
+    "invalid_command": "Comando no válido. Permitidos: {allowed}",
     "invalid_deployment_kind": "Tipo de despliegue no válido. Permitidos: {allowed}",
+    "invalid_log_level": "Nivel de registro no válido. Permitidos: {allowed}",
     "invalid_name": "Nombre: 2–63 caracteres, minúsculas, dígitos y guiones, empezando por letra o dígito.",
     "invalid_pubkey": "Clave pública no válida ({field}) — se esperan 32 bytes en base64.",
     "name_taken": "Ya existe una pasarela llamada «{name}» en esta organización.",
-    "not_found": "Pasarela no encontrada."
-  }
+    "not_active": "La pasarela no está activa.",
+    "not_found": "Pasarela no encontrada.",
+    "signing_unavailable": "La firma de paquetes de configuración no está disponible — la plataforma no tiene clave de firma.",
+    "unknown_agents": "Lote rechazado: {count} eventos se refieren a agentes desconocidos en esta organización."
+  },
+  "oversight_remote_summary": "Caso de la pasarela local {gateway} — contenido de la solicitud disponible en la red de la organización."
 }

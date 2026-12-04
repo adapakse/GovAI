@@ -2,11 +2,19 @@
   "errors": {
     "already_enrolled": "Das Gateway ist bereits registriert — kein neues Token nötig. Zum erneuten Registrieren widerrufen und neu anlegen.",
     "already_revoked": "Das Gateway ist bereits widerrufen.",
+    "command_not_found": "Befehl nicht gefunden oder bereits bestätigt.",
+    "edge_unauthorized": "Gateway-Anfrage abgelehnt (Signatur, Zeit, Wiederholung oder inaktives Gateway).",
     "enrollment_rejected": "Registrierung abgelehnt: Token ungültig, abgelaufen oder bereits verwendet.",
+    "invalid_command": "Ungültiger Befehl. Erlaubt: {allowed}",
     "invalid_deployment_kind": "Ungültige Bereitstellungsart. Erlaubt: {allowed}",
+    "invalid_log_level": "Ungültige Protokollstufe. Erlaubt: {allowed}",
     "invalid_name": "Name: 2–63 Zeichen, Kleinbuchstaben, Ziffern und Bindestriche, beginnend mit Buchstabe oder Ziffer.",
     "invalid_pubkey": "Ungültiger öffentlicher Schlüssel ({field}) — erwartet 32 Byte in Base64.",
     "name_taken": "Ein Gateway namens „{name}“ existiert bereits in dieser Organisation.",
-    "not_found": "Gateway nicht gefunden."
-  }
+    "not_active": "Das Gateway ist nicht aktiv.",
+    "not_found": "Gateway nicht gefunden.",
+    "signing_unavailable": "Das Signieren von Konfigurationspaketen ist nicht verfügbar — die Plattform hat keinen Signaturschlüssel.",
+    "unknown_agents": "Stapel abgelehnt: {count} Ereignisse betreffen in dieser Organisation unbekannte Agenten."
+  },
+  "oversight_remote_summary": "Fall vom lokalen Gateway {gateway} — Anfrageinhalt im Netzwerk der Organisation verfügbar."
 }

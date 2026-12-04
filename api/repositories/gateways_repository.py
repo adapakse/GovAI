@@ -95,3 +95,202 @@ async def complete_enrollment(token_id: str, gateway_id: str, signing_pubkey: st
                     RETURNING {_GATEWAY_COLUMNS}""",
                 gateway_id, signing_pubkey, encryption_pubkey, deployment_kind, gateway_version,
             )
+
+
+# ── Pakiet konfiguracji (E2.2) — stan organizacji w jej kontekście RLS ─────────────────
+
+async def bundle_tenant():
+    pool = get_pool()
+    return await pool.fetchrow("SELECT id, slug, status, is_demo FROM tenants WHERE id = current_tenant_id()")
+
+
+async def bundle_agents():
+    pool = get_pool()
+    return await pool.fetch(
+        """SELECT id, name, status, risk_level, requires_oversight, model_id, allowed_models, pii_mode,
+                  pii_profile, allowed_data_cats, monthly_budget_eur, annex_iii_cat, owner_email, team
+           FROM agents WHERE status <> 'retired' ORDER BY id""")
+
+
+async def bundle_policies():
+    pool = get_pool()
+    return await pool.fetch(
+        """SELECT policy_code, name, rule_type, priority, condition_json, action_json
+           FROM policies WHERE active = true ORDER BY priority, policy_code""")
+
+
+async def bundle_api_keys():
+    pool = get_pool()
+    return await pool.fetch(
+        """SELECT id, key_hash, agent_id, expires_at FROM api_keys
+           WHERE active = true AND (expires_at IS NULL OR expires_at > NOW()) ORDER BY id""")
+
+
+async def bundle_providers():
+    """Dostawcy widoczni organizacji — własni (bez kluczy) i platformy tylko dla demo (zasada bramki)."""
+    pool = get_pool()
+    return await pool.fetch(
+        """SELECT p.id, p.name, p.provider_type, p.model_ids, p.base_url, p.max_data_sensitivity,
+                  p.priority, p.api_version
+           FROM providers p
+           WHERE p.active = true AND p.is_healthy = true
+             AND (p.tenant_id = current_tenant_id()
+                  OR (p.tenant_id IS NULL AND EXISTS (SELECT 1 FROM tenants t WHERE t.id = current_tenant_id() AND t.is_demo)))
+           ORDER BY p.id""")
+
+
+# ── API brzegowe (E2.3): uwierzytelnianie, polecenia, zdarzenia, heartbeat ────────────────
+
+async def gateway_auth_record(gateway_id: str):
+    """Dane do weryfikacji podpisu — tryb platformy (organizacja wynika z bramki)."""
+    pool = get_pool()
+    return await pool.fetchrow(
+        "SELECT id, tenant_id, status, signing_pubkey, log_level FROM gateways WHERE id = $1", gateway_id)
+
+
+async def register_nonce(gateway_id: str, nonce: str) -> bool:
+    """True = nonce nowy (zapisany); False = powtórzenie. Stare nonce sprzątane przy okazji."""
+    pool = get_pool()
+    async with pool.acquire() as conn:
+        async with conn.transaction():
+            await conn.execute("DELETE FROM gateway_nonces WHERE seen_at < NOW() - INTERVAL '15 minutes' AND gateway_id = $1", gateway_id)
+            status = await conn.execute(
+                "INSERT INTO gateway_nonces (gateway_id, nonce) VALUES ($1, $2) ON CONFLICT DO NOTHING",
+                gateway_id, nonce)
+    return status == "INSERT 0 1"
+
+
+async def touch_heartbeat(gateway_id: str, gateway_version: Optional[str], bundle_digest: Optional[str],
+                          outbox_pending: Optional[int], deployment_kind: Optional[str]) -> None:
+    pool = get_pool()
+    await pool.execute(
+        """UPDATE gateways SET last_seen_at = NOW(), updated_at = NOW(),
+               gateway_version = COALESCE($2, gateway_version),
+               outbox_pending = COALESCE($3, outbox_pending),
+               deployment_kind = COALESCE($4, deployment_kind),
+               bundle_version = COALESCE($5, bundle_version)
+           WHERE id = $1""",
+        gateway_id, gateway_version, outbox_pending, deployment_kind,
+        int(bundle_digest[:15], 16) if bundle_digest else None,
+    )
+
+
+async def mark_bundle_delivered(gateway_id: str, digest: str) -> None:
+    pool = get_pool()
+    await pool.execute("UPDATE gateways SET bundle_version = $2, last_seen_at = NOW() WHERE id = $1",
+                       gateway_id, int(digest[:15], 16))
+
+
+async def insert_command(command_id: str, gateway_id: str, command: str, params: dict, created_by: str):
+    pool = get_pool()
+    return await pool.fetchrow(
+        """INSERT INTO gateway_commands (id, gateway_id, command, params, created_by)
+           VALUES ($1, $2, $3, $4::jsonb, $5)
+           RETURNING id, gateway_id, command, params, status, created_at, expires_at""",
+        command_id, gateway_id, command, params, created_by)
+
+
+async def list_commands(gateway_id: str, limit: int = 50):
+    pool = get_pool()
+    return await pool.fetch(
+        """SELECT id, command, params, status, result, created_at, delivered_at, acked_at, expires_at
+           FROM gateway_commands WHERE gateway_id = $1 ORDER BY created_at DESC LIMIT $2""", gateway_id, limit)
+
+
+async def pending_commands_for_delivery(gateway_id: str):
+    """Polecenia do dostarczenia; oznaczane 'delivered' (ponowne pobranie przed ack zwraca je znowu)."""
+    pool = get_pool()
+    await pool.execute(
+        "UPDATE gateway_commands SET status = 'expired' WHERE gateway_id = $1 AND status IN ('pending','delivered') AND expires_at < NOW()",
+        gateway_id)
+    rows = await pool.fetch(
+        """UPDATE gateway_commands SET status = 'delivered', delivered_at = COALESCE(delivered_at, NOW())
+           WHERE gateway_id = $1 AND status IN ('pending', 'delivered')
+           RETURNING id, command, params, created_at, expires_at""", gateway_id)
+    return rows
+
+
+async def ack_command(gateway_id: str, command_id: str, ok: bool, result: Optional[dict]):
+    pool = get_pool()
+    return await pool.fetchrow(
+        """UPDATE gateway_commands SET status = $3, acked_at = NOW(), result = $4::jsonb
+           WHERE id = $2 AND gateway_id = $1 AND status IN ('pending', 'delivered')
+           RETURNING id, status""",
+        gateway_id, command_id, "acked" if ok else "failed", result or {})
+
+
+async def import_events(gateway_id: str, audit_rows: list[tuple], oversight_rows: list[tuple],
+                        seen: list[tuple]) -> tuple[int, int]:
+    """Zapis partii w jednej transakcji: audyt, nadzór, znaczniki widzianych zdarzeń.
+    Zwraca (zaimportowane, pominięte jako duplikaty)."""
+    pool = get_pool()
+    imported = skipped = 0
+    async with pool.acquire() as conn:
+        async with conn.transaction():
+            for (event_id, seq), audit_row, oversight_row in zip(seen, audit_rows, oversight_rows):
+                status = await conn.execute(
+                    "INSERT INTO gateway_events_seen (gateway_id, event_id, seq) VALUES ($1, $2, $3) ON CONFLICT DO NOTHING",
+                    gateway_id, event_id, seq)
+                if status != "INSERT 0 1":
+                    skipped += 1
+                    continue
+                if audit_row is not None:
+                    await conn.execute(_EDGE_AUDIT_INSERT, *audit_row)
+                if oversight_row is not None:
+                    await conn.execute(_EDGE_OVERSIGHT_INSERT, *oversight_row)
+                imported += 1
+            if seen:
+                max_seq = max(s for _, s in seen)
+                await conn.execute(
+                    """UPDATE gateways SET last_event_seq = GREATEST(COALESCE(last_event_seq, 0), $2),
+                           event_gaps = event_gaps + $3, last_seen_at = NOW()
+                       WHERE id = $1""",
+                    gateway_id, max_seq, 0)
+    return imported, skipped
+
+
+async def last_event_seq(gateway_id: str) -> Optional[int]:
+    pool = get_pool()
+    return await pool.fetchval("SELECT last_event_seq FROM gateways WHERE id = $1", gateway_id)
+
+
+async def add_event_gaps(gateway_id: str, gaps: int) -> None:
+    if gaps <= 0:
+        return
+    pool = get_pool()
+    await pool.execute("UPDATE gateways SET event_gaps = event_gaps + $2 WHERE id = $1", gateway_id, gaps)
+
+
+# Zdarzenia z bramki — tylko metadane (lista pól w routers/edge.py). call_id = event_id.
+_EDGE_AUDIT_INSERT = """
+INSERT INTO audit_log (
+    time, agent_id, agent_name, task_id, call_id, event_type,
+    policy_result, policy_id, pii_categories, pii_count,
+    input_hash, output_hash, model_used, latency_ms,
+    tokens_in, tokens_out, cost_eur, block_reason, metadata,
+    data_sensitivity, provider_id
+) VALUES (
+    $1, $2::uuid, $3, $4, $5::uuid, $6,
+    $7::audit_result, $8, $9::text[], $10,
+    $11, $12, $13, $14,
+    $15, $16, $17, $18, $19::jsonb,
+    $20::data_sensitivity_level, $21::uuid
+)
+"""
+
+_EDGE_OVERSIGHT_INSERT = """
+INSERT INTO oversight_queue (
+    id, agent_id, task_id, decision_type, agent_decision, input_hash, status, ttl_expires_at, created_at
+) VALUES ($1::uuid, $2::uuid, $3, $4, $5, $6, 'pending', $7, $8)
+ON CONFLICT DO NOTHING
+"""
+
+
+async def known_agent_ids(agent_ids: list[str]) -> set[str]:
+    """Agenci organizacji bieżącego kontekstu spośród podanych — audit_log.agent_id nie ma FK,
+    więc import zdarzeń z bramki sprawdza przynależność sam (obcy agent = odrzucenie partii)."""
+    if not agent_ids:
+        return set()
+    pool = get_pool()
+    rows = await pool.fetch("SELECT id FROM agents WHERE id = ANY($1::uuid[])", agent_ids)
+    return {str(r["id"]) for r in rows}

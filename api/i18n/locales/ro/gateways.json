@@ -2,11 +2,19 @@
   "errors": {
     "already_enrolled": "Gateway-ul este deja înregistrat — nu este necesar un token nou. Pentru reînregistrare, revocați-l și creați unul nou.",
     "already_revoked": "Gateway-ul este deja revocat.",
+    "command_not_found": "Comanda nu există sau a fost deja confirmată.",
+    "edge_unauthorized": "Cerere a gateway-ului respinsă (semnătură, timp, repetare sau gateway inactiv).",
     "enrollment_rejected": "Înregistrare respinsă: token invalid, expirat sau deja folosit.",
+    "invalid_command": "Comandă invalidă. Permise: {allowed}",
     "invalid_deployment_kind": "Tip de implementare invalid. Permise: {allowed}",
+    "invalid_log_level": "Nivel de jurnalizare invalid. Permise: {allowed}",
     "invalid_name": "Nume: 2–63 caractere, litere mici, cifre și cratime, începând cu literă sau cifră.",
     "invalid_pubkey": "Cheie publică invalidă ({field}) — se așteaptă 32 de octeți în base64.",
     "name_taken": "Un gateway numit „{name}” există deja în această organizație.",
-    "not_found": "Gateway-ul nu a fost găsit."
-  }
+    "not_active": "Gateway-ul nu este activ.",
+    "not_found": "Gateway-ul nu a fost găsit.",
+    "signing_unavailable": "Semnarea pachetelor de configurare nu este disponibilă — platforma nu are cheie de semnare.",
+    "unknown_agents": "Lot respins: {count} evenimente se referă la agenți necunoscuți în această organizație."
+  },
+  "oversight_remote_summary": "Caz de la gateway-ul local {gateway} — conținutul cererii disponibil în rețeaua organizației."
 }

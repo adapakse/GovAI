@@ -2,11 +2,19 @@
   "errors": {
     "already_enrolled": "La passerelle est déjà enregistrée — aucun nouveau jeton nécessaire. Pour la réenregistrer, révoquez-la et créez-en une nouvelle.",
     "already_revoked": "La passerelle est déjà révoquée.",
+    "command_not_found": "Commande introuvable ou déjà confirmée.",
+    "edge_unauthorized": "Requête de la passerelle refusée (signature, horodatage, rejeu ou passerelle inactive).",
     "enrollment_rejected": "Enregistrement refusé : jeton invalide, expiré ou déjà utilisé.",
+    "invalid_command": "Commande invalide. Autorisées : {allowed}",
     "invalid_deployment_kind": "Type de déploiement invalide. Autorisés : {allowed}",
+    "invalid_log_level": "Niveau de journalisation invalide. Autorisés : {allowed}",
     "invalid_name": "Nom : 2 à 63 caractères, minuscules, chiffres et tirets, commençant par une lettre ou un chiffre.",
     "invalid_pubkey": "Clé publique invalide ({field}) — 32 octets en base64 attendus.",
     "name_taken": "Une passerelle nommée « {name} » existe déjà dans cette organisation.",
-    "not_found": "Passerelle introuvable."
-  }
+    "not_active": "La passerelle n’est pas active.",
+    "not_found": "Passerelle introuvable.",
+    "signing_unavailable": "La signature des paquets de configuration est indisponible — la plateforme n’a pas de clé de signature.",
+    "unknown_agents": "Lot refusé : {count} événements concernent des agents inconnus dans cette organisation."
+  },
+  "oversight_remote_summary": "Dossier de la passerelle locale {gateway} — contenu de la requête disponible dans le réseau de l’organisation."
 }

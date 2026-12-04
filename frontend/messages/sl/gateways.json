@@ -1,0 +1,82 @@
+{
+  "actions": {
+    "newToken": "Nov žeton",
+    "revoke": "Prekliči"
+  },
+  "adminOnly": "Prehode upravlja partner ali IT-administrator.",
+  "bundle": {
+    "contents": "Vsebina: {agents} agentov, {policies} politik, {keys} ključev API (samo izvlečki), {providers} ponudnikov (brez skrivnosti).",
+    "days": "{count} dni",
+    "digest": "Izvleček (različica)",
+    "download": "Prenesi paket (.govai)",
+    "hint": "Isti podpisani paket, ki ga prehodi prevzamejo s platforme. Datoteka .govai je zasilni paket za prehode brez povezave: govai-lgw apply PLIK.govai.",
+    "issuedAt": "Ustvarjen",
+    "keyId": "Podpisni ključ",
+    "maxStale": "Delovanje brez povezave",
+    "preview": "Konfiguracijski paket",
+    "title": "Konfiguracijski paket organizacije"
+  },
+  "columns": {
+    "actions": "Dejanja",
+    "deployment": "Namestitev",
+    "lastSeen": "Zadnji stik",
+    "name": "Prehod",
+    "outbox": "Outbox",
+    "status": "Stanje",
+    "version": "Različica"
+  },
+  "commands": {
+    "hint": "Stalen nabor ukazov z znanim delovanjem, ki jih prehod prevzame po izhodnem kanalu. Oddaljeni skripti niso podprti.",
+    "history": "Zgodovina ukazov",
+    "names": {
+      "diagnostics": "Diagnostika",
+      "flush": "Pošlji outbox",
+      "reload": "Znova naloži konfiguracijo",
+      "restart": "Ponovni zagon",
+      "set_log_level": "Nastavi raven beleženja"
+    },
+    "none": "Ni ukazov.",
+    "status": {
+      "acked": "izveden",
+      "delivered": "dostavljen",
+      "expired": "potekel",
+      "failed": "napaka",
+      "pending": "čaka"
+    },
+    "title": "Ukazi"
+  },
+  "create": {
+    "environment": "Okolje (npr. prod, test)",
+    "hint": "Registracijski žeton velja 24 h in je prikazan le enkrat. Na strankinem VM ali v gruči: govai-lgw enroll TOKEN.",
+    "name": "Ime (npr. prod-aks)",
+    "submit": "Ustvari in pokaži žeton",
+    "title": "Nov prehod"
+  },
+  "details": {
+    "bundleVersion": "Paket v uporabi",
+    "enrolledAt": "Registriran",
+    "gaps": "Vrzeli v zaporedju",
+    "lastSeq": "Zadnje zaporedje dogodkov",
+    "title": "Prehod {name}"
+  },
+  "empty": "Ni prehodov. Ustvarite prvega, da prejmete registracijski žeton.",
+  "gaps": "vrzeli v zaporedju dogodkov: {count}",
+  "loading": "Nalaganje…",
+  "revoke": {
+    "message": "Prehoda »{name}« platforma ne bo več sprejemala: ne bo prevzel konfiguracijskega paketa niti pošiljal dogodkov. Dejanja ni mogoče razveljaviti — za ponovno namestitev ustvarite nov prehod.",
+    "title": "Preklicati prehod?"
+  },
+  "stale": "brez stika > {minutes} min",
+  "status": {
+    "active": "aktiven",
+    "pending": "čaka na registracijo",
+    "revoked": "preklican"
+  },
+  "subtitle": "Prehodi v infrastrukturi organizacije: registracija, stanje, ukazi in konfiguracijski paket.",
+  "title": "Lokalni prehodi",
+  "token": {
+    "description": "Za enkratno uporabo, veljaven do {expires}. Predajte ga skrbniku infrastrukture po varnem kanalu; prehod se z njim registrira enkrat, nato žeton preneha delovati.",
+    "label": "Žeton",
+    "title": "Registracijski žeton — {name}"
+  }
+}

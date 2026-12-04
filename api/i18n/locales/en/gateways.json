@@ -2,11 +2,19 @@
   "errors": {
     "already_enrolled": "The gateway is already enrolled — no new token needed. To enrol again, revoke it and create a new one.",
     "already_revoked": "The gateway is already revoked.",
+    "command_not_found": "Command not found or already acknowledged.",
+    "edge_unauthorized": "Gateway request rejected (signature, time, replay or inactive gateway).",
     "enrollment_rejected": "Enrollment rejected: token invalid, expired or already used.",
+    "invalid_command": "Invalid command. Allowed: {allowed}",
     "invalid_deployment_kind": "Invalid deployment kind. Allowed: {allowed}",
+    "invalid_log_level": "Invalid log level. Allowed: {allowed}",
     "invalid_name": "Name: 2–63 characters, lowercase letters, digits and hyphens, starting with a letter or digit.",
     "invalid_pubkey": "Invalid public key ({field}) — expected 32 bytes in base64.",
     "name_taken": "A gateway named “{name}” already exists in this organisation.",
-    "not_found": "Gateway not found."
-  }
+    "not_active": "The gateway is not active.",
+    "not_found": "Gateway not found.",
+    "signing_unavailable": "Configuration bundle signing is unavailable — the platform has no signing key.",
+    "unknown_agents": "Batch rejected: {count} events refer to agents unknown in this organisation."
+  },
+  "oversight_remote_summary": "Case from local gateway {gateway} — request content available within the organisation network."
 }
