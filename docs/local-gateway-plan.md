@@ -48,7 +48,7 @@ Razem E1: ~25 dni (E1.4–E1.6 równolegle z E2).
 
 | Zadanie | Opis | Zależy od | Odbiór | Szac. |
 |---|---|---|---|---|
-| E2.1 Rejestr bramek | tabele `gateways`, tokeny rejestracyjne (24 h, jednorazowe), klucze publiczne Ed25519/X25519, RLS | E1.2 | test izolacji: bramka organizacji A nie widzi niczego z B | 2 |
+| E2.1 Rejestr bramek (**PR**) | tabele `gateways`, tokeny rejestracyjne (24 h, jednorazowe), klucze publiczne Ed25519/X25519, RLS | E1.2 | test izolacji: bramka organizacji A nie widzi niczego z B | 2 |
 | E2.2 Pakiet konfiguracji | generator z istniejących tabel (agenci, profile PII, polityki, skróty kluczy API, parametry, cennik, status organizacji, `max_stale`), numer schematu, podpis kluczem platformy (Key Vault Standard, klucz programowy — D21) | E2.1, E1.6 | deterministyczny (ten sam stan → ten sam skrót); podpis weryfikowalny kluczem publicznym | 4 |
 | E2.3 `/edge/v1` | `bundle` (ETag), `commands`, `events` (idempotentne, sekwencje), `heartbeat`; uwierzytelnianie podpisem żądania (znacznik czasu, nonce) | E2.1 | testy: powtórzone żądanie odrzucone, luka w sekwencji wykryta | 4 |
 | E2.4 Import zdarzeń | zdarzenia → `audit_log` / `oversight_queue` (źródło `gateway_id`, `seq`); API publikuje live feed; pętla TTL nadzoru przeniesiona z bramki do API | E2.3 | dashboard, raporty i zgodność działają na danych z importu | 3 |

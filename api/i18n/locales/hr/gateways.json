@@ -1,0 +1,12 @@
+{
+  "errors": {
+    "already_enrolled": "Pristupnik je već registriran — novi token nije potreban. Za ponovnu registraciju opozovite ga i stvorite novi.",
+    "already_revoked": "Pristupnik je već opozvan.",
+    "enrollment_rejected": "Registracija odbijena: token nevažeći, istekao ili već iskorišten.",
+    "invalid_deployment_kind": "Nevažeća vrsta implementacije. Dopušteno: {allowed}",
+    "invalid_name": "Naziv: 2–63 znaka, mala slova, znamenke i spojnice, počinje slovom ili znamenkom.",
+    "invalid_pubkey": "Nevažeći javni ključ ({field}) — očekuje se 32 bajta u base64.",
+    "name_taken": "Pristupnik naziva „{name}” već postoji u ovoj organizaciji.",
+    "not_found": "Pristupnik nije pronađen."
+  }
+}
