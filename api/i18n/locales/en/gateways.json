@@ -1,0 +1,12 @@
+{
+  "errors": {
+    "already_enrolled": "The gateway is already enrolled — no new token needed. To enrol again, revoke it and create a new one.",
+    "already_revoked": "The gateway is already revoked.",
+    "enrollment_rejected": "Enrollment rejected: token invalid, expired or already used.",
+    "invalid_deployment_kind": "Invalid deployment kind. Allowed: {allowed}",
+    "invalid_name": "Name: 2–63 characters, lowercase letters, digits and hyphens, starting with a letter or digit.",
+    "invalid_pubkey": "Invalid public key ({field}) — expected 32 bytes in base64.",
+    "name_taken": "A gateway named “{name}” already exists in this organisation.",
+    "not_found": "Gateway not found."
+  }
+}

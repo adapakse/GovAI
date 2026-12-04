@@ -1,0 +1,12 @@
+{
+  "errors": {
+    "already_enrolled": "Das Gateway ist bereits registriert — kein neues Token nötig. Zum erneuten Registrieren widerrufen und neu anlegen.",
+    "already_revoked": "Das Gateway ist bereits widerrufen.",
+    "enrollment_rejected": "Registrierung abgelehnt: Token ungültig, abgelaufen oder bereits verwendet.",
+    "invalid_deployment_kind": "Ungültige Bereitstellungsart. Erlaubt: {allowed}",
+    "invalid_name": "Name: 2–63 Zeichen, Kleinbuchstaben, Ziffern und Bindestriche, beginnend mit Buchstabe oder Ziffer.",
+    "invalid_pubkey": "Ungültiger öffentlicher Schlüssel ({field}) — erwartet 32 Byte in Base64.",
+    "name_taken": "Ein Gateway namens „{name}“ existiert bereits in dieser Organisation.",
+    "not_found": "Gateway nicht gefunden."
+  }
+}

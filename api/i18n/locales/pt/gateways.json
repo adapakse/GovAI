@@ -1,0 +1,12 @@
+{
+  "errors": {
+    "already_enrolled": "O gateway já está registado — não é necessário um novo token. Para registar de novo, revogue-o e crie um novo.",
+    "already_revoked": "O gateway já está revogado.",
+    "enrollment_rejected": "Registo recusado: token inválido, expirado ou já utilizado.",
+    "invalid_deployment_kind": "Tipo de implementação inválido. Permitidos: {allowed}",
+    "invalid_name": "Nome: 2–63 caracteres, minúsculas, dígitos e hífenes, começando por letra ou dígito.",
+    "invalid_pubkey": "Chave pública inválida ({field}) — esperados 32 bytes em base64.",
+    "name_taken": "Já existe um gateway chamado «{name}» nesta organização.",
+    "not_found": "Gateway não encontrado."
+  }
+}
