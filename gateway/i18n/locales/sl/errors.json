@@ -12,6 +12,7 @@
     "tenantInactive": "Organizacija je začasno onemogočena ali izbrisana — dostop je blokiran.",
     "userInactive": "Uporabniški račun je blokiran ali ne obstaja."
   },
+  "configUnavailable": "Konfiguracija prehoda ni na voljo (ni konfiguracijskega paketa ali je paket potekel) — poskusite znova pozneje.",
   "internal": "Notranja napaka prehoda GovAI.",
   "invalidJson": "Telo zahteve mora biti objekt JSON.",
   "invalidParam": "Neveljavna vrednost parametra '{param}'.",

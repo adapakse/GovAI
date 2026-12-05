@@ -10,6 +10,7 @@ w kontekście jej organizacji (RLS).
   POST /edge/v1/events                 partia zdarzeń audytu/nadzoru — tylko metadane (D1),
                                        idempotentna po event_id, numerowana sekwencyjnie
   POST /edge/v1/heartbeat              wersja, pakiet w użyciu, stan outboxu
+  POST /edge/v1/rotate-key             rotacja kluczy bramki (podpis starym + dowód nowym)
 """
 from __future__ import annotations
 
@@ -297,12 +298,19 @@ def _publish_live(tenant_id: str, events: list[EdgeEvent]) -> None:
 
 # ── Heartbeat ──────────────────────────────────────────────────────────────────
 
+class JournalHead(BaseModel):
+    """Kotwica lokalnego dziennika treści (E3.4): numer i skrót głowy łańcucha — bez treści."""
+    seq: int = Field(ge=1)
+    head: str = Field(min_length=64, max_length=64, pattern=r"^[0-9a-f]{64}$")
+
+
 class Heartbeat(BaseModel):
     gateway_version: Optional[str] = Field(None, max_length=64)
     bundle_digest: Optional[str] = Field(None, min_length=64, max_length=64)
     outbox_pending: Optional[int] = Field(None, ge=0)
     deployment_kind: Optional[str] = None
     uptime_seconds: Optional[int] = Field(None, ge=0)
+    journal_head: Optional[JournalHead] = None
 
     @field_validator("deployment_kind")
     @classmethod
@@ -321,9 +329,49 @@ async def heartbeat(body: Heartbeat, gw: GatewayContext = Depends(signed_gateway
             current = (await build_signed_bundle(gateway_id=gw.gateway_id))["digest"]
         except bundle_service.BundleSigningUnavailable:
             current = None
+        anchor = None
+        if body.journal_head:
+            anchor = await gateways_repo.record_journal_anchor(gw.gateway_id, body.journal_head.seq, body.journal_head.head)
+            if anchor in ("conflict", "regressed"):
+                logger.warning("Bramka %s: kotwica dziennika treści seq %d — %s (dziennik zmieniony lub skrócony?)",
+                               gw.gateway_id, body.journal_head.seq, anchor)
     return {"ok": True, "server_time": datetime.now(timezone.utc).isoformat(),
             "bundle_current": current is not None and body.bundle_digest == current,
-            "log_level": gw.log_level}
+            "log_level": gw.log_level, "journal_anchor": anchor}
+
+
+@router.get("/journal-anchors")
+async def journal_anchors(gw: GatewayContext = Depends(signed_gateway), after_seq: int = 0, limit: int = 500):
+    """Kotwice tej bramki do `govai-lgw verify-journal` — bramka porównuje je z lokalnym łańcuchem."""
+    async with tenant_db(gw.tenant_id):
+        rows = await gateways_repo.list_journal_anchors(gw.gateway_id, max(0, after_seq), min(max(1, limit), 2000))
+    return {"anchors": [{"seq": r["seq"], "head": r["head"], "received_at": r["received_at"].isoformat()} for r in rows]}
+
+
+# ── Rotacja kluczy bramki (E3.2, `govai-lgw rotate-identity`) ──────────────────
+
+class RotateKeys(BaseModel):
+    signing_pubkey: str = Field(min_length=40, max_length=100)
+    encryption_pubkey: str = Field(min_length=40, max_length=100)
+    # podpis NOWYM kluczem nad rotation_proof_payload — żądanie samo jest podpisane STARYM
+    proof: str = Field(min_length=40, max_length=200)
+
+
+@router.post("/rotate-key")
+async def rotate_key(body: RotateKeys, gw: GatewayContext = Depends(signed_gateway)):
+    """Bramka podmienia swoje klucze publiczne: żądanie podpisane dotychczasowym kluczem (zależność
+    signed_gateway) + dowód posiadania nowego. Stary klucz przestaje działać natychmiast."""
+    async with platform_db():
+        old = await gateways_repo.gateway_auth_record(gw.gateway_id)
+    proof_payload = edge_auth.rotation_proof_payload(gw.gateway_id, old["signing_pubkey"])
+    if not edge_auth.verify_signature(body.signing_pubkey, proof_payload, body.proof):
+        _reject(f"zły dowód rotacji (bramka {gw.gateway_id})")
+    async with tenant_db(gw.tenant_id):
+        row = await gateways_repo.rotate_gateway_keys(gw.gateway_id, body.signing_pubkey, body.encryption_pubkey)
+    if not row:
+        _reject(f"rotacja: bramka {gw.gateway_id} nieaktywna")
+    logger.info("Bramka %s (%s): rotacja kluczy", row["name"], gw.gateway_id)
+    return {"ok": True, "rotated_at": row["updated_at"].isoformat()}
 
 
 def _jsonb(v):

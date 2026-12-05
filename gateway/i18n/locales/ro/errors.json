@@ -12,6 +12,7 @@
     "tenantInactive": "Organizația este suspendată sau ștearsă — acces blocat.",
     "userInactive": "Contul de utilizator este blocat sau nu există."
   },
+  "configUnavailable": "Configurația gateway-ului nu este disponibilă (lipsește pachetul de configurare sau pachetul a expirat) — încercați din nou mai târziu.",
   "internal": "Eroare internă a gateway-ului GovAI.",
   "invalidJson": "Corpul cererii trebuie să fie un obiect JSON.",
   "invalidParam": "Valoare nevalidă a parametrului '{param}'.",

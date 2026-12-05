@@ -17,7 +17,7 @@ import asyncio
 import logging
 from typing import Any, Optional, Protocol
 
-from models import AgentRecord, AuditEntry, ProviderRecord
+from models import AgentRecord, AuditEntry, ContentRecord, ProviderRecord
 
 logger = logging.getLogger(__name__)
 
@@ -41,6 +41,11 @@ class ConfigSource(Protocol):
     async def health(self) -> dict[str, str]:
         """Stan zależności źródła konfiguracji ({nazwa: "ok" | "error: …"})."""
 
+    async def unavailable(self) -> Optional[str]:
+        """Powód, dla którego konfiguracja jest niedostępna i wywołania mają być odrzucane 503
+        (np. Local Gateway bez pakietu albo z pakietem po max_stale przy STALE_BEHAVIOUR=reject);
+        None = działamy. Sprawdzane przed uwierzytelnieniem (auth_middleware)."""
+
 
 class EventSink(Protocol):
     async def start(self) -> None: ...
@@ -51,6 +56,10 @@ class EventSink(Protocol):
 
     async def oversight(self, agent: AgentRecord, messages: list[dict], task_id: str, input_hash: str) -> str:
         """Nowa sprawa nadzoru; zwraca oversight_id."""
+
+    def content(self, record: ContentRecord) -> None:
+        """Treść wywołania do lokalnego dziennika treści (Local Gateway, D11). Bramka hostowana: nic —
+        treść nigdy nie trafia do platformy. Nie może blokować ani wywracać ścieżki odpowiedzi."""
 
     async def health(self) -> dict[str, str]: ...
 
@@ -94,6 +103,9 @@ class DbConfigSource:
         from database import fetch_settings_snapshot
         return await fetch_settings_snapshot()
 
+    async def unavailable(self) -> Optional[str]:
+        return None   # bramka hostowana: brak bazy objawia się błędami per zapytanie (fail closed w auth)
+
     async def health(self) -> dict[str, str]:
         from database import raw_pool
         try:
@@ -123,6 +135,9 @@ class DbEventSink:
     async def oversight(self, agent: AgentRecord, messages: list[dict], task_id: str, input_hash: str) -> str:
         from oversight import push_oversight_task
         return await push_oversight_task(agent, messages, task_id, input_hash)
+
+    def content(self, record: ContentRecord) -> None:
+        return None   # platforma nie przechowuje treści wywołań (D1)
 
     async def health(self) -> dict[str, str]:
         from oversight import get_redis

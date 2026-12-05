@@ -1,0 +1,28 @@
+# Przykładowe wartości do `helm lint` / `helm template` w CI (nie są profilem żadnego klienta).
+replicaCount: 2
+image:
+  digest: sha256:0000000000000000000000000000000000000000000000000000000000000000
+existingSecret: govai-lgw-secrets
+lgw:
+  allowedProviders:
+    - firma.openai.azure.com
+    - anthropic
+  journal:
+    retentionDays: 180
+azure:
+  workloadIdentity:
+    enabled: true
+    clientId: 00000000-0000-0000-0000-000000000000
+networkPolicy:
+  ingress:
+    namespaces: [crm, zenoffice]
+  egress:
+    platformCidrs: [203.0.113.10/32]
+    providers:
+      - {cidr: 198.51.100.0/24, port: 443}
+ingress:
+  enabled: true
+  host: lgw.firma.local
+  tls:
+    - secretName: govai-lgw-tls
+      hosts: [lgw.firma.local]

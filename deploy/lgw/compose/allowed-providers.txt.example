@@ -1,0 +1,6 @@
+# Przypięta lista hostów dostawców AI (jeden na wiersz). Dostawca z pakietu konfiguracji spoza listy jest
+# pomijany — ochrona przed błędną konfiguracją w panelu. Dla dostawców bez własnego endpointu podaj typ.
+# Pusty plik = żaden dostawca. Zmiany podchwytywane bez restartu.
+firma.openai.azure.com
+# anthropic
+# openai

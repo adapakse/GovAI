@@ -12,6 +12,7 @@
     "tenantInactive": "L'organisation est suspendue ou supprimée — accès bloqué.",
     "userInactive": "Le compte utilisateur est bloqué ou n'existe pas."
   },
+  "configUnavailable": "La configuration de la passerelle est indisponible (aucun paquet de configuration ou paquet expiré) — réessayez plus tard.",
   "internal": "Erreur interne de la passerelle GovAI.",
   "invalidJson": "Le corps de la requête doit être un objet JSON.",
   "invalidParam": "Valeur non valide du paramètre '{param}'.",

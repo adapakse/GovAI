@@ -12,6 +12,7 @@
     "tenantInactive": "Die Organisation ist gesperrt oder gelöscht — Zugriff blockiert.",
     "userInactive": "Das Benutzerkonto ist gesperrt oder existiert nicht."
   },
+  "configUnavailable": "Die Gateway-Konfiguration ist nicht verfügbar (kein Konfigurationspaket oder Paket abgelaufen) — bitte später erneut versuchen.",
   "internal": "Interner Fehler des GovAI-Gateways.",
   "invalidJson": "Der Anfragetext muss ein JSON-Objekt sein.",
   "invalidParam": "Ungültiger Wert des Parameters '{param}'.",

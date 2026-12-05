@@ -1,0 +1,97 @@
+# GovAI Local Gateway — wartości wykresu (standard narzucany §18.4; odstępstwa tylko jawnie w profilu wdrożenia).
+# Walidacja: values.schema.json. Instrukcja: docs/local-gateway-install.md.
+
+image:
+  repository: ghcr.io/adapakse/govai-gateway
+  # Wersja z notatek wydania; produkcyjnie zalecany skrót (digest) — wtedy tag jest ignorowany.
+  tag: lgw-0.1.0
+  digest: ""            # np. sha256:…
+  pullPolicy: IfNotPresent
+imagePullSecrets: []    # lustro rejestru klienta: [{name: regcred}]
+
+# Każda replika = osobna bramka w GovAI (własna tożsamość i wolumen), ten sam profil. Zwykle 1–2.
+replicaCount: 1
+
+platform:
+  url: https://app.govai.pl/api
+
+lgw:
+  staleBehaviour: continue          # continue | reject (po max_stale_days z panelu)
+  journal:
+    enabled: true
+    retentionDays: 0                # 0 = parametr organizacji z panelu (domyślnie 90)
+  # Przypięta lista hostów dostawców AI (ConfigMap → /etc/govai/allowed-providers.txt). Pusta lista = brak pliku
+  # (bez ograniczeń) — zalecane podanie hostów; dla dostawców bez endpointu podaj typ (np. anthropic).
+  allowedProviders: []
+  bundlePollSeconds: 60
+  eventsFlushSeconds: 10
+  heartbeatSeconds: 60
+  logLevel: INFO
+
+# Sekrety — NIGDY w values. Istniejący Secret z kluczami jak zmienne środowiskowe:
+#   GOVAI_LGW_PROVIDER_KEY_<ID|TYP>, GOVAI_LGW_JOURNAL_KEY (opcjonalnie).
+existingSecret: ""
+
+azure:
+  workloadIdentity:
+    enabled: false                  # Azure OpenAI bez klucza: GOVAI_LGW_AZURE_MANAGED_IDENTITY=1 + workload identity
+    clientId: ""                    # client ID tożsamości zarządzanej (rola Cognitive Services OpenAI User)
+    tenantId: ""
+
+serviceAccount:
+  create: true
+  name: ""
+  annotations: {}
+
+service:
+  type: ClusterIP
+  port: 8001
+
+# Wejście z aplikacji klienta — zwykle przez Service w klastrze; Ingress tylko gdy aplikacje są poza klastrem
+# (TLS certyfikatem klienta).
+ingress:
+  enabled: false
+  className: ""
+  annotations: {}
+  host: ""
+  tls: []                           # [{secretName: govai-lgw-tls, hosts: [lgw.firma.local]}]
+
+persistence:
+  enabled: true
+  storageClass: ""
+  size: 20Gi
+  accessModes: [ReadWriteOnce]
+
+resources:
+  requests: {cpu: 500m, memory: 1Gi}
+  limits: {cpu: "2", memory: 2Gi}
+
+# NetworkPolicy „zabroń domyślnie” (standard). UWAGA: NetworkPolicy działa na IP, nie nazwach — wyjście do
+# platformy i dostawców podaj jako CIDR-y albo wyłącz egress tutaj i egzekwuj po FQDN mechanizmem klienta
+# (Azure Firewall, Cilium FQDN, proxy wychodzące) — odstępstwo zapisane w profilu wdrożenia.
+networkPolicy:
+  enabled: true
+  ingress:
+    # Przestrzenie nazw aplikacji klienta (kubernetes.io/metadata.name) uprawnione do wołania bramki
+    namespaces: []
+    # Dodatkowe selektory podów w tej samej przestrzeni nazw (np. ingress controller)
+    podSelectors: []
+  egress:
+    enabled: true
+    dns:
+      namespace: kube-system
+    platformCidrs: []               # adresy platformy GovAI (443/tcp) — wymagane, gdy egress.enabled
+    providers: []                   # [{cidr: 20.0.0.0/8, port: 443}] — endpointy dostawców AI (lista przypięta)
+    # Metadane/identity Azure (workload identity: token z AKS; IMDS tylko dla VM) — zwykle nie trzeba
+    extra: []                       # [{cidr: 169.254.169.254/32, port: 80}]
+
+podDisruptionBudget:
+  enabled: true
+  minAvailable: 1
+
+podAnnotations: {}
+podLabels: {}
+nodeSelector: {}
+tolerations: []
+affinity: {}
+priorityClassName: ""

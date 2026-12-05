@@ -26,6 +26,7 @@ from models import (
     PII_MODES,
     AgentRecord,
     AuditEntry,
+    ContentRecord,
     PIIScanResult,
     PolicyDecision,
     ProviderRecord,
@@ -232,6 +233,12 @@ def _provider_call_kwargs(provider: ProviderRecord) -> dict[str, Any]:
     if provider.base_url:
         kwargs["api_base"] = provider.base_url
 
+    if provider.provider_type == "azure" and provider.azure_ad_token_provider is not None:
+        # Azure OpenAI tożsamością Entra ID (Local Gateway): token zamiast klucza — klucz nie istnieje.
+        kwargs["azure_ad_token_provider"] = provider.azure_ad_token_provider
+        kwargs["api_version"] = provider.api_version or settings.azure_api_version
+        return kwargs
+
     api_key = provider.resolve_api_key()
     if api_key:
         kwargs["api_key"] = api_key
@@ -351,6 +358,22 @@ async def handle_chat_completion(request: Request) -> Any:
         runtime.events.audit(AuditEntry(
             tenant_id=tenant_id, task_id=task_id, call_id=call_id, metadata=metadata, **fields,
         ))
+
+    def journal(kind: str, event_type: str, forwarded: list[dict], output_texts: list[str] = (),
+                oversight_id: Optional[str] = None, model: Optional[str] = None) -> None:
+        # Treść wywołania — tylko dla ujść prowadzących lokalny dziennik treści (Local Gateway, D11);
+        # bramka hostowana ją ignoruje. Nigdy nie może wywrócić odpowiedzi.
+        sink = getattr(runtime.events, "content", None)
+        if sink is None:
+            return
+        try:
+            sink(ContentRecord(
+                call_id=call_id, tenant_id=tenant_id, agent_id=agent.id, agent_name=agent.name, task_id=task_id,
+                kind=kind, event_type=event_type, model=model, messages_original=messages,
+                messages_forwarded=forwarded, output_texts=list(output_texts), oversight_id=oversight_id,
+            ))
+        except Exception:
+            logger.exception("Zapis treści do lokalnego dziennika nie powiódł się (call_id=%s)", call_id)
 
     if agent is None:
         logger.warning("Nieznany agent: %s", agent_id)
@@ -507,6 +530,7 @@ async def handle_chat_completion(request: Request) -> Any:
 
     if decision.result == "oversight_required":
         oversight_id = await runtime.events.oversight(agent, clean_messages, task_id, input_hash)
+        journal("oversight", "oversight_required", clean_messages, oversight_id=oversight_id, model=model_id)
 
         audit(
             agent_id=agent.id,
@@ -609,6 +633,7 @@ async def handle_chat_completion(request: Request) -> Any:
             data_sensitivity=sensitivity.level,
             metadata={"demo_mode": True},
         )
+        journal("call", "call_completed", clean_messages, [response_text], model=model_id)
 
         return JSONResponse(content={
             "id": f"demo-{call_id}",
@@ -712,6 +737,7 @@ async def handle_chat_completion(request: Request) -> Any:
         provider_id=selected_provider.id,
         metadata={"output_pii": output_pii},
     )
+    journal("call", "call_completed", clean_messages, texts, model=model_id)
 
     payload = jsonable_encoder(response.model_dump())
     # Pseudonimizacja odwracalna: aplikacja dostaje oryginalne wartości, model ich nie widział.

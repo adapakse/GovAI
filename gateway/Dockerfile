@@ -26,7 +26,14 @@ WORKDIR /app
 COPY --from=build /opt/venv /opt/venv
 COPY . .
 
-RUN useradd -m -u 10001 appuser && chown -R appuser:appuser /app
+# Narzędzie administracyjne Local Gateway (tryb GOVAI_MODE=lgw): docker compose exec lgw govai-lgw status
+RUN printf '#!/bin/sh\ncd /app && exec python -m lgw.cli "$@"\n' > /usr/local/bin/govai-lgw \
+    && chmod 755 /usr/local/bin/govai-lgw
+
+# Katalog danych Local Gateway (tożsamość, pakiet, outbox) — właściciel appuser, żeby świeży wolumen
+# nazwany dostał te uprawnienia; bind-mount z hosta wymaga chown 10001 (docs/local-gateway-install.md).
+RUN useradd -m -u 10001 appuser && chown -R appuser:appuser /app \
+    && mkdir -p /var/lib/govai && chown appuser:appuser /var/lib/govai && chmod 700 /var/lib/govai
 USER appuser
 
 EXPOSE 8001

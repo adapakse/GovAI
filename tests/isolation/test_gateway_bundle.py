@@ -32,13 +32,17 @@ def test_bundle_key_is_public_and_signature_verifies(api, org_a):
     assert b["key_id"] == key["key_id"]
     assert hashlib.sha256(_canonical(b["payload"])).hexdigest() == b["digest"]
     pub = Ed25519PublicKey.from_public_bytes(base64.b64decode(key["public_key"]))
-    pub.verify(base64.b64decode(b["signature"]), b"govai-bundle-v1\x00" + b["digest"].encode())
-    # podpis przypięty do domeny: ten sam skrót podpisany jako coś innego nie przechodzi
-    try:
-        pub.verify(base64.b64decode(b["signature"]), b["digest"].encode())
-        assert False, "podpis bez nagłówka domeny nie powinien się zgadzać"
-    except Exception:
-        pass
+    # podpis obejmuje skrót i czas wydania (E3.3: bramka odrzuca podstawiony starszy pakiet)
+    pub.verify(base64.b64decode(b["signature"]), b"govai-bundle-v1\x00" + b["digest"].encode() + b"\n" + b["issued_at"].encode())
+    # podpis przypięty do domeny i czasu: sam skrót (z domeną lub bez) nie przechodzi
+    for msg in (b["digest"].encode(), b"govai-bundle-v1\x00" + b["digest"].encode()):
+        try:
+            pub.verify(base64.b64decode(b["signature"]), msg)
+            assert False, "podpis bez pełnej wiadomości nie powinien się zgadzać"
+        except Exception:
+            pass
+    # bez rotacji w toku pakiet nie zapowiada następnego klucza
+    assert b["payload"]["platform_key_next"] is None
 
 
 def test_bundle_is_deterministic(api, org_a):

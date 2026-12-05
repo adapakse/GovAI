@@ -1,0 +1,112 @@
+# Wydanie Local Gateway (plan local-gateway, E3.6; projekt §5.1 D13, §18.5): publiczny obraz bramki w GHCR
+# podpisany cosign (keyless, OIDC GitHub) + SBOM + skan, oraz wykres Helm i paczka compose jako artefakty
+# wydania GitHub. Uruchamiane tagiem `lgw-vX.Y.Z` (ręcznie przez Adama) — bramki u klientów NIGDY nie
+# aktualizują się same (D12); klient instaluje nową paczkę.
+name: Release Local Gateway
+
+on:
+  push:
+    tags: ["lgw-v*"]
+
+permissions:
+  contents: write      # artefakty wydania
+  packages: write      # GHCR
+  id-token: write      # cosign keyless
+
+env:
+  IMAGE: ghcr.io/${{ github.repository_owner }}/govai-gateway
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Wersja z tagu
+        id: ver
+        run: |
+          tag="${GITHUB_REF_NAME}"                 # lgw-v0.1.0
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "semver=${tag#lgw-v}" >> "$GITHUB_OUTPUT"
+
+      - uses: docker/setup-buildx-action@v4
+      - uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Obraz bramki → GHCR
+        id: build
+        uses: docker/build-push-action@v7
+        with:
+          context: ./gateway
+          push: true
+          tags: |
+            ${{ env.IMAGE }}:${{ steps.ver.outputs.tag }}
+            ${{ env.IMAGE }}:${{ steps.ver.outputs.tag }}-${{ github.sha }}
+          labels: |
+            org.opencontainers.image.source=https://github.com/${{ github.repository }}
+            org.opencontainers.image.revision=${{ github.sha }}
+            org.opencontainers.image.version=${{ steps.ver.outputs.tag }}
+            org.opencontainers.image.title=GovAI Gateway / Local Gateway
+          cache-from: type=gha,scope=gateway
+          cache-to: type=gha,mode=max,scope=gateway
+
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+      - name: Podpis obrazu (cosign keyless, po skrócie)
+        run: cosign sign --yes "${IMAGE}@${{ steps.build.outputs.digest }}"
+
+      - name: SBOM obrazu
+        uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
+        with:
+          image: ${{ env.IMAGE }}@${{ steps.build.outputs.digest }}
+          format: spdx-json
+          output-file: sbom-govai-gateway.spdx.json
+          upload-artifact: false
+      - name: SBOM jako atestacja przy obrazie
+        run: cosign attest --yes --predicate sbom-govai-gateway.spdx.json --type spdxjson "${IMAGE}@${{ steps.build.outputs.digest }}"
+
+      - name: Skan podatności (blokuje CRITICAL)
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          image-ref: ${{ env.IMAGE }}@${{ steps.build.outputs.digest }}
+          scanners: vuln
+          ignore-unfixed: true
+          severity: CRITICAL
+          format: table
+          exit-code: '1'
+
+      - name: "Paczki: wykres Helm (z wpisanym skrótem obrazu) i compose"
+        run: |
+          set -e
+          ver="${{ steps.ver.outputs.semver }}"; digest="${{ steps.build.outputs.digest }}"
+          mkdir -p dist
+          # wykres: wersja = semver z tagu, appVersion = tag, domyślny obraz po skrócie (D12: paczka wskazuje dokładny obraz)
+          sed -i "s/^version: .*/version: $ver/; s/^appVersion: .*/appVersion: \"${{ steps.ver.outputs.tag }}\"/" deploy/lgw/helm/govai-lgw/Chart.yaml
+          sed -i "s|^  digest: \"\"|  digest: \"$digest\"|" deploy/lgw/helm/govai-lgw/values.yaml
+          helm lint --strict deploy/lgw/helm/govai-lgw
+          helm package deploy/lgw/helm/govai-lgw -d dist
+          # compose: obraz po skrócie w .env.example
+          sed -i "s|^GOVAI_LGW_IMAGE=.*|GOVAI_LGW_IMAGE=${IMAGE}@$digest|" deploy/lgw/compose/.env.example
+          tar -C deploy/lgw -czf "dist/govai-lgw-compose-$ver.tar.gz" compose README.md
+          cp docs/local-gateway-install.md dist/
+          cd dist && sha256sum * > SHA256SUMS && cat SHA256SUMS
+
+      - name: Podpis paczek (cosign keyless, blob)
+        run: |
+          cd dist
+          for f in *.tgz *.tar.gz; do cosign sign-blob --yes --bundle "$f.sigstore.json" "$f"; done
+
+      # Wydanie przez gh (preinstalowane) — bez akcji firm trzecich.
+      - name: Wydanie GitHub
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cat > notes.md <<EOF
+          Obraz: \`${IMAGE}@${{ steps.build.outputs.digest }}\` (tag \`${{ steps.ver.outputs.tag }}\`), podpis cosign keyless:
+          \`cosign verify ${IMAGE}@${{ steps.build.outputs.digest }} --certificate-identity-regexp 'https://github.com/${{ github.repository }}/.github/workflows/release-lgw.yml@.*' --certificate-oidc-issuer https://token.actions.githubusercontent.com\`
+
+          Instrukcja instalacji: \`local-gateway-install.md\` w artefaktach. Bramki u klientów nie aktualizują się same — zainstaluj paczkę (D12).
+          EOF
+          gh release create "${{ steps.ver.outputs.tag }}" dist/* --title "Local Gateway ${{ steps.ver.outputs.tag }}" --notes-file notes.md --generate-notes
