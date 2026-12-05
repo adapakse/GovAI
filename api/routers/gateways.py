@@ -19,6 +19,7 @@ import re
 import secrets
 from datetime import datetime, timedelta, timezone
 from typing import Optional
+from urllib.parse import urlparse
 from uuid import uuid4
 
 from fastapi import APIRouter, Depends, HTTPException
@@ -142,6 +143,37 @@ async def renew_enrollment_token(gateway_id: str, user: CurrentUser = Depends(_W
     token = await _issue_token(gateway_id, user)
     return {"gateway_id": gateway_id, "enrollment_token": token,
             "enrollment_expires_at": (datetime.now(timezone.utc) + timedelta(hours=ENROLLMENT_TOKEN_HOURS)).isoformat()}
+
+
+class GatewayUpdate(BaseModel):
+    # Adres strony podglądu treści w sieci klienta (E4.1). HTTPS; http tylko dla hostów lokalnych/bez kropki
+    # (środowiska testowe, nazwy usług w klastrze/compose).
+    content_url: Optional[str] = Field(None, max_length=300)
+
+    @field_validator("content_url")
+    @classmethod
+    def v_url(cls, v: Optional[str]) -> Optional[str]:
+        if v is None or not v.strip():
+            return None
+        v = v.strip().rstrip("/")
+        u = urlparse(v)
+        local = u.hostname in ("localhost", "127.0.0.1") or (u.hostname and "." not in u.hostname)
+        if u.scheme not in ("https", "http") or not u.hostname or u.query or u.fragment or u.username \
+                or (u.scheme == "http" and not local):
+            raise ValueError(t("gateways.errors.invalid_content_url"))
+        return v
+
+
+@router.patch("/gateways/{gateway_id}")
+async def update_gateway(gateway_id: str, body: GatewayUpdate, user: CurrentUser = Depends(_WRITE_ROLES)):
+    """Ustawienia bramki edytowalne w panelu: adres podglądu treści (platforma go nie woła — tylko buduje
+    link dla przeglądarki recenzenta)."""
+    row = await gateways_repo.get_gateway(gateway_id)
+    if not row:
+        raise HTTPException(404, t("gateways.errors.not_found"))
+    updated = await gateways_repo.set_content_url(gateway_id, body.content_url)
+    logger.info("Bramka %s: content_url=%s (%s)", row["name"], body.content_url, user.email)
+    return _row_to_dict(updated)
 
 
 @router.post("/gateways/{gateway_id}/revoke")

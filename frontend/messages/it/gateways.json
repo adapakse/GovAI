@@ -54,6 +54,10 @@
   },
   "details": {
     "bundleVersion": "Pacchetto in uso",
+    "contentUrl": "Indirizzo di anteprima del contenuto (nella rete dell’organizzazione)",
+    "contentUrlHint": "Es. https://lgw.azienda.local:8001 — indirizzo di questo gateway raggiungibile dai browser dei revisori. La piattaforma non lo chiama mai; costruisce solo il link “Mostra contenuto” nella supervisione.",
+    "contentUrlSave": "Salva indirizzo",
+    "contentUrlSaved": "Indirizzo salvato.",
     "enrolledAt": "Registrato",
     "gaps": "Lacune nella sequenza",
     "lastSeq": "Ultima sequenza eventi",

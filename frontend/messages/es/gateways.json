@@ -54,6 +54,10 @@
   },
   "details": {
     "bundleVersion": "Paquete en uso",
+    "contentUrl": "Dirección de vista previa del contenido (en la red de la organización)",
+    "contentUrlHint": "P. ej. https://lgw.empresa.local:8001 — dirección de esta pasarela accesible desde los navegadores de los revisores. La plataforma nunca la llama; solo construye el enlace “Mostrar contenido” en la supervisión.",
+    "contentUrlSave": "Guardar dirección",
+    "contentUrlSaved": "Dirección guardada.",
     "enrolledAt": "Registrada",
     "gaps": "Huecos en la secuencia",
     "lastSeq": "Última secuencia de eventos",

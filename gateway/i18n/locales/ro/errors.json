@@ -21,6 +21,7 @@
   "missingAgentId": "Lipsește antetul X-Agent-ID",
   "missingMessages": "Solicitarea nu conține mesaje",
   "modelNotAllowed": "Modelul '{model}' nu este permis pentru agentul '{agent}'. Modele permise: {allowed}.",
+  "oversightUnavailable": "Supravegherea umană este temporar indisponibilă — gateway-ul nu are conexiune cu platforma GovAI, așa că nimeni nu ar putea analiza cazul. Încercați din nou mai târziu.",
   "piiBlocked": "Cererea conține date personale ({categories}) — modul PII al agentului este „block”, apel respins.",
   "policiesUnavailable": "Politicile organizației sunt temporar indisponibile — încercați din nou mai târziu.",
   "streamNotSupported": "Streamingul (stream=true) nu este acceptat de gateway-ul GovAI — trimiteți cererea fără stream.",

@@ -47,7 +47,7 @@ METADATA_FIELDS = {
 }
 ATTRIBUTION_FIELDS = {"feature", "end_user", "client", "api_key_id", "auth_via", "user_id"}
 EVENT_TYPES = {"call_completed", "blocked", "llm_error", "model_not_allowed", "no_eligible_provider",
-               "unknown_agent", "agent_inactive", "oversight_pending"}
+               "unknown_agent", "agent_inactive", "oversight_pending", "oversight_required", "content_viewed"}
 POLICY_RESULTS = {"allowed", "blocked", "oversight_required", "error"}
 
 
@@ -245,7 +245,7 @@ async def post_events(batch: EventsBatch, gw: GatewayContext = Depends(signed_ga
             # agent_decision = tylko metadane sprawy (treść zostaje w LGW — podgląd w wariancie A, E4)
             oversight_rows.append((str(e.oversight_id), str(e.agent_id), e.task_id or "", e.decision_type or "llm_call",
                                    t("gateways.oversight_remote_summary", gateway=gw.gateway_id),
-                                   e.input_hash, e.ttl_expires_at, e.time))
+                                   e.input_hash, e.ttl_expires_at, e.time, gw.gateway_id))
         else:
             oversight_rows.append(None)
         seen.append((str(e.event_id), e.seq))

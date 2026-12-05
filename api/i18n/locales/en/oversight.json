@@ -5,6 +5,8 @@
   "errors": {
     "already_reviewed": "Task already reviewed — status: {status}",
     "cannot_start_review": "Task has status '{status}' — review cannot be started",
+    "no_content_url": "The gateway has no content preview address configured (Gateways → details → preview address).",
+    "not_remote": "This case comes from the hosted gateway — no remote content preview is available.",
     "task_not_found": "Oversight task does not exist"
   }
 }

@@ -54,6 +54,10 @@
   },
   "details": {
     "bundleVersion": "Verwendetes Paket",
+    "contentUrl": "Adresse der Inhaltsvorschau (im Netz der Organisation)",
+    "contentUrlHint": "Z. B. https://lgw.firma.local:8001 — Adresse dieses Gateways, erreichbar aus den Browsern der Prüfer. Die Plattform ruft sie nie auf, sie erzeugt nur den Link „Inhalt anzeigen“ in der Aufsicht.",
+    "contentUrlSave": "Adresse speichern",
+    "contentUrlSaved": "Adresse gespeichert.",
     "enrolledAt": "Registriert",
     "gaps": "Sequenzlücken",
     "lastSeq": "Letzte Ereignissequenz",

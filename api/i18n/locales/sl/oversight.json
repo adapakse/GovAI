@@ -5,6 +5,8 @@
   "errors": {
     "already_reviewed": "Naloga je že obravnavana — status: {status}",
     "cannot_start_review": "Naloga ima status '{status}' — pregleda ni mogoče začeti",
+    "no_content_url": "Prehod nima nastavljenega naslova za predogled vsebine (Prehodi → podrobnosti → naslov predogleda).",
+    "not_remote": "Ta primer izvira iz gostovanega prehoda — oddaljeni predogled vsebine ni na voljo.",
     "task_not_found": "Naloga nadzora ne obstaja"
   }
 }

@@ -3,10 +3,12 @@ from __future__ import annotations
 
 import asyncio
 import logging
+import time
 from typing import Optional
 
 import app_settings
 import runtime
+from lgw import content_page
 from lgw.adapters import BundleConfigSource, OutboxEventSink
 from lgw.bundle_store import BundleStore
 from lgw.connector import Connector
@@ -31,6 +33,9 @@ def build() -> tuple[BundleConfigSource, OutboxEventSink, Connector, Identity]:
     config = BundleConfigSource(store, cfg, identity.tenant_id)
     journal = open_journal(cfg) if cfg.journal_enabled else None
     events = OutboxEventSink(outbox, cfg, journal)
+    # Nadzór offline (E4.2): bez łączności z platformą nikt nie podejmie decyzji — agent wymagający nadzoru
+    # dostaje 503 zamiast sprawy, która i tak przeterminuje się w kolejce.
+    events.platform_reachable = lambda: bool(connector.last_ok) and time.time() - connector.last_ok < max(3 * cfg.heartbeat_seconds, 30)
 
     async def on_bundle() -> None:
         await app_settings.load()      # parametry z nowego pakietu
@@ -54,9 +59,18 @@ def build() -> tuple[BundleConfigSource, OutboxEventSink, Connector, Identity]:
             # Proces bezstanowy: zakończenie = restart przez orkiestrator (compose restart: always / K8s)
             import os, signal
             os.kill(os.getpid(), signal.SIGTERM); return {"restarting": True}
+        if name == "oversight_decision":
+            # Decyzja recenzenta z Core (E4.2) — do lokalnego dziennika (podgląd i GET /v1/oversight/{id}).
+            oid, action = str(params.get("oversight_id") or ""), str(params.get("action") or "")
+            if not oid or action not in ("approved", "rejected", "escalated", "expired"):
+                return {"ignored": "bad params"}
+            if journal:
+                journal.append(f"decision:{oid}:{action}", "decision", {"action": action}, ref=oid)
+            return {"recorded": action}
         return {"ignored": name}
 
     connector = Connector(cfg, identity, store, outbox, on_bundle=on_bundle, on_command=on_command, journal=journal)
+    content_page.configure(journal, store, identity, events)
     return config, events, connector, identity
 
 

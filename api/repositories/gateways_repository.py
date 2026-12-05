@@ -8,7 +8,7 @@ from database import get_pool
 
 _GATEWAY_COLUMNS = """id, tenant_id, name, environment, status, deployment_kind, gateway_version,
                       bundle_version, outbox_pending, last_seen_at, enrolled_at, revoked_at,
-                      created_by, created_at, updated_at"""
+                      created_by, created_at, updated_at, content_url"""
 
 
 async def list_gateways():
@@ -146,6 +146,14 @@ async def gateway_auth_record(gateway_id: str):
     pool = get_pool()
     return await pool.fetchrow(
         "SELECT id, tenant_id, status, signing_pubkey, log_level FROM gateways WHERE id = $1", gateway_id)
+
+
+async def set_content_url(gateway_id: str, content_url: Optional[str]):
+    """Adres strony podglądu treści bramki w sieci klienta (E4.1) — tylko do budowy linku w panelu."""
+    pool = get_pool()
+    return await pool.fetchrow(
+        f"UPDATE gateways SET content_url = $2, updated_at = NOW() WHERE id = $1 RETURNING {_GATEWAY_COLUMNS}",
+        gateway_id, content_url)
 
 
 async def record_journal_anchor(gateway_id: str, seq: int, head: str) -> str:
@@ -314,8 +322,8 @@ INSERT INTO audit_log (
 
 _EDGE_OVERSIGHT_INSERT = """
 INSERT INTO oversight_queue (
-    id, agent_id, task_id, decision_type, agent_decision, input_hash, status, ttl_expires_at, created_at
-) VALUES ($1::uuid, $2::uuid, $3, $4, $5, $6, 'pending', $7, $8)
+    id, agent_id, task_id, decision_type, agent_decision, input_hash, status, ttl_expires_at, created_at, gateway_id
+) VALUES ($1::uuid, $2::uuid, $3, $4, $5, $6, 'pending', $7, $8, $9::uuid)
 ON CONFLICT DO NOTHING
 """
 

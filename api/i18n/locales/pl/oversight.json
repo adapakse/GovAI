@@ -5,6 +5,8 @@
   "errors": {
     "already_reviewed": "Zadanie już rozpatrzone — status: {status}",
     "cannot_start_review": "Zadanie ma status '{status}' — nie można rozpocząć przeglądu",
+    "no_content_url": "Bramka nie ma ustawionego adresu podglądu treści (Bramki → szczegóły → adres podglądu).",
+    "not_remote": "Ta sprawa pochodzi z bramki hostowanej — treść nie jest dostępna do podglądu zdalnego.",
     "task_not_found": "Zadanie nadzoru nie istnieje"
   }
 }

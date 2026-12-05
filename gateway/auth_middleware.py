@@ -92,7 +92,9 @@ def _hash_key(raw: str) -> str:
 
 class AuthMiddleware(BaseHTTPMiddleware):
     async def dispatch(self, request: Request, call_next):
-        if request.url.path in _PUBLIC_PATHS:
+        # /oversight/* — strona podglądu treści Local Gateway: własne uwierzytelnienie tokenem platformy
+        # (lgw/content_page.py); w bramce hostowanej ścieżka nie istnieje (404).
+        if request.url.path in _PUBLIC_PATHS or request.url.path.startswith("/oversight/"):
             return await call_next(request)
 
         # Źródło konfiguracji niedostępne (Local Gateway bez pakietu / po max_stale) — 503 zamiast

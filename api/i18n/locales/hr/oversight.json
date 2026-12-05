@@ -5,6 +5,8 @@
   "errors": {
     "already_reviewed": "Zadatak je već razmotren — status: {status}",
     "cannot_start_review": "Zadatak ima status '{status}' — nije moguće započeti pregled",
+    "no_content_url": "Pristupnik nema postavljenu adresu pregleda sadržaja (Pristupnici → detalji → adresa pregleda).",
+    "not_remote": "Ovaj slučaj dolazi s hostiranog pristupnika — udaljeni pregled sadržaja nije dostupan.",
     "task_not_found": "Zadatak nadzora ne postoji"
   }
 }

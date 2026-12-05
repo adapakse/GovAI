@@ -21,6 +21,7 @@
   "missingAgentId": "Brak nagłówka X-Agent-ID",
   "missingMessages": "Brak wiadomości w żądaniu",
   "modelNotAllowed": "Model '{model}' nie jest dozwolony dla agenta '{agent}'. Dozwolone modele: {allowed}.",
+  "oversightUnavailable": "Nadzór człowieka jest chwilowo niedostępny — bramka nie ma łączności z platformą GovAI, więc nikt nie mógłby rozpatrzyć sprawy. Spróbuj ponownie później.",
   "piiBlocked": "Żądanie zawiera dane osobowe ({categories}) — agent ma tryb PII „block”, wywołanie odrzucone.",
   "policiesUnavailable": "Polityki organizacji są chwilowo niedostępne — spróbuj ponownie później.",
   "streamNotSupported": "Strumieniowanie (stream=true) nie jest obsługiwane przez bramkę GovAI — wyślij żądanie bez stream.",

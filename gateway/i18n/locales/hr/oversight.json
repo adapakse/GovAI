@@ -1,5 +1,21 @@
 {
   "agentDecision": "Agent '{agent}' obrađuje upit i čeka odobrenje recenzenta. Sadržaj upita (skraćeno): {content}...",
   "awaitingMessage": "Poziv agenta '{agent}' je zadržan — potrebno je odobrenje recenzenta u skladu s EU AI Actom.",
-  "decisionType": "Poziv agenta {risk}"
+  "decisionType": "Poziv agenta {risk}",
+  "page": {
+    "agent": "Agent",
+    "closeHint": "Odluku donesite u GovAI ploči. Ovu karticu možete zatvoriti.",
+    "decision": "Odluka",
+    "footer": "Sadržaj ostaje u mreži organizacije — platforma GovAI ga ne vidi. Pregled se bilježi u revizijski dnevnik.",
+    "forwarded": "Zahtjev proslijeđen modelu (nakon zaštite podataka)",
+    "invalidToken": "Poveznica nije valjana ili je istekla (vrijedi 5 minuta). Vratite se u GovAI ploču i ponovno kliknite „Prikaži sadržaj”.",
+    "lang": "hr",
+    "loading": "Učitavanje…",
+    "notFound": "Slučaj nije u lokalnom dnevniku sadržaja ovog pristupnika (drugi pristupnik ili zapis izvan zadržavanja).",
+    "original": "Zahtjev (izvornik)",
+    "pending": "čeka odluku",
+    "role": "Recenzent",
+    "submitted": "Poslano",
+    "title": "GovAI Local Gateway — sadržaj slučaja nadzora"
+  }
 }

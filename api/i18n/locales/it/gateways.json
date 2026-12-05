@@ -6,6 +6,7 @@
     "edge_unauthorized": "Richiesta del gateway rifiutata (firma, orario, ripetizione o gateway inattivo).",
     "enrollment_rejected": "Registrazione rifiutata: token non valido, scaduto o già usato.",
     "invalid_command": "Comando non valido. Ammessi: {allowed}",
+    "invalid_content_url": "L’indirizzo di anteprima del contenuto deve essere un URL https:// (http:// solo per localhost o nomi senza punto), senza parametri.",
     "invalid_deployment_kind": "Tipo di distribuzione non valido. Ammessi: {allowed}",
     "invalid_log_level": "Livello di log non valido. Ammessi: {allowed}",
     "invalid_name": "Nome: 2–63 caratteri, lettere minuscole, cifre e trattini, che inizia con lettera o cifra.",
