@@ -677,3 +677,31 @@ async def _test_oversight_offline(cfg, monkeypatch):
     sink.platform_reachable = lambda: True
     assert await sink.oversight(agent, [{"role": "user", "content": "x"}], "t", "h")
     sink.outbox.close()
+
+
+# ── E6.1: dostawca Azure bez base_url (dostawca platformy w organizacji demo) → endpoint lokalny bramki ──
+
+def test_azure_provider_without_base_url_uses_local_endpoint(cfg, store, monkeypatch):
+    return asyncio.run(_test_azure_without_base_url(cfg, store, monkeypatch))
+
+
+async def _test_azure_without_base_url(cfg, store, monkeypatch):
+    import lgw.adapters as adapters
+    pf = Platform(); store.pin_platform_key("k", pf.pub_b64)
+    prov = {"id": "p-platform", "name": "Azure platformy", "provider_type": "azure", "model_ids": ["gpt-4.1-mini"],
+            "base_url": None, "max_data_sensitivity": "confidential", "priority": 1, "api_version": "2024-10-21",
+            "requires_local_credential": True}
+    store.accept(pf.sign(payload(providers=[prov])), TENANT, GW)
+    cfg.allowed_providers_file.unlink()                       # bez przypiętej listy
+    src = BundleConfigSource(store, cfg, TENANT); await src.start()
+    monkeypatch.setenv("GOVAI_LGW_PROVIDER_KEY_AZURE", "k-local")
+    assert await src.providers(TENANT, "internal") == []      # brak endpointu → pominięty nawet z kluczem
+    monkeypatch.setenv("GOVAI_LGW_AZURE_ENDPOINT", "https://oai-demo.openai.azure.com/")
+    provs = await src.providers(TENANT, "internal")
+    assert [p.base_url for p in provs] == ["https://oai-demo.openai.azure.com"] and provs[0].own_api_key == "k-local"
+    # tożsamość zamiast klucza
+    monkeypatch.delenv("GOVAI_LGW_PROVIDER_KEY_AZURE")
+    monkeypatch.setenv("GOVAI_LGW_AZURE_MANAGED_IDENTITY", "1")
+    monkeypatch.setattr(adapters, "azure_token_provider", lambda: (lambda: "tok"))
+    provs = await src.providers(TENANT, "internal")
+    assert provs[0].azure_ad_token_provider is not None and provs[0].base_url == "https://oai-demo.openai.azure.com"
