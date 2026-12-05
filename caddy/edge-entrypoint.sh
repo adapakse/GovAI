@@ -72,10 +72,31 @@ if [ -n "$site_hosts" ]; then
 EOF
 fi
 
-awk -v blockfile="$block" '
+# Local Gateway demo GovAI (plan E6.1): host → bramka na VM w sieci (np. lgw-demo.int.govai.pl → http://10.50.2.10:8001).
+# Oba parametry wymagane; bez nich blok pusty. Host przechodzi bez zmian (bramka nie jest aplikacją Container Apps).
+lgw_block=/tmp/lgw-demo-block.caddy
+: > "$lgw_block"
+if [ -n "${LGW_DEMO_HOST:-}" ] && [ -n "${LGW_DEMO_UPSTREAM:-}" ]; then
+  cat >> "$lgw_block" <<EOF
+	# Local Gateway demo (VM w sieci) — ten sam standard co u klienta, treść nie dotyka platformy
+	@lgw_demo {
+		host $LGW_DEMO_HOST
+		not path /healthz
+	}
+	handle @lgw_demo {
+		reverse_proxy $LGW_DEMO_UPSTREAM {
+			header_up X-Forwarded-Proto https
+			import long_timeouts
+		}
+	}
+EOF
+fi
+
+awk -v blockfile="$block" -v lgwfile="$lgw_block" '
   $0 ~ /^\{\{SITE_BLOCK\}\}$/ { while ((getline line < blockfile) > 0) print line; next }
+  $0 ~ /^\{\{LGW_DEMO_BLOCK\}\}$/ { while ((getline line < lgwfile) > 0) print line; next }
   { print }
 ' /etc/caddy/Caddyfile.edge > /etc/caddy/Caddyfile
 
-echo "edge: landing:${site_hosts:- (brak)}${www_hosts:+, przekierowanie www:$www_hosts}"
+echo "edge: landing:${site_hosts:- (brak)}${www_hosts:+, przekierowanie www:$www_hosts}${LGW_DEMO_HOST:+, lgw-demo:$LGW_DEMO_HOST → $LGW_DEMO_UPSTREAM}"
 exec caddy run --config /etc/caddy/Caddyfile --adapter caddyfile

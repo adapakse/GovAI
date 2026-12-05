@@ -202,17 +202,21 @@ class BundleConfigSource:
             key = (os.environ.get(f"GOVAI_LGW_PROVIDER_KEY_{_env_token(p['id'])}")
                    or os.environ.get(f"GOVAI_LGW_PROVIDER_KEY_{_env_token(p['provider_type'])}"))
             token_provider = None
+            # Dostawca Azure bez endpointu w panelu (np. dostawca platformy w organizacji demo) — endpoint lokalny
+            # bramki: GOVAI_LGW_AZURE_ENDPOINT (zasób, do którego klient/VM ma dostęp).
+            base_url = p.get("base_url") or (os.environ.get("GOVAI_LGW_AZURE_ENDPOINT", "").rstrip("/") or None
+                                             if p["provider_type"] == "azure" else None)
+            if p["provider_type"] == "azure" and not base_url:
+                logger.warning("Dostawca %s: brak endpointu Azure (base_url w panelu albo GOVAI_LGW_AZURE_ENDPOINT) — pominięty", p["name"])
+                continue
             if not key and p["provider_type"] == "azure" and azure_identity_enabled():
-                if not p.get("base_url"):
-                    logger.warning("Dostawca %s: tożsamość Azure wymaga endpointu (base_url) w konfiguracji — pominięty", p["name"])
-                    continue
                 token_provider = azure_token_provider()
             if not key and token_provider is None:
                 logger.warning("Dostawca %s bez lokalnego poświadczenia — pominięty", p["name"])
                 continue
             out.append(ProviderRecord(
                 id=p["id"], name=p["name"], provider_type=p["provider_type"], model_ids=list(p["model_ids"]),
-                max_data_sensitivity=p["max_data_sensitivity"], priority=p["priority"], base_url=p.get("base_url"),
+                max_data_sensitivity=p["max_data_sensitivity"], priority=p["priority"], base_url=base_url,
                 api_key_env=None, tenant_id=b.tenant_id, own_api_key=key, api_version=p.get("api_version"),
                 azure_ad_token_provider=token_provider,
             ))

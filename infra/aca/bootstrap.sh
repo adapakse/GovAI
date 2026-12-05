@@ -133,7 +133,8 @@ step_network() {
   $AZ network nsg rule create -g "$RG" --nsg-name "$NSG_DATA" -n allow-data-from-aca --priority 100 \
     --direction Inbound --access Allow --protocol Tcp \
     --source-address-prefixes "$SNET_ACA_PREFIX" --source-port-ranges '*' \
-    --destination-address-prefixes "$DATA_IP" --destination-port-ranges 5432 5433 6379 6380 --output none
+    --destination-address-prefixes "$DATA_IP" --destination-port-ranges 5432 5433 6379 6380 8001 --output none
+  # 8001 — Local Gateway demo GovAI na VM danych (plan E6.1, infra/lgw-demo): edge → lgw-demo.<domena>
   # Domyślna reguła AllowVnetInBound wpuszczałaby cały ruch z VNet (np. SSH z snet-aca) — blokujemy resztę.
   $AZ network nsg rule create -g "$RG" --nsg-name "$NSG_DATA" -n deny-all-inbound --priority 4096 \
     --direction Inbound --access Deny --protocol '*' \
@@ -526,6 +527,11 @@ TRUST_FORWARDED_HOST=true DB_POOL_MAX=8 LOG_LEVEL=INFO"
   $AZ containerapp update -g "$RG" -n "govai-edge$sfx" --set-env-vars \
     API_UPSTREAM="http://govai-api$sfx" GATEWAY_UPSTREAM="http://govai-gateway$sfx" \
     FRONTEND_UPSTREAM="http://govai-frontend$sfx" SITE_HOSTS="$base_hosts" DOMAIN_NAME="$domain" --output none
+  # Local Gateway demo GovAI (E6.1) działa na VM danych i rejestruje się w JEDNEJ platformie — INT.
+  if [ "$env" = int ]; then
+    $AZ containerapp update -g "$RG" -n "govai-edge$sfx" --set-env-vars \
+      LGW_DEMO_HOST="lgw-demo.$domain" LGW_DEMO_UPSTREAM="http://$DATA_IP:8001" --output none
+  fi
   $AZ containerapp job secret set -g "$RG" -n "govai-migrate$sfx" --secrets \
     "database-admin-url=keyvaultref:$kv_uri/database-admin-url$sfx,identityref:system" \
     "db-app-password=keyvaultref:$kv_uri/db-app-password$sfx,identityref:system" --output none
