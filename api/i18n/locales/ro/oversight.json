@@ -5,6 +5,8 @@
   "errors": {
     "already_reviewed": "Sarcina a fost deja soluționată — stare: {status}",
     "cannot_start_review": "Sarcina are starea '{status}' — revizuirea nu poate fi începută",
+    "no_content_url": "Gateway-ul nu are configurată adresa de previzualizare a conținutului (Gateway-uri → detalii → adresă de previzualizare).",
+    "not_remote": "Acest caz provine de la gateway-ul găzduit — nu există previzualizare la distanță a conținutului.",
     "task_not_found": "Sarcina de supraveghere nu există"
   }
 }

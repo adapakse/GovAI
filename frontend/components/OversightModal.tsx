@@ -23,6 +23,22 @@ export default function OversightModal({ task, onClose, onDone }: Props) {
   const [submitting, setSubmitting] = useState(false);
   const [result, setResult] = useState<{ alert?: string; action?: string } | null>(null);
   const [error, setError] = useState('');
+  const [contentBusy, setContentBusy] = useState(false);
+
+  // Sprawa z Local Gateway: treść jest w sieci organizacji — platforma wystawia tylko krótki token
+  // i otwiera stronę bramki w nowej karcie (wariant A nadzoru).
+  async function showContent() {
+    setContentBusy(true);
+    setError('');
+    try {
+      const res = await api.oversight.contentToken(task.id);
+      window.open(res.url, '_blank', 'noopener,noreferrer');
+    } catch (e: unknown) {
+      setError(e instanceof Error ? e.message : t('contentError'));
+    } finally {
+      setContentBusy(false);
+    }
+  }
 
   async function submit() {
     if (!action) return;
@@ -78,6 +94,19 @@ export default function OversightModal({ task, onClose, onDone }: Props) {
           <div className="bg-navy/80 rounded-lg p-4 text-sm text-lgray leading-relaxed border border-blue/20">
             {task.agent_decision}
           </div>
+          {task.gateway_id && (
+            <div className="mt-3 flex items-center justify-between gap-3 bg-blue/10 border border-blue/30 rounded-lg px-4 py-2.5">
+              <span className="text-xs text-mgray">{t('contentHint')}</span>
+              <button onClick={showContent} disabled={contentBusy || !task.gateway_content_url}
+                title={task.gateway_content_url ? undefined : t('contentUrlMissing')}
+                className="shrink-0 text-xs font-semibold text-teal border border-teal/40 px-3 py-1.5 rounded hover:bg-teal/10 disabled:opacity-40 disabled:cursor-not-allowed">
+                {contentBusy ? t('saving') : t('showContent')}
+              </button>
+            </div>
+          )}
+          {task.gateway_id && !task.gateway_content_url && (
+            <div className="mt-2 text-xs text-yellow-300">{t('contentUrlMissing')}</div>
+          )}
         </div>
 
         {/* Info */}

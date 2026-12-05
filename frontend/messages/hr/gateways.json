@@ -54,6 +54,10 @@
   },
   "details": {
     "bundleVersion": "Paket u upotrebi",
+    "contentUrl": "Adresa pregleda sadržaja (u mreži organizacije)",
+    "contentUrlHint": "Npr. https://lgw.tvrtka.local:8001 — adresa ovog pristupnika dostupna iz preglednika recenzenata. Platforma je nikad ne poziva; samo gradi poveznicu „Prikaži sadržaj” u nadzoru.",
+    "contentUrlSave": "Spremi adresu",
+    "contentUrlSaved": "Adresa spremljena.",
     "enrolledAt": "Registriran",
     "gaps": "Praznine u slijedu",
     "lastSeq": "Zadnji slijed događaja",

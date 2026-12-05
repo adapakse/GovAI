@@ -54,6 +54,10 @@
   },
   "details": {
     "bundleVersion": "Paket v uporabi",
+    "contentUrl": "Naslov predogleda vsebine (v omrežju organizacije)",
+    "contentUrlHint": "Npr. https://lgw.podjetje.local:8001 — naslov tega prehoda, dosegljiv iz brskalnikov pregledovalcev. Platforma ga nikoli ne kliče; le sestavi povezavo »Pokaži vsebino« v nadzoru.",
+    "contentUrlSave": "Shrani naslov",
+    "contentUrlSaved": "Naslov shranjen.",
     "enrolledAt": "Registriran",
     "gaps": "Vrzeli v zaporedju",
     "lastSeq": "Zadnje zaporedje dogodkov",

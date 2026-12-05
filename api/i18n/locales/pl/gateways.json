@@ -6,6 +6,7 @@
     "edge_unauthorized": "Żądanie bramki odrzucone (podpis, czas, powtórzenie albo bramka nieaktywna).",
     "enrollment_rejected": "Rejestracja odrzucona: token nieważny, wygasły lub już użyty.",
     "invalid_command": "Nieprawidłowe polecenie. Dozwolone: {allowed}",
+    "invalid_content_url": "Adres podglądu treści musi być adresem https:// (http:// tylko dla localhost lub nazw bez kropki), bez parametrów.",
     "invalid_deployment_kind": "Nieprawidłowy rodzaj wdrożenia. Dozwolone: {allowed}",
     "invalid_log_level": "Nieprawidłowy poziom logowania. Dozwolone: {allowed}",
     "invalid_name": "Nazwa: 2–63 znaki, małe litery, cyfry i myślniki, zaczyna się od litery lub cyfry.",

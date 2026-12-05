@@ -160,13 +160,22 @@ class Journal:
                 (call_id,)).fetchone()
         return self._decrypt(row) if row else None
 
-    def find_by_ref(self, ref: str) -> Optional[dict[str, Any]]:
-        """Np. treść sprawy nadzoru po oversight_id (podgląd w sieci klienta — E4.1)."""
+    def find_by_ref(self, ref: str, kind: Optional[str] = None) -> Optional[dict[str, Any]]:
+        """Np. treść sprawy nadzoru po oversight_id (podgląd w sieci klienta — E4.1); kind zawęża rodzaj wpisu
+        (oversight = treść sprawy, decision = decyzja recenzenta z platformy)."""
         with self._lock:
-            row = self._conn.execute(
-                "SELECT seq, call_id, kind, agent_id, ref, time, nonce, ciphertext FROM entries WHERE ref = ? "
-                "ORDER BY seq DESC LIMIT 1", (ref,)).fetchone()
+            if kind:
+                row = self._conn.execute(
+                    "SELECT seq, call_id, kind, agent_id, ref, time, nonce, ciphertext FROM entries WHERE ref = ? AND kind = ? "
+                    "ORDER BY seq DESC LIMIT 1", (ref, kind)).fetchone()
+            else:
+                row = self._conn.execute(
+                    "SELECT seq, call_id, kind, agent_id, ref, time, nonce, ciphertext FROM entries WHERE ref = ? "
+                    "ORDER BY seq DESC LIMIT 1", (ref,)).fetchone()
         return self._decrypt(row) if row else None
+
+    def find_by_ref_kind(self, ref: str, kind: str) -> Optional[dict[str, Any]]:
+        return self.find_by_ref(ref, kind)
 
     # ── retencja ───────────────────────────────────────────────────────────────
 

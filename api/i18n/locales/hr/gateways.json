@@ -6,6 +6,7 @@
     "edge_unauthorized": "Zahtjev pristupnika odbijen (potpis, vrijeme, ponavljanje ili neaktivan pristupnik).",
     "enrollment_rejected": "Registracija odbijena: token nevažeći, istekao ili već iskorišten.",
     "invalid_command": "Nevažeća naredba. Dopušteno: {allowed}",
+    "invalid_content_url": "Adresa pregleda sadržaja mora biti https:// URL (http:// samo za localhost ili nazive bez točke), bez parametara.",
     "invalid_deployment_kind": "Nevažeća vrsta implementacije. Dopušteno: {allowed}",
     "invalid_log_level": "Nevažeća razina zapisivanja. Dopušteno: {allowed}",
     "invalid_name": "Naziv: 2–63 znaka, mala slova, znamenke i spojnice, počinje slovom ili znamenkom.",

@@ -1,5 +1,21 @@
 {
   "agentDecision": "Agentul '{agent}' procesează solicitarea și așteaptă aprobarea unui evaluator. Conținutul solicitării (prescurtat): {content}...",
   "awaitingMessage": "Apelul agentului '{agent}' a fost suspendat — este necesară aprobarea unui evaluator în conformitate cu EU AI Act.",
-  "decisionType": "Apel al agentului {risk}"
+  "decisionType": "Apel al agentului {risk}",
+  "page": {
+    "agent": "Agent",
+    "closeHint": "Luați decizia în panoul GovAI. Puteți închide această filă.",
+    "decision": "Decizie",
+    "footer": "Conținutul rămâne în rețeaua organizației — platforma GovAI nu îl vede. Vizualizarea este înregistrată în jurnalul de audit.",
+    "forwarded": "Cerere transmisă modelului (după protecția datelor)",
+    "invalidToken": "Linkul este invalid sau a expirat (valabil 5 minute). Reveniți la panoul GovAI și apăsați din nou „Afișează conținutul”.",
+    "lang": "ro",
+    "loading": "Se încarcă…",
+    "notFound": "Cazul nu se află în jurnalul local de conținut al acestui gateway (alt gateway sau intrare în afara retenției).",
+    "original": "Cerere (original)",
+    "pending": "în așteptarea deciziei",
+    "role": "Revizor",
+    "submitted": "Trimis",
+    "title": "GovAI Local Gateway — conținutul cazului de supraveghere"
+  }
 }

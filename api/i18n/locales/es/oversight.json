@@ -5,6 +5,8 @@
   "errors": {
     "already_reviewed": "La tarea ya ha sido resuelta — estado: {status}",
     "cannot_start_review": "La tarea tiene el estado '{status}' — no se puede iniciar la revisión",
+    "no_content_url": "La pasarela no tiene configurada la dirección de vista previa del contenido (Pasarelas → detalles → dirección de vista previa).",
+    "not_remote": "Este caso procede de la pasarela alojada — no hay vista previa remota del contenido.",
     "task_not_found": "La tarea de supervisión no existe"
   }
 }

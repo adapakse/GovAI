@@ -60,13 +60,13 @@ Razem E2: ~17 dni.
 
 | Zadanie | Opis | Zależy od | Odbiór | Szac. |
 |---|---|---|---|---|
-| E3.1 Tryb LGW | `ConfigSource` = podpisany pakiet z dysku (+ poprzedni), `EventSink` = outbox (SQLite WAL), pętla łącznika (pobranie pakietu/poleceń, wysyłka partii, ponowienia) | E1.2, E2.3 | restart bez platformy → obsługa ruchu na ostatnim pakiecie | 5 |
-| E3.2 Tożsamość i CLI | `enroll`, `status`, `apply`, `export-outbox`, `rotate-identity`, `diagnostics` (bez treści) | E3.1 | instalacja od zera do pierwszego wywołania < 15 min wg instrukcji | 3 |
-| E3.3 Offline i zaufanie | `max_stale` (D10), przypięta lista dostawców (lokalny plik klienta), odrzucanie pakietów niepodpisanych/starszych/cudzych | E3.1 | testy: pakiet z dostawcą spoza listy odrzucony; po `max_stale` zachowanie wg parametru | 2 |
-| E3.4 Lokalny dziennik treści | szyfrowany, retencja z profilu, domyślnie włączony (D11); łańcuch skrótów + kotwice do Core | E3.1 | weryfikacja integralności z kotwic w Core | 3 |
-| E3.5 Dostęp do modeli | klucze z lokalnych sekretów; Azure: tożsamość zarządzana / workload identity (`azure-identity` + `azure_ad_token_provider`) | E3.1 | wywołanie Azure OpenAI bez klucza z VM i z AKS | 2 |
-| E3.6 Paczki wdrożeniowe | compose (VM: systemd, zapora, wolumen) i Helm (przestrzeń nazw, NetworkPolicy domyślnie „zabroń”, Pod Security restricted, StatefulSet z wolumenem na replikę) (§18.4) | E3.2 | `helm lint`, instalacja w kind/k3d; compose na czystej VM | 4 |
-| E3.7 Testy end-to-end | LGW (compose i k3d) ↔ Core INT: rejestracja, ruch, zerwanie łączności, dosłanie outboxu, pakiet awaryjny, unieważnienie klucza | E3.1–E3.6 | scenariusze w CI (k3d) | 3 |
+| E3.1 Tryb LGW (**PR #59**) | `ConfigSource` = podpisany pakiet z dysku (+ poprzedni), `EventSink` = outbox (SQLite WAL), pętla łącznika (pobranie pakietu/poleceń, wysyłka partii, ponowienia) | E1.2, E2.3 | restart bez platformy → obsługa ruchu na ostatnim pakiecie | 5 |
+| E3.2 Tożsamość i CLI (**PR #59**) | `enroll`, `status`, `apply`, `export-outbox`, `rotate-identity`, `diagnostics` (bez treści) | E3.1 | instalacja od zera do pierwszego wywołania < 15 min wg instrukcji | 3 |
+| E3.3 Offline i zaufanie (**PR #59**: podpisany czas wydania, rotacja klucza platformy, 503 config_unavailable) | `max_stale` (D10), przypięta lista dostawców (lokalny plik klienta), odrzucanie pakietów niepodpisanych/starszych/cudzych | E3.1 | testy: pakiet z dostawcą spoza listy odrzucony; po `max_stale` zachowanie wg parametru | 2 |
+| E3.4 Lokalny dziennik treści (**PR #59**: AES-GCM, łańcuch skrótów, kotwice) | szyfrowany, retencja z profilu, domyślnie włączony (D11); łańcuch skrótów + kotwice do Core | E3.1 | weryfikacja integralności z kotwic w Core | 3 |
+| E3.5 Dostęp do modeli (**PR #59**; VM/AKS do potwierdzenia w E6) | klucze z lokalnych sekretów; Azure: tożsamość zarządzana / workload identity (`azure-identity` + `azure_ad_token_provider`) | E3.1 | wywołanie Azure OpenAI bez klucza z VM i z AKS | 2 |
+| E3.6 Paczki wdrożeniowe (**PR #59**: compose, Helm, release-lgw.yml; kind/k3d i czysta VM w E6) | compose (VM: systemd, zapora, wolumen) i Helm (przestrzeń nazw, NetworkPolicy domyślnie „zabroń”, Pod Security restricted, StatefulSet z wolumenem na replikę) (§18.4) | E3.2 | `helm lint`, instalacja w kind/k3d; compose na czystej VM | 4 |
+| E3.7 Testy end-to-end (**PR #59**: tests/lgw-e2e/run.sh w CI na stosie compose) | LGW (compose i k3d) ↔ Core INT: rejestracja, ruch, zerwanie łączności, dosłanie outboxu, pakiet awaryjny, unieważnienie klucza | E3.1–E3.6 | scenariusze w CI (k3d) | 3 |
 
 Razem E3: ~22 dni.
 

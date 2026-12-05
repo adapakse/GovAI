@@ -54,6 +54,10 @@
   },
   "details": {
     "bundleVersion": "Bundle in use",
+    "contentUrl": "Content preview address (inside the organisation network)",
+    "contentUrlHint": "E.g. https://lgw.company.local:8001 — this gateway's address reachable from reviewers' browsers. The platform never calls it; it only builds the “Show content” link in oversight.",
+    "contentUrlSave": "Save address",
+    "contentUrlSaved": "Address saved.",
     "enrolledAt": "Enrolled",
     "gaps": "Sequence gaps",
     "lastSeq": "Last event sequence",

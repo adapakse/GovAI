@@ -54,6 +54,10 @@
   },
   "details": {
     "bundleVersion": "Pakiet w użyciu",
+    "contentUrl": "Adres podglądu treści (w sieci organizacji)",
+    "contentUrlHint": "Np. https://lgw.firma.local:8001 — adres tej bramki widoczny z przeglądarek recenzentów. Platforma go nie woła, tylko buduje link „Pokaż treść” w nadzorze.",
+    "contentUrlSave": "Zapisz adres",
+    "contentUrlSaved": "Adres zapisany.",
     "enrolledAt": "Zarejestrowana",
     "gaps": "Luki w sekwencji",
     "lastSeq": "Ostatnia sekwencja zdarzeń",

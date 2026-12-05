@@ -21,6 +21,7 @@
   "missingAgentId": "Missing X-Agent-ID header",
   "missingMessages": "No messages in the request",
   "modelNotAllowed": "Model '{model}' is not allowed for agent '{agent}'. Allowed models: {allowed}.",
+  "oversightUnavailable": "Human oversight is temporarily unavailable — the gateway cannot reach the GovAI platform, so nobody could review the case. Try again later.",
   "piiBlocked": "The request contains personal data ({categories}) — the agent’s PII mode is “block”, call rejected.",
   "policiesUnavailable": "The organisation's policies are temporarily unavailable — please try again later.",
   "streamNotSupported": "Streaming (stream=true) is not supported by the GovAI gateway — send the request without stream.",

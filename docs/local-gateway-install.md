@@ -143,7 +143,26 @@ AES-256-GCM. Do platformy nie trafia nic z tej treści.
 - Wyłączenie: `GOVAI_LGW_JOURNAL=0` (ostrzeżenie w logu i `health: journal: disabled`). Limit rozmiaru
   `GOVAI_LGW_JOURNAL_MAX_BYTES` (domyślnie 10 GiB) — ostrzeżenie od 80 %.
 
-## 10. Rotacja klucza platformy
+## 10. Nadzór człowieka (wariant A)
+
+Agent wysokiego ryzyka z flagą nadzoru dostaje z bramki **202** `oversight_pending` (jak w bramce hostowanej,
+`docs/gateway-api.md` §8). Metadane sprawy trafiają do panelu GovAI, **treść zostaje w dzienniku treści bramki**:
+
+1. Administrator ustawia w panelu (Bramki → szczegóły) **adres podglądu treści** — adres tej bramki widoczny
+   z przeglądarek recenzentów w sieci organizacji (np. `https://lgw.firma.local:8001`; TLS po stronie klienta,
+   np. reverse proxy). Platforma nigdy nie woła tego adresu.
+2. Recenzent w panelu klika „Pokaż treść” → platforma wystawia token (5 min, podpisany kluczem platformy,
+   ważny tylko dla tej bramki i tej sprawy) i otwiera `…/oversight/<id>#token=…` w bramce. Strona bramki
+   czyta token z fragmentu adresu (nie trafia do logów) i pokazuje zapytanie oryginalne, zapytanie przekazane
+   modelowi i stan decyzji. Każde wyświetlenie bramka raportuje do platformy jako zdarzenie `content_viewed`
+   (kto, kiedy — bez treści).
+3. Decyzja zapada **w panelu** (rozliczalność w Core). Bramka dostaje ją kanałem poleceń (`oversight_decision`)
+   i zapisuje w dzienniku treści; aplikacja klienta sprawdza status: `GET /v1/oversight/<id>` na bramce
+   (klucz API organizacji) → `pending | approved | rejected | escalated`.
+4. **Bez łączności z platformą** nikt nie może rozpatrzyć sprawy — agent wymagający nadzoru dostaje
+   **503 `oversight_unavailable`** (po ~30 s bez udanego kontaktu z platformą), pozostali agenci działają normalnie.
+
+## 11. Rotacja klucza platformy
 
 Bramka weryfikuje pakiety wyłącznie kluczem przypiętym przy rejestracji. Gdy GovAI rotuje klucz podpisu, przez okres
 przejściowy pakiety (podpisane dotychczasowym kluczem) niosą klucz następny — bramka zapamiętuje go

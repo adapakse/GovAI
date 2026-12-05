@@ -43,6 +43,9 @@ export default function GatewaysPage() {
   const [selected, setSelected] = useState<Gateway | null>(null);
   const [commands, setCommands] = useState<GatewayCommand[]>([]);
   const [logLevel, setLogLevel] = useState('INFO');
+  // Adres podglądu treści (nadzór wariant A) — edytowany w szczegółach bramki
+  const [contentUrl, setContentUrl] = useState('');
+  const [contentUrlMsg, setContentUrlMsg] = useState<string | null>(null);
   const [bundle, setBundle] = useState<SignedBundle | null>(null);
   const [bundleOpen, setBundleOpen] = useState(false);
 
@@ -83,6 +86,29 @@ export default function GatewaysPage() {
       setError(e instanceof Error ? e.message : String(e));
     } finally {
       setCreating(false);
+    }
+  }
+
+  function select(g: Gateway | null) {
+    setSelected(g);
+    setContentUrl(g?.content_url ?? '');
+    setContentUrlMsg(null);
+  }
+
+  async function saveContentUrl() {
+    if (!selected) return;
+    setBusy(selected.id);
+    setContentUrlMsg(null);
+    try {
+      const updated = await api.gateways.update(selected.id, { content_url: contentUrl.trim() || null });
+      setGateways(gs => gs.map(x => (x.id === updated.id ? updated : x)));
+      setSelected(updated);
+      setContentUrl(updated.content_url ?? '');
+      setContentUrlMsg(t('details.contentUrlSaved'));
+    } catch (e) {
+      setContentUrlMsg(e instanceof Error ? e.message : String(e));
+    } finally {
+      setBusy(null);
     }
   }
 
@@ -203,7 +229,7 @@ export default function GatewaysPage() {
             {gateways.map(g => (
               <tr key={g.id} className={`hover:bg-blue/10 transition-colors ${selected?.id === g.id ? 'bg-blue/10' : ''}`}>
                 <td className="px-4 py-3">
-                  <button onClick={() => setSelected(g)} className="text-white font-medium hover:text-teal text-left">{g.name}</button>
+                  <button onClick={() => select(g)} className="text-white font-medium hover:text-teal text-left">{g.name}</button>
                   <div className="text-xs text-mgray/60">{g.environment}</div>
                 </td>
                 <td className="px-4 py-3">
@@ -238,7 +264,7 @@ export default function GatewaysPage() {
         <div className="bg-navy border border-blue/30 rounded-xl p-5 space-y-4">
           <div className="flex items-center justify-between">
             <h3 className="text-sm font-semibold text-white">{t('details.title', { name: selected.name })}</h3>
-            <button onClick={() => setSelected(null)} className="text-xs text-mgray hover:text-white">{tc('close')}</button>
+            <button onClick={() => select(null)} className="text-xs text-mgray hover:text-white">{tc('close')}</button>
           </div>
           <div className="grid grid-cols-4 gap-4 text-xs">
             <Info label={t('details.enrolledAt')} value={selected.enrolled_at ? fmt.dateTime(selected.enrolled_at) : '—'} />
@@ -246,6 +272,21 @@ export default function GatewaysPage() {
             <Info label={t('details.lastSeq')} value={selected.last_event_seq != null ? String(selected.last_event_seq) : '—'} />
             <Info label={t('details.gaps')} value={String(selected.event_gaps ?? 0)} />
           </div>
+          {selected.status !== 'revoked' && (
+            <div className="space-y-1">
+              <label className="text-xs text-mgray block">{t('details.contentUrl')}</label>
+              <div className="flex gap-2">
+                <input className={INPUT} value={contentUrl} placeholder="https://lgw.firma.local:8001"
+                  onChange={e => setContentUrl(e.target.value)} />
+                <button onClick={saveContentUrl} disabled={busy === selected.id || (contentUrl.trim() || null) === (selected.content_url ?? null)}
+                  className="shrink-0 text-xs text-white border border-blue/40 px-3 py-1.5 rounded hover:bg-blue/20 disabled:opacity-40">
+                  {t('details.contentUrlSave')}
+                </button>
+              </div>
+              <p className="text-xs text-mgray/60">{t('details.contentUrlHint')}</p>
+              {contentUrlMsg && <p className="text-xs text-teal">{contentUrlMsg}</p>}
+            </div>
+          )}
           {selected.status === 'active' && (
             <div className="space-y-2">
               <div className="text-xs text-mgray uppercase tracking-wider font-semibold">{t('commands.title')}</div>

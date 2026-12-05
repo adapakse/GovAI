@@ -21,6 +21,7 @@ from lgw.journal import Journal
 from lgw.outbox import Outbox
 from lgw.settings import LgwSettings
 from models import AgentRecord, AuditEntry, ContentRecord, ProviderRecord
+from openai_compat import GatewayError
 
 logger = logging.getLogger(__name__)
 
@@ -251,6 +252,8 @@ class OutboxEventSink:
 
     def __init__(self, outbox: Outbox, cfg: LgwSettings, journal: Optional[Journal] = None):
         self.outbox, self.cfg, self.journal = outbox, cfg, journal
+        # Ustawiane przez boot: czy platforma odpowiadała niedawno (decyzje nadzoru zapadają w Core).
+        self.platform_reachable = lambda: True
 
     async def start(self) -> None:
         logger.info("Local Gateway: outbox %s (oczekujących: %d)", self.outbox.path, self.outbox.pending())
@@ -289,6 +292,11 @@ class OutboxEventSink:
         self._check_size()
 
     async def oversight(self, agent: AgentRecord, messages: list[dict], task_id: str, input_hash: str) -> str:
+        if not self.platform_reachable():
+            # E4.2: bez platformy nie ma kto zdecydować — jawne 503 zamiast sprawy, która przeterminuje się w kolejce.
+            logger.error("Nadzór dla agenta %s niemożliwy — brak łączności z platformą", agent.name)
+            raise GatewayError(503, t("errors.oversightUnavailable"), code="oversight_unavailable",
+                               headers={"Retry-After": "60"})
         oversight_id = str(uuid4())
         ttl = app_settings.get_int("oversight.ttl_seconds", gw_settings.oversight_ttl_seconds)
         ttl_expires = datetime.now(timezone.utc) + timedelta(seconds=ttl)

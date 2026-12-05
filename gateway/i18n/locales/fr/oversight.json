@@ -1,5 +1,21 @@
 {
   "agentDecision": "L’agent '{agent}' traite la requête et attend l’approbation d’un examinateur. Contenu de la requête (abrégé) : {content}...",
   "awaitingMessage": "L’appel de l’agent '{agent}' a été suspendu — approbation d’un examinateur requise conformément à l’EU AI Act.",
-  "decisionType": "Appel de l’agent {risk}"
+  "decisionType": "Appel de l’agent {risk}",
+  "page": {
+    "agent": "Agent",
+    "closeHint": "Prenez la décision dans le panneau GovAI. Vous pouvez fermer cet onglet.",
+    "decision": "Décision",
+    "footer": "Le contenu reste dans le réseau de l’organisation — la plateforme GovAI ne le voit pas. L’affichage est enregistré dans le journal d’audit.",
+    "forwarded": "Requête transmise au modèle (après protection des données)",
+    "invalidToken": "Le lien est invalide ou a expiré (valable 5 minutes). Retournez au panneau GovAI et cliquez de nouveau sur « Afficher le contenu ».",
+    "lang": "fr",
+    "loading": "Chargement…",
+    "notFound": "Le cas n’est pas dans le journal local de contenu de cette passerelle (autre passerelle ou entrée hors rétention).",
+    "original": "Requête (originale)",
+    "pending": "en attente de décision",
+    "role": "Réviseur",
+    "submitted": "Soumis",
+    "title": "GovAI Local Gateway — contenu du cas de supervision"
+  }
 }

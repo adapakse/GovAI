@@ -208,3 +208,47 @@ def test_journal_anchors_recorded_and_isolated(api, org_a, org_b, lgw):
     assert len(api.get(f"/gateways/{lgw.gateway_id}/journal-anchors", headers=auth(org_a.token)).json()) == 2
     assert api.get(f"/gateways/{lgw.gateway_id}/journal-anchors", headers=auth(org_b.admin_token)).status_code == 404
     assert admin_fetch("SELECT count(*) AS n FROM gateway_journal_anchors WHERE gateway_id = $1", uuid.UUID(lgw.gateway_id))[0]["n"] == 2
+
+
+def test_oversight_content_token_and_decision_command(api, org_a, org_b, lgw):
+    from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
+    # sprawa nadzoru z bramki → gateway_id w kolejce; bez content_url → 409
+    oid = str(uuid.uuid4())
+    ev = _event(org_a.agent_id, 1, kind="oversight", event_type="oversight_pending", policy_result="oversight_required",
+                oversight_id=oid, decision_type="Wywołanie agenta HIGH",
+                ttl_expires_at=(datetime.now(timezone.utc) + timedelta(hours=1)).isoformat())
+    assert lgw.request("POST", "/edge/v1/events", {"events": [ev]}).status_code == 200
+    row = admin_fetch("SELECT gateway_id FROM oversight_queue WHERE id = $1", uuid.UUID(oid))[0]
+    assert str(row["gateway_id"]) == lgw.gateway_id
+    assert api.post(f"/oversight/{oid}/content-token", headers=auth(org_a.token)).status_code == 409
+    # adres podglądu: walidacja (https albo http dla hostów lokalnych/bez kropki), inna organizacja nie widzi bramki
+    bad = api.patch(f"/gateways/{lgw.gateway_id}", headers=auth(org_a.admin_token), json={"content_url": "http://lgw.firma.pl:8001"})
+    assert bad.status_code == 422
+    assert api.patch(f"/gateways/{lgw.gateway_id}", headers=auth(org_b.admin_token), json={"content_url": "https://x.y"}).status_code == 404
+    ok = api.patch(f"/gateways/{lgw.gateway_id}", headers=auth(org_a.admin_token), json={"content_url": "http://lgw-test:8001/"})
+    assert ok.status_code == 200 and ok.json()["content_url"] == "http://lgw-test:8001"
+    pending = api.get("/oversight/pending", headers=auth(org_a.token)).json()
+    mine = next(t for t in pending if t["id"] == oid)
+    assert mine["gateway_id"] == lgw.gateway_id and mine["gateway_content_url"] == "http://lgw-test:8001"
+    # token podglądu: EdDSA kluczem platformy, aud = bramka, sub = sprawa, link z tokenem we fragmencie
+    r = api.post(f"/oversight/{oid}/content-token", headers=auth(org_a.token))
+    assert r.status_code == 200, r.text
+    url = r.json()["url"]
+    assert url.startswith(f"http://lgw-test:8001/oversight/{oid}#token=")
+    token = url.split("#token=")[1]
+    h, p, s = token.split(".")
+    pad = lambda x: x + "=" * (-len(x) % 4)
+    payload = json.loads(base64.urlsafe_b64decode(pad(p)))
+    assert payload["aud"] == lgw.gateway_id and payload["sub"] == oid and payload["exp"] - payload["iat"] == 300
+    key = api.get("/edge/v1/bundle-key").json()["public_key"]
+    Ed25519PublicKey.from_public_bytes(base64.b64decode(key)).verify(base64.urlsafe_b64decode(pad(s)), f"{h}.{p}".encode())
+    # inna organizacja: sprawa niewidoczna
+    assert api.post(f"/oversight/{oid}/content-token", headers=auth(org_b.token)).status_code == 404
+    # decyzja w Core → polecenie oversight_decision dla bramki (bez komentarza)
+    api.post(f"/oversight/{oid}/start-review", headers=auth(org_a.token))
+    r = api.post(f"/oversight/{oid}/review", headers=auth(org_a.token), json={"action": "rejected", "comment": "treść poufna"})
+    assert r.status_code == 200, r.text
+    cmds = lgw.request("GET", "/edge/v1/commands").json()["commands"]
+    dec = [c for c in cmds if c["command"] == "oversight_decision"]
+    assert len(dec) == 1 and dec[0]["params"] == {"oversight_id": oid, "action": "rejected"}
+    assert "poufna" not in json.dumps(cmds)

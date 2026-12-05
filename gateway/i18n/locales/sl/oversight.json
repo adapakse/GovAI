@@ -1,5 +1,21 @@
 {
   "agentDecision": "Agent '{agent}' obdeluje zahtevo in čaka na odobritev pregledovalca. Vsebina zahteve (skrajšano): {content}...",
   "awaitingMessage": "Klic agenta '{agent}' je bil zadržan — v skladu z EU AI Act je potrebna odobritev pregledovalca.",
-  "decisionType": "Klic agenta {risk}"
+  "decisionType": "Klic agenta {risk}",
+  "page": {
+    "agent": "Agent",
+    "closeHint": "Odločitev sprejmite v plošči GovAI. Ta zavihek lahko zaprete.",
+    "decision": "Odločitev",
+    "footer": "Vsebina ostane v omrežju organizacije — platforma GovAI je ne vidi. Ogled se zabeleži v revizijski dnevnik.",
+    "forwarded": "Zahteva, posredovana modelu (po zaščiti podatkov)",
+    "invalidToken": "Povezava ni veljavna ali je potekla (veljavna 5 minut). Vrnite se v ploščo GovAI in znova kliknite »Pokaži vsebino«.",
+    "lang": "sl",
+    "loading": "Nalaganje…",
+    "notFound": "Primera ni v lokalnem dnevniku vsebine tega prehoda (drug prehod ali vnos zunaj hrambe).",
+    "original": "Zahteva (izvirnik)",
+    "pending": "čaka na odločitev",
+    "role": "Pregledovalec",
+    "submitted": "Oddano",
+    "title": "GovAI Local Gateway — vsebina primera nadzora"
+  }
 }

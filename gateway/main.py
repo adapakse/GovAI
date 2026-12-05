@@ -159,6 +159,12 @@ async def chat_completions(request: Request):
     return await handle_chat_completion(request)
 
 
+# Local Gateway: strona podglądu treści sprawy nadzoru (token platformy) i status decyzji dla aplikacji.
+if os.environ.get("GOVAI_MODE", "hosted").lower() == "lgw":
+    from lgw.content_page import router as _lgw_content_router
+    app.include_router(_lgw_content_router)
+
+
 @app.get("/health")
 async def health():
     """Status zdrowia bramki i jej zależności."""

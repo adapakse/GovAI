@@ -21,6 +21,7 @@
   "missingAgentId": "Manjka glava X-Agent-ID",
   "missingMessages": "V zahtevi ni sporočil",
   "modelNotAllowed": "Model '{model}' ni dovoljen za agenta '{agent}'. Dovoljeni modeli: {allowed}.",
+  "oversightUnavailable": "Človeški nadzor trenutno ni na voljo — prehod nima povezave s platformo GovAI, zato primera nihče ne bi mogel pregledati. Poskusite znova pozneje.",
   "piiBlocked": "Zahteva vsebuje osebne podatke ({categories}) — način PII agenta je »block«, klic zavrnjen.",
   "policiesUnavailable": "Pravilniki organizacije so začasno nedosegljivi — poskusite znova pozneje.",
   "streamNotSupported": "Pretakanje (stream=true) ni podprto v prehodu GovAI — zahtevo pošljite brez stream.",

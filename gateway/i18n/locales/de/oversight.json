@@ -1,5 +1,21 @@
 {
   "agentDecision": "KI-Agent '{agent}' verarbeitet die Anfrage und wartet auf die Genehmigung durch einen Prüfer. Inhalt der Anfrage (gekürzt): {content}...",
   "awaitingMessage": "Der Aufruf des KI-Agenten '{agent}' wurde angehalten — gemäß EU AI Act ist eine Genehmigung durch einen Prüfer erforderlich.",
-  "decisionType": "Aufruf des KI-Agenten {risk}"
+  "decisionType": "Aufruf des KI-Agenten {risk}",
+  "page": {
+    "agent": "Agent",
+    "closeHint": "Treffen Sie die Entscheidung im GovAI-Panel. Dieser Tab kann geschlossen werden.",
+    "decision": "Entscheidung",
+    "footer": "Der Inhalt bleibt im Netz der Organisation — die GovAI-Plattform sieht ihn nicht. Die Anzeige wird im Audit-Log protokolliert.",
+    "forwarded": "An das Modell weitergeleitete Anfrage (nach Datenschutz)",
+    "invalidToken": "Der Link ist ungültig oder abgelaufen (5 Minuten gültig). Gehen Sie zurück zum GovAI-Panel und klicken Sie erneut auf „Inhalt anzeigen“.",
+    "lang": "de",
+    "loading": "Wird geladen…",
+    "notFound": "Der Fall befindet sich nicht im lokalen Inhaltsjournal dieses Gateways (anderes Gateway oder Eintrag außerhalb der Aufbewahrung).",
+    "original": "Anfrage (Original)",
+    "pending": "wartet auf Entscheidung",
+    "role": "Prüfer",
+    "submitted": "Eingereicht",
+    "title": "GovAI Local Gateway — Inhalt des Aufsichtsfalls"
+  }
 }

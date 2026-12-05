@@ -135,6 +135,9 @@ export interface OversightTask {
   status: OversightStatus;
   ttl_expires_at: string;
   created_at: string;
+  // Sprawa z Local Gateway: treść leży w bramce (content_url) — panel pokazuje „Pokaż treść” (E4.1)
+  gateway_id?: string | null;
+  gateway_content_url?: string | null;
 }
 
 // Local Gateway — bramki organizacji (rejestr, stan z heartbeat, polecenia, pakiet konfiguracji)
@@ -151,6 +154,7 @@ export interface Gateway {
   outbox_pending: number | null;
   last_event_seq?: number | null;
   event_gaps?: number;
+  content_url?: string | null;   // adres strony podglądu treści w sieci klienta (nadzór wariant A)
   last_seen_at: string | null;
   enrolled_at: string | null;
   revoked_at: string | null;
@@ -349,6 +353,8 @@ export const api = {
     review: (id: string, action: string, comment?: string) =>
       post(`/oversight/${id}/review`, { action, comment }),
     history: (days = 30) => get(`/oversight/history?days=${days}`),
+    contentToken: (id: string) =>
+      post<{ oversight_id: string; gateway_id: string; expires_at: number; url: string }>(`/oversight/${id}/content-token`),
   },
   audit: {
     list: (params?: Record<string, string>) => {
@@ -424,6 +430,7 @@ export const api = {
     renewToken: (id: string) =>
       post<{ gateway_id: string; enrollment_token: string; enrollment_expires_at: string }>(`/gateways/${id}/enrollment-token`),
     revoke: (id: string) => post<Gateway>(`/gateways/${id}/revoke`),
+    update: (id: string, body: { content_url: string | null }) => patch<Gateway>(`/gateways/${id}`, body),
     commands: (id: string) => get<GatewayCommand[]>(`/gateways/${id}/commands`),
     sendCommand: (id: string, command: GatewayCommandName, params: Record<string, string> = {}) =>
       post<GatewayCommand>(`/gateways/${id}/commands`, { command, params }),

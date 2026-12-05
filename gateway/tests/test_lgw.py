@@ -587,3 +587,93 @@ async def _test_allowed_providers_unreadable(cfg, store):
     src = BundleConfigSource(store, cfg, TENANT)
     await src.start()                             # nie może wywrócić startu bramki
     assert await src.providers(TENANT, "internal") == []
+
+
+# ── E4: nadzór wariant A — token podglądu, strona treści, decyzje, offline ────────
+
+def _mint(platform, gateway_id, oversight_id, exp_delta=300, iat_delta=0, purpose="oversight-content", aud=None):
+    import base64 as b64
+    def u(b): return b64.urlsafe_b64encode(b).rstrip(b"=").decode()
+    now = int(time.time())
+    header = u(json.dumps({"alg": "EdDSA", "typ": "JWT", "kid": "k"}).encode())
+    body = u(json.dumps({"iss": "govai", "aud": aud or gateway_id, "sub": oversight_id, "tenant": TENANT, "reviewer": "r@x",
+                         "iat": now + iat_delta, "exp": now + exp_delta, "jti": "j", "purpose": purpose}).encode())
+    sig = platform.key.sign(f"{header}.{body}".encode())
+    return f"{header}.{body}.{u(sig)}"
+
+
+def test_content_token_verification(cfg):
+    from lgw.content_token import ContentTokenInvalid, verify
+    pf, other = Platform(), Platform()
+    tok = _mint(pf, GW, "ov-1")
+    claims = verify(tok, [pf.pub_b64], GW, "ov-1")
+    assert claims["reviewer"] == "r@x" and claims["aud"] == GW
+    assert verify(tok, [other.pub_b64, pf.pub_b64], GW, "ov-1")["sub"] == "ov-1"      # klucz następny (rotacja)
+    for bad, msg in ((_mint(other, GW, "ov-1"), "podpis"), (_mint(pf, GW, "ov-1", exp_delta=-1), "wygasł"),
+                     (_mint(pf, GW, "ov-1", exp_delta=7200), "zbyt długi"), (_mint(pf, "inna", "ov-1"), "innej bramki"),
+                     (_mint(pf, GW, "ov-2"), "innej sprawy"), (_mint(pf, GW, "ov-1", purpose="x"), "typ"), ("abc", "format")):
+        with pytest.raises(ContentTokenInvalid, match=msg):
+            verify(bad, [pf.pub_b64], GW, "ov-1")
+
+
+def test_content_page_endpoints(cfg, store, monkeypatch):
+    from fastapi import FastAPI
+    from fastapi.testclient import TestClient
+    from lgw import content_page
+    pf = Platform(); store.pin_platform_key("k", pf.pub_b64)
+    ident = Identity.generate(); ident.gateway_id, ident.tenant_id = GW, TENANT
+    j = _journal(cfg)
+    ob = Outbox(cfg.outbox_path)
+    sink = OutboxEventSink(ob, cfg, j)
+    j.append("call-1", "oversight", {"agent_name": "CRM", "task_id": "t", "model": "m",
+                                     "messages_original": [{"role": "user", "content": "Jan Kowalski prosi o kredyt"}],
+                                     "messages_forwarded": [{"role": "user", "content": "<PERSON> prosi o kredyt"}]},
+             agent_id=AGENT, ref="ov-1")
+    content_page.configure(j, store, ident, sink)
+    app = FastAPI(); app.include_router(content_page.router)
+    c = TestClient(app)
+    # powłoka HTML bez treści
+    r = c.get("/oversight/ov-1")
+    assert r.status_code == 200 and "Kowalski" not in r.text and "token=" in r.text and r.headers["Cache-Control"] == "no-store"
+    # treść tylko z ważnym tokenem tej bramki i tej sprawy
+    assert c.get("/oversight/ov-1/content").status_code == 401
+    assert c.get("/oversight/ov-1/content", headers={"Authorization": "Bearer " + _mint(Platform(), GW, "ov-1")}).status_code == 401
+    assert c.get("/oversight/ov-1/content", headers={"Authorization": "Bearer " + _mint(pf, GW, "ov-2")}).status_code == 401
+    r = c.get("/oversight/ov-1/content", headers={"Authorization": "Bearer " + _mint(pf, GW, "ov-1")})
+    assert r.status_code == 200
+    d = r.json()
+    assert d["messages_original"][0]["content"].startswith("Jan Kowalski") and d["decision"] is None and d["reviewer"] == "r@x"
+    # wyświetlenie zapisane jako zdarzenie content_viewed (metadane, bez treści)
+    ev = ob.peek(10)
+    assert ev and ev[0]["event_type"] == "content_viewed" and ev[0]["metadata"]["attribution"]["user_id"] == "r@x"
+    assert "Kowalski" not in json.dumps(ev)
+    # nieznana sprawa → 404
+    assert c.get("/oversight/ov-9/content", headers={"Authorization": "Bearer " + _mint(pf, GW, "ov-9")}).status_code == 404
+    # status decyzji dla aplikacji: pending → po poleceniu z Core approved
+    assert c.get("/v1/oversight/ov-1").json()["status"] == "pending"
+    j.append("decision:ov-1:approved", "decision", {"action": "approved"}, ref="ov-1")
+    r = c.get("/oversight/ov-1/content", headers={"Authorization": "Bearer " + _mint(pf, GW, "ov-1")}).json()
+    assert r["decision"]["action"] == "approved"
+    assert c.get("/v1/oversight/ov-1").json()["status"] == "approved"
+    assert c.get("/v1/oversight/ov-9").status_code == 404
+    ob.close(); j.close()
+
+
+def test_oversight_offline_returns_503(cfg, monkeypatch):
+    return asyncio.run(_test_oversight_offline(cfg, monkeypatch))
+
+
+async def _test_oversight_offline(cfg, monkeypatch):
+    from openai_compat import GatewayError
+    sink = OutboxEventSink(Outbox(cfg.outbox_path), cfg, None)
+    agent = AgentRecord(id=AGENT, name="CRM", status="active", risk_level="high", requires_oversight=True,
+                        model_id="m", allowed_data_cats=[], owner_email="o", team="t", monthly_budget_eur=0, tenant_id=TENANT)
+    monkeypatch.setattr("lgw.adapters.app_settings.get_int", lambda k, d=None: 60)
+    sink.platform_reachable = lambda: False
+    with pytest.raises(GatewayError) as exc:
+        await sink.oversight(agent, [{"role": "user", "content": "x"}], "t", "h")
+    assert exc.value.status == 503 and exc.value.code == "oversight_unavailable"
+    assert sink.outbox.pending() == 0
+    sink.platform_reachable = lambda: True
+    assert await sink.oversight(agent, [{"role": "user", "content": "x"}], "t", "h")
+    sink.outbox.close()
