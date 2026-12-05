@@ -1,5 +1,21 @@
 {
   "agentDecision": "Agent '{agent}' przetwarza zapytanie i czeka na zatwierdzenie przez recenzenta. Treść zapytania (skrócona): {content}...",
   "awaitingMessage": "Wywołanie agenta '{agent}' zostało wstrzymane — wymagane zatwierdzenie przez recenzenta zgodnie z EU AI Act.",
-  "decisionType": "Wywołanie agenta {risk}"
+  "decisionType": "Wywołanie agenta {risk}",
+  "page": {
+    "agent": "Agent",
+    "closeHint": "Decyzję podejmij w panelu GovAI. Tę kartę możesz zamknąć.",
+    "decision": "Decyzja",
+    "footer": "Treść pozostaje w sieci organizacji — platforma GovAI jej nie widzi. Wyświetlenie jest rejestrowane w dzienniku audytu.",
+    "forwarded": "Zapytanie przekazane modelowi (po ochronie danych)",
+    "invalidToken": "Link jest nieważny lub wygasł (ważny 5 minut). Wróć do panelu GovAI i kliknij „Pokaż treść” ponownie.",
+    "lang": "pl",
+    "loading": "Ładowanie…",
+    "notFound": "Sprawy nie ma w lokalnym dzienniku treści tej bramki (inna bramka albo wpis poza retencją).",
+    "original": "Zapytanie (oryginał)",
+    "pending": "oczekuje na decyzję",
+    "role": "Recenzent",
+    "submitted": "Zgłoszono",
+    "title": "GovAI Local Gateway — treść sprawy nadzoru"
+  }
 }

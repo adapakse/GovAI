@@ -6,6 +6,7 @@
     "edge_unauthorized": "Pedido do gateway recusado (assinatura, hora, repetição ou gateway inativo).",
     "enrollment_rejected": "Registo recusado: token inválido, expirado ou já utilizado.",
     "invalid_command": "Comando inválido. Permitidos: {allowed}",
+    "invalid_content_url": "O endereço de pré-visualização do conteúdo tem de ser um URL https:// (http:// apenas para localhost ou nomes sem ponto), sem parâmetros.",
     "invalid_deployment_kind": "Tipo de implementação inválido. Permitidos: {allowed}",
     "invalid_log_level": "Nível de registo inválido. Permitidos: {allowed}",
     "invalid_name": "Nome: 2–63 caracteres, minúsculas, dígitos e hífenes, começando por letra ou dígito.",

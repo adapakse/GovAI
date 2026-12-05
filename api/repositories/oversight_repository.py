@@ -18,9 +18,11 @@ async def fetch_pending():
     return await pool.fetch(
         """SELECT oq.id, oq.agent_id, a.name AS agent_name, a.risk_level,
                   oq.task_id, oq.decision_type, oq.agent_decision,
-                  oq.confidence, oq.status, oq.ttl_expires_at, oq.created_at
+                  oq.confidence, oq.status, oq.ttl_expires_at, oq.created_at,
+                  oq.gateway_id, g.content_url AS gateway_content_url
            FROM oversight_queue oq
            JOIN agents a ON a.id = oq.agent_id
+           LEFT JOIN gateways g ON g.id = oq.gateway_id
            WHERE oq.status = 'pending'
              AND oq.ttl_expires_at > NOW()
            ORDER BY oq.created_at ASC"""
@@ -48,9 +50,10 @@ async def fetch_with_agent(oversight_id: str):
     """Pobiera pełny rekord zadania nadzoru wraz z nazwą agenta."""
     pool = get_pool()
     return await pool.fetchrow(
-        """SELECT oq.*, a.name AS agent_name
+        """SELECT oq.*, a.name AS agent_name, g.content_url AS gateway_content_url
            FROM oversight_queue oq
            JOIN agents a ON a.id = oq.agent_id
+           LEFT JOIN gateways g ON g.id = oq.gateway_id
            WHERE oq.id = $1""",
         oversight_id,
     )

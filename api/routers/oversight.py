@@ -6,9 +6,14 @@ from typing import Literal, Optional
 from fastapi import APIRouter, Depends, HTTPException, Query
 from pydantic import BaseModel
 
+from uuid import uuid4
+
 from dependencies.auth import CurrentUser, get_current_user, require_role
 from i18n import t
+from repositories import gateways_repository as gateways_repo
 from repositories import oversight_repository as oversight_repo
+from services import bundle as bundle_service
+from services import content_token as content_token_service
 from services import settings_service
 
 logger = logging.getLogger(__name__)
@@ -52,10 +57,33 @@ def _row_to_dict(row) -> dict:
     for k, v in d.items():
         if hasattr(v, 'isoformat'):
             d[k] = v.isoformat()
-    for f in ("id", "agent_id"):
+    for f in ("id", "agent_id", "gateway_id"):
         if d.get(f):
             d[f] = str(d[f])
     return d
+
+
+# ── Nadzór wariant A (E4.1): treść sprawy w Local Gateway, link z krótkim tokenem ─────
+
+@router.post("/{oversight_id}/content-token")
+async def content_token(oversight_id: str, user: CurrentUser = Depends(_REVIEW_ROLES)):
+    """Token (5 min, EdDSA kluczem platformy; aud = bramka, sub = sprawa) i link do strony podglądu treści
+    serwowanej przez bramkę w sieci klienta. Treść nigdy nie przechodzi przez platformę; zapisujemy tylko,
+    kto i kiedy poprosił o dostęp (bramka raportuje wyświetlenie zdarzeniem content_viewed)."""
+    row = await oversight_repo.fetch_with_agent(oversight_id)
+    if not row:
+        raise HTTPException(404, t("oversight.errors.task_not_found"))
+    if not row["gateway_id"]:
+        raise HTTPException(409, t("oversight.errors.not_remote"))
+    if not row["gateway_content_url"]:
+        raise HTTPException(409, t("oversight.errors.no_content_url"))
+    try:
+        minted = content_token_service.mint(str(row["gateway_id"]), oversight_id, user.tenant_id, user.email)
+    except bundle_service.BundleSigningUnavailable:
+        raise HTTPException(503, t("gateways.errors.signing_unavailable"))
+    logger.info("Token podglądu treści sprawy %s dla %s (bramka %s)", oversight_id, user.email, row["gateway_id"])
+    return {"oversight_id": oversight_id, "gateway_id": str(row["gateway_id"]), "expires_at": minted["expires_at"],
+            "url": content_token_service.content_url(row["gateway_content_url"], oversight_id, minted["token"])}
 
 
 @router.get("/{oversight_id}")
@@ -121,6 +149,11 @@ async def submit_review(
     await oversight_repo.update_review_decision(
         oversight_id, body.action, user.id, body.comment
     )
+    # Sprawa z Local Gateway (E4.2): decyzja zostaje w Core (rozliczalność), bramka dostaje ją kanałem
+    # poleceń — bez treści komentarza.
+    if row["gateway_id"]:
+        await gateways_repo.insert_command(str(uuid4()), str(row["gateway_id"]), "oversight_decision",
+                                           {"oversight_id": oversight_id, "action": body.action}, user.id)
 
     result = {
         "oversight_id": oversight_id,

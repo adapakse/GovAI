@@ -195,6 +195,12 @@ SDK OpenAI traktują 202 jako sukces — **sprawdzaj `finish_reason === "oversig
 (albo `status`) przed użyciem treści. Status decyzji: `GET /api/oversight/{oversight_id}`
 (JWT panelu; `govai_sdk.GovAIClient.wait_for_oversight`).
 
+**Local Gateway** (bramka w sieci klienta): status decyzji także bez JWT panelu —
+`GET /v1/oversight/{oversight_id}` na bramce z kluczem API organizacji →
+`{"status": "pending" | "approved" | "rejected" | "escalated", "decided_at": …}`. Treść sprawy recenzent ogląda
+na stronie bramki (`docs/local-gateway-install.md` §10); bez łączności bramki z platformą agent wymagający nadzoru
+dostaje **503 `oversight_unavailable`**.
+
 ## 9. Błędy
 
 Format OpenAI (SDK zamieniają go na wyjątki z `status`, `code`, `type`):

@@ -6,6 +6,7 @@
     "edge_unauthorized": "Requête de la passerelle refusée (signature, horodatage, rejeu ou passerelle inactive).",
     "enrollment_rejected": "Enregistrement refusé : jeton invalide, expiré ou déjà utilisé.",
     "invalid_command": "Commande invalide. Autorisées : {allowed}",
+    "invalid_content_url": "L’adresse d’aperçu du contenu doit être une URL https:// (http:// seulement pour localhost ou des noms sans point), sans paramètres.",
     "invalid_deployment_kind": "Type de déploiement invalide. Autorisés : {allowed}",
     "invalid_log_level": "Niveau de journalisation invalide. Autorisés : {allowed}",
     "invalid_name": "Nom : 2 à 63 caractères, minuscules, chiffres et tirets, commençant par une lettre ou un chiffre.",

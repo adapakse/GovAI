@@ -21,6 +21,7 @@
   "missingAgentId": "Nedostaje zaglavlje X-Agent-ID",
   "missingMessages": "U zahtjevu nema poruka",
   "modelNotAllowed": "Model '{model}' nije dopušten za agenta '{agent}'. Dopušteni modeli: {allowed}.",
+  "oversightUnavailable": "Ljudski nadzor privremeno nije dostupan — pristupnik nema vezu s platformom GovAI pa nitko ne bi mogao pregledati slučaj. Pokušajte ponovno kasnije.",
   "piiBlocked": "Zahtjev sadrži osobne podatke ({categories}) — PII način agenta je „block”, poziv odbijen.",
   "policiesUnavailable": "Pravila organizacije privremeno su nedostupna — pokušajte ponovno kasnije.",
   "streamNotSupported": "Strujanje (stream=true) nije podržano u GovAI pristupniku — pošaljite zahtjev bez stream.",

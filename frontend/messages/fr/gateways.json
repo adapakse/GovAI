@@ -54,6 +54,10 @@
   },
   "details": {
     "bundleVersion": "Paquet utilisé",
+    "contentUrl": "Adresse d’aperçu du contenu (dans le réseau de l’organisation)",
+    "contentUrlHint": "Ex. https://lgw.entreprise.local:8001 — adresse de cette passerelle accessible depuis les navigateurs des réviseurs. La plateforme ne l’appelle jamais ; elle construit seulement le lien « Afficher le contenu » dans la supervision.",
+    "contentUrlSave": "Enregistrer l’adresse",
+    "contentUrlSaved": "Adresse enregistrée.",
     "enrolledAt": "Enregistrée",
     "gaps": "Lacunes de séquence",
     "lastSeq": "Dernière séquence d’événements",

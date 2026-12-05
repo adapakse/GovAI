@@ -5,6 +5,8 @@
   "errors": {
     "already_reviewed": "Attività già esaminata — stato: {status}",
     "cannot_start_review": "L'attività ha lo stato '{status}' — impossibile avviare la revisione",
+    "no_content_url": "Il gateway non ha un indirizzo di anteprima del contenuto configurato (Gateway → dettagli → indirizzo di anteprima).",
+    "not_remote": "Questo caso proviene dal gateway hosted — nessuna anteprima remota del contenuto disponibile.",
     "task_not_found": "L'attività di sorveglianza non esiste"
   }
 }

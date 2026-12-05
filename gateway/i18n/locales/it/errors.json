@@ -21,6 +21,7 @@
   "missingAgentId": "Intestazione X-Agent-ID mancante",
   "missingMessages": "Nessun messaggio nella richiesta",
   "modelNotAllowed": "Il modello '{model}' non è consentito per l’agente '{agent}'. Modelli consentiti: {allowed}.",
+  "oversightUnavailable": "La supervisione umana è temporaneamente non disponibile — il gateway non raggiunge la piattaforma GovAI, quindi nessuno potrebbe esaminare il caso. Riprova più tardi.",
   "piiBlocked": "La richiesta contiene dati personali ({categories}) — la modalità PII dell’agente è «block», chiamata rifiutata.",
   "policiesUnavailable": "Le policy dell'organizzazione sono temporaneamente non disponibili — riprova più tardi.",
   "streamNotSupported": "Lo streaming (stream=true) non è supportato dal gateway GovAI — invia la richiesta senza stream.",

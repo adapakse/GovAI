@@ -6,6 +6,7 @@
     "edge_unauthorized": "Solicitud de la pasarela rechazada (firma, hora, repetición o pasarela inactiva).",
     "enrollment_rejected": "Registro rechazado: token no válido, caducado o ya usado.",
     "invalid_command": "Comando no válido. Permitidos: {allowed}",
+    "invalid_content_url": "La dirección de vista previa del contenido debe ser una URL https:// (http:// solo para localhost o nombres sin punto), sin parámetros.",
     "invalid_deployment_kind": "Tipo de despliegue no válido. Permitidos: {allowed}",
     "invalid_log_level": "Nivel de registro no válido. Permitidos: {allowed}",
     "invalid_name": "Nombre: 2–63 caracteres, minúsculas, dígitos y guiones, empezando por letra o dígito.",

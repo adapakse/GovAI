@@ -5,6 +5,8 @@
   "errors": {
     "already_reviewed": "Tarefa já revista — estado: {status}",
     "cannot_start_review": "A tarefa tem o estado '{status}' — não é possível iniciar a revisão",
+    "no_content_url": "O gateway não tem endereço de pré-visualização do conteúdo configurado (Gateways → detalhes → endereço de pré-visualização).",
+    "not_remote": "Este caso provém do gateway alojado — não há pré-visualização remota do conteúdo.",
     "task_not_found": "A tarefa de supervisão não existe"
   }
 }

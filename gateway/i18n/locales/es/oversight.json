@@ -1,5 +1,21 @@
 {
   "agentDecision": "El agente '{agent}' está procesando la solicitud y espera la aprobación de un revisor. Contenido de la solicitud (abreviado): {content}...",
   "awaitingMessage": "La llamada del agente '{agent}' se ha suspendido — se requiere la aprobación de un revisor conforme al EU AI Act.",
-  "decisionType": "Llamada del agente {risk}"
+  "decisionType": "Llamada del agente {risk}",
+  "page": {
+    "agent": "Agente",
+    "closeHint": "Toma la decisión en el panel de GovAI. Puedes cerrar esta pestaña.",
+    "decision": "Decisión",
+    "footer": "El contenido permanece en la red de la organización — la plataforma GovAI no lo ve. La visualización se registra en el log de auditoría.",
+    "forwarded": "Solicitud enviada al modelo (tras la protección de datos)",
+    "invalidToken": "El enlace no es válido o ha caducado (válido 5 minutos). Vuelve al panel de GovAI y pulsa “Mostrar contenido” de nuevo.",
+    "lang": "es",
+    "loading": "Cargando…",
+    "notFound": "El caso no está en el diario local de contenido de esta pasarela (otra pasarela o entrada fuera de retención).",
+    "original": "Solicitud (original)",
+    "pending": "pendiente de decisión",
+    "role": "Revisor",
+    "submitted": "Enviado",
+    "title": "GovAI Local Gateway — contenido del caso de supervisión"
+  }
 }

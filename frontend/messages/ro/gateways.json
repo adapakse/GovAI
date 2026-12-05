@@ -54,6 +54,10 @@
   },
   "details": {
     "bundleVersion": "Pachet în uz",
+    "contentUrl": "Adresa de previzualizare a conținutului (în rețeaua organizației)",
+    "contentUrlHint": "De ex. https://lgw.firma.local:8001 — adresa acestui gateway accesibilă din browserele revizorilor. Platforma nu o apelează niciodată; construiește doar linkul „Afișează conținutul” în supraveghere.",
+    "contentUrlSave": "Salvează adresa",
+    "contentUrlSaved": "Adresă salvată.",
     "enrolledAt": "Înregistrat",
     "gaps": "Goluri în secvență",
     "lastSeq": "Ultima secvență de evenimente",

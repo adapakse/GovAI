@@ -21,6 +21,7 @@
   "missingAgentId": "Falta la cabecera X-Agent-ID",
   "missingMessages": "No hay mensajes en la solicitud",
   "modelNotAllowed": "El modelo '{model}' no está permitido para el agente '{agent}'. Modelos permitidos: {allowed}.",
+  "oversightUnavailable": "La supervisión humana no está disponible temporalmente — la pasarela no tiene conexión con la plataforma GovAI, por lo que nadie podría revisar el caso. Inténtalo de nuevo más tarde.",
   "piiBlocked": "La solicitud contiene datos personales ({categories}): el modo PII del agente es «block», llamada rechazada.",
   "policiesUnavailable": "Las políticas de la organización no están disponibles temporalmente — inténtelo de nuevo más tarde.",
   "streamNotSupported": "El streaming (stream=true) no es compatible con la pasarela GovAI: envía la solicitud sin stream.",

@@ -1,5 +1,21 @@
 {
   "agentDecision": "Agent '{agent}' is processing a request and awaiting reviewer approval. Request content (truncated): {content}...",
   "awaitingMessage": "The call by agent '{agent}' has been put on hold — reviewer approval is required under the EU AI Act.",
-  "decisionType": "Call by {risk} agent"
+  "decisionType": "Call by {risk} agent",
+  "page": {
+    "agent": "Agent",
+    "closeHint": "Make the decision in the GovAI panel. You can close this tab.",
+    "decision": "Decision",
+    "footer": "Content stays inside the organisation network — the GovAI platform does not see it. Viewing is recorded in the audit log.",
+    "forwarded": "Request forwarded to the model (after data protection)",
+    "invalidToken": "The link is invalid or has expired (valid 5 minutes). Go back to the GovAI panel and click “Show content” again.",
+    "lang": "en",
+    "loading": "Loading…",
+    "notFound": "The case is not in this gateway's local content journal (another gateway or entry outside retention).",
+    "original": "Request (original)",
+    "pending": "awaiting decision",
+    "role": "Reviewer",
+    "submitted": "Submitted",
+    "title": "GovAI Local Gateway — oversight case content"
+  }
 }

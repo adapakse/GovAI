@@ -6,6 +6,7 @@
     "edge_unauthorized": "Gateway request rejected (signature, time, replay or inactive gateway).",
     "enrollment_rejected": "Enrollment rejected: token invalid, expired or already used.",
     "invalid_command": "Invalid command. Allowed: {allowed}",
+    "invalid_content_url": "The content preview address must be an https:// URL (http:// only for localhost or dot-less names), without query parameters.",
     "invalid_deployment_kind": "Invalid deployment kind. Allowed: {allowed}",
     "invalid_log_level": "Invalid log level. Allowed: {allowed}",
     "invalid_name": "Name: 2–63 characters, lowercase letters, digits and hyphens, starting with a letter or digit.",
