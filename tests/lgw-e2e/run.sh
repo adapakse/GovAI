@@ -125,8 +125,10 @@ check '[ "$(PSQL "select count(*) from gateway_journal_anchors where gateway_id=
 check '! docker exec "$NAME" grep -rl "offline 1" /var/lib/govai/ >/dev/null 2>&1' "treść wywołań nie leży jawnym tekstem na wolumenie"
 
 say "7. Unieważnienie w panelu: platforma odrzuca bramkę, ruch idzie dalej na ostatnim pakiecie"
+# Po odcięciach sieci pętle łącznika są w backoffie — restart zeruje go, żeby 401 przyszło w sekundy.
+docker restart "$NAME" >/dev/null; wait_health
 API -o /dev/null -X POST "http://api:8000/gateways/$GW_ID/revoke"
-sleep 8
+for _ in $(seq 1 30); do docker logs "$NAME" 2>&1 | grep -q "odrzuciła podpis" && break; sleep 2; done
 check 'docker logs "$NAME" 2>&1 | grep -q "odrzuciła podpis"' "bramka loguje odrzucenie podpisu"
 check '[ "$(CALL "po unieważnieniu")" = 200 ]' "ruch nadal obsługiwany (STALE_BEHAVIOUR=continue)"
 check 'LGW verify-journal --offline | grep -q "INTEGRALNOŚĆ POTWIERDZONA"' "verify-journal --offline"
