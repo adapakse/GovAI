@@ -72,9 +72,15 @@ jobs:
       - name: Testy izolacji
         run: sh tests/isolation/run.sh
 
+      # E2E Local Gateway (plan local-gateway, E3.7): drugi kontener obrazu bramki w trybie LGW ↔ ten stos.
+      - name: E2E Local Gateway
+        run: sh tests/lgw-e2e/run.sh
+
       - name: Logi przy błędzie
         if: failure()
-        run: docker compose logs --tail 200 api gateway postgres
+        run: |
+          docker compose logs --tail 200 api gateway postgres
+          docker logs --tail 100 govai-lgw-e2e 2>/dev/null || true
 
   build:
     runs-on: ubuntu-latest
@@ -132,3 +138,30 @@ jobs:
           severity: HIGH,CRITICAL
           format: table
           exit-code: '0'
+
+  # Paczki wdrożeniowe Local Gateway (plan local-gateway, E3.6): wykres Helm i compose muszą się walidować.
+  lgw-packages:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      # helm i docker compose są preinstalowane na ubuntu-latest — bez akcji firm trzecich
+      - name: helm lint + template (wartości domyślne i przykładowe)
+        run: |
+          set -e
+          helm version --short
+          cd deploy/lgw/helm
+          helm lint --strict govai-lgw
+          helm lint --strict govai-lgw -f govai-lgw/ci/sample-values.yaml
+          helm template lgw govai-lgw -n govai > /tmp/default.yaml
+          helm template lgw govai-lgw -n govai -f govai-lgw/ci/sample-values.yaml > /tmp/sample.yaml
+          grep -q "readOnlyRootFilesystem: true" /tmp/default.yaml
+          grep -q "kind: NetworkPolicy" /tmp/default.yaml
+          grep -q "kind: PodDisruptionBudget" /tmp/sample.yaml
+          grep -q "govai-gateway@sha256:" /tmp/sample.yaml
+      - name: docker compose config + składnia skryptów
+        run: |
+          set -e
+          cd deploy/lgw/compose
+          touch allowed-providers.txt
+          docker compose --env-file .env.example -f docker-compose.yml config -q
+          bash -n install.sh && bash -n backup.sh

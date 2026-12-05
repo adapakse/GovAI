@@ -18,3 +18,4 @@ test_g001.json
 
 # Artefakt `tsc --noEmit` (incremental)
 *.tsbuildinfo
+tests/lgw-e2e/.tmp/

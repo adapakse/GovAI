@@ -161,9 +161,50 @@ def test_oversight_event_creates_case_without_content(api, org_a, lgw):
     admin_fetch("DELETE FROM oversight_queue WHERE id = $1", uuid.UUID(oid))
 
 
+def test_rotate_key_requires_old_signature_and_new_proof(api, lgw):
+    new_key = Ed25519PrivateKey.generate()
+    new_pub = base64.b64encode(new_key.public_key().public_bytes(
+        serialization.Encoding.Raw, serialization.PublicFormat.Raw)).decode()
+    proof = base64.b64encode(new_key.sign(b"govai-edge-rotate-v1\n" + f"{lgw.gateway_id}\n{lgw.pubkey_b64()}".encode())).decode()
+    # zły dowód (podpis innym kluczem niż zgłaszany) → 401, klucz bez zmian
+    other = Ed25519PrivateKey.generate()
+    bad_proof = base64.b64encode(other.sign(b"govai-edge-rotate-v1\n" + f"{lgw.gateway_id}\n{lgw.pubkey_b64()}".encode())).decode()
+    r = lgw.request("POST", "/edge/v1/rotate-key", {"signing_pubkey": new_pub, "encryption_pubkey": new_pub, "proof": bad_proof})
+    assert r.status_code == 401
+    assert lgw.request("GET", "/edge/v1/commands").status_code == 200
+    # poprawna rotacja: stary klucz przestaje działać, nowy działa
+    r = lgw.request("POST", "/edge/v1/rotate-key", {"signing_pubkey": new_pub, "encryption_pubkey": new_pub, "proof": proof})
+    assert r.status_code == 200, r.text
+    assert lgw.request("GET", "/edge/v1/commands").status_code == 401
+    lgw.key = new_key
+    assert lgw.request("GET", "/edge/v1/commands").status_code == 200
+    assert admin_fetch("SELECT signing_pubkey FROM gateways WHERE id = $1", uuid.UUID(lgw.gateway_id))[0]["signing_pubkey"] == new_pub
+
+
 def test_heartbeat_updates_state(api, lgw):
     r = lgw.request("POST", "/edge/v1/heartbeat", {"gateway_version": "0.1.0", "outbox_pending": 3, "bundle_digest": "f" * 64})
     assert r.status_code == 200, r.text
     assert r.json()["ok"] is True and r.json()["bundle_current"] is False
     row = admin_fetch("SELECT gateway_version, outbox_pending FROM gateways WHERE id = $1", uuid.UUID(lgw.gateway_id))[0]
     assert row["gateway_version"] == "0.1.0" and row["outbox_pending"] == 3
+
+
+def test_journal_anchors_recorded_and_isolated(api, org_a, org_b, lgw):
+    h1, h2, h1b = "a" * 64, "b" * 64, "c" * 64
+    hb = lambda seq, head: lgw.request("POST", "/edge/v1/heartbeat", {"gateway_version": "0.1.0", "journal_head": {"seq": seq, "head": head}})
+    assert hb(1, h1).json()["journal_anchor"] == "new"
+    assert hb(1, h1).json()["journal_anchor"] == "same"
+    assert hb(1, h1b).json()["journal_anchor"] == "conflict"      # ten sam seq, inny skrót → dziennik przepisany
+    assert hb(2, h2).json()["journal_anchor"] == "new"
+    # kotwica wstecz (dziennik skrócony) — nie nadpisuje, zgłaszana
+    assert hb(1, h1).json()["journal_anchor"] == "same"
+    r = lgw.request("POST", "/edge/v1/heartbeat", {"journal_head": {"seq": 0, "head": h1}})
+    assert r.status_code == 422
+    # bramka pobiera swoje kotwice (verify-journal); zapisane są wyłącznie oryginalne
+    got = lgw.request("GET", "/edge/v1/journal-anchors").json()["anchors"]
+    assert [(a["seq"], a["head"]) for a in got] == [(1, h1), (2, h2)]
+    assert lgw.request("GET", "/edge/v1/journal-anchors", extra=None).status_code == 200
+    # panel: administrator własnej organizacji widzi kotwice; inna organizacja — 404 (RLS)
+    assert len(api.get(f"/gateways/{lgw.gateway_id}/journal-anchors", headers=auth(org_a.token)).json()) == 2
+    assert api.get(f"/gateways/{lgw.gateway_id}/journal-anchors", headers=auth(org_b.admin_token)).status_code == 404
+    assert admin_fetch("SELECT count(*) AS n FROM gateway_journal_anchors WHERE gateway_id = $1", uuid.UUID(lgw.gateway_id))[0]["n"] == 2

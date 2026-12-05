@@ -12,6 +12,7 @@
     "tenantInactive": "Organizacja jest zawieszona lub usunięta — dostęp zablokowany.",
     "userInactive": "Konto użytkownika jest zablokowane lub nie istnieje."
   },
+  "configUnavailable": "Konfiguracja bramki jest niedostępna (brak pakietu konfiguracji albo pakiet przeterminowany) — spróbuj ponownie później.",
   "internal": "Wewnętrzny błąd bramki GovAI.",
   "invalidJson": "Treść żądania musi być obiektem JSON.",
   "invalidParam": "Nieprawidłowa wartość parametru '{param}'.",

@@ -12,6 +12,7 @@
     "tenantInactive": "A organização está suspensa ou eliminada — acesso bloqueado.",
     "userInactive": "A conta de utilizador está bloqueada ou não existe."
   },
+  "configUnavailable": "A configuração do gateway está indisponível (sem pacote de configuração ou pacote expirado) — tente novamente mais tarde.",
   "internal": "Erro interno do gateway GovAI.",
   "invalidJson": "O corpo do pedido tem de ser um objeto JSON.",
   "invalidParam": "Valor inválido do parâmetro '{param}'.",

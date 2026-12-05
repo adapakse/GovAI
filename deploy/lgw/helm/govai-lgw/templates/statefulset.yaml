@@ -1,0 +1,171 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: {{ include "govai-lgw.fullname" . }}
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "govai-lgw.labels" . | nindent 4 }}
+spec:
+  serviceName: {{ include "govai-lgw.fullname" . }}
+  replicas: {{ .Values.replicaCount }}
+  podManagementPolicy: Parallel
+  updateStrategy:
+    type: RollingUpdate
+  selector:
+    matchLabels:
+      {{- include "govai-lgw.selectorLabels" . | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        {{- include "govai-lgw.selectorLabels" . | nindent 8 }}
+        {{- if .Values.azure.workloadIdentity.enabled }}
+        azure.workload.identity/use: "true"
+        {{- end }}
+        {{- with .Values.podLabels }}
+        {{- toYaml . | nindent 8 }}
+        {{- end }}
+      annotations:
+        checksum/allowed-providers: {{ .Values.lgw.allowedProviders | toJson | sha256sum }}
+        {{- with .Values.podAnnotations }}
+        {{- toYaml . | nindent 8 }}
+        {{- end }}
+    spec:
+      serviceAccountName: {{ include "govai-lgw.serviceAccountName" . }}
+      automountServiceAccountToken: {{ .Values.azure.workloadIdentity.enabled }}
+      {{- with .Values.imagePullSecrets }}
+      imagePullSecrets:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.priorityClassName }}
+      priorityClassName: {{ . }}
+      {{- end }}
+      # Pod Security „restricted”: nie-root (appuser 10001 z obrazu), bez eskalacji, bez capabilities, seccomp.
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        fsGroupChangePolicy: OnRootMismatch
+        seccompProfile:
+          type: RuntimeDefault
+      terminationGracePeriodSeconds: 30
+      containers:
+        - name: gateway
+          image: {{ include "govai-lgw.image" . }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+          ports:
+            - name: http
+              containerPort: 8001
+              protocol: TCP
+          env:
+            - name: GOVAI_MODE
+              value: lgw
+            - name: GOVAI_LGW_DATA_DIR
+              value: /var/lib/govai
+            - name: GOVAI_LGW_PLATFORM_URL
+              value: {{ .Values.platform.url | quote }}
+            - name: GOVAI_LGW_STALE_BEHAVIOUR
+              value: {{ .Values.lgw.staleBehaviour | quote }}
+            - name: GOVAI_LGW_BUNDLE_POLL_SECONDS
+              value: {{ .Values.lgw.bundlePollSeconds | quote }}
+            - name: GOVAI_LGW_EVENTS_FLUSH_SECONDS
+              value: {{ .Values.lgw.eventsFlushSeconds | quote }}
+            - name: GOVAI_LGW_HEARTBEAT_SECONDS
+              value: {{ .Values.lgw.heartbeatSeconds | quote }}
+            - name: LOG_LEVEL
+              value: {{ .Values.lgw.logLevel | quote }}
+            - name: TMPDIR
+              value: /tmp
+            {{- if not .Values.lgw.journal.enabled }}
+            - name: GOVAI_LGW_JOURNAL
+              value: "0"
+            {{- end }}
+            {{- if .Values.lgw.journal.retentionDays }}
+            - name: GOVAI_LGW_JOURNAL_RETENTION_DAYS
+              value: {{ .Values.lgw.journal.retentionDays | quote }}
+            {{- end }}
+            {{- if .Values.azure.workloadIdentity.enabled }}
+            - name: GOVAI_LGW_AZURE_MANAGED_IDENTITY
+              value: "1"
+            {{- end }}
+          {{- if .Values.existingSecret }}
+          envFrom:
+            - secretRef:
+                name: {{ .Values.existingSecret }}
+          {{- end }}
+          # Gotowość = proces odpowiada (także „degraded” bez pakietu → aplikacje dostają 503 config_unavailable
+          # zamiast odmowy połączenia); żywotność = odpowiedź na /.
+          readinessProbe:
+            httpGet: {path: /health, port: http}
+            initialDelaySeconds: 15
+            periodSeconds: 10
+            timeoutSeconds: 5
+          livenessProbe:
+            httpGet: {path: /, port: http}
+            initialDelaySeconds: 60
+            periodSeconds: 20
+            timeoutSeconds: 5
+            failureThreshold: 3
+          startupProbe:
+            httpGet: {path: /, port: http}
+            periodSeconds: 5
+            failureThreshold: 36
+          resources:
+            {{- toYaml .Values.resources | nindent 12 }}
+          volumeMounts:
+            - name: data
+              mountPath: /var/lib/govai
+            - name: tmp
+              mountPath: /tmp
+            {{- if .Values.lgw.allowedProviders }}
+            - name: allowed-providers
+              mountPath: /etc/govai
+              readOnly: true
+            {{- end }}
+      volumes:
+        - name: tmp
+          emptyDir:
+            sizeLimit: 256Mi
+        {{- if .Values.lgw.allowedProviders }}
+        - name: allowed-providers
+          configMap:
+            name: {{ include "govai-lgw.fullname" . }}-allowed-providers
+        {{- end }}
+        {{- if not .Values.persistence.enabled }}
+        - name: data
+          emptyDir: {}
+        {{- end }}
+      {{- with .Values.nodeSelector }}
+      nodeSelector:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.tolerations }}
+      tolerations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.affinity }}
+      affinity:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+  {{- if .Values.persistence.enabled }}
+  # Stan bramki (tożsamość, pakiet, outbox, dziennik treści) — własny wolumen na replikę.
+  volumeClaimTemplates:
+    - metadata:
+        name: data
+        labels:
+          {{- include "govai-lgw.selectorLabels" . | nindent 10 }}
+      spec:
+        accessModes:
+          {{- toYaml .Values.persistence.accessModes | nindent 10 }}
+        {{- with .Values.persistence.storageClass }}
+        storageClassName: {{ . | quote }}
+        {{- end }}
+        resources:
+          requests:
+            storage: {{ .Values.persistence.size }}
+  {{- end }}

@@ -76,7 +76,35 @@ def public_key_b64() -> str:
 
 def key_id() -> str:
     """Identyfikator klucza (do rotacji): pierwsze 16 znaków SHA-256 klucza publicznego."""
-    return hashlib.sha256(base64.b64decode(public_key_b64())).hexdigest()[:16]
+    return _key_id(public_key_b64())
+
+
+def _key_id(public_b64: str) -> str:
+    return hashlib.sha256(base64.b64decode(public_b64)).hexdigest()[:16]
+
+
+def next_platform_key() -> Optional[dict]:
+    """Rotacja klucza platformy (E3.3) z okresem przejściowym: BUNDLE_SIGNING_KEY_NEXT = seed NOWEGO klucza.
+    Dopóki jest ustawiony, pakiety (podpisane starym kluczem) niosą nowy klucz publiczny, a bramki go
+    zapamiętują jako następny. Potem: BUNDLE_SIGNING_KEY := nowy seed, NEXT usunięty — bramki przyjmują
+    pakiet podpisany następnym kluczem i awansują go na bieżący. Bramka, która nie pobrała żadnego pakietu
+    w okresie przejściowym, wymaga ponownej rejestracji."""
+    seed_hex = os.environ.get("BUNDLE_SIGNING_KEY_NEXT", "").strip()
+    if not seed_hex:
+        return None
+    try:
+        seed = bytes.fromhex(seed_hex)
+        if len(seed) != 32:
+            raise ValueError
+    except ValueError:
+        logger.error("BUNDLE_SIGNING_KEY_NEXT nie jest 32-bajtowym hex — ignoruję")
+        return None
+    raw = Ed25519PrivateKey.from_private_bytes(seed).public_key().public_bytes(
+        encoding=serialization.Encoding.Raw, format=serialization.PublicFormat.Raw)
+    pub = base64.b64encode(raw).decode()
+    if pub == public_key_b64():
+        return None
+    return {"key_id": _key_id(pub), "public_key": pub}
 
 
 def verify(payload: bytes, signature_b64: str, public_b64: str) -> bool:
@@ -109,7 +137,8 @@ def _jsonb(v: Any, fallback: Any) -> Any:
 
 
 def build_payload(*, tenant: dict, agents: list, policies: list, api_keys: list, providers: list,
-                  settings: dict[str, Any], gateway_id: Optional[str] = None) -> dict:
+                  settings: dict[str, Any], gateway_id: Optional[str] = None,
+                  platform_key_next: Optional[dict] = None) -> dict:
     """Czysta funkcja: wiersze z repozytorium → treść pakietu (bez podpisu). Kolejność list jest
     narzucona (sortowanie po id), żeby pakiet był deterministyczny niezależnie od planu zapytania."""
     return {
@@ -119,6 +148,8 @@ def build_payload(*, tenant: dict, agents: list, policies: list, api_keys: list,
             "is_demo": bool(tenant.get("is_demo")),
         },
         "gateway_id": gateway_id,
+        # następny klucz platformy w okresie przejściowym rotacji (next_platform_key) albo null
+        "platform_key_next": platform_key_next,
         "max_stale_days": int(settings.get("gateway.max_stale_days", 7)),
         "agents": sorted(({
             "id": str(a["id"]), "name": a["name"], "status": a["status"], "risk_level": a["risk_level"],
@@ -151,26 +182,33 @@ def build_payload(*, tenant: dict, agents: list, policies: list, api_keys: list,
     }
 
 
+def signed_message(digest: str, issued_at: str) -> bytes:
+    """Co podpisuje platforma: domena + skrót treści + czas wydania. Skrót jest deterministyczny (wersja,
+    ETag); czas wydania jest podpisany, żeby bramka mogła odrzucić podstawiony STARSZY pakiet (E3.3),
+    a nie wchodzi do skrótu, żeby ten sam stan nadal dawał tę samą wersję."""
+    return b"govai-bundle-v1\x00" + digest.encode() + b"\n" + issued_at.encode()
+
+
 def sign(payload: dict) -> dict:
-    """Pakiet = treść + skrót + podpis. Skrót liczony z kanonicznej treści; podpis — ze skrótu
-    poprzedzonego nagłówkiem domeny, żeby podpisu nie dało się przenieść na inny typ danych."""
+    """Pakiet = treść + skrót + czas wydania + podpis (signed_message)."""
     body = canonical(payload)
     digest = hashlib.sha256(body).hexdigest()
-    signature = _load_private().sign(b"govai-bundle-v1\x00" + digest.encode())
+    issued_at = datetime.now(timezone.utc).isoformat()
+    signature = _load_private().sign(signed_message(digest, issued_at))
     return {
         "payload": payload,
         "digest": digest,
         "signature": base64.b64encode(signature).decode(),
         "key_id": key_id(),
-        "issued_at": datetime.now(timezone.utc).isoformat(),
+        "issued_at": issued_at,
     }
 
 
 def verify_bundle(bundle: dict, public_b64: str) -> bool:
-    """Pełna weryfikacja odbiorcy: skrót zgadza się z treścią i podpis zgadza się ze skrótem."""
+    """Pełna weryfikacja odbiorcy: skrót zgadza się z treścią i podpis zgadza się ze skrótem + czasem wydania."""
     try:
         if hashlib.sha256(canonical(bundle["payload"])).hexdigest() != bundle["digest"]:
             return False
-        return verify(b"govai-bundle-v1\x00" + bundle["digest"].encode(), bundle["signature"], public_b64)
+        return verify(signed_message(bundle["digest"], bundle["issued_at"]), bundle["signature"], public_b64)
     except Exception:
         return False

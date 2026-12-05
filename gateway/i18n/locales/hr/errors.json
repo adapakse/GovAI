@@ -12,6 +12,7 @@
     "tenantInactive": "Organizacija je suspendirana ili izbrisana — pristup je blokiran.",
     "userInactive": "Korisnički račun je blokiran ili ne postoji."
   },
+  "configUnavailable": "Konfiguracija pristupnika nije dostupna (nema konfiguracijskog paketa ili je paket istekao) — pokušajte ponovno kasnije.",
   "internal": "Interna pogreška GovAI pristupnika.",
   "invalidJson": "Tijelo zahtjeva mora biti JSON objekt.",
   "invalidParam": "Nevažeća vrijednost parametra '{param}'.",

@@ -95,6 +95,14 @@ class AuthMiddleware(BaseHTTPMiddleware):
         if request.url.path in _PUBLIC_PATHS:
             return await call_next(request)
 
+        # Źródło konfiguracji niedostępne (Local Gateway bez pakietu / po max_stale) — 503 zamiast
+        # mylącego 401 „zły klucz”. Bramka hostowana zawsze zwraca None.
+        reason = await runtime.config.unavailable()
+        if reason:
+            logger.warning("Gateway: konfiguracja niedostępna — odrzucono wywołanie: %s", reason)
+            return error_response(503, t("errors.configUnavailable"), code="config_unavailable",
+                                  headers={"Retry-After": "60"})
+
         auth_header = request.headers.get("Authorization", "")
         api_key_header = request.headers.get("X-API-Key", "").strip()
         bearer = auth_header[7:].strip() if auth_header.startswith("Bearer ") else ""
