@@ -11,7 +11,7 @@ import runtime
 from lgw import content_page
 from lgw.adapters import BundleConfigSource, OutboxEventSink
 from lgw.bundle_store import BundleStore
-from lgw.connector import Connector
+from lgw.connector import GATEWAY_VERSION, Connector
 from lgw.identity import Identity
 from lgw.journal import Journal, load_key
 from lgw.outbox import Outbox
@@ -50,7 +50,7 @@ def build() -> tuple[BundleConfigSource, OutboxEventSink, Connector, Identity]:
             logging.getLogger().setLevel(params.get("level", "INFO")); return {"level": params.get("level")}
         if name == "diagnostics":
             b = store.current()
-            return {"version": "0.1.0", "bundle": b.digest[:16] if b else None, "bundle_age_days": round(b.age_days(), 2) if b else None,
+            return {"version": GATEWAY_VERSION, "bundle": b.digest[:16] if b else None, "bundle_age_days": round(b.age_days(), 2) if b else None,
                     "outbox_pending": outbox.pending(), "outbox_bytes": outbox.size_bytes(),
                     "journal_entries": journal.count() if journal else None,
                     "journal_head_seq": journal.head()[0] if journal else None,

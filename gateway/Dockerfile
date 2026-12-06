@@ -18,6 +18,10 @@ RUN python -m spacy download pl_core_news_sm \
 
 FROM python:3.12-slim
 
+# Wersja wydania Local Gateway (release-lgw.yml: --build-arg LGW_VERSION=lgw-vX.Y.Z); heartbeat i govai-lgw status
+ARG LGW_VERSION=0.1.0
+ENV GOVAI_LGW_VERSION=$LGW_VERSION
+
 ENV PATH="/opt/venv/bin:$PATH" \
     PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1
