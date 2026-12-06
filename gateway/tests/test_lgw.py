@@ -645,7 +645,7 @@ def test_content_page_endpoints(cfg, store, monkeypatch):
     assert d["messages_original"][0]["content"].startswith("Jan Kowalski") and d["decision"] is None and d["reviewer"] == "r@x"
     # wyświetlenie zapisane jako zdarzenie content_viewed (metadane, bez treści)
     ev = ob.peek(10)
-    assert ev and ev[0]["event_type"] == "content_viewed" and ev[0]["metadata"]["attribution"]["user_id"] == "r@x"
+    assert ev and ev[0]["event_type"] == "content_viewed" and ev[0]["metadata"]["attribution"]["end_user"] == "r@x" and ev[0]["metadata"]["attribution"]["feature"] == "oversight-content-view"
     assert "Kowalski" not in json.dumps(ev)
     # nieznana sprawa → 404
     assert c.get("/oversight/ov-9/content", headers={"Authorization": "Bearer " + _mint(pf, GW, "ov-9")}).status_code == 404
