@@ -108,7 +108,7 @@ async def bundle_agents():
     pool = get_pool()
     return await pool.fetch(
         """SELECT id, name, status, risk_level, requires_oversight, model_id, allowed_models, pii_mode,
-                  pii_profile, allowed_data_cats, monthly_budget_eur, annex_iii_cat, owner_email, team
+                  pii_profile, feature_rules, allowed_data_cats, monthly_budget_eur, annex_iii_cat, owner_email, team
            FROM agents WHERE status <> 'retired' ORDER BY id""")
 
 
@@ -122,7 +122,7 @@ async def bundle_policies():
 async def bundle_api_keys():
     pool = get_pool()
     return await pool.fetch(
-        """SELECT id, key_hash, agent_id, expires_at FROM api_keys
+        """SELECT id, key_hash, agent_id, expires_at, attribution FROM api_keys
            WHERE active = true AND (expires_at IS NULL OR expires_at > NOW()) ORDER BY id""")
 
 

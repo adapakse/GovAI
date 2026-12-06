@@ -449,7 +449,8 @@ export const api = {
   },
   apiKeys: {
     list: () => get<ApiKey[]>('/auth/api-keys'),
-    create: (body: { name: string; agent_id: string | null; expires_days: number | null }) =>
+    create: (body: { name: string; agent_id: string | null; expires_days: number | null;
+                     attribution?: { client?: string; feature?: string } | null }) =>
       post<ApiKeyCreated>('/auth/api-keys', body),
     revoke: (id: string) => del<{ message: string }>(`/auth/api-keys/${id}`),
   },
@@ -500,6 +501,8 @@ export interface ApiKey {
   last_used_at: string | null;
   active: boolean;
   created_at: string;
+  // Etykiety klucza do audytu bez nagłówków X-GovAI-* (E8.2)
+  attribution?: { client?: string; feature?: string };
 }
 
 export interface ApiKeyCreated {

@@ -10,6 +10,7 @@
     "delete_not_retired": "Doar un agent retras poate fi șters. Schimbați mai întâi starea în „Retras”.",
     "gateway_settings_forbidden": "Doar un partener sau un administrator IT poate modifica modul PII și modelele permise ale agentului.",
     "invalid_allowed_models": "Listă de modele nevalidă: cel mult {max} nume, fiecare de până la 100 de caractere.",
+    "invalid_feature_rules": "Reguli de funcție invalide: până la 20 de reguli {match: prefix|contains|regex, pattern (până la 200 de caractere), feature}.",
     "invalid_pii_mode": "Mod PII nevalid. Permise: {allowed}",
     "invalid_pii_profile": "Profil PII invalid — câmpuri: {fields}",
     "invalid_status": "Stare nevalidă. Valori permise: {allowed}",

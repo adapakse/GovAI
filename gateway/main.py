@@ -159,6 +159,16 @@ async def chat_completions(request: Request):
     return await handle_chat_completion(request)
 
 
+@app.post("/openai/deployments/{deployment}/chat/completions")
+async def azure_chat_completions(deployment: str, request: Request):
+    """
+    Dialekt Azure OpenAI (E8.1, „0 zmian w kodzie klienta”): SDK Azure OpenAI z podmienionym endpointem i kluczem
+    (`api-key: gai_…`) działa bez zmian w kodzie. Nazwa deploymentu = model (albo jedyny dozwolony model agenta);
+    `api-version` przyjmowany i ignorowany. Odpowiedź w kształcie chat.completion — SDK Azure ją akceptuje.
+    """
+    return await handle_chat_completion(request, deployment=deployment)
+
+
 # Local Gateway: strona podglądu treści sprawy nadzoru (token platformy) i status decyzji dla aplikacji.
 if os.environ.get("GOVAI_MODE", "hosted").lower() == "lgw":
     from lgw.content_page import router as _lgw_content_router

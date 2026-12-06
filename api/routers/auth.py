@@ -24,6 +24,7 @@ Endpointy wymagające roli it_admin:
 from __future__ import annotations
 
 import logging
+import re
 from contextlib import nullcontext
 from typing import Optional
 
@@ -118,6 +119,28 @@ class ApiKeyCreate(BaseModel):
     name: str
     agent_id: Optional[str] = None
     expires_days: Optional[int] = None
+    # Etykiety klucza do audytu bez nagłówków X-GovAI-* (E8.2): {"client": "crm-prod", "feature": "call-analysis"}
+    attribution: Optional[dict] = None
+
+    @field_validator("attribution")
+    @classmethod
+    def valid_attribution(cls, v: Optional[dict]) -> Optional[dict]:
+        if v is None:
+            return None
+        if not isinstance(v, dict):
+            raise ValueError(t("auth.errors.invalid_attribution"))
+        out = {}
+        for key in ("client", "feature"):
+            val = v.get(key)
+            if val is None or str(val).strip() == "":
+                continue
+            val = re.sub(r"[^\w .:/@+-]", "", str(val).strip())[:64]
+            if not val:
+                raise ValueError(t("auth.errors.invalid_attribution"))
+            out[key] = val
+        if set(v) - {"client", "feature"}:
+            raise ValueError(t("auth.errors.invalid_attribution"))
+        return out
 
 class LocaleUpdate(BaseModel):
     locale: Optional[str] = None      # None = domyślny język instancji
@@ -414,6 +437,7 @@ async def new_api_key(
         created_by=user.id,
         agent_id=body.agent_id,
         expires_days=body.expires_days,
+        attribution=body.attribution,
     )
     logger.info("Nowy klucz API '%s' — utworzył: %s", body.name, user.email)
     return result
