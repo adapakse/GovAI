@@ -116,7 +116,10 @@ async def content_json(oversight_id: str, request: Request, authorization: Optio
             agent_id=entry.get("agent_id") or "", agent_name=entry.get("agent_name") or "", task_id=entry.get("task_id") or "",
             call_id=str(uuid4()), event_type="content_viewed", policy_result="allowed", pii_categories=[], pii_count=0,
             input_hash="", model_used=entry.get("model") or "", tenant_id=_identity.tenant_id,
-            metadata={"oversight_id": oversight_id, "attribution": {"user_id": reviewer, "client": request.client.host if request.client else ""}},
+            # Panel pokazuje atrybucję jako funkcja / użytkownik końcowy / klient — recenzent idzie w end_user.
+            metadata={"oversight_id": oversight_id, "attribution": {
+                "feature": "oversight-content-view", "end_user": reviewer, "user_id": reviewer,
+                "client": request.client.host if request.client else ""}},
         ))
     return JSONResponse({
         "oversight_id": oversight_id, "agent_name": entry.get("agent_name"), "agent_id": entry.get("agent_id"),

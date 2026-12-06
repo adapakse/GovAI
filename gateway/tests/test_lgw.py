@@ -645,7 +645,7 @@ def test_content_page_endpoints(cfg, store, monkeypatch):
     assert d["messages_original"][0]["content"].startswith("Jan Kowalski") and d["decision"] is None and d["reviewer"] == "r@x"
     # wyświetlenie zapisane jako zdarzenie content_viewed (metadane, bez treści)
     ev = ob.peek(10)
-    assert ev and ev[0]["event_type"] == "content_viewed" and ev[0]["metadata"]["attribution"]["user_id"] == "r@x"
+    assert ev and ev[0]["event_type"] == "content_viewed" and ev[0]["metadata"]["attribution"]["end_user"] == "r@x" and ev[0]["metadata"]["attribution"]["feature"] == "oversight-content-view"
     assert "Kowalski" not in json.dumps(ev)
     # nieznana sprawa → 404
     assert c.get("/oversight/ov-9/content", headers={"Authorization": "Bearer " + _mint(pf, GW, "ov-9")}).status_code == 404
@@ -712,3 +712,41 @@ def test_provider_key_env_names_full_type_short_id():
     from lgw.adapters import provider_key_env_names
     assert provider_key_env_names("060f3b0f-aaaa-bbbb", "anthropic") == ("GOVAI_LGW_PROVIDER_KEY_060F3B0F", "GOVAI_LGW_PROVIDER_KEY_ANTHROPIC")
     assert provider_key_env_names("p-azure-1", "deepseek")[1] == "GOVAI_LGW_PROVIDER_KEY_DEEPSEEK"
+
+
+def test_cli_status_shows_managed_identity_with_local_azure_endpoint(cfg, store, monkeypatch):
+    from lgw import cli
+    pf = Platform(); _pin_and_enroll(cfg, store, pf)
+    prov = {"id": "p-platform", "name": "Azure platformy", "provider_type": "azure", "model_ids": ["gpt-4.1-mini"],
+            "base_url": None, "max_data_sensitivity": "confidential", "priority": 1, "api_version": "2024-10-21"}
+    store.accept(pf.sign(payload(providers=[prov])), TENANT, GW)
+    monkeypatch.delenv("GOVAI_LGW_PROVIDER_KEY_PAZURE1", raising=False)
+    monkeypatch.setenv("GOVAI_LGW_AZURE_MANAGED_IDENTITY", "1")
+    assert cli.cmd_status(cfg)["providers"][0]["credential"] is None            # bez endpointu — pomijany
+    monkeypatch.setenv("GOVAI_LGW_AZURE_ENDPOINT", "https://oai-demo.openai.azure.com")
+    assert cli.cmd_status(cfg)["providers"][0]["credential"] == "managed-identity"
+
+
+def test_pinned_list_checks_resolved_azure_endpoint(cfg, store, monkeypatch):
+    return asyncio.run(_test_pinned_list_resolved(cfg, store, monkeypatch))
+
+
+async def _test_pinned_list_resolved(cfg, store, monkeypatch):
+    # Demo INT 2026-12-06: dostawca platformy Azure bez base_url, lista przypięta z hostem endpointu — był pomijany,
+    # bo sprawdzano typ „azure”, nie host z GOVAI_LGW_AZURE_ENDPOINT.
+    pf = Platform(); store.pin_platform_key("k", pf.pub_b64)
+    prov = {"id": "p-platform", "name": "Azure platformy", "provider_type": "azure", "model_ids": ["gpt-4.1-mini"],
+            "base_url": None, "max_data_sensitivity": "confidential", "priority": 1, "api_version": "2024-10-21"}
+    store.accept(pf.sign(payload(providers=[prov])), TENANT, GW)
+    cfg.allowed_providers_file.write_text("oai-demo.openai.azure.com\n", encoding="utf-8")
+    monkeypatch.setenv("GOVAI_LGW_PROVIDER_KEY_AZURE", "k-local")
+    monkeypatch.setenv("GOVAI_LGW_AZURE_ENDPOINT", "https://oai-demo.openai.azure.com/")
+    src = BundleConfigSource(store, cfg, TENANT); await src.start()
+    assert [p.base_url for p in await src.providers(TENANT, "internal")] == ["https://oai-demo.openai.azure.com"]
+    # inny host na liście → pominięty; wpis typu „azure” dopuszcza każdy zasób Azure
+    cfg.allowed_providers_file.write_text("inny.openai.azure.com\n", encoding="utf-8")
+    os.utime(cfg.allowed_providers_file, (time.time() + 5, time.time() + 5))
+    assert await src.providers(TENANT, "internal") == []
+    cfg.allowed_providers_file.write_text("azure\n", encoding="utf-8")
+    os.utime(cfg.allowed_providers_file, (time.time() + 10, time.time() + 10))
+    assert len(await src.providers(TENANT, "internal")) == 1
