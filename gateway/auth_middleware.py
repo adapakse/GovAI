@@ -106,7 +106,8 @@ class AuthMiddleware(BaseHTTPMiddleware):
                                   headers={"Retry-After": "60"})
 
         auth_header = request.headers.get("Authorization", "")
-        api_key_header = request.headers.get("X-API-Key", "").strip()
+        # `api-key` — tak klucz wysyła SDK Azure OpenAI (dialekt Azure, E8.1); traktowany jak X-API-Key.
+        api_key_header = (request.headers.get("X-API-Key") or request.headers.get("api-key") or "").strip()
         bearer = auth_header[7:].strip() if auth_header.startswith("Bearer ") else ""
 
         # Klucz API w Authorization: Bearer (SDK OpenAI) — rozpoznawany po prefiksie.

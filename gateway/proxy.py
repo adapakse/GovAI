@@ -281,7 +281,7 @@ def _llm_error_status(exc: Exception) -> tuple[int, str]:
     return 502, "provider_error"
 
 
-async def handle_chat_completion(request: Request) -> Any:
+async def handle_chat_completion(request: Request, deployment: Optional[str] = None) -> Any:
     """
     Główna ścieżka bramki — każde wywołanie agenta przechodzi tu.
 
@@ -333,6 +333,9 @@ async def handle_chat_completion(request: Request) -> Any:
     if requested_model is not None and not isinstance(requested_model, str):
         raise GatewayError(400, t("errors.invalidParam", param="model"), code="invalid_value", param="model")
     requested_model = (requested_model or "").strip()
+    if deployment is not None:
+        # Dialekt Azure OpenAI (E8.1): model = nazwa deploymentu ze ścieżki (SDK wysyła w treści tę samą nazwę).
+        requested_model = deployment.strip()
 
     # ── 1. Weryfikacja agenta ──────────────────────────────────────────────────
     # Organizacja ustalona w AuthMiddleware (klucz API / JWT). Agent spoza
@@ -348,6 +351,9 @@ async def handle_chat_completion(request: Request) -> Any:
     images = has_images(messages)
     if images:
         common_metadata["has_images"] = True
+    if deployment is not None:
+        common_metadata["api_dialect"] = "azure-openai"
+        common_metadata["deployment"] = deployment[:100]
 
     def audit(**fields: Any) -> None:
         metadata = {**common_metadata, **(fields.pop("metadata", None) or {})}
@@ -415,6 +421,10 @@ async def handle_chat_completion(request: Request) -> Any:
         model_id = agent.model_id
     elif requested_model in allowed_models:
         model_id = requested_model
+    elif deployment is not None and len(allowed_models) == 1:
+        # Dialekt Azure: nazwa deploymentu u klienta nie musi być nazwą modelu — przy jednym dozwolonym modelu
+        # agenta mapujemy 1:1 (zero zmian w konfiguracji poza adresem i kluczem).
+        model_id = allowed_models[0]
     else:
         audit(
             agent_id=agent.id,

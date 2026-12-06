@@ -610,3 +610,47 @@ def test_agent_profile_overrides_pii_mode(env, client):
     sent = env.llm_calls[-1]["messages"][0]["content"]
     assert "Kowalski" in sent and "5252248481" in sent      # audit/allow — bez maskowania
     assert env.audits[-1].metadata["pii_profile"] == "b2b_enrichment"
+
+
+# ── E8.1. Dialekt Azure OpenAI — „0 zmian w kodzie klienta” ──────────────────
+
+AZURE_PATH = "/openai/deployments/{dep}/chat/completions?api-version=2024-10-21"
+
+
+def test_azure_dialect_api_key_header_and_deployment_as_model(env, client):
+    # SDK Azure OpenAI: nagłówek api-key (klucz GovAI), deployment w ścieżce, model w treści = deployment
+    r = client.post(AZURE_PATH.format(dep="gpt-4o-mini"), json={"messages": MSG, "model": "gpt-4o-mini"},
+                    headers={"api-key": GOOD_KEY})
+    assert r.status_code == 200, r.text
+    assert r.json()["choices"][0]["message"]["content"] == "ok"
+    assert env.selected_models == ["gpt-4o-mini"]
+    audit = env.audits[-1]
+    assert audit.model_used == "gpt-4o-mini" and audit.metadata["api_dialect"] == "azure-openai"
+    assert audit.metadata["deployment"] == "gpt-4o-mini"
+
+
+def test_azure_dialect_single_allowed_model_maps_any_deployment_name(env, client):
+    # Nazwa deploymentu u klienta („prod-chat”) ≠ nazwa modelu; agent ma jeden dozwolony model → mapowanie 1:1
+    env.agent.allowed_models = ["gpt-4o"]
+    r = client.post(AZURE_PATH.format(dep="prod-chat"), json={"messages": MSG}, headers={"api-key": GOOD_KEY})
+    assert r.status_code == 200, r.text
+    assert env.selected_models == ["gpt-4o"] and env.audits[-1].metadata["deployment"] == "prod-chat"
+
+
+def test_azure_dialect_unknown_deployment_with_many_models_is_rejected(env, client):
+    r = client.post(AZURE_PATH.format(dep="prod-chat"), json={"messages": MSG}, headers={"api-key": GOOD_KEY})
+    assert r.status_code == 400 and r.json()["error"]["code"] == "model_not_found"
+    assert env.audits[-1].event_type == "model_not_allowed"
+
+
+def test_azure_dialect_requires_valid_key(env, client):
+    r = client.post(AZURE_PATH.format(dep="gpt-4o"), json={"messages": MSG}, headers={"api-key": "gai_zly"})
+    assert r.status_code == 401 and r.json()["error"]["code"] == "invalid_api_key"
+    assert client.post(AZURE_PATH.format(dep="gpt-4o"), json={"messages": MSG}).status_code == 401
+
+
+def test_openai_dialect_unchanged_by_deployment_logic(env, client):
+    # W dialekcie OpenAI nieznany model nadal 400 nawet przy jednym dozwolonym modelu (bez cichej podmiany)
+    env.agent.allowed_models = ["gpt-4o"]
+    r = _post(client, {"messages": MSG, "model": "prod-chat"})
+    assert r.status_code == 400 and r.json()["error"]["code"] == "model_not_found"
