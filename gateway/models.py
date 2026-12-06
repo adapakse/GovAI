@@ -41,6 +41,8 @@ class AgentRecord:
     pii_mode: str = "mask"
     # Profil PII (E1.6, agents.pii_profile JSONB) — None = profil z pii_mode.
     pii_profile: Optional[dict] = None
+    # Reguły funkcji po komunikacie systemowym (E8.2, agents.feature_rules JSONB) — atrybucja bez nagłówków.
+    feature_rules: list = field(default_factory=list)
 
     def effective_allowed_models(self) -> list[str]:
         """Modele, które aplikacja może wskazać polem "model": model_id + allowed_models."""

@@ -62,6 +62,7 @@ class Env:
         self.llm_response = None
         self.llm_error = None
         self.unavailable_reason = None   # ConfigSource.unavailable(): Local Gateway bez pakietu / po max_stale
+        self.key_attribution = {}        # etykiety klucza API (E8.2)
 
 
 def _response(content="ok", tool_calls=None):
@@ -83,7 +84,7 @@ def env(monkeypatch, scanner):
         # Źródło konfiguracji (runtime.ConfigSource) — zamiast bazy platformy.
         async def verify_api_key(self, key_hash):
             if key_hash == auth_middleware._hash_key(GOOD_KEY):
-                return {"key_id": KEY_ID, "agent_id": AGENT_ID, "tenant_id": TENANT, "name": "k"}
+                return {"key_id": KEY_ID, "agent_id": AGENT_ID, "tenant_id": TENANT, "name": "k", "attribution": e.key_attribution}
             return None
 
         async def tenant_status(self, tenant_id):
@@ -610,3 +611,98 @@ def test_agent_profile_overrides_pii_mode(env, client):
     sent = env.llm_calls[-1]["messages"][0]["content"]
     assert "Kowalski" in sent and "5252248481" in sent      # audit/allow — bez maskowania
     assert env.audits[-1].metadata["pii_profile"] == "b2b_enrichment"
+
+
+# ── E8.1. Dialekt Azure OpenAI — „0 zmian w kodzie klienta” ──────────────────
+
+AZURE_PATH = "/openai/deployments/{dep}/chat/completions?api-version=2024-10-21"
+
+
+def test_azure_dialect_api_key_header_and_deployment_as_model(env, client):
+    # SDK Azure OpenAI: nagłówek api-key (klucz GovAI), deployment w ścieżce, model w treści = deployment
+    r = client.post(AZURE_PATH.format(dep="gpt-4o-mini"), json={"messages": MSG, "model": "gpt-4o-mini"},
+                    headers={"api-key": GOOD_KEY})
+    assert r.status_code == 200, r.text
+    assert r.json()["choices"][0]["message"]["content"] == "ok"
+    assert env.selected_models == ["gpt-4o-mini"]
+    audit = env.audits[-1]
+    assert audit.model_used == "gpt-4o-mini" and audit.metadata["api_dialect"] == "azure-openai"
+    assert audit.metadata["deployment"] == "gpt-4o-mini"
+
+
+def test_azure_dialect_single_allowed_model_maps_any_deployment_name(env, client):
+    # Nazwa deploymentu u klienta („prod-chat”) ≠ nazwa modelu; agent ma jeden dozwolony model → mapowanie 1:1
+    env.agent.allowed_models = ["gpt-4o"]
+    r = client.post(AZURE_PATH.format(dep="prod-chat"), json={"messages": MSG}, headers={"api-key": GOOD_KEY})
+    assert r.status_code == 200, r.text
+    assert env.selected_models == ["gpt-4o"] and env.audits[-1].metadata["deployment"] == "prod-chat"
+
+
+def test_azure_dialect_unknown_deployment_with_many_models_is_rejected(env, client):
+    r = client.post(AZURE_PATH.format(dep="prod-chat"), json={"messages": MSG}, headers={"api-key": GOOD_KEY})
+    assert r.status_code == 400 and r.json()["error"]["code"] == "model_not_found"
+    assert env.audits[-1].event_type == "model_not_allowed"
+
+
+def test_azure_dialect_requires_valid_key(env, client):
+    r = client.post(AZURE_PATH.format(dep="gpt-4o"), json={"messages": MSG}, headers={"api-key": "gai_zly"})
+    assert r.status_code == 401 and r.json()["error"]["code"] == "invalid_api_key"
+    assert client.post(AZURE_PATH.format(dep="gpt-4o"), json={"messages": MSG}).status_code == 401
+
+
+def test_openai_dialect_unchanged_by_deployment_logic(env, client):
+    # W dialekcie OpenAI nieznany model nadal 400 nawet przy jednym dozwolonym modelu (bez cichej podmiany)
+    env.agent.allowed_models = ["gpt-4o"]
+    r = _post(client, {"messages": MSG, "model": "prod-chat"})
+    assert r.status_code == 400 and r.json()["error"]["code"] == "model_not_found"
+
+
+# ── E8.2. Atrybucja bez nagłówków: etykiety klucza i reguły funkcji ──────────
+
+def test_attribution_module_key_labels_and_feature_rules():
+    from attribution import apply_key_attribution, match_feature, validate_feature_rules
+    # etykiety klucza uzupełniają brakujące pola, nagłówek wygrywa, śmieci odfiltrowane
+    a = apply_key_attribution({"feature": "z-naglowka"}, {"client": "crm-prod", "feature": "z-klucza", "x": "y"})
+    assert a == {"feature": "z-naglowka", "client": "crm-prod"}
+    assert apply_key_attribution({}, None) == {} and apply_key_attribution({}, {"client": "<script>"}) == {"client": "script"}
+    rules = [{"match": "prefix", "pattern": "Jesteś asystentem podróży", "feature": "trip-assistant"},
+             {"match": "regex", "pattern": r"wydat(ek|ki)", "feature": "expense-assistant"},
+             {"match": "contains", "pattern": "formularz wniosku", "feature": "travel-request-import"}]
+    assert match_feature(rules, [{"role": "system", "content": "jesteś asystentem podróży. Pomagaj…"}]) == "trip-assistant"
+    assert match_feature(rules, [{"role": "system", "content": "Klasyfikuj wydatki pracownika"}]) == "expense-assistant"
+    assert match_feature(rules, [{"role": "user", "content": "Oto formularz wniosku delegacyjnego"}]) == "travel-request-import"
+    assert match_feature(rules, [{"role": "user", "content": "nic z tych rzeczy"}]) is None
+    assert match_feature([], [{"role": "user", "content": "x"}]) is None
+    assert validate_feature_rules(rules)[1]["match"] == "regex"
+    for bad in ([{"match": "x", "pattern": "a", "feature": "f"}], [{"match": "regex", "pattern": "(", "feature": "f"}],
+                [{"pattern": "a"}], "nie-lista", [{"match": "prefix", "pattern": "a" * 201, "feature": "f"}]):
+        try:
+            validate_feature_rules(bad); assert False, bad
+        except ValueError:
+            pass
+
+
+def test_key_labels_fill_attribution_when_no_headers(env, client, monkeypatch):
+    # klucz z etykietami → audyt ma client/feature mimo braku nagłówków X-GovAI-*
+    env.key_attribution = {"client": "crm-prod", "feature": "call-analysis"}
+    r = _post(client, {"messages": MSG})
+    assert r.status_code == 200
+    attr = env.audits[-1].metadata["attribution"]
+    assert attr["client"] == "crm-prod" and attr["feature"] == "call-analysis" and attr["api_key_id"] == KEY_ID
+    # nagłówek z kodu ma pierwszeństwo
+    r = _post(client, {"messages": MSG}, headers={"X-GovAI-Feature": "z-naglowka"})
+    assert env.audits[-1].metadata["attribution"]["feature"] == "z-naglowka"
+    assert env.audits[-1].metadata["attribution"]["client"] == "crm-prod"
+
+
+def test_feature_rules_label_function_from_system_prompt(env, client):
+    env.agent.feature_rules = [{"match": "prefix", "pattern": "Wyodrębnij dane z biletu", "feature": "document-extraction"},
+                               {"match": "contains", "pattern": "wniosek delegacyjny", "feature": "travel-request-import"}]
+    r = _post(client, {"messages": [{"role": "system", "content": "Wyodrębnij dane z biletu PKP."}, {"role": "user", "content": "…"}]})
+    assert r.status_code == 200 and env.audits[-1].metadata["attribution"]["feature"] == "document-extraction"
+    r = _post(client, {"messages": [{"role": "system", "content": "Przetwórz wniosek delegacyjny pracownika"}, {"role": "user", "content": "…"}]})
+    assert env.audits[-1].metadata["attribution"]["feature"] == "travel-request-import"
+    # etykieta klucza / nagłówek wygrywają z regułą
+    env.key_attribution = {"feature": "z-klucza"}
+    r = _post(client, {"messages": [{"role": "system", "content": "Wyodrębnij dane z biletu PKP."}]})
+    assert env.audits[-1].metadata["attribution"]["feature"] == "z-klucza"

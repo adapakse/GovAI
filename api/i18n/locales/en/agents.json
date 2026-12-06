@@ -10,6 +10,7 @@
     "delete_not_retired": "Only a retired agent can be deleted. Change its status to “Retired” first.",
     "gateway_settings_forbidden": "Only a partner or IT administrator can change the agent's PII mode and allowed models.",
     "invalid_allowed_models": "Invalid model list: at most {max} names, each up to 100 characters.",
+    "invalid_feature_rules": "Invalid feature rules: up to 20 rules {match: prefix|contains|regex, pattern (up to 200 characters), feature}.",
     "invalid_pii_mode": "Invalid PII mode. Allowed: {allowed}",
     "invalid_pii_profile": "Invalid PII profile — fields: {fields}",
     "invalid_status": "Invalid status. Allowed: {allowed}",

@@ -85,6 +85,33 @@ klucz z konfiguracji/Key Vault — nigdy w repozytorium.
 LiteLLM (Python/proxy): `model="openai/gpt-4o-mini"`, `api_base="https://app.govai.pl/gateway/v1"`,
 `api_key="gai_…"`.
 
+## 3a. Dialekt Azure OpenAI — bez zmian w kodzie klienta
+
+Aplikacje używające **SDK Azure OpenAI** (`AzureOpenAI` w Pythonie, `@azure/openai` / `openai` z `AzureOpenAI`
+w Node, `AzureChatOpenAI` w LangChain, Semantic Kernel) nie wymagają zmian w kodzie — wystarczy podmienić dwie
+wartości konfiguracji:
+
+| Zmienna aplikacji | Było | Jest |
+|---|---|---|
+| endpoint (`AZURE_OPENAI_ENDPOINT`) | `https://firma.openai.azure.com` | adres bramki, np. `https://app.govai.pl/gateway` albo Local Gateway `https://govai-lgw.prod.firma.internal` |
+| klucz (`AZURE_OPENAI_API_KEY`, nagłówek `api-key`) | klucz zasobu Azure | klucz GovAI `gai_…` agenta |
+| deployment (`AZURE_OPENAI_DEPLOYMENT`) | nazwa deploymentu | bez zmian |
+| `api-version` | dowolna | bez zmian (przyjmowana, ignorowana) |
+
+Bramka przyjmuje `POST {endpoint}/openai/deployments/{deployment}/chat/completions?api-version=…` z nagłówkiem
+`api-key`. **Nazwa deploymentu = model** z listy dozwolonych agenta; jeśli agent ma **jeden** dozwolony model,
+dowolna nazwa deploymentu mapuje się na niego (klient nie musi zmieniać nazw). Przy kilku modelach nazwa spoza
+listy → `400 model_not_found` z listą dozwolonych. Odpowiedź ma kształt `chat.completion` (bez pól filtrów treści
+Azure — SDK ich nie wymagają). W audycie: `api_dialect: azure-openai`, `deployment`. Nadzór człowieka (202) i błędy
+jak w dialekcie OpenAI (§8–§9). Klucz zasobu Azure zostaje w bramce (dostawca organizacji / Secret Local Gateway).
+
+```python
+from openai import AzureOpenAI
+client = AzureOpenAI(azure_endpoint="https://govai-lgw.prod.firma.internal", api_key=os.environ["GOVAI_API_KEY"],
+                     api_version="2024-10-21")
+client.chat.completions.create(model="gpt-4.1-mini", messages=[{"role": "user", "content": "…"}])
+```
+
 ## 4. Pola żądania
 
 | Pole | Obsługa |
@@ -142,6 +169,20 @@ Wartości są przycinane do 128 znaków; zostają litery, cyfry i `_ . - : @ / +
 telefonu), są zapisywane w audycie jako **pseudonim** `p:…` (HMAC kluczem bramki, stały w obrębie organizacji).
 Nieprzejrzyste identyfikatory (np. UUID, `user-17`) zostają bez zmian — tych zalecamy używać.
 Odpowiedź ma nagłówek `X-GovAI-Call-ID` (identyfikator wpisu audytu).
+
+### 6a. Atrybucja bez nagłówków — etykiety klucza i reguły funkcji
+
+Gdy aplikacji nie da się zmienić (zasada „0 zmian w kodzie klienta”, `docs/local-gateway-zero-change.md`):
+
+- **Etykiety klucza API** — przy tworzeniu klucza w panelu (Klucze API → Klient / Funkcja) albo w API
+  (`POST /api/auth/api-keys` z `attribution: {"client": "crm-prod", "feature": "call-analysis"}`). Bramka wpisuje je
+  do audytu, gdy żądanie nie ma nagłówków `X-GovAI-Client` / `X-GovAI-Feature`; nagłówki z kodu mają pierwszeństwo.
+- **Reguły funkcji agenta** — gdy jedna aplikacja woła kilka funkcji jednym kluczem:
+  `PATCH /api/agents/{id}/registry` z `feature_rules: [{"match": "prefix|contains|regex", "pattern": "…", "feature": "…"}]`
+  (do 20 reguł; `[]` usuwa). Bramka dopasowuje pierwszą regułę do komunikatu systemowego (gdy go nie ma — do pierwszej
+  wiadomości użytkownika) i wpisuje `feature` do audytu, o ile nagłówek ani etykieta klucza jej nie podały. Treść
+  jest tylko czytana (jak przy skanie PII), nie zapisywana.
+- Użytkownik końcowy bez kodu: pole `user` z API OpenAI jest traktowane jak `X-GovAI-End-User` (pseudonimizacja).
 
 ## 7. Azure OpenAI jako provider
 
