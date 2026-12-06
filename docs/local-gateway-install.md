@@ -83,6 +83,24 @@ curl -s http://127.0.0.1:8001/v1/chat/completions \
 Zdarzenie audytu pojawia się w panelu (Dziennik audytu, z oznaczeniem bramki) w ciągu kilkunastu sekund.
 `GET /health` bramki: `bundle`, `outbox`, `pii_scanner`, `policy_engine`.
 
+## 4a. Jedna bramka na środowisko — aplikacje z wielu klastrów i VM
+
+Bramka obsługuje **cały ruch AI organizacji w danym środowisku** (CRM, usługi backendowe, asystenci…), niezależnie od
+tego, gdzie te aplikacje działają. Warunkiem jest tylko osiągalność bramki w sieci klienta:
+
+- **Kubernetes**: Service typu wewnętrzny LoadBalancer (`service.type: LoadBalancer`,
+  `service.annotations.service.beta.kubernetes.io/azure-load-balancer-internal: "true"`,
+  `service.loadBalancerSourceRanges` = sieci aplikacji) albo wewnętrzny ingress z certyfikatem klienta
+  (`ingress.*`) + **prywatny DNS**, np. `govai-lgw.prod.firma.internal`. Aplikacje w tym samym klastrze mogą używać
+  adresu Service (`http://<release>.<namespace>.svc:8001/v1`), pozostałe — adresu wewnętrznego.
+- **VM (compose)**: `GOVAI_LGW_BIND=0.0.0.0` + zapora wpuszczająca 8001 tylko z sieci aplikacji, przed bramką reverse
+  proxy z TLS klienta.
+- Ten sam adres służy recenzentom nadzoru (strona treści, §10) — ustaw go w panelu jako adres podglądu treści.
+
+Granice: **jedna bramka = jedna organizacja w jednej platformie** (środowisko testowe → INT, produkcja → PROD), więc
+osobne bramki są potrzebne per środowisko, nie per klaster. `replicaCount > 1` = kilka tożsamości bramki za jednym
+adresem (każda replika rejestruje się osobno, wspólny profil).
+
 ## 5. Zmienne i pliki
 
 | Zmienna (`GOVAI_LGW_…`) | Domyślnie | Znaczenie |

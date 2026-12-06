@@ -43,9 +43,17 @@ serviceAccount:
   name: ""
   annotations: {}
 
+# Jedna bramka na środowisko klienta: aplikacje z INNYCH klastrów/VM dochodzą do niej przez wewnętrzny load balancer
+# (adres prywatny w sieci klienta + prywatny DNS, np. govai-lgw.prod.firma.internal) albo wewnętrzny ingress (poniżej).
+#   type: LoadBalancer
+#   annotations: {service.beta.kubernetes.io/azure-load-balancer-internal: "true"}
+#   loadBalancerSourceRanges: [10.0.0.0/8]     # tylko sieci aplikacji klienta
 service:
   type: ClusterIP
   port: 8001
+  annotations: {}
+  loadBalancerIP: ""
+  loadBalancerSourceRanges: []
 
 # Wejście z aplikacji klienta — zwykle przez Service w klastrze; Ingress tylko gdy aplikacje są poza klastrem
 # (TLS certyfikatem klienta).
