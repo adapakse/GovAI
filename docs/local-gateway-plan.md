@@ -64,7 +64,7 @@ Razem E2: ~17 dni.
 | E3.2 Tożsamość i CLI (**PR #59**) | `enroll`, `status`, `apply`, `export-outbox`, `rotate-identity`, `diagnostics` (bez treści) | E3.1 | instalacja od zera do pierwszego wywołania < 15 min wg instrukcji | 3 |
 | E3.3 Offline i zaufanie (**PR #59**: podpisany czas wydania, rotacja klucza platformy, 503 config_unavailable) | `max_stale` (D10), przypięta lista dostawców (lokalny plik klienta), odrzucanie pakietów niepodpisanych/starszych/cudzych | E3.1 | testy: pakiet z dostawcą spoza listy odrzucony; po `max_stale` zachowanie wg parametru | 2 |
 | E3.4 Lokalny dziennik treści (**PR #59**: AES-GCM, łańcuch skrótów, kotwice) | szyfrowany, retencja z profilu, domyślnie włączony (D11); łańcuch skrótów + kotwice do Core | E3.1 | weryfikacja integralności z kotwic w Core | 3 |
-| E3.5 Dostęp do modeli (**PR #59**; VM/AKS do potwierdzenia w E6) | klucze z lokalnych sekretów; Azure: tożsamość zarządzana / workload identity (`azure-identity` + `azure_ad_token_provider`) | E3.1 | wywołanie Azure OpenAI bez klucza z VM i z AKS | 2 |
+| E3.5 Dostęp do modeli (**PR #59**; potwierdzone na INT 2026-12-06: bramka demo na VM wywołała gpt-4.1-mini w Azure OpenAI platformy tokenem ManagedIdentityCredential, bez klucza; AKS/workload identity — w pilotażu) | klucze z lokalnych sekretów; Azure: tożsamość zarządzana / workload identity (`azure-identity` + `azure_ad_token_provider`) | E3.1 | wywołanie Azure OpenAI bez klucza z VM i z AKS | 2 |
 | E3.6 Paczki wdrożeniowe (**PR #59**: compose, Helm, release-lgw.yml; kind/k3d i czysta VM w E6) | compose (VM: systemd, zapora, wolumen) i Helm (przestrzeń nazw, NetworkPolicy domyślnie „zabroń”, Pod Security restricted, StatefulSet z wolumenem na replikę) (§18.4) | E3.2 | `helm lint`, instalacja w kind/k3d; compose na czystej VM | 4 |
 | E3.7 Testy end-to-end (**PR #59**: tests/lgw-e2e/run.sh w CI na stosie compose) | LGW (compose i k3d) ↔ Core INT: rejestracja, ruch, zerwanie łączności, dosłanie outboxu, pakiet awaryjny, unieważnienie klucza | E3.1–E3.6 | scenariusze w CI (k3d) | 3 |
 
@@ -74,8 +74,8 @@ Razem E3: ~22 dni.
 
 | Zadanie | Opis | Zależy od | Odbiór | Szac. |
 |---|---|---|---|---|
-| E4.1 Strona podglądu w LGW | treść sprawy z lokalnego dziennika; dostęp krótkim tokenem RS256 z Core (odbiorca = ta bramka, 5 min); TLS w sieci klienta | E3.4 | treść widoczna tylko z sieci klienta; token innej bramki odrzucony | 3 |
-| E4.2 Decyzje | decyzja w Core (rozliczalność), LGW pobiera kanałem poleceń; offline: agent wysokiego ryzyka → 503 | E2.3 | scenariusz zatwierdź/odrzuć end-to-end | 2 |
+| E4.1 Strona podglądu w LGW (**PR #61**: token EdDSA kluczem platformy zamiast RS256, `content_url` bramki, `content_viewed` w audycie; INT 2026-12-06 — „Pokaż treść” działa z bramki demo) | treść sprawy z lokalnego dziennika; dostęp krótkim tokenem RS256 z Core (odbiorca = ta bramka, 5 min); TLS w sieci klienta | E3.4 | treść widoczna tylko z sieci klienta; token innej bramki odrzucony | 3 |
+| E4.2 Decyzje (**PR #61**: polecenie `oversight_decision`, `GET /v1/oversight/{id}` na bramce, offline → 503 `oversight_unavailable`) | decyzja w Core (rozliczalność), LGW pobiera kanałem poleceń; offline: agent wysokiego ryzyka → 503 | E2.3 | scenariusz zatwierdź/odrzuć end-to-end | 2 |
 
 ## E5 — Wdrożenia per klient (§18)
 
@@ -92,8 +92,8 @@ Razem E5: ~12 dni (równolegle z E3/E4).
 
 | Zadanie | Opis | Zależy od | Odbiór | Szac. |
 |---|---|---|---|---|
-| E6.1 Demo GovAI na LGW | organizacja demo z własnym LGW w infrastrukturze GovAI (Container Apps jako „środowisko kontenerowe klienta”), klucze demo jako klucze tego LGW (§17) | M3, E5 | demo działa wyłącznie przez LGW | 2 |
-| E6.2 Pilotaż (środowisko testowe klienta) | profil wdrożenia uzgodniony z klientem, instalacja Helm w jego Kubernetes, aplikacje → LGW, porównanie metadanych z bramką hostowaną przez 1–2 tygodnie | E6.1 | wyniki porównania zaakceptowane przez klienta | 4 + czas klienta |
+| E6.1 Demo GovAI na LGW (**PR #63/#64/#65**; INT 2026-12-06: bramka `demo-vm` na VM danych z wydania lgw-v0.1.1, `lgw-demo.int.govai.pl`; VM zamiast Container Apps — SQLite/0600 na Azure Files) | organizacja demo z własnym LGW w infrastrukturze GovAI (Container Apps jako „środowisko kontenerowe klienta”), klucze demo jako klucze tego LGW (§17) | M3, E5 | demo działa wyłącznie przez LGW | 2 |
+| E6.2 Pilotaż (środowisko testowe klienta) (**w toku**: materiały HTCD → INT przekazane, czeka na instalację Helm po stronie klienta) | profil wdrożenia uzgodniony z klientem, instalacja Helm w jego Kubernetes, aplikacje → LGW, porównanie metadanych z bramką hostowaną przez 1–2 tygodnie | E6.1 | wyniki porównania zaakceptowane przez klienta | 4 + czas klienta |
 | E6.3 Produkcja i wycofanie | produkcja klienta na LGW; wycofanie bramki hostowanej dla klientów; usunięcie prywatnego endpointu i klucza klienta z GovAI | E6.2 | 0 klientów na bramce hostowanej | 3 + czas klienta |
 
 ## E7 — Moduł narzędzi AI pracowników (po pilotażu, D19)

@@ -83,6 +83,24 @@ curl -s http://127.0.0.1:8001/v1/chat/completions \
 Zdarzenie audytu pojawia się w panelu (Dziennik audytu, z oznaczeniem bramki) w ciągu kilkunastu sekund.
 `GET /health` bramki: `bundle`, `outbox`, `pii_scanner`, `policy_engine`.
 
+## 4a. Jedna bramka na środowisko — aplikacje z wielu klastrów i VM
+
+Bramka obsługuje **cały ruch AI organizacji w danym środowisku** (CRM, usługi backendowe, asystenci…), niezależnie od
+tego, gdzie te aplikacje działają. Warunkiem jest tylko osiągalność bramki w sieci klienta:
+
+- **Kubernetes**: Service typu wewnętrzny LoadBalancer (`service.type: LoadBalancer`,
+  `service.annotations.service.beta.kubernetes.io/azure-load-balancer-internal: "true"`,
+  `service.loadBalancerSourceRanges` = sieci aplikacji) albo wewnętrzny ingress z certyfikatem klienta
+  (`ingress.*`) + **prywatny DNS**, np. `govai-lgw.prod.firma.internal`. Aplikacje w tym samym klastrze mogą używać
+  adresu Service (`http://<release>.<namespace>.svc:8001/v1`), pozostałe — adresu wewnętrznego.
+- **VM (compose)**: `GOVAI_LGW_BIND=0.0.0.0` + zapora wpuszczająca 8001 tylko z sieci aplikacji, przed bramką reverse
+  proxy z TLS klienta.
+- Ten sam adres służy recenzentom nadzoru (strona treści, §10) — ustaw go w panelu jako adres podglądu treści.
+
+Granice: **jedna bramka = jedna organizacja w jednej platformie** (środowisko testowe → INT, produkcja → PROD), więc
+osobne bramki są potrzebne per środowisko, nie per klaster. `replicaCount > 1` = kilka tożsamości bramki za jednym
+adresem (każda replika rejestruje się osobno, wspólny profil).
+
 ## 5. Zmienne i pliki
 
 | Zmienna (`GOVAI_LGW_…`) | Domyślnie | Znaczenie |
@@ -90,6 +108,7 @@ Zdarzenie audytu pojawia się w panelu (Dziennik audytu, z oznaczeniem bramki) w
 | `PLATFORM_URL` | `https://app.govai.pl/api` | adres platformy (tylko wychodzące) |
 | `DATA_DIR` | `/var/lib/govai` | tożsamość, pakiet (+ poprzedni), outbox, kwarantanna, sprawy nadzoru |
 | `PROVIDER_KEY_<ID>` / `PROVIDER_KEY_<TYP>` | — | klucz dostawcy z pakietu (`<ID>` = pierwsze 8 znaków id bez myślników, wielkimi — `govai-lgw status` podaje dokładną nazwę; `<TYP>` np. `AZURE`, `OPENAI`, `ANTHROPIC`) |
+| `AZURE_ENDPOINT` | — | endpoint Azure OpenAI dla dostawców typu azure **bez** `base_url` w panelu (np. dostawca platformy w organizacji demo); dostawca azure bez endpointu jest pomijany |
 | `AZURE_MANAGED_IDENTITY` | — | `1` = dostawcy Azure OpenAI **bez klucza**, tokenem Entra ID (`DefaultAzureCredential`: tożsamość zarządzana VM, workload identity AKS, zmienne `AZURE_CLIENT_ID`/`AZURE_TENANT_ID`/`AZURE_FEDERATED_TOKEN_FILE`). Tożsamość potrzebuje roli **Cognitive Services OpenAI User** na zasobie Azure OpenAI; dostawca w panelu musi mieć endpoint (`base_url`). Podany klucz `PROVIDER_KEY_…` ma pierwszeństwo |
 | `STALE_BEHAVIOUR` | `continue` | po przekroczeniu `max_stale_days` z pakietu: `continue` (dalej na ostatnim pakiecie) albo `reject` |
 | `ALLOWED_PROVIDERS_FILE` | `/etc/govai/allowed-providers.txt` | **przypięta lista** hostów dostawców (jeden na wiersz, `#` komentarz; dla dostawców bez `base_url` — typ, np. `anthropic`). Jeśli plik istnieje, dostawca spoza listy jest pomijany nawet gdy pakiet go zawiera — ochrona przed błędną konfiguracją w panelu. Brak pliku = bez ograniczeń; **pusty plik = żaden dostawca**. Zmiany pliku są podchwytywane bez restartu |

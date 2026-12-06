@@ -28,10 +28,17 @@ logger = logging.getLogger(__name__)
 _SENSITIVITY_ORDER = {"public": 0, "internal": 1, "confidential": 2, "privileged": 3}
 
 
-def _env_token(value: str) -> str:
-    """Nazwa zmiennej środowiskowej z id/typu dostawcy: tylko [A-Z0-9], pierwsze 8 znaków.
-    Np. id '060f3b0f-…' → GOVAI_LGW_PROVIDER_KEY_060F3B0F; typ 'azure' → …_AZURE."""
-    return "".join(ch for ch in value.upper() if ch.isalnum())[:8]
+def _env_token(value: str, limit: Optional[int] = 8) -> str:
+    """Nazwa zmiennej środowiskowej z id/typu dostawcy: tylko [A-Z0-9]; id skracane do 8 znaków, typ w całości.
+    Np. id '060f3b0f-…' → GOVAI_LGW_PROVIDER_KEY_060F3B0F; typ 'anthropic' → …_ANTHROPIC."""
+    token = "".join(ch for ch in value.upper() if ch.isalnum())
+    return token[:limit] if limit else token
+
+
+def provider_key_env_names(provider_id: str, provider_type: str) -> tuple[str, str]:
+    """(zmienna per dostawca, zmienna per typ) — jedna definicja dla adaptera i CLI."""
+    return (f"GOVAI_LGW_PROVIDER_KEY_{_env_token(provider_id)}",
+            f"GOVAI_LGW_PROVIDER_KEY_{_env_token(provider_type, None)}")
 
 
 AZURE_COGNITIVE_SCOPE = "https://cognitiveservices.azure.com/.default"
@@ -196,37 +203,44 @@ class BundleConfigSource:
         for p in b.payload.get("providers", []):
             if _SENSITIVITY_ORDER.get(p["max_data_sensitivity"], -1) < required:
                 continue
-            if not self._host_allowed(p):
+            # Dostawca Azure bez endpointu w panelu (np. dostawca platformy w organizacji demo) — endpoint lokalny
+            # bramki: GOVAI_LGW_AZURE_ENDPOINT (zasób, do którego klient/VM ma dostęp).
+            base_url = p.get("base_url") or (os.environ.get("GOVAI_LGW_AZURE_ENDPOINT", "").rstrip("/") or None
+                                             if p["provider_type"] == "azure" else None)
+            if p["provider_type"] == "azure" and not base_url:
+                logger.warning("Dostawca %s: brak endpointu Azure (base_url w panelu albo GOVAI_LGW_AZURE_ENDPOINT) — pominięty", p["name"])
+                continue
+            # Przypięta lista sprawdzana po ROZWIĄZANYM endpoincie (na demo dostawca platformy miał base_url null,
+            # więc sprawdzany był typ „azure”, a na liście był host endpointu).
+            if not self._host_allowed(p["provider_type"], base_url):
                 logger.warning("Dostawca %s poza przypiętą listą hostów — pominięty", p["name"])
                 continue
-            key = (os.environ.get(f"GOVAI_LGW_PROVIDER_KEY_{_env_token(p['id'])}")
-                   or os.environ.get(f"GOVAI_LGW_PROVIDER_KEY_{_env_token(p['provider_type'])}"))
+            by_id, by_type = provider_key_env_names(p["id"], p["provider_type"])
+            key = os.environ.get(by_id) or os.environ.get(by_type)
             token_provider = None
             if not key and p["provider_type"] == "azure" and azure_identity_enabled():
-                if not p.get("base_url"):
-                    logger.warning("Dostawca %s: tożsamość Azure wymaga endpointu (base_url) w konfiguracji — pominięty", p["name"])
-                    continue
                 token_provider = azure_token_provider()
             if not key and token_provider is None:
                 logger.warning("Dostawca %s bez lokalnego poświadczenia — pominięty", p["name"])
                 continue
             out.append(ProviderRecord(
                 id=p["id"], name=p["name"], provider_type=p["provider_type"], model_ids=list(p["model_ids"]),
-                max_data_sensitivity=p["max_data_sensitivity"], priority=p["priority"], base_url=p.get("base_url"),
+                max_data_sensitivity=p["max_data_sensitivity"], priority=p["priority"], base_url=base_url,
                 api_key_env=None, tenant_id=b.tenant_id, own_api_key=key, api_version=p.get("api_version"),
                 azure_ad_token_provider=token_provider,
             ))
         return sorted(out, key=lambda r: r.priority)
 
-    def _host_allowed(self, provider: dict) -> bool:
+    def _host_allowed(self, provider_type: str, base_url: Optional[str]) -> bool:
+        """Host endpointu albo — dla dostawców bez własnego endpointu (oficjalne API) — typ; wpis typu
+        na liście dopuszcza też dostawców tego typu z endpointem (np. `azure` dla każdego zasobu Azure OpenAI)."""
         self._allowed_hosts = self._load_allowed_hosts()
         if self._allowed_hosts is None:
             return True
-        host = urlparse(provider.get("base_url") or "").hostname
-        if not host:
-            # dostawcy bez base_url (oficjalne endpointy) — dopuszczeni po typie
-            return provider["provider_type"] in self._allowed_hosts
-        return host.lower() in self._allowed_hosts
+        if provider_type in self._allowed_hosts:
+            return True
+        host = urlparse(base_url or "").hostname
+        return bool(host) and host.lower() in self._allowed_hosts
 
     async def settings_snapshot(self) -> tuple[dict[str, Any], dict[str, dict[str, Any]]]:
         b = self._bundle()

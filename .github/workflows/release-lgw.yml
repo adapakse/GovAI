@@ -50,6 +50,8 @@ jobs:
             org.opencontainers.image.revision=${{ github.sha }}
             org.opencontainers.image.version=${{ steps.ver.outputs.tag }}
             org.opencontainers.image.title=GovAI Gateway / Local Gateway
+          build-args: |
+            LGW_VERSION=${{ steps.ver.outputs.tag }}
           cache-from: type=gha,scope=gateway
           cache-to: type=gha,mode=max,scope=gateway
 
