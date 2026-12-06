@@ -122,7 +122,9 @@ def cmd_status(cfg: LgwSettings) -> dict:
         }
         for prov in p.get("providers", []):
             by_id, by_type = provider_key_env_names(prov["id"], prov["provider_type"])
-            managed = prov["provider_type"] == "azure" and azure_identity_enabled() and bool(prov.get("base_url"))
+            # jak w adapterze: endpoint z panelu albo lokalny GOVAI_LGW_AZURE_ENDPOINT (dostawca platformy w demo)
+            has_endpoint = bool(prov.get("base_url") or os.environ.get("GOVAI_LGW_AZURE_ENDPOINT"))
+            managed = prov["provider_type"] == "azure" and azure_identity_enabled() and has_endpoint
             out["providers"].append({
                 "name": prov["name"], "type": prov["provider_type"], "models": len(prov.get("model_ids", [])),
                 "credential": ("env:" + by_id if os.environ.get(by_id) else "env:" + by_type if os.environ.get(by_type)

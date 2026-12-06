@@ -712,3 +712,16 @@ def test_provider_key_env_names_full_type_short_id():
     from lgw.adapters import provider_key_env_names
     assert provider_key_env_names("060f3b0f-aaaa-bbbb", "anthropic") == ("GOVAI_LGW_PROVIDER_KEY_060F3B0F", "GOVAI_LGW_PROVIDER_KEY_ANTHROPIC")
     assert provider_key_env_names("p-azure-1", "deepseek")[1] == "GOVAI_LGW_PROVIDER_KEY_DEEPSEEK"
+
+
+def test_cli_status_shows_managed_identity_with_local_azure_endpoint(cfg, store, monkeypatch):
+    from lgw import cli
+    pf = Platform(); _pin_and_enroll(cfg, store, pf)
+    prov = {"id": "p-platform", "name": "Azure platformy", "provider_type": "azure", "model_ids": ["gpt-4.1-mini"],
+            "base_url": None, "max_data_sensitivity": "confidential", "priority": 1, "api_version": "2024-10-21"}
+    store.accept(pf.sign(payload(providers=[prov])), TENANT, GW)
+    monkeypatch.delenv("GOVAI_LGW_PROVIDER_KEY_PAZURE1", raising=False)
+    monkeypatch.setenv("GOVAI_LGW_AZURE_MANAGED_IDENTITY", "1")
+    assert cli.cmd_status(cfg)["providers"][0]["credential"] is None            # bez endpointu — pomijany
+    monkeypatch.setenv("GOVAI_LGW_AZURE_ENDPOINT", "https://oai-demo.openai.azure.com")
+    assert cli.cmd_status(cfg)["providers"][0]["credential"] == "managed-identity"
