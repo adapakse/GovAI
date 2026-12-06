@@ -41,6 +41,7 @@ from openai_compat import (
     wants_json,
 )
 from attribution import apply_key_attribution, match_feature
+from dialects import Dialect, DialectError
 from pii_profile import from_agent_config
 from pii_scanner import PIIScanner
 from policy_engine import PolicyEngine
@@ -282,7 +283,8 @@ def _llm_error_status(exc: Exception) -> tuple[int, str]:
     return 502, "provider_error"
 
 
-async def handle_chat_completion(request: Request, deployment: Optional[str] = None) -> Any:
+async def handle_chat_completion(request: Request, deployment: Optional[str] = None,
+                                 dialect: Optional[Dialect] = None, route_model: Optional[str] = None) -> Any:
     """
     Główna ścieżka bramki — każde wywołanie agenta przechodzi tu.
 
@@ -324,6 +326,16 @@ async def handle_chat_completion(request: Request, deployment: Optional[str] = N
         body = None
     if not isinstance(body, dict):
         raise GatewayError(400, t("errors.invalidJson"), code="invalid_json")
+    if dialect is not None:
+        # E8.4: żądanie w dialekcie dostawcy (Anthropic Messages, OpenAI Responses) → kształt wewnętrzny
+        # (OpenAI Chat Completions); odpowiedzi z powrotem przez render() niżej.
+        try:
+            body = dialect.to_internal(body)
+        except DialectError as exc:
+            raise GatewayError(400, str(exc), code=exc.code, param=exc.param)
+
+    def render(completion: dict[str, Any]) -> dict[str, Any]:
+        return dialect.from_completion(completion, body) if dialect is not None else completion
 
     messages = body.get("messages")
     if not messages or not isinstance(messages, list) or not all(isinstance(m, dict) for m in messages):
@@ -337,6 +349,9 @@ async def handle_chat_completion(request: Request, deployment: Optional[str] = N
     if deployment is not None:
         # Dialekt Azure OpenAI (E8.1): model = nazwa deploymentu ze ścieżki (SDK wysyła w treści tę samą nazwę).
         requested_model = deployment.strip()
+    elif route_model is not None:
+        # Dialekt z modelem w ścieżce (Gemini `models/{model}:generateContent`) — jak deployment w Azure.
+        requested_model = route_model.strip()
 
     # ── 1. Weryfikacja agenta ──────────────────────────────────────────────────
     # Organizacja ustalona w AuthMiddleware (klucz API / JWT). Agent spoza
@@ -357,6 +372,8 @@ async def handle_chat_completion(request: Request, deployment: Optional[str] = N
     if deployment is not None:
         common_metadata["api_dialect"] = "azure-openai"
         common_metadata["deployment"] = deployment[:100]
+    elif dialect is not None:
+        common_metadata["api_dialect"] = dialect.api_dialect
 
     def audit(**fields: Any) -> None:
         metadata = {**common_metadata, **(fields.pop("metadata", None) or {})}
@@ -431,7 +448,7 @@ async def handle_chat_completion(request: Request, deployment: Optional[str] = N
         model_id = agent.model_id
     elif requested_model in allowed_models:
         model_id = requested_model
-    elif deployment is not None and len(allowed_models) == 1:
+    elif (deployment is not None or route_model is not None) and len(allowed_models) == 1:
         # Dialekt Azure: nazwa deploymentu u klienta nie musi być nazwą modelu — przy jednym dozwolonym modelu
         # agenta mapujemy 1:1 (zero zmian w konfiguracji poza adresem i kluczem).
         model_id = allowed_models[0]
@@ -567,12 +584,14 @@ async def handle_chat_completion(request: Request, deployment: Optional[str] = N
 
         # HTTP 202 — przyjęte, odpowiedź modelu dopiero po decyzji człowieka
         # (status: GET /oversight/{oversight_id} w API panelu). Zob. docs/gateway-api.md.
+        pending = oversight_pending_body(
+            oversight_id=oversight_id, call_id=call_id, task_id=task_id, model=model_id,
+            message=t("oversight.awaitingMessage", agent=agent.name),
+        )
+        if dialect is not None:
+            pending = dialect.oversight_pending(pending, body)
         return JSONResponse(
-            status_code=202,
-            content=oversight_pending_body(
-                oversight_id=oversight_id, call_id=call_id, task_id=task_id, model=model_id,
-                message=t("oversight.awaitingMessage", agent=agent.name),
-            ),
+            status_code=202, content=pending,
             headers={"X-GovAI-Call-ID": call_id, "X-GovAI-Oversight-ID": oversight_id},
         )
 
@@ -655,7 +674,7 @@ async def handle_chat_completion(request: Request, deployment: Optional[str] = N
         )
         journal("call", "call_completed", clean_messages, [response_text], model=model_id)
 
-        return JSONResponse(content={
+        return JSONResponse(content=render({
             "id": f"demo-{call_id}",
             "object": "chat.completion",
             "created": int(time.time()),
@@ -670,7 +689,7 @@ async def handle_chat_completion(request: Request, deployment: Optional[str] = N
                 "completion_tokens": tokens_out,
                 "total_tokens": tokens_in + tokens_out,
             },
-        }, headers=response_headers)
+        }), headers=response_headers)
 
     # Zbuduj kwargs dla LiteLLM na podstawie wybranego providera
     model_to_call = _build_litellm_model(selected_provider, model_id)
@@ -763,7 +782,7 @@ async def handle_chat_completion(request: Request, deployment: Optional[str] = N
     # Pseudonimizacja odwracalna: aplikacja dostaje oryginalne wartości, model ich nie widział.
     if profile_scan.pseudonymizer.used and not pii_shadow:
         payload = _restore_pseudonyms(payload, profile_scan.pseudonymizer)
-    return JSONResponse(content=payload, headers=response_headers)
+    return JSONResponse(content=render(payload), headers=response_headers)
 
 
 def _restore_pseudonyms(payload: Any, pseudonymizer: Any) -> Any:
