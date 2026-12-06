@@ -433,10 +433,10 @@ async def handle_chat_completion(request: Request, deployment: Optional[str] = N
     common_metadata["pii_profile"] = pii_profile.name
     if pii_shadow:
         common_metadata["pii_shadow"] = True
-    # Reguły funkcji agenta (E8.2): jedna aplikacja, kilka funkcji, jeden klucz — funkcja z komunikatu systemowego,
-    # o ile nagłówek/etykieta klucza jej nie podały.
+    # Reguły funkcji agenta (E8.2): jedna aplikacja, kilka funkcji, jeden klucz — funkcja z komunikatu systemowego
+    # albo z nazwy schematu odpowiedzi, o ile nagłówek/etykieta klucza jej nie podały.
     if agent.feature_rules and not attribution.get("feature"):
-        feature = match_feature(agent.feature_rules, messages)
+        feature = match_feature(agent.feature_rules, messages, body)
         if feature:
             attribution["feature"] = feature
             common_metadata["attribution"] = attribution

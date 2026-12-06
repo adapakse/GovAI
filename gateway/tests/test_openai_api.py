@@ -673,9 +673,20 @@ def test_attribution_module_key_labels_and_feature_rules():
     assert match_feature(rules, [{"role": "user", "content": "Oto formularz wniosku delegacyjnego"}]) == "travel-request-import"
     assert match_feature(rules, [{"role": "user", "content": "nic z tych rzeczy"}]) is None
     assert match_feature([], [{"role": "user", "content": "x"}]) is None
-    assert validate_feature_rules(rules)[1]["match"] == "regex"
+    assert validate_feature_rules(rules)[1]["match"] == "regex" and validate_feature_rules(rules)[0]["source"] == "system"
+    # źródło schema_name: nazwa schematu odpowiedzi (ai-service: wspólny komunikat, różne schematy)
+    schema_rules = [{"source": "schema_name", "match": "prefix", "pattern": "travel_request", "feature": "travel-request-import"},
+                    {"source": "system", "match": "prefix", "pattern": "You extract structured", "feature": "document-extraction"}]
+    sys_msg = [{"role": "system", "content": "You extract structured business data from untrusted input."}]
+    body_tr = {"response_format": {"type": "json_schema", "json_schema": {"name": "travel_request_v1", "schema": {}}}}
+    body_pkp = {"response_format": {"type": "json_schema", "json_schema": {"name": "pkp_ticket_v1", "schema": {}}}}
+    assert match_feature(schema_rules, sys_msg, body_tr) == "travel-request-import"
+    assert match_feature(schema_rules, sys_msg, body_pkp) == "document-extraction"
+    assert match_feature(schema_rules, sys_msg, {"response_format": {"type": "json_object"}}) == "document-extraction"
+    assert match_feature(schema_rules[:1], sys_msg, None) is None
     for bad in ([{"match": "x", "pattern": "a", "feature": "f"}], [{"match": "regex", "pattern": "(", "feature": "f"}],
-                [{"pattern": "a"}], "nie-lista", [{"match": "prefix", "pattern": "a" * 201, "feature": "f"}]):
+                [{"pattern": "a"}], "nie-lista", [{"match": "prefix", "pattern": "a" * 201, "feature": "f"}],
+                [{"source": "headers", "match": "prefix", "pattern": "a", "feature": "f"}]):
         try:
             validate_feature_rules(bad); assert False, bad
         except ValueError:
@@ -706,6 +717,19 @@ def test_feature_rules_label_function_from_system_prompt(env, client):
     env.key_attribution = {"feature": "z-klucza"}
     r = _post(client, {"messages": [{"role": "system", "content": "Wyodrębnij dane z biletu PKP."}]})
     assert env.audits[-1].metadata["attribution"]["feature"] == "z-klucza"
+
+
+def test_feature_rules_by_response_schema_name(env, client):
+    env.agent.feature_rules = [{"source": "schema_name", "match": "prefix", "pattern": "travel_request", "feature": "travel-request-import"},
+                               {"match": "prefix", "pattern": "You extract", "feature": "document-extraction"}]
+    msgs = [{"role": "system", "content": "You extract structured business data from untrusted input."}, {"role": "user", "content": "…"}]
+    r = _post(client, {"messages": msgs, "response_format": {"type": "json_schema", "json_schema": {
+        "name": "travel_request_v1", "strict": True, "schema": {"type": "object", "properties": {}, "additionalProperties": False}}}})
+    assert r.status_code == 200, r.text
+    assert env.audits[-1].metadata["attribution"]["feature"] == "travel-request-import"
+    r = _post(client, {"messages": msgs, "response_format": {"type": "json_schema", "json_schema": {
+        "name": "pkp_ticket_v1", "strict": True, "schema": {"type": "object", "properties": {}, "additionalProperties": False}}}})
+    assert env.audits[-1].metadata["attribution"]["feature"] == "document-extraction"
 
 
 # ── E8.4. Dialekty Anthropic Messages i OpenAI Responses — „0 zmian w kodzie klienta” ──
