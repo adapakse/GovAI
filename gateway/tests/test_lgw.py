@@ -705,3 +705,10 @@ async def _test_azure_without_base_url(cfg, store, monkeypatch):
     monkeypatch.setattr(adapters, "azure_token_provider", lambda: (lambda: "tok"))
     provs = await src.providers(TENANT, "internal")
     assert provs[0].azure_ad_token_provider is not None and provs[0].base_url == "https://oai-demo.openai.azure.com"
+
+
+def test_provider_key_env_names_full_type_short_id():
+    # Błąd z pierwszego wdrożenia demo (2026-12-05): typ 'anthropic' skracany do 8 znaków → _ANTHROPI, klucz niewidoczny
+    from lgw.adapters import provider_key_env_names
+    assert provider_key_env_names("060f3b0f-aaaa-bbbb", "anthropic") == ("GOVAI_LGW_PROVIDER_KEY_060F3B0F", "GOVAI_LGW_PROVIDER_KEY_ANTHROPIC")
+    assert provider_key_env_names("p-azure-1", "deepseek")[1] == "GOVAI_LGW_PROVIDER_KEY_DEEPSEEK"

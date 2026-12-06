@@ -6,7 +6,7 @@
 # Zmienne (ustawia deploy.sh): LGW_VERSION (np. lgw-v0.1.0), LGW_IMAGE_DIGEST (sha256:…), LGW_ENV (int|prod),
 #   PLATFORM_URL, AZURE_ENDPOINT, KEY_VAULT_NAME, TOKEN_SECRET (nazwa sekretu z tokenem rejestracji; może nie istnieć).
 # Idempotentny; sukces = GOVAI_RESULT=OK.
-set -euo pipefail
+set -eu; set -o pipefail 2>/dev/null || true
 : "${LGW_VERSION:?}" "${LGW_IMAGE_DIGEST:?}" "${LGW_ENV:?}" "${PLATFORM_URL:?}" "${AZURE_ENDPOINT:?}" "${KEY_VAULT_NAME:?}" "${TOKEN_SECRET:?}"
 DEST=/opt/govai-lgw
 RELEASE="https://github.com/adapakse/GovAI/releases/download/$LGW_VERSION"
@@ -31,11 +31,13 @@ kv_get() {   # kv_get <token> <nazwa> → wartość albo pusty (404)
 # ── paczka compose z wydania (publiczne, podpisane) ──────────────────────────────────────────────
 tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
 ver="${LGW_VERSION#lgw-v}"
-curl -fsSL -o "$tmp/compose.tar.gz" "$RELEASE/govai-lgw-compose-$ver.tar.gz"
+asset="govai-lgw-compose-$ver.tar.gz"
+curl -fsSL -o "$tmp/$asset" "$RELEASE/$asset"
 curl -fsSL -o "$tmp/SHA256SUMS" "$RELEASE/SHA256SUMS"
-(cd "$tmp" && grep "govai-lgw-compose-$ver.tar.gz" SHA256SUMS | sed "s| .*govai-lgw-compose| govai-lgw-compose|" > sums && sha256sum -c --quiet sums) \
+# SHA256SUMS wydania: "<suma>  <nazwa pliku>" — sprawdzamy tylko wiersz paczki compose, w katalogu z plikiem
+(cd "$tmp" && grep " $asset\$" SHA256SUMS | sha256sum -c --quiet -) \
   || die "suma SHA256 paczki compose nie zgadza się z SHA256SUMS wydania"
-tar -xzf "$tmp/compose.tar.gz" -C "$tmp"
+tar -xzf "$tmp/$asset" -C "$tmp"
 log "paczka $LGW_VERSION pobrana i zweryfikowana"
 
 # install.sh wydania: /opt/govai-lgw, systemd, cron kopii; stan na dysku danych VM (katalog obok danych INT)
