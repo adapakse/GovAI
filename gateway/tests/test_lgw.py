@@ -725,3 +725,28 @@ def test_cli_status_shows_managed_identity_with_local_azure_endpoint(cfg, store,
     assert cli.cmd_status(cfg)["providers"][0]["credential"] is None            # bez endpointu — pomijany
     monkeypatch.setenv("GOVAI_LGW_AZURE_ENDPOINT", "https://oai-demo.openai.azure.com")
     assert cli.cmd_status(cfg)["providers"][0]["credential"] == "managed-identity"
+
+
+def test_pinned_list_checks_resolved_azure_endpoint(cfg, store, monkeypatch):
+    return asyncio.run(_test_pinned_list_resolved(cfg, store, monkeypatch))
+
+
+async def _test_pinned_list_resolved(cfg, store, monkeypatch):
+    # Demo INT 2026-12-06: dostawca platformy Azure bez base_url, lista przypięta z hostem endpointu — był pomijany,
+    # bo sprawdzano typ „azure”, nie host z GOVAI_LGW_AZURE_ENDPOINT.
+    pf = Platform(); store.pin_platform_key("k", pf.pub_b64)
+    prov = {"id": "p-platform", "name": "Azure platformy", "provider_type": "azure", "model_ids": ["gpt-4.1-mini"],
+            "base_url": None, "max_data_sensitivity": "confidential", "priority": 1, "api_version": "2024-10-21"}
+    store.accept(pf.sign(payload(providers=[prov])), TENANT, GW)
+    cfg.allowed_providers_file.write_text("oai-demo.openai.azure.com\n", encoding="utf-8")
+    monkeypatch.setenv("GOVAI_LGW_PROVIDER_KEY_AZURE", "k-local")
+    monkeypatch.setenv("GOVAI_LGW_AZURE_ENDPOINT", "https://oai-demo.openai.azure.com/")
+    src = BundleConfigSource(store, cfg, TENANT); await src.start()
+    assert [p.base_url for p in await src.providers(TENANT, "internal")] == ["https://oai-demo.openai.azure.com"]
+    # inny host na liście → pominięty; wpis typu „azure” dopuszcza każdy zasób Azure
+    cfg.allowed_providers_file.write_text("inny.openai.azure.com\n", encoding="utf-8")
+    os.utime(cfg.allowed_providers_file, (time.time() + 5, time.time() + 5))
+    assert await src.providers(TENANT, "internal") == []
+    cfg.allowed_providers_file.write_text("azure\n", encoding="utf-8")
+    os.utime(cfg.allowed_providers_file, (time.time() + 10, time.time() + 10))
+    assert len(await src.providers(TENANT, "internal")) == 1

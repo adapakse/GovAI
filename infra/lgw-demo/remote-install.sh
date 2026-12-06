@@ -77,7 +77,7 @@ umask 077
 anthropic=""; deepseek=""; journal_key=""
 # przypięta lista: Azure OpenAI platformy + typy dostawców z kluczami lokalnymi
 host=$(echo "$AZURE_ENDPOINT" | sed -E 's|https?://([^/]+).*|\1|')
-printf '# Local Gateway demo GovAI — dozwolone hosty/typy dostawców\n%s\nanthropic\ndeepseek\n' "$host" > "$DEST/allowed-providers.txt"
+printf '# Local Gateway demo GovAI — dozwolone hosty/typy dostawców\n%s\nazure\nanthropic\ndeepseek\n' "$host" > "$DEST/allowed-providers.txt"
 log ".env i lista dostawców zapisane (klucze z KV: $(grep -c PROVIDER_KEY "$DEST/.env") dostawców)"
 
 # ── start / aktualizacja ────────────────────────────────────────────────────────────────────────
