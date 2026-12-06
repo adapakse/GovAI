@@ -257,6 +257,15 @@ Gdy aplikacji nie da się zmienić (zasada „0 zmian w kodzie klienta”, `docs
   Treść jest tylko czytana (jak przy skanie PII), nie zapisywana.
 - Użytkownik końcowy bez kodu: pole `user` z API OpenAI jest traktowane jak `X-GovAI-End-User` (pseudonimizacja).
 
+**Ile kluczy — decyzja administratora organizacji.** Klucz przypięty do agenta woła wyłącznie tego agenta (bez
+przypięcia aplikacja musiałaby wysyłać `X-Agent-ID`, czyli zmieniać kod), więc w modelu „0 zmian” **jeden klucz = jeden
+agent w rejestrze**. Jeden klucz dla kilku systemów oznacza wspólne dla nich: budżet i raport kosztów (`monthly_budget_eur`
+agenta), nadzór człowieka (flaga i poziom ryzyka agenta — wszystkie funkcje albo żadna), profil PII (maskowanie,
+pseudonimizacja, blokada), listę dozwolonych modeli, ślad audytowy i statystyki (rozróżnia je tylko etykieta `feature`
+z reguł — do raportów, nie do kontroli) oraz odwołanie i rotację klucza (zatrzymuje wszystko naraz). Bez wpływu podziału:
+polityki blokujące (per organizacja), klasyfikacja wrażliwości i wybór dostawcy (per wywołanie), skan PII (zawsze).
+Granica podziału: tam, gdzie potrzebny jest inny nadzór, inny profil PII, inny model albo osobny budżet.
+
 ## 7. Azure OpenAI jako provider
 
 Typ providera `azure`:
