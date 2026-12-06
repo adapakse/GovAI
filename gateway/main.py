@@ -23,6 +23,7 @@ from i18n import DEFAULT_LOCALE, match_locale, set_locale, t
 from openai_compat import GatewayError, error_response, from_http_exception
 from pii_scanner import PIIScanner
 from policy_engine import PolicyEngine
+from dialects import DIALECTS
 from proxy import handle_chat_completion, init_components
 
 logging.basicConfig(
@@ -167,6 +168,42 @@ async def azure_chat_completions(deployment: str, request: Request):
     `api-version` przyjmowany i ignorowany. Odpowiedź w kształcie chat.completion — SDK Azure ją akceptuje.
     """
     return await handle_chat_completion(request, deployment=deployment)
+
+
+@app.post("/v1/messages")
+async def anthropic_messages(request: Request):
+    """
+    Dialekt Anthropic Messages API (E8.4): SDK Anthropic z `base_url` bramki i `api_key=gai_…` (nagłówek
+    `x-api-key`) działa bez zmian w kodzie — treść żądania/odpowiedzi/błędów w kształcie Anthropic.
+    Odwzorowanie i ograniczenia (stream, document, narzędzia wbudowane): docs/gateway-api.md §3b.
+    """
+    return await handle_chat_completion(request, dialect=DIALECTS["anthropic"])
+
+
+@app.post("/v1/responses")
+async def openai_responses(request: Request):
+    """
+    Dialekt OpenAI Responses API (E8.4): `client.responses.create(...)` z SDK OpenAI. Bramka jest bezstanowa —
+    `previous_response_id` i narzędzia wbudowane OpenAI → 400. Odwzorowanie: docs/gateway-api.md §3c.
+    """
+    return await handle_chat_completion(request, dialect=DIALECTS["responses"])
+
+
+@app.post("/v1beta/models/{model}:generateContent")
+@app.post("/v1/models/{model}:generateContent")
+async def gemini_generate_content(model: str, request: Request):
+    """
+    Dialekt Google Gemini (E8.4): SDK google-genai z `http_options.base_url` bramki i `api_key=gai_…` (nagłówek
+    `x-goog-api-key`). Model ze ścieżki (albo jedyny dozwolony model agenta — mapowanie 1:1 jak w dialekcie Azure).
+    Odwzorowanie: docs/gateway-api.md §3d. `streamGenerateContent` → 400 do E8.3.
+    """
+    return await handle_chat_completion(request, dialect=DIALECTS["gemini"], route_model=model)
+
+
+@app.post("/v1beta/models/{model}:streamGenerateContent")
+@app.post("/v1/models/{model}:streamGenerateContent")
+async def gemini_stream_generate_content(model: str, request: Request):
+    raise GatewayError(400, t("errors.streamNotSupported"), code="stream_not_supported", param="stream")
 
 
 # Local Gateway: strona podglądu treści sprawy nadzoru (token platformy) i status decyzji dla aplikacji.

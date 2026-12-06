@@ -112,6 +112,76 @@ client = AzureOpenAI(azure_endpoint="https://govai-lgw.prod.firma.internal", api
 client.chat.completions.create(model="gpt-4.1-mini", messages=[{"role": "user", "content": "…"}])
 ```
 
+## 3b. Dialekt Anthropic Messages — bez zmian w kodzie klienta
+
+Aplikacje używające **SDK Anthropic** (`anthropic` w Pythonie, `@anthropic-ai/sdk` w Node, LangChain `ChatAnthropic`)
+podmieniają dwie wartości: `base_url` → adres bramki, `api_key` → klucz GovAI `gai_…` (SDK wysyła go w nagłówku
+`x-api-key`; nagłówek `anthropic-version` jest przyjmowany i ignorowany).
+
+Bramka przyjmuje `POST {base_url}/v1/messages` i tłumaczy żądanie na kształt wewnętrzny (Chat Completions), a odpowiedź
+z powrotem na kształt Messages API. Model = pole `model` (albo jedyny dozwolony model agenta — jak w §3a nie dotyczy:
+w tym dialekcie nazwa musi być z listy dozwolonych lub pominięta). Odwzorowanie:
+
+| Anthropic | Wewnętrznie (OpenAI) |
+|---|---|
+| `system` (tekst lub bloki `text`) | wiadomość `system` |
+| `messages[].content` bloki `text`, `image` (base64/url) | części `text`, `image_url` |
+| bloki `tool_use` / `tool_result` | `tool_calls` / wiadomość `tool` |
+| `tools[]` (`name`, `description`, `input_schema`), `tool_choice` `auto`/`any`/`tool`/`none` | `tools[]` function, `tool_choice` `auto`/`required`/function/`none` |
+| `max_tokens`, `temperature`, `top_p`, `stop_sequences`, `metadata.user_id` | `max_tokens`, `temperature`, `top_p`, `stop`, `user` |
+| odpowiedź: `content[]` (`text`, `tool_use`), `stop_reason` `end_turn`/`max_tokens`/`tool_use`, `usage.input_tokens`/`output_tokens` | `choices[0].message`, `finish_reason`, `usage` |
+
+Nieobsługiwane (400 `invalid_request_error`): `stream` (E8.3), bloki `document` (PDF), narzędzia wbudowane Anthropic
+(`web_search`, `computer`, `bash`, `text_editor`), `thinking` w żądaniu (bloki `thinking` w historii są pomijane).
+Błędy mają kształt Anthropic `{"type": "error", "error": {"type": "authentication_error", "message": "…", "code": "…"}}`;
+nadzór człowieka (202) to pusta wiadomość (`content: []`) z polami `status`, `oversight_id` (§8). W audycie:
+`api_dialect: anthropic-messages`. Odpowiedź może pochodzić z dowolnego dostawcy wybranego przez bramkę (np. Azure OpenAI).
+
+```python
+import anthropic
+client = anthropic.Anthropic(base_url="https://govai-lgw.prod.firma.internal", api_key=os.environ["GOVAI_API_KEY"])
+client.messages.create(model="gpt-4.1-mini", max_tokens=256, messages=[{"role": "user", "content": "…"}])
+```
+
+## 3c. Dialekt OpenAI Responses API
+
+`client.responses.create(...)` z SDK OpenAI trafia na `POST {base_url}/v1/responses` z tym samym kluczem
+(`Authorization: Bearer gai_…`). Odwzorowanie: `instructions` → `system`; `input` (tekst albo lista elementów
+`message` z częściami `input_text`/`input_image`, `function_call`, `function_call_output`) → `messages`;
+`max_output_tokens` → `max_tokens`; `text.format` `json_schema`/`json_object` → `response_format`; `tools[]` typu
+`function` → `tools[]`; `tool_choice`; `user`, `metadata` przekazywane. Odpowiedź: `object: response`, `output[]`
+(`message` z `output_text`, `function_call`), `status` `completed`/`incomplete` (`incomplete_details.reason`),
+`usage.input_tokens`/`output_tokens`/`total_tokens`.
+
+Bramka jest **bezstanowa** i nie przechowuje treści rozmów, dlatego `previous_response_id`, `item_reference` oraz
+`store: true` jako stan serwera nie działają — aplikacja przesyła pełną historię w `input` (400 `unsupported_value`,
+`param: previous_response_id`). Narzędzia wbudowane OpenAI (`web_search`, `file_search`, `code_interpreter`,
+`computer_use`) → 400. `stream` → E8.3. Nadzór (202): `status: incomplete`, `incomplete_details.reason: oversight_pending`,
+`oversight_id`. Błędy w kształcie OpenAI (§9). W audycie: `api_dialect: openai-responses`.
+
+## 3d. Dialekt Google Gemini (`generateContent`)
+
+SDK **google-genai** (Python/Node) z `http_options={"base_url": "<adres bramki>"}` i `api_key` = klucz GovAI (nagłówek
+`x-goog-api-key`) woła `POST {base_url}/v1beta/models/{model}:generateContent` (również `/v1/models/…`). Model ze
+ścieżki musi być z listy dozwolonych agenta; przy **jednym** dozwolonym modelu dowolna nazwa (np. `gemini-2.5-flash`)
+mapuje się na niego — jak deployment w §3a. Klucz w parametrze `?key=` **nie** jest obsługiwany (trafia do logów
+serwerów pośrednich) — używaj nagłówka, tak robi SDK.
+
+Odwzorowanie: `systemInstruction` → `system`; `contents[]` (role `user`/`model`, części `text`, `inlineData`,
+`functionCall`, `functionResponse`) → `messages`; `generationConfig` (`temperature`, `topP`, `maxOutputTokens`,
+`stopSequences`, `seed`, `responseMimeType: application/json`, `responseSchema`/`responseJsonSchema`) → parametry
+i `response_format`; `tools[].functionDeclarations` → `tools[]`; `toolConfig.functionCallingConfig.mode`
+`AUTO`/`ANY`/`NONE` (+ `allowedFunctionNames` z jedną nazwą) → `tool_choice`. Odpowiedź: `candidates[0].content.parts`
+(`text`, `functionCall`), `finishReason` `STOP`/`MAX_TOKENS`/`SAFETY`, `usageMetadata`.
+
+Nieobsługiwane (400): `fileData` (Files API), `cachedContent`, narzędzia wbudowane (`googleSearch`, `codeExecution`,
+`urlContext`), `streamGenerateContent` (E8.3). Błędy w kształcie Google
+`{"error": {"code": 401, "message": "…", "status": "UNAUTHENTICATED", "details": [{"reason": "invalid_api_key"}]}}`.
+Nadzór (202): kandydat z pustymi `parts` i `finishReason: OTHER` + `status`, `oversight_id`. W audycie: `api_dialect: gemini`.
+
+Wszystkie dialekty korzystają z tego samego rdzenia (agent, PII, polityki, nadzór, wybór dostawcy, audyt); dialekt to
+tylko translacja na brzegach (`gateway/dialects/`). Analiza i macierz zgodności: `docs/local-gateway-zero-change.md`.
+
 ## 4. Pola żądania
 
 | Pole | Obsługa |
@@ -178,11 +248,23 @@ Gdy aplikacji nie da się zmienić (zasada „0 zmian w kodzie klienta”, `docs
   (`POST /api/auth/api-keys` z `attribution: {"client": "crm-prod", "feature": "call-analysis"}`). Bramka wpisuje je
   do audytu, gdy żądanie nie ma nagłówków `X-GovAI-Client` / `X-GovAI-Feature`; nagłówki z kodu mają pierwszeństwo.
 - **Reguły funkcji agenta** — gdy jedna aplikacja woła kilka funkcji jednym kluczem:
-  `PATCH /api/agents/{id}/registry` z `feature_rules: [{"match": "prefix|contains|regex", "pattern": "…", "feature": "…"}]`
-  (do 20 reguł; `[]` usuwa). Bramka dopasowuje pierwszą regułę do komunikatu systemowego (gdy go nie ma — do pierwszej
-  wiadomości użytkownika) i wpisuje `feature` do audytu, o ile nagłówek ani etykieta klucza jej nie podały. Treść
-  jest tylko czytana (jak przy skanie PII), nie zapisywana.
+  `PATCH /api/agents/{id}/registry` z `feature_rules: [{"source": "system|schema_name", "match": "prefix|contains|regex",
+  "pattern": "…", "feature": "…"}]` (do 20 reguł; `[]` usuwa). `source: system` (domyślnie) dopasowuje komunikat
+  systemowy (gdy go nie ma — pierwszą wiadomość użytkownika); `source: schema_name` dopasowuje nazwę schematu odpowiedzi
+  `response_format.json_schema.name` — dla aplikacji, których funkcje mają wspólny komunikat systemowy, a różnią się
+  schematem (np. `travel_request_v1` → import formularza). Pierwsza pasująca reguła wpisuje `feature` do audytu, o ile
+  nagłówek ani etykieta klucza jej nie podały — klucz wspólny dla kilku funkcji dostaje więc tylko etykietę `client`.
+  Treść jest tylko czytana (jak przy skanie PII), nie zapisywana.
 - Użytkownik końcowy bez kodu: pole `user` z API OpenAI jest traktowane jak `X-GovAI-End-User` (pseudonimizacja).
+
+**Ile kluczy — decyzja administratora organizacji.** Klucz przypięty do agenta woła wyłącznie tego agenta (bez
+przypięcia aplikacja musiałaby wysyłać `X-Agent-ID`, czyli zmieniać kod), więc w modelu „0 zmian” **jeden klucz = jeden
+agent w rejestrze**. Jeden klucz dla kilku systemów oznacza wspólne dla nich: budżet i raport kosztów (`monthly_budget_eur`
+agenta), nadzór człowieka (flaga i poziom ryzyka agenta — wszystkie funkcje albo żadna), profil PII (maskowanie,
+pseudonimizacja, blokada), listę dozwolonych modeli, ślad audytowy i statystyki (rozróżnia je tylko etykieta `feature`
+z reguł — do raportów, nie do kontroli) oraz odwołanie i rotację klucza (zatrzymuje wszystko naraz). Bez wpływu podziału:
+polityki blokujące (per organizacja), klasyfikacja wrażliwości i wybór dostawcy (per wywołanie), skan PII (zawsze).
+Granica podziału: tam, gdzie potrzebny jest inny nadzór, inny profil PII, inny model albo osobny budżet.
 
 ## 7. Azure OpenAI jako provider
 
@@ -251,7 +333,8 @@ Format OpenAI (SDK zamieniają go na wyjątki z `status`, `code`, `type`):
  "detail": "…"}
 ```
 
-Pole `detail` to dotychczasowa treść błędu (zgodność wsteczna). Komunikaty w języku
+Pole `detail` to dotychczasowa treść błędu (zgodność wsteczna). Na trasach dialektów (§3b–§3d) błąd ma kształt
+danego dostawcy (te same `code` w polu `code` / `details[0].reason`). Komunikaty w języku
 z `Accept-Language` (11 języków), inaczej w domyślnym języku organizacji.
 
 | HTTP | `code` | Kiedy |

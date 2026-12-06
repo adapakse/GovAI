@@ -40,9 +40,12 @@ To jest dokładnie model „agent = klucz”, który już mamy — brakuje tylko
 | Dialekt / funkcja | Kto tak woła | Stan bramki | Potrzebne |
 |---|---|---|---|
 | OpenAI Chat Completions, `Authorization: Bearer` | SDK OpenAI, LangChain, LiteLLM, większość frameworków | ✅ | — |
-| **Azure OpenAI**: `/openai/deployments/{dep}/chat/completions?api-version=`, nagłówek `api-key`, deployment zamiast modelu | SDK Azure OpenAI (`AzureOpenAI`, `@azure/openai`), Semantic Kernel, LangChain `AzureChatOpenAI` | ❌ | **E8.1**: trasa + nagłówek + mapa deployment→model (domyślnie 1:1, nadpisanie w profilu agenta) + odpowiedź w kształcie Azure (pola `content_filter_results` opcjonalne) |
-| **Anthropic Messages**: `/v1/messages`, `x-api-key`, `anthropic-version` | SDK Anthropic | ❌ | E8.4: translacja żądania/odpowiedzi (LiteLLM ma oba formaty) |
-| OpenAI **Responses API** (`/v1/responses`) | nowe SDK OpenAI | ❌ | E8.4 (po Azure/Anthropic; LiteLLM wspiera) |
+| **Azure OpenAI**: `/openai/deployments/{dep}/chat/completions?api-version=`, nagłówek `api-key`, deployment zamiast modelu | SDK Azure OpenAI (`AzureOpenAI`, `@azure/openai`), Semantic Kernel, LangChain `AzureChatOpenAI` | ✅ (E8.1) | — (`docs/gateway-api.md` §3a) |
+| **Anthropic Messages**: `/v1/messages`, `x-api-key`, `anthropic-version` | SDK Anthropic, LangChain `ChatAnthropic` | ✅ (E8.4) | — (§3b; bez `document`, narzędzi wbudowanych, `stream`) |
+| OpenAI **Responses API** (`/v1/responses`) | nowe SDK OpenAI | ✅ (E8.4) | — (§3c; bez `previous_response_id` — bramka bezstanowa, bez narzędzi wbudowanych) |
+| **Gemini natywny** (`/v1beta/models/{m}:generateContent`, `x-goog-api-key`) | SDK google-genai, Vertex-style aplikacje | ✅ (E8.4) | — (§3d; bez Files API, `cachedContent`, narzędzi wbudowanych) |
+| Gemini / DeepSeek / Perplexity / Mistral / Groq / Bielik przez **endpoint zgodny z OpenAI** | SDK OpenAI z innym `base_url` | ✅ | — (dialekt OpenAI) |
+| Amazon Bedrock (`InvokeModel`/`Converse`, podpis SigV4) | SDK AWS | ❌ | po popycie: podpis SigV4 kluczem GovAI (klucz jako access key) — osobny etap |
 | `stream=true` (SSE) | asystenci konwersacyjni „piszące na żywo” | ❌ (400) | **E8.3**: strumień do klienta, skan PII wyjścia i audyt po ostatnim fragmencie; blokada polityki przed startem (jak dziś) |
 | `response_format` json_object/json_schema, `tools`, `max_tokens`, `temperature` | ekstrakcja, asystenci | ✅ | — |
 | embeddings (`/v1/embeddings`) | wyszukiwanie semantyczne, RAG | ❌ | E8.5: passthrough z audytem (bez PII w wyjściu — wektory), skan PII wejścia |
@@ -101,12 +104,13 @@ dostawcy. Rozwiązanie w dwóch krokach:
 | E8.1 Dialekt Azure OpenAI | trasa `/openai/deployments/{dep}/chat/completions`, `api-version`, nagłówek `api-key` = klucz GovAI, mapa deployment→model (profil agenta; domyślnie 1:1), odpowiedź w kształcie Azure | SDK `AzureOpenAI` (Python/Node) z podmienionym `endpoint` i `api_key` działa bez zmian w kodzie; testy jednostkowe + E2E | 3 |
 | E8.2 Atrybucja z klucza i reguł funkcji | etykiety `client`/`feature`/środowisko na kluczu API (panel, pakiet LGW), pierwszeństwo nagłówków; reguły funkcji po komunikacie systemowym w profilu agenta; pole `user` → użytkownik końcowy | audyt bez nagłówków pokazuje funkcję i klienta; 11 języków | 3 |
 | E8.3 Strumieniowanie | SSE do klienta, bufor do skanu PII wyjścia i audytu po zakończeniu, limit czasu; polityki/nadzór przed startem | asystent z `stream=true` działa; audyt kompletny | 4 |
-| E8.4 Anthropic Messages i Responses API | translacja żądań/odpowiedzi (LiteLLM), nagłówki `x-api-key`/`anthropic-version` | SDK Anthropic i nowe SDK OpenAI bez zmian w kodzie | 4 |
+| E8.4 Anthropic Messages, Responses API, Gemini natywny (**zrobione**) | warstwa wtykowa `gateway/dialects/` (translacja na brzegach, rdzeń bez zmian), nagłówki `x-api-key`/`x-goog-api-key`, błędy i 202 w kształcie dialektu | SDK Anthropic, nowe SDK OpenAI i google-genai bez zmian w kodzie; testy jednostkowe + TestClient | 4 |
 | E8.5 Embeddings | `/v1/embeddings` (OpenAI i Azure), skan PII wejścia, audyt bez treści | RAG klienta przez bramkę | 2 |
 | E8.6 Przekaźnik audytowy dla usług nie-LLM | reverse proxy do zadeklarowanych endpointów (OCR, mowa) z kluczem lokalnym; audyt metadanych; bez analizy treści | OCR dokumentów klienta przez bramkę w rejestrze i audycie | 3 |
 
 Kolejność wynika z pilotażu: E8.1 i E8.2 odblokowują asystentów BFF i usługę ekstrakcji bez zmian w kodzie;
-E8.3 — gdy pojawi się asystent strumieniujący; E8.4–E8.6 według popytu klientów.
+E8.3 — gdy pojawi się asystent strumieniujący (po E8.4 strumień ma objąć wszystkie dialekty: SSE OpenAI, zdarzenia
+Anthropic `message_start`/`content_block_delta`, `streamGenerateContent`); E8.5–E8.6 według popytu klientów.
 
 ## 8. Co to oznacza dla sprzedaży
 

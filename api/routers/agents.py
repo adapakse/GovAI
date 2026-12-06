@@ -145,16 +145,18 @@ class AgentRegistryUpdate(BaseModel):
             if not isinstance(rule, dict):
                 raise ValueError(t("agents.errors.invalid_feature_rules"))
             match = str(rule.get("match") or "contains")
+            source = str(rule.get("source") or "system")   # system (komunikat) | schema_name (response_format.json_schema.name)
             pattern = str(rule.get("pattern") or "").strip()
             feature = re.sub(r"[^\w .:/@+-]", "", str(rule.get("feature") or "").strip())[:64]
-            if match not in ("prefix", "contains", "regex") or not pattern or len(pattern) > 200 or not feature:
+            if (match not in ("prefix", "contains", "regex") or source not in ("system", "schema_name") or not pattern
+                    or len(pattern) > 200 or not feature):
                 raise ValueError(t("agents.errors.invalid_feature_rules"))
             if match == "regex":
                 try:
                     re.compile(pattern)
                 except re.error:
                     raise ValueError(t("agents.errors.invalid_feature_rules"))
-            out.append({"match": match, "pattern": pattern, "feature": feature})
+            out.append({"source": source, "match": match, "pattern": pattern, "feature": feature})
         return out
 
     @field_validator("pii_profile")
