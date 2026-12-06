@@ -156,6 +156,8 @@ def build_payload(*, tenant: dict, agents: list, policies: list, api_keys: list,
             "requires_oversight": bool(a["requires_oversight"]), "model_id": a["model_id"],
             "allowed_models": sorted(a["allowed_models"] or []), "pii_mode": a["pii_mode"] or "mask",
             "pii_profile": _jsonb(a.get("pii_profile"), None),
+            # reguły funkcji po komunikacie systemowym (E8.2) — lista albo []
+            "feature_rules": _jsonb(a.get("feature_rules"), []) or [],
             "allowed_data_cats": sorted(a["allowed_data_cats"] or []),
             "monthly_budget_eur": float(a["monthly_budget_eur"] or 0), "annex_iii_cat": a.get("annex_iii_cat"),
             "owner_email": a.get("owner_email"), "team": a.get("team"),
@@ -169,6 +171,8 @@ def build_payload(*, tenant: dict, agents: list, policies: list, api_keys: list,
         "api_keys": sorted(({
             "id": str(k["id"]), "key_hash": k["key_hash"], "agent_id": str(k["agent_id"]) if k["agent_id"] else None,
             "expires_at": _iso(k["expires_at"]),
+            # etykiety klucza do audytu bez nagłówków (E8.2)
+            "attribution": _jsonb(k.get("attribution"), {}) or {},
         } for k in api_keys), key=lambda x: x["id"]),
         # Dostawcy bez sekretów: klucze do modeli są u klienta (D14) — bramka łączy je po id/nazwie.
         "providers": sorted(({

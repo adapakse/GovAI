@@ -171,6 +171,8 @@ class AuthMiddleware(BaseHTTPMiddleware):
             request.state.auth_api_key_id = key_data["key_id"]
             request.state.auth_agent_id = key_data["agent_id"]
             request.state.auth_via = "api_key"
+            # Etykiety klucza (E8.2) — atrybucja, gdy aplikacja nie wysyła nagłówków X-GovAI-*
+            request.state.auth_key_attribution = key_data.get("attribution") or {}
             tenant_id = key_data["tenant_id"]
 
         else:

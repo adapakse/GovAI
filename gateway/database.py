@@ -126,7 +126,7 @@ async def find_active_api_key(key_hash: str) -> Optional[dict]:
     znana); zwraca też organizację klucza. Aktualizuje last_used_at."""
     async with platform_conn() as conn:
         row = await conn.fetchrow(
-            """SELECT id, name, agent_id, tenant_id FROM api_keys
+            """SELECT id, name, agent_id, tenant_id, attribution::text AS attribution FROM api_keys
                WHERE key_hash = $1
                  AND active = true
                  AND (expires_at IS NULL OR expires_at > NOW())""",
@@ -135,11 +135,14 @@ async def find_active_api_key(key_hash: str) -> Optional[dict]:
         if not row:
             return None
         await conn.execute("UPDATE api_keys SET last_used_at = NOW() WHERE id = $1", row["id"])
+    # Etykiety klucza (E8.2) — pula bramki bez kodeka jsonb, kolumna jako ::text
+    attribution = _json.loads(row["attribution"]) if row["attribution"] else {}
     return {
         "key_id": str(row["id"]),
         "agent_id": str(row["agent_id"]) if row["agent_id"] else None,
         "tenant_id": str(row["tenant_id"]),
         "name": row["name"],
+        "attribution": attribution if isinstance(attribution, dict) else {},
     }
 
 
@@ -261,7 +264,8 @@ async def get_agent(tenant_id: str, agent_id: str) -> Optional[AgentRecord]:
             """
             SELECT id, name, status, risk_level, requires_oversight, model_id,
                    allowed_data_cats, owner_email, team, monthly_budget_eur, annex_iii_cat,
-                   tenant_id, allowed_models, pii_mode, pii_profile::text AS pii_profile
+                   tenant_id, allowed_models, pii_mode, pii_profile::text AS pii_profile,
+                   feature_rules::text AS feature_rules
             FROM agents
             WHERE id = $1 AND tenant_id = $2
             """,
@@ -272,7 +276,9 @@ async def get_agent(tenant_id: str, agent_id: str) -> Optional[AgentRecord]:
         return None
     # Pula bramki nie ma kodeka jsonb — kolumna jako ::text, parsowana tutaj.
     pii_profile = _json.loads(row["pii_profile"]) if row["pii_profile"] else None
+    feature_rules = _json.loads(row["feature_rules"]) if row["feature_rules"] else []
     return AgentRecord(
+        feature_rules=feature_rules if isinstance(feature_rules, list) else [],
         id=str(row["id"]),
         name=row["name"],
         status=row["status"],

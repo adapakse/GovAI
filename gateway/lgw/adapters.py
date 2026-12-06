@@ -152,7 +152,8 @@ class BundleConfigSource:
             exp = k.get("expires_at")
             if exp and datetime.fromisoformat(exp) <= now:
                 return None
-            return {"key_id": k["id"], "agent_id": k.get("agent_id"), "tenant_id": b.tenant_id, "name": "lgw"}
+            return {"key_id": k["id"], "agent_id": k.get("agent_id"), "tenant_id": b.tenant_id, "name": "lgw",
+                    "attribution": k.get("attribution") or {}}
         return None
 
     async def tenant_status(self, tenant_id: str) -> Optional[dict]:
@@ -178,7 +179,7 @@ class BundleConfigSource:
                     team=a.get("team") or "", monthly_budget_eur=float(a.get("monthly_budget_eur") or 0),
                     annex_iii_cat=a.get("annex_iii_cat"), tenant_id=b.tenant_id,
                     allowed_models=list(a.get("allowed_models") or []), pii_mode=a.get("pii_mode") or "mask",
-                    pii_profile=a.get("pii_profile"),
+                    pii_profile=a.get("pii_profile"), feature_rules=list(a.get("feature_rules") or []),
                 )
         return None
 

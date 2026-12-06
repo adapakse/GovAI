@@ -170,6 +170,20 @@ telefonu), są zapisywane w audycie jako **pseudonim** `p:…` (HMAC kluczem bra
 Nieprzejrzyste identyfikatory (np. UUID, `user-17`) zostają bez zmian — tych zalecamy używać.
 Odpowiedź ma nagłówek `X-GovAI-Call-ID` (identyfikator wpisu audytu).
 
+### 6a. Atrybucja bez nagłówków — etykiety klucza i reguły funkcji
+
+Gdy aplikacji nie da się zmienić (zasada „0 zmian w kodzie klienta”, `docs/local-gateway-zero-change.md`):
+
+- **Etykiety klucza API** — przy tworzeniu klucza w panelu (Klucze API → Klient / Funkcja) albo w API
+  (`POST /api/auth/api-keys` z `attribution: {"client": "crm-prod", "feature": "call-analysis"}`). Bramka wpisuje je
+  do audytu, gdy żądanie nie ma nagłówków `X-GovAI-Client` / `X-GovAI-Feature`; nagłówki z kodu mają pierwszeństwo.
+- **Reguły funkcji agenta** — gdy jedna aplikacja woła kilka funkcji jednym kluczem:
+  `PATCH /api/agents/{id}/registry` z `feature_rules: [{"match": "prefix|contains|regex", "pattern": "…", "feature": "…"}]`
+  (do 20 reguł; `[]` usuwa). Bramka dopasowuje pierwszą regułę do komunikatu systemowego (gdy go nie ma — do pierwszej
+  wiadomości użytkownika) i wpisuje `feature` do audytu, o ile nagłówek ani etykieta klucza jej nie podały. Treść
+  jest tylko czytana (jak przy skanie PII), nie zapisywana.
+- Użytkownik końcowy bez kodu: pole `user` z API OpenAI jest traktowane jak `X-GovAI-End-User` (pseudonimizacja).
+
 ## 7. Azure OpenAI jako provider
 
 Typ providera `azure`:

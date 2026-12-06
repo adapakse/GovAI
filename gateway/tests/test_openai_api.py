@@ -62,6 +62,7 @@ class Env:
         self.llm_response = None
         self.llm_error = None
         self.unavailable_reason = None   # ConfigSource.unavailable(): Local Gateway bez pakietu / po max_stale
+        self.key_attribution = {}        # etykiety klucza API (E8.2)
 
 
 def _response(content="ok", tool_calls=None):
@@ -83,7 +84,7 @@ def env(monkeypatch, scanner):
         # Źródło konfiguracji (runtime.ConfigSource) — zamiast bazy platformy.
         async def verify_api_key(self, key_hash):
             if key_hash == auth_middleware._hash_key(GOOD_KEY):
-                return {"key_id": KEY_ID, "agent_id": AGENT_ID, "tenant_id": TENANT, "name": "k"}
+                return {"key_id": KEY_ID, "agent_id": AGENT_ID, "tenant_id": TENANT, "name": "k", "attribution": e.key_attribution}
             return None
 
         async def tenant_status(self, tenant_id):
@@ -654,3 +655,54 @@ def test_openai_dialect_unchanged_by_deployment_logic(env, client):
     env.agent.allowed_models = ["gpt-4o"]
     r = _post(client, {"messages": MSG, "model": "prod-chat"})
     assert r.status_code == 400 and r.json()["error"]["code"] == "model_not_found"
+
+
+# ── E8.2. Atrybucja bez nagłówków: etykiety klucza i reguły funkcji ──────────
+
+def test_attribution_module_key_labels_and_feature_rules():
+    from attribution import apply_key_attribution, match_feature, validate_feature_rules
+    # etykiety klucza uzupełniają brakujące pola, nagłówek wygrywa, śmieci odfiltrowane
+    a = apply_key_attribution({"feature": "z-naglowka"}, {"client": "crm-prod", "feature": "z-klucza", "x": "y"})
+    assert a == {"feature": "z-naglowka", "client": "crm-prod"}
+    assert apply_key_attribution({}, None) == {} and apply_key_attribution({}, {"client": "<script>"}) == {"client": "script"}
+    rules = [{"match": "prefix", "pattern": "Jesteś asystentem podróży", "feature": "trip-assistant"},
+             {"match": "regex", "pattern": r"wydat(ek|ki)", "feature": "expense-assistant"},
+             {"match": "contains", "pattern": "formularz wniosku", "feature": "travel-request-import"}]
+    assert match_feature(rules, [{"role": "system", "content": "jesteś asystentem podróży. Pomagaj…"}]) == "trip-assistant"
+    assert match_feature(rules, [{"role": "system", "content": "Klasyfikuj wydatki pracownika"}]) == "expense-assistant"
+    assert match_feature(rules, [{"role": "user", "content": "Oto formularz wniosku delegacyjnego"}]) == "travel-request-import"
+    assert match_feature(rules, [{"role": "user", "content": "nic z tych rzeczy"}]) is None
+    assert match_feature([], [{"role": "user", "content": "x"}]) is None
+    assert validate_feature_rules(rules)[1]["match"] == "regex"
+    for bad in ([{"match": "x", "pattern": "a", "feature": "f"}], [{"match": "regex", "pattern": "(", "feature": "f"}],
+                [{"pattern": "a"}], "nie-lista", [{"match": "prefix", "pattern": "a" * 201, "feature": "f"}]):
+        try:
+            validate_feature_rules(bad); assert False, bad
+        except ValueError:
+            pass
+
+
+def test_key_labels_fill_attribution_when_no_headers(env, client, monkeypatch):
+    # klucz z etykietami → audyt ma client/feature mimo braku nagłówków X-GovAI-*
+    env.key_attribution = {"client": "crm-prod", "feature": "call-analysis"}
+    r = _post(client, {"messages": MSG})
+    assert r.status_code == 200
+    attr = env.audits[-1].metadata["attribution"]
+    assert attr["client"] == "crm-prod" and attr["feature"] == "call-analysis" and attr["api_key_id"] == KEY_ID
+    # nagłówek z kodu ma pierwszeństwo
+    r = _post(client, {"messages": MSG}, headers={"X-GovAI-Feature": "z-naglowka"})
+    assert env.audits[-1].metadata["attribution"]["feature"] == "z-naglowka"
+    assert env.audits[-1].metadata["attribution"]["client"] == "crm-prod"
+
+
+def test_feature_rules_label_function_from_system_prompt(env, client):
+    env.agent.feature_rules = [{"match": "prefix", "pattern": "Wyodrębnij dane z biletu", "feature": "document-extraction"},
+                               {"match": "contains", "pattern": "wniosek delegacyjny", "feature": "travel-request-import"}]
+    r = _post(client, {"messages": [{"role": "system", "content": "Wyodrębnij dane z biletu PKP."}, {"role": "user", "content": "…"}]})
+    assert r.status_code == 200 and env.audits[-1].metadata["attribution"]["feature"] == "document-extraction"
+    r = _post(client, {"messages": [{"role": "system", "content": "Przetwórz wniosek delegacyjny pracownika"}, {"role": "user", "content": "…"}]})
+    assert env.audits[-1].metadata["attribution"]["feature"] == "travel-request-import"
+    # etykieta klucza / nagłówek wygrywają z regułą
+    env.key_attribution = {"feature": "z-klucza"}
+    r = _post(client, {"messages": [{"role": "system", "content": "Wyodrębnij dane z biletu PKP."}]})
+    assert env.audits[-1].metadata["attribution"]["feature"] == "z-klucza"

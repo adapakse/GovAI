@@ -40,6 +40,7 @@ from openai_compat import (
     pseudonymize_user,
     wants_json,
 )
+from attribution import apply_key_attribution, match_feature
 from pii_profile import from_agent_config
 from pii_scanner import PIIScanner
 from policy_engine import PolicyEngine
@@ -346,6 +347,8 @@ async def handle_chat_completion(request: Request, deployment: Optional[str] = N
     # Metadane wspólne dla wszystkich wpisów audytu tego wywołania.
     common_metadata: dict[str, Any] = {}
     attribution = build_attribution(request.headers, body, request.state)
+    # Etykiety klucza API uzupełniają brakujące pola (nagłówki z kodu mają pierwszeństwo) — E8.2
+    apply_key_attribution(attribution, getattr(request.state, "auth_key_attribution", None))
     if attribution:
         common_metadata["attribution"] = attribution
     images = has_images(messages)
@@ -413,6 +416,13 @@ async def handle_chat_completion(request: Request, deployment: Optional[str] = N
     common_metadata["pii_profile"] = pii_profile.name
     if pii_shadow:
         common_metadata["pii_shadow"] = True
+    # Reguły funkcji agenta (E8.2): jedna aplikacja, kilka funkcji, jeden klucz — funkcja z komunikatu systemowego,
+    # o ile nagłówek/etykieta klucza jej nie podały.
+    if agent.feature_rules and not attribution.get("feature"):
+        feature = match_feature(agent.feature_rules, messages)
+        if feature:
+            attribution["feature"] = feature
+            common_metadata["attribution"] = attribution
 
     # ── 1.5. Wybór modelu: pole "model" z listy dozwolonych agenta ─────────────
     # Brak pola (albo "default") = model agenta. Spoza listy → 400, bez cichej podmiany.

@@ -10,6 +10,7 @@
     "delete_not_retired": "Usunąć można tylko agenta wycofanego. Najpierw zmień status na „Wycofany”.",
     "gateway_settings_forbidden": "Tryb PII i dozwolone modele agenta może zmieniać tylko partner lub administrator IT.",
     "invalid_allowed_models": "Nieprawidłowa lista modeli: najwyżej {max} nazw, każda do 100 znaków.",
+    "invalid_feature_rules": "Nieprawidłowe reguły funkcji: do 20 reguł {match: prefix|contains|regex, pattern (do 200 znaków), feature}.",
     "invalid_pii_mode": "Nieprawidłowy tryb PII. Dozwolone: {allowed}",
     "invalid_pii_profile": "Nieprawidłowy profil PII — pola: {fields}",
     "invalid_status": "Nieprawidłowy status. Dozwolone: {allowed}",

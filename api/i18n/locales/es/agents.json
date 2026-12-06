@@ -10,6 +10,7 @@
     "delete_not_retired": "Solo se puede eliminar un agente retirado. Cambia primero su estado a «Retirado».",
     "gateway_settings_forbidden": "Solo un socio o un administrador de TI puede cambiar el modo PII y los modelos permitidos del agente.",
     "invalid_allowed_models": "Lista de modelos no válida: como máximo {max} nombres, cada uno de hasta 100 caracteres.",
+    "invalid_feature_rules": "Reglas de función no válidas: hasta 20 reglas {match: prefix|contains|regex, pattern (hasta 200 caracteres), feature}.",
     "invalid_pii_mode": "Modo PII no válido. Permitidos: {allowed}",
     "invalid_pii_profile": "Perfil PII no válido — campos: {fields}",
     "invalid_status": "Estado no válido. Valores permitidos: {allowed}",
