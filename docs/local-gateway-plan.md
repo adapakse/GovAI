@@ -96,6 +96,21 @@ Razem E5: ~12 dni (równolegle z E3/E4).
 | E6.2 Pilotaż (środowisko testowe klienta) (**w toku**: materiały HTCD → INT przekazane, czeka na instalację Helm po stronie klienta) | profil wdrożenia uzgodniony z klientem, instalacja Helm w jego Kubernetes, aplikacje → LGW, porównanie metadanych z bramką hostowaną przez 1–2 tygodnie | E6.1 | wyniki porównania zaakceptowane przez klienta | 4 + czas klienta |
 | E6.3 Produkcja i wycofanie | produkcja klienta na LGW; wycofanie bramki hostowanej dla klientów; usunięcie prywatnego endpointu i klucza klienta z GovAI | E6.2 | 0 klientów na bramce hostowanej | 3 + czas klienta |
 
+## E8 — Zgodność z dostawcami: „0 zmian w kodzie klienta” (decyzja Adama 2026-12-06)
+
+Analiza i uzasadnienie: `docs/local-gateway-zero-change.md`. Klient podłącza bramkę wyłącznie konfiguracją (adres + klucz GovAI
+per proces biznesowy); bramka udaje dostawcę, którego klient już używa. Kolejność z pilotażu: E8.1–E8.2 odblokowują
+asystentów i usługi backendowe pierwszego klienta bez zmian w kodzie; reszta według popytu.
+
+| Zadanie | Opis | Odbiór | Szac. |
+|---|---|---|---|
+| E8.1 Dialekt Azure OpenAI | `/openai/deployments/{dep}/chat/completions?api-version=`, nagłówek `api-key` = klucz GovAI, mapa deployment→model w profilu agenta (domyślnie 1:1), odpowiedź w kształcie Azure | SDK `AzureOpenAI` z podmienionym endpointem i kluczem działa bez zmian w kodzie; testy + E2E | 3 |
+| E8.2 Atrybucja z klucza i reguł funkcji | etykiety `client`/`feature`/środowisko na kluczu API (panel, pakiet LGW; nagłówki mają pierwszeństwo), reguły funkcji po komunikacie systemowym, pole `user` → użytkownik końcowy | audyt bez nagłówków `X-GovAI-*` pokazuje funkcję i klienta; 11 języków | 3 |
+| E8.3 Strumieniowanie | SSE do klienta, skan PII wyjścia i audyt po ostatnim fragmencie; polityki/nadzór przed startem | asystent ze `stream=true` działa, audyt kompletny | 4 |
+| E8.4 Anthropic Messages, Responses API | translacja żądań/odpowiedzi (LiteLLM), `x-api-key`/`anthropic-version` | SDK Anthropic i nowe SDK OpenAI bez zmian w kodzie | 4 |
+| E8.5 Embeddings | `/v1/embeddings` (OpenAI i Azure), skan PII wejścia, audyt bez treści | RAG klienta przez bramkę | 2 |
+| E8.6 Przekaźnik audytowy nie-LLM | reverse proxy do zadeklarowanych endpointów (OCR, mowa) z kluczem lokalnym, audyt metadanych | OCR klienta w rejestrze i audycie bez zmian w kodzie | 3 |
+
 ## E7 — Moduł narzędzi AI pracowników (po pilotażu, D19)
 
 Zakres według §16 projektu. Konektory w LGW, wyłącznie metadane, poświadczenia tylko do odczytu u klienta.
