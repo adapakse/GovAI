@@ -1,0 +1,13 @@
+{
+  "email": {
+    "body_exceeded": "A despesa do agente «{agent}» em {period} é de {spend} EUR e ultrapassou o orçamento de {budget} EUR.",
+    "body_threshold": "A despesa do agente «{agent}» em {period} é de {spend} EUR, ou seja, {percent}% do orçamento de {budget} EUR (limiar de aviso: {threshold} EUR).",
+    "enforcement_alert": "O agente está em modo de notificações: as chamadas continuam. Para as parar quando o orçamento for ultrapassado, defina o modo de bloqueio.",
+    "enforcement_block": "O agente está em modo de bloqueio: o gateway GovAI rejeita as suas chamadas até ao fim do mês ou até o orçamento ser aumentado.",
+    "enforcement_off": "O controlo do orçamento deste agente está desativado.",
+    "footer": "Recebe esta mensagem como administrador da organização ou pessoa responsável pelo agente no GovAI. Não contém o conteúdo das chamadas.",
+    "link": "Detalhes e definições do orçamento: {url}",
+    "subject_exceeded": "GovAI: o agente «{agent}» ultrapassou o orçamento mensal ({period})",
+    "subject_threshold": "GovAI: o agente «{agent}» utilizou {percent}% do orçamento ({period})"
+  }
+}

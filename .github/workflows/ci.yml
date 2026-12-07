@@ -49,6 +49,7 @@ jobs:
             echo "PROVIDER_KEYS_SECRET=$(openssl rand -hex 32)"
             # Podpis pakietów konfiguracji Local Gateway (Ed25519 seed) — bez niego /gateways/bundle/* zwraca 503
             echo "BUNDLE_SIGNING_KEY=$(openssl rand -hex 32)"
+            echo "BUDGET_ALERT_INTERVAL_SECONDS=5"
           } > .env
 
       - name: Build api + gateway

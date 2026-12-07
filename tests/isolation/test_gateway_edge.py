@@ -189,6 +189,31 @@ def test_heartbeat_updates_state(api, lgw):
     assert row["gateway_version"] == "0.1.0" and row["outbox_pending"] == 3
 
 
+def test_heartbeat_reports_budget_blocked_agents(api, org_a, lgw):
+    """Budżet (030): platforma zwraca bramce agentów w trybie block z wydatkiem >= budżet (ze zdarzeń importowanych)."""
+    agent = org_a.agent_own_model_id
+    patch = lambda body: api.patch(f"/agents/{agent}/registry", headers=auth(org_a.admin_token), json=body)
+    try:
+        assert patch({"monthly_budget_eur": 0.01, "budget_enforcement": "block"}).status_code == 200
+        r = lgw.request("POST", "/edge/v1/events", {"events": [_event(agent, 1, cost_eur=0.05)]})
+        assert r.status_code == 200, r.text
+        hb = lgw.request("POST", "/edge/v1/heartbeat", {"gateway_version": "0.1.4"})
+        assert hb.status_code == 200, hb.text
+        assert agent in hb.json()["budget_blocked"] and org_a.agent_id not in hb.json()["budget_blocked"]
+        # pakiet niesie tryb budżetu (bramka lokalna sprawdza go przed listą z heartbeatu)
+        b = lgw.request("GET", "/edge/v1/bundle")
+        assert next(a for a in b.json()["payload"]["agents"] if a["id"] == agent)["budget_enforcement"] == "block"
+        # zdarzenie budget_exceeded z bramki lokalnej jest importowane
+        r = lgw.request("POST", "/edge/v1/events", {"events": [_event(agent, 2, event_type="budget_exceeded",
+                                                                       policy_result="blocked", cost_eur=None)]})
+        assert r.status_code == 200 and r.json()["imported"] == 1, r.text
+        assert patch({"budget_enforcement": "alert"}).status_code == 200
+        hb = lgw.request("POST", "/edge/v1/heartbeat", {"gateway_version": "0.1.4"})
+        assert agent not in hb.json()["budget_blocked"]
+    finally:
+        patch({"monthly_budget_eur": 0, "budget_enforcement": "alert"})
+
+
 def test_journal_anchors_recorded_and_isolated(api, org_a, org_b, lgw):
     h1, h2, h1b = "a" * 64, "b" * 64, "c" * 64
     hb = lambda seq, head: lgw.request("POST", "/edge/v1/heartbeat", {"gateway_version": "0.1.0", "journal_head": {"seq": seq, "head": head}})

@@ -12,6 +12,7 @@
     "tenantInactive": "A organização está suspensa ou eliminada — acesso bloqueado.",
     "userInactive": "A conta de utilizador está bloqueada ou não existe."
   },
+  "budgetExceeded": "O agente '{agent}' ultrapassou o orçamento mensal ({budget} EUR). As chamadas estão suspensas até ao fim do mês ou até o orçamento ser aumentado no GovAI.",
   "configUnavailable": "A configuração do gateway está indisponível (sem pacote de configuração ou pacote expirado) — tente novamente mais tarde.",
   "internal": "Erro interno do gateway GovAI.",
   "invalidJson": "O corpo do pedido tem de ser um objeto JSON.",

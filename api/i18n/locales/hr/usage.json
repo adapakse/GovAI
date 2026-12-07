@@ -1,0 +1,6 @@
+{
+  "errors": {
+    "invalid_filter": "Neispravan filtar agenta.",
+    "invalid_period": "Neispravno razdoblje — datumi GGGG-MM-DD, od ≤ do, najviše 366 dana."
+  }
+}

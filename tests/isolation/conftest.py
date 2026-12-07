@@ -42,7 +42,7 @@ DEFAULT_MODEL = "claude-haiku-4-5-20251001"
 
 # Tabele z danymi organizacji (tenant_id) — kolejność usuwania przy sprzątaniu
 TENANT_TABLES_DELETE_ORDER = [
-    "audit_log", "oversight_queue", "api_keys", "policies", "refresh_tokens",
+    "audit_log", "oversight_queue", "api_keys", "policies", "refresh_tokens", "budget_alerts",
     "gateway_enrollment_tokens", "gateways",
     "app_settings_values", "app_settings_audit", "providers", "ai_act_requirements",
     "agents", "users",

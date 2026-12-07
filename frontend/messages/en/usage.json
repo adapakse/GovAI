@@ -1,0 +1,144 @@
+{
+  "actions": {
+    "exportCsv": "Export CSV",
+    "refresh": "Refresh"
+  },
+  "alerts": {
+    "col": {
+      "agent": "Agent",
+      "date": "Date",
+      "delivery": "Delivery",
+      "level": "Threshold",
+      "recipients": "Recipients",
+      "spend": "Spend / budget"
+    },
+    "delivery": {
+      "failed": "delivery failed",
+      "no_recipients": "no recipients",
+      "not_configured": "panel only (mail not configured)",
+      "partial": "partially sent",
+      "pending": "pending",
+      "sent": "sent"
+    },
+    "empty": "No notifications in the selected period.",
+    "level": {
+      "exceeded": "Exceeded",
+      "threshold": "Warning"
+    },
+    "recipients": "recipients: {count}",
+    "subtitle": "One notification per agent, month and threshold. Recipients: organisation administrators, the agent owner and technical contact, and additional addresses.",
+    "title": "Budget notifications"
+  },
+  "breakdown": {
+    "col": {
+      "blocked": "Blocked",
+      "calls": "Calls",
+      "cost": "Cost",
+      "name": "Name",
+      "share": "Share of cost",
+      "tokensIn": "Input tokens",
+      "tokensOut": "Output tokens"
+    },
+    "empty": "No data in the selected period.",
+    "tab": {
+      "agent": "Agent",
+      "client": "Client",
+      "feature": "Feature",
+      "model": "Model"
+    },
+    "title": "Cost breakdown",
+    "unlabeled": "(unlabelled)"
+  },
+  "budgets": {
+    "calls": "calls: {count}",
+    "col": {
+      "agent": "Agent",
+      "forecast": "Forecast",
+      "mode": "Mode",
+      "spend": "Spend this month",
+      "state": "State",
+      "used": "Budget used"
+    },
+    "edit": "Set budget",
+    "empty": "No agents.",
+    "none": "no budget",
+    "of": "of {budget}",
+    "rejected": "rejected: {count}",
+    "subtitle": "Month {month} (UTC). The forecast assumes the spending pace of the month so far.",
+    "thresholdMarker": "warning threshold: {value}",
+    "title": "Agent budgets"
+  },
+  "chart": {
+    "calls": "Calls",
+    "cost": "Cost",
+    "titleDaily": "Daily cost and calls (UTC)",
+    "titleHourly": "Hourly cost and calls (UTC)"
+  },
+  "edit": {
+    "alwaysNotified": "Always notified: organisation administrators, the agent owner ({owner}) and technical contact ({technical}). Separate addresses with a new line or comma.",
+    "budget": "Monthly budget (EUR)",
+    "budgetHelp": "0 or empty = no budget. Calendar month, UTC.",
+    "cancel": "Cancel",
+    "emails": "Additional notification recipients",
+    "error": "Could not save the budget.",
+    "invalidNumber": "Enter the amounts as non-negative numbers.",
+    "mode": "Control mode",
+    "save": "Save",
+    "saving": "Saving…",
+    "threshold": "Warning threshold (EUR)",
+    "thresholdHelp": "When it is exceeded, recipients get a warning. Must be lower than the budget.",
+    "thresholdPlaceholder": "default 80% of the budget",
+    "thresholdTooHigh": "The warning threshold must be lower than the budget.",
+    "title": "Budget of agent “{agent}”"
+  },
+  "filters": {
+    "agent": "Agent",
+    "all": "All",
+    "client": "Client (application)",
+    "feature": "Feature"
+  },
+  "kpi": {
+    "avgCost": "avg {value} / call",
+    "blocked": "Blocked",
+    "budgetBlocked": "Rejected by budget",
+    "calls": "Calls",
+    "cost": "Cost",
+    "errors": "errors: {count}",
+    "latency": "avg time {ms} ms",
+    "tokens": "Tokens",
+    "tokensSub": "{in} input / {out} output"
+  },
+  "loadError": "Could not load the data.",
+  "loading": "Loading…",
+  "mode": {
+    "alert": "Notifications",
+    "block": "Block",
+    "off": "No control"
+  },
+  "modeHelp": {
+    "alert": "E-mail at the warning threshold and when the budget is exceeded; calls keep running.",
+    "block": "Like notifications, and once the budget is exceeded the gateway rejects the agent's calls (HTTP 429 budget_exceeded) until the end of the month.",
+    "off": "No notifications and no blocking — the budget is informational only."
+  },
+  "period": {
+    "custom": "Custom range",
+    "from": "From",
+    "label": "Period",
+    "last30": "Last 30 days",
+    "last7": "Last 7 days",
+    "last90": "Last 90 days",
+    "lastMonth": "Last month",
+    "thisMonth": "This month",
+    "to": "To"
+  },
+  "state": {
+    "at_risk": "At risk (forecast)",
+    "blocked": "Blocked",
+    "exceeded": "Exceeded",
+    "no_budget": "No budget",
+    "ok": "On track",
+    "threshold": "Warning threshold"
+  },
+  "subtitle": "Costs, calls and tokens of AI agents — from the hosted gateway and local gateways — and monthly agent budgets.",
+  "title": "Usage and budgets"
+}

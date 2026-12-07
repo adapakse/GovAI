@@ -1,0 +1,6 @@
+{
+  "errors": {
+    "invalid_filter": "Ungültiger Agentenfilter.",
+    "invalid_period": "Ungültiger Zeitraum — Datumsangaben JJJJ-MM-TT, von ≤ bis, höchstens 366 Tage."
+  }
+}

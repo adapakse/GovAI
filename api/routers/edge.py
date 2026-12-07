@@ -24,6 +24,7 @@ from pydantic import BaseModel, Field, field_validator
 
 from database import platform_db, tenant_db
 from i18n import t
+from repositories import budgets_repository as budgets_repo
 from repositories import gateways_repository as gateways_repo
 from routers import dashboard
 from routers.gateways import build_signed_bundle
@@ -48,7 +49,8 @@ METADATA_FIELDS = {
 }
 ATTRIBUTION_FIELDS = {"feature", "end_user", "client", "api_key_id", "auth_via", "user_id"}
 EVENT_TYPES = {"call_completed", "blocked", "llm_error", "model_not_allowed", "no_eligible_provider",
-               "unknown_agent", "agent_inactive", "oversight_pending", "oversight_required", "content_viewed"}
+               "unknown_agent", "agent_inactive", "oversight_pending", "oversight_required", "content_viewed",
+               "budget_exceeded"}
 POLICY_RESULTS = {"allowed", "blocked", "oversight_required", "error"}
 
 
@@ -336,9 +338,12 @@ async def heartbeat(body: Heartbeat, gw: GatewayContext = Depends(signed_gateway
             if anchor in ("conflict", "regressed"):
                 logger.warning("Bramka %s: kotwica dziennika treści seq %d — %s (dziennik zmieniony lub skrócony?)",
                                gw.gateway_id, body.journal_head.seq, anchor)
+        # Budżety (030): agenci w trybie block z wydatkiem >= budżet w bieżącym miesiącu — liczone przez platformę
+        # z wszystkich zdarzeń organizacji (bramka hostowana i wszystkie bramki lokalne razem).
+        budget_blocked = await budgets_repo.budget_blocked_agent_ids()
     return {"ok": True, "server_time": datetime.now(timezone.utc).isoformat(),
             "bundle_current": current is not None and body.bundle_digest == current,
-            "log_level": gw.log_level, "journal_anchor": anchor}
+            "log_level": gw.log_level, "journal_anchor": anchor, "budget_blocked": budget_blocked}
 
 
 @router.get("/journal-anchors")
