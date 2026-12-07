@@ -193,7 +193,7 @@ tylko translacja na brzegach (`gateway/dialects/`). Analiza i macierz zgodności
 | `temperature`, `max_tokens` / `max_completion_tokens`, `top_p`, `stop`, `seed` | przekazywane |
 | `user` | zapisywany w audycie; do dostawcy trafia tylko bez danych osobowych (inaczej pseudonim `govai-…`) i tylko gdy dostawca go obsługuje |
 | `n` | tylko `1` (inna wartość → 400) |
-| `stream` | **nieobsługiwane** — `stream: true` → 400 `stream_not_supported` |
+| `stream` | `true` → odpowiedź SSE (§4a); `stream_options` klienta ignorowane (bramka zawsze dołącza `usage`) |
 
 `seed`, `user` i `parallel_tool_calls` są pomijane, gdy dostawca ich nie obsługuje.
 Pozostałe parametry odrzucone przez dostawcę (np. schemat nieobsługiwany przez model) → **400**
@@ -201,6 +201,35 @@ Pozostałe parametry odrzucone przez dostawcę (np. schemat nieobsługiwany prze
 
 Obrazy (`image_url`) trafiają do modelu bez zmian — nie są skanowane (PII w obrazach nie
 jest wykrywane); wpis audytu ma wtedy `metadata.has_images = true`.
+
+### 4a. Strumieniowanie (`stream: true`)
+
+Odpowiedź to `text/event-stream` w kształcie danego dialektu: OpenAI — `chat.completion.chunk` (pierwszy fragment
+z `role`, ostatni z `finish_reason`, potem fragment z `usage` i `data: [DONE]`); Anthropic — `message_start` →
+`content_block_start/delta/stop` (`text_delta`, `input_json_delta`) → `message_delta` (`stop_reason`, `usage`) →
+`message_stop`; Responses — `response.created` → `response.output_item.added` → `response.output_text.delta` /
+`response.function_call_arguments.delta` → `…done` → `response.completed` (z pełnym obiektem odpowiedzi);
+Gemini — `POST …/models/{model}:streamGenerateContent?alt=sse` (bez `alt=sse` → 400), ramki `GenerateContentResponse`,
+ostatnia z `finishReason`, `usageMetadata` i ewentualnymi `functionCall` (Gemini nie dzieli wywołań funkcji).
+SDK dostawców obsługują te zdarzenia bez zmian w kodzie.
+
+Co się dzieje po drodze:
+
+- **Przed pierwszym bajtem** (zwykłe odpowiedzi HTTP, nie SSE): PII wejścia, polityki (403 `call_blocked`), nadzór
+  człowieka (202), wybór dostawcy (503), błąd nawiązania połączenia z dostawcą (4xx/5xx). Strumień zaczyna się dopiero,
+  gdy dostawca odpowiedział nagłówkami.
+- **W trakcie:** fragmenty idą do klienta bez opóźnienia. Przy pseudonimizacji odwracalnej bramka wstrzymuje tekst od
+  ostatniego niezamkniętego `[` do czasu `]` (znacznik `[ETYKIETA_n]` może być przecięty między fragmentami), a argumenty
+  wywołań narzędzi wysyła w całości na końcu — opóźnienie rzędu jednego znacznika, treść bez strat.
+- **Po ostatnim fragmencie:** skan PII wyjścia (`metadata.output_pii`), hash treści, wpis audytu `call_completed`
+  (`metadata.stream: true`, tokeny z `usage` dostawcy) i dziennik treści — na pełnej treści, tak samo jak bez strumienia.
+- **Błąd w trakcie** (nagłówki 200 już wysłane): jedno zdarzenie z treścią błędu w kształcie dialektu (OpenAI:
+  `data: {"error": {...}}` z `call_id`; Anthropic/Responses: `event: error`; Gemini: `data: {"error": {...}}`) i koniec
+  strumienia bez `[DONE]`; audyt `llm_error`. Limit `LLM_TIMEOUT_SECONDS` liczy się dla każdego kolejnego fragmentu.
+- `n` nadal tylko `1`; tryb demo też strumieniuje.
+
+Pośredniki muszą przepuszczać SSE bez buforowania: Caddy i ingress Azure Container Apps robią to dla `text/event-stream`
+automatycznie; dla nginx ustaw `proxy_buffering off` (bramka wysyła `X-Accel-Buffering: no`, `Cache-Control: no-cache`).
 
 ## 5. Dane osobowe — `pii_mode` agenta
 
@@ -339,7 +368,7 @@ z `Accept-Language` (11 języków), inaczej w domyślnym języku organizacji.
 
 | HTTP | `code` | Kiedy |
 |---|---|---|
-| 400 | `invalid_json`, `missing_messages`, `invalid_value`, `unsupported_value`, `stream_not_supported` | nieprawidłowe żądanie |
+| 400 | `invalid_json`, `missing_messages`, `invalid_value`, `unsupported_value` | nieprawidłowe żądanie |
 | 400 | `model_not_found` | model spoza listy agenta (`error.allowed_models`) |
 | 400 | `provider_invalid_request` | dostawca odrzucił parametry |
 | 401 | `missing_auth`, `invalid_api_key`, `invalid_token` | uwierzytelnienie |

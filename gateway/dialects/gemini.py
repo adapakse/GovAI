@@ -2,7 +2,7 @@
 Dialekt Google Gemini API (natywny): POST /v1beta/models/{model}:generateContent (też /v1/...), nagłówek
 `x-goog-api-key` (tak klucz wysyła SDK google-genai). Klucz w `?key=` nie jest obsługiwany — trafia do logów
 serwerów pośrednich. Odwzorowanie: docs/gateway-api.md §3d. Nieobsługiwane (400): `fileData` (Files API),
-`streamGenerateContent` (do E8.3), narzędzia wbudowane (googleSearch, codeExecution), `cachedContent`.
+narzędzia wbudowane (googleSearch, codeExecution), `cachedContent`. `streamGenerateContent?alt=sse` → SSE (E8.3).
 """
 from __future__ import annotations
 
@@ -10,6 +10,7 @@ from typing import Any, Optional
 
 from dialects.base import (Dialect, DialectError, first_choice, json_arguments, new_id, openai_usage,
                            parse_arguments, text_of)
+from streaming import StreamRenderer, sse
 
 _FINISH = {"stop": "STOP", "length": "MAX_TOKENS", "tool_calls": "STOP", "function_call": "STOP",
            "content_filter": "SAFETY"}
@@ -149,6 +150,9 @@ class GeminiDialect(Dialect):
             "responseId": str(completion.get("id") or new_id("r")),
         }
 
+    def stream_renderer(self, state: Any, request: dict[str, Any]) -> Any:
+        return GeminiStreamRenderer(state, request)
+
     def oversight_pending(self, completion: dict[str, Any], request: dict[str, Any]) -> dict[str, Any]:
         base = self.from_completion(completion, request)
         base["candidates"] = [{"content": {"role": "model", "parts": []}, "finishReason": "OTHER", "index": 0}]
@@ -167,3 +171,33 @@ class GeminiDialect(Dialect):
             details.setdefault(k, v)
         err["details"] = [details]
         return {"error": err}
+
+
+class GeminiStreamRenderer(StreamRenderer):
+    """`streamGenerateContent?alt=sse`: każda ramka to GenerateContentResponse z fragmentem tekstu; wywołania funkcji
+    Gemini wysyła w całości, więc trafiają do ostatniej ramki razem z finishReason i usageMetadata."""
+
+    def _frame(self, parts: list[dict[str, Any]], finish: Optional[str] = None, usage: Optional[dict[str, int]] = None) -> str:
+        cand: dict[str, Any] = {"content": {"role": "model", "parts": parts}, "index": 0}
+        if finish:
+            cand["finishReason"] = finish
+        out: dict[str, Any] = {"candidates": [cand], "modelVersion": self.state.model, "responseId": self.state.response_id}
+        if usage is not None:
+            out["usageMetadata"] = {"promptTokenCount": usage.get("prompt_tokens", 0),
+                                    "candidatesTokenCount": usage.get("completion_tokens", 0),
+                                    "totalTokenCount": usage.get("prompt_tokens", 0) + usage.get("completion_tokens", 0)}
+        return sse(out)
+
+    def text(self, delta: str) -> list[str]:
+        return [self._frame([{"text": delta}])]
+
+    def tool_call(self, index: int, call_id: Optional[str], name: Optional[str], arguments: str, first: bool) -> list[str]:
+        return []   # functionCall w całości w ramce końcowej
+
+    def end(self, finish_reason: str, usage: Optional[dict[str, int]]) -> list[str]:
+        parts = [{"functionCall": {"name": tc["name"], "args": parse_arguments(tc["arguments"])}}
+                 for _, tc in self.state.ordered_tool_calls()] or [{"text": ""}]
+        return [self._frame(parts, _FINISH.get(finish_reason, "STOP"), usage or {})]
+
+    def error(self, body: dict[str, Any]) -> list[str]:
+        return [sse(body)]
