@@ -284,6 +284,13 @@ Gdy aplikacji nie da się zmienić (zasada „0 zmian w kodzie klienta”, `docs
   schematem (np. `travel_request_v1` → import formularza). Pierwsza pasująca reguła wpisuje `feature` do audytu, o ile
   nagłówek ani etykieta klucza jej nie podały — klucz wspólny dla kilku funkcji dostaje więc tylko etykietę `client`.
   Treść jest tylko czytana (jak przy skanie PII), nie zapisywana.
+- **Reguła wybiera agenta** (`agent_id` w regule): gdy funkcje jednej aplikacji to w rejestrze osobne systemy AI
+  (inny tryb PII, nadzór, modele, budżet), reguła kieruje wywołanie do **agenta docelowego** tej samej organizacji —
+  od tego miejsca obowiązują jego ustawienia, a zdarzenia audytu i dziennik treści lądują na nim
+  (`metadata.routed_from_agent` = agent klucza). Klucz zostaje kluczem aplikacji (`client` z etykiety). Model z żądania
+  musi być dozwolony u agenta docelowego. Bezpieczeństwo: cel ustawia administrator w konfiguracji agenta klucza
+  (nigdy treść żądania); API przyjmuje tylko aktywnego agenta tej organizacji; bramka przy każdym wywołaniu sprawdza
+  go ponownie — agent nieznany lub nieaktywny → `403 agent_inactive` (bez cichego przejścia na agenta klucza).
 - Użytkownik końcowy bez kodu: pole `user` z API OpenAI jest traktowane jak `X-GovAI-End-User` (pseudonimizacja).
 
 **Ile kluczy — decyzja administratora organizacji.** Klucz przypięty do agenta woła wyłącznie tego agenta (bez

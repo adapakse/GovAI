@@ -24,7 +24,7 @@ AUDIT_FIELDS = {
 METADATA_FIELDS = {
     "attribution", "has_images", "pii_mode", "pii_profile", "pii_actions", "pii_shadow", "pii_shadow_would_block",
     "oversight_id", "output_pii", "http_status", "block_reason_code", "block_reason_params",
-    "api_dialect", "deployment", "stream",
+    "api_dialect", "deployment", "stream", "routed_from_agent", "routed_to_agent",
 }
 
 

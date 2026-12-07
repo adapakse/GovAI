@@ -40,7 +40,7 @@ from openai_compat import (
     pseudonymize_user,
     wants_json,
 )
-from attribution import apply_key_attribution, match_feature
+from attribution import apply_key_attribution, match_rule
 from dialects import Dialect, DialectError, OPENAI as OPENAI_DIALECT
 from openai_compat import error_body as _error_body, error_type_for as _error_type_for
 from streaming import PseudonymRestorer, StreamState, split_for_demo
@@ -433,6 +433,34 @@ async def handle_chat_completion(request: Request, deployment: Optional[str] = N
         raise GatewayError(403, t("errors.agentInactive", agent=agent.name, status=agent.status),
                            code="agent_inactive")
 
+    # Reguły funkcji agenta (E8.2/E8.7): jedna aplikacja, kilka funkcji, jeden klucz. Reguła nadaje etykietę funkcji
+    # (o ile nagłówek/etykieta klucza jej nie podały) i może wskazać agenta docelowego tej samej organizacji
+    # („wariant A”): od tego miejsca obowiązują jego tryb PII, polityki, nadzór, modele i budżet, a zdarzenia
+    # audytu i dziennik treści lądują na nim. Klucz zostaje kluczem aplikacji (`client` z etykiety klucza).
+    if agent.feature_rules:
+        rule = match_rule(agent.feature_rules, messages, body)
+        if rule:
+            if not attribution.get("feature"):
+                attribution["feature"] = rule["feature"]
+                common_metadata["attribution"] = attribution
+            target_id = rule.get("agent_id")
+            if target_id and target_id != agent.id:
+                target = await runtime.config.agent(tenant_id, target_id)
+                if target is None or target.status != "active":
+                    # Fail closed: cel reguły nieznany (inna organizacja / usunięty) albo nieaktywny → odmowa,
+                    # bez cichego przejścia na zasady agenta klucza.
+                    status = "missing" if target is None else target.status
+                    logger.warning("Reguła funkcji agenta %s wskazuje agenta %s (%s) — odrzucono", agent.name, target_id, status)
+                    audit(
+                        agent_id=agent.id, agent_name=agent.name, event_type="agent_inactive", policy_result="blocked",
+                        model_used=agent.model_id, **_block_reason("agent_inactive", status=status),
+                        metadata={"routed_to_agent": target_id},
+                    )
+                    raise GatewayError(403, t("errors.agentInactive", agent=target.name if target else target_id, status=status),
+                                       code="agent_inactive")
+                common_metadata["routed_from_agent"] = agent.id
+                agent = target
+
     pii_mode = agent.pii_mode if agent.pii_mode in PII_MODES else "mask"
     common_metadata["pii_mode"] = pii_mode
     # Profil PII (E1.4/E1.6): kategoria × źródło → akcja — z agents.pii_profile, a bez niego z pii_mode.
@@ -441,13 +469,6 @@ async def handle_chat_completion(request: Request, deployment: Optional[str] = N
     common_metadata["pii_profile"] = pii_profile.name
     if pii_shadow:
         common_metadata["pii_shadow"] = True
-    # Reguły funkcji agenta (E8.2): jedna aplikacja, kilka funkcji, jeden klucz — funkcja z komunikatu systemowego
-    # albo z nazwy schematu odpowiedzi, o ile nagłówek/etykieta klucza jej nie podały.
-    if agent.feature_rules and not attribution.get("feature"):
-        feature = match_feature(agent.feature_rules, messages, body)
-        if feature:
-            attribution["feature"] = feature
-            common_metadata["attribution"] = attribution
 
     # ── 1.5. Wybór modelu: pole "model" z listy dozwolonych agenta ─────────────
     # Brak pola (albo "default") = model agenta. Spoza listy → 400, bez cichej podmiany.
