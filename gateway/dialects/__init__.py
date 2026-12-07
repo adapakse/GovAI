@@ -11,6 +11,8 @@ from dialects.anthropic import AnthropicMessagesDialect
 from dialects.responses import ResponsesDialect
 from dialects.gemini import GeminiDialect
 
+OPENAI = Dialect()   # dialekt domyślny (chat completions) — renderer strumienia, kształt błędów OpenAI
+
 DIALECTS: dict[str, Dialect] = {
     AnthropicMessagesDialect.name: AnthropicMessagesDialect(),
     ResponsesDialect.name: ResponsesDialect(),

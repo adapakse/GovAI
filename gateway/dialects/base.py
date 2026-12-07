@@ -35,6 +35,11 @@ class Dialect:
                                                            ("status", "oversight_id", "message", "call_id", "task_id")
                                                            if k in completion}
 
+    def stream_renderer(self, state: Any, request: dict[str, Any]) -> Any:
+        """Renderer zdarzeń SSE strumienia (E8.3); domyślnie chat.completion.chunk (streaming.StreamRenderer)."""
+        from streaming import StreamRenderer
+        return StreamRenderer(state, request)
+
     def error_body(self, status: int, message: str, code: Optional[str], param: Optional[str],
                    extra: Optional[dict[str, Any]]) -> dict[str, Any]:
         """Kształt błędu dialektu; domyślnie OpenAI (jak openai_compat.error_body)."""

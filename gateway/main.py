@@ -195,7 +195,7 @@ async def gemini_generate_content(model: str, request: Request):
     """
     Dialekt Google Gemini (E8.4): SDK google-genai z `http_options.base_url` bramki i `api_key=gai_…` (nagłówek
     `x-goog-api-key`). Model ze ścieżki (albo jedyny dozwolony model agenta — mapowanie 1:1 jak w dialekcie Azure).
-    Odwzorowanie: docs/gateway-api.md §3d. `streamGenerateContent` → 400 do E8.3.
+    Odwzorowanie: docs/gateway-api.md §3d. Strumień: `:streamGenerateContent?alt=sse` (E8.3).
     """
     return await handle_chat_completion(request, dialect=DIALECTS["gemini"], route_model=model)
 
@@ -203,7 +203,10 @@ async def gemini_generate_content(model: str, request: Request):
 @app.post("/v1beta/models/{model}:streamGenerateContent")
 @app.post("/v1/models/{model}:streamGenerateContent")
 async def gemini_stream_generate_content(model: str, request: Request):
-    raise GatewayError(400, t("errors.streamNotSupported"), code="stream_not_supported", param="stream")
+    """Strumień Gemini (E8.3) — tylko `?alt=sse` (tak woła SDK google-genai); bez `alt=sse` 400."""
+    if request.query_params.get("alt") != "sse":
+        raise GatewayError(400, t("errors.invalidParam", param="alt"), code="unsupported_value", param="alt")
+    return await handle_chat_completion(request, dialect=DIALECTS["gemini"], route_model=model, stream=True)
 
 
 # Local Gateway: strona podglądu treści sprawy nadzoru (token platformy) i status decyzji dla aplikacji.

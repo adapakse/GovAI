@@ -1,7 +1,7 @@
 """
 Dialekt Anthropic Messages API (POST /v1/messages, nagłówki x-api-key i anthropic-version).
 Dokumentacja odwzorowania: docs/gateway-api.md §3b. Nieobsługiwane (DialectError → 400 invalid_request_error):
-stream (do E8.3), bloki `document` (PDF), `thinking` w żądaniu przy routingu poza Anthropic.
+bloki `document` (PDF), `thinking` w żądaniu przy routingu poza Anthropic. `stream: true` → zdarzenia SSE Anthropic (E8.3).
 """
 from __future__ import annotations
 
@@ -9,6 +9,7 @@ from typing import Any, Optional
 
 from dialects.base import (Dialect, DialectError, first_choice, json_arguments, new_id, openai_usage,
                            parse_arguments, text_of)
+from streaming import StreamRenderer, sse
 
 _STOP_REASON = {"stop": "end_turn", "length": "max_tokens", "tool_calls": "tool_use", "content_filter": "end_turn",
                 "function_call": "tool_use"}
@@ -52,9 +53,9 @@ class AnthropicMessagesDialect(Dialect):
     def to_internal(self, body: dict[str, Any]) -> dict[str, Any]:
         if not isinstance(body, dict):
             raise DialectError("body must be an object")
-        if body.get("stream"):
-            raise DialectError("stream is not supported yet", param="stream", code="stream_not_supported")
         out: dict[str, Any] = {"model": body.get("model")}
+        if body.get("stream"):
+            out["stream"] = True
         messages: list[dict[str, Any]] = []
         system = _text_blocks(body.get("system"))
         if system:
@@ -168,6 +169,9 @@ class AnthropicMessagesDialect(Dialect):
         base.update({k: completion[k] for k in ("status", "oversight_id", "message", "call_id", "task_id") if k in completion})
         return base
 
+    def stream_renderer(self, state: Any, request: dict[str, Any]) -> Any:
+        return AnthropicStreamRenderer(state, request)
+
     def error_body(self, status: int, message: str, code: Optional[str], param: Optional[str],
                    extra: Optional[dict[str, Any]]) -> dict[str, Any]:
         err: dict[str, Any] = {"type": _ERROR_TYPE.get(status, "api_error"), "message": message}
@@ -178,3 +182,64 @@ class AnthropicMessagesDialect(Dialect):
         for k, v in (extra or {}).items():
             err.setdefault(k, v)
         return {"type": "error", "error": err}
+
+
+class AnthropicStreamRenderer(StreamRenderer):
+    """Zdarzenia Messages API: message_start → content_block_start/delta/stop (text_delta, input_json_delta)
+    → message_delta (stop_reason, usage) → message_stop. Jeden otwarty blok naraz; indeksy bloków rosną."""
+
+    def __init__(self, state: Any, request: dict[str, Any]):
+        super().__init__(state, request)
+        self._block = -1            # indeks ostatniego otwartego bloku
+        self._open: Optional[str] = None   # "text" | "tool:<index>"
+        self._tool_blocks: dict[int, int] = {}
+
+    def _close(self) -> list[str]:
+        if self._open is None:
+            return []
+        self._open = None
+        return [sse({"type": "content_block_stop", "index": self._block}, "content_block_stop")]
+
+    def start(self) -> list[str]:
+        message = {"id": "msg_" + self.state.response_id[-24:].replace("-", ""), "type": "message", "role": "assistant",
+                   "model": self.state.model, "content": [], "stop_reason": None, "stop_sequence": None,
+                   "usage": {"input_tokens": 0, "output_tokens": 0}}
+        return [sse({"type": "message_start", "message": message}, "message_start")]
+
+    def text(self, delta: str) -> list[str]:
+        frames: list[str] = []
+        if self._open != "text":
+            frames += self._close()
+            self._block += 1
+            self._open = "text"
+            frames.append(sse({"type": "content_block_start", "index": self._block,
+                               "content_block": {"type": "text", "text": ""}}, "content_block_start"))
+        frames.append(sse({"type": "content_block_delta", "index": self._block,
+                           "delta": {"type": "text_delta", "text": delta}}, "content_block_delta"))
+        return frames
+
+    def tool_call(self, index: int, call_id: Optional[str], name: Optional[str], arguments: str, first: bool) -> list[str]:
+        frames: list[str] = []
+        key = f"tool:{index}"
+        if self._open != key:
+            frames += self._close()
+            self._block += 1
+            self._open = key
+            frames.append(sse({"type": "content_block_start", "index": self._block,
+                               "content_block": {"type": "tool_use", "id": call_id or f"toolu_{index}", "name": name, "input": {}}},
+                              "content_block_start"))
+        if arguments:
+            frames.append(sse({"type": "content_block_delta", "index": self._block,
+                               "delta": {"type": "input_json_delta", "partial_json": arguments}}, "content_block_delta"))
+        return frames
+
+    def end(self, finish_reason: str, usage: Optional[dict[str, int]]) -> list[str]:
+        frames = self._close()
+        u = {"input_tokens": (usage or {}).get("prompt_tokens", 0), "output_tokens": (usage or {}).get("completion_tokens", 0)}
+        frames.append(sse({"type": "message_delta", "delta": {"stop_reason": _STOP_REASON.get(finish_reason, "end_turn"),
+                                                              "stop_sequence": None}, "usage": u}, "message_delta"))
+        frames.append(sse({"type": "message_stop"}, "message_stop"))
+        return frames
+
+    def error(self, body: dict[str, Any]) -> list[str]:
+        return [sse(body, "error")]

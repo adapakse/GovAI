@@ -13,7 +13,7 @@ from uuid import uuid4
 import litellm
 from fastapi import Request
 from fastapi.encoders import jsonable_encoder
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, StreamingResponse
 
 import app_settings
 from config import settings
@@ -41,7 +41,9 @@ from openai_compat import (
     wants_json,
 )
 from attribution import apply_key_attribution, match_feature
-from dialects import Dialect, DialectError
+from dialects import Dialect, DialectError, OPENAI as OPENAI_DIALECT
+from openai_compat import error_body as _error_body, error_type_for as _error_type_for
+from streaming import PseudonymRestorer, StreamState, split_for_demo
 from pii_profile import from_agent_config
 from pii_scanner import PIIScanner
 from policy_engine import PolicyEngine
@@ -284,7 +286,8 @@ def _llm_error_status(exc: Exception) -> tuple[int, str]:
 
 
 async def handle_chat_completion(request: Request, deployment: Optional[str] = None,
-                                 dialect: Optional[Dialect] = None, route_model: Optional[str] = None) -> Any:
+                                 dialect: Optional[Dialect] = None, route_model: Optional[str] = None,
+                                 stream: Optional[bool] = None) -> Any:
     """
     Główna ścieżka bramki — każde wywołanie agenta przechodzi tu.
 
@@ -337,6 +340,9 @@ async def handle_chat_completion(request: Request, deployment: Optional[str] = N
     def render(completion: dict[str, Any]) -> dict[str, Any]:
         return dialect.from_completion(completion, body) if dialect is not None else completion
 
+    # E8.3: strumień SSE — z treści (`stream: true`) albo z trasy (Gemini `:streamGenerateContent`).
+    stream_requested = bool(stream) if stream is not None else bool(body.get("stream"))
+
     messages = body.get("messages")
     if not messages or not isinstance(messages, list) or not all(isinstance(m, dict) for m in messages):
         raise GatewayError(400, t("errors.missingMessages"), code="missing_messages", param="messages")
@@ -374,6 +380,8 @@ async def handle_chat_completion(request: Request, deployment: Optional[str] = N
         common_metadata["deployment"] = deployment[:100]
     elif dialect is not None:
         common_metadata["api_dialect"] = dialect.api_dialect
+    if stream_requested:
+        common_metadata["stream"] = True
 
     def audit(**fields: Any) -> None:
         metadata = {**common_metadata, **(fields.pop("metadata", None) or {})}
@@ -674,6 +682,25 @@ async def handle_chat_completion(request: Request, deployment: Optional[str] = N
         )
         journal("call", "call_completed", clean_messages, [response_text], model=model_id)
 
+        if stream_requested:
+            demo_state = StreamState(f"demo-{call_id}", int(time.time()), f"{model_id}-demo")
+            demo_state.usage = {"prompt_tokens": tokens_in, "completion_tokens": tokens_out}
+            demo_renderer = (dialect or OPENAI_DIALECT).stream_renderer(demo_state, body)
+
+            async def demo_events():
+                for frame in demo_renderer.start():
+                    yield frame
+                for piece in split_for_demo(response_text):
+                    demo_state.add_text(piece)
+                    for frame in demo_renderer.text(piece):
+                        yield frame
+                demo_state.finish_reason = "stop"
+                for frame in demo_renderer.end("stop", demo_state.usage):
+                    yield frame
+
+            return StreamingResponse(demo_events(), media_type="text/event-stream",
+                                     headers={**response_headers, **_SSE_HEADERS})
+
         return JSONResponse(content=render({
             "id": f"demo-{call_id}",
             "object": "chat.completion",
@@ -718,6 +745,7 @@ async def handle_chat_completion(request: Request, deployment: Optional[str] = N
             timeout=settings.llm_timeout_seconds,
             **llm_params,
             **extra_kwargs,
+            **({"stream": True, "stream_options": {"include_usage": True}} if stream_requested else {}),
         )
     except Exception as exc:
         status, code = _llm_error_status(exc)
@@ -739,6 +767,93 @@ async def handle_chat_completion(request: Request, deployment: Optional[str] = N
         else:
             message = t("errors.llmError", error=exc)
         raise GatewayError(status, message, code=code, extra={"call_id": call_id}) from exc
+
+    if stream_requested:
+        # ── 4a. Strumień (E8.3): fragmenty do klienta w kształcie dialektu; PII wyjścia, hash, audyt i dziennik
+        # po ostatnim fragmencie, na pełnej treści. Błąd w trakcie → zdarzenie błędu (nagłówki 200 już wysłane).
+        state = StreamState(f"chatcmpl-{call_id.replace('-', '')[:24]}", int(time.time()), model_id)
+        renderer = (dialect or OPENAI_DIALECT).stream_renderer(state, body)
+        restorer = (PseudonymRestorer(profile_scan.pseudonymizer)
+                    if profile_scan.pseudonymizer.used and not pii_shadow else None)
+        provider_name, provider_id_ = selected_provider.name, selected_provider.id
+
+        async def events():
+            try:
+                for frame in renderer.start():
+                    yield frame
+                iterator = response.__aiter__()
+                while True:
+                    try:
+                        chunk = await asyncio.wait_for(iterator.__anext__(), settings.llm_timeout_seconds)
+                    except StopAsyncIteration:
+                        break
+                    state.set_usage(getattr(chunk, "usage", None))
+                    for choice in getattr(chunk, "choices", None) or []:
+                        if (getattr(choice, "index", 0) or 0) != 0:
+                            continue
+                        delta = getattr(choice, "delta", None)
+                        content = getattr(delta, "content", None)
+                        if content:
+                            state.add_text(content)
+                            out = restorer.feed(content) if restorer else content
+                            if out:
+                                for frame in renderer.text(out):
+                                    yield frame
+                        for tc in getattr(delta, "tool_calls", None) or []:
+                            fn = getattr(tc, "function", None)
+                            idx = getattr(tc, "index", 0) or 0
+                            name, args = getattr(fn, "name", None), getattr(fn, "arguments", None) or ""
+                            first = state.add_tool_call(idx, getattr(tc, "id", None), name, args)
+                            if restorer is None:
+                                for frame in renderer.tool_call(idx, getattr(tc, "id", None), name, args, first):
+                                    yield frame
+                        if getattr(choice, "finish_reason", None):
+                            state.finish_reason = choice.finish_reason
+                if restorer is not None:
+                    # pseudonimy przywracane: wstrzymany ogon tekstu i argumenty narzędzi w całości
+                    tail = restorer.flush()
+                    if tail:
+                        for frame in renderer.text(tail):
+                            yield frame
+                    for idx, tc in state.ordered_tool_calls():
+                        for frame in renderer.tool_call(idx, tc["id"], tc["name"], restorer.restore(tc["arguments"]), True):
+                            yield frame
+            except Exception as exc:
+                status, code = _llm_error_status(exc)
+                logger.exception("Błąd strumienia LLM dla agenta %s (provider: %s)", agent.name, provider_name)
+                audit(
+                    agent_id=agent.id, agent_name=agent.name, event_type="llm_error", policy_result="error",
+                    **pii_fields, model_used=model_to_call[:100],
+                    **_block_reason("llm_error", provider=provider_name, error=_safe_error(exc, status)),
+                    data_sensitivity=sensitivity.level, provider_id=provider_id_, metadata={"http_status": status},
+                )
+                message = (t("errors.llmTimeout", seconds=int(settings.llm_timeout_seconds)) if status == 504
+                           else t("errors.llmError", error=exc))
+                err = (dialect.error_body(status, message, code, None, {"call_id": call_id}) if dialect is not None
+                       else _error_body(message, type=_error_type_for(status), code=code, extra={"call_id": call_id}))
+                for frame in renderer.error(err):
+                    yield frame
+                return
+
+            texts = state.texts()
+            output_pii = await _run_pii(_pii_scanner.scan_texts, texts)
+            if output_pii:
+                logger.warning("PII wykryte w ODPOWIEDZI (strumień) agenta %s: %s", agent.name, output_pii)
+            usage = state.usage or {}
+            tokens_in, tokens_out = usage.get("prompt_tokens"), usage.get("completion_tokens")
+            audit(
+                agent_id=agent.id, agent_name=agent.name, event_type="call_completed", policy_result="allowed",
+                **pii_fields, output_hash=_hash("\n".join(texts), tenant_id), model_used=model_id,
+                latency_ms=int((time.monotonic() - t0) * 1000), tokens_in=tokens_in, tokens_out=tokens_out,
+                cost_eur=_estimate_cost(model_id, tokens_in or 0, tokens_out or 0),
+                data_sensitivity=sensitivity.level, provider_id=provider_id_, metadata={"output_pii": output_pii},
+            )
+            journal("call", "call_completed", clean_messages, texts, model=model_id)
+            finish = state.finish_reason or ("tool_calls" if state.tool_calls else "stop")
+            for frame in renderer.end(finish, state.usage):
+                yield frame
+
+        return StreamingResponse(events(), media_type="text/event-stream", headers={**response_headers, **_SSE_HEADERS})
 
     latency_ms = int((time.monotonic() - t0) * 1000)
 
@@ -783,6 +898,9 @@ async def handle_chat_completion(request: Request, deployment: Optional[str] = N
     if profile_scan.pseudonymizer.used and not pii_shadow:
         payload = _restore_pseudonyms(payload, profile_scan.pseudonymizer)
     return JSONResponse(content=render(payload), headers=response_headers)
+
+
+_SSE_HEADERS = {"Cache-Control": "no-cache", "X-Accel-Buffering": "no"}
 
 
 def _restore_pseudonyms(payload: Any, pseudonymizer: Any) -> Any:
