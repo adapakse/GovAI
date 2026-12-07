@@ -1,5 +1,6 @@
 {
   "agent_inactive": "Agent ima status '{status}' — klic je bil zavrnjen pred obdelavo",
+  "budget_exceeded": "Prekoračen mesečni proračun agenta ({budget} EUR) — način blokade",
   "llm_error": "Napaka jezikovnega modela ({provider}): {error}",
   "model_not_allowed": "Model '{model}' ni na seznamu dovoljenih modelov agenta",
   "no_eligible_provider": "Ni dobavitelja, ki bi lahko obdelal model '{model}' agenta pri zahtevani ravni občutljivosti podatkov '{sensitivity}'. Bodisi noben aktiven dobavitelj ne podpira te ravni občutljivosti bodisi nobeden od ustreznih dobaviteljev nima tega modela na seznamu (varnostni prehod namerno ne zamenja modela z drugim brez opozorila). Obrnite se na skrbnika — aktivirajte dobavitelja, ki podpira ta model in raven občutljivosti, ali znižajte občutljivost podatkov v zahtevi.",

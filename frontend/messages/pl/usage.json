@@ -1,0 +1,144 @@
+{
+  "actions": {
+    "exportCsv": "Eksport CSV",
+    "refresh": "Odśwież"
+  },
+  "alerts": {
+    "col": {
+      "agent": "Agent",
+      "date": "Data",
+      "delivery": "Wysyłka",
+      "level": "Próg",
+      "recipients": "Odbiorcy",
+      "spend": "Wydatek / budżet"
+    },
+    "delivery": {
+      "failed": "błąd wysyłki",
+      "no_recipients": "brak odbiorców",
+      "not_configured": "tylko w panelu (poczta nieskonfigurowana)",
+      "partial": "wysłano częściowo",
+      "pending": "w toku",
+      "sent": "wysłano"
+    },
+    "empty": "Brak powiadomień w wybranym okresie.",
+    "level": {
+      "exceeded": "Przekroczenie",
+      "threshold": "Ostrzeżenie"
+    },
+    "recipients": "odbiorców: {count}",
+    "subtitle": "Jedno powiadomienie na agenta, miesiąc i próg. Odbiorcy: administratorzy organizacji, właściciel i kontakt techniczny agenta oraz adresy dodatkowe.",
+    "title": "Powiadomienia o budżecie"
+  },
+  "breakdown": {
+    "col": {
+      "blocked": "Zablokowane",
+      "calls": "Wywołania",
+      "cost": "Koszt",
+      "name": "Nazwa",
+      "share": "Udział w koszcie",
+      "tokensIn": "Tokeny wejścia",
+      "tokensOut": "Tokeny wyjścia"
+    },
+    "empty": "Brak danych w wybranym okresie.",
+    "tab": {
+      "agent": "Agent",
+      "client": "Klient",
+      "feature": "Funkcja",
+      "model": "Model"
+    },
+    "title": "Podział kosztów",
+    "unlabeled": "(bez etykiety)"
+  },
+  "budgets": {
+    "calls": "wywołań: {count}",
+    "col": {
+      "agent": "Agent",
+      "forecast": "Prognoza",
+      "mode": "Tryb",
+      "spend": "Wydatek w miesiącu",
+      "state": "Stan",
+      "used": "Wykorzystanie budżetu"
+    },
+    "edit": "Ustaw budżet",
+    "empty": "Brak agentów.",
+    "none": "bez budżetu",
+    "of": "z {budget}",
+    "rejected": "odrzucono: {count}",
+    "subtitle": "Miesiąc {month} (UTC). Prognoza zakłada tempo wydatków z dotychczasowych dni miesiąca.",
+    "thresholdMarker": "próg ostrzeżenia: {value}",
+    "title": "Budżety agentów"
+  },
+  "chart": {
+    "calls": "Wywołania",
+    "cost": "Koszt",
+    "titleDaily": "Koszt i wywołania dziennie (UTC)",
+    "titleHourly": "Koszt i wywołania na godzinę (UTC)"
+  },
+  "edit": {
+    "alwaysNotified": "Zawsze powiadamiani: administratorzy organizacji, właściciel agenta ({owner}) i kontakt techniczny ({technical}). Adresy rozdziel nową linią lub przecinkiem.",
+    "budget": "Budżet miesięczny (EUR)",
+    "budgetHelp": "0 albo puste = brak budżetu. Miesiąc kalendarzowy UTC.",
+    "cancel": "Anuluj",
+    "emails": "Dodatkowi odbiorcy powiadomień",
+    "error": "Nie udało się zapisać budżetu.",
+    "invalidNumber": "Podaj kwoty jako liczby nieujemne.",
+    "mode": "Tryb kontroli",
+    "save": "Zapisz",
+    "saving": "Zapisywanie…",
+    "threshold": "Próg ostrzeżenia (EUR)",
+    "thresholdHelp": "Po jego przekroczeniu odbiorcy dostają ostrzeżenie. Musi być niższy niż budżet.",
+    "thresholdPlaceholder": "domyślnie 80% budżetu",
+    "thresholdTooHigh": "Próg ostrzeżenia musi być niższy niż budżet.",
+    "title": "Budżet agenta „{agent}”"
+  },
+  "filters": {
+    "agent": "Agent",
+    "all": "Wszystkie",
+    "client": "Klient (aplikacja)",
+    "feature": "Funkcja"
+  },
+  "kpi": {
+    "avgCost": "średnio {value} / wywołanie",
+    "blocked": "Zablokowane",
+    "budgetBlocked": "Odrzucone przez budżet",
+    "calls": "Wywołania",
+    "cost": "Koszt",
+    "errors": "błędy: {count}",
+    "latency": "średni czas {ms} ms",
+    "tokens": "Tokeny",
+    "tokensSub": "{in} wejście / {out} wyjście"
+  },
+  "loadError": "Nie udało się wczytać danych.",
+  "loading": "Wczytywanie…",
+  "mode": {
+    "alert": "Powiadomienia",
+    "block": "Blokada",
+    "off": "Bez kontroli"
+  },
+  "modeHelp": {
+    "alert": "E-mail przy progu ostrzeżenia i po przekroczeniu budżetu; wywołania nadal są realizowane.",
+    "block": "Jak powiadomienia, a po przekroczeniu budżetu bramka odrzuca wywołania agenta (HTTP 429 budget_exceeded) do końca miesiąca.",
+    "off": "Bez powiadomień i bez blokady — budżet tylko informacyjnie."
+  },
+  "period": {
+    "custom": "Własny zakres",
+    "from": "Od",
+    "label": "Okres",
+    "last30": "Ostatnie 30 dni",
+    "last7": "Ostatnie 7 dni",
+    "last90": "Ostatnie 90 dni",
+    "lastMonth": "Poprzedni miesiąc",
+    "thisMonth": "Bieżący miesiąc",
+    "to": "Do"
+  },
+  "state": {
+    "at_risk": "Zagrożony (prognoza)",
+    "blocked": "Zablokowany",
+    "exceeded": "Przekroczony",
+    "no_budget": "Brak budżetu",
+    "ok": "W normie",
+    "threshold": "Próg ostrzeżenia"
+  },
+  "subtitle": "Koszty, wywołania i tokeny agentów AI — z bramki hostowanej i bramek lokalnych — oraz miesięczne budżety agentów.",
+  "title": "Wykorzystanie i budżety"
+}

@@ -133,6 +133,15 @@ services:
       # Organizacja z X-Forwarded-Host zamiast Host — tylko za zaufanym proxy,
       # które podmienia Host (Container Apps: govai-edge). Lokalnie/VM: false.
       TRUST_FORWARDED_HOST: ${TRUST_FORWARDED_HOST:-false}
+      # Powiadomienia o budżecie agentów (e-mail SMTP). Bez SMTP_HOST — tylko zapis w panelu (Wykorzystanie).
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USERNAME: ${SMTP_USERNAME:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      SMTP_FROM: ${SMTP_FROM:-}
+      SMTP_SECURITY: ${SMTP_SECURITY:-starttls}
+      BUDGET_ALERT_INTERVAL_SECONDS: ${BUDGET_ALERT_INTERVAL_SECONDS:-300}
+      PANEL_BASE_URL: ${PANEL_BASE_URL:-}
     depends_on:
       postgres:
         condition: service_healthy

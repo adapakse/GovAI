@@ -1,0 +1,6 @@
+{
+  "errors": {
+    "invalid_filter": "Nieprawidłowy filtr agenta.",
+    "invalid_period": "Nieprawidłowy okres — podaj daty RRRR-MM-DD, od ≤ do, maksymalnie 366 dni."
+  }
+}

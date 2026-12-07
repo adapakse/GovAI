@@ -1,5 +1,6 @@
 {
   "agent_inactive": "L’agent a le statut '{status}' — appel rejeté avant traitement",
+  "budget_exceeded": "Budget mensuel de l’agent dépassé ({budget} EUR) — mode blocage",
   "llm_error": "Erreur du modèle de langage ({provider}) : {error}",
   "model_not_allowed": "Le modèle '{model}' ne figure pas dans la liste des modèles autorisés de l’agent",
   "no_eligible_provider": "Aucun fournisseur de modèles n’est en mesure de traiter le modèle '{model}' de l’agent au niveau de sensibilité des données requis '{sensitivity}'. Soit aucun fournisseur actif ne prend en charge ce niveau de sensibilité, soit aucun des fournisseurs éligibles ne propose ce modèle (la passerelle ne le remplace volontairement pas en silence par un autre modèle). Veuillez contacter l’administrateur — activez un fournisseur prenant en charge ce modèle et ce niveau de sensibilité, ou abaissez la sensibilité des données de la requête.",

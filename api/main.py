@@ -13,10 +13,10 @@ from database import close_pool, init_pool
 from i18n import DEFAULT_LOCALE, match_locale, set_locale
 from routers import (
     agents, audit, auth, compliance, dashboard, demo, edge, gateways, oversight, platform,
-    policies, providers, public, reports, settings as settings_router,
+    policies, providers, public, reports, settings as settings_router, usage,
 )
 from routers.dashboard import set_redis
-from services import oversight_ttl, settings_service
+from services import budget_alerts, oversight_ttl, settings_service
 
 logging.basicConfig(
     level=logging.INFO,
@@ -44,10 +44,12 @@ async def lifespan(app: FastAPI):
     refresh_task = asyncio.create_task(_settings_refresh_loop())
     # Eskalacja przeterminowanych spraw nadzoru — w API, nie w bramce (E2.4; LGW nie ma bazy).
     ttl_task = asyncio.create_task(oversight_ttl.ttl_loop(redis))
+    # Powiadomienia o budżecie agentów (e-mail; jedno na agenta, miesiąc i poziom — UNIQUE w bazie).
+    budget_task = asyncio.create_task(budget_alerts.alert_loop())
     logger.info("GovAI API gotowa")
     yield
 
-    for task in (refresh_task, ttl_task):
+    for task in (refresh_task, ttl_task, budget_task):
         task.cancel()
         try:
             await task
@@ -124,6 +126,7 @@ app.include_router(platform.router)
 app.include_router(gateways.router)
 app.include_router(edge.router)
 app.include_router(public.router)
+app.include_router(usage.router)
 
 
 @app.get("/")

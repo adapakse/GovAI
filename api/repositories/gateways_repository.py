@@ -108,7 +108,7 @@ async def bundle_agents():
     pool = get_pool()
     return await pool.fetch(
         """SELECT id, name, status, risk_level, requires_oversight, model_id, allowed_models, pii_mode,
-                  pii_profile, feature_rules, allowed_data_cats, monthly_budget_eur, annex_iii_cat, owner_email, team
+                  pii_profile, feature_rules, allowed_data_cats, monthly_budget_eur, budget_enforcement, annex_iii_cat, owner_email, team
            FROM agents WHERE status <> 'retired' ORDER BY id""")
 
 

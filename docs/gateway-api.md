@@ -383,11 +383,12 @@ z `Accept-Language` (11 języków), inaczej w domyślnym języku organizacji.
 | 403 | `call_blocked` | polityka organizacji (`error.policy_id`, `error.call_id`) |
 | 403 | `pii_detected` | `pii_mode = block` |
 | 429 | `provider_rate_limited` | limit dostawcy |
+| 429 | `budget_exceeded` (`type: insufficient_quota`) | agent przekroczył miesięczny budżet w trybie `block` — do końca miesiąca albo zwiększenia budżetu (`docs/budgets.md`); **nie ponawiać** |
 | 502 | `provider_error` | błąd dostawcy |
 | 503 | `no_eligible_provider`, `policies_unavailable` | brak providera dla modelu / wrażliwości danych |
 | 504 | `timeout` | model nie odpowiedział w `LLM_TIMEOUT_SECONDS` (domyślnie 120 s) |
 
-Ponawiaj tylko 429/502/503/504 (z backoffem); 4xx wymagają zmiany żądania lub konfiguracji.
+Ponawiaj tylko 429/502/503/504 (z backoffem; 429 `budget_exceeded` — nie ponawiaj); 4xx wymagają zmiany żądania lub konfiguracji.
 
 ## 10. Konfiguracja bramki (zmienne środowiskowe)
 

@@ -1,0 +1,144 @@
+{
+  "actions": {
+    "exportCsv": "Export CSV",
+    "refresh": "Reîmprospătare"
+  },
+  "alerts": {
+    "col": {
+      "agent": "Agent",
+      "date": "Data",
+      "delivery": "Trimitere",
+      "level": "Prag",
+      "recipients": "Destinatari",
+      "spend": "Cheltuieli / buget"
+    },
+    "delivery": {
+      "failed": "eroare la trimitere",
+      "no_recipients": "fără destinatari",
+      "not_configured": "doar în panou (e-mail neconfigurat)",
+      "partial": "trimisă parțial",
+      "pending": "în curs",
+      "sent": "trimisă"
+    },
+    "empty": "Nicio notificare în perioada selectată.",
+    "level": {
+      "exceeded": "Depășire",
+      "threshold": "Avertizare"
+    },
+    "recipients": "destinatari: {count}",
+    "subtitle": "O notificare pe agent, lună și prag. Destinatari: administratorii organizației, proprietarul și contactul tehnic al agentului și adrese suplimentare.",
+    "title": "Notificări privind bugetul"
+  },
+  "breakdown": {
+    "col": {
+      "blocked": "Blocate",
+      "calls": "Apeluri",
+      "cost": "Cost",
+      "name": "Nume",
+      "share": "Pondere în cost",
+      "tokensIn": "Tokenuri de intrare",
+      "tokensOut": "Tokenuri de ieșire"
+    },
+    "empty": "Nu există date în perioada selectată.",
+    "tab": {
+      "agent": "Agent",
+      "client": "Client",
+      "feature": "Funcție",
+      "model": "Model"
+    },
+    "title": "Defalcarea costurilor",
+    "unlabeled": "(fără etichetă)"
+  },
+  "budgets": {
+    "calls": "apeluri: {count}",
+    "col": {
+      "agent": "Agent",
+      "forecast": "Prognoză",
+      "mode": "Mod",
+      "spend": "Cheltuieli în lună",
+      "state": "Stare",
+      "used": "Buget utilizat"
+    },
+    "edit": "Setează bugetul",
+    "empty": "Niciun agent.",
+    "none": "fără buget",
+    "of": "din {budget}",
+    "rejected": "respinse: {count}",
+    "subtitle": "Luna {month} (UTC). Prognoza presupune ritmul de cheltuieli din zilele scurse ale lunii.",
+    "thresholdMarker": "prag de avertizare: {value}",
+    "title": "Bugetele agenților"
+  },
+  "chart": {
+    "calls": "Apeluri",
+    "cost": "Cost",
+    "titleDaily": "Cost și apeluri pe zi (UTC)",
+    "titleHourly": "Cost și apeluri pe oră (UTC)"
+  },
+  "edit": {
+    "alwaysNotified": "Notificați întotdeauna: administratorii organizației, proprietarul agentului ({owner}) și contactul tehnic ({technical}). Separați adresele cu un rând nou sau o virgulă.",
+    "budget": "Buget lunar (EUR)",
+    "budgetHelp": "0 sau gol = fără buget. Lună calendaristică, UTC.",
+    "cancel": "Anulează",
+    "emails": "Destinatari suplimentari ai notificărilor",
+    "error": "Bugetul nu a putut fi salvat.",
+    "invalidNumber": "Introduceți sumele ca numere nenegative.",
+    "mode": "Mod de control",
+    "save": "Salvează",
+    "saving": "Se salvează…",
+    "threshold": "Prag de avertizare (EUR)",
+    "thresholdHelp": "La depășire, destinatarii primesc o avertizare. Trebuie să fie mai mic decât bugetul.",
+    "thresholdPlaceholder": "implicit 80% din buget",
+    "thresholdTooHigh": "Pragul de avertizare trebuie să fie mai mic decât bugetul.",
+    "title": "Bugetul agentului „{agent}”"
+  },
+  "filters": {
+    "agent": "Agent",
+    "all": "Toate",
+    "client": "Client (aplicație)",
+    "feature": "Funcție"
+  },
+  "kpi": {
+    "avgCost": "medie {value} / apel",
+    "blocked": "Blocate",
+    "budgetBlocked": "Respinse din cauza bugetului",
+    "calls": "Apeluri",
+    "cost": "Cost",
+    "errors": "erori: {count}",
+    "latency": "timp mediu {ms} ms",
+    "tokens": "Tokenuri",
+    "tokensSub": "{in} intrare / {out} ieșire"
+  },
+  "loadError": "Datele nu au putut fi încărcate.",
+  "loading": "Se încarcă…",
+  "mode": {
+    "alert": "Notificări",
+    "block": "Blocare",
+    "off": "Fără control"
+  },
+  "modeHelp": {
+    "alert": "E-mail la pragul de avertizare și la depășirea bugetului; apelurile continuă.",
+    "block": "Ca notificările, iar după depășirea bugetului gateway-ul respinge apelurile agentului (HTTP 429 budget_exceeded) până la sfârșitul lunii.",
+    "off": "Fără notificări și fără blocare — bugetul este doar informativ."
+  },
+  "period": {
+    "custom": "Interval personalizat",
+    "from": "De la",
+    "label": "Perioadă",
+    "last30": "Ultimele 30 de zile",
+    "last7": "Ultimele 7 zile",
+    "last90": "Ultimele 90 de zile",
+    "lastMonth": "Luna trecută",
+    "thisMonth": "Luna curentă",
+    "to": "Până la"
+  },
+  "state": {
+    "at_risk": "În risc (prognoză)",
+    "blocked": "Blocat",
+    "exceeded": "Depășit",
+    "no_budget": "Fără buget",
+    "ok": "În limite",
+    "threshold": "Prag de avertizare"
+  },
+  "subtitle": "Costuri, apeluri și tokenuri ale agenților AI — din gateway-ul găzduit și din gateway-urile locale — și bugetele lunare ale agenților.",
+  "title": "Utilizare și bugete"
+}

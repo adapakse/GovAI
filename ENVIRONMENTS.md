@@ -75,6 +75,9 @@ restart nie wystarczy.
 - `.env` jest niewersjonowany. Lokalnie — tworzony ręcznie z `.env.example`;
   na INT/PROD — generowany przy deployu z Key Vault. Nie kopiuj sekretów
   między środowiskami.
+- Poczta powiadomień o budżecie (opcjonalna): hasło SMTP w Key Vault jako `smtp-password[-int]`, podpięcie
+  do API skryptem `infra/aca/enable-smtp.sh` (szczegóły: `docs/budgets.md`). Bez SMTP powiadomienia są tylko
+  w panelu (Wykorzystanie).
 - Hasło startowe partnera (`admin@kancelaria.local`) pochodzi z
   `db/migrations/002_auth.sql` — zmień je po pierwszej instalacji każdego
   środowiska.

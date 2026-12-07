@@ -159,7 +159,8 @@ def build_payload(*, tenant: dict, agents: list, policies: list, api_keys: list,
             # reguły funkcji po komunikacie systemowym (E8.2) — lista albo []
             "feature_rules": _jsonb(a.get("feature_rules"), []) or [],
             "allowed_data_cats": sorted(a["allowed_data_cats"] or []),
-            "monthly_budget_eur": float(a["monthly_budget_eur"] or 0), "annex_iii_cat": a.get("annex_iii_cat"),
+            "monthly_budget_eur": float(a["monthly_budget_eur"] or 0), "budget_enforcement": a.get("budget_enforcement") or "alert",
+            "annex_iii_cat": a.get("annex_iii_cat"),
             "owner_email": a.get("owner_email"), "team": a.get("team"),
         } for a in agents), key=lambda x: x["id"]),
         "policies": sorted(({

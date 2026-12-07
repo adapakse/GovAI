@@ -12,7 +12,7 @@ from i18n import t
 from repositories import agents_repository as agents_repo
 from repositories import compliance_repository as compliance_repo
 from services import pii_profile as pii_profile_service
-from services import settings_service
+from services import mailer, settings_service
 from services.ai_act_classifier import classify_risk
 from services.compliance import assess_compliance
 
@@ -121,8 +121,12 @@ class AgentRegistryUpdate(BaseModel):
     compliance_officer_email: Optional[str]   = None
 
     # Budżet
-    monthly_budget_eur:       Optional[float] = None
-    cost_alert_threshold_eur: Optional[float] = None
+    monthly_budget_eur:       Optional[float] = Field(None, ge=0, le=10_000_000)
+    cost_alert_threshold_eur: Optional[float] = Field(None, ge=0, le=10_000_000)
+    # Budżet (030): off | alert (tylko powiadomienia) | block (bramka odrzuca wywołania po przekroczeniu)
+    budget_enforcement:       Optional[str]   = None
+    # Dodatkowi odbiorcy powiadomień o budżecie (obok administratorów, właściciela i kontaktu technicznego)
+    budget_notify_emails:     Optional[list[str]] = None
 
     # Bramka (tylko partner / it_admin); model_id — domyślny model agenta, zawsze dozwolony w bramce
     model_id:                 Optional[str]   = Field(None, min_length=1, max_length=100)
@@ -132,6 +136,31 @@ class AgentRegistryUpdate(BaseModel):
     pii_profile:              Optional[dict]  = None
     # Reguły funkcji (E8.2): [{match: prefix|contains|regex, pattern, feature}]; [] = usuń
     feature_rules:            Optional[list]  = None
+
+    @field_validator("budget_enforcement")
+    @classmethod
+    def valid_budget_enforcement(cls, v: Optional[str]) -> Optional[str]:
+        if v is not None and v not in ("off", "alert", "block"):
+            raise ValueError(t("agents.errors.invalid_budget_enforcement"))
+        return v
+
+    @field_validator("budget_notify_emails")
+    @classmethod
+    def valid_budget_notify_emails(cls, v: Optional[list[str]]) -> Optional[list[str]]:
+        if v is None:
+            return None
+        out: list[str] = []
+        for e in v:
+            e = str(e or "").strip()
+            if not e:
+                continue
+            if not mailer.valid_email(e):
+                raise ValueError(t("agents.errors.invalid_notify_email", email=e[:100]))
+            if e.lower() not in {x.lower() for x in out}:
+                out.append(e)
+        if len(out) > 20:
+            raise ValueError(t("agents.errors.invalid_notify_email", email="(max 20)"))
+        return out
 
     @field_validator("feature_rules")
     @classmethod
@@ -342,12 +371,15 @@ async def update_registry(
         "processes_personal_data", "gdpr_legal_basis", "data_retention_days",
         "intended_purpose", "intended_users", "geographic_scope",
         "model_version", "technical_contact_email", "compliance_officer_email",
-        "monthly_budget_eur", "cost_alert_threshold_eur", "pii_mode", "model_id",
+        "monthly_budget_eur", "cost_alert_threshold_eur", "pii_mode", "model_id", "budget_enforcement",
     ]
-    array_fields = ["input_modalities", "output_modalities", "integration_points", "allowed_models"]
+    array_fields = ["input_modalities", "output_modalities", "integration_points", "allowed_models",
+                    "budget_notify_emails"]
 
     if (data.pii_mode is not None or data.allowed_models is not None or data.model_id is not None
-            or data.pii_profile is not None or data.feature_rules is not None):
+            or data.pii_profile is not None or data.feature_rules is not None
+            or data.budget_enforcement is not None):
+        # tryb budżetu `block` zatrzymuje ruch agenta — ta sama rola co ustawienia bramki
         _require_gateway_settings_role(user)
 
     # Agent docelowy reguły (E8.7): tylko aktywny agent tej samej organizacji (RLS — agent innej organizacji

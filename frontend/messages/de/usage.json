@@ -1,0 +1,144 @@
+{
+  "actions": {
+    "exportCsv": "CSV-Export",
+    "refresh": "Aktualisieren"
+  },
+  "alerts": {
+    "col": {
+      "agent": "Agent",
+      "date": "Datum",
+      "delivery": "Versand",
+      "level": "Schwelle",
+      "recipients": "Empfänger",
+      "spend": "Ausgaben / Budget"
+    },
+    "delivery": {
+      "failed": "Versandfehler",
+      "no_recipients": "keine Empfänger",
+      "not_configured": "nur im Panel (E-Mail nicht konfiguriert)",
+      "partial": "teilweise gesendet",
+      "pending": "ausstehend",
+      "sent": "gesendet"
+    },
+    "empty": "Keine Benachrichtigungen im gewählten Zeitraum.",
+    "level": {
+      "exceeded": "Überschreitung",
+      "threshold": "Warnung"
+    },
+    "recipients": "Empfänger: {count}",
+    "subtitle": "Eine Benachrichtigung pro Agent, Monat und Schwelle. Empfänger: Administratoren der Organisation, Eigentümer und technischer Kontakt des Agenten sowie zusätzliche Adressen.",
+    "title": "Budgetbenachrichtigungen"
+  },
+  "breakdown": {
+    "col": {
+      "blocked": "Blockiert",
+      "calls": "Aufrufe",
+      "cost": "Kosten",
+      "name": "Name",
+      "share": "Kostenanteil",
+      "tokensIn": "Eingabe-Tokens",
+      "tokensOut": "Ausgabe-Tokens"
+    },
+    "empty": "Keine Daten im gewählten Zeitraum.",
+    "tab": {
+      "agent": "Agent",
+      "client": "Client",
+      "feature": "Funktion",
+      "model": "Modell"
+    },
+    "title": "Kostenaufteilung",
+    "unlabeled": "(ohne Kennzeichnung)"
+  },
+  "budgets": {
+    "calls": "Aufrufe: {count}",
+    "col": {
+      "agent": "Agent",
+      "forecast": "Prognose",
+      "mode": "Modus",
+      "spend": "Ausgaben im Monat",
+      "state": "Status",
+      "used": "Budgetauslastung"
+    },
+    "edit": "Budget festlegen",
+    "empty": "Keine Agenten.",
+    "none": "kein Budget",
+    "of": "von {budget}",
+    "rejected": "abgelehnt: {count}",
+    "subtitle": "Monat {month} (UTC). Die Prognose setzt das bisherige Ausgabentempo des Monats fort.",
+    "thresholdMarker": "Warnschwelle: {value}",
+    "title": "Agentenbudgets"
+  },
+  "chart": {
+    "calls": "Aufrufe",
+    "cost": "Kosten",
+    "titleDaily": "Kosten und Aufrufe pro Tag (UTC)",
+    "titleHourly": "Kosten und Aufrufe pro Stunde (UTC)"
+  },
+  "edit": {
+    "alwaysNotified": "Immer benachrichtigt: Administratoren der Organisation, Eigentümer des Agenten ({owner}) und technischer Kontakt ({technical}). Adressen durch neue Zeile oder Komma trennen.",
+    "budget": "Monatsbudget (EUR)",
+    "budgetHelp": "0 oder leer = kein Budget. Kalendermonat, UTC.",
+    "cancel": "Abbrechen",
+    "emails": "Zusätzliche Empfänger",
+    "error": "Das Budget konnte nicht gespeichert werden.",
+    "invalidNumber": "Beträge als nichtnegative Zahlen angeben.",
+    "mode": "Kontrollmodus",
+    "save": "Speichern",
+    "saving": "Wird gespeichert…",
+    "threshold": "Warnschwelle (EUR)",
+    "thresholdHelp": "Bei Überschreitung erhalten die Empfänger eine Warnung. Muss niedriger als das Budget sein.",
+    "thresholdPlaceholder": "standardmäßig 80 % des Budgets",
+    "thresholdTooHigh": "Die Warnschwelle muss niedriger als das Budget sein.",
+    "title": "Budget des Agenten „{agent}“"
+  },
+  "filters": {
+    "agent": "Agent",
+    "all": "Alle",
+    "client": "Client (Anwendung)",
+    "feature": "Funktion"
+  },
+  "kpi": {
+    "avgCost": "Ø {value} / Aufruf",
+    "blocked": "Blockiert",
+    "budgetBlocked": "Durch Budget abgelehnt",
+    "calls": "Aufrufe",
+    "cost": "Kosten",
+    "errors": "Fehler: {count}",
+    "latency": "Ø Dauer {ms} ms",
+    "tokens": "Tokens",
+    "tokensSub": "{in} Eingabe / {out} Ausgabe"
+  },
+  "loadError": "Die Daten konnten nicht geladen werden.",
+  "loading": "Wird geladen…",
+  "mode": {
+    "alert": "Benachrichtigungen",
+    "block": "Sperre",
+    "off": "Keine Kontrolle"
+  },
+  "modeHelp": {
+    "alert": "E-Mail bei der Warnschwelle und bei Budgetüberschreitung; Aufrufe laufen weiter.",
+    "block": "Wie Benachrichtigungen; nach Überschreitung des Budgets lehnt das Gateway die Aufrufe des Agenten (HTTP 429 budget_exceeded) bis Monatsende ab.",
+    "off": "Keine Benachrichtigungen und keine Sperre — das Budget dient nur zur Information."
+  },
+  "period": {
+    "custom": "Eigener Zeitraum",
+    "from": "Von",
+    "label": "Zeitraum",
+    "last30": "Letzte 30 Tage",
+    "last7": "Letzte 7 Tage",
+    "last90": "Letzte 90 Tage",
+    "lastMonth": "Vormonat",
+    "thisMonth": "Aktueller Monat",
+    "to": "Bis"
+  },
+  "state": {
+    "at_risk": "Gefährdet (Prognose)",
+    "blocked": "Gesperrt",
+    "exceeded": "Überschritten",
+    "no_budget": "Kein Budget",
+    "ok": "Im Rahmen",
+    "threshold": "Warnschwelle"
+  },
+  "subtitle": "Kosten, Aufrufe und Tokens der KI-Agenten — aus dem gehosteten Gateway und lokalen Gateways — sowie monatliche Agentenbudgets.",
+  "title": "Nutzung und Budgets"
+}

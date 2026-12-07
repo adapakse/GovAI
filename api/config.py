@@ -42,6 +42,19 @@ class Settings(BaseSettings):
     # na serwer — przy wielu replikach zmniejszyć).
     db_pool_max: int = 20
 
+    # Powiadomienia e-mail (budżety agentów). Bez SMTP_HOST powiadomienia są tylko zapisywane w panelu
+    # (budget_alerts.delivery = not_configured). Hasło: sekret Key Vault (smtp-password), nigdy w repo.
+    smtp_host: str = ""
+    smtp_port: int = 587
+    smtp_username: str = ""
+    smtp_password: str = ""
+    smtp_from: str = ""                 # np. "GovAI <powiadomienia@govai.pl>"
+    smtp_security: str = "starttls"     # starttls | ssl | none
+    # Pętla powiadomień o budżecie (s); 0 = wyłączona (np. repliki pomocnicze).
+    budget_alert_interval_seconds: int = 300
+    # Adres panelu w treści powiadomień, gdy brak TENANT_BASE_DOMAINS (instancja dedykowana), np. https://govai.firma.pl
+    panel_base_url: str = ""
+
     @property
     def tenant_base_domains(self) -> list[str]:
         return [d.strip().lower() for d in self.tenant_base_domains_raw.split(",") if d.strip()]

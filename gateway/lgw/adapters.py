@@ -5,6 +5,7 @@ Adaptery runtime dla Local Gateway: konfiguracja z pakietu (BundleConfigSource) 
 """
 from __future__ import annotations
 
+import json
 import logging
 import os
 import time
@@ -71,6 +72,10 @@ class BundleConfigSource:
         self._allowed_hosts: Optional[set[str]] = None
         self._allowed_mtime: Optional[float] = None
         self._last_stale_warning = 0.0
+        # Budżety (030): agenci zablokowani budżetem — lista z heartbeatu platformy (platforma liczy wydatek ze
+        # wszystkich bramek organizacji). Zapisywana obok pakietu, żeby przetrwała restart; nowy miesiąc ją zeruje.
+        self._budget_path = cfg.bundle_path.parent / "budget_state.json"
+        self._budget_blocked, self._budget_month = self._load_budget_state()
 
     async def start(self) -> None:
         self._allowed_hosts = self._load_allowed_hosts()
@@ -105,6 +110,41 @@ class BundleConfigSource:
                          "sprawdź łączność z platformą", age, limit)
         else:
             logger.warning("Pakiet konfiguracji ma %.1f dnia (limit %d) — brak nowego pakietu z platformy", age, limit)
+
+    @staticmethod
+    def _month() -> str:
+        import datetime as _dt
+        return _dt.datetime.now(_dt.timezone.utc).strftime("%Y-%m")
+
+    def _load_budget_state(self) -> tuple[set[str], str]:
+        try:
+            data = json.loads(self._budget_path.read_text(encoding="utf-8"))
+            return set(data.get("blocked") or []), str(data.get("month") or "")
+        except Exception:
+            return set(), ""
+
+    def update_budget_state(self, blocked: Optional[list]) -> None:
+        """Wywoływane po każdym heartbeacie (Connector.on_heartbeat)."""
+        if blocked is None:
+            return   # starsza platforma — bez zmian
+        new = {str(x) for x in blocked}
+        month = self._month()
+        if new == self._budget_blocked and month == self._budget_month:
+            return
+        if new - self._budget_blocked:
+            logger.warning("Budżet: agenci zablokowani do końca miesiąca: %s", ", ".join(sorted(new - self._budget_blocked)))
+        self._budget_blocked, self._budget_month = new, month
+        try:
+            self._budget_path.write_text(json.dumps({"blocked": sorted(new), "month": month}), encoding="utf-8")
+        except Exception:
+            logger.exception("Budżet: nie udało się zapisać stanu %s", self._budget_path)
+
+    async def budget_exhausted(self, tenant_id: str, agent: AgentRecord) -> bool:
+        if agent.budget_enforcement != "block":
+            return False
+        if self._budget_month != self._month():
+            return False   # nowy miesiąc — blokady z poprzedniego nie obowiązują do pierwszego heartbeatu
+        return agent.id in self._budget_blocked
 
     async def unavailable(self) -> Optional[str]:
         b = self.store.current()
@@ -180,6 +220,7 @@ class BundleConfigSource:
                     annex_iii_cat=a.get("annex_iii_cat"), tenant_id=b.tenant_id,
                     allowed_models=list(a.get("allowed_models") or []), pii_mode=a.get("pii_mode") or "mask",
                     pii_profile=a.get("pii_profile"), feature_rules=list(a.get("feature_rules") or []),
+                    budget_enforcement=a.get("budget_enforcement") or "alert",
                 )
         return None
 

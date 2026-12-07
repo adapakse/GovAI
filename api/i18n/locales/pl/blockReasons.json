@@ -1,5 +1,6 @@
 {
   "agent_inactive": "Agent ma status '{status}' — wywołanie odrzucone przed przetworzeniem",
+  "budget_exceeded": "Przekroczony miesięczny budżet agenta ({budget} EUR) — tryb blokady",
   "llm_error": "Błąd modelu językowego ({provider}): {error}",
   "model_not_allowed": "Model '{model}' spoza listy dozwolonych modeli agenta",
   "no_eligible_provider": "Brak providera zdolnego obsłużyć model '{model}' agenta przy wymaganym poziomie wrażliwości danych '{sensitivity}'. Albo żaden aktywny provider nie obsługuje tego poziomu wrażliwości, albo żaden z kwalifikujących się providerów nie ma tego modelu na liście (gateway celowo nie podmienia po cichu na inny model). Skontaktuj się z administratorem — aktywuj providera obsługującego ten model i poziom wrażliwości, albo obniż wrażliwość danych w zapytaniu.",

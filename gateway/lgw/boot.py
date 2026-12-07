@@ -69,7 +69,8 @@ def build() -> tuple[BundleConfigSource, OutboxEventSink, Connector, Identity]:
             return {"recorded": action}
         return {"ignored": name}
 
-    connector = Connector(cfg, identity, store, outbox, on_bundle=on_bundle, on_command=on_command, journal=journal)
+    connector = Connector(cfg, identity, store, outbox, on_bundle=on_bundle, on_command=on_command, journal=journal,
+                          on_heartbeat=lambda res: config.update_budget_state(res.get("budget_blocked")))
     content_page.configure(journal, store, identity, events)
     return config, events, connector, identity
 
