@@ -125,6 +125,24 @@ def test_api_key_attribution_and_feature_rules_in_bundle(api, org_a, org_b):
         agent = next(a for a in _bundle(api, org_a)["payload"]["agents"] if a["id"] == org_a.agent_id)
         # API normalizuje reguły: brak `source` = `system`
         assert agent["feature_rules"] == [{"source": "system", **rules[0]}, rules[1]]
+        # agent docelowy (E8.7): agent innej organizacji niewidoczny (RLS) → 422; własny, aktywny, inny niż źródłowy → OK
+        routed = {"match": "prefix", "pattern": "Wydatek", "feature": "expense", "agent_id": org_b.agent_id}
+        assert api.patch(f"/agents/{org_a.agent_id}/registry", headers=auth(org_a.admin_token),
+                         json={"feature_rules": [routed]}).status_code == 422
+        assert api.patch(f"/agents/{org_a.agent_id}/registry", headers=auth(org_a.admin_token),
+                         json={"feature_rules": [{**routed, "agent_id": org_a.agent_id}]}).status_code == 422   # ten sam agent
+        created = api.post("/agents", headers=auth(org_a.admin_token),
+                           json={"name": f"{org_a.marker} cel reguły", "description": "Agent docelowy reguły funkcji",
+                                 "owner_name": "x", "owner_email": "x@isolation.test"})
+        if created.status_code < 500:   # 5xx = klasyfikacja LLM niedostępna — pomijamy tylko tę część
+            assert created.status_code == 201, created.text
+            second = created.json()
+            getattr(org_a, "extra_ids", []).append(second["id"])
+            r = api.patch(f"/agents/{org_a.agent_id}/registry", headers=auth(org_a.admin_token),
+                          json={"feature_rules": [{**routed, "agent_id": second["id"]}]})
+            assert r.status_code == 200, r.text
+            agent = next(a for a in _bundle(api, org_a)["payload"]["agents"] if a["id"] == org_a.agent_id)
+            assert agent["feature_rules"][0]["agent_id"] == second["id"]
         assert api.patch(f"/agents/{org_a.agent_id}/registry", headers=auth(org_a.admin_token), json={"feature_rules": []}).status_code == 200
         agent = next(a for a in _bundle(api, org_a)["payload"]["agents"] if a["id"] == org_a.agent_id)
         assert agent["feature_rules"] == []
