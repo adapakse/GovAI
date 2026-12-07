@@ -2,7 +2,7 @@
 Dialekt OpenAI Responses API (POST /v1/responses, Authorization: Bearer). Odwzorowanie: docs/gateway-api.md §3c.
 Bramka jest bezstanowa i nie przechowuje treści w platformie, więc stan po stronie serwera nie istnieje:
 `previous_response_id` → 400 (aplikacja przesyła pełną historię w `input`); narzędzia wbudowane OpenAI
-(web_search, file_search, code_interpreter, computer_use…) → 400; `stream` → do E8.3.
+(web_search, file_search, code_interpreter, computer_use…) → 400. `stream: true` → zdarzenia SSE Responses (E8.3).
 """
 from __future__ import annotations
 
@@ -10,6 +10,7 @@ from typing import Any, Optional
 
 from dialects.base import (Dialect, DialectError, first_choice, json_arguments, new_id, now_ts, openai_usage,
                            parse_arguments, text_of)
+from streaming import StreamRenderer, sse
 
 _INCOMPLETE = {"length": "max_output_tokens", "content_filter": "content_filter"}
 
@@ -59,12 +60,12 @@ class ResponsesDialect(Dialect):
     def to_internal(self, body: dict[str, Any]) -> dict[str, Any]:
         if not isinstance(body, dict):
             raise DialectError("body must be an object")
-        if body.get("stream"):
-            raise DialectError("stream is not supported yet", param="stream", code="stream_not_supported")
         if body.get("previous_response_id"):
             raise DialectError("previous_response_id is not supported: the gateway keeps no server-side state — send the full history in input",
                                param="previous_response_id")
         out: dict[str, Any] = {"model": body.get("model")}
+        if body.get("stream"):
+            out["stream"] = True
         messages: list[dict[str, Any]] = []
         instructions = body.get("instructions")
         if instructions:
@@ -141,6 +142,9 @@ class ResponsesDialect(Dialect):
             "store": False,
         }
 
+    def stream_renderer(self, state: Any, request: dict[str, Any]) -> Any:
+        return ResponsesStreamRenderer(self, state, request)
+
     def oversight_pending(self, completion: dict[str, Any], request: dict[str, Any]) -> dict[str, Any]:
         base = self.from_completion(completion, request)
         base["output"], base["status"] = [], "incomplete"
@@ -148,3 +152,87 @@ class ResponsesDialect(Dialect):
         base.update({k: completion[k] for k in ("oversight_id", "message", "call_id", "task_id") if k in completion})
         base["oversight_status"] = completion.get("status")
         return base
+
+
+class ResponsesStreamRenderer(StreamRenderer):
+    """Zdarzenia Responses API: response.created/in_progress → output_item.added → content_part.added →
+    output_text.delta… → output_text.done → content_part.done → output_item.done → response.completed.
+    Wywołania funkcji: output_item.added (function_call) → function_call_arguments.delta → …done → output_item.done."""
+
+    def __init__(self, dialect: ResponsesDialect, state: Any, request: dict[str, Any]):
+        super().__init__(state, request)
+        self._dialect = dialect
+        self._seq = 0
+        self._items: list[dict[str, Any]] = []        # kolejność output[]
+        self._msg: Optional[dict[str, Any]] = None    # element message (jeden)
+        self._fc: dict[int, dict[str, Any]] = {}      # indeks narzędzia → element function_call
+
+    def _ev(self, kind: str, **fields: Any) -> str:
+        frame = sse({"type": kind, "sequence_number": self._seq, **fields}, kind)
+        self._seq += 1
+        return frame
+
+    def _response(self, status: str) -> dict[str, Any]:
+        base = self._dialect.from_completion(self.state.completion(), self.request)
+        base["id"] = "resp_" + self.state.response_id[-24:].replace("-", "")
+        base["status"] = status
+        if status != "completed":
+            base["output"], base["incomplete_details"] = [], None
+        return base
+
+    def start(self) -> list[str]:
+        return [self._ev("response.created", response=self._response("in_progress")),
+                self._ev("response.in_progress", response=self._response("in_progress"))]
+
+    def text(self, delta: str) -> list[str]:
+        frames: list[str] = []
+        if self._msg is None:
+            self._msg = {"id": "msg_" + self.state.response_id[-20:].replace("-", ""), "type": "message",
+                         "status": "in_progress", "role": "assistant", "content": []}
+            self._items.append(self._msg)
+            idx = len(self._items) - 1
+            frames.append(self._ev("response.output_item.added", output_index=idx, item=self._msg))
+            frames.append(self._ev("response.content_part.added", item_id=self._msg["id"], output_index=idx, content_index=0,
+                                   part={"type": "output_text", "text": "", "annotations": []}))
+        idx = self._items.index(self._msg)
+        frames.append(self._ev("response.output_text.delta", item_id=self._msg["id"], output_index=idx, content_index=0, delta=delta))
+        return frames
+
+    def tool_call(self, index: int, call_id: Optional[str], name: Optional[str], arguments: str, first: bool) -> list[str]:
+        frames: list[str] = []
+        if index not in self._fc:
+            item = {"id": f"fc_{self.state.response_id[-16:]}_{index}", "type": "function_call", "status": "in_progress",
+                    "call_id": call_id or f"call_{index}", "name": name, "arguments": ""}
+            self._fc[index] = item
+            self._items.append(item)
+            frames.append(self._ev("response.output_item.added", output_index=len(self._items) - 1, item=item))
+        item = self._fc[index]
+        if arguments:
+            frames.append(self._ev("response.function_call_arguments.delta", item_id=item["id"],
+                                   output_index=self._items.index(item), delta=arguments))
+        return frames
+
+    def end(self, finish_reason: str, usage: Optional[dict[str, int]]) -> list[str]:
+        frames: list[str] = []
+        if self._msg is not None:
+            idx = self._items.index(self._msg)
+            part = {"type": "output_text", "text": self.state.text, "annotations": []}
+            frames.append(self._ev("response.output_text.done", item_id=self._msg["id"], output_index=idx, content_index=0,
+                                   text=self.state.text))
+            frames.append(self._ev("response.content_part.done", item_id=self._msg["id"], output_index=idx, content_index=0, part=part))
+            done = {**self._msg, "status": "completed", "content": [part]}
+            frames.append(self._ev("response.output_item.done", output_index=idx, item=done))
+        for index, item in sorted(self._fc.items()):
+            args = self.state.tool_calls.get(index, {}).get("arguments", "")
+            idx = self._items.index(item)
+            frames.append(self._ev("response.function_call_arguments.done", item_id=item["id"], output_index=idx, arguments=args))
+            frames.append(self._ev("response.output_item.done", output_index=idx, item={**item, "status": "completed", "arguments": args}))
+        response = self._response("completed")
+        if finish_reason in _INCOMPLETE:
+            response["status"], response["incomplete_details"] = "incomplete", {"reason": _INCOMPLETE[finish_reason]}
+        frames.append(self._ev("response.completed" if response["status"] == "completed" else "response.incomplete", response=response))
+        return frames
+
+    def error(self, body: dict[str, Any]) -> list[str]:
+        err = body.get("error") or {}
+        return [self._ev("error", code=err.get("code"), message=err.get("message"), param=err.get("param"))]

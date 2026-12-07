@@ -148,8 +148,7 @@ def _is_number(v: Any) -> bool:
 
 def extract_llm_params(body: dict[str, Any]) -> dict[str, Any]:
     """Waliduje i zwraca parametry do przekazania modelowi. Rzuca GatewayError 400."""
-    if body.get("stream"):
-        raise GatewayError(400, t("errors.streamNotSupported"), code="stream_not_supported", param="stream")
+    # `stream` obsługuje handler (E8.3: SSE); `stream_options` klienta ignorowane — bramka zawsze prosi o usage.
     n = body.get("n")
     if n is not None and n != 1:
         raise GatewayError(400, t("errors.unsupportedN"), code="unsupported_value", param="n")

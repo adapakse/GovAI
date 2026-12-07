@@ -52,8 +52,7 @@ def test_anthropic_request_system_blocks_images_tools():
 
 
 def test_anthropic_unsupported_and_errors():
-    with pytest.raises(DialectError, match="stream"):
-        A.to_internal({"model": "m", "messages": [], "stream": True})
+    assert A.to_internal({"model": "m", "messages": [], "stream": True})["stream"] is True
     with pytest.raises(DialectError, match="document"):
         A.to_internal({"model": "m", "messages": [{"role": "user", "content": [{"type": "document", "source": {}}]}]})
     with pytest.raises(DialectError, match="built-in"):
@@ -109,8 +108,7 @@ def test_responses_unsupported():
         R.to_internal({"model": "m", "input": "x", "previous_response_id": "resp_1"})
     with pytest.raises(DialectError, match="built-in"):
         R.to_internal({"model": "m", "input": "x", "tools": [{"type": "web_search_preview"}]})
-    with pytest.raises(DialectError, match="stream"):
-        R.to_internal({"model": "m", "input": "x", "stream": True})
+    assert R.to_internal({"model": "m", "input": "x", "stream": True})["stream"] is True
     assert R.error_body(400, "x", "unsupported_value", "previous_response_id", None)["error"]["type"] == "invalid_request_error"
 
 
@@ -182,3 +180,107 @@ def test_gemini_response_and_oversight():
     assert length["candidates"][0]["finishReason"] == "MAX_TOKENS"
     ov = G.oversight_pending({**COMPLETION, "status": "awaiting_oversight", "oversight_id": "ov-1"}, {})
     assert ov["candidates"][0]["content"]["parts"] == [] and ov["oversight_id"] == "ov-1"
+
+
+# ── E8.3 — renderery strumienia i przywracanie pseudonimów (czyste funkcje) ────
+
+import json as _json
+from streaming import PseudonymRestorer, StreamState, sse
+
+
+def _events(frames):
+    out = []
+    for raw in "".join(frames).split("\n\n"):
+        if not raw.strip():
+            continue
+        ev, data = None, None
+        for line in raw.split("\n"):
+            if line.startswith("event: "):
+                ev = line[7:]
+            elif line.startswith("data: "):
+                data = line[6:]
+        out.append((ev, data if data == "[DONE]" else _json.loads(data)))
+    return out
+
+
+def _run(renderer, state):
+    frames = list(renderer.start())
+    for piece in ("Cześć", ", świecie"):
+        state.add_text(piece)
+        frames += renderer.text(piece)
+    first = state.add_tool_call(0, "call_1", "notify", "{\"n\"")
+    frames += renderer.tool_call(0, "call_1", "notify", "{\"n\"", first)
+    state.add_tool_call(0, None, None, ": 1}")
+    frames += renderer.tool_call(0, None, None, ": 1}", False)
+    state.usage = {"prompt_tokens": 10, "completion_tokens": 5}
+    frames += renderer.end("tool_calls", state.usage)
+    return _events(frames)
+
+
+def test_stream_state_completion_and_openai_renderer():
+    state = StreamState("chatcmpl-x", 1700000000, "gpt-4o")
+    ev = _run(DIALECTS["anthropic"].__class__.__mro__[1]().stream_renderer(state, {}), state)   # Dialect() = OpenAI
+    data = [d for _, d in ev]
+    assert data[0]["object"] == "chat.completion.chunk" and data[0]["choices"][0]["delta"] == {"role": "assistant", "content": "Cześć"}
+    assert data[2]["choices"][0]["delta"]["tool_calls"][0] == {"index": 0, "id": "call_1", "type": "function",
+                                                               "function": {"arguments": "{\"n\"", "name": "notify"}}
+    assert data[3]["choices"][0]["delta"]["tool_calls"][0]["function"] == {"arguments": ": 1}"}
+    assert data[4]["choices"][0]["finish_reason"] == "tool_calls" and data[5]["usage"]["total_tokens"] == 15 and data[6] == "[DONE]"
+    comp = state.completion()
+    assert comp["choices"][0]["message"]["content"] == "Cześć, świecie"
+    assert comp["choices"][0]["message"]["tool_calls"][0]["function"] == {"name": "notify", "arguments": "{\"n\": 1}"}
+    assert state.texts() == ["Cześć, świecie", "{\"n\": 1}"]
+
+
+def test_anthropic_stream_renderer_events():
+    state = StreamState("chatcmpl-x", 1, "m")
+    ev = _run(DIALECTS["anthropic"].stream_renderer(state, {}), state)
+    kinds = [e for e, _ in ev]
+    assert kinds == ["message_start", "content_block_start", "content_block_delta", "content_block_delta", "content_block_stop",
+                     "content_block_start", "content_block_delta", "content_block_delta", "content_block_stop", "message_delta", "message_stop"]
+    assert ev[0][1]["message"]["type"] == "message" and ev[2][1]["delta"] == {"type": "text_delta", "text": "Cześć"}
+    assert ev[5][1]["content_block"] == {"type": "tool_use", "id": "call_1", "name": "notify", "input": {}} and ev[5][1]["index"] == 1
+    assert ev[6][1]["delta"] == {"type": "input_json_delta", "partial_json": "{\"n\""}
+    assert ev[9][1]["delta"]["stop_reason"] == "tool_use" and ev[9][1]["usage"] == {"input_tokens": 10, "output_tokens": 5}
+    err = _events(DIALECTS["anthropic"].stream_renderer(state, {}).error({"type": "error", "error": {"type": "api_error", "message": "x"}}))
+    assert err == [("error", {"type": "error", "error": {"type": "api_error", "message": "x"}})]
+
+
+def test_responses_stream_renderer_events():
+    state = StreamState("chatcmpl-x", 1, "m")
+    ev = _run(DIALECTS["responses"].stream_renderer(state, {"metadata": {"k": "v"}}), state)
+    kinds = [e for e, _ in ev]
+    assert kinds[:5] == ["response.created", "response.in_progress", "response.output_item.added", "response.content_part.added",
+                         "response.output_text.delta"]
+    assert "response.function_call_arguments.delta" in kinds and kinds[-1] == "response.completed"
+    assert [d["sequence_number"] for _, d in ev] == list(range(len(ev)))
+    done = ev[-1][1]["response"]
+    assert done["status"] == "completed" and done["output"][0]["content"][0]["text"] == "Cześć, świecie"
+    assert done["output"][1] == {k: v for k, v in done["output"][1].items()} and done["output"][1]["type"] == "function_call"
+    assert done["output"][1]["arguments"] == "{\"n\": 1}" and done["usage"]["total_tokens"] == 15 and done["metadata"] == {"k": "v"}
+
+
+def test_gemini_stream_renderer_events():
+    state = StreamState("chatcmpl-x", 1, "m")
+    ev = _run(DIALECTS["gemini"].stream_renderer(state, {}), state)
+    data = [d for _, d in ev]
+    assert data[0]["candidates"][0]["content"]["parts"] == [{"text": "Cześć"}] and "finishReason" not in data[0]["candidates"][0]
+    last = data[-1]
+    assert last["candidates"][0]["finishReason"] == "STOP"
+    assert last["candidates"][0]["content"]["parts"] == [{"functionCall": {"name": "notify", "args": {"n": 1}}}]
+    assert last["usageMetadata"]["totalTokenCount"] == 15
+
+
+def test_pseudonym_restorer_holds_back_split_tokens():
+    class P:
+        def restore(self, text):
+            return text.replace("[PERSON_1]", "Jan Kowalski")
+    r = PseudonymRestorer(P())
+    out = r.feed("Klient [PER")
+    assert out == "Klient "
+    out += r.feed("SON_1] dzwonił")
+    assert out == "Klient Jan Kowalski dzwonił"
+    assert r.feed(" [x") == " " and r.flush() == "[x"
+    r2 = PseudonymRestorer(P())
+    assert r2.feed("[" + "a" * 60) == "[" + "a" * 60   # za długie na znacznik — wypuszczone
+    assert sse("[DONE]") == "data: [DONE]\n\n" and sse({"a": 1}, "x") == "event: x\ndata: {\"a\":1}\n\n"

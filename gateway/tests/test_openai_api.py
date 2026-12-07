@@ -10,7 +10,9 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
 import asyncio
 
+import json
 import litellm
+from types import SimpleNamespace
 import pytest
 from fastapi.testclient import TestClient
 
@@ -61,8 +63,60 @@ class Env:
         self.rules = []
         self.llm_response = None
         self.llm_error = None
+        self.llm_stream = None           # lista fragmentów strumienia (E8.3) — domyślnie z llm_response
+        self.llm_stream_error = None     # wyjątek rzucany w trakcie strumienia (po pierwszym fragmencie)
         self.unavailable_reason = None   # ConfigSource.unavailable(): Local Gateway bez pakietu / po max_stale
         self.key_attribution = {}        # etykiety klucza API (E8.2)
+
+
+def _chunk(content=None, tool_calls=None, finish_reason=None, usage=None):
+    # Fragment strumienia LiteLLM (dostęp przez atrybuty, jak w proxy)
+    delta = SimpleNamespace(content=content, tool_calls=None)
+    if tool_calls:
+        delta.tool_calls = [SimpleNamespace(index=tc.get("index", 0), id=tc.get("id"),
+                                            function=SimpleNamespace(name=tc.get("name"), arguments=tc.get("arguments")))
+                            for tc in tool_calls]
+    return SimpleNamespace(choices=[SimpleNamespace(index=0, delta=delta, finish_reason=finish_reason)] if finish_reason or content or tool_calls else [],
+                           usage=SimpleNamespace(prompt_tokens=usage[0], completion_tokens=usage[1]) if usage else None)
+
+
+def _chunks_from(response):
+    # Odpowiedź jednorazowa → strumień: tekst w 2 fragmentach, narzędzia (id/nazwa, potem argumenty), finish, usage
+    message = response.choices[0].message
+    chunks = []
+    text = message.content or ""
+    if text:
+        half = max(1, len(text) // 2)
+        chunks += [_chunk(content=text[:half]), _chunk(content=text[half:])]
+    for i, tc in enumerate(message.tool_calls or []):
+        chunks.append(_chunk(tool_calls=[{"index": i, "id": tc.id, "name": tc.function.name, "arguments": ""}]))
+        chunks.append(_chunk(tool_calls=[{"index": i, "arguments": tc.function.arguments}]))
+    chunks.append(_chunk(finish_reason=response.choices[0].finish_reason))
+    chunks.append(_chunk(usage=(response.usage.prompt_tokens, response.usage.completion_tokens)))
+    return chunks
+
+
+async def _stream(chunks, error=None):
+    for i, c in enumerate(chunks):
+        if error is not None and i == 1:
+            raise error
+        yield c
+
+
+def _sse(text):
+    # ramki SSE → lista (event, data) ; data "[DONE]" zostaje łańcuchem
+    out = []
+    for raw in text.split("\n\n"):
+        if not raw.strip():
+            continue
+        ev, data = None, None
+        for line in raw.split("\n"):
+            if line.startswith("event: "):
+                ev = line[7:]
+            elif line.startswith("data: "):
+                data = line[6:]
+        out.append((ev, data if data == "[DONE]" else json.loads(data)))
+    return out
 
 
 def _response(content="ok", tool_calls=None):
@@ -121,6 +175,8 @@ def env(monkeypatch, scanner):
         e.llm_calls.append(kwargs)
         if e.llm_error:
             raise e.llm_error
+        if kwargs.get("stream"):
+            return _stream(e.llm_stream or _chunks_from(e.llm_response or _response()), e.llm_stream_error)
         return e.llm_response or _response()
 
     monkeypatch.setattr(runtime, "config", FakeConfig())
@@ -229,7 +285,6 @@ def test_user_with_pii_is_pseudonymized(env, client):
 
 @pytest.mark.parametrize("body,param", [
     ({"n": 2}, "n"),
-    ({"stream": True}, "stream"),
     ({"response_format": {"type": "xml"}}, "response_format"),
     ({"response_format": {"type": "json_schema"}}, "response_format"),
     ({"tools": "x"}, "tools"),
@@ -777,8 +832,6 @@ def test_anthropic_dialect_errors_in_anthropic_shape(env, client):
     r = client.post("/v1/messages", json=bad, headers=ANTHROPIC_HEADERS)
     assert r.status_code == 400 and r.json()["type"] == "error"
     assert r.json()["error"]["type"] == "invalid_request_error" and r.json()["error"]["param"] == "messages"
-    r = client.post("/v1/messages", json={**ANTHROPIC_BODY, "stream": True}, headers=ANTHROPIC_HEADERS)
-    assert r.status_code == 400 and r.json()["error"]["code"] == "stream_not_supported"
     # Dialekt OpenAI nie zmienia kształtu po żądaniu Anthropic w tym samym procesie (contextvar per żądanie)
     r = _post(client, {"messages": MSG}, auth=False)
     assert r.status_code == 401 and "type" not in r.json() and r.json()["error"]["code"]
@@ -839,8 +892,103 @@ def test_gemini_dialect_roundtrip_model_from_path(env, client):
 def test_gemini_dialect_errors_and_stream(env, client):
     r = client.post("/v1beta/models/gpt-4o:generateContent", json=GEMINI_BODY, headers={"x-goog-api-key": "gai_zly"})
     assert r.status_code == 401 and r.json()["error"]["status"] == "UNAUTHENTICATED" and r.json()["error"]["code"] == 401
-    r = client.post("/v1beta/models/gpt-4o:streamGenerateContent?alt=sse", json=GEMINI_BODY, headers={"x-goog-api-key": GOOD_KEY})
-    assert r.status_code == 400 and r.json()["error"]["details"][0]["reason"] == "stream_not_supported"
+    r = client.post("/v1beta/models/gpt-4o:streamGenerateContent", json=GEMINI_BODY, headers={"x-goog-api-key": GOOD_KEY})
+    assert r.status_code == 400 and r.json()["error"]["details"][0]["reason"] == "unsupported_value"   # bez alt=sse
     r = client.post("/v1/models/nieznany:generateContent", json=GEMINI_BODY, headers={"x-goog-api-key": GOOD_KEY})
     assert r.status_code == 400 and r.json()["error"]["details"][0]["reason"] == "model_not_found"
     assert r.json()["error"]["status"] == "INVALID_ARGUMENT"
+
+
+# ── E8.3. Strumieniowanie (SSE) — rdzeń i dialekty ────────────────────────────
+
+def test_stream_openai_text_usage_and_audit(env, client):
+    env.llm_response = _response("Cześć, świecie")
+    r = _post(client, {"messages": MSG, "stream": True})
+    assert r.status_code == 200, r.text
+    assert r.headers["content-type"].startswith("text/event-stream") and r.headers["X-GovAI-Call-ID"]
+    assert env.llm_calls[0]["stream"] is True and env.llm_calls[0]["stream_options"] == {"include_usage": True}
+    ev = _sse(r.text)
+    data = [d for _, d in ev]
+    assert data[0]["object"] == "chat.completion.chunk" and data[0]["choices"][0]["delta"]["role"] == "assistant"
+    text = "".join(d["choices"][0]["delta"].get("content", "") for d in data if d != "[DONE]" and d["choices"])
+    assert text == "Cześć, świecie"
+    assert [d["choices"][0]["finish_reason"] for d in data if d != "[DONE]" and d["choices"]][-1] == "stop"
+    assert [d for d in data if d != "[DONE]" and not d["choices"]][0]["usage"]["total_tokens"] == 15 and data[-1] == "[DONE]"
+    audit = env.audits[-1]
+    assert audit.event_type == "call_completed" and audit.metadata["stream"] is True
+    assert audit.tokens_in == 10 and audit.tokens_out == 5 and audit.output_hash
+
+
+def test_stream_tool_calls_and_output_pii(env, client):
+    env.llm_response = _response(content=None, tool_calls=[{
+        "id": "call_1", "type": "function", "function": {"name": "notify", "arguments": "{\"email\": \"jan.kowalski@firma.pl\"}"}}])
+    r = _post(client, {"messages": MSG, "stream": True})
+    assert r.status_code == 200, r.text
+    tcs = [d["choices"][0]["delta"]["tool_calls"][0] for _, d in _sse(r.text) if d != "[DONE]" and d["choices"] and d["choices"][0]["delta"].get("tool_calls")]
+    assert tcs[0]["id"] == "call_1" and tcs[0]["function"]["name"] == "notify" and tcs[0]["function"]["arguments"] == ""
+    assert "".join(t["function"]["arguments"] for t in tcs) == "{\"email\": \"jan.kowalski@firma.pl\"}"
+    assert "EMAIL_ADDRESS" in env.audits[-1].metadata["output_pii"]
+
+
+def test_stream_policy_and_oversight_decided_before_start(env, client):
+    env.agent.pii_mode = "audit"
+    env.rules = [{"rule_type": "deny", "policy_code": "P-1", "condition_json": {"keywords": ["usuń konto"]}, "action_json": {}}]
+    r = _post(client, {"messages": [{"role": "user", "content": "Proszę usuń konto klienta"}], "stream": True})
+    assert r.status_code == 403 and r.json()["error"]["code"] == "call_blocked" and not env.llm_calls
+    env.rules = []
+    env.agent.risk_level, env.agent.requires_oversight = "high", True
+    r = _post(client, {"messages": MSG, "stream": True})
+    assert r.status_code == 202 and r.json()["status"] == "awaiting_oversight" and not env.llm_calls
+
+
+def test_stream_error_mid_stream_is_an_event(env, client):
+    env.llm_stream_error = litellm.exceptions.Timeout(message="t", model="gpt-4o", llm_provider="openai")
+    r = _post(client, {"messages": MSG, "stream": True})
+    assert r.status_code == 200
+    ev = _sse(r.text)
+    assert ev[-1][1]["error"]["code"] == "timeout" and ev[-1][1]["error"]["call_id"] == r.headers["X-GovAI-Call-ID"]
+    assert "[DONE]" not in [d for _, d in ev]
+    assert env.audits[-1].event_type == "llm_error" and env.audits[-1].metadata["http_status"] == 504
+
+
+def test_stream_anthropic_dialect(env, client):
+    env.llm_response = _response("Cześć, świecie")
+    r = client.post("/v1/messages", json={**ANTHROPIC_BODY, "stream": True}, headers=ANTHROPIC_HEADERS)
+    assert r.status_code == 200 and r.headers["content-type"].startswith("text/event-stream")
+    ev = _sse(r.text)
+    kinds = [e for e, _ in ev]
+    assert kinds[0] == "message_start" and kinds[-2:] == ["message_delta", "message_stop"]
+    assert "".join(d["delta"]["text"] for e, d in ev if e == "content_block_delta") == "Cześć, świecie"
+    assert [d for e, d in ev if e == "message_delta"][0]["delta"]["stop_reason"] == "end_turn"
+    assert env.audits[-1].metadata["api_dialect"] == "anthropic-messages" and env.audits[-1].metadata["stream"] is True
+
+
+def test_stream_responses_dialect(env, client):
+    env.llm_response = _response("Cześć, świecie")
+    r = client.post("/v1/responses", json={"model": "gpt-4o", "input": "x", "stream": True}, headers={"Authorization": f"Bearer {GOOD_KEY}"})
+    assert r.status_code == 200
+    ev = _sse(r.text)
+    assert ev[0][0] == "response.created" and ev[-1][0] == "response.completed"
+    assert "".join(d["delta"] for e, d in ev if e == "response.output_text.delta") == "Cześć, świecie"
+    assert ev[-1][1]["response"]["output"][0]["content"][0]["text"] == "Cześć, świecie"
+    assert ev[-1][1]["response"]["usage"]["total_tokens"] == 15
+
+
+def test_stream_gemini_dialect(env, client):
+    env.agent.allowed_models = ["gpt-4o"]
+    env.llm_response = _response("Cześć, świecie")
+    r = client.post("/v1beta/models/gemini-2.5-flash:streamGenerateContent?alt=sse", json=GEMINI_BODY, headers={"x-goog-api-key": GOOD_KEY})
+    assert r.status_code == 200, r.text
+    data = [d for _, d in _sse(r.text)]
+    assert "".join(p.get("text", "") for d in data for p in d["candidates"][0]["content"]["parts"]) == "Cześć, świecie"
+    assert data[-1]["candidates"][0]["finishReason"] == "STOP" and data[-1]["usageMetadata"]["totalTokenCount"] == 15
+    assert env.audits[-1].metadata["api_dialect"] == "gemini" and env.audits[-1].metadata["stream"] is True
+
+
+def test_stream_demo_mode(env, client, monkeypatch):
+    monkeypatch.setattr(settings, "demo_mode", True)
+    r = _post(client, {"messages": MSG, "stream": True})
+    assert r.status_code == 200 and r.headers["content-type"].startswith("text/event-stream")
+    data = [d for _, d in _sse(r.text)]
+    assert data[-1] == "[DONE]" and data[0]["model"].endswith("-demo") and not env.llm_calls
+    assert env.audits[-1].metadata["demo_mode"] is True and env.audits[-1].metadata["stream"] is True
