@@ -1,4 +1,5 @@
 import logging
+import re
 from datetime import date, datetime
 from typing import Optional
 from uuid import uuid4
@@ -129,6 +130,34 @@ class AgentRegistryUpdate(BaseModel):
     pii_mode:                 Optional[str]   = None
     # Profil PII (E1.6): kategoria × źródło → akcja; {} = usuń profil (powrót do pii_mode)
     pii_profile:              Optional[dict]  = None
+    # Reguły funkcji (E8.2): [{match: prefix|contains|regex, pattern, feature}]; [] = usuń
+    feature_rules:            Optional[list]  = None
+
+    @field_validator("feature_rules")
+    @classmethod
+    def valid_feature_rules(cls, v: Optional[list]) -> Optional[list]:
+        if v is None:
+            return None
+        if not isinstance(v, list) or len(v) > 20:
+            raise ValueError(t("agents.errors.invalid_feature_rules"))
+        out = []
+        for rule in v:
+            if not isinstance(rule, dict):
+                raise ValueError(t("agents.errors.invalid_feature_rules"))
+            match = str(rule.get("match") or "contains")
+            source = str(rule.get("source") or "system")   # system (komunikat) | schema_name (response_format.json_schema.name)
+            pattern = str(rule.get("pattern") or "").strip()
+            feature = re.sub(r"[^\w .:/@+-]", "", str(rule.get("feature") or "").strip())[:64]
+            if (match not in ("prefix", "contains", "regex") or source not in ("system", "schema_name") or not pattern
+                    or len(pattern) > 200 or not feature):
+                raise ValueError(t("agents.errors.invalid_feature_rules"))
+            if match == "regex":
+                try:
+                    re.compile(pattern)
+                except re.error:
+                    raise ValueError(t("agents.errors.invalid_feature_rules"))
+            out.append({"source": source, "match": match, "pattern": pattern, "feature": feature})
+        return out
 
     @field_validator("pii_profile")
     @classmethod
@@ -312,7 +341,7 @@ async def update_registry(
     array_fields = ["input_modalities", "output_modalities", "integration_points", "allowed_models"]
 
     if (data.pii_mode is not None or data.allowed_models is not None or data.model_id is not None
-            or data.pii_profile is not None):
+            or data.pii_profile is not None or data.feature_rules is not None):
         _require_gateway_settings_role(user)
 
     simple_values = {}
@@ -340,12 +369,13 @@ async def update_registry(
     compliance_decl_native = data.compliance_decl
 
     if (not simple_values and not array_values and compliance_decl_native is None
-            and data.pii_profile is None):
+            and data.pii_profile is None and data.feature_rules is None):
         raise HTTPException(400, t("common.errors.no_fields_to_update"))
 
     await agents_repo.update_registry(
         agent_id, simple_values, array_values, compliance_decl_native,
         pii_profile=data.pii_profile,
+        feature_rules=data.feature_rules,
     )
     row = await agents_repo.get_agent_by_id(agent_id)
     return _row_to_dict(row)

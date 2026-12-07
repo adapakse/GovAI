@@ -36,20 +36,29 @@ function CreateKeyForm({ agents, onCreated }: { agents: Agent[]; onCreated: (k: 
   const [name, setName] = useState('');
   const [agentId, setAgentId] = useState('');
   const [expiry, setExpiry] = useState<number>(365);
+  // Etykiety klucza (E8.2) — atrybucja w audycie bez nagłówków X-GovAI-* w kodzie klienta
+  const [client, setClient] = useState('');
+  const [feature, setFeature] = useState('');
 
   async function save() {
     setSaving(true);
     setError('');
     try {
+      const attribution: { client?: string; feature?: string } = {};
+      if (client.trim()) attribution.client = client.trim();
+      if (feature.trim()) attribution.feature = feature.trim();
       const created = await api.apiKeys.create({
         name: name.trim(),
         agent_id: agentId || null,
         expires_days: expiry || null,
+        attribution: Object.keys(attribution).length ? attribution : null,
       });
       setOpen(false);
       setName('');
       setAgentId('');
       setExpiry(365);
+      setClient('');
+      setFeature('');
       onCreated(created);
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
@@ -95,6 +104,19 @@ function CreateKeyForm({ agents, onCreated }: { agents: Agent[]; onCreated: (k: 
         </div>
       </div>
       <p className="text-xs text-mgray/60">{agentId ? t('form.agentHint') : t('form.anyAgentHint')}</p>
+      <div className="grid grid-cols-3 gap-4">
+        <div>
+          <label className="text-xs text-mgray mb-1 block">{t('form.client')}</label>
+          <input className={INPUT} value={client} placeholder={t('form.clientPlaceholder')} maxLength={64}
+            onChange={e => setClient(e.target.value)} />
+        </div>
+        <div>
+          <label className="text-xs text-mgray mb-1 block">{t('form.feature')}</label>
+          <input className={INPUT} value={feature} placeholder={t('form.featurePlaceholder')} maxLength={64}
+            onChange={e => setFeature(e.target.value)} />
+        </div>
+      </div>
+      <p className="text-xs text-mgray/60">{t('form.attributionHint')}</p>
       {error && <div className="text-sm text-red-300">{error}</div>}
       <div className="flex gap-3">
         <button
@@ -202,6 +224,7 @@ export default function ApiKeysPage() {
                 <th className="text-left px-4 py-2.5">{t('columns.name')}</th>
                 <th className="text-left px-4 py-2.5">{t('columns.prefix')}</th>
                 <th className="text-left px-4 py-2.5">{t('columns.agent')}</th>
+                <th className="text-left px-4 py-2.5">{t('columns.attribution')}</th>
                 <th className="text-left px-4 py-2.5">{t('columns.expires')}</th>
                 <th className="text-left px-4 py-2.5">{t('columns.lastUsed')}</th>
                 <th className="text-left px-4 py-2.5">{t('columns.status')}</th>
@@ -220,6 +243,14 @@ export default function ApiKeysPage() {
                     <td className="px-4 py-2.5 font-mono text-xs text-teal/80">{k.key_prefix}…</td>
                     <td className="px-4 py-2.5 text-xs">
                       {k.agent_name ?? (k.agent_id ? k.agent_id : <span className="text-mgray/50 italic">{t('anyAgent')}</span>)}
+                    </td>
+                    <td className="px-4 py-2.5 text-xs">
+                      {k.attribution && (k.attribution.client || k.attribution.feature) ? (
+                        <div className="flex flex-wrap gap-1">
+                          {k.attribution.client && <span className="px-1.5 py-0.5 rounded bg-blue/20 text-lgray font-mono">{k.attribution.client}</span>}
+                          {k.attribution.feature && <span className="px-1.5 py-0.5 rounded bg-teal/15 text-teal font-mono">{k.attribution.feature}</span>}
+                        </div>
+                      ) : <span className="text-mgray/40">—</span>}
                     </td>
                     <td className="px-4 py-2.5 text-xs text-mgray/70">
                       {k.expires_at ? fmt.date(k.expires_at) : t('noExpiry')}

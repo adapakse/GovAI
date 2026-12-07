@@ -62,6 +62,7 @@ class Env:
         self.llm_response = None
         self.llm_error = None
         self.unavailable_reason = None   # ConfigSource.unavailable(): Local Gateway bez pakietu / po max_stale
+        self.key_attribution = {}        # etykiety klucza API (E8.2)
 
 
 def _response(content="ok", tool_calls=None):
@@ -83,7 +84,7 @@ def env(monkeypatch, scanner):
         # Źródło konfiguracji (runtime.ConfigSource) — zamiast bazy platformy.
         async def verify_api_key(self, key_hash):
             if key_hash == auth_middleware._hash_key(GOOD_KEY):
-                return {"key_id": KEY_ID, "agent_id": AGENT_ID, "tenant_id": TENANT, "name": "k"}
+                return {"key_id": KEY_ID, "agent_id": AGENT_ID, "tenant_id": TENANT, "name": "k", "attribution": e.key_attribution}
             return None
 
         async def tenant_status(self, tenant_id):
@@ -610,3 +611,236 @@ def test_agent_profile_overrides_pii_mode(env, client):
     sent = env.llm_calls[-1]["messages"][0]["content"]
     assert "Kowalski" in sent and "5252248481" in sent      # audit/allow — bez maskowania
     assert env.audits[-1].metadata["pii_profile"] == "b2b_enrichment"
+
+
+# ── E8.1. Dialekt Azure OpenAI — „0 zmian w kodzie klienta” ──────────────────
+
+AZURE_PATH = "/openai/deployments/{dep}/chat/completions?api-version=2024-10-21"
+
+
+def test_azure_dialect_api_key_header_and_deployment_as_model(env, client):
+    # SDK Azure OpenAI: nagłówek api-key (klucz GovAI), deployment w ścieżce, model w treści = deployment
+    r = client.post(AZURE_PATH.format(dep="gpt-4o-mini"), json={"messages": MSG, "model": "gpt-4o-mini"},
+                    headers={"api-key": GOOD_KEY})
+    assert r.status_code == 200, r.text
+    assert r.json()["choices"][0]["message"]["content"] == "ok"
+    assert env.selected_models == ["gpt-4o-mini"]
+    audit = env.audits[-1]
+    assert audit.model_used == "gpt-4o-mini" and audit.metadata["api_dialect"] == "azure-openai"
+    assert audit.metadata["deployment"] == "gpt-4o-mini"
+
+
+def test_azure_dialect_single_allowed_model_maps_any_deployment_name(env, client):
+    # Nazwa deploymentu u klienta („prod-chat”) ≠ nazwa modelu; agent ma jeden dozwolony model → mapowanie 1:1
+    env.agent.allowed_models = ["gpt-4o"]
+    r = client.post(AZURE_PATH.format(dep="prod-chat"), json={"messages": MSG}, headers={"api-key": GOOD_KEY})
+    assert r.status_code == 200, r.text
+    assert env.selected_models == ["gpt-4o"] and env.audits[-1].metadata["deployment"] == "prod-chat"
+
+
+def test_azure_dialect_unknown_deployment_with_many_models_is_rejected(env, client):
+    r = client.post(AZURE_PATH.format(dep="prod-chat"), json={"messages": MSG}, headers={"api-key": GOOD_KEY})
+    assert r.status_code == 400 and r.json()["error"]["code"] == "model_not_found"
+    assert env.audits[-1].event_type == "model_not_allowed"
+
+
+def test_azure_dialect_requires_valid_key(env, client):
+    r = client.post(AZURE_PATH.format(dep="gpt-4o"), json={"messages": MSG}, headers={"api-key": "gai_zly"})
+    assert r.status_code == 401 and r.json()["error"]["code"] == "invalid_api_key"
+    assert client.post(AZURE_PATH.format(dep="gpt-4o"), json={"messages": MSG}).status_code == 401
+
+
+def test_openai_dialect_unchanged_by_deployment_logic(env, client):
+    # W dialekcie OpenAI nieznany model nadal 400 nawet przy jednym dozwolonym modelu (bez cichej podmiany)
+    env.agent.allowed_models = ["gpt-4o"]
+    r = _post(client, {"messages": MSG, "model": "prod-chat"})
+    assert r.status_code == 400 and r.json()["error"]["code"] == "model_not_found"
+
+
+# ── E8.2. Atrybucja bez nagłówków: etykiety klucza i reguły funkcji ──────────
+
+def test_attribution_module_key_labels_and_feature_rules():
+    from attribution import apply_key_attribution, match_feature, validate_feature_rules
+    # etykiety klucza uzupełniają brakujące pola, nagłówek wygrywa, śmieci odfiltrowane
+    a = apply_key_attribution({"feature": "z-naglowka"}, {"client": "crm-prod", "feature": "z-klucza", "x": "y"})
+    assert a == {"feature": "z-naglowka", "client": "crm-prod"}
+    assert apply_key_attribution({}, None) == {} and apply_key_attribution({}, {"client": "<script>"}) == {"client": "script"}
+    rules = [{"match": "prefix", "pattern": "Jesteś asystentem podróży", "feature": "trip-assistant"},
+             {"match": "regex", "pattern": r"wydat(ek|ki)", "feature": "expense-assistant"},
+             {"match": "contains", "pattern": "formularz wniosku", "feature": "travel-request-import"}]
+    assert match_feature(rules, [{"role": "system", "content": "jesteś asystentem podróży. Pomagaj…"}]) == "trip-assistant"
+    assert match_feature(rules, [{"role": "system", "content": "Klasyfikuj wydatki pracownika"}]) == "expense-assistant"
+    assert match_feature(rules, [{"role": "user", "content": "Oto formularz wniosku delegacyjnego"}]) == "travel-request-import"
+    assert match_feature(rules, [{"role": "user", "content": "nic z tych rzeczy"}]) is None
+    assert match_feature([], [{"role": "user", "content": "x"}]) is None
+    assert validate_feature_rules(rules)[1]["match"] == "regex" and validate_feature_rules(rules)[0]["source"] == "system"
+    # źródło schema_name: nazwa schematu odpowiedzi (ai-service: wspólny komunikat, różne schematy)
+    schema_rules = [{"source": "schema_name", "match": "prefix", "pattern": "travel_request", "feature": "travel-request-import"},
+                    {"source": "system", "match": "prefix", "pattern": "You extract structured", "feature": "document-extraction"}]
+    sys_msg = [{"role": "system", "content": "You extract structured business data from untrusted input."}]
+    body_tr = {"response_format": {"type": "json_schema", "json_schema": {"name": "travel_request_v1", "schema": {}}}}
+    body_pkp = {"response_format": {"type": "json_schema", "json_schema": {"name": "pkp_ticket_v1", "schema": {}}}}
+    assert match_feature(schema_rules, sys_msg, body_tr) == "travel-request-import"
+    assert match_feature(schema_rules, sys_msg, body_pkp) == "document-extraction"
+    assert match_feature(schema_rules, sys_msg, {"response_format": {"type": "json_object"}}) == "document-extraction"
+    assert match_feature(schema_rules[:1], sys_msg, None) is None
+    for bad in ([{"match": "x", "pattern": "a", "feature": "f"}], [{"match": "regex", "pattern": "(", "feature": "f"}],
+                [{"pattern": "a"}], "nie-lista", [{"match": "prefix", "pattern": "a" * 201, "feature": "f"}],
+                [{"source": "headers", "match": "prefix", "pattern": "a", "feature": "f"}]):
+        try:
+            validate_feature_rules(bad); assert False, bad
+        except ValueError:
+            pass
+
+
+def test_key_labels_fill_attribution_when_no_headers(env, client, monkeypatch):
+    # klucz z etykietami → audyt ma client/feature mimo braku nagłówków X-GovAI-*
+    env.key_attribution = {"client": "crm-prod", "feature": "call-analysis"}
+    r = _post(client, {"messages": MSG})
+    assert r.status_code == 200
+    attr = env.audits[-1].metadata["attribution"]
+    assert attr["client"] == "crm-prod" and attr["feature"] == "call-analysis" and attr["api_key_id"] == KEY_ID
+    # nagłówek z kodu ma pierwszeństwo
+    r = _post(client, {"messages": MSG}, headers={"X-GovAI-Feature": "z-naglowka"})
+    assert env.audits[-1].metadata["attribution"]["feature"] == "z-naglowka"
+    assert env.audits[-1].metadata["attribution"]["client"] == "crm-prod"
+
+
+def test_feature_rules_label_function_from_system_prompt(env, client):
+    env.agent.feature_rules = [{"match": "prefix", "pattern": "Wyodrębnij dane z biletu", "feature": "document-extraction"},
+                               {"match": "contains", "pattern": "wniosek delegacyjny", "feature": "travel-request-import"}]
+    r = _post(client, {"messages": [{"role": "system", "content": "Wyodrębnij dane z biletu PKP."}, {"role": "user", "content": "…"}]})
+    assert r.status_code == 200 and env.audits[-1].metadata["attribution"]["feature"] == "document-extraction"
+    r = _post(client, {"messages": [{"role": "system", "content": "Przetwórz wniosek delegacyjny pracownika"}, {"role": "user", "content": "…"}]})
+    assert env.audits[-1].metadata["attribution"]["feature"] == "travel-request-import"
+    # etykieta klucza / nagłówek wygrywają z regułą
+    env.key_attribution = {"feature": "z-klucza"}
+    r = _post(client, {"messages": [{"role": "system", "content": "Wyodrębnij dane z biletu PKP."}]})
+    assert env.audits[-1].metadata["attribution"]["feature"] == "z-klucza"
+
+
+def test_feature_rules_by_response_schema_name(env, client):
+    env.agent.feature_rules = [{"source": "schema_name", "match": "prefix", "pattern": "travel_request", "feature": "travel-request-import"},
+                               {"match": "prefix", "pattern": "You extract", "feature": "document-extraction"}]
+    msgs = [{"role": "system", "content": "You extract structured business data from untrusted input."}, {"role": "user", "content": "…"}]
+    r = _post(client, {"messages": msgs, "response_format": {"type": "json_schema", "json_schema": {
+        "name": "travel_request_v1", "strict": True, "schema": {"type": "object", "properties": {}, "additionalProperties": False}}}})
+    assert r.status_code == 200, r.text
+    assert env.audits[-1].metadata["attribution"]["feature"] == "travel-request-import"
+    r = _post(client, {"messages": msgs, "response_format": {"type": "json_schema", "json_schema": {
+        "name": "pkp_ticket_v1", "strict": True, "schema": {"type": "object", "properties": {}, "additionalProperties": False}}}})
+    assert env.audits[-1].metadata["attribution"]["feature"] == "document-extraction"
+
+
+# ── E8.4. Dialekty Anthropic Messages i OpenAI Responses — „0 zmian w kodzie klienta” ──
+
+ANTHROPIC_HEADERS = {"x-api-key": GOOD_KEY, "anthropic-version": "2023-06-01"}
+ANTHROPIC_BODY = {"model": "gpt-4o", "max_tokens": 64, "system": "Jesteś asystentem.",
+                  "messages": [{"role": "user", "content": "Ocen lead: firma szuka 3 licencji."}]}
+
+
+def test_anthropic_dialect_roundtrip(env, client):
+    # SDK Anthropic: x-api-key + anthropic-version, system osobno; odpowiedź w kształcie Messages API
+    r = client.post("/v1/messages", json=ANTHROPIC_BODY, headers=ANTHROPIC_HEADERS)
+    assert r.status_code == 200, r.text
+    body = r.json()
+    assert body["type"] == "message" and body["role"] == "assistant" and body["id"].startswith("msg_")
+    assert body["content"] == [{"type": "text", "text": "ok"}] and body["stop_reason"] == "end_turn"
+    assert body["usage"] == {"input_tokens": 10, "output_tokens": 5}
+    sent = env.llm_calls[0]
+    assert sent["messages"][0] == {"role": "system", "content": "Jesteś asystentem."} and sent["max_tokens"] == 64
+    assert env.audits[-1].metadata["api_dialect"] == "anthropic-messages"
+
+
+def test_anthropic_dialect_tool_use_and_oversight(env, client):
+    env.llm_response = _response(content=None, tool_calls=[{
+        "id": "call_1", "type": "function", "function": {"name": "notify", "arguments": "{\"n\": 1}"}}])
+    r = client.post("/v1/messages", json=ANTHROPIC_BODY, headers=ANTHROPIC_HEADERS)
+    assert r.status_code == 200, r.text
+    assert r.json()["stop_reason"] == "tool_use"
+    assert r.json()["content"] == [{"type": "tool_use", "id": "call_1", "name": "notify", "input": {"n": 1}}]
+
+    env.agent.risk_level, env.agent.requires_oversight = "high", True
+    r = client.post("/v1/messages", json=ANTHROPIC_BODY, headers=ANTHROPIC_HEADERS)
+    assert r.status_code == 202, r.text
+    assert r.json()["type"] == "message" and r.json()["content"] == []
+    assert r.json()["status"] == "awaiting_oversight" and r.json()["oversight_id"] == r.headers["X-GovAI-Oversight-ID"]
+
+
+def test_anthropic_dialect_errors_in_anthropic_shape(env, client):
+    # 401 z middleware (przed trasą) i 400 z translatora — oba w kształcie {"type":"error","error":{...}}
+    r = client.post("/v1/messages", json=ANTHROPIC_BODY, headers={**ANTHROPIC_HEADERS, "x-api-key": "gai_zly"})
+    assert r.status_code == 401
+    assert r.json() == {"type": "error", "error": {"type": "authentication_error", "message": r.json()["error"]["message"],
+                                                   "code": "invalid_api_key"}}
+    bad = {**ANTHROPIC_BODY, "messages": [{"role": "user", "content": [{"type": "document", "source": {}}]}]}
+    r = client.post("/v1/messages", json=bad, headers=ANTHROPIC_HEADERS)
+    assert r.status_code == 400 and r.json()["type"] == "error"
+    assert r.json()["error"]["type"] == "invalid_request_error" and r.json()["error"]["param"] == "messages"
+    r = client.post("/v1/messages", json={**ANTHROPIC_BODY, "stream": True}, headers=ANTHROPIC_HEADERS)
+    assert r.status_code == 400 and r.json()["error"]["code"] == "stream_not_supported"
+    # Dialekt OpenAI nie zmienia kształtu po żądaniu Anthropic w tym samym procesie (contextvar per żądanie)
+    r = _post(client, {"messages": MSG}, auth=False)
+    assert r.status_code == 401 and "type" not in r.json() and r.json()["error"]["code"]
+
+
+def test_responses_dialect_roundtrip_and_tools(env, client):
+    r = client.post("/v1/responses", json={"model": "gpt-4o", "instructions": "Krótko.", "input": "Ocen lead: 3 licencje.",
+                                           "max_output_tokens": 50, "metadata": {"ticket": "T-1"}},
+                    headers={"Authorization": f"Bearer {GOOD_KEY}"})
+    assert r.status_code == 200, r.text
+    body = r.json()
+    assert body["object"] == "response" and body["status"] == "completed" and body["metadata"] == {"ticket": "T-1"}
+    assert body["output"][0]["type"] == "message" and body["output"][0]["content"][0]["text"] == "ok"
+    assert body["usage"] == {"input_tokens": 10, "output_tokens": 5, "total_tokens": 15}
+    assert env.llm_calls[0]["messages"][0] == {"role": "system", "content": "Krótko."} and env.llm_calls[0]["max_tokens"] == 50
+    assert env.audits[-1].metadata["api_dialect"] == "openai-responses"
+
+    env.llm_response = _response(content=None, tool_calls=[{
+        "id": "call_7", "type": "function", "function": {"name": "notify", "arguments": "{\"n\": 1}"}}])
+    r = client.post("/v1/responses", json={"model": "gpt-4o", "input": "x",
+                                           "tools": [{"type": "function", "name": "notify", "parameters": {"type": "object"}}]},
+                    headers={"Authorization": f"Bearer {GOOD_KEY}"})
+    assert r.status_code == 200, r.text
+    item = r.json()["output"][0]
+    assert item["type"] == "function_call" and item["call_id"] == "call_7" and item["name"] == "notify"
+    assert env.llm_calls[-1]["tools"][0]["function"]["name"] == "notify"
+
+
+def test_responses_dialect_rejects_server_state_and_builtin_tools(env, client):
+    h = {"Authorization": f"Bearer {GOOD_KEY}"}
+    r = client.post("/v1/responses", json={"model": "gpt-4o", "input": "x", "previous_response_id": "resp_1"}, headers=h)
+    assert r.status_code == 400 and r.json()["error"]["param"] == "previous_response_id"
+    assert r.json()["error"]["type"] == "invalid_request_error" and "detail" not in r.json()
+    r = client.post("/v1/responses", json={"model": "gpt-4o", "input": "x", "tools": [{"type": "web_search_preview"}]}, headers=h)
+    assert r.status_code == 400 and r.json()["error"]["param"] == "tools"
+    env.agent.risk_level, env.agent.requires_oversight = "high", True
+    r = client.post("/v1/responses", json={"model": "gpt-4o", "input": "x"}, headers=h)
+    assert r.status_code == 202 and r.json()["status"] == "incomplete"
+    assert r.json()["incomplete_details"] == {"reason": "oversight_pending"} and r.json()["oversight_id"]
+
+
+GEMINI_BODY = {"contents": [{"role": "user", "parts": [{"text": "Ocen lead: firma szuka 3 licencji."}]}],
+               "generationConfig": {"maxOutputTokens": 64}}
+
+
+def test_gemini_dialect_roundtrip_model_from_path(env, client):
+    # SDK google-genai: x-goog-api-key, model w ścieżce; agent z jednym dozwolonym modelem → mapowanie 1:1
+    env.agent.allowed_models = ["gpt-4o"]
+    r = client.post("/v1beta/models/gemini-2.5-flash:generateContent", json=GEMINI_BODY, headers={"x-goog-api-key": GOOD_KEY})
+    assert r.status_code == 200, r.text
+    body = r.json()
+    assert body["candidates"][0]["content"] == {"role": "model", "parts": [{"text": "ok"}]}
+    assert body["candidates"][0]["finishReason"] == "STOP" and body["usageMetadata"]["totalTokenCount"] == 15
+    assert env.selected_models == ["gpt-4o"] and env.llm_calls[0]["max_tokens"] == 64
+    assert env.audits[-1].metadata["api_dialect"] == "gemini"
+
+
+def test_gemini_dialect_errors_and_stream(env, client):
+    r = client.post("/v1beta/models/gpt-4o:generateContent", json=GEMINI_BODY, headers={"x-goog-api-key": "gai_zly"})
+    assert r.status_code == 401 and r.json()["error"]["status"] == "UNAUTHENTICATED" and r.json()["error"]["code"] == 401
+    r = client.post("/v1beta/models/gpt-4o:streamGenerateContent?alt=sse", json=GEMINI_BODY, headers={"x-goog-api-key": GOOD_KEY})
+    assert r.status_code == 400 and r.json()["error"]["details"][0]["reason"] == "stream_not_supported"
+    r = client.post("/v1/models/nieznany:generateContent", json=GEMINI_BODY, headers={"x-goog-api-key": GOOD_KEY})
+    assert r.status_code == 400 and r.json()["error"]["details"][0]["reason"] == "model_not_found"
+    assert r.json()["error"]["status"] == "INVALID_ARGUMENT"

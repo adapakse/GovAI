@@ -278,8 +278,10 @@ async def create_api_key(
     created_by: str,
     agent_id: Optional[str] = None,
     expires_days: Optional[int] = None,
+    attribution: Optional[dict] = None,
 ) -> dict:
-    """Zwraca {'key': surowy_klucz, 'prefix': ...} — klucz wyświetlany TYLKO RAZ."""
+    """Zwraca {'key': surowy_klucz, 'prefix': ...} — klucz wyświetlany TYLKO RAZ.
+    attribution — etykiety klucza (client, feature) do audytu, gdy aplikacja nie wysyła nagłówków X-GovAI-* (E8.2)."""
     raw = "gai_" + secrets.token_urlsafe(32)
     prefix = raw[:12]
     key_hash = _hash_api_key(raw)
@@ -289,10 +291,10 @@ async def create_api_key(
     )
     pool = get_pool()
     row = await pool.fetchrow(
-        """INSERT INTO api_keys (name, key_hash, key_prefix, created_by, agent_id, expires_at)
-           VALUES ($1, $2, $3, $4, $5, $6)
-           RETURNING id, name, key_prefix, agent_id, expires_at, created_at""",
-        name, key_hash, prefix, created_by, agent_id, expires_at,
+        """INSERT INTO api_keys (name, key_hash, key_prefix, created_by, agent_id, expires_at, attribution)
+           VALUES ($1, $2, $3, $4, $5, $6, $7)
+           RETURNING id, name, key_prefix, agent_id, expires_at, created_at, attribution""",
+        name, key_hash, prefix, created_by, agent_id, expires_at, attribution or {},
     )
     return {**dict(row), "key": raw, "id": str(row["id"])}
 

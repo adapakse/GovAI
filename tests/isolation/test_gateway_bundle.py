@@ -95,3 +95,38 @@ def test_bundle_changes_with_state(api, org_a):
 def test_bundle_preview_requires_admin_role(api, org_a):
     # partner (org_a.token) też ma prawo; brak JWT — 401
     assert api.get("/gateways/bundle/preview").status_code == 401
+
+
+def test_api_key_attribution_and_feature_rules_in_bundle(api, org_a, org_b):
+    # etykiety klucza (E8.2): walidacja, lista, pakiet bramki; cudza organizacja ich nie widzi
+    bad = api.post("/auth/api-keys", headers=auth(org_a.admin_token),
+                   json={"name": "lgw-attr-bad", "agent_id": org_a.agent_id, "attribution": {"client": "x", "env": "prod"}})
+    assert bad.status_code == 422
+    r = api.post("/auth/api-keys", headers=auth(org_a.admin_token),
+                 json={"name": "lgw-attr", "agent_id": org_a.agent_id, "attribution": {"client": "crm-prod", "feature": "call <b>analysis"}})
+    assert r.status_code == 201, r.text
+    key_id = r.json()["id"]
+    try:
+        listed = next(k for k in api.get("/auth/api-keys", headers=auth(org_a.admin_token)).json() if k["id"] == key_id)
+        assert listed["attribution"] == {"client": "crm-prod", "feature": "call banalysis"}
+        b = _bundle(api, org_a)
+        mine = next(k for k in b["payload"]["api_keys"] if k["id"] == key_id)
+        assert mine["attribution"] == {"client": "crm-prod", "feature": "call banalysis"}
+        assert all(k["id"] != key_id for k in _bundle(api, org_b)["payload"]["api_keys"])
+        # reguły funkcji agenta → pakiet; walidacja
+        rules = [{"match": "prefix", "pattern": "Wyodrębnij dane", "feature": "document-extraction"},
+                 {"source": "schema_name", "match": "prefix", "pattern": "travel_request", "feature": "travel-request-import"}]
+        for bad in ([{"match": "regex", "pattern": "(", "feature": "f"}],
+                    [{"source": "headers", "match": "prefix", "pattern": "a", "feature": "f"}]):
+            assert api.patch(f"/agents/{org_a.agent_id}/registry", headers=auth(org_a.admin_token),
+                             json={"feature_rules": bad}).status_code == 422
+        r = api.patch(f"/agents/{org_a.agent_id}/registry", headers=auth(org_a.admin_token), json={"feature_rules": rules})
+        assert r.status_code == 200, r.text
+        agent = next(a for a in _bundle(api, org_a)["payload"]["agents"] if a["id"] == org_a.agent_id)
+        # API normalizuje reguły: brak `source` = `system`
+        assert agent["feature_rules"] == [{"source": "system", **rules[0]}, rules[1]]
+        assert api.patch(f"/agents/{org_a.agent_id}/registry", headers=auth(org_a.admin_token), json={"feature_rules": []}).status_code == 200
+        agent = next(a for a in _bundle(api, org_a)["payload"]["agents"] if a["id"] == org_a.agent_id)
+        assert agent["feature_rules"] == []
+    finally:
+        api.delete(f"/auth/api-keys/{key_id}", headers=auth(org_a.admin_token))

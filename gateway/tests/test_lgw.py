@@ -750,3 +750,20 @@ async def _test_pinned_list_resolved(cfg, store, monkeypatch):
     cfg.allowed_providers_file.write_text("azure\n", encoding="utf-8")
     os.utime(cfg.allowed_providers_file, (time.time() + 10, time.time() + 10))
     assert len(await src.providers(TENANT, "internal")) == 1
+
+
+def test_bundle_key_attribution_and_agent_feature_rules(cfg, store):
+    return asyncio.run(_test_bundle_key_attribution(cfg, store))
+
+
+async def _test_bundle_key_attribution(cfg, store):
+    pf = Platform(); store.pin_platform_key("k", pf.pub_b64)
+    p = payload()
+    p["api_keys"][0]["attribution"] = {"client": "crm-htcd", "feature": "call-analysis"}
+    p["agents"][0]["feature_rules"] = [{"match": "contains", "pattern": "wniosek", "feature": "travel-request-import"}]
+    store.accept(pf.sign(p), TENANT, GW)
+    src = BundleConfigSource(store, cfg, TENANT); await src.start()
+    key = await src.verify_api_key(hashlib.sha256(RAW_KEY.encode()).hexdigest())
+    assert key["attribution"] == {"client": "crm-htcd", "feature": "call-analysis"}
+    agent = await src.agent(TENANT, AGENT)
+    assert agent.feature_rules[0]["feature"] == "travel-request-import"

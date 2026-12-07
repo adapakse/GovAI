@@ -35,6 +35,7 @@ from starlette.middleware.base import BaseHTTPMiddleware
 import app_settings
 from config import settings
 import runtime
+import dialects
 from database import is_uuid, set_request_tenant
 from i18n import DEFAULT_LOCALE, match_locale, set_locale, t
 from openai_compat import API_KEY_PREFIX, error_response
@@ -96,6 +97,8 @@ class AuthMiddleware(BaseHTTPMiddleware):
         # (lgw/content_page.py); w bramce hostowanej ścieżka nie istnieje (404).
         if request.url.path in _PUBLIC_PATHS or request.url.path.startswith("/oversight/"):
             return await call_next(request)
+        # Dialekt API klienta (E8.4) — od tej chwili błędy mają kształt dialektu (openai_compat.error_response).
+        dialects.set_current(dialects.dialect_for_path(request.url.path))
 
         # Źródło konfiguracji niedostępne (Local Gateway bez pakietu / po max_stale) — 503 zamiast
         # mylącego 401 „zły klucz”. Bramka hostowana zawsze zwraca None.
@@ -106,7 +109,10 @@ class AuthMiddleware(BaseHTTPMiddleware):
                                   headers={"Retry-After": "60"})
 
         auth_header = request.headers.get("Authorization", "")
-        api_key_header = request.headers.get("X-API-Key", "").strip()
+        # `api-key` — tak klucz wysyła SDK Azure OpenAI (dialekt Azure, E8.1); `x-goog-api-key` — SDK Gemini (E8.4).
+        # Oba traktowane jak X-API-Key (nagłówek `x-api-key` SDK Anthropic to ta sama nazwa, bez rozróżniania wielkości liter).
+        api_key_header = (request.headers.get("X-API-Key") or request.headers.get("api-key")
+                          or request.headers.get("x-goog-api-key") or "").strip()
         bearer = auth_header[7:].strip() if auth_header.startswith("Bearer ") else ""
 
         # Klucz API w Authorization: Bearer (SDK OpenAI) — rozpoznawany po prefiksie.
@@ -170,6 +176,8 @@ class AuthMiddleware(BaseHTTPMiddleware):
             request.state.auth_api_key_id = key_data["key_id"]
             request.state.auth_agent_id = key_data["agent_id"]
             request.state.auth_via = "api_key"
+            # Etykiety klucza (E8.2) — atrybucja, gdy aplikacja nie wysyła nagłówków X-GovAI-*
+            request.state.auth_key_attribution = key_data.get("attribution") or {}
             tenant_id = key_data["tenant_id"]
 
         else:

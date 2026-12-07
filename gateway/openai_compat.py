@@ -98,6 +98,12 @@ def error_response(
     legacy_detail: Any = None,
     headers: Optional[dict[str, str]] = None,
 ) -> JSONResponse:
+    # Dialekt klienta (E8.4: /v1/messages, /v1/responses) — błąd w kształcie tego dostawcy.
+    import dialects as _dialects
+    dialect = _dialects.current()
+    if dialect is not None:
+        return JSONResponse(status_code=status,
+                            content=dialect.error_body(status, message, code, param, extra), headers=headers)
     return JSONResponse(
         status_code=status,
         content=error_body(

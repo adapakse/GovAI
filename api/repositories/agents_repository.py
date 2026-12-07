@@ -163,6 +163,7 @@ async def update_registry(
     array_values: dict,
     compliance_decl: Optional[dict],
     pii_profile: Optional[dict] = None,
+    feature_rules: Optional[list] = None,
 ) -> str:
     """
     Partial update danych rejestru agenta.
@@ -202,6 +203,14 @@ async def update_registry(
         else:
             updates.append(f"pii_profile = ${idx}::jsonb")
             params.append(pii_profile); idx += 1
+
+    # Reguły funkcji (E8.2): lista (kodek jsonb); [] = NULL — bez reguł.
+    if feature_rules is not None:
+        if feature_rules == []:
+            updates.append("feature_rules = NULL")
+        else:
+            updates.append(f"feature_rules = ${idx}::jsonb")
+            params.append(feature_rules); idx += 1
 
     updates.append("updated_at = NOW()")
     params.append(agent_id)
