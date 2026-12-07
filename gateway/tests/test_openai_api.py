@@ -28,6 +28,7 @@ from policy_engine import PolicyEngine
 TENANT = "11111111-1111-1111-1111-111111111111"
 AGENT_ID = "22222222-2222-2222-2222-222222222222"
 KEY_ID = "33333333-3333-3333-3333-333333333333"
+AGENT2_ID = "66666666-6666-6666-6666-666666666666"   # agent docelowy reguły (E8.7)
 GOOD_KEY = "gai_test_key"
 JSON_SCHEMA_FORMAT = {
     "type": "json_schema",
@@ -56,6 +57,12 @@ class Env:
         self.provider = ProviderRecord(
             id="44444444-4444-4444-4444-444444444444", name="OpenAI", provider_type="openai",
             model_ids=["gpt-4o", "gpt-4o-mini"], max_data_sensitivity="privileged", priority=1,
+        )
+        self.agent2 = AgentRecord(
+            id=AGENT2_ID, name="Asystent wydatku", status="active", risk_level="low",
+            requires_oversight=False, model_id="gpt-4o", allowed_data_cats=[],
+            owner_email="o@example.com", team="CRM", monthly_budget_eur=0.0,
+            tenant_id=TENANT, allowed_models=["gpt-4o"], pii_mode="audit",
         )
         self.audits = []
         self.llm_calls = []
@@ -151,7 +158,9 @@ def env(monkeypatch, scanner):
             return None
 
         async def agent(self, tenant_id, agent_id):
-            return e.agent if agent_id == AGENT_ID and tenant_id == TENANT else None
+            if tenant_id != TENANT:
+                return None
+            return {AGENT_ID: e.agent, AGENT2_ID: e.agent2}.get(agent_id)
 
         async def active_policies(self, tenant_id):
             return e.rules
@@ -739,6 +748,15 @@ def test_attribution_module_key_labels_and_feature_rules():
     assert match_feature(schema_rules, sys_msg, body_pkp) == "document-extraction"
     assert match_feature(schema_rules, sys_msg, {"response_format": {"type": "json_object"}}) == "document-extraction"
     assert match_feature(schema_rules[:1], sys_msg, None) is None
+    # agent docelowy (E8.7): tylko poprawny UUID; match_rule zwraca cel
+    from attribution import match_rule
+    routed = [{"match": "prefix", "pattern": "You help", "feature": "expense-assistant", "agent_id": AGENT2_ID}]
+    assert match_rule(routed, [{"role": "system", "content": "You help an employee"}]) == {"feature": "expense-assistant", "agent_id": AGENT2_ID}
+    assert validate_feature_rules(routed)[0]["agent_id"] == AGENT2_ID
+    try:
+        validate_feature_rules([{**routed[0], "agent_id": "nie-uuid"}]); assert False
+    except ValueError:
+        pass
     for bad in ([{"match": "x", "pattern": "a", "feature": "f"}], [{"match": "regex", "pattern": "(", "feature": "f"}],
                 [{"pattern": "a"}], "nie-lista", [{"match": "prefix", "pattern": "a" * 201, "feature": "f"}],
                 [{"source": "headers", "match": "prefix", "pattern": "a", "feature": "f"}]):
@@ -992,3 +1010,46 @@ def test_stream_demo_mode(env, client, monkeypatch):
     data = [d for _, d in _sse(r.text)]
     assert data[-1] == "[DONE]" and data[0]["model"].endswith("-demo") and not env.llm_calls
     assert env.audits[-1].metadata["demo_mode"] is True and env.audits[-1].metadata["stream"] is True
+
+
+# ── E8.7. Reguła wybiera agenta (wariant A) ───────────────────────────────────
+
+ROUTED_RULES = [{"match": "prefix", "pattern": "You help an employee register a business expense", "feature": "expense-assistant",
+                 "agent_id": AGENT2_ID},
+                {"match": "prefix", "pattern": "You help an employee plan a business trip", "feature": "trip-assistant"}]
+EXPENSE = [{"role": "system", "content": "You help an employee register a business expense in the app."},
+           {"role": "user", "content": "Faktura od jan.kowalski@firma.pl na 120 zł"}]
+TRIP = [{"role": "system", "content": "You help an employee plan a business trip."}, {"role": "user", "content": "Lot do Berlina"}]
+
+
+def test_rule_routes_call_to_target_agent(env, client):
+    env.agent.feature_rules = ROUTED_RULES
+    env.key_attribution = {"client": "app-bff"}
+    r = _post(client, {"messages": EXPENSE})
+    assert r.status_code == 200, r.text
+    audit = env.audits[-1]
+    # zdarzenie na agencie docelowym, z jego trybem PII (audit → treść bez maskowania), klient z klucza, ślad routingu
+    assert audit.agent_id == AGENT2_ID and audit.agent_name == "Asystent wydatku"
+    assert audit.metadata["routed_from_agent"] == AGENT_ID and audit.metadata["pii_mode"] == "audit"
+    assert audit.metadata["attribution"] == {"client": "app-bff", "feature": "expense-assistant", "auth_via": "api_key", "api_key_id": KEY_ID}
+    assert "jan.kowalski@firma.pl" in env.llm_calls[-1]["messages"][-1]["content"]
+    # reguła bez agent_id → agent klucza (maskowanie)
+    r = _post(client, {"messages": TRIP})
+    assert r.status_code == 200 and env.audits[-1].agent_id == AGENT_ID and "routed_from_agent" not in env.audits[-1].metadata
+    assert env.audits[-1].metadata["attribution"]["feature"] == "trip-assistant"
+
+
+def test_rule_target_model_and_inactive_target(env, client):
+    env.agent.feature_rules = ROUTED_RULES
+    # model musi być dozwolony u agenta docelowego (agent2: tylko gpt-4o)
+    r = _post(client, {"messages": EXPENSE, "model": "gpt-4o-mini"})
+    assert r.status_code == 400 and r.json()["error"]["code"] == "model_not_found" and env.audits[-1].agent_id == AGENT2_ID
+    # cel nieaktywny → odmowa (fail closed), audyt na agencie klucza ze śladem celu
+    env.agent2.status = "suspended"
+    r = _post(client, {"messages": EXPENSE})
+    assert r.status_code == 403 and r.json()["error"]["code"] == "agent_inactive"
+    assert env.audits[-1].agent_id == AGENT_ID and env.audits[-1].metadata["routed_to_agent"] == AGENT2_ID
+    # cel nieznany (np. inna organizacja) → też odmowa
+    env.agent.feature_rules = [{**ROUTED_RULES[0], "agent_id": "77777777-7777-7777-7777-777777777777"}]
+    r = _post(client, {"messages": EXPENSE})
+    assert r.status_code == 403 and r.json()["error"]["code"] == "agent_inactive" and not env.llm_calls

@@ -156,7 +156,13 @@ class AgentRegistryUpdate(BaseModel):
                     re.compile(pattern)
                 except re.error:
                     raise ValueError(t("agents.errors.invalid_feature_rules"))
-            out.append({"source": source, "match": match, "pattern": pattern, "feature": feature})
+            normalized = {"source": source, "match": match, "pattern": pattern, "feature": feature}
+            target = rule.get("agent_id")   # agent docelowy tej samej organizacji (E8.7) — istnienie sprawdza handler
+            if target:
+                if not isinstance(target, str) or not re.fullmatch(r"[0-9a-fA-F-]{36}", target):
+                    raise ValueError(t("agents.errors.invalid_feature_rules"))
+                normalized["agent_id"] = target.lower()
+            out.append(normalized)
         return out
 
     @field_validator("pii_profile")
@@ -343,6 +349,16 @@ async def update_registry(
     if (data.pii_mode is not None or data.allowed_models is not None or data.model_id is not None
             or data.pii_profile is not None or data.feature_rules is not None):
         _require_gateway_settings_role(user)
+
+    # Agent docelowy reguły (E8.7): tylko aktywny agent tej samej organizacji (RLS — agent innej organizacji
+    # jest tu niewidoczny) i nie ten sam agent.
+    for rule in data.feature_rules or []:
+        target = rule.get("agent_id")
+        if not target:
+            continue
+        target_row = await agents_repo.get_agent_status(target)
+        if target_row is None or target_row["status"] != "active" or str(target_row["id"]) == str(agent_id):
+            raise HTTPException(422, t("agents.errors.invalid_feature_rules"))
 
     simple_values = {}
     for field in simple_fields:

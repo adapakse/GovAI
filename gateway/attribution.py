@@ -6,6 +6,10 @@ Atrybucja wywołania bez nagłówków X-GovAI-* (E8.2, docs/local-gateway-zero-c
   albo nazwy schematu odpowiedzi `response_format.json_schema.name` (`source: schema_name` — gdy wszystkie funkcje
   aplikacji mają wspólny komunikat systemowy, a różnią się schematem) → etykieta funkcji, gdy jedna aplikacja woła
   kilka funkcji jednym kluczem. Treść jest tylko czytana (jak przy PII), nie zapisywana.
+- reguła może wskazać agenta docelowego (`agent_id`, E8.7 „wariant A”): bramka stosuje wtedy jego tryb PII, polityki,
+  nadzór, modele i budżet, a zdarzenia audytu lądują na nim — klucz zostaje kluczem aplikacji. Cel może być tylko
+  agentem tej samej organizacji (konfiguracja administratora, nigdy z treści żądania); sprawdza to API przy zapisie,
+  a bramka przy każdym wywołaniu (agent nieznany/nieaktywny → odmowa, nie ciche przejście na agenta klucza).
 Ta sama logika w bramce hostowanej i Local Gateway.
 """
 from __future__ import annotations
@@ -22,6 +26,7 @@ logger = logging.getLogger(__name__)
 KEY_ATTRIBUTION_FIELDS = ("client", "feature")
 RULE_MATCHES = ("prefix", "contains", "regex")
 RULE_SOURCES = ("system", "schema_name")
+_UUID = re.compile(r"^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$")
 MAX_RULES = 20
 MAX_PATTERN_LEN = 200
 _REGEX_CACHE: dict[str, Optional[re.Pattern]] = {}
@@ -71,7 +76,13 @@ def _system_text(messages: list[dict]) -> str:
 
 
 def match_feature(rules: Any, messages: list[dict], body: Any = None) -> Optional[str]:
-    """Pierwsza pasująca reguła → etykieta funkcji. `source: system` (domyślnie): komunikat systemowy (pierwszy),
+    """Etykieta funkcji z pierwszej pasującej reguły (zob. match_rule)."""
+    rule = match_rule(rules, messages, body)
+    return rule["feature"] if rule else None
+
+
+def match_rule(rules: Any, messages: list[dict], body: Any = None) -> Optional[dict[str, Any]]:
+    """Pierwsza pasująca reguła → {feature, agent_id?}. `source: system` (domyślnie): komunikat systemowy (pierwszy),
     a gdy go nie ma — pierwsza wiadomość użytkownika (do 4000 znaków). `source: schema_name`: nazwa schematu
     `response_format.json_schema.name` z treści żądania."""
     if not isinstance(rules, list) or not rules:
@@ -95,12 +106,14 @@ def match_feature(rules: Any, messages: list[dict], body: Any = None) -> Optiona
             rx = _compiled(pattern)
             hit = bool(rx and rx.search(text))
         if hit:
-            return feature
+            target = str(rule.get("agent_id") or "")
+            return {"feature": feature, "agent_id": target if _UUID.match(target) else None}
     return None
 
 
 def validate_feature_rules(rules: Any) -> list[dict[str, str]]:
-    """Walidacja reguł (API i bramka): lista ≤ MAX_RULES słowników {source?, match, pattern, feature}. Rzuca ValueError."""
+    """Walidacja reguł (API i bramka): lista ≤ MAX_RULES słowników {source?, match, pattern, feature, agent_id?}.
+    Rzuca ValueError. Istnienie/aktywność agenta docelowego w tej samej organizacji sprawdza API (routers/agents.py)."""
     if rules is None:
         return []
     if not isinstance(rules, list) or len(rules) > MAX_RULES:
@@ -118,5 +131,11 @@ def validate_feature_rules(rules: Any) -> list[dict[str, str]]:
             raise ValueError("feature_rules")
         if match == "regex" and _compiled(pattern) is None:
             raise ValueError("feature_rules")
-        out.append({"source": source, "match": match, "pattern": pattern, "feature": feature})
+        normalized = {"source": source, "match": match, "pattern": pattern, "feature": feature}
+        target = rule.get("agent_id")
+        if target:
+            if not isinstance(target, str) or not _UUID.match(target):
+                raise ValueError("feature_rules")
+            normalized["agent_id"] = target.lower()
+        out.append(normalized)
     return out
