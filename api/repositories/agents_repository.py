@@ -264,3 +264,59 @@ async def fetch_stats_daily(agent_id: str, days: str) -> list:
            ORDER BY 1""",
         agent_id, days,
     )
+
+
+# ── Powiązania agenta: klucze API i reguły funkcji (ochrona przed wycofaniem używanego agenta) ──
+
+async def retire_dependencies(agent_id: str) -> dict[str, list[str]]:
+    """Co przestanie działać po wycofaniu agenta: aktywne klucze API przypięte do agenta oraz aktywni
+    agenci, których reguły funkcji kierują do niego wywołania (E8.7). Nazwy do komunikatu."""
+    pool = get_pool()
+    keys = await pool.fetch(
+        "SELECT name FROM api_keys WHERE agent_id = $1 AND active ORDER BY name", agent_id)
+    owners = await pool.fetch(
+        """SELECT DISTINCT a.name FROM agents a, jsonb_array_elements(COALESCE(a.feature_rules, '[]'::jsonb)) r
+            WHERE a.status <> 'retired' AND a.id <> $1 AND r->>'agent_id' = $1::text
+            ORDER BY a.name""", agent_id)
+    return {"api_keys": [r["name"] for r in keys], "rule_owners": [r["name"] for r in owners]}
+
+
+async def transfer_bindings(source_id: str, target_id: str) -> dict:
+    """Przenosi powiązania agenta source na target (ta sama organizacja — RLS): aktywne klucze API,
+    odwołania w regułach funkcji innych agentów oraz własne reguły funkcji source (gdy target ich nie ma).
+    Jedna transakcja (kontekst żądania)."""
+    pool = get_pool()
+    status = await pool.execute(
+        "UPDATE api_keys SET agent_id = $2 WHERE agent_id = $1 AND active", source_id, target_id)
+    keys_moved = int(status.split()[-1]) if status else 0
+
+    rules_rewritten = 0
+    rows = await pool.fetch(
+        """SELECT a.id, a.feature_rules FROM agents a
+            WHERE a.id <> $1 AND EXISTS (SELECT 1 FROM jsonb_array_elements(COALESCE(a.feature_rules, '[]'::jsonb)) r
+                                         WHERE r->>'agent_id' = $1::text)""", source_id)
+    for row in rows:
+        rules = row["feature_rules"] if isinstance(row["feature_rules"], list) else []
+        new_rules = []
+        for r in rules:
+            if isinstance(r, dict) and r.get("agent_id") == str(source_id):
+                r = {**r}
+                if str(row["id"]) == str(target_id):
+                    r.pop("agent_id")          # reguła celu wskazywałaby samego siebie — zostaje sama etykieta
+                else:
+                    r["agent_id"] = str(target_id)
+                rules_rewritten += 1
+            new_rules.append(r)
+        # Natywna lista — pula API ma kodek jsonb (bez json.dumps).
+        await pool.execute("UPDATE agents SET feature_rules = $2::jsonb, updated_at = NOW() WHERE id = $1",
+                           row["id"], new_rules)
+
+    copied = await pool.fetchval(
+        """UPDATE agents t SET feature_rules = s.feature_rules, updated_at = NOW()
+             FROM agents s
+            WHERE t.id = $2 AND s.id = $1
+              AND COALESCE(jsonb_array_length(s.feature_rules), 0) > 0
+              AND COALESCE(jsonb_array_length(t.feature_rules), 0) = 0
+           RETURNING jsonb_array_length(t.feature_rules)""", source_id, target_id)
+    return {"api_keys_moved": keys_moved, "rule_references_rewritten": rules_rewritten,
+            "feature_rules_copied": int(copied or 0)}

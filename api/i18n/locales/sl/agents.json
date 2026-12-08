@@ -17,6 +17,8 @@
     "invalid_pii_profile": "Neveljaven profil PII — polja: {fields}",
     "invalid_status": "Neveljaven status. Dovoljeno: {allowed}",
     "name_empty": "Ime agenta ne sme biti prazno",
-    "not_found": "Agent '{agent_id}' ne obstaja"
+    "not_found": "Agent '{agent_id}' ne obstaja",
+    "retire_has_dependencies": "Agent je še v uporabi — ključi API: {keys}; pravila funkcij agentov: {agents}. Pred umikom prenesite povezave na drugega agenta (POST /agents/{{id}}/transfer) ali onemogočite ključe, sicer aplikacije ne bodo več delovale.",
+    "transfer_invalid_target": "Ciljni agent mora biti drug, aktiven agent te organizacije."
   }
 }

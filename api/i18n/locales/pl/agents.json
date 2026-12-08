@@ -17,6 +17,8 @@
     "invalid_pii_profile": "Nieprawidłowy profil PII — pola: {fields}",
     "invalid_status": "Nieprawidłowy status. Dozwolone: {allowed}",
     "name_empty": "Nazwa agenta nie może być pusta",
-    "not_found": "Agent '{agent_id}' nie istnieje"
+    "not_found": "Agent '{agent_id}' nie istnieje",
+    "retire_has_dependencies": "Agent jest nadal używany — klucze API: {keys}; reguły funkcji agentów: {agents}. Przed wycofaniem przenieś powiązania na innego agenta (POST /agents/{{id}}/transfer) albo wyłącz klucze, inaczej aplikacje przestaną działać.",
+    "transfer_invalid_target": "Agent docelowy musi być innym, aktywnym agentem tej organizacji."
   }
 }

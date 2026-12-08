@@ -17,6 +17,8 @@
     "invalid_pii_profile": "Invalid PII profile — fields: {fields}",
     "invalid_status": "Invalid status. Allowed: {allowed}",
     "name_empty": "Agent name cannot be empty",
-    "not_found": "Agent '{agent_id}' does not exist"
+    "not_found": "Agent '{agent_id}' does not exist",
+    "retire_has_dependencies": "The agent is still in use — API keys: {keys}; feature rules of agents: {agents}. Before retiring it, transfer the bindings to another agent (POST /agents/{{id}}/transfer) or deactivate the keys, otherwise applications will stop working.",
+    "transfer_invalid_target": "The target agent must be another active agent of this organisation."
   }
 }

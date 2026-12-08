@@ -17,6 +17,8 @@
     "invalid_pii_profile": "Ungültiges PII-Profil — Felder: {fields}",
     "invalid_status": "Ungültiger Status. Zulässig: {allowed}",
     "name_empty": "Der Name des KI-Agenten darf nicht leer sein",
-    "not_found": "KI-Agent '{agent_id}' existiert nicht"
+    "not_found": "KI-Agent '{agent_id}' existiert nicht",
+    "retire_has_dependencies": "Der Agent wird noch verwendet — API-Schlüssel: {keys}; Funktionsregeln von Agenten: {agents}. Vor dem Außerbetriebnehmen die Verknüpfungen auf einen anderen Agenten übertragen (POST /agents/{{id}}/transfer) oder die Schlüssel deaktivieren, sonst funktionieren die Anwendungen nicht mehr.",
+    "transfer_invalid_target": "Der Zielagent muss ein anderer, aktiver Agent dieser Organisation sein."
   }
 }

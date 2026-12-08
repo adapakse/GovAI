@@ -17,6 +17,8 @@
     "invalid_pii_profile": "Profil PII invalid — câmpuri: {fields}",
     "invalid_status": "Stare nevalidă. Valori permise: {allowed}",
     "name_empty": "Numele agentului nu poate fi gol",
-    "not_found": "Agentul '{agent_id}' nu există"
+    "not_found": "Agentul '{agent_id}' nu există",
+    "retire_has_dependencies": "Agentul este încă folosit — chei API: {keys}; reguli de funcție ale agenților: {agents}. Înainte de retragere, transferați legăturile către alt agent (POST /agents/{{id}}/transfer) sau dezactivați cheile, altfel aplicațiile nu vor mai funcționa.",
+    "transfer_invalid_target": "Agentul țintă trebuie să fie alt agent activ al acestei organizații."
   }
 }
