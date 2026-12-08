@@ -17,6 +17,8 @@
     "invalid_pii_profile": "Perfil PII no válido — campos: {fields}",
     "invalid_status": "Estado no válido. Valores permitidos: {allowed}",
     "name_empty": "El nombre del agente no puede estar vacío",
-    "not_found": "El agente '{agent_id}' no existe"
+    "not_found": "El agente '{agent_id}' no existe",
+    "retire_has_dependencies": "El agente sigue en uso — claves API: {keys}; reglas de función de agentes: {agents}. Antes de retirarlo, transfiera los vínculos a otro agente (POST /agents/{{id}}/transfer) o desactive las claves; de lo contrario, las aplicaciones dejarán de funcionar.",
+    "transfer_invalid_target": "El agente de destino debe ser otro agente activo de esta organización."
   }
 }

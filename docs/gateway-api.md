@@ -300,6 +300,11 @@ Gdy aplikacji nie da się zmienić (zasada „0 zmian w kodzie klienta”, `docs
   musi być dozwolony u agenta docelowego. Bezpieczeństwo: cel ustawia administrator w konfiguracji agenta klucza
   (nigdy treść żądania); API przyjmuje tylko aktywnego agenta tej organizacji; bramka przy każdym wywołaniu sprawdza
   go ponownie — agent nieznany lub nieaktywny → `403 agent_inactive` (bez cichego przejścia na agenta klucza).
+- **Ochrona przed zerwaniem ruchu:** API odmawia wycofania agenta (`409`), do którego przypięty jest aktywny klucz
+  API albo który jest celem reguły funkcji innego aktywnego agenta. Przy ponownej rejestracji agenta (nowa klasyfikacja)
+  najpierw `POST /api/agents/{stary}/transfer` z `{"target_agent_id": "<nowy>"}` — przenosi aktywne klucze, odwołania
+  w regułach innych agentów i własne reguły (gdy nowy ich nie ma) — potem wycofanie starego. Zawieszenie
+  (`suspended`) pozostaje dozwolone jako świadome zatrzymanie ruchu.
 - Użytkownik końcowy bez kodu: pole `user` z API OpenAI jest traktowane jak `X-GovAI-End-User` (pseudonimizacja).
 
 **Ile kluczy — decyzja administratora organizacji.** Klucz przypięty do agenta woła wyłącznie tego agenta (bez

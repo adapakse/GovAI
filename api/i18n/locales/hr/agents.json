@@ -17,6 +17,8 @@
     "invalid_pii_profile": "Nevažeći PII profil — polja: {fields}",
     "invalid_status": "Neispravan status. Dopuštene vrijednosti: {allowed}",
     "name_empty": "Naziv agenta ne smije biti prazan",
-    "not_found": "Agent '{agent_id}' ne postoji"
+    "not_found": "Agent '{agent_id}' ne postoji",
+    "retire_has_dependencies": "Agent se još koristi — API ključevi: {keys}; pravila funkcija agenata: {agents}. Prije povlačenja prenesite poveznice na drugog agenta (POST /agents/{{id}}/transfer) ili deaktivirajte ključeve, inače aplikacije prestaju raditi.",
+    "transfer_invalid_target": "Ciljni agent mora biti drugi, aktivni agent ove organizacije."
   }
 }
