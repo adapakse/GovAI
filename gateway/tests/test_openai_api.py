@@ -1086,3 +1086,25 @@ def test_budget_checked_on_routed_target_agent(env, client):
     r = _post(client, {"messages": EXPENSE})
     assert r.status_code == 429 and env.audits[-1].agent_id == AGENT2_ID
     assert _post(client, {"messages": TRIP}).status_code == 200
+
+
+# ── PII bieżącej tury (bez historii rozmowy) — Dziennik ───────────────────────
+
+def test_pii_new_counts_only_current_turn(env, client):
+    env.agent.pii_mode = "audit"
+    msgs = [{"role": "system", "content": "Asystent. Kontakt serwisu: serwis@firma.pl"},
+            {"role": "user", "content": "Mój e-mail to jan.kowalski@firma.pl"},
+            {"role": "assistant", "content": "Zapisałem jan.kowalski@firma.pl"},
+            {"role": "user", "content": "Drugi adres: anna.nowak@firma.pl"}]
+    r = _post(client, {"messages": msgs})
+    assert r.status_code == 200, r.text
+    audit = env.audits[-1]
+    # całe żądanie: 3 adresy (bez komunikatu systemowego), bieżąca tura: 1
+    assert audit.pii_count == 3 and audit.metadata["pii_new"] == {"count": 1, "categories": ["EMAIL_ADDRESS"]}
+    # pierwsza wiadomość rozmowy — bieżąca tura = całość
+    _post(client, {"messages": msgs[:2]})
+    assert env.audits[-1].pii_count == 1 and env.audits[-1].metadata["pii_new"]["count"] == 1
+    # wynik narzędzia po odpowiedzi asystenta należy do bieżącej tury
+    tool_msgs = msgs[:3] + [{"role": "tool", "tool_call_id": "c1", "content": "Kontakt: ewa@firma.pl"}]
+    _post(client, {"messages": tool_msgs})
+    assert env.audits[-1].metadata["pii_new"]["count"] == 1 and env.audits[-1].pii_count == 3

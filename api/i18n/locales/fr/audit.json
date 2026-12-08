@@ -1,5 +1,6 @@
 {
   "errors": {
-    "call_not_found": "Appel '{call_id}' introuvable dans le journal"
+    "call_not_found": "Appel '{call_id}' introuvable dans le journal",
+    "invalid_period": "Période invalide — « au » doit être postérieur à « du »."
   }
 }

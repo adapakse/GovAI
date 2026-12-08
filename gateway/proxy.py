@@ -524,6 +524,8 @@ async def handle_chat_completion(request: Request, deployment: Optional[str] = N
 
     # Treść po akcjach profilu (pseudonymize/mask); audit → bez zmian. Tryb cienia: oryginał.
     clean_messages = messages if pii_shadow else profile_scan.messages
+    # PII bieżącej tury (bez historii rozmowy) — do Dziennika; pii_count/pii_categories = całe żądanie.
+    common_metadata["pii_new"] = {"count": profile_scan.new_count, "categories": profile_scan.new_categories}
     pii_fields = {
         "pii_categories": pii_result.pii_categories,
         "pii_count": pii_result.pii_count,

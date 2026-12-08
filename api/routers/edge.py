@@ -45,7 +45,7 @@ AUDIT_FIELDS = {
 METADATA_FIELDS = {
     "attribution", "has_images", "pii_mode", "pii_profile", "pii_actions", "pii_shadow", "pii_shadow_would_block",
     "oversight_id", "output_pii", "http_status", "block_reason_code", "block_reason_params",
-    "api_dialect", "deployment", "stream", "routed_from_agent", "routed_to_agent",
+    "api_dialect", "deployment", "stream", "routed_from_agent", "routed_to_agent", "pii_new",
 }
 ATTRIBUTION_FIELDS = {"feature", "end_user", "client", "api_key_id", "auth_via", "user_id"}
 EVENT_TYPES = {"call_completed", "blocked", "llm_error", "model_not_allowed", "no_eligible_provider",
@@ -219,6 +219,14 @@ class EdgeEvent(BaseModel):
         out = {k: val for k, val in v.items() if k in METADATA_FIELDS}
         if isinstance(out.get("attribution"), dict):
             out["attribution"] = {k: str(val)[:128] for k, val in out["attribution"].items() if k in ATTRIBUTION_FIELDS}
+        if "pii_new" in out:
+            pn = out["pii_new"] if isinstance(out["pii_new"], dict) else {}
+            cats = pn.get("categories") if isinstance(pn.get("categories"), list) else []
+            try:
+                count = max(0, int(pn.get("count") or 0))
+            except (TypeError, ValueError):
+                count = 0
+            out["pii_new"] = {"count": count, "categories": [str(c)[:40] for c in cats[:20]]}
         if len(str(out)) > 8000:
             raise ValueError("metadata too large")
         return out

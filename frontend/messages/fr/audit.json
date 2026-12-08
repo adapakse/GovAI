@@ -18,6 +18,8 @@
       "openaiUser": "Champ user",
       "piiCategories": "Catégories de DCP",
       "piiMode": "Mode PII",
+      "piiNew": "Données personnelles dans le message actuel",
+      "piiTotal": "Données personnelles dans toute la requête (avec historique)",
       "result": "Résultat",
       "taskId": "Task ID"
     },
@@ -30,23 +32,49 @@
     "yes": "oui"
   },
   "filters": {
+    "agent": {
+      "all": "Tous les agents"
+    },
     "days": {
       "1": "Dernier jour",
       "7": "7 derniers jours",
-      "30": "30 derniers jours"
+      "30": "30 derniers jours",
+      "custom": "Plage personnalisée"
     },
+    "feature": {
+      "all": "Toutes les fonctions"
+    },
+    "from": "Du",
     "pii": {
       "all": "Toutes (DCP)",
+      "new": "Données personnelles dans le message actuel",
       "with": "Avec DCP détectées",
       "without": "Sans DCP"
     },
+    "piiCategory": {
+      "all": "Toutes les catégories"
+    },
+    "reset": "Effacer les filtres",
     "result": {
       "all": "Tous les résultats"
-    }
+    },
+    "to": "Au"
   },
   "header": {
     "subtitle": "Enregistrement inaltérable de tous les appels des agents IA",
     "title": "Journal d’audit"
+  },
+  "piiCategory": {
+    "CREDIT_CARD": "Carte de paiement",
+    "DATE_TIME": "Date / heure",
+    "EMAIL_ADDRESS": "E-mail",
+    "IBAN_CODE": "IBAN",
+    "LOCATION": "Lieu",
+    "PERSON": "Personne",
+    "PHONE_NUMBER": "Téléphone",
+    "PL_ID_CARD": "Carte d’identité",
+    "PL_NIP": "NIP",
+    "PL_PESEL": "PESEL"
   },
   "table": {
     "columns": {
@@ -59,8 +87,11 @@
       "time": "Heure"
     },
     "empty": "Aucune entrée sur cette période",
+    "loadError": "Impossible de charger le journal.",
     "loading": "Chargement...",
     "piiEntities": "{count, plural, one {# entité} other {# entités}}",
+    "piiHistory": "+{count} dans l’historique",
+    "piiTotalHint": "Dans toute la requête (avec l’historique) : {count}",
     "show": "Afficher"
   }
 }

@@ -18,6 +18,8 @@
       "openaiUser": "Câmpul user",
       "piiCategories": "Categorii de date personale",
       "piiMode": "Mod PII",
+      "piiNew": "Date personale în mesajul curent",
+      "piiTotal": "Date personale în întreaga cerere (cu istoric)",
       "result": "Rezultat",
       "taskId": "Task ID"
     },
@@ -30,23 +32,49 @@
     "yes": "da"
   },
   "filters": {
+    "agent": {
+      "all": "Toți agenții"
+    },
     "days": {
       "1": "Ultima zi",
       "7": "Ultimele 7 zile",
-      "30": "Ultimele 30 de zile"
+      "30": "Ultimele 30 de zile",
+      "custom": "Interval personalizat"
     },
+    "feature": {
+      "all": "Toate funcțiile"
+    },
+    "from": "De la",
     "pii": {
       "all": "Toate (date personale)",
+      "new": "Date personale în mesajul curent",
       "with": "Cu date personale detectate",
       "without": "Fără date personale"
     },
+    "piiCategory": {
+      "all": "Toate categoriile"
+    },
+    "reset": "Șterge filtrele",
     "result": {
       "all": "Toate rezultatele"
-    }
+    },
+    "to": "Până la"
   },
   "header": {
     "subtitle": "Evidență imuabilă a tuturor apelurilor agenților AI",
     "title": "Jurnal de audit"
+  },
+  "piiCategory": {
+    "CREDIT_CARD": "Card de plată",
+    "DATE_TIME": "Dată / oră",
+    "EMAIL_ADDRESS": "E-mail",
+    "IBAN_CODE": "IBAN",
+    "LOCATION": "Locație",
+    "PERSON": "Persoană",
+    "PHONE_NUMBER": "Telefon",
+    "PL_ID_CARD": "Carte de identitate",
+    "PL_NIP": "NIP",
+    "PL_PESEL": "PESEL"
   },
   "table": {
     "columns": {
@@ -59,8 +87,11 @@
       "time": "Ora"
     },
     "empty": "Nicio înregistrare în această perioadă",
+    "loadError": "Jurnalul nu a putut fi încărcat.",
     "loading": "Se încarcă...",
     "piiEntities": "{count, plural, one {# entitate} few {# entități} other {# de entități}}",
+    "piiHistory": "+{count} în istoricul conversației",
+    "piiTotalHint": "În întreaga cerere (cu istoricul): {count}",
     "show": "Afișați"
   }
 }
