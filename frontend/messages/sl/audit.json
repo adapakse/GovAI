@@ -18,6 +18,8 @@
       "openaiUser": "Polje user",
       "piiCategories": "Kategorije PII",
       "piiMode": "Način PII",
+      "piiNew": "Osebni podatki v trenutnem sporočilu",
+      "piiTotal": "Osebni podatki v celotni zahtevi (z zgodovino)",
       "result": "Rezultat",
       "taskId": "Task ID"
     },
@@ -30,23 +32,49 @@
     "yes": "da"
   },
   "filters": {
+    "agent": {
+      "all": "Vsi agenti"
+    },
     "days": {
       "1": "Zadnji dan",
       "7": "Zadnjih 7 dni",
-      "30": "Zadnjih 30 dni"
+      "30": "Zadnjih 30 dni",
+      "custom": "Lastno obdobje"
     },
+    "feature": {
+      "all": "Vse funkcije"
+    },
+    "from": "Od",
     "pii": {
       "all": "Vsi (PII)",
+      "new": "Osebni podatki v trenutnem sporočilu",
       "with": "Z zaznanimi PII",
       "without": "Brez PII"
     },
+    "piiCategory": {
+      "all": "Vse kategorije"
+    },
+    "reset": "Počisti filtre",
     "result": {
       "all": "Vsi rezultati"
-    }
+    },
+    "to": "Do"
   },
   "header": {
     "subtitle": "Nespremenljiv zapis vseh klicev agentov UI",
     "title": "Revizijski dnevnik"
+  },
+  "piiCategory": {
+    "CREDIT_CARD": "Plačilna kartica",
+    "DATE_TIME": "Datum / čas",
+    "EMAIL_ADDRESS": "E-pošta",
+    "IBAN_CODE": "IBAN",
+    "LOCATION": "Lokacija",
+    "PERSON": "Oseba",
+    "PHONE_NUMBER": "Telefon",
+    "PL_ID_CARD": "Osebna izkaznica",
+    "PL_NIP": "NIP",
+    "PL_PESEL": "PESEL"
   },
   "table": {
     "columns": {
@@ -59,8 +87,11 @@
       "time": "Čas"
     },
     "empty": "V tem obdobju ni vnosov",
+    "loadError": "Dnevnika ni bilo mogoče naložiti.",
     "loading": "Nalaganje ...",
     "piiEntities": "{count, plural, one {# entiteta} two {# entiteti} few {# entitete} other {# entitet}}",
+    "piiHistory": "+{count} v zgodovini pogovora",
+    "piiTotalHint": "V celotni zahtevi (z zgodovino pogovora): {count}",
     "show": "Prikaži"
   }
 }

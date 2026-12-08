@@ -220,6 +220,9 @@ export interface AuditEntry {
   policy_result: PolicyResult;
   pii_categories: string[];
   pii_count: number;
+  // PII bieżącej wiadomości (bez historii rozmowy) — wpisy od 2026-12-08; brak = znana tylko liczba z całego żądania
+  pii_new_count?: number;
+  pii_new_categories?: string[];
   latency_ms: number | null;
   cost_eur: number | null;
   block_reason: string | null;
@@ -324,7 +327,49 @@ export interface ComplianceReport {
 
 // ── API calls ────────────────────────────────────────────────────────────────
 
+// ── Wykorzystanie i budżety (/usage) ──────────────────────────────────────────
+export type BudgetEnforcement = 'off' | 'alert' | 'block';
+export type BudgetState = 'no_budget' | 'ok' | 'at_risk' | 'threshold' | 'exceeded' | 'blocked';
+
+export interface UsageRow {
+  key: string; label: string; cost_eur: number; calls: number;
+  tokens_in: number; tokens_out: number; blocked: number;
+}
+
+export interface AgentBudget {
+  agent_id: string; agent_name: string; agent_status: string; risk_level: string;
+  monthly_budget_eur: number; cost_alert_threshold_eur: number; effective_threshold_eur: number;
+  budget_enforcement: BudgetEnforcement; budget_notify_emails: string[];
+  owner_email: string; technical_contact_email: string | null;
+  month_spend_eur: number; month_calls: number; month_budget_blocked: number;
+  percent_used: number | null; forecast_eur: number; state: BudgetState;
+}
+
+export interface UsageReport {
+  period: { from: string; to: string; bucket: 'hour' | 'day' };
+  totals: { cost_eur: number; calls: number; tokens_in: number; tokens_out: number; blocked: number;
+            budget_blocked: number; errors: number; avg_latency_ms: number };
+  timeseries: { bucket: string; cost_eur: number; calls: number; blocked: number }[];
+  breakdowns: { agent: UsageRow[]; feature: UsageRow[]; client: UsageRow[]; model: UsageRow[] };
+  filters: { agents: { id: string; name: string }[]; features: string[]; clients: string[] };
+  budgets: AgentBudget[];
+  month: string;
+}
+
+export interface BudgetAlert {
+  id: number; agent_id: string; agent_name: string; period: string; level: 'threshold' | 'exceeded';
+  spend_eur: number; budget_eur: number; threshold_eur: number | null; enforcement: BudgetEnforcement;
+  recipients: string[]; delivery: 'pending' | 'sent' | 'partial' | 'failed' | 'not_configured' | 'no_recipients';
+  created_at: string;
+}
+
 export const api = {
+  usage: {
+    report: (params: Record<string, string>) =>
+      get<UsageReport>(`/usage?${new URLSearchParams(params).toString()}`),
+    alerts: (params: Record<string, string>) =>
+      get<BudgetAlert[]>(`/usage/alerts?${new URLSearchParams(params).toString()}`),
+  },
   dashboard: {
     summary: (days = 7) => get<DashboardSummary>(`/dashboard/summary?days=${days}`),
     timeline: (hours = 24) =>
@@ -362,6 +407,8 @@ export const api = {
       return get<AuditEntry[]>(`/audit${q}`);
     },
     summary: (days = 7) => get(`/audit/summary?days=${days}`),
+    filters: (params: Record<string, string>) =>
+      get<{ features: string[]; pii_categories: string[] }>(`/audit/filters?${new URLSearchParams(params).toString()}`),
   },
   reports: {
     agentPdfUrl: (id: string) => `${API}/agents/${id}/report/pdf`,

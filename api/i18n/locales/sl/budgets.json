@@ -1,0 +1,13 @@
+{
+  "email": {
+    "body_exceeded": "Poraba agenta »{agent}« v mesecu {period} znaša {spend} EUR in je prekoračila proračun {budget} EUR.",
+    "body_threshold": "Poraba agenta »{agent}« v mesecu {period} znaša {spend} EUR, kar je {percent} % proračuna {budget} EUR (prag opozorila: {threshold} EUR).",
+    "enforcement_alert": "Agent je v načinu obvestil: klici se izvajajo naprej. Če jih želite ustaviti ob prekoračitvi proračuna, nastavite način blokade.",
+    "enforcement_block": "Agent je v načinu blokade: prehod GovAI zavrača njegove klice do konca meseca ali do povečanja proračuna.",
+    "enforcement_off": "Nadzor proračuna tega agenta je izklopljen.",
+    "footer": "To sporočilo prejemate kot skrbnik organizacije ali oseba, odgovorna za agenta v GovAI. Sporočilo ne vsebuje vsebine klicev.",
+    "link": "Podrobnosti in nastavitve proračuna: {url}",
+    "subject_exceeded": "GovAI: agent »{agent}« je prekoračil mesečni proračun ({period})",
+    "subject_threshold": "GovAI: agent »{agent}« je porabil {percent} % proračuna ({period})"
+  }
+}

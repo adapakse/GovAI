@@ -203,6 +203,34 @@ async def _test_bundle_config_source(cfg, store, monkeypatch):
     assert await src.providers(TENANT, "internal") == []
 
 
+def test_budget_state_from_heartbeat(cfg, store):
+    return asyncio.run(_test_budget_state_from_heartbeat(cfg, store))
+
+
+async def _test_budget_state_from_heartbeat(cfg, store):
+    """Budżet (030): lista zablokowanych agentów z heartbeatu, trwała między restartami, tylko w trybie block."""
+    pf = Platform(); store.pin_platform_key("k", pf.pub_b64); store.accept(pf.sign(payload()), TENANT, GW)
+    src = BundleConfigSource(store, cfg, TENANT); await src.start()
+    agent = await src.agent(TENANT, AGENT)
+    agent.budget_enforcement = "block"
+    assert await src.budget_exhausted(TENANT, agent) is False
+    src.update_budget_state([AGENT])
+    assert await src.budget_exhausted(TENANT, agent) is True
+    agent.budget_enforcement = "alert"
+    assert await src.budget_exhausted(TENANT, agent) is False     # tryb alert — nigdy nie blokuje
+    agent.budget_enforcement = "block"
+    # restart: stan z pliku obok pakietu
+    src2 = BundleConfigSource(store, cfg, TENANT); await src2.start()
+    assert await src2.budget_exhausted(TENANT, agent) is True
+    src2.update_budget_state(None)                                 # starsza platforma — bez zmian
+    assert await src2.budget_exhausted(TENANT, agent) is True
+    src2.update_budget_state([])
+    assert await src2.budget_exhausted(TENANT, agent) is False
+    # blokada z poprzedniego miesiąca nie obowiązuje
+    src2.update_budget_state([AGENT]); src2._budget_month = "2000-01"
+    assert await src2.budget_exhausted(TENANT, agent) is False
+
+
 def test_bundle_config_source_without_bundle_fails_closed(cfg, store):
     return asyncio.run(_test_bundle_config_source_without_bundle_fails_closed(cfg, store))
 

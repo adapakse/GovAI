@@ -1,0 +1,13 @@
+{
+  "email": {
+    "body_exceeded": "Cheltuielile agentului „{agent}” în luna {period} sunt de {spend} EUR și au depășit bugetul de {budget} EUR.",
+    "body_threshold": "Cheltuielile agentului „{agent}” în luna {period} sunt de {spend} EUR, adică {percent}% din bugetul de {budget} EUR (prag de avertizare: {threshold} EUR).",
+    "enforcement_alert": "Agentul este în mod notificări: apelurile continuă. Pentru a le opri la depășirea bugetului, setați modul blocare.",
+    "enforcement_block": "Agentul este în mod blocare: gateway-ul GovAI îi respinge apelurile până la sfârșitul lunii sau până la mărirea bugetului.",
+    "enforcement_off": "Controlul bugetului pentru acest agent este dezactivat.",
+    "footer": "Primiți acest mesaj ca administrator al organizației sau persoană responsabilă de agent în GovAI. Mesajul nu conține conținutul apelurilor.",
+    "link": "Detalii și setări ale bugetului: {url}",
+    "subject_exceeded": "GovAI: agentul „{agent}” și-a depășit bugetul lunar ({period})",
+    "subject_threshold": "GovAI: agentul „{agent}” a folosit {percent}% din buget ({period})"
+  }
+}

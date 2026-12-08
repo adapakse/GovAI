@@ -12,6 +12,7 @@
     "tenantInactive": "Organizacija je začasno onemogočena ali izbrisana — dostop je blokiran.",
     "userInactive": "Uporabniški račun je blokiran ali ne obstaja."
   },
+  "budgetExceeded": "Agent '{agent}' je prekoračil mesečni proračun ({budget} EUR). Klici so ustavljeni do konca meseca ali do povečanja proračuna v GovAI.",
   "configUnavailable": "Konfiguracija prehoda ni na voljo (ni konfiguracijskega paketa ali je paket potekel) — poskusite znova pozneje.",
   "internal": "Notranja napaka prehoda GovAI.",
   "invalidJson": "Telo zahteve mora biti objekt JSON.",

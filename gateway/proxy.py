@@ -461,6 +461,18 @@ async def handle_chat_completion(request: Request, deployment: Optional[str] = N
                 common_metadata["routed_from_agent"] = agent.id
                 agent = target
 
+    # Budżet agenta (030): w trybie block po przekroczeniu miesięcznego budżetu — 429 jak „insufficient_quota”
+    # dostawcy, przed PII, politykami i wyborem dostawcy (nic nie trafia do modelu). Agent po regułach (E8.7).
+    budget_check = getattr(runtime.config, "budget_exhausted", None)
+    if budget_check is not None and await budget_check(tenant_id, agent):
+        logger.warning("Agent %s przekroczył budżet %.2f EUR — wywołanie odrzucone", agent.name, agent.monthly_budget_eur)
+        audit(
+            agent_id=agent.id, agent_name=agent.name, event_type="budget_exceeded", policy_result="blocked",
+            model_used=agent.model_id, **_block_reason("budget_exceeded", budget=f"{agent.monthly_budget_eur:.2f}"),
+        )
+        raise GatewayError(429, t("errors.budgetExceeded", agent=agent.name, budget=f"{agent.monthly_budget_eur:.2f}"),
+                           code="budget_exceeded", type="insufficient_quota")
+
     pii_mode = agent.pii_mode if agent.pii_mode in PII_MODES else "mask"
     common_metadata["pii_mode"] = pii_mode
     # Profil PII (E1.4/E1.6): kategoria × źródło → akcja — z agents.pii_profile, a bez niego z pii_mode.
@@ -512,6 +524,8 @@ async def handle_chat_completion(request: Request, deployment: Optional[str] = N
 
     # Treść po akcjach profilu (pseudonymize/mask); audit → bez zmian. Tryb cienia: oryginał.
     clean_messages = messages if pii_shadow else profile_scan.messages
+    # PII bieżącej tury (bez historii rozmowy) — do Dziennika; pii_count/pii_categories = całe żądanie.
+    common_metadata["pii_new"] = {"count": profile_scan.new_count, "categories": profile_scan.new_categories}
     pii_fields = {
         "pii_categories": pii_result.pii_categories,
         "pii_count": pii_result.pii_count,

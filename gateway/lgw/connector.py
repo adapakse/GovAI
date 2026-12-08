@@ -30,9 +30,10 @@ class Connector:
     def __init__(self, cfg: LgwSettings, identity: Identity, store: BundleStore, outbox: Outbox,
                  on_bundle: Optional[Callable[[], Awaitable[None]]] = None,
                  on_command: Optional[Callable[[dict], Awaitable[dict]]] = None,
-                 journal: Optional[Journal] = None):
+                 journal: Optional[Journal] = None,
+                 on_heartbeat: Optional[Callable[[dict], None]] = None):
         self.cfg, self.identity, self.store, self.outbox, self.journal = cfg, identity, store, outbox, journal
-        self.on_bundle, self.on_command = on_bundle, on_command
+        self.on_bundle, self.on_command, self.on_heartbeat = on_bundle, on_command, on_heartbeat
         self._client = httpx.AsyncClient(base_url=cfg.platform_url, timeout=30.0)
         self._tasks: list[asyncio.Task] = []
         self.last_ok: Optional[float] = None
@@ -165,6 +166,11 @@ class Connector:
         if res.get("journal_anchor") in ("conflict", "regressed"):
             logger.error("Platforma zgłasza niezgodność kotwicy dziennika treści (%s) — lokalny dziennik mógł zostać "
                          "zmieniony; uruchom: govai-lgw verify-journal", res["journal_anchor"])
+        if self.on_heartbeat:
+            try:
+                self.on_heartbeat(res)
+            except Exception:
+                logger.exception("Obsługa odpowiedzi heartbeatu nie powiodła się")
         return res
 
     async def fetch_anchors(self, after_seq: int = 0) -> list[dict]:

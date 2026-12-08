@@ -41,6 +41,10 @@ class ConfigSource(Protocol):
     async def health(self) -> dict[str, str]:
         """Stan zależności źródła konfiguracji ({nazwa: "ok" | "error: …"})."""
 
+    async def budget_exhausted(self, tenant_id: str, agent: AgentRecord) -> bool:
+        """Czy agent przekroczył budżet w trybie block (030) — bramka odrzuca wtedy wywołanie (429)."""
+        ...
+
     async def unavailable(self) -> Optional[str]:
         """Powód, dla którego konfiguracja jest niedostępna i wywołania mają być odrzucane 503
         (np. Local Gateway bez pakietu albo z pakietem po max_stale przy STALE_BEHAVIOUR=reject);
@@ -105,6 +109,20 @@ class DbConfigSource:
 
     async def unavailable(self) -> Optional[str]:
         return None   # bramka hostowana: brak bazy objawia się błędami per zapytanie (fail closed w auth)
+
+    async def budget_exhausted(self, tenant_id: str, agent: AgentRecord) -> bool:
+        """Budżet (030): agent w trybie block z wydatkiem w bieżącym miesiącu UTC >= monthly_budget_eur.
+        Wydatek z audit_log organizacji (bramka hostowana + importy z bramek lokalnych), w pamięci podręcznej 30 s.
+        Błąd bazy → False (budżet to kontrola kosztów, nie bezpieczeństwa — nie zatrzymujemy ruchu awarią)."""
+        if agent.budget_enforcement != "block" or (agent.monthly_budget_eur or 0) <= 0:
+            return False
+        from database import agent_month_spend
+        try:
+            spend = await agent_month_spend(tenant_id, agent.id)
+        except Exception:
+            logging.getLogger(__name__).exception("Budżet agenta %s: nie udało się policzyć wydatku", agent.id)
+            return False
+        return spend >= float(agent.monthly_budget_eur)
 
     async def health(self) -> dict[str, str]:
         from database import raw_pool

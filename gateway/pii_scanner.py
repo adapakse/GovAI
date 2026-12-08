@@ -166,12 +166,17 @@ def _is_checksum_false_positive(entity_type: str, value: str) -> bool:
 
 class ProfileScanResult:
     """Wynik scan_with_profile. `categories`/`count` — encje, na które profil zareagował (audit lub
-    mocniej); `actions` — encja → zastosowana akcja; `blocking` — encje z akcją block."""
+    mocniej) w CAŁYM żądaniu (z historią rozmowy); `new_categories`/`new_count` — tylko w bieżącej turze
+    (wiadomości po ostatniej odpowiedzi asystenta), żeby audyt nie liczył wielokrotnie tych samych danych
+    z historii; `actions` — encja → zastosowana akcja; `blocking` — encje z akcją block."""
 
-    def __init__(self, messages, categories, count, actions, blocking, pseudonymizer):
+    def __init__(self, messages, categories, count, actions, blocking, pseudonymizer,
+                 new_categories=None, new_count=0):
         self.messages = messages
         self.categories = categories
         self.count = count
+        self.new_categories = new_categories or []
+        self.new_count = new_count
         self.actions = actions
         self.blocking = blocking
         self.pseudonymizer = pseudonymizer
@@ -242,11 +247,16 @@ class PIIScanner:
         kategorie blokujące i pseudonimizator do przywrócenia wartości w odpowiedzi."""
         pseudo = Pseudonymizer()
         counts: dict[str, int] = {}
+        new_counts: dict[str, int] = {}
         actions_taken: dict[str, str] = {}
         blocking: set[str] = set()
         out: list[dict] = []
+        # Bieżąca tura = wiadomości po ostatniej odpowiedzi asystenta (cała historia jest skanowana i
+        # przetwarzana jak dotąd — rozróżnienie służy tylko liczeniu w audycie).
+        last_assistant = max((i for i, m in enumerate(messages) if isinstance(m, dict) and m.get("role") == "assistant"),
+                             default=-1)
 
-        for msg in messages:
+        for index, msg in enumerate(messages):
             source = msg.get("role") if isinstance(msg, dict) else None
             source = source if source in ("system", "user", "tool", "assistant") else "user"
             new_msg = msg
@@ -269,6 +279,8 @@ class PIIScanner:
                     if act == "allow":
                         continue
                     counts[r.entity_type] = counts.get(r.entity_type, 0) + 1
+                    if index > last_assistant:
+                        new_counts[r.entity_type] = new_counts.get(r.entity_type, 0) + 1
                     actions_taken[r.entity_type] = act
                     if act == "block":
                         blocking.add(r.entity_type)
@@ -287,6 +299,8 @@ class PIIScanner:
             actions=actions_taken,
             blocking=sorted(blocking),
             pseudonymizer=pseudo,
+            new_categories=sorted(new_counts),
+            new_count=sum(new_counts.values()),
         )
 
     def scan(self, messages: list[dict], lang: str = "pl", mask: bool = True) -> PIIScanResult:

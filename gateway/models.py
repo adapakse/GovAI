@@ -43,6 +43,8 @@ class AgentRecord:
     pii_profile: Optional[dict] = None
     # Reguły funkcji po komunikacie systemowym (E8.2, agents.feature_rules JSONB) — atrybucja bez nagłówków.
     feature_rules: list = field(default_factory=list)
+    # Budżet (030): off | alert | block — w trybie block bramka odrzuca wywołania po przekroczeniu monthly_budget_eur
+    budget_enforcement: str = "alert"
 
     def effective_allowed_models(self) -> list[str]:
         """Modele, które aplikacja może wskazać polem "model": model_id + allowed_models."""

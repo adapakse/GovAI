@@ -1,5 +1,6 @@
 {
   "agent_inactive": "Agent has status '{status}' — call rejected before processing",
+  "budget_exceeded": "Monthly agent budget exceeded ({budget} EUR) — block mode",
   "llm_error": "Language model error ({provider}): {error}",
   "model_not_allowed": "Model '{model}' is not on the agent’s list of allowed models",
   "no_eligible_provider": "No model provider is able to serve the agent's model '{model}' at the required data sensitivity level '{sensitivity}'. Either no active provider supports this sensitivity level, or none of the eligible providers lists this model (the gateway deliberately does not silently substitute a different model). Contact your administrator — activate a provider that supports this model and sensitivity level, or lower the data sensitivity of the request.",

@@ -18,6 +18,8 @@
       "openaiUser": "Feld user",
       "piiCategories": "Kategorien personenbez. Daten",
       "piiMode": "PII-Modus",
+      "piiNew": "Personenbez. Daten in der aktuellen Nachricht",
+      "piiTotal": "Personenbez. Daten in der gesamten Anfrage (mit Verlauf)",
       "result": "Ergebnis",
       "taskId": "Task ID"
     },
@@ -30,23 +32,49 @@
     "yes": "ja"
   },
   "filters": {
+    "agent": {
+      "all": "Alle Agenten"
+    },
     "days": {
       "1": "Letzter Tag",
       "7": "Letzte 7 Tage",
-      "30": "Letzte 30 Tage"
+      "30": "Letzte 30 Tage",
+      "custom": "Eigener Zeitraum"
     },
+    "feature": {
+      "all": "Alle Funktionen"
+    },
+    "from": "Von",
     "pii": {
       "all": "Alle (personenbez. Daten)",
+      "new": "Personenbezogene Daten in der aktuellen Nachricht",
       "with": "Mit erkannten personenbez. Daten",
       "without": "Ohne personenbez. Daten"
     },
+    "piiCategory": {
+      "all": "Alle Kategorien"
+    },
+    "reset": "Filter zurücksetzen",
     "result": {
       "all": "Alle Ergebnisse"
-    }
+    },
+    "to": "Bis"
   },
   "header": {
     "subtitle": "Unveränderliche Aufzeichnung aller Aufrufe von KI-Agenten",
     "title": "Audit-Log"
+  },
+  "piiCategory": {
+    "CREDIT_CARD": "Zahlungskarte",
+    "DATE_TIME": "Datum / Uhrzeit",
+    "EMAIL_ADDRESS": "E-Mail",
+    "IBAN_CODE": "IBAN",
+    "LOCATION": "Ort",
+    "PERSON": "Person",
+    "PHONE_NUMBER": "Telefon",
+    "PL_ID_CARD": "Personalausweis",
+    "PL_NIP": "NIP",
+    "PL_PESEL": "PESEL"
   },
   "table": {
     "columns": {
@@ -59,8 +87,11 @@
       "time": "Zeit"
     },
     "empty": "Keine Einträge in diesem Zeitraum",
+    "loadError": "Das Protokoll konnte nicht geladen werden.",
     "loading": "Wird geladen...",
     "piiEntities": "{count, plural, one {# Entität} other {# Entitäten}}",
+    "piiHistory": "+{count} im Gesprächsverlauf",
+    "piiTotalHint": "In der gesamten Anfrage (mit Gesprächsverlauf): {count}",
     "show": "Anzeigen"
   }
 }

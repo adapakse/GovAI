@@ -1,0 +1,144 @@
+{
+  "actions": {
+    "exportCsv": "Izvoz CSV",
+    "refresh": "Osvježi"
+  },
+  "alerts": {
+    "col": {
+      "agent": "Agent",
+      "date": "Datum",
+      "delivery": "Slanje",
+      "level": "Prag",
+      "recipients": "Primatelji",
+      "spend": "Potrošnja / proračun"
+    },
+    "delivery": {
+      "failed": "pogreška slanja",
+      "no_recipients": "nema primatelja",
+      "not_configured": "samo u ploči (pošta nije konfigurirana)",
+      "partial": "djelomično poslano",
+      "pending": "u tijeku",
+      "sent": "poslano"
+    },
+    "empty": "Nema obavijesti u odabranom razdoblju.",
+    "level": {
+      "exceeded": "Prekoračenje",
+      "threshold": "Upozorenje"
+    },
+    "recipients": "primatelja: {count}",
+    "subtitle": "Jedna obavijest po agentu, mjesecu i pragu. Primatelji: administratori organizacije, vlasnik i tehnički kontakt agenta te dodatne adrese.",
+    "title": "Obavijesti o proračunu"
+  },
+  "breakdown": {
+    "col": {
+      "blocked": "Blokirani",
+      "calls": "Pozivi",
+      "cost": "Trošak",
+      "name": "Naziv",
+      "share": "Udio u trošku",
+      "tokensIn": "Ulazni tokeni",
+      "tokensOut": "Izlazni tokeni"
+    },
+    "empty": "Nema podataka u odabranom razdoblju.",
+    "tab": {
+      "agent": "Agent",
+      "client": "Klijent",
+      "feature": "Funkcija",
+      "model": "Model"
+    },
+    "title": "Raspodjela troškova",
+    "unlabeled": "(bez oznake)"
+  },
+  "budgets": {
+    "calls": "poziva: {count}",
+    "col": {
+      "agent": "Agent",
+      "forecast": "Prognoza",
+      "mode": "Način",
+      "spend": "Potrošnja u mjesecu",
+      "state": "Stanje",
+      "used": "Iskorištenost proračuna"
+    },
+    "edit": "Postavi proračun",
+    "empty": "Nema agenata.",
+    "none": "bez proračuna",
+    "of": "od {budget}",
+    "rejected": "odbijeno: {count}",
+    "subtitle": "Mjesec {month} (UTC). Prognoza pretpostavlja dosadašnji tempo potrošnje u mjesecu.",
+    "thresholdMarker": "prag upozorenja: {value}",
+    "title": "Proračuni agenata"
+  },
+  "chart": {
+    "calls": "Pozivi",
+    "cost": "Trošak",
+    "titleDaily": "Trošak i pozivi po danu (UTC)",
+    "titleHourly": "Trošak i pozivi po satu (UTC)"
+  },
+  "edit": {
+    "alwaysNotified": "Uvijek obaviješteni: administratori organizacije, vlasnik agenta ({owner}) i tehnički kontakt ({technical}). Adrese odvojite novim retkom ili zarezom.",
+    "budget": "Mjesečni proračun (EUR)",
+    "budgetHelp": "0 ili prazno = bez proračuna. Kalendarski mjesec, UTC.",
+    "cancel": "Odustani",
+    "emails": "Dodatni primatelji obavijesti",
+    "error": "Proračun nije moguće spremiti.",
+    "invalidNumber": "Iznose unesite kao nenegativne brojeve.",
+    "mode": "Način kontrole",
+    "save": "Spremi",
+    "saving": "Spremanje…",
+    "threshold": "Prag upozorenja (EUR)",
+    "thresholdHelp": "Nakon prekoračenja primatelji dobivaju upozorenje. Mora biti niži od proračuna.",
+    "thresholdPlaceholder": "zadano 80 % proračuna",
+    "thresholdTooHigh": "Prag upozorenja mora biti niži od proračuna.",
+    "title": "Proračun agenta „{agent}”"
+  },
+  "filters": {
+    "agent": "Agent",
+    "all": "Svi",
+    "client": "Klijent (aplikacija)",
+    "feature": "Funkcija"
+  },
+  "kpi": {
+    "avgCost": "prosječno {value} / poziv",
+    "blocked": "Blokirani",
+    "budgetBlocked": "Odbijeni zbog proračuna",
+    "calls": "Pozivi",
+    "cost": "Trošak",
+    "errors": "pogreške: {count}",
+    "latency": "prosječno vrijeme {ms} ms",
+    "tokens": "Tokeni",
+    "tokensSub": "{in} ulaz / {out} izlaz"
+  },
+  "loadError": "Podatke nije moguće učitati.",
+  "loading": "Učitavanje…",
+  "mode": {
+    "alert": "Obavijesti",
+    "block": "Blokada",
+    "off": "Bez kontrole"
+  },
+  "modeHelp": {
+    "alert": "E-pošta pri pragu upozorenja i pri prekoračenju proračuna; pozivi se nastavljaju.",
+    "block": "Kao obavijesti, a nakon prekoračenja proračuna pristupnik odbija pozive agenta (HTTP 429 budget_exceeded) do kraja mjeseca.",
+    "off": "Bez obavijesti i bez blokade — proračun je samo informativan."
+  },
+  "period": {
+    "custom": "Vlastito razdoblje",
+    "from": "Od",
+    "label": "Razdoblje",
+    "last30": "Zadnjih 30 dana",
+    "last7": "Zadnjih 7 dana",
+    "last90": "Zadnjih 90 dana",
+    "lastMonth": "Prethodni mjesec",
+    "thisMonth": "Tekući mjesec",
+    "to": "Do"
+  },
+  "state": {
+    "at_risk": "Ugrožen (prognoza)",
+    "blocked": "Blokiran",
+    "exceeded": "Prekoračen",
+    "no_budget": "Bez proračuna",
+    "ok": "U granicama",
+    "threshold": "Prag upozorenja"
+  },
+  "subtitle": "Troškovi, pozivi i tokeni AI agenata — iz hostiranog pristupnika i lokalnih pristupnika — te mjesečni proračuni agenata.",
+  "title": "Potrošnja i proračuni"
+}

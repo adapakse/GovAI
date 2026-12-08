@@ -74,6 +74,7 @@ class Env:
         self.llm_stream_error = None     # wyjątek rzucany w trakcie strumienia (po pierwszym fragmencie)
         self.unavailable_reason = None   # ConfigSource.unavailable(): Local Gateway bez pakietu / po max_stale
         self.key_attribution = {}        # etykiety klucza API (E8.2)
+        self.budget_blocked = set()      # agenci zablokowani budżetem (030)
 
 
 def _chunk(content=None, tool_calls=None, finish_reason=None, usage=None):
@@ -153,6 +154,9 @@ def env(monkeypatch, scanner):
 
         async def unavailable(self):
             return e.unavailable_reason
+
+        async def budget_exhausted(self, tenant_id, agent):
+            return agent.id in e.budget_blocked and agent.budget_enforcement == "block"
 
         async def user_auth(self, user_id):
             return None
@@ -1053,3 +1057,54 @@ def test_rule_target_model_and_inactive_target(env, client):
     env.agent.feature_rules = [{**ROUTED_RULES[0], "agent_id": "77777777-7777-7777-7777-777777777777"}]
     r = _post(client, {"messages": EXPENSE})
     assert r.status_code == 403 and r.json()["error"]["code"] == "agent_inactive" and not env.llm_calls
+
+
+# ── 030. Budżet agenta w trybie block ─────────────────────────────────────────
+
+def test_budget_exceeded_blocks_before_model(env, client):
+    env.agent.monthly_budget_eur, env.agent.budget_enforcement = 10.0, "block"
+    env.budget_blocked = {AGENT_ID}
+    r = _post(client, {"messages": MSG})
+    assert r.status_code == 429, r.text
+    err = r.json()["error"]
+    assert err["code"] == "budget_exceeded" and err["type"] == "insufficient_quota" and not env.llm_calls
+    audit = env.audits[-1]
+    assert audit.event_type == "budget_exceeded" and audit.policy_result == "blocked"
+    # dialekt Anthropic — błąd w kształcie Anthropic, ten sam kod
+    r = client.post("/v1/messages", json=ANTHROPIC_BODY, headers=ANTHROPIC_HEADERS)
+    assert r.status_code == 429 and r.json()["type"] == "error" and r.json()["error"]["code"] == "budget_exceeded"
+    # tryb alert — ten sam stan nie blokuje
+    env.agent.budget_enforcement = "alert"
+    assert _post(client, {"messages": MSG}).status_code == 200
+
+
+def test_budget_checked_on_routed_target_agent(env, client):
+    # reguła kieruje do agenta docelowego (E8.7) — liczy się JEGO budżet, nie agenta klucza
+    env.agent.feature_rules = ROUTED_RULES
+    env.agent2.monthly_budget_eur, env.agent2.budget_enforcement = 5.0, "block"
+    env.budget_blocked = {AGENT2_ID}
+    r = _post(client, {"messages": EXPENSE})
+    assert r.status_code == 429 and env.audits[-1].agent_id == AGENT2_ID
+    assert _post(client, {"messages": TRIP}).status_code == 200
+
+
+# ── PII bieżącej tury (bez historii rozmowy) — Dziennik ───────────────────────
+
+def test_pii_new_counts_only_current_turn(env, client):
+    env.agent.pii_mode = "audit"
+    msgs = [{"role": "system", "content": "Asystent. Kontakt serwisu: serwis@firma.pl"},
+            {"role": "user", "content": "Mój e-mail to jan.kowalski@firma.pl"},
+            {"role": "assistant", "content": "Zapisałem jan.kowalski@firma.pl"},
+            {"role": "user", "content": "Drugi adres: anna.nowak@firma.pl"}]
+    r = _post(client, {"messages": msgs})
+    assert r.status_code == 200, r.text
+    audit = env.audits[-1]
+    # całe żądanie: 3 adresy (bez komunikatu systemowego), bieżąca tura: 1
+    assert audit.pii_count == 3 and audit.metadata["pii_new"] == {"count": 1, "categories": ["EMAIL_ADDRESS"]}
+    # pierwsza wiadomość rozmowy — bieżąca tura = całość
+    _post(client, {"messages": msgs[:2]})
+    assert env.audits[-1].pii_count == 1 and env.audits[-1].metadata["pii_new"]["count"] == 1
+    # wynik narzędzia po odpowiedzi asystenta należy do bieżącej tury
+    tool_msgs = msgs[:3] + [{"role": "tool", "tool_call_id": "c1", "content": "Kontakt: ewa@firma.pl"}]
+    _post(client, {"messages": tool_msgs})
+    assert env.audits[-1].metadata["pii_new"]["count"] == 1 and env.audits[-1].pii_count == 3

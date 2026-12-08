@@ -1,0 +1,144 @@
+{
+  "actions": {
+    "exportCsv": "Exportar CSV",
+    "refresh": "Actualizar"
+  },
+  "alerts": {
+    "col": {
+      "agent": "Agente",
+      "date": "Fecha",
+      "delivery": "Envío",
+      "level": "Umbral",
+      "recipients": "Destinatarios",
+      "spend": "Gasto / presupuesto"
+    },
+    "delivery": {
+      "failed": "error de envío",
+      "no_recipients": "sin destinatarios",
+      "not_configured": "solo en el panel (correo no configurado)",
+      "partial": "enviado parcialmente",
+      "pending": "en curso",
+      "sent": "enviado"
+    },
+    "empty": "No hay notificaciones en el periodo seleccionado.",
+    "level": {
+      "exceeded": "Superado",
+      "threshold": "Aviso"
+    },
+    "recipients": "destinatarios: {count}",
+    "subtitle": "Una notificación por agente, mes y umbral. Destinatarios: administradores de la organización, propietario y contacto técnico del agente y direcciones adicionales.",
+    "title": "Notificaciones de presupuesto"
+  },
+  "breakdown": {
+    "col": {
+      "blocked": "Bloqueadas",
+      "calls": "Llamadas",
+      "cost": "Coste",
+      "name": "Nombre",
+      "share": "Parte del coste",
+      "tokensIn": "Tokens de entrada",
+      "tokensOut": "Tokens de salida"
+    },
+    "empty": "No hay datos en el periodo seleccionado.",
+    "tab": {
+      "agent": "Agente",
+      "client": "Cliente",
+      "feature": "Función",
+      "model": "Modelo"
+    },
+    "title": "Desglose de costes",
+    "unlabeled": "(sin etiqueta)"
+  },
+  "budgets": {
+    "calls": "llamadas: {count}",
+    "col": {
+      "agent": "Agente",
+      "forecast": "Previsión",
+      "mode": "Modo",
+      "spend": "Gasto del mes",
+      "state": "Estado",
+      "used": "Uso del presupuesto"
+    },
+    "edit": "Fijar presupuesto",
+    "empty": "No hay agentes.",
+    "none": "sin presupuesto",
+    "of": "de {budget}",
+    "rejected": "rechazadas: {count}",
+    "subtitle": "Mes {month} (UTC). La previsión supone el ritmo de gasto de los días transcurridos del mes.",
+    "thresholdMarker": "umbral de aviso: {value}",
+    "title": "Presupuestos de los agentes"
+  },
+  "chart": {
+    "calls": "Llamadas",
+    "cost": "Coste",
+    "titleDaily": "Coste y llamadas por día (UTC)",
+    "titleHourly": "Coste y llamadas por hora (UTC)"
+  },
+  "edit": {
+    "alwaysNotified": "Siempre notificados: administradores de la organización, propietario del agente ({owner}) y contacto técnico ({technical}). Separe las direcciones con una nueva línea o una coma.",
+    "budget": "Presupuesto mensual (EUR)",
+    "budgetHelp": "0 o vacío = sin presupuesto. Mes natural, UTC.",
+    "cancel": "Cancelar",
+    "emails": "Destinatarios adicionales de las notificaciones",
+    "error": "No se pudo guardar el presupuesto.",
+    "invalidNumber": "Introduzca los importes como números no negativos.",
+    "mode": "Modo de control",
+    "save": "Guardar",
+    "saving": "Guardando…",
+    "threshold": "Umbral de aviso (EUR)",
+    "thresholdHelp": "Al superarlo, los destinatarios reciben un aviso. Debe ser inferior al presupuesto.",
+    "thresholdPlaceholder": "por defecto, 80 % del presupuesto",
+    "thresholdTooHigh": "El umbral de aviso debe ser inferior al presupuesto.",
+    "title": "Presupuesto del agente «{agent}»"
+  },
+  "filters": {
+    "agent": "Agente",
+    "all": "Todos",
+    "client": "Cliente (aplicación)",
+    "feature": "Función"
+  },
+  "kpi": {
+    "avgCost": "media {value} / llamada",
+    "blocked": "Bloqueadas",
+    "budgetBlocked": "Rechazadas por presupuesto",
+    "calls": "Llamadas",
+    "cost": "Coste",
+    "errors": "errores: {count}",
+    "latency": "tiempo medio {ms} ms",
+    "tokens": "Tokens",
+    "tokensSub": "{in} entrada / {out} salida"
+  },
+  "loadError": "No se pudieron cargar los datos.",
+  "loading": "Cargando…",
+  "mode": {
+    "alert": "Notificaciones",
+    "block": "Bloqueo",
+    "off": "Sin control"
+  },
+  "modeHelp": {
+    "alert": "Correo al alcanzar el umbral de aviso y al superar el presupuesto; las llamadas continúan.",
+    "block": "Como las notificaciones y, superado el presupuesto, el gateway rechaza las llamadas del agente (HTTP 429 budget_exceeded) hasta final de mes.",
+    "off": "Sin notificaciones ni bloqueo — el presupuesto es solo informativo."
+  },
+  "period": {
+    "custom": "Rango personalizado",
+    "from": "Desde",
+    "label": "Periodo",
+    "last30": "Últimos 30 días",
+    "last7": "Últimos 7 días",
+    "last90": "Últimos 90 días",
+    "lastMonth": "Mes anterior",
+    "thisMonth": "Mes actual",
+    "to": "Hasta"
+  },
+  "state": {
+    "at_risk": "En riesgo (previsión)",
+    "blocked": "Bloqueado",
+    "exceeded": "Superado",
+    "no_budget": "Sin presupuesto",
+    "ok": "Dentro de lo previsto",
+    "threshold": "Umbral de aviso"
+  },
+  "subtitle": "Costes, llamadas y tokens de los agentes de IA — del gateway alojado y de los gateways locales — y presupuestos mensuales de los agentes.",
+  "title": "Uso y presupuestos"
+}

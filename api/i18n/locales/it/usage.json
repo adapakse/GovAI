@@ -1,0 +1,6 @@
+{
+  "errors": {
+    "invalid_filter": "Filtro agente non valido.",
+    "invalid_period": "Periodo non valido — date AAAA-MM-GG, dal ≤ al, al massimo 366 giorni."
+  }
+}

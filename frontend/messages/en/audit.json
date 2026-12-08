@@ -18,6 +18,8 @@
       "openaiUser": "user field",
       "piiCategories": "PII categories",
       "piiMode": "PII mode",
+      "piiNew": "PII in the current message",
+      "piiTotal": "PII in the whole request (with history)",
       "result": "Result",
       "taskId": "Task ID"
     },
@@ -30,23 +32,49 @@
     "yes": "yes"
   },
   "filters": {
+    "agent": {
+      "all": "All agents"
+    },
     "days": {
       "1": "Last day",
       "7": "Last 7 days",
-      "30": "Last 30 days"
+      "30": "Last 30 days",
+      "custom": "Custom range"
     },
+    "feature": {
+      "all": "All features"
+    },
+    "from": "From",
     "pii": {
       "all": "All (PII)",
+      "new": "PII in the current message",
       "with": "With PII detected",
       "without": "Without PII"
     },
+    "piiCategory": {
+      "all": "All PII categories"
+    },
+    "reset": "Clear filters",
     "result": {
       "all": "All results"
-    }
+    },
+    "to": "To"
   },
   "header": {
     "subtitle": "Immutable record of all AI agent calls",
     "title": "Audit Log"
+  },
+  "piiCategory": {
+    "CREDIT_CARD": "Payment card",
+    "DATE_TIME": "Date / time",
+    "EMAIL_ADDRESS": "E-mail",
+    "IBAN_CODE": "IBAN",
+    "LOCATION": "Location",
+    "PERSON": "Person",
+    "PHONE_NUMBER": "Phone",
+    "PL_ID_CARD": "ID card",
+    "PL_NIP": "NIP",
+    "PL_PESEL": "PESEL"
   },
   "table": {
     "columns": {
@@ -59,8 +87,11 @@
       "time": "Time"
     },
     "empty": "No entries in this period",
+    "loadError": "Could not load the log.",
     "loading": "Loading...",
     "piiEntities": "{count, plural, one {# entity} other {# entities}}",
+    "piiHistory": "+{count} in conversation history",
+    "piiTotalHint": "In the whole request (with conversation history): {count}",
     "show": "Show"
   }
 }

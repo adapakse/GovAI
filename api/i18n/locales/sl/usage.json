@@ -1,0 +1,6 @@
+{
+  "errors": {
+    "invalid_filter": "Neveljaven filter agenta.",
+    "invalid_period": "Neveljavno obdobje — datumi LLLL-MM-DD, od ≤ do, največ 366 dni."
+  }
+}

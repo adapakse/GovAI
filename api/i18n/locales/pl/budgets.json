@@ -1,0 +1,13 @@
+{
+  "email": {
+    "body_exceeded": "Wydatek agenta „{agent}” w miesiącu {period} wynosi {spend} EUR i przekroczył budżet {budget} EUR.",
+    "body_threshold": "Wydatek agenta „{agent}” w miesiącu {period} wynosi {spend} EUR, czyli {percent}% budżetu {budget} EUR (próg ostrzeżenia: {threshold} EUR).",
+    "enforcement_alert": "Agent działa w trybie powiadomień: wywołania nadal są realizowane. Aby je zatrzymywać po przekroczeniu budżetu, ustaw tryb blokady.",
+    "enforcement_block": "Agent działa w trybie blokady: bramka GovAI odrzuca jego wywołania do końca miesiąca albo do zwiększenia budżetu.",
+    "enforcement_off": "Kontrola budżetu agenta jest wyłączona.",
+    "footer": "Otrzymujesz tę wiadomość jako administrator organizacji lub osoba wskazana jako odpowiedzialna za agenta w GovAI. Wiadomość nie zawiera treści wywołań.",
+    "link": "Szczegóły i ustawienia budżetu: {url}",
+    "subject_exceeded": "GovAI: agent „{agent}” przekroczył miesięczny budżet ({period})",
+    "subject_threshold": "GovAI: agent „{agent}” wykorzystał {percent}% budżetu ({period})"
+  }
+}

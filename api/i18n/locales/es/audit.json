@@ -1,5 +1,6 @@
 {
   "errors": {
-    "call_not_found": "No se ha encontrado la llamada '{call_id}' en el registro"
+    "call_not_found": "No se ha encontrado la llamada '{call_id}' en el registro",
+    "invalid_period": "Periodo no válido: «hasta» debe ser posterior a «desde»."
   }
 }

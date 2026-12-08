@@ -1,5 +1,6 @@
 {
   "errors": {
-    "call_not_found": "Chiamata '{call_id}' non trovata nel log di audit"
+    "call_not_found": "Chiamata '{call_id}' non trovata nel log di audit",
+    "invalid_period": "Periodo non valido — «al» deve essere successivo a «dal»."
   }
 }

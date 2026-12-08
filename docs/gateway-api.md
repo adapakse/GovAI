@@ -233,7 +233,16 @@ automatycznie; dla nginx ustaw `proxy_buffering off` (bramka wysyła `X-Accel-Bu
 
 ## 5. Dane osobowe — `pii_mode` agenta
 
-Skanowane są: tekst wiadomości, części tekstowe listy `content` i argumenty `tool_calls`.
+Skanowane są: tekst wiadomości, części tekstowe listy `content` i argumenty `tool_calls` — w **całym**
+żądaniu, łącznie z historią rozmowy (bez komunikatu systemowego), bo cała historia trafia do modelu.
+
+Audyt liczy encje dwojako: `pii_count` / `pii_categories` — całe żądanie (z historią), oraz
+`metadata.pii_new` (`count`, `categories`) — tylko **bieżąca tura**, czyli wiadomości po ostatniej odpowiedzi
+asystenta (nowa wiadomość użytkownika i wyniki narzędzi). Dziennik w panelu pokazuje bieżącą turę, a całość
+w szczegółach wpisu i w podpowiedzi; dzięki temu w rozmowie wieloturowej te same dane z historii nie są
+liczone przy każdym kolejnym wywołaniu. Wpisy sprzed 2026-12-08 mają tylko liczbę z całego żądania.
+Filtry Dziennika (`GET /api/audit`): `from`/`to` (ISO z godziną) albo `days`, `agent_id`, `feature`,
+`pii_category`, `has_pii` = `true` | `false` | `new` (PII w bieżącej turze); wartości filtrów: `GET /api/audit/filters`.
 
 | Tryb | Zachowanie |
 |---|---|
@@ -383,11 +392,12 @@ z `Accept-Language` (11 języków), inaczej w domyślnym języku organizacji.
 | 403 | `call_blocked` | polityka organizacji (`error.policy_id`, `error.call_id`) |
 | 403 | `pii_detected` | `pii_mode = block` |
 | 429 | `provider_rate_limited` | limit dostawcy |
+| 429 | `budget_exceeded` (`type: insufficient_quota`) | agent przekroczył miesięczny budżet w trybie `block` — do końca miesiąca albo zwiększenia budżetu (`docs/budgets.md`); **nie ponawiać** |
 | 502 | `provider_error` | błąd dostawcy |
 | 503 | `no_eligible_provider`, `policies_unavailable` | brak providera dla modelu / wrażliwości danych |
 | 504 | `timeout` | model nie odpowiedział w `LLM_TIMEOUT_SECONDS` (domyślnie 120 s) |
 
-Ponawiaj tylko 429/502/503/504 (z backoffem); 4xx wymagają zmiany żądania lub konfiguracji.
+Ponawiaj tylko 429/502/503/504 (z backoffem; 429 `budget_exceeded` — nie ponawiaj); 4xx wymagają zmiany żądania lub konfiguracji.
 
 ## 10. Konfiguracja bramki (zmienne środowiskowe)
 

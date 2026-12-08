@@ -255,6 +255,28 @@ async def get_providers_for_sensitivity(tenant_id: str, sensitivity_level: str) 
     return result
 
 
+_SPEND_CACHE: dict[tuple[str, str], tuple[float, float]] = {}
+SPEND_CACHE_SECONDS = 30.0
+
+
+async def agent_month_spend(tenant_id: str, agent_id: str) -> float:
+    """Wydatek agenta (SUM cost_eur) w bieżącym miesiącu UTC — budżet (030). Pamięć podręczna 30 s na agenta."""
+    import time as _time
+    key = (tenant_id, agent_id)
+    hit = _SPEND_CACHE.get(key)
+    now = _time.monotonic()
+    if hit and now - hit[1] < SPEND_CACHE_SECONDS:
+        return hit[0]
+    async with tenant_conn(tenant_id) as conn:
+        spend = await conn.fetchval(
+            """SELECT COALESCE(SUM(cost_eur), 0)::float FROM audit_log
+               WHERE tenant_id = $1 AND agent_id = $2
+                 AND time >= date_trunc('month', now() AT TIME ZONE 'UTC') AT TIME ZONE 'UTC'""",
+            tenant_id, agent_id)
+    _SPEND_CACHE[key] = (float(spend or 0), now)
+    return float(spend or 0)
+
+
 async def get_agent(tenant_id: str, agent_id: str) -> Optional[AgentRecord]:
     """Agent z rejestru organizacji — agent innej organizacji = None (nieznany)."""
     if not is_uuid(agent_id):
@@ -265,7 +287,7 @@ async def get_agent(tenant_id: str, agent_id: str) -> Optional[AgentRecord]:
             SELECT id, name, status, risk_level, requires_oversight, model_id,
                    allowed_data_cats, owner_email, team, monthly_budget_eur, annex_iii_cat,
                    tenant_id, allowed_models, pii_mode, pii_profile::text AS pii_profile,
-                   feature_rules::text AS feature_rules
+                   feature_rules::text AS feature_rules, budget_enforcement
             FROM agents
             WHERE id = $1 AND tenant_id = $2
             """,
@@ -278,6 +300,7 @@ async def get_agent(tenant_id: str, agent_id: str) -> Optional[AgentRecord]:
     pii_profile = _json.loads(row["pii_profile"]) if row["pii_profile"] else None
     feature_rules = _json.loads(row["feature_rules"]) if row["feature_rules"] else []
     return AgentRecord(
+        budget_enforcement=row["budget_enforcement"] or "alert",
         feature_rules=feature_rules if isinstance(feature_rules, list) else [],
         id=str(row["id"]),
         name=row["name"],

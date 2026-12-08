@@ -1,5 +1,6 @@
 {
   "errors": {
-    "call_not_found": "Klica '{call_id}' ni bilo mogoče najti v dnevniku"
+    "call_not_found": "Klica '{call_id}' ni bilo mogoče najti v dnevniku",
+    "invalid_period": "Neveljavno obdobje — »do« mora biti za »od«."
   }
 }

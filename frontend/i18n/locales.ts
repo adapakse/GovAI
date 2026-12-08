@@ -57,6 +57,7 @@ export const NAMESPACES = [
   'settings',
   'audit',
   'oversight',
+  'usage',
   'demo',
   'admin',
   'platform',

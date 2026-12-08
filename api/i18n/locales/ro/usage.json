@@ -1,0 +1,6 @@
+{
+  "errors": {
+    "invalid_filter": "Filtru de agent invalid.",
+    "invalid_period": "Perioadă invalidă — folosiți date AAAA-LL-ZZ, de la ≤ până la, cel mult 366 de zile."
+  }
+}

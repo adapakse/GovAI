@@ -18,6 +18,8 @@
       "openaiUser": "Campo user",
       "piiCategories": "Categorie di dati personali",
       "piiMode": "Modalità PII",
+      "piiNew": "Dati personali nel messaggio corrente",
+      "piiTotal": "Dati personali nell’intera richiesta (con cronologia)",
       "result": "Esito",
       "taskId": "Task ID"
     },
@@ -30,23 +32,49 @@
     "yes": "sì"
   },
   "filters": {
+    "agent": {
+      "all": "Tutti gli agenti"
+    },
     "days": {
       "1": "Ultimo giorno",
       "7": "Ultimi 7 giorni",
-      "30": "Ultimi 30 giorni"
+      "30": "Ultimi 30 giorni",
+      "custom": "Intervallo personalizzato"
     },
+    "feature": {
+      "all": "Tutte le funzioni"
+    },
+    "from": "Dal",
     "pii": {
       "all": "Tutte (dati personali)",
+      "new": "Dati personali nel messaggio corrente",
       "with": "Con dati personali rilevati",
       "without": "Senza dati personali"
     },
+    "piiCategory": {
+      "all": "Tutte le categorie"
+    },
+    "reset": "Azzera filtri",
     "result": {
       "all": "Tutti gli esiti"
-    }
+    },
+    "to": "Al"
   },
   "header": {
     "subtitle": "Registrazione immodificabile di tutte le chiamate degli agenti AI",
     "title": "Log di audit"
+  },
+  "piiCategory": {
+    "CREDIT_CARD": "Carta di pagamento",
+    "DATE_TIME": "Data / ora",
+    "EMAIL_ADDRESS": "E-mail",
+    "IBAN_CODE": "IBAN",
+    "LOCATION": "Luogo",
+    "PERSON": "Persona",
+    "PHONE_NUMBER": "Telefono",
+    "PL_ID_CARD": "Carta d’identità",
+    "PL_NIP": "NIP",
+    "PL_PESEL": "PESEL"
   },
   "table": {
     "columns": {
@@ -59,8 +87,11 @@
       "time": "Ora"
     },
     "empty": "Nessuna voce in questo periodo",
+    "loadError": "Impossibile caricare il registro.",
     "loading": "Caricamento...",
     "piiEntities": "{count, plural, one {# entità} other {# entità}}",
+    "piiHistory": "+{count} nella cronologia",
+    "piiTotalHint": "Nell’intera richiesta (con la cronologia): {count}",
     "show": "Mostra"
   }
 }

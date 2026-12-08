@@ -1,0 +1,144 @@
+{
+  "actions": {
+    "exportCsv": "Izvoz CSV",
+    "refresh": "Osveži"
+  },
+  "alerts": {
+    "col": {
+      "agent": "Agent",
+      "date": "Datum",
+      "delivery": "Pošiljanje",
+      "level": "Prag",
+      "recipients": "Prejemniki",
+      "spend": "Poraba / proračun"
+    },
+    "delivery": {
+      "failed": "napaka pri pošiljanju",
+      "no_recipients": "ni prejemnikov",
+      "not_configured": "samo v plošči (pošta ni nastavljena)",
+      "partial": "delno poslano",
+      "pending": "v teku",
+      "sent": "poslano"
+    },
+    "empty": "V izbranem obdobju ni obvestil.",
+    "level": {
+      "exceeded": "Prekoračitev",
+      "threshold": "Opozorilo"
+    },
+    "recipients": "prejemnikov: {count}",
+    "subtitle": "Eno obvestilo na agenta, mesec in prag. Prejemniki: skrbniki organizacije, lastnik in tehnični kontakt agenta ter dodatni naslovi.",
+    "title": "Obvestila o proračunu"
+  },
+  "breakdown": {
+    "col": {
+      "blocked": "Blokirani",
+      "calls": "Klici",
+      "cost": "Strošek",
+      "name": "Ime",
+      "share": "Delež stroška",
+      "tokensIn": "Vhodni žetoni",
+      "tokensOut": "Izhodni žetoni"
+    },
+    "empty": "V izbranem obdobju ni podatkov.",
+    "tab": {
+      "agent": "Agent",
+      "client": "Odjemalec",
+      "feature": "Funkcija",
+      "model": "Model"
+    },
+    "title": "Razčlenitev stroškov",
+    "unlabeled": "(brez oznake)"
+  },
+  "budgets": {
+    "calls": "klicev: {count}",
+    "col": {
+      "agent": "Agent",
+      "forecast": "Napoved",
+      "mode": "Način",
+      "spend": "Poraba v mesecu",
+      "state": "Stanje",
+      "used": "Izraba proračuna"
+    },
+    "edit": "Nastavi proračun",
+    "empty": "Ni agentov.",
+    "none": "brez proračuna",
+    "of": "od {budget}",
+    "rejected": "zavrnjenih: {count}",
+    "subtitle": "Mesec {month} (UTC). Napoved predpostavlja dosedanji tempo porabe v mesecu.",
+    "thresholdMarker": "prag opozorila: {value}",
+    "title": "Proračuni agentov"
+  },
+  "chart": {
+    "calls": "Klici",
+    "cost": "Strošek",
+    "titleDaily": "Strošek in klici na dan (UTC)",
+    "titleHourly": "Strošek in klici na uro (UTC)"
+  },
+  "edit": {
+    "alwaysNotified": "Vedno obveščeni: skrbniki organizacije, lastnik agenta ({owner}) in tehnični kontakt ({technical}). Naslove ločite z novo vrstico ali vejico.",
+    "budget": "Mesečni proračun (EUR)",
+    "budgetHelp": "0 ali prazno = brez proračuna. Koledarski mesec, UTC.",
+    "cancel": "Prekliči",
+    "emails": "Dodatni prejemniki obvestil",
+    "error": "Proračuna ni bilo mogoče shraniti.",
+    "invalidNumber": "Zneske vnesite kot nenegativna števila.",
+    "mode": "Način nadzora",
+    "save": "Shrani",
+    "saving": "Shranjevanje…",
+    "threshold": "Prag opozorila (EUR)",
+    "thresholdHelp": "Ob prekoračitvi prejemniki dobijo opozorilo. Mora biti nižji od proračuna.",
+    "thresholdPlaceholder": "privzeto 80 % proračuna",
+    "thresholdTooHigh": "Prag opozorila mora biti nižji od proračuna.",
+    "title": "Proračun agenta »{agent}«"
+  },
+  "filters": {
+    "agent": "Agent",
+    "all": "Vsi",
+    "client": "Odjemalec (aplikacija)",
+    "feature": "Funkcija"
+  },
+  "kpi": {
+    "avgCost": "povprečno {value} / klic",
+    "blocked": "Blokirani",
+    "budgetBlocked": "Zavrnjeni zaradi proračuna",
+    "calls": "Klici",
+    "cost": "Strošek",
+    "errors": "napake: {count}",
+    "latency": "povprečni čas {ms} ms",
+    "tokens": "Žetoni",
+    "tokensSub": "{in} vhod / {out} izhod"
+  },
+  "loadError": "Podatkov ni bilo mogoče naložiti.",
+  "loading": "Nalaganje…",
+  "mode": {
+    "alert": "Obvestila",
+    "block": "Blokada",
+    "off": "Brez nadzora"
+  },
+  "modeHelp": {
+    "alert": "E-pošta ob pragu opozorila in ob prekoračitvi proračuna; klici se izvajajo naprej.",
+    "block": "Kot obvestila, po prekoračitvi proračuna pa prehod zavrača klice agenta (HTTP 429 budget_exceeded) do konca meseca.",
+    "off": "Brez obvestil in brez blokade — proračun je le informativen."
+  },
+  "period": {
+    "custom": "Lastno obdobje",
+    "from": "Od",
+    "label": "Obdobje",
+    "last30": "Zadnjih 30 dni",
+    "last7": "Zadnjih 7 dni",
+    "last90": "Zadnjih 90 dni",
+    "lastMonth": "Prejšnji mesec",
+    "thisMonth": "Tekoči mesec",
+    "to": "Do"
+  },
+  "state": {
+    "at_risk": "Ogrožen (napoved)",
+    "blocked": "Blokiran",
+    "exceeded": "Prekoračen",
+    "no_budget": "Brez proračuna",
+    "ok": "V mejah",
+    "threshold": "Prag opozorila"
+  },
+  "subtitle": "Stroški, klici in žetoni agentov UI — iz gostovanega prehoda in lokalnih prehodov — ter mesečni proračuni agentov.",
+  "title": "Poraba in proračuni"
+}
