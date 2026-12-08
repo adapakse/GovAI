@@ -1,4 +1,5 @@
 import logging
+import uuid
 import re
 from datetime import date, datetime
 from typing import Optional
@@ -321,9 +322,51 @@ async def update_status(
     if not row:
         raise HTTPException(404, t("agents.errors.not_found", agent_id=agent_id))
 
+    # Wycofanie agenta, którego używają aktywne klucze API albo reguły funkcji innych agentów, zatrzymałoby
+    # ruch aplikacji (403 agent_not_registered / agent_inactive) — incydent Worktrips 2026-12-07/08.
+    # Najpierw przenieś powiązania (POST /agents/{id}/transfer) albo wyłącz klucze.
+    if body.status == "retired" and row["status"] != "retired":
+        deps = await agents_repo.retire_dependencies(agent_id)
+        if deps["api_keys"] or deps["rule_owners"]:
+            raise HTTPException(409, t("agents.errors.retire_has_dependencies",
+                                       keys=", ".join(deps["api_keys"]) or "—",
+                                       agents=", ".join(deps["rule_owners"]) or "—"))
+
     await agents_repo.update_status(agent_id, body.status)
     logger.info("Status agenta %s zmieniony: %s → %s", row["name"], row["status"], body.status)
     return {"agent_id": agent_id, "name": row["name"], "old_status": row["status"], "new_status": body.status}
+
+
+class AgentTransfer(BaseModel):
+    target_agent_id: str
+
+
+@router.post("/{agent_id}/transfer")
+async def transfer_bindings(
+    agent_id: str,
+    body: AgentTransfer,
+    user: CurrentUser = Depends(require_role("partner", "it_admin")),
+):
+    """
+    Przenosi powiązania agenta na innego agenta tej samej organizacji: aktywne klucze API, odwołania
+    w regułach funkcji innych agentów i własne reguły funkcji (gdy agent docelowy ich nie ma). Używane przy
+    ponownej rejestracji agenta (nowa klasyfikacja) — po przeniesieniu stary agent może zostać wycofany
+    bez przerwy w działaniu aplikacji. Bramki lokalne pobiorą zmianę z pakietem w ciągu minuty.
+    """
+    _require_gateway_settings_role(user)
+    source = await agents_repo.get_agent_status(agent_id)
+    if not source:
+        raise HTTPException(404, t("agents.errors.not_found", agent_id=agent_id))
+    try:
+        target_id = str(uuid.UUID(body.target_agent_id))
+    except ValueError:
+        raise HTTPException(422, t("agents.errors.transfer_invalid_target"))
+    target = await agents_repo.get_agent_status(target_id)   # RLS — agent innej organizacji = brak
+    if not target or str(target["id"]) == str(source["id"]) or target["status"] != "active":
+        raise HTTPException(422, t("agents.errors.transfer_invalid_target"))
+    result = await agents_repo.transfer_bindings(str(source["id"]), target_id)
+    logger.info("Powiązania agenta %s → %s przeniesione przez %s: %s", source["name"], target["name"], user.email, result)
+    return {"source_agent_id": str(source["id"]), "target_agent_id": target_id, **result}
 
 
 @router.delete("/{agent_id}")
