@@ -2,13 +2,21 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { api, AuditEntry } from '@/lib/api';
+import { api, Agent, AuditEntry } from '@/lib/api';
 import PolicyBadge from '@/components/PolicyBadge';
 import { useFormat } from '@/lib/format';
 
 const COLUMNS = ['time', 'agent', 'result', 'eventType', 'pii', 'latency', 'details'] as const;
 const RESULTS = ['allowed', 'blocked', 'oversight_required', 'error'] as const;
-const DAYS = ['1', '7', '30'] as const;
+const DAYS = ['1', '7', '30', 'custom'] as const;
+// Kategorie wykrywane przez skaner bramki (gateway/pii_scanner.py SUPPORTED_ENTITIES) — etykiety w audit.piiCategory.*
+const PII_CATEGORIES = ['PERSON', 'EMAIL_ADDRESS', 'PHONE_NUMBER', 'LOCATION', 'CREDIT_CARD', 'IBAN_CODE',
+  'DATE_TIME', 'PL_PESEL', 'PL_NIP', 'PL_ID_CARD'] as const;
+const SELECT = 'bg-navy border border-blue/40 text-sm text-white rounded-lg px-3 py-2 focus:outline-none focus:border-teal';
+
+// datetime-local (czas lokalny przeglądarki) ↔ ISO UTC dla API
+const toLocalInput = (d: Date) => new Date(d.getTime() - d.getTimezoneOffset() * 60_000).toISOString().slice(0, 16);
+const fromLocalInput = (v: string) => (v ? new Date(v).toISOString() : '');
 
 export default function AuditPage() {
   const t = useTranslations('audit');
@@ -21,18 +29,58 @@ export default function AuditPage() {
   const [filterResult, setFilterResult] = useState('');
   const [filterPii, setFilterPii]       = useState('');
   const [filterDays, setFilterDays]     = useState('7');
+  const [dateFrom, setDateFrom]         = useState(() => toLocalInput(new Date(Date.now() - 86_400_000)));
+  const [dateTo, setDateTo]             = useState(() => toLocalInput(new Date()));
+  const [filterAgent, setFilterAgent]   = useState('');
+  const [filterFeature, setFilterFeature] = useState('');
+  const [filterCategory, setFilterCategory] = useState('');
+  const [agents, setAgents]             = useState<Agent[]>([]);
+  const [features, setFeatures]         = useState<string[]>([]);
+  const [error, setError]               = useState('');
+
+  useEffect(() => {
+    api.agents.list().then(setAgents).catch(() => setAgents([]));
+  }, []);
+
+  const periodParams = useCallback((): Record<string, string> => {
+    if (filterDays !== 'custom') return { days: filterDays };
+    const p: Record<string, string> = {};
+    if (dateFrom) p.from = fromLocalInput(dateFrom);
+    if (dateTo) p.to = fromLocalInput(dateTo);
+    return p;
+  }, [filterDays, dateFrom, dateTo]);
 
   const load = useCallback(() => {
-    const params: Record<string, string> = { days: filterDays, limit: '100' };
-    if (filterResult) params.policy_result = filterResult;
-    if (filterPii)    params.has_pii       = filterPii;
+    setLoading(true);
+    setError('');
+    const params: Record<string, string> = { ...periodParams(), limit: '500' };
+    if (filterResult)   params.policy_result = filterResult;
+    if (filterPii)      params.has_pii       = filterPii;
+    if (filterAgent)    params.agent_id      = filterAgent;
+    if (filterFeature)  params.feature       = filterFeature;
+    if (filterCategory) params.pii_category  = filterCategory;
     api.audit.list(params)
       .then(setEntries)
-      .catch(console.error)
+      .catch(e => { setEntries([]); setError(e?.message || t('table.loadError')); })
       .finally(() => setLoading(false));
-  }, [filterResult, filterPii, filterDays]);
+  }, [periodParams, filterResult, filterPii, filterAgent, filterFeature, filterCategory, t]);
 
   useEffect(() => { load(); }, [load]);
+
+  useEffect(() => {
+    const p = periodParams();
+    const range: Record<string, string> = p.days
+      ? { from: new Date(Date.now() - Number(p.days) * 86_400_000).toISOString() }
+      : p;
+    api.audit.filters(range).then(f => setFeatures(f.features)).catch(() => setFeatures([]));
+  }, [periodParams]);
+
+  function resetFilters() {
+    setFilterResult(''); setFilterPii(''); setFilterDays('7'); setFilterAgent('');
+    setFilterFeature(''); setFilterCategory('');
+  }
+
+  const catLabel = (c: string) => (PII_CATEGORIES as readonly string[]).includes(c) ? t(`piiCategory.${c}`) : c;
 
   return (
     <div className="space-y-6">
@@ -49,11 +97,42 @@ export default function AuditPage() {
       </div>
 
       {/* Filtry */}
-      <div className="flex gap-3 flex-wrap">
+      <div className="flex gap-3 flex-wrap items-end">
+        <select value={filterDays} onChange={e => setFilterDays(e.target.value)} className={SELECT}>
+          {DAYS.map(d => (
+            <option key={d} value={d}>{t(`filters.days.${d}`)}</option>
+          ))}
+        </select>
+        {filterDays === 'custom' && (
+          <>
+            <label className="flex flex-col gap-1 text-xs text-mgray">
+              {t('filters.from')}
+              <input type="datetime-local" value={dateFrom} max={dateTo || undefined}
+                onChange={e => setDateFrom(e.target.value)} className={SELECT} />
+            </label>
+            <label className="flex flex-col gap-1 text-xs text-mgray">
+              {t('filters.to')}
+              <input type="datetime-local" value={dateTo} min={dateFrom || undefined}
+                onChange={e => setDateTo(e.target.value)} className={SELECT} />
+            </label>
+          </>
+        )}
+        <select value={filterAgent} onChange={e => setFilterAgent(e.target.value)} className={SELECT}>
+          <option value="">{t('filters.agent.all')}</option>
+          {agents.map(a => <option key={a.id} value={a.id}>{a.name}</option>)}
+        </select>
+        <select value={filterFeature} onChange={e => setFilterFeature(e.target.value)} className={SELECT}>
+          <option value="">{t('filters.feature.all')}</option>
+          {features.map(f => <option key={f} value={f}>{f}</option>)}
+        </select>
+        <select value={filterCategory} onChange={e => setFilterCategory(e.target.value)} className={SELECT}>
+          <option value="">{t('filters.piiCategory.all')}</option>
+          {PII_CATEGORIES.map(c => <option key={c} value={c}>{catLabel(c)}</option>)}
+        </select>
         <select
           value={filterResult}
           onChange={e => setFilterResult(e.target.value)}
-          className="bg-navy border border-blue/40 text-sm text-white rounded-lg px-3 py-2 focus:outline-none focus:border-teal"
+          className={SELECT}
         >
           <option value="">{t('filters.result.all')}</option>
           {RESULTS.map(r => (
@@ -66,19 +145,13 @@ export default function AuditPage() {
           className="bg-navy border border-blue/40 text-sm text-white rounded-lg px-3 py-2 focus:outline-none focus:border-teal"
         >
           <option value="">{t('filters.pii.all')}</option>
+          <option value="new">{t('filters.pii.new')}</option>
           <option value="true">{t('filters.pii.with')}</option>
           <option value="false">{t('filters.pii.without')}</option>
         </select>
-        <select
-          value={filterDays}
-          onChange={e => setFilterDays(e.target.value)}
-          className="bg-navy border border-blue/40 text-sm text-white rounded-lg px-3 py-2 focus:outline-none focus:border-teal"
-        >
-          {DAYS.map(d => (
-            <option key={d} value={d}>{t(`filters.days.${d}`)}</option>
-          ))}
-        </select>
+        <button onClick={resetFilters} className="text-xs text-mgray hover:text-white px-2 py-2">{t('filters.reset')}</button>
       </div>
+      {error && <div className="text-sm text-red-400">{error}</div>}
 
       {/* Tabela */}
       <div className="bg-navy rounded-lg border border-blue/30 overflow-hidden">
@@ -121,11 +194,28 @@ export default function AuditPage() {
                 </td>
                 <td className="px-4 py-2.5 text-xs text-mgray">{e.event_type}</td>
                 <td className="px-4 py-2.5">
-                  {e.pii_count > 0 ? (
-                    <span className="text-xs text-yellow-400 font-semibold">{t('table.piiEntities', { count: e.pii_count })}</span>
-                  ) : (
-                    <span className="text-xs text-mgray/40">—</span>
-                  )}
+                  {(() => {
+                    // Bieżąca wiadomość (bez historii rozmowy); starsze wpisy — tylko liczba z całego żądania
+                    const known = e.pii_new_count !== undefined;
+                    const current = known ? e.pii_new_count! : e.pii_count;
+                    const cats = known ? (e.pii_new_categories ?? []) : e.pii_categories;
+                    const history = known ? e.pii_count - current : 0;
+                    return (
+                      <div title={t('table.piiTotalHint', { count: e.pii_count })}>
+                        {current > 0 ? (
+                          <span className="text-xs text-yellow-400 font-semibold">{t('table.piiEntities', { count: current })}</span>
+                        ) : (
+                          <span className="text-xs text-mgray/40">—</span>
+                        )}
+                        {current > 0 && cats.length > 0 && (
+                          <div className="text-[11px] text-mgray">{cats.map(catLabel).join(', ')}</div>
+                        )}
+                        {history > 0 && (
+                          <div className="text-[11px] text-mgray/60">{t('table.piiHistory', { count: history })}</div>
+                        )}
+                      </div>
+                    );
+                  })()}
                 </td>
                 <td className="px-4 py-2.5 text-xs text-mgray">
                   {e.latency_ms ? `${e.latency_ms} ms` : '—'}
@@ -159,7 +249,16 @@ export default function AuditPage() {
                 [t('details.fields.taskId'),        selected.task_id],
                 [t('details.fields.result'),        selected.policy_result],
                 [t('details.fields.eventType'),     selected.event_type],
-                [t('details.fields.piiCategories'), selected.pii_categories?.join(', ') || '—'],
+                ...(selected.pii_new_count !== undefined
+                  ? [[t('details.fields.piiNew'),
+                      selected.pii_new_count > 0
+                        ? `${selected.pii_new_count} — ${(selected.pii_new_categories ?? []).map(catLabel).join(', ')}`
+                        : '—'] as [string, string]]
+                  : []),
+                [t('details.fields.piiTotal'),
+                  selected.pii_count > 0
+                    ? `${selected.pii_count} — ${(selected.pii_categories ?? []).map(catLabel).join(', ')}`
+                    : '—'],
                 [t('details.fields.inputHash'),     selected.input_hash ?? '—'],
                 [t('details.fields.latency'),       selected.latency_ms ? `${selected.latency_ms} ms` : '—'],
                 [t('details.fields.cost'),          selected.cost_eur ? `${Number(selected.cost_eur).toFixed(6)} EUR` : '—'],

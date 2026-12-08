@@ -18,6 +18,8 @@
       "openaiUser": "Campo user",
       "piiCategories": "Categorías de datos personales",
       "piiMode": "Modo PII",
+      "piiNew": "Datos personales en el mensaje actual",
+      "piiTotal": "Datos personales en toda la solicitud (con historial)",
       "result": "Resultado",
       "taskId": "Task ID"
     },
@@ -30,23 +32,49 @@
     "yes": "sí"
   },
   "filters": {
+    "agent": {
+      "all": "Todos los agentes"
+    },
     "days": {
       "1": "Último día",
       "7": "Últimos 7 días",
-      "30": "Últimos 30 días"
+      "30": "Últimos 30 días",
+      "custom": "Rango personalizado"
     },
+    "feature": {
+      "all": "Todas las funciones"
+    },
+    "from": "Desde",
     "pii": {
       "all": "Todos (datos personales)",
+      "new": "Datos personales en el mensaje actual",
       "with": "Con datos personales detectados",
       "without": "Sin datos personales"
     },
+    "piiCategory": {
+      "all": "Todas las categorías"
+    },
+    "reset": "Borrar filtros",
     "result": {
       "all": "Todos los resultados"
-    }
+    },
+    "to": "Hasta"
   },
   "header": {
     "subtitle": "Registro inalterable de todas las llamadas de los agentes de IA",
     "title": "Registro de auditoría"
+  },
+  "piiCategory": {
+    "CREDIT_CARD": "Tarjeta de pago",
+    "DATE_TIME": "Fecha / hora",
+    "EMAIL_ADDRESS": "Correo electrónico",
+    "IBAN_CODE": "IBAN",
+    "LOCATION": "Ubicación",
+    "PERSON": "Persona",
+    "PHONE_NUMBER": "Teléfono",
+    "PL_ID_CARD": "Documento de identidad",
+    "PL_NIP": "NIP",
+    "PL_PESEL": "PESEL"
   },
   "table": {
     "columns": {
@@ -59,8 +87,11 @@
       "time": "Hora"
     },
     "empty": "No hay entradas en este período",
+    "loadError": "No se pudo cargar el registro.",
     "loading": "Cargando...",
     "piiEntities": "{count, plural, one {# entidad} other {# entidades}}",
+    "piiHistory": "+{count} en el historial",
+    "piiTotalHint": "En toda la solicitud (con el historial): {count}",
     "show": "Mostrar"
   }
 }

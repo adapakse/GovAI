@@ -233,7 +233,16 @@ automatycznie; dla nginx ustaw `proxy_buffering off` (bramka wysyła `X-Accel-Bu
 
 ## 5. Dane osobowe — `pii_mode` agenta
 
-Skanowane są: tekst wiadomości, części tekstowe listy `content` i argumenty `tool_calls`.
+Skanowane są: tekst wiadomości, części tekstowe listy `content` i argumenty `tool_calls` — w **całym**
+żądaniu, łącznie z historią rozmowy (bez komunikatu systemowego), bo cała historia trafia do modelu.
+
+Audyt liczy encje dwojako: `pii_count` / `pii_categories` — całe żądanie (z historią), oraz
+`metadata.pii_new` (`count`, `categories`) — tylko **bieżąca tura**, czyli wiadomości po ostatniej odpowiedzi
+asystenta (nowa wiadomość użytkownika i wyniki narzędzi). Dziennik w panelu pokazuje bieżącą turę, a całość
+w szczegółach wpisu i w podpowiedzi; dzięki temu w rozmowie wieloturowej te same dane z historii nie są
+liczone przy każdym kolejnym wywołaniu. Wpisy sprzed 2026-12-08 mają tylko liczbę z całego żądania.
+Filtry Dziennika (`GET /api/audit`): `from`/`to` (ISO z godziną) albo `days`, `agent_id`, `feature`,
+`pii_category`, `has_pii` = `true` | `false` | `new` (PII w bieżącej turze); wartości filtrów: `GET /api/audit/filters`.
 
 | Tryb | Zachowanie |
 |---|---|

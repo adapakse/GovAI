@@ -220,6 +220,9 @@ export interface AuditEntry {
   policy_result: PolicyResult;
   pii_categories: string[];
   pii_count: number;
+  // PII bieżącej wiadomości (bez historii rozmowy) — wpisy od 2026-12-08; brak = znana tylko liczba z całego żądania
+  pii_new_count?: number;
+  pii_new_categories?: string[];
   latency_ms: number | null;
   cost_eur: number | null;
   block_reason: string | null;
@@ -404,6 +407,8 @@ export const api = {
       return get<AuditEntry[]>(`/audit${q}`);
     },
     summary: (days = 7) => get(`/audit/summary?days=${days}`),
+    filters: (params: Record<string, string>) =>
+      get<{ features: string[]; pii_categories: string[] }>(`/audit/filters?${new URLSearchParams(params).toString()}`),
   },
   reports: {
     agentPdfUrl: (id: string) => `${API}/agents/${id}/report/pdf`,

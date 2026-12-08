@@ -18,6 +18,8 @@
       "openaiUser": "Campo user",
       "piiCategories": "Categorias de PII",
       "piiMode": "Modo PII",
+      "piiNew": "Dados pessoais na mensagem atual",
+      "piiTotal": "Dados pessoais em todo o pedido (com histórico)",
       "result": "Resultado",
       "taskId": "ID da tarefa"
     },
@@ -30,23 +32,49 @@
     "yes": "sim"
   },
   "filters": {
+    "agent": {
+      "all": "Todos os agentes"
+    },
     "days": {
       "1": "Último dia",
       "7": "Últimos 7 dias",
-      "30": "Últimos 30 dias"
+      "30": "Últimos 30 dias",
+      "custom": "Intervalo personalizado"
     },
+    "feature": {
+      "all": "Todas as funções"
+    },
+    "from": "De",
     "pii": {
       "all": "Todas (PII)",
+      "new": "Dados pessoais na mensagem atual",
       "with": "Com PII detetados",
       "without": "Sem PII"
     },
+    "piiCategory": {
+      "all": "Todas as categorias"
+    },
+    "reset": "Limpar filtros",
     "result": {
       "all": "Todos os resultados"
-    }
+    },
+    "to": "Até"
   },
   "header": {
     "subtitle": "Registo imutável de todas as chamadas de agentes de IA",
     "title": "Registo de auditoria"
+  },
+  "piiCategory": {
+    "CREDIT_CARD": "Cartão de pagamento",
+    "DATE_TIME": "Data / hora",
+    "EMAIL_ADDRESS": "E-mail",
+    "IBAN_CODE": "IBAN",
+    "LOCATION": "Localização",
+    "PERSON": "Pessoa",
+    "PHONE_NUMBER": "Telefone",
+    "PL_ID_CARD": "Cartão de cidadão",
+    "PL_NIP": "NIF polaco (NIP)",
+    "PL_PESEL": "PESEL"
   },
   "table": {
     "columns": {
@@ -59,8 +87,11 @@
       "time": "Hora"
     },
     "empty": "Sem entradas neste período",
+    "loadError": "Não foi possível carregar o registo.",
     "loading": "A carregar...",
     "piiEntities": "{count, plural, one {# entidade} other {# entidades}}",
+    "piiHistory": "+{count} no histórico da conversa",
+    "piiTotalHint": "Em todo o pedido (com o histórico): {count}",
     "show": "Mostrar"
   }
 }
