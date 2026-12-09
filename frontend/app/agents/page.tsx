@@ -264,7 +264,8 @@ function RetireModal({ agent, agents, onClose }: { agent: Agent; agents: Agent[]
   }
 
   return (
-    <div className="fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-4" onClick={onClose}>
+    // !mt-0: okno jest dzieckiem space-y-6 strony — bez tego nakładka dostaje margines i nie przykrywa górnych 24 px
+    <div className="fixed inset-0 !mt-0 bg-black/70 z-50 flex items-center justify-center p-4" onClick={onClose}>
       <div className="bg-dark border border-blue/40 rounded-xl w-full max-w-lg shadow-2xl" onClick={e => e.stopPropagation()}>
         <div className="px-6 py-4 border-b border-blue/30">
           <h2 className="text-lg font-bold text-white">{t('title', { name: agent.name })}</h2>
@@ -345,7 +346,8 @@ function RegisterModal({ onClose, onDone }: { onClose: () => void; onDone: () =>
   }
 
   return (
-    <div className="fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-4" onClick={onClose}>
+    // !mt-0: okno jest dzieckiem space-y-6 strony — bez tego nakładka dostaje margines i nie przykrywa górnych 24 px
+    <div className="fixed inset-0 !mt-0 bg-black/70 z-50 flex items-center justify-center p-4" onClick={onClose}>
       <div className="bg-dark border border-blue/40 rounded-xl w-full max-w-lg shadow-2xl" onClick={e => e.stopPropagation()}>
         <div className="px-6 py-4 border-b border-blue/30">
           <h2 className="text-lg font-bold text-white">{t('form.title')}</h2>
