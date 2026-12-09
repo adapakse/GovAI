@@ -52,6 +52,62 @@
       "stats": "Estatísticas de 30 dias"
     }
   },
+  "featureRules": {
+    "add": "+ Adicionar regra",
+    "empty": "Sem regras — as chamadas a este agente não são divididas por função.",
+    "errors": {
+      "featureRequired": "Introduza o nome da função.",
+      "fixBeforeSave": "Corrija os erros nas regras de função antes de guardar.",
+      "patternRequired": "Introduza um padrão.",
+      "patternTooLong": "O padrão pode ter no máximo 200 caracteres.",
+      "regexInvalid": "Expressão regular inválida.",
+      "targetInactive": "O agente de destino não está ativo — o gateway rejeitará estas chamadas (403 agent_inactive). Escolha outro agente."
+    },
+    "fields": {
+      "feature": "Função (etiqueta no registo)",
+      "match": "Correspondência",
+      "pattern": "Padrão",
+      "source": "Origem",
+      "target": "Agente de destino"
+    },
+    "intro": "Quando uma aplicação chama várias funções de IA com uma única chave API, o gateway reconhece a função pelo conteúdo do pedido — sem alterações no código da aplicação. As regras são verificadas por ordem e prevalece a primeira que corresponder. O cabeçalho X-GovAI-Feature e a etiqueta da chave têm prioridade sobre a etiqueta de uma regra.",
+    "limitReached": "Atingido o limite de {max} regras",
+    "matchHints": {
+      "contains": "Um fragmento em qualquer parte do texto, sem distinguir maiúsculas de minúsculas.",
+      "prefix": "Início do texto, sem distinguir maiúsculas de minúsculas. Sem mensagem de sistema, é verificada a primeira mensagem do utilizador.",
+      "regex": "Expressão regular (sintaxe Python), sem distinguir maiúsculas de minúsculas."
+    },
+    "matches": {
+      "contains": "Contém",
+      "prefix": "Começa por",
+      "regex": "Expressão regular"
+    },
+    "moveDown": "Descer",
+    "moveUp": "Subir",
+    "placeholders": {
+      "feature": "p. ex. call-analysis",
+      "schemaName": "p. ex. travel_request_v1",
+      "system": "p. ex. És um assistente de análise de chamadas"
+    },
+    "preview": {
+      "hint": "Cole um exemplo de mensagem de sistema ou um nome de esquema da aplicação para ver que regra se aplica. A pré-visualização funciona no navegador e não envia nada.",
+      "matchedBadge": "corresponde",
+      "noMatch": "Nenhuma regra corresponde — a chamada vai para este agente sem etiqueta de função de uma regra.",
+      "result": "Regra n.º {n}: função «{feature}», agente: {agent}.",
+      "schemaPlaceholder": "Nome do esquema (response_format.json_schema.name)",
+      "systemPlaceholder": "Mensagem de sistema (ou primeira mensagem do utilizador)",
+      "thisAgent": "este agente",
+      "title": "Testar regras"
+    },
+    "remove": "Remover",
+    "sources": {
+      "schema_name": "Nome do esquema de resposta",
+      "system": "Mensagem de sistema"
+    },
+    "targetInactive": "inativo",
+    "targetSelf": "— este agente (apenas etiqueta de função)",
+    "title": "Regras de função"
+  },
   "form": {
     "cancel": "Cancelar",
     "done": "Concluído",
@@ -115,6 +171,20 @@
     "noMatches": "Nenhum agente corresponde a “{query}”",
     "oversightRequired": "● Obrigatória",
     "registerButton": "+ Registar agente",
+    "retireModal": {
+      "cancel": "Cancelar",
+      "chooseTargetHint": "Escolha um agente para onde transferir as ligações e tente novamente.",
+      "close": "Fechar",
+      "done": "O agente «{name}» foi retirado.",
+      "noTransfer": "— não transferir",
+      "retire": "Retirar",
+      "target": "Transferir ligações para o agente",
+      "targetHint": "As chaves API ativas, as referências nas regras de função de outros agentes e as regras deste agente (se o destino não tiver) passam para o agente escolhido. As aplicações continuam a funcionar sem alterações.",
+      "title": "Retirar o agente «{name}»",
+      "transferAndRetire": "Transferir e retirar",
+      "transferResult": "Transferido: chaves API — {keys}, referências nas regras de outros agentes — {refs}, regras copiadas — {rules}.",
+      "working": "Em curso…"
+    },
     "searchPlaceholder": "Pesquisar — nome, modelo, fornecedor, responsável, equipa...",
     "title": "Registo de agentes"
   },

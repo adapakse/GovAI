@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
-import { api, Agent, AgentStatus, RiskLevel, Provider } from '@/lib/api';
+import { api, Agent, AgentStatus, AgentTransferResult, RiskLevel, Provider } from '@/lib/api';
 import RiskBadge from '@/components/RiskBadge';
 import SearchBox from '@/components/SearchBox';
 import { useAuth } from '@/components/AuthProvider';
@@ -42,6 +42,7 @@ export default function AgentsPage() {
   const [filterStatus, setFilterStatus] = useState<AgentStatus | ''>('');
   const [query, setQuery] = useState('');
   const [showForm, setShowForm] = useState(false);
+  const [retiring, setRetiring] = useState<Agent | null>(null);
 
   const load = useCallback(() => {
     const params: Record<string, string> = {};
@@ -64,15 +65,6 @@ export default function AgentsPage() {
   async function changeStatus(id: string, status: AgentStatus) {
     await api.agents.updateStatus(id, status);
     load();
-  }
-
-  async function retire(a: Agent) {
-    if (!confirm(t('list.actions.retireConfirm', { name: a.name }))) return;
-    try {
-      await changeStatus(a.id, 'retired');
-    } catch (e) {
-      alert(e instanceof Error ? e.message : String(e));
-    }
   }
 
   async function remove(a: Agent) {
@@ -198,7 +190,7 @@ export default function AgentsPage() {
                     )}
                     {isOrgAdmin && (a.status === 'active' || a.status === 'suspended') && (
                       <button
-                        onClick={() => retire(a)}
+                        onClick={() => setRetiring(a)}
                         className="text-xs text-mgray border border-mgray/30 px-2 py-1 rounded hover:bg-blue/20 transition-colors"
                       >
                         {t('list.actions.retire')}
@@ -228,6 +220,12 @@ export default function AgentsPage() {
 
       {/* Modal rejestracji */}
       {showForm && <RegisterModal onClose={() => setShowForm(false)} onDone={() => { setShowForm(false); load(); }} />}
+
+      {/* Wycofanie z przeniesieniem kluczy API i reguł funkcji */}
+      {retiring && (
+        <RetireModal agent={retiring} agents={agents}
+          onClose={() => { setRetiring(null); load(); }} />
+      )}
     </div>
   );
 }
@@ -239,6 +237,88 @@ const TEXT_FIELDS = [
   { key: 'owner_email', labelKey: 'ownerEmail', placeholderKey: 'ownerEmailPlaceholder', required: true },
   { key: 'team', labelKey: 'team', placeholderKey: 'teamPlaceholder', required: false },
 ] as const;
+
+// Wycofanie agenta. API odmawia (409), gdy agent ma aktywne klucze API albo wskazują go reguły funkcji innych
+// agentów — wtedy najpierw przenosimy powiązania na agenta docelowego (POST /agents/{id}/transfer).
+function RetireModal({ agent, agents, onClose }: { agent: Agent; agents: Agent[]; onClose: () => void }) {
+  const t = useTranslations('agents.list.retireModal');
+  const ta = useTranslations('agents.list.actions');
+  const [target, setTarget] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+  const [transferred, setTransferred] = useState<AgentTransferResult | null>(null);
+  const [done, setDone] = useState(false);
+  const targets = agents.filter(a => a.id !== agent.id && a.status === 'active');
+
+  async function submit() {
+    setBusy(true); setError('');
+    try {
+      if (target && !transferred) setTransferred(await api.agents.transfer(agent.id, target));
+      await api.agents.updateStatus(agent.id, 'retired');
+      setDone(true);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : String(e));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <div className="fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-4" onClick={onClose}>
+      <div className="bg-dark border border-blue/40 rounded-xl w-full max-w-lg shadow-2xl" onClick={e => e.stopPropagation()}>
+        <div className="px-6 py-4 border-b border-blue/30">
+          <h2 className="text-lg font-bold text-white">{t('title', { name: agent.name })}</h2>
+          {!done && <p className="text-xs text-mgray mt-0.5">{ta('retireConfirm', { name: agent.name })}</p>}
+        </div>
+        <div className="px-6 py-4 space-y-4">
+          {!done && (
+            <div>
+              <label className="text-xs text-mgray mb-1 block">{t('target')}</label>
+              <select value={target} disabled={busy || !!transferred} onChange={e => { setTarget(e.target.value); setError(''); }}
+                className="w-full bg-navy border border-blue/40 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-teal">
+                <option value="">{t('noTransfer')}</option>
+                {targets.map(a => <option key={a.id} value={a.id}>{a.name}</option>)}
+              </select>
+              <p className="text-xs text-mgray/50 mt-1">{t('targetHint')}</p>
+            </div>
+          )}
+          {transferred && (
+            <div className="bg-navy border border-blue/30 rounded-lg px-4 py-3 text-xs text-mgray">
+              {t('transferResult', {
+                keys: transferred.api_keys_moved,
+                refs: transferred.rule_references_rewritten,
+                rules: transferred.feature_rules_copied,
+              })}
+            </div>
+          )}
+          {done && (
+            <div className="bg-green-900/30 border border-green-700 rounded-lg px-4 py-3 text-green-300 text-sm">
+              {t('done', { name: agent.name })}
+            </div>
+          )}
+          {error && (
+            <div className="text-red-400 text-xs space-y-1">
+              <p>{error}</p>
+              {!target && targets.length > 0 && <p className="text-mgray">{t('chooseTargetHint')}</p>}
+            </div>
+          )}
+          <div className="flex gap-3 pt-2">
+            <button type="button" onClick={onClose}
+              className="flex-1 py-2.5 border border-blue/40 rounded-lg text-sm text-mgray hover:bg-blue/20">
+              {done ? t('close') : t('cancel')}
+            </button>
+            {!done && (
+              <button type="button" onClick={submit} disabled={busy}
+                className="flex-1 py-2.5 bg-red-700 text-white font-semibold rounded-lg text-sm hover:bg-red-600 disabled:opacity-50">
+                {busy ? t('working') : (target && !transferred ? t('transferAndRetire') : t('retire'))}
+              </button>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 function RegisterModal({ onClose, onDone }: { onClose: () => void; onDone: () => void }) {
   const t = useTranslations('agents');

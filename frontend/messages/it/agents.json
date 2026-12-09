@@ -52,6 +52,62 @@
       "stats": "Statistiche 30 giorni"
     }
   },
+  "featureRules": {
+    "add": "+ Aggiungi regola",
+    "empty": "Nessuna regola — le chiamate a questo agente non sono suddivise per funzione.",
+    "errors": {
+      "featureRequired": "Inserisci il nome della funzione.",
+      "fixBeforeSave": "Correggi gli errori nelle regole di funzione prima di salvare.",
+      "patternRequired": "Inserisci un modello.",
+      "patternTooLong": "Il modello può avere al massimo 200 caratteri.",
+      "regexInvalid": "Espressione regolare non valida.",
+      "targetInactive": "L’agente di destinazione non è attivo — il gateway rifiuterà queste chiamate (403 agent_inactive). Scegli un altro agente."
+    },
+    "fields": {
+      "feature": "Funzione (etichetta nel registro)",
+      "match": "Corrispondenza",
+      "pattern": "Modello",
+      "source": "Origine",
+      "target": "Agente di destinazione"
+    },
+    "intro": "Quando un’applicazione chiama più funzioni IA con un’unica chiave API, il gateway riconosce la funzione dal contenuto della richiesta — senza modifiche al codice dell’applicazione. Le regole sono verificate in ordine e vince la prima corrispondente. L’intestazione X-GovAI-Feature e l’etichetta della chiave hanno la precedenza sull’etichetta di una regola.",
+    "limitReached": "Raggiunto il limite di {max} regole",
+    "matchHints": {
+      "contains": "Un frammento in qualsiasi punto del testo, senza distinzione tra maiuscole e minuscole.",
+      "prefix": "Inizio del testo, senza distinzione tra maiuscole e minuscole. Senza messaggio di sistema viene controllato il primo messaggio dell’utente.",
+      "regex": "Espressione regolare (sintassi Python), senza distinzione tra maiuscole e minuscole."
+    },
+    "matches": {
+      "contains": "Contiene",
+      "prefix": "Inizia con",
+      "regex": "Espressione regolare"
+    },
+    "moveDown": "Giù",
+    "moveUp": "Su",
+    "placeholders": {
+      "feature": "es. call-analysis",
+      "schemaName": "es. travel_request_v1",
+      "system": "es. Sei un assistente per l’analisi delle chiamate"
+    },
+    "preview": {
+      "hint": "Incolla un messaggio di sistema di esempio o un nome di schema dell’applicazione per vedere quale regola si applica. L’anteprima funziona nel browser e non invia nulla.",
+      "matchedBadge": "corrisponde",
+      "noMatch": "Nessuna regola corrisponde — la chiamata va a questo agente senza etichetta di funzione da una regola.",
+      "result": "Regola #{n}: funzione «{feature}», agente: {agent}.",
+      "schemaPlaceholder": "Nome dello schema (response_format.json_schema.name)",
+      "systemPlaceholder": "Messaggio di sistema (o primo messaggio dell’utente)",
+      "thisAgent": "questo agente",
+      "title": "Verifica regole"
+    },
+    "remove": "Rimuovi",
+    "sources": {
+      "schema_name": "Nome dello schema di risposta",
+      "system": "Messaggio di sistema"
+    },
+    "targetInactive": "inattivo",
+    "targetSelf": "— questo agente (solo etichetta di funzione)",
+    "title": "Regole di funzione"
+  },
   "form": {
     "cancel": "Annulla",
     "done": "Fatto",
@@ -115,6 +171,20 @@
     "noMatches": "Nessun agente corrispondente a «{query}»",
     "oversightRequired": "● Richiesta",
     "registerButton": "+ Registra agente",
+    "retireModal": {
+      "cancel": "Annulla",
+      "chooseTargetHint": "Scegli un agente a cui trasferire i collegamenti e riprova.",
+      "close": "Chiudi",
+      "done": "L’agente «{name}» è stato ritirato.",
+      "noTransfer": "— non trasferire",
+      "retire": "Ritira",
+      "target": "Trasferisci i collegamenti all’agente",
+      "targetHint": "Le chiavi API attive, i riferimenti nelle regole di funzione di altri agenti e le regole di questo agente (se la destinazione non ne ha) passano all’agente selezionato. Le applicazioni continuano a funzionare senza modifiche.",
+      "title": "Ritira l’agente «{name}»",
+      "transferAndRetire": "Trasferisci e ritira",
+      "transferResult": "Trasferiti: chiavi API — {keys}, riferimenti nelle regole di altri agenti — {refs}, regole copiate — {rules}.",
+      "working": "In corso…"
+    },
     "searchPlaceholder": "Cerca — nome, modello, provider, responsabile, team...",
     "title": "Registro degli agenti"
   },

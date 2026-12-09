@@ -52,6 +52,62 @@
       "stats": "Statistik 30 Tage"
     }
   },
+  "featureRules": {
+    "add": "+ Regel hinzufügen",
+    "empty": "Keine Regeln — Aufrufe dieses Agenten werden nicht nach Funktionen aufgeteilt.",
+    "errors": {
+      "featureRequired": "Geben Sie einen Funktionsnamen ein.",
+      "fixBeforeSave": "Beheben Sie die Fehler in den Funktionsregeln vor dem Speichern.",
+      "patternRequired": "Geben Sie ein Muster ein.",
+      "patternTooLong": "Das Muster darf höchstens 200 Zeichen lang sein.",
+      "regexInvalid": "Ungültiger regulärer Ausdruck.",
+      "targetInactive": "Der Zielagent ist nicht aktiv — das Gateway lehnt solche Aufrufe ab (403 agent_inactive). Wählen Sie einen anderen Agenten."
+    },
+    "fields": {
+      "feature": "Funktion (Label im Protokoll)",
+      "match": "Abgleich",
+      "pattern": "Muster",
+      "source": "Quelle",
+      "target": "Zielagent"
+    },
+    "intro": "Wenn eine Anwendung mehrere KI-Funktionen mit einem API-Schlüssel aufruft, erkennt das Gateway die Funktion am Inhalt der Anfrage — ohne Änderung am Anwendungscode. Die Regeln werden der Reihe nach geprüft, die erste passende gewinnt. Der Header X-GovAI-Feature und das Schlüssel-Label haben Vorrang vor dem Label einer Regel.",
+    "limitReached": "Limit von {max} Regeln erreicht",
+    "matchHints": {
+      "contains": "Ein Fragment an beliebiger Stelle im Text, ohne Beachtung der Groß-/Kleinschreibung.",
+      "prefix": "Textanfang, ohne Beachtung der Groß-/Kleinschreibung. Ohne Systemnachricht wird die erste Benutzernachricht geprüft.",
+      "regex": "Regulärer Ausdruck (Python-Syntax), ohne Beachtung der Groß-/Kleinschreibung."
+    },
+    "matches": {
+      "contains": "Enthält",
+      "prefix": "Beginnt mit",
+      "regex": "Regulärer Ausdruck"
+    },
+    "moveDown": "Nach unten",
+    "moveUp": "Nach oben",
+    "placeholders": {
+      "feature": "z. B. call-analysis",
+      "schemaName": "z. B. travel_request_v1",
+      "system": "z. B. Du bist ein Assistent für Gesprächsanalyse"
+    },
+    "preview": {
+      "hint": "Fügen Sie eine Beispiel-Systemnachricht oder einen Schemanamen aus der Anwendung ein, um zu sehen, welche Regel greift. Die Vorschau läuft im Browser und sendet nichts.",
+      "matchedBadge": "passt",
+      "noMatch": "Keine Regel passt — der Aufruf geht an diesen Agenten ohne Funktionslabel aus einer Regel.",
+      "result": "Regel #{n}: Funktion „{feature}“, Agent: {agent}.",
+      "schemaPlaceholder": "Schemaname (response_format.json_schema.name)",
+      "systemPlaceholder": "Systemnachricht (oder erste Benutzernachricht)",
+      "thisAgent": "dieser Agent",
+      "title": "Regeln testen"
+    },
+    "remove": "Entfernen",
+    "sources": {
+      "schema_name": "Name des Antwortschemas",
+      "system": "Systemnachricht"
+    },
+    "targetInactive": "inaktiv",
+    "targetSelf": "— dieser Agent (nur Funktionslabel)",
+    "title": "Funktionsregeln"
+  },
   "form": {
     "cancel": "Abbrechen",
     "done": "Fertig",
@@ -115,6 +171,20 @@
     "noMatches": "Keine KI-Agenten gefunden für „{query}“",
     "oversightRequired": "● Erforderlich",
     "registerButton": "+ KI-Agent registrieren",
+    "retireModal": {
+      "cancel": "Abbrechen",
+      "chooseTargetHint": "Wählen Sie einen Agenten für die Übertragung und versuchen Sie es erneut.",
+      "close": "Schließen",
+      "done": "Agent „{name}“ wurde außer Betrieb genommen.",
+      "noTransfer": "— nicht übertragen",
+      "retire": "Außer Betrieb nehmen",
+      "target": "Verknüpfungen übertragen auf Agent",
+      "targetHint": "Aktive API-Schlüssel, Verweise in Funktionsregeln anderer Agenten und die Regeln dieses Agenten (falls der Zielagent keine hat) gehen auf den gewählten Agenten über. Die Anwendungen laufen unverändert weiter.",
+      "title": "Agent „{name}“ außer Betrieb nehmen",
+      "transferAndRetire": "Übertragen und außer Betrieb nehmen",
+      "transferResult": "Übertragen: API-Schlüssel — {keys}, Verweise in Regeln anderer Agenten — {refs}, kopierte Regeln — {rules}.",
+      "working": "Läuft…"
+    },
     "searchPlaceholder": "Suchen — Name, Modell, Modellanbieter, Verantwortlicher, Team...",
     "title": "Register der KI-Agenten"
   },

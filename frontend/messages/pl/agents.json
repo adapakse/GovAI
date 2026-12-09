@@ -52,6 +52,62 @@
       "stats": "Statystyki 30 dni"
     }
   },
+  "featureRules": {
+    "add": "+ Dodaj regułę",
+    "empty": "Brak reguł — wywołania tego agenta nie są dzielone na funkcje.",
+    "errors": {
+      "featureRequired": "Podaj nazwę funkcji.",
+      "fixBeforeSave": "Popraw błędy w regułach funkcji przed zapisem.",
+      "patternRequired": "Podaj wzorzec.",
+      "patternTooLong": "Wzorzec może mieć najwyżej 200 znaków.",
+      "regexInvalid": "Nieprawidłowe wyrażenie regularne.",
+      "targetInactive": "Agent docelowy nie jest aktywny — bramka odrzuci takie wywołania (403 agent_inactive). Wybierz innego agenta."
+    },
+    "fields": {
+      "feature": "Funkcja (etykieta w dzienniku)",
+      "match": "Dopasowanie",
+      "pattern": "Wzorzec",
+      "source": "Źródło",
+      "target": "Agent docelowy"
+    },
+    "intro": "Gdy jedna aplikacja woła kilka funkcji AI jednym kluczem API, bramka rozpoznaje funkcję po treści żądania — bez zmian w kodzie aplikacji. Reguły są sprawdzane po kolei, wygrywa pierwsza pasująca. Nagłówek X-GovAI-Feature i etykieta klucza mają pierwszeństwo przed etykietą z reguły.",
+    "limitReached": "Osiągnięto limit {max} reguł",
+    "matchHints": {
+      "contains": "Fragment w dowolnym miejscu tekstu, bez rozróżniania wielkości liter.",
+      "prefix": "Początek tekstu, bez rozróżniania wielkości liter. Gdy nie ma komunikatu systemowego, sprawdzana jest pierwsza wiadomość użytkownika.",
+      "regex": "Wyrażenie regularne (składnia Pythona), bez rozróżniania wielkości liter."
+    },
+    "matches": {
+      "contains": "Zawiera",
+      "prefix": "Zaczyna się od",
+      "regex": "Wyrażenie regularne"
+    },
+    "moveDown": "W dół",
+    "moveUp": "W górę",
+    "placeholders": {
+      "feature": "np. call-analysis",
+      "schemaName": "np. travel_request_v1",
+      "system": "np. Jesteś asystentem analizy rozmów"
+    },
+    "preview": {
+      "hint": "Wklej przykładowy komunikat systemowy albo nazwę schematu z aplikacji, żeby zobaczyć, która reguła zadziała. Podgląd działa w przeglądarce i niczego nie wysyła.",
+      "matchedBadge": "pasuje",
+      "noMatch": "Żadna reguła nie pasuje — wywołanie trafi do tego agenta bez etykiety funkcji z reguły.",
+      "result": "Reguła #{n}: funkcja „{feature}”, agent: {agent}.",
+      "schemaPlaceholder": "Nazwa schematu (response_format.json_schema.name)",
+      "systemPlaceholder": "Komunikat systemowy (albo pierwsza wiadomość użytkownika)",
+      "thisAgent": "ten agent",
+      "title": "Sprawdź reguły"
+    },
+    "remove": "Usuń",
+    "sources": {
+      "schema_name": "Nazwa schematu odpowiedzi",
+      "system": "Komunikat systemowy"
+    },
+    "targetInactive": "nieaktywny",
+    "targetSelf": "— ten agent (tylko etykieta funkcji)",
+    "title": "Reguły funkcji"
+  },
   "form": {
     "cancel": "Anuluj",
     "done": "Gotowe",
@@ -115,6 +171,20 @@
     "noMatches": "Brak agentów pasujących do „{query}”",
     "oversightRequired": "● Wymagany",
     "registerButton": "+ Zarejestruj agenta",
+    "retireModal": {
+      "cancel": "Anuluj",
+      "chooseTargetHint": "Wybierz agenta, na którego przenieść powiązania, i spróbuj ponownie.",
+      "close": "Zamknij",
+      "done": "Agent „{name}” został wycofany.",
+      "noTransfer": "— nie przenoś",
+      "retire": "Wycofaj",
+      "target": "Przenieś powiązania na agenta",
+      "targetHint": "Aktywne klucze API, odwołania w regułach funkcji innych agentów i reguły tego agenta (gdy docelowy ich nie ma) przejdą na wybranego agenta. Aplikacje działają dalej bez zmian.",
+      "title": "Wycofanie agenta „{name}”",
+      "transferAndRetire": "Przenieś i wycofaj",
+      "transferResult": "Przeniesiono: klucze API — {keys}, odwołania w regułach innych agentów — {refs}, skopiowane reguły — {rules}.",
+      "working": "Trwa…"
+    },
     "searchPlaceholder": "Szukaj — nazwa, model, provider, właściciel, zespół...",
     "title": "Rejestr Agentów"
   },

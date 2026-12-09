@@ -4,7 +4,8 @@ import { useEffect, useRef, useState } from 'react';
 import { useParams } from 'next/navigation';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
-import { api, Agent, AiActRequirement, ComplianceReport, ComplianceDecl, DeclStatus, PiiMode, PiiProfile } from '@/lib/api';
+import { api, Agent, AiActRequirement, ComplianceReport, ComplianceDecl, DeclStatus, FeatureRule, PiiMode, PiiProfile } from '@/lib/api';
+import FeatureRulesEditor, { featureRuleError } from '@/components/FeatureRulesEditor';
 import PiiProfileEditor from '@/components/PiiProfileEditor';
 import RiskBadge from '@/components/RiskBadge';
 import { useFormat } from '@/lib/format';
@@ -85,9 +86,14 @@ function RegistryTab({ agent, onSaved }: { agent: Agent; onSaved: (updated: Agen
     allowed_models:           (agent.allowed_models?.length ? agent.allowed_models : [agent.model_id]).join('\n'),
     pii_mode:                 (agent.pii_mode ?? 'mask') as PiiMode,
     pii_profile:              (agent.pii_profile ?? null) as PiiProfile | null,
+    feature_rules:            (agent.feature_rules ?? []) as FeatureRule[],
   });
   const initialGateway = useRef({ allowed_models: form.allowed_models, pii_mode: form.pii_mode,
-                                   pii_profile: JSON.stringify(form.pii_profile) });
+                                   pii_profile: JSON.stringify(form.pii_profile),
+                                   feature_rules: JSON.stringify(form.feature_rules) });
+  // Agenci organizacji — kandydaci na agenta docelowego reguł funkcji i nazwy w podglądzie
+  const [orgAgents, setOrgAgents] = useState<Agent[]>([]);
+  useEffect(() => { api.agents.list().then(setOrgAgents).catch(() => setOrgAgents([])); }, []);
 
   const [decl, setDecl] = useState<ComplianceDecl>(agent.compliance_decl ?? {});
   const [requirements, setRequirements] = useState<AiActRequirement[]>([]);
@@ -112,17 +118,26 @@ function RegistryTab({ agent, onSaved }: { agent: Agent; onSaved: (updated: Agen
   }
 
   async function save() {
+    const featureRulesChanged = JSON.stringify(form.feature_rules) !== initialGateway.current.feature_rules;
+    if (featureRulesChanged && form.feature_rules.some(r => featureRuleError(r))) {
+      alert(t('featureRules.errors.fixBeforeSave'));
+      return;
+    }
     setSaving(true);
     try {
       // Ustawienia bramki wysyłane tylko po zmianie — API pozwala na nie wyłącznie
       // partnerowi i administratorowi IT, a reszta rejestru zostaje dostępna dla innych ról.
-      const { allowed_models, pii_mode, pii_profile, ...registry } = form;
+      const { allowed_models, pii_mode, pii_profile, feature_rules, ...registry } = form;
       const body = {
         ...registry,
         ...(allowed_models !== initialGateway.current.allowed_models ? { allowed_models: splitLines(allowed_models) } : {}),
         ...(pii_mode !== initialGateway.current.pii_mode ? { pii_mode } : {}),
         // {} = usuń profil (powrót do trybu PII)
         ...(JSON.stringify(pii_profile) !== initialGateway.current.pii_profile ? { pii_profile: pii_profile ?? {} } : {}),
+        // [] = usuń wszystkie reguły
+        ...(featureRulesChanged
+          ? { feature_rules: feature_rules.map(r => ({ ...r, pattern: r.pattern.trim(), feature: r.feature.trim() })) }
+          : {}),
         data_retention_days:      form.data_retention_days ? parseInt(form.data_retention_days) : null,
         monthly_budget_eur:       parseFloat(form.monthly_budget_eur) || 0,
         cost_alert_threshold_eur: form.cost_alert_threshold_eur ? parseFloat(form.cost_alert_threshold_eur) : null,
@@ -134,8 +149,12 @@ function RegistryTab({ agent, onSaved }: { agent: Agent; onSaved: (updated: Agen
         compliance_decl:          decl,
       };
       const updated = await api.agents.updateRegistry(agent.id, body);
-      initialGateway.current = { allowed_models, pii_mode, pii_profile: JSON.stringify(pii_profile) };
-      onSaved(updated as Agent);
+      const savedAgent = updated as Agent;
+      const savedRules = savedAgent.feature_rules ?? [];
+      initialGateway.current = { allowed_models, pii_mode, pii_profile: JSON.stringify(pii_profile),
+                                 feature_rules: JSON.stringify(savedRules) };
+      setForm(f => ({ ...f, feature_rules: savedRules }));
+      onSaved(savedAgent);
       setSaved(true);
       setTimeout(() => setSaved(false), 3000);
     } catch (e) {
@@ -350,6 +369,11 @@ function RegistryTab({ agent, onSaved }: { agent: Agent; onSaved: (updated: Agen
         <div className="border-t border-blue/20 pt-4">
           <h4 className="text-xs font-semibold text-white mb-2">{t('piiProfile.title')}</h4>
           <PiiProfileEditor value={form.pii_profile} onChange={p => setForm(f => ({ ...f, pii_profile: p }))} />
+        </div>
+        <div className="border-t border-blue/20 pt-4">
+          <h4 className="text-xs font-semibold text-white mb-2">{t('featureRules.title')}</h4>
+          <FeatureRulesEditor value={form.feature_rules} agentId={agent.id} agents={orgAgents}
+            onChange={rules => setForm(f => ({ ...f, feature_rules: rules }))} />
         </div>
       </Section>
 

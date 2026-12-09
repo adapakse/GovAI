@@ -52,6 +52,62 @@
       "stats": "Statistici 30 de zile"
     }
   },
+  "featureRules": {
+    "add": "+ Adaugă regulă",
+    "empty": "Nicio regulă — apelurile către acest agent nu sunt împărțite pe funcții.",
+    "errors": {
+      "featureRequired": "Introduceți numele funcției.",
+      "fixBeforeSave": "Corectați erorile din regulile de funcție înainte de salvare.",
+      "patternRequired": "Introduceți un model.",
+      "patternTooLong": "Modelul poate avea cel mult 200 de caractere.",
+      "regexInvalid": "Expresie regulată invalidă.",
+      "targetInactive": "Agentul țintă nu este activ — gateway-ul va respinge aceste apeluri (403 agent_inactive). Alegeți alt agent."
+    },
+    "fields": {
+      "feature": "Funcție (etichetă în jurnal)",
+      "match": "Potrivire",
+      "pattern": "Model",
+      "source": "Sursă",
+      "target": "Agent țintă"
+    },
+    "intro": "Când o aplicație apelează mai multe funcții AI cu o singură cheie API, gateway-ul recunoaște funcția după conținutul cererii — fără modificări în codul aplicației. Regulile sunt verificate în ordine, câștigă prima care se potrivește. Antetul X-GovAI-Feature și eticheta cheii au prioritate față de eticheta unei reguli.",
+    "limitReached": "S-a atins limita de {max} reguli",
+    "matchHints": {
+      "contains": "Un fragment oriunde în text, fără a ține cont de majuscule.",
+      "prefix": "Începutul textului, fără a ține cont de majuscule. Fără mesaj de sistem se verifică primul mesaj al utilizatorului.",
+      "regex": "Expresie regulată (sintaxă Python), fără a ține cont de majuscule."
+    },
+    "matches": {
+      "contains": "Conține",
+      "prefix": "Începe cu",
+      "regex": "Expresie regulată"
+    },
+    "moveDown": "Mută în jos",
+    "moveUp": "Mută în sus",
+    "placeholders": {
+      "feature": "ex. call-analysis",
+      "schemaName": "ex. travel_request_v1",
+      "system": "ex. Ești un asistent de analiză a apelurilor"
+    },
+    "preview": {
+      "hint": "Lipiți un exemplu de mesaj de sistem sau un nume de schemă din aplicație pentru a vedea ce regulă se aplică. Previzualizarea rulează în browser și nu trimite nimic.",
+      "matchedBadge": "se potrivește",
+      "noMatch": "Nicio regulă nu se potrivește — apelul ajunge la acest agent fără etichetă de funcție dintr-o regulă.",
+      "result": "Regula #{n}: funcția „{feature}”, agent: {agent}.",
+      "schemaPlaceholder": "Numele schemei (response_format.json_schema.name)",
+      "systemPlaceholder": "Mesaj de sistem (sau primul mesaj al utilizatorului)",
+      "thisAgent": "acest agent",
+      "title": "Testează regulile"
+    },
+    "remove": "Elimină",
+    "sources": {
+      "schema_name": "Numele schemei de răspuns",
+      "system": "Mesaj de sistem"
+    },
+    "targetInactive": "inactiv",
+    "targetSelf": "— acest agent (doar eticheta funcției)",
+    "title": "Reguli de funcție"
+  },
   "form": {
     "cancel": "Anulare",
     "done": "Gata",
@@ -115,6 +171,20 @@
     "noMatches": "Niciun agent nu corespunde căutării „{query}”",
     "oversightRequired": "● Necesară",
     "registerButton": "+ Înregistrați un agent",
+    "retireModal": {
+      "cancel": "Anulează",
+      "chooseTargetHint": "Alegeți un agent către care să transferați legăturile și încercați din nou.",
+      "close": "Închide",
+      "done": "Agentul „{name}” a fost retras.",
+      "noTransfer": "— nu transfera",
+      "retire": "Retrage",
+      "target": "Transferă legăturile la agentul",
+      "targetHint": "Cheile API active, referințele din regulile de funcție ale altor agenți și regulile acestui agent (dacă ținta nu are) trec la agentul ales. Aplicațiile funcționează în continuare fără modificări.",
+      "title": "Retragerea agentului „{name}”",
+      "transferAndRetire": "Transferă și retrage",
+      "transferResult": "Transferat: chei API — {keys}, referințe în regulile altor agenți — {refs}, reguli copiate — {rules}.",
+      "working": "Se lucrează…"
+    },
     "searchPlaceholder": "Căutare — nume, model, furnizor, proprietar, echipă...",
     "title": "Registrul agenților"
   },

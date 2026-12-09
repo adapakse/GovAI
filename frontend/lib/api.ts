@@ -101,6 +101,8 @@ export interface Agent {
   allowed_models?: string[];
   pii_mode?: PiiMode;
   pii_profile?: PiiProfile | null;
+  // Reguły funkcji (atrybucja bez nagłówków, E8.2) i wybór agenta docelowego (E8.7)
+  feature_rules?: FeatureRule[] | null;
   created_at: string;
   updated_at: string;
   // v3 registry fields
@@ -180,6 +182,26 @@ export interface SignedBundle {
 }
 
 export type PiiMode = 'mask' | 'audit' | 'block';
+
+// Reguła funkcji agenta (docs/gateway-api.md §6a): dopasowanie komunikatu systemowego albo nazwy schematu
+// odpowiedzi → etykieta funkcji w audycie, opcjonalnie agent docelowy tej samej organizacji.
+export type FeatureRuleSource = 'system' | 'schema_name';
+export type FeatureRuleMatch = 'prefix' | 'contains' | 'regex';
+export interface FeatureRule {
+  source: FeatureRuleSource;
+  match: FeatureRuleMatch;
+  pattern: string;
+  feature: string;
+  agent_id?: string;
+}
+
+export interface AgentTransferResult {
+  source_agent_id: string;
+  target_agent_id: string;
+  api_keys_moved: number;
+  rule_references_rewritten: number;
+  feature_rules_copied: number;
+}
 
 // Profil PII agenta (kategoria × źródło → akcja); null = profil z pii_mode
 export type PiiAction = 'allow' | 'audit' | 'pseudonymize' | 'mask' | 'block';
@@ -388,6 +410,9 @@ export const api = {
     // Tylko wycofany agent bez historii (API zwraca 409 z wyjaśnieniem)
     delete: (id: string) => del<{ deleted: string; name: string }>(`/agents/${id}`),
     updateRegistry: (id: string, body: unknown) => patch(`/agents/${id}/registry`, body),
+    // Przeniesienie kluczy API i reguł funkcji na innego aktywnego agenta (przed wycofaniem)
+    transfer: (id: string, targetAgentId: string) =>
+      post<AgentTransferResult>(`/agents/${id}/transfer`, { target_agent_id: targetAgentId }),
     piiProfileTemplates: () => get<PiiProfileTemplates>('/agents/pii-profile-templates'),
     compliance: (id: string) => get<ComplianceReport>(`/agents/${id}/compliance`),
     stats: (id: string, days = 30) => get<Record<string, unknown>>(`/agents/${id}/stats?days=${days}`),
