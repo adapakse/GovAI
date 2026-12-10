@@ -52,6 +52,62 @@
       "stats": "Statistika 30 dni"
     }
   },
+  "featureRules": {
+    "add": "+ Dodaj pravilo",
+    "empty": "Ni pravil — klici tega agenta niso razdeljeni po funkcijah.",
+    "errors": {
+      "featureRequired": "Vnesite ime funkcije.",
+      "fixBeforeSave": "Pred shranjevanjem odpravite napake v pravilih funkcij.",
+      "patternRequired": "Vnesite vzorec.",
+      "patternTooLong": "Vzorec ima lahko največ 200 znakov.",
+      "regexInvalid": "Neveljaven regularni izraz.",
+      "targetInactive": "Ciljni agent ni aktiven — prehod bo take klice zavrnil (403 agent_inactive). Izberite drugega agenta."
+    },
+    "fields": {
+      "feature": "Funkcija (oznaka v dnevniku)",
+      "match": "Ujemanje",
+      "pattern": "Vzorec",
+      "source": "Vir",
+      "target": "Ciljni agent"
+    },
+    "intro": "Ko ena aplikacija z enim ključem API kliče več funkcij UI, prehod prepozna funkcijo po vsebini zahteve — brez sprememb v kodi aplikacije. Pravila se preverjajo po vrsti, velja prvo ujemajoče. Glava X-GovAI-Feature in oznaka ključa imata prednost pred oznako pravila.",
+    "limitReached": "Doseženo je največ {max} pravil",
+    "matchHints": {
+      "contains": "Del besedila kjer koli, ne glede na velike in male črke.",
+      "prefix": "Začetek besedila, ne glede na velike in male črke. Brez sistemskega sporočila se preveri prvo sporočilo uporabnika.",
+      "regex": "Regularni izraz (sintaksa Python), ne glede na velike in male črke."
+    },
+    "matches": {
+      "contains": "Vsebuje",
+      "prefix": "Se začne z",
+      "regex": "Regularni izraz"
+    },
+    "moveDown": "Dol",
+    "moveUp": "Gor",
+    "placeholders": {
+      "feature": "npr. call-analysis",
+      "schemaName": "npr. travel_request_v1",
+      "system": "npr. Si asistent za analizo klicev"
+    },
+    "preview": {
+      "hint": "Prilepite primer sistemskega sporočila ali ime sheme iz aplikacije, da vidite, katero pravilo velja. Predogled deluje v brskalniku in ničesar ne pošilja.",
+      "matchedBadge": "se ujema",
+      "noMatch": "Nobeno pravilo se ne ujema — klic gre temu agentu brez oznake funkcije iz pravila.",
+      "result": "Pravilo št. {n}: funkcija »{feature}«, agent: {agent}.",
+      "schemaPlaceholder": "Ime sheme (response_format.json_schema.name)",
+      "systemPlaceholder": "Sistemsko sporočilo (ali prvo sporočilo uporabnika)",
+      "thisAgent": "ta agent",
+      "title": "Preizkusi pravila"
+    },
+    "remove": "Odstrani",
+    "sources": {
+      "schema_name": "Ime sheme odgovora",
+      "system": "Sistemsko sporočilo"
+    },
+    "targetInactive": "neaktiven",
+    "targetSelf": "— ta agent (samo oznaka funkcije)",
+    "title": "Pravila funkcij"
+  },
   "form": {
     "cancel": "Prekliči",
     "done": "Končano",
@@ -115,6 +171,20 @@
     "noMatches": "Ni agentov, ki bi ustrezali »{query}«",
     "oversightRequired": "● Potreben",
     "registerButton": "+ Registriraj agenta",
+    "retireModal": {
+      "cancel": "Prekliči",
+      "chooseTargetHint": "Izberite agenta, na katerega prenesete povezave, in poskusite znova.",
+      "close": "Zapri",
+      "done": "Agent »{name}« je umaknjen.",
+      "noTransfer": "— ne prenesi",
+      "retire": "Umakni",
+      "target": "Prenesi povezave na agenta",
+      "targetHint": "Aktivni ključi API, sklici v pravilih funkcij drugih agentov in pravila tega agenta (če jih ciljni nima) preidejo na izbranega agenta. Aplikacije delujejo naprej brez sprememb.",
+      "title": "Umik agenta »{name}«",
+      "transferAndRetire": "Prenesi in umakni",
+      "transferResult": "Preneseno: ključi API — {keys}, sklici v pravilih drugih agentov — {refs}, kopirana pravila — {rules}.",
+      "working": "V teku…"
+    },
     "searchPlaceholder": "Iskanje — ime, model, dobavitelj, lastnik, ekipa ...",
     "title": "Register agentov"
   },

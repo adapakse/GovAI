@@ -86,6 +86,15 @@ względem CRMtree: **`docs/azure-environments-plan.md`**. Model VM zostaje jako 
     multi-tenant — przepisać na „jak robimy to bezpiecznie: RLS”).
 14. Eksport organizacji do instancji dedykowanej (obiecany na landingu) — później.
 15. Limity planów / rozliczenia — świadomie poza zakresem (decyzja Adama), wrócić przy kolejnych klientach.
+15a. **Klasyfikator wrażliwości zależny od organizacji** (zgłoszone 2026-12-09, O25 pilotażu Worktrips). Dziś
+    `gateway/services/data_sensitivity.py` ma jeden globalny zestaw reguł „dla kontekstu kancelarii prawnej”, bez
+    ustawień per organizacja/agent. U klienta biznesowego daje fałszywe `privileged`: „NDA” (l. 77), „nasz/naszego
+    klienta” (l. 75), „klauzula poufności”, „tajemnica przedsiębiorstwa” — a dostawca z progiem `confidential` kończy
+    wywołanie `503 no_eligible_provider` (analiza rozmów CRM Worktrips PROD 08.12). Obejście na teraz: próg dostawcy
+    `worktrips-ai-prod` = `privileged` (`Documents\GOVAI\integrations\worktrips-registry\provider-sensitivity.ps1`).
+    Do zrobienia: pakiety reguł per branża (kancelaria / biznes ogólny) wybierane w organizacji, z możliwością
+    nadpisania listy słów i wzorców; reguły w pakiecie konfiguracji LGW (podpisany), wpływ na audyt i testy
+    `gateway/tests`. Do decyzji Adama: czy „NDA” i „nasz klient” zostają `privileged` w pakiecie kancelarii.
 
 ### P3 — jakość treści
 16. Tłumaczenia poza pl/en są maszynowe — przegląd native speakerów; polityka prywatności (wszystkie języki) — przegląd prawnika.

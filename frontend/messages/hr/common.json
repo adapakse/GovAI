@@ -5,6 +5,7 @@
     "retired": "Povučen",
     "suspended": "Suspendiran"
   },
+  "close": "Zatvori",
   "components": {
     "liveFeed": {
       "connected": "Povezano",
