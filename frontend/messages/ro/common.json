@@ -5,6 +5,7 @@
     "retired": "Retras",
     "suspended": "Suspendat"
   },
+  "close": "Închide",
   "components": {
     "liveFeed": {
       "connected": "Conectat",

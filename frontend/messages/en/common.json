@@ -5,6 +5,7 @@
     "retired": "Retired",
     "suspended": "Suspended"
   },
+  "close": "Close",
   "components": {
     "liveFeed": {
       "connected": "Connected",

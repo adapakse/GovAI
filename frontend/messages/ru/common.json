@@ -5,6 +5,7 @@
     "retired": "Выведен из эксплуатации",
     "suspended": "Приостановлен"
   },
+  "close": "Закрыть",
   "components": {
     "liveFeed": {
       "connected": "Подключено",
