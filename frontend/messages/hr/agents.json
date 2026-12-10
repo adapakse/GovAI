@@ -52,6 +52,62 @@
       "stats": "Statistika za 30 dana"
     }
   },
+  "featureRules": {
+    "add": "+ Dodaj pravilo",
+    "empty": "Nema pravila — pozivi ovog agenta nisu podijeljeni po funkcijama.",
+    "errors": {
+      "featureRequired": "Unesite naziv funkcije.",
+      "fixBeforeSave": "Prije spremanja ispravite pogreške u pravilima funkcija.",
+      "patternRequired": "Unesite uzorak.",
+      "patternTooLong": "Uzorak može imati najviše 200 znakova.",
+      "regexInvalid": "Neispravan regularni izraz.",
+      "targetInactive": "Ciljni agent nije aktivan — pristupnik će odbiti takve pozive (403 agent_inactive). Odaberite drugog agenta."
+    },
+    "fields": {
+      "feature": "Funkcija (oznaka u dnevniku)",
+      "match": "Podudaranje",
+      "pattern": "Uzorak",
+      "source": "Izvor",
+      "target": "Ciljni agent"
+    },
+    "intro": "Kada jedna aplikacija poziva više AI funkcija jednim API ključem, pristupnik prepoznaje funkciju po sadržaju zahtjeva — bez promjena u kodu aplikacije. Pravila se provjeravaju redom, vrijedi prvo koje odgovara. Zaglavlje X-GovAI-Feature i oznaka ključa imaju prednost pred oznakom pravila.",
+    "limitReached": "Dosegnuto je ograničenje od {max} pravila",
+    "matchHints": {
+      "contains": "Dio teksta bilo gdje, bez razlikovanja velikih i malih slova.",
+      "prefix": "Početak teksta, bez razlikovanja velikih i malih slova. Bez sistemske poruke provjerava se prva poruka korisnika.",
+      "regex": "Regularni izraz (Python sintaksa), bez razlikovanja velikih i malih slova."
+    },
+    "matches": {
+      "contains": "Sadrži",
+      "prefix": "Počinje s",
+      "regex": "Regularni izraz"
+    },
+    "moveDown": "Dolje",
+    "moveUp": "Gore",
+    "placeholders": {
+      "feature": "npr. call-analysis",
+      "schemaName": "npr. travel_request_v1",
+      "system": "npr. Ti si asistent za analizu poziva"
+    },
+    "preview": {
+      "hint": "Zalijepite primjer sistemske poruke ili naziv sheme iz aplikacije da vidite koje pravilo vrijedi. Pregled radi u pregledniku i ništa ne šalje.",
+      "matchedBadge": "odgovara",
+      "noMatch": "Nijedno pravilo ne odgovara — poziv ide ovom agentu bez oznake funkcije iz pravila.",
+      "result": "Pravilo br. {n}: funkcija „{feature}”, agent: {agent}.",
+      "schemaPlaceholder": "Naziv sheme (response_format.json_schema.name)",
+      "systemPlaceholder": "Sistemska poruka (ili prva poruka korisnika)",
+      "thisAgent": "ovaj agent",
+      "title": "Provjeri pravila"
+    },
+    "remove": "Ukloni",
+    "sources": {
+      "schema_name": "Naziv sheme odgovora",
+      "system": "Sistemska poruka"
+    },
+    "targetInactive": "neaktivan",
+    "targetSelf": "— ovaj agent (samo oznaka funkcije)",
+    "title": "Pravila funkcija"
+  },
   "form": {
     "cancel": "Odustani",
     "done": "Gotovo",
@@ -115,6 +171,20 @@
     "noMatches": "Nema agenata koji odgovaraju upitu „{query}”",
     "oversightRequired": "● Potreban",
     "registerButton": "+ Registriraj agenta",
+    "retireModal": {
+      "cancel": "Odustani",
+      "chooseTargetHint": "Odaberite agenta na kojeg ćete prenijeti veze i pokušajte ponovno.",
+      "close": "Zatvori",
+      "done": "Agent „{name}” je povučen.",
+      "noTransfer": "— ne prenosi",
+      "retire": "Povuci",
+      "target": "Prenesi veze na agenta",
+      "targetHint": "Aktivni API ključevi, reference u pravilima funkcija drugih agenata i pravila ovog agenta (ako ih ciljni nema) prelaze na odabranog agenta. Aplikacije nastavljaju raditi bez promjena.",
+      "title": "Povlačenje agenta „{name}”",
+      "transferAndRetire": "Prenesi i povuci",
+      "transferResult": "Preneseno: API ključevi — {keys}, reference u pravilima drugih agenata — {refs}, kopirana pravila — {rules}.",
+      "working": "U tijeku…"
+    },
     "searchPlaceholder": "Pretraživanje — naziv, model, pružatelj, vlasnik, tim...",
     "title": "Registar agenata"
   },

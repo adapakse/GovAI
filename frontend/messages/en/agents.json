@@ -52,6 +52,62 @@
       "stats": "30-day statistics"
     }
   },
+  "featureRules": {
+    "add": "+ Add rule",
+    "empty": "No rules — calls to this agent are not split by function.",
+    "errors": {
+      "featureRequired": "Enter a function name.",
+      "fixBeforeSave": "Fix the errors in the function rules before saving.",
+      "patternRequired": "Enter a pattern.",
+      "patternTooLong": "The pattern can be at most 200 characters.",
+      "regexInvalid": "Invalid regular expression.",
+      "targetInactive": "The target agent is not active — the gateway will reject these calls (403 agent_inactive). Choose another agent."
+    },
+    "fields": {
+      "feature": "Function (audit label)",
+      "match": "Match",
+      "pattern": "Pattern",
+      "source": "Source",
+      "target": "Target agent"
+    },
+    "intro": "When one application calls several AI functions with a single API key, the gateway recognises the function from the request content — with no change to the application code. Rules are checked in order and the first match wins. The X-GovAI-Feature header and the key label take precedence over a rule label.",
+    "limitReached": "Limit of {max} rules reached",
+    "matchHints": {
+      "contains": "A fragment anywhere in the text, case-insensitive.",
+      "prefix": "Start of the text, case-insensitive. Without a system message, the first user message is checked.",
+      "regex": "Regular expression (Python syntax), case-insensitive."
+    },
+    "matches": {
+      "contains": "Contains",
+      "prefix": "Starts with",
+      "regex": "Regular expression"
+    },
+    "moveDown": "Move down",
+    "moveUp": "Move up",
+    "placeholders": {
+      "feature": "e.g. call-analysis",
+      "schemaName": "e.g. travel_request_v1",
+      "system": "e.g. You are a call analysis assistant"
+    },
+    "preview": {
+      "hint": "Paste a sample system message or schema name from the application to see which rule applies. The preview runs in the browser and sends nothing.",
+      "matchedBadge": "matches",
+      "noMatch": "No rule matches — the call goes to this agent without a function label from a rule.",
+      "result": "Rule #{n}: function “{feature}”, agent: {agent}.",
+      "schemaPlaceholder": "Schema name (response_format.json_schema.name)",
+      "systemPlaceholder": "System message (or first user message)",
+      "thisAgent": "this agent",
+      "title": "Test rules"
+    },
+    "remove": "Remove",
+    "sources": {
+      "schema_name": "Response schema name",
+      "system": "System message"
+    },
+    "targetInactive": "inactive",
+    "targetSelf": "— this agent (function label only)",
+    "title": "Function rules"
+  },
   "form": {
     "cancel": "Cancel",
     "done": "Done",
@@ -115,6 +171,20 @@
     "noMatches": "No agents matching “{query}”",
     "oversightRequired": "● Required",
     "registerButton": "+ Register agent",
+    "retireModal": {
+      "cancel": "Cancel",
+      "chooseTargetHint": "Choose an agent to move the bindings to and try again.",
+      "close": "Close",
+      "done": "Agent “{name}” has been retired.",
+      "noTransfer": "— do not move",
+      "retire": "Retire",
+      "target": "Move bindings to agent",
+      "targetHint": "Active API keys, references in other agents’ function rules and this agent’s rules (if the target has none) move to the selected agent. Applications keep working unchanged.",
+      "title": "Retire agent “{name}”",
+      "transferAndRetire": "Move and retire",
+      "transferResult": "Moved: API keys — {keys}, references in other agents’ rules — {refs}, copied rules — {rules}.",
+      "working": "Working…"
+    },
     "searchPlaceholder": "Search — name, model, provider, owner, team...",
     "title": "Agent Registry"
   },

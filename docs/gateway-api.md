@@ -285,7 +285,8 @@ Gdy aplikacji nie da się zmienić (zasada „0 zmian w kodzie klienta”, `docs
 - **Etykiety klucza API** — przy tworzeniu klucza w panelu (Klucze API → Klient / Funkcja) albo w API
   (`POST /api/auth/api-keys` z `attribution: {"client": "crm-prod", "feature": "call-analysis"}`). Bramka wpisuje je
   do audytu, gdy żądanie nie ma nagłówków `X-GovAI-Client` / `X-GovAI-Feature`; nagłówki z kodu mają pierwszeństwo.
-- **Reguły funkcji agenta** — gdy jedna aplikacja woła kilka funkcji jednym kluczem:
+- **Reguły funkcji agenta** — gdy jedna aplikacja woła kilka funkcji jednym kluczem: w panelu (Agenci → agent →
+  Rejestr → Bramka → Reguły funkcji, z podglądem dopasowania wklejonego komunikatu) albo w API
   `PATCH /api/agents/{id}/registry` z `feature_rules: [{"source": "system|schema_name", "match": "prefix|contains|regex",
   "pattern": "…", "feature": "…"}]` (do 20 reguł; `[]` usuwa). `source: system` (domyślnie) dopasowuje komunikat
   systemowy (gdy go nie ma — pierwszą wiadomość użytkownika); `source: schema_name` dopasowuje nazwę schematu odpowiedzi
@@ -302,7 +303,8 @@ Gdy aplikacji nie da się zmienić (zasada „0 zmian w kodzie klienta”, `docs
   go ponownie — agent nieznany lub nieaktywny → `403 agent_inactive` (bez cichego przejścia na agenta klucza).
 - **Ochrona przed zerwaniem ruchu:** API odmawia wycofania agenta (`409`), do którego przypięty jest aktywny klucz
   API albo który jest celem reguły funkcji innego aktywnego agenta. Przy ponownej rejestracji agenta (nowa klasyfikacja)
-  najpierw `POST /api/agents/{stary}/transfer` z `{"target_agent_id": "<nowy>"}` — przenosi aktywne klucze, odwołania
+  najpierw `POST /api/agents/{stary}/transfer` z `{"target_agent_id": "<nowy>"}` (w panelu: Agenci → Wycofaj → „Przenieś
+  powiązania na agenta”) — przenosi aktywne klucze, odwołania
   w regułach innych agentów i własne reguły (gdy nowy ich nie ma) — potem wycofanie starego. Zawieszenie
   (`suspended`) pozostaje dozwolone jako świadome zatrzymanie ruchu.
 - Użytkownik końcowy bez kodu: pole `user` z API OpenAI jest traktowane jak `X-GovAI-End-User` (pseudonimizacja).
