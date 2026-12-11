@@ -6,7 +6,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import {
-  ResponsiveContainer, ComposedChart, Bar, Line, XAxis, YAxis, Tooltip, CartesianGrid, Legend,
+  ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, CartesianGrid, Legend,
 } from 'recharts';
 import {
   api, AgentBudget, BudgetAlert, BudgetEnforcement, UsageReport, UsageRow,
@@ -20,6 +20,13 @@ const PANEL = 'bg-navy rounded-lg border border-blue/30';
 
 type Preset = 'thisMonth' | 'lastMonth' | 'last7' | 'last30' | 'last90' | 'custom';
 type Dimension = 'agent' | 'feature' | 'client' | 'model';
+type Metric = 'cost' | 'calls';
+
+// Kolory agentów na wykresie: paleta kategoryczna (kolejność stała, bez powtarzania) sprawdzona na tle navy;
+// agenci poza pierwszą siódemką (wg kosztu w okresie) trafiają do „Pozostali” w kolorze neutralnym.
+const AGENT_COLORS = ['#3987e5', '#d95926', '#199e70', '#c98500', '#d55181', '#9085e9', '#e66767'];
+const OTHER_COLOR = '#8aa0b8';
+const OTHER_KEY = '__other';
 
 const iso = (d: Date) => d.toISOString().slice(0, 10);
 
@@ -102,13 +109,50 @@ export default function UsagePage() {
   const smallEur = (v: number) => eur(v, v > 0 && v < 1 ? 4 : 2);
   const num = (v: number) => fmt.number(v);
 
-  const chartData = (report?.timeseries ?? []).map(p => ({
-    label: report?.period.bucket === 'hour'
-      ? fmt.time(p.bucket, { hour: '2-digit', minute: '2-digit' })
-      : fmt.date(p.bucket, { day: '2-digit', month: '2-digit' }),
-    cost: Number(p.cost_eur.toFixed(4)),
-    calls: p.calls,
-  }));
+  // Nazwy agentów do filtra i wykresu; powtarzające się nazwy rozróżnione (wycofany / początek identyfikatora).
+  const agentNames = useMemo(() => {
+    const names: Record<string, string> = {};
+    for (const r of report?.breakdowns.agent ?? []) if (r.key) names[r.key] = r.label || r.key;
+    for (const a of report?.filters.agents ?? []) names[a.id] = a.name;
+    const retired = new Set((report?.filters.agents ?? []).filter(a => a.status === 'retired').map(a => a.id));
+    const count: Record<string, number> = {};
+    for (const n of Object.values(names)) count[n] = (count[n] ?? 0) + 1;
+    const out: Record<string, string> = { '': t('breakdown.unlabeled') };
+    for (const [id, n] of Object.entries(names)) {
+      out[id] = count[n] > 1 ? `${n} (${retired.has(id) ? t('filters.retired') : `#${id.slice(0, 4)}`})` : n;
+    }
+    return out;
+  }, [report, t]);
+
+  const [metric, setMetric] = useState<Metric>('cost');
+  const chart = useMemo(() => {
+    const points = report?.timeseries_by_agent ?? [];
+    const totalCost: Record<string, number> = {};
+    for (const p of points) for (const [id, v] of Object.entries(p.agents)) totalCost[id] = (totalCost[id] ?? 0) + v.cost_eur;
+    const ranked = Object.keys(totalCost).sort((a, b) => totalCost[b] - totalCost[a]);
+    const top = ranked.slice(0, ranked.length > AGENT_COLORS.length ? AGENT_COLORS.length - 1 : AGENT_COLORS.length);
+    const hasOther = ranked.length > top.length;
+    const series = [
+      ...top.map((id, i) => ({ key: id, name: agentNames[id] ?? id, color: AGENT_COLORS[i] })),
+      ...(hasOther ? [{ key: OTHER_KEY, name: t('chart.other', { count: ranked.length - top.length }), color: OTHER_COLOR }] : []),
+    ];
+    const topSet = new Set(top);
+    const data = points.map(p => {
+      const row: Record<string, string | number> = {
+        label: report?.period.bucket === 'hour'
+          ? fmt.time(p.bucket, { hour: '2-digit', minute: '2-digit' })
+          : fmt.date(p.bucket, { day: '2-digit', month: '2-digit' }),
+      };
+      for (const s of series) { row[`cost:${s.key}`] = 0; row[`calls:${s.key}`] = 0; }
+      for (const [id, v] of Object.entries(p.agents)) {
+        const k = topSet.has(id) ? id : OTHER_KEY;
+        row[`cost:${k}`] = (row[`cost:${k}`] as number) + v.cost_eur;
+        row[`calls:${k}`] = (row[`calls:${k}`] as number) + v.calls;
+      }
+      return row;
+    });
+    return { series, data };
+  }, [report, agentNames, fmt, t]);
 
   function exportCsv() {
     if (!report) return;
@@ -166,7 +210,7 @@ export default function UsagePage() {
           {t('filters.agent')}
           <select value={agentId} onChange={e => setAgentId(e.target.value)} className={INPUT}>
             <option value="">{t('filters.all')}</option>
-            {report?.filters.agents.map(a => <option key={a.id} value={a.id}>{a.name}</option>)}
+            {report?.filters.agents.map(a => <option key={a.id} value={a.id}>{agentNames[a.id] ?? a.name}</option>)}
           </select>
         </label>
         <label className="flex flex-col gap-1 text-xs text-mgray">
@@ -214,22 +258,32 @@ export default function UsagePage() {
 
           {/* Wykres */}
           <div className={`${PANEL} p-4`}>
-            <h2 className="text-sm font-semibold text-white mb-3">
-              {t(report.period.bucket === 'hour' ? 'chart.titleHourly' : 'chart.titleDaily')}
-            </h2>
-            <div className="h-64">
+            <div className="flex flex-wrap items-center gap-2 mb-3">
+              <h2 className="text-sm font-semibold text-white mr-4">
+                {t(report.period.bucket === 'hour' ? 'chart.titleHourly' : 'chart.titleDaily')}
+              </h2>
+              {(['cost', 'calls'] as Metric[]).map(m => (
+                <button key={m} onClick={() => setMetric(m)}
+                  className={`text-xs px-3 py-1 rounded-full border ${metric === m ? 'border-teal text-teal bg-teal/10' : 'border-blue/30 text-mgray hover:text-white'}`}>
+                  {t(`chart.${m}`)}
+                </button>
+              ))}
+            </div>
+            <div className="h-72">
               <ResponsiveContainer width="100%" height="100%">
-                <ComposedChart data={chartData}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#1e3a5f" />
+                <BarChart data={chart.data}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="#1e3a5f" vertical={false} />
                   <XAxis dataKey="label" tick={{ fill: '#8aa0b8', fontSize: 11 }} />
-                  <YAxis yAxisId="cost" tick={{ fill: '#8aa0b8', fontSize: 11 }} />
-                  <YAxis yAxisId="calls" orientation="right" tick={{ fill: '#8aa0b8', fontSize: 11 }} />
-                  <Tooltip contentStyle={{ background: '#0b1b2e', border: '1px solid #1e3a5f', fontSize: 12 }}
-                    formatter={(v: number, name: string) => name === t('chart.cost') ? smallEur(v) : num(v)} />
+                  <YAxis tick={{ fill: '#8aa0b8', fontSize: 11 }}
+                    tickFormatter={(v: number) => metric === 'cost' ? eur(v, v > 0 && v < 1 ? 2 : 0) : num(v)} />
+                  <Tooltip cursor={{ fill: 'rgba(138,160,184,0.08)' }}
+                    content={<AgentTooltip series={chart.series} metric={metric} money={smallEur} count={num} />} />
                   <Legend wrapperStyle={{ fontSize: 12 }} />
-                  <Bar yAxisId="cost" dataKey="cost" name={t('chart.cost')} fill="#14b8a6" radius={[3, 3, 0, 0]} />
-                  <Line yAxisId="calls" dataKey="calls" name={t('chart.calls')} stroke="#60a5fa" dot={false} strokeWidth={2} />
-                </ComposedChart>
+                  {chart.series.map(s => (
+                    <Bar key={s.key} dataKey={`${metric}:${s.key}`} name={s.name} stackId="agents" fill={s.color}
+                      stroke="#1B355E" strokeWidth={1} isAnimationActive={false} />
+                  ))}
+                </BarChart>
               </ResponsiveContainer>
             </div>
           </div>
@@ -414,6 +468,57 @@ export default function UsagePage() {
 
       {editing && (
         <BudgetModal budget={editing} onClose={() => setEditing(null)} onSaved={() => { setEditing(null); load(); }} />
+      )}
+    </div>
+  );
+}
+
+// Podpowiedź wykresu: agenci w przedziale (kolor, koszt, wywołania), malejąco wg wybranej miary, z sumą.
+function AgentTooltip({ active, payload, label, series, metric, money, count }: {
+  active?: boolean; payload?: { payload: Record<string, number> }[]; label?: string;
+  series: { key: string; name: string; color: string }[]; metric: Metric;
+  money: (v: number) => string; count: (v: number) => string;
+}) {
+  const t = useTranslations('usage');
+  if (!active || !payload?.length) return null;
+  const row = payload[0].payload;
+  const rows = series
+    .map(s => ({ ...s, cost: row[`cost:${s.key}`] ?? 0, calls: row[`calls:${s.key}`] ?? 0 }))
+    .filter(r => r.cost > 0 || r.calls > 0)
+    .sort((a, b) => (metric === 'cost' ? b.cost - a.cost : b.calls - a.calls));
+  const total = rows.reduce((s, r) => ({ cost: s.cost + r.cost, calls: s.calls + r.calls }), { cost: 0, calls: 0 });
+  return (
+    <div className="bg-dark border border-blue/40 rounded-lg px-3 py-2 text-xs shadow-lg min-w-[14rem]">
+      <div className="text-white font-semibold mb-1">{label}</div>
+      {rows.length === 0 ? <div className="text-mgray">{t('chart.empty')}</div> : (
+        <table className="w-full">
+          <thead className="text-mgray">
+            <tr>
+              <th />
+              <th className="text-right font-normal pl-3">{t('chart.cost')}</th>
+              <th className="text-right font-normal pl-3">{t('chart.calls')}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map(r => (
+              <tr key={r.key}>
+                <td className="text-white pr-2 py-0.5">
+                  <span className="inline-block w-2.5 h-2.5 rounded-sm mr-1.5 align-middle" style={{ background: r.color }} />
+                  {r.name}
+                </td>
+                <td className="text-right text-white pl-3">{money(r.cost)}</td>
+                <td className="text-right text-mgray pl-3">{count(r.calls)}</td>
+              </tr>
+            ))}
+            {rows.length > 1 && (
+              <tr className="border-t border-blue/30">
+                <td className="text-mgray pt-1">{t('chart.total')}</td>
+                <td className="text-right text-white pl-3 pt-1">{money(total.cost)}</td>
+                <td className="text-right text-mgray pl-3 pt-1">{count(total.calls)}</td>
+              </tr>
+            )}
+          </tbody>
+        </table>
       )}
     </div>
   );
