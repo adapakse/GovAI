@@ -71,6 +71,36 @@ def test_usage_is_scoped_to_own_org(api, org_a, org_b):
     assert api.get("/usage?agent_id=nie-uuid", headers=auth(org_a.token)).status_code == 422
 
 
+def test_usage_chart_by_agent_and_filter_without_idle_retired(api, org_a, org_b):
+    """Wykres w podziale na agenta; w filtrze wycofany agent tylko, gdy ma zdarzenia w okresie."""
+    _spend(org_a, org_a.agent_own_model_id, 0.25)
+    idle, active = str(uuid.uuid4()), str(uuid.uuid4())
+    for aid in (idle, active):
+        admin_fetch(
+            """INSERT INTO agents (id, tenant_id, name, owner_name, owner_email, status)
+               VALUES ($1, $2, 'usage-retired', 'owner', 'owner@test.invalid', 'retired')""",
+            uuid.UUID(aid), uuid.UUID(org_a.id))
+    try:
+        _spend(org_a, active, 0.1)
+        today = datetime.now(timezone.utc).date().isoformat()
+        body = api.get(f"/usage?from={today}&to={today}", headers=auth(org_a.token)).json()
+        ids = [a["id"] for a in body["filters"]["agents"]]
+        assert active in ids and idle not in ids and len(ids) == len(set(ids))
+        assert next(a for a in body["filters"]["agents"] if a["id"] == active)["status"] == "retired"
+        by_agent = {}
+        for p in body["timeseries_by_agent"]:
+            for aid, v in p["agents"].items():
+                by_agent[aid] = by_agent.get(aid, 0) + v["cost_eur"]
+        assert by_agent.get(org_a.agent_own_model_id, 0) >= 0.25 and by_agent.get(active, 0) >= 0.1
+        assert len(body["timeseries_by_agent"]) == len(body["timeseries"])
+        # druga organizacja nie widzi agentów A ani w filtrze, ani na wykresie
+        r = api.get(f"/usage?from={today}&to={today}", headers=auth(org_b.token))
+        assert r.status_code == 200 and leaked(r.text, org_a) == [] and active not in r.text
+    finally:
+        admin_fetch("DELETE FROM agents WHERE id = ANY($1::uuid[]) AND NOT EXISTS "
+                    "(SELECT 1 FROM audit_log WHERE agent_id = agents.id)", [uuid.UUID(idle), uuid.UUID(active)])
+
+
 def test_budget_alert_once_per_level_and_isolated(api, org_a, org_b):
     agent = org_a.agent_own_model_id
     period = datetime.now(timezone.utc).strftime("%Y-%m")
