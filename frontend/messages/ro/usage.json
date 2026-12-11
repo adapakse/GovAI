@@ -71,8 +71,11 @@
   "chart": {
     "calls": "Apeluri",
     "cost": "Cost",
-    "titleDaily": "Cost și apeluri pe zi (UTC)",
-    "titleHourly": "Cost și apeluri pe oră (UTC)"
+    "empty": "Niciun apel",
+    "other": "Alți agenți: {count}",
+    "titleDaily": "Cost și apeluri zilnice pe agent (UTC)",
+    "titleHourly": "Cost și apeluri pe oră pe agent (UTC)",
+    "total": "Total"
   },
   "edit": {
     "alwaysNotified": "Notificați întotdeauna: administratorii organizației, proprietarul agentului ({owner}) și contactul tehnic ({technical}). Separați adresele cu un rând nou sau o virgulă.",
@@ -95,7 +98,8 @@
     "agent": "Agent",
     "all": "Toate",
     "client": "Client (aplicație)",
-    "feature": "Funcție"
+    "feature": "Funcție",
+    "retired": "retras"
   },
   "kpi": {
     "avgCost": "medie {value} / apel",

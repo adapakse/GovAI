@@ -372,8 +372,10 @@ export interface UsageReport {
   totals: { cost_eur: number; calls: number; tokens_in: number; tokens_out: number; blocked: number;
             budget_blocked: number; errors: number; avg_latency_ms: number };
   timeseries: { bucket: string; cost_eur: number; calls: number; blocked: number }[];
+  // agents: agent_id ('' = zdarzenia bez agenta) → koszt i wywołania w przedziale
+  timeseries_by_agent: { bucket: string; agents: Record<string, { cost_eur: number; calls: number }> }[];
   breakdowns: { agent: UsageRow[]; feature: UsageRow[]; client: UsageRow[]; model: UsageRow[] };
-  filters: { agents: { id: string; name: string }[]; features: string[]; clients: string[] };
+  filters: { agents: { id: string; name: string; status: string }[]; features: string[]; clients: string[] };
   budgets: AgentBudget[];
   month: string;
 }
