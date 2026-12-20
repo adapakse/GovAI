@@ -1,4 +1,19 @@
 {
+  "approvals": {
+    "columns": {
+      "by": "Solicitante",
+      "gates": "Puertas",
+      "requested": "Enviada",
+      "risk": "Riesgo",
+      "system": "Sistema",
+      "target": "Fase objetivo"
+    },
+    "empty": "Sin solicitudes pendientes.",
+    "mine": "para tu decisión",
+    "others": "decide otro rol",
+    "subtitle": "Solicitudes de piloto y producción pendientes de decisión en tu organización.",
+    "title": "Aprobaciones"
+  },
   "autonomy": {
     "act": "Actúa de forma autónoma",
     "assist": "Asiste (decide la persona)",
@@ -18,6 +33,7 @@
     "name": "Sistema",
     "owner": "Propietario",
     "risk": "Riesgo",
+    "stage": "Fase",
     "version": "Versión"
   },
   "components": "{active}/{total} activos",
@@ -84,6 +100,63 @@
     "status": "Estado"
   },
   "inherited": "(de la organización)",
+  "lifecycle": {
+    "approvals": "{n}/{min} aprobaciones",
+    "blocked": "Esta fase no está disponible para sistemas de riesgo inaceptable.",
+    "cancel": "Retirar solicitud",
+    "comment": "Comentario (obligatorio al rechazar y devolver)",
+    "decide": {
+      "approve": "Aprobar",
+      "reject": "Rechazar",
+      "reservation": "Registrar una reserva",
+      "return": "Devolver para revisión"
+    },
+    "enforced": "La organización aplica las fases en la pasarela",
+    "gate": {
+      "classification": "Clasificación (Compliance)",
+      "production": "Decisión de producción (autoridad con mandato)",
+      "risk": "Evaluación de riesgos (CRO)",
+      "technical": "Prueba técnica (TI)"
+    },
+    "gateStatus": {
+      "approved": "aprobada",
+      "pending": "pendiente",
+      "rejected": "rechazada",
+      "returned": "devuelta"
+    },
+    "gates": "Puertas de aprobación",
+    "history": "Historial de solicitudes",
+    "legacy": "Pasó a producción sin aprobación al introducir el ciclo de vida; pendiente de revisión.",
+    "noRights": "En estas puertas decide otro rol.",
+    "notEnforced": "Las fases se registran pero la pasarela no las aplica (ajuste de la organización)",
+    "note": "Justificación (opcional)",
+    "pending": "La solicitud de la fase «{stage}» espera aprobación",
+    "request": {
+      "pilot": "Solicitar piloto",
+      "production": "Solicitar producción"
+    },
+    "requestStatus": {
+      "approved": "aprobada",
+      "cancelled": "retirada",
+      "pending": "pendiente",
+      "rejected": "rechazada",
+      "returned": "devuelta"
+    },
+    "requestedBy": "enviada por {name}",
+    "selfConflict": "No puedes aprobar esta solicitud: eres el solicitante o el propietario del sistema (maker–checker).",
+    "stage": "Fase",
+    "stages": {
+      "assessment": "En evaluación",
+      "pilot": "Piloto",
+      "production": "Producción",
+      "proposed": "Propuesto",
+      "rejected": "Rechazado",
+      "retired": "Retirado"
+    },
+    "submit": "Enviar solicitud",
+    "templatesHint": "Las puertas provienen de la plantilla de la organización para el nivel de riesgo {risk}.",
+    "title": "Ciclo de vida"
+  },
   "loading": "Cargando…",
   "newButton": "+ Nuevo sistema",
   "noRisk": "—",

@@ -1,4 +1,19 @@
 {
+  "approvals": {
+    "columns": {
+      "by": "Demandeur",
+      "gates": "Étapes",
+      "requested": "Soumise",
+      "risk": "Risque",
+      "system": "Système",
+      "target": "Stade cible"
+    },
+    "empty": "Aucune demande en attente.",
+    "mine": "à votre décision",
+    "others": "un autre rôle décide",
+    "subtitle": "Demandes de pilote et de production en attente de décision dans votre organisation.",
+    "title": "Approbations"
+  },
   "autonomy": {
     "act": "Agit de façon autonome",
     "assist": "Assiste (l’humain décide)",
@@ -18,6 +33,7 @@
     "name": "Système",
     "owner": "Propriétaire",
     "risk": "Risque",
+    "stage": "Stade",
     "version": "Version"
   },
   "components": "{active}/{total} actifs",
@@ -84,6 +100,63 @@
     "status": "Statut"
   },
   "inherited": "(de l’organisation)",
+  "lifecycle": {
+    "approvals": "{n}/{min} approbations",
+    "blocked": "Ce stade n’est pas disponible pour les systèmes à risque inacceptable.",
+    "cancel": "Retirer la demande",
+    "comment": "Commentaire (obligatoire pour rejet et renvoi)",
+    "decide": {
+      "approve": "Approuver",
+      "reject": "Rejeter",
+      "reservation": "Consigner une réserve",
+      "return": "Renvoyer pour révision"
+    },
+    "enforced": "L’organisation applique les stades dans la passerelle",
+    "gate": {
+      "classification": "Classification (Conformité)",
+      "production": "Décision de production (autorité mandatée)",
+      "risk": "Évaluation du risque (CRO)",
+      "technical": "Test technique (IT)"
+    },
+    "gateStatus": {
+      "approved": "approuvée",
+      "pending": "en attente",
+      "rejected": "rejetée",
+      "returned": "renvoyée"
+    },
+    "gates": "Étapes d’approbation",
+    "history": "Historique des demandes",
+    "legacy": "Passé en production sans approbation lors de l’introduction du cycle de vie — à revoir.",
+    "noRights": "Ces étapes relèvent d’un autre rôle.",
+    "notEnforced": "Les stades sont suivis mais non appliqués par la passerelle (réglage de l’organisation)",
+    "note": "Justification (facultatif)",
+    "pending": "La demande pour le stade « {stage} » attend une approbation",
+    "request": {
+      "pilot": "Demander le pilote",
+      "production": "Demander la production"
+    },
+    "requestStatus": {
+      "approved": "approuvée",
+      "cancelled": "retirée",
+      "pending": "en attente",
+      "rejected": "rejetée",
+      "returned": "renvoyée"
+    },
+    "requestedBy": "soumise par {name}",
+    "selfConflict": "Vous ne pouvez pas approuver cette demande : vous en êtes le demandeur ou le propriétaire du système (maker–checker).",
+    "stage": "Stade",
+    "stages": {
+      "assessment": "En évaluation",
+      "pilot": "Pilote",
+      "production": "Production",
+      "proposed": "Proposé",
+      "rejected": "Rejeté",
+      "retired": "Retiré"
+    },
+    "submit": "Soumettre la demande",
+    "templatesHint": "Les étapes proviennent du modèle de l’organisation pour le niveau de risque {risk}.",
+    "title": "Cycle de vie"
+  },
   "loading": "Chargement…",
   "newButton": "+ Nouveau système",
   "noRisk": "—",

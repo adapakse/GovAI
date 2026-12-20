@@ -6,6 +6,21 @@
     "not_found": "Le système d’IA n’existe pas.",
     "system_has_agents": "Le système a des agents affectés — déplacez-les d’abord vers un autre système."
   },
+  "lifecycle": {
+    "errors": {
+      "comment_required": "Le rejet ou le renvoi exige un commentaire.",
+      "gate_closed": "Cette étape a déjà été tranchée.",
+      "gate_not_found": "Aucune étape de ce nom dans la demande : {gate}.",
+      "invalid_gates": "Définition des étapes invalide.",
+      "invalid_transition": "Depuis le stade « {from} », il est impossible de demander le stade « {to} ».",
+      "no_permission_for_gate": "Aucune autorisation pour décider à l’étape « {gate} » (requis : {permission}).",
+      "pending_exists": "Ce système a déjà une demande en attente.",
+      "request_not_found": "La demande n’existe pas.",
+      "request_not_pending": "La demande n’est plus en attente.",
+      "self_approval_forbidden": "Le demandeur ou le propriétaire du système ne peut pas approuver sa propre demande.",
+      "stage_blocked": "Le stade « {to} » n’est pas disponible pour un système de ce niveau de risque."
+    }
+  },
   "versions": {
     "created_from_agent": "créé à partir de l’agent",
     "moved_agent": "agent {agent} déplacé"

@@ -13,10 +13,11 @@ import { matchesQuery } from '@/lib/search';
 import RiskBadge from '@/components/RiskBadge';
 import SearchBox from '@/components/SearchBox';
 import CoverageBadge from '@/components/CoverageBadge';
+import { StageBadge } from '@/components/LifecyclePanel';
 
 const INPUT = 'w-full bg-dark border border-blue/30 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-teal';
 const COVERAGES: Coverage[] = ['unmanaged', 'known', 'monitored', 'controlled'];
-const COLUMNS = ['name', 'components', 'risk', 'coverage', 'jurisdictions', 'owner', 'version'] as const;
+const COLUMNS = ['name', 'components', 'risk', 'stage', 'coverage', 'jurisdictions', 'owner', 'version'] as const;
 
 export default function SystemsPage() {
   const t = useTranslations('systems');
@@ -108,6 +109,7 @@ export default function SystemsPage() {
                 </td>
                 <td className="px-4 py-3 text-mgray">{t('components', { active: s.agents_active, total: s.agents_total })}</td>
                 <td className="px-4 py-3">{s.risk_level ? <RiskBadge level={s.risk_level} /> : <span className="text-mgray">{t('noRisk')}</span>}</td>
+                <td className="px-4 py-3"><StageBadge stage={s.lifecycle_stage} /></td>
                 <td className="px-4 py-3"><CoverageBadge coverage={s.coverage} /></td>
                 <td className="px-4 py-3 text-mgray text-xs">
                   {s.effective_jurisdictions.join(', ')}

@@ -164,6 +164,8 @@ async def create_system(body: SystemCreate,
                         user: CurrentUser = Depends(require_permission(permissions.AGENTS_REGISTER))):
     values = body.model_dump(exclude_none=True)
     system_id = await repo.insert_system(values, user.id)
+    # nowy system zaczyna cykl życia od zgłoszenia (034); agenci dostaje dopiero po akceptacji albo przeniesieniu
+    await repo.set_stage(str(system_id), "proposed", None)
     await repo.insert_version(str(system_id), 1, [], user.id, None)
     return await get_system(str(system_id), user)
 
@@ -198,8 +200,17 @@ async def update_system(system_id: str, body: SystemUpdate,
     if not changed:
         return await get_system(system_id, user)
     row = await repo.update_system(system_id, values, bump_version=True)
-    note = "material" if any(f in repo.MATERIAL_FIELDS for f in changed) else None
-    await repo.insert_version(system_id, int(row["passport_version"]), changed, user.id, note)
+    material = any(f in repo.MATERIAL_FIELDS for f in changed)
+    await repo.insert_version(system_id, int(row["passport_version"]), changed, user.id, "material" if material else None)
+    # Istotna zmiana paszportu w organizacji z egzekwowaniem cofa pilot/produkcję do ponownej oceny (034);
+    # oczekujący wniosek dotyczył poprzedniej wersji, więc jest wycofywany.
+    if material and old["lifecycle_stage"] in ("pilot", "production"):
+        settings = await repo.lifecycle_settings(user.tenant_id)
+        if settings and settings["lifecycle_enforced"]:
+            await repo.cancel_pending(system_id, "material_change")
+            await repo.set_stage(system_id, "assessment", f"material_change:v{int(row['passport_version'])}")
+    elif material:
+        await repo.cancel_pending(system_id, "material_change")
     return await get_system(system_id, user)
 
 

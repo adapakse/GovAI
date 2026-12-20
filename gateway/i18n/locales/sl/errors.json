@@ -1,5 +1,6 @@
 {
   "agentInactive": "Agent '{agent}' ima status '{status}' in ne more izvajati klicev.",
+  "agentNotApproved": "Agent »{agent}« pripada sistemu UI v fazi »{stage}« — organizacija zahteva odobritev, preden lahko sprejema promet ({reason}).",
   "agentNotRegistered": "Agent '{agent_id}' ni registriran v GOVai. Pred uporabo varnostnega prehoda agenta registrirajte.",
   "apiKeyAgentMismatch": "Ta ključ API ni dodeljen agentu '{agent_id}'.",
   "auth": {

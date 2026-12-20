@@ -13,6 +13,7 @@ import { useAuth } from '@/components/AuthProvider';
 import { useFormat } from '@/lib/format';
 import RiskBadge from '@/components/RiskBadge';
 import CoverageBadge from '@/components/CoverageBadge';
+import LifecyclePanel, { StageBadge } from '@/components/LifecyclePanel';
 
 const INPUT = 'w-full bg-dark border border-blue/30 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-teal';
 const PANEL = 'bg-navy rounded-lg border border-blue/30';
@@ -134,6 +135,7 @@ export default function SystemDetailPage() {
           <div className="flex flex-wrap items-center gap-2 mt-1 text-sm text-mgray">
             {system.risk_level && <RiskBadge level={system.risk_level} />}
             <CoverageBadge coverage={system.coverage} />
+            <StageBadge stage={system.lifecycle_stage} />
             <span>{t('fields.jurisdictions')}: {system.effective_jurisdictions.join(', ')}{system.jurisdictions.length === 0 && ` ${t('inherited')}`}</span>
             <span>· {t('detail.versionLabel', { version: system.passport_version })}</span>
             <span>· {t(`status.${system.status}`)}</span>
@@ -268,6 +270,7 @@ export default function SystemDetailPage() {
           ))}
         </ul>
       </div>
+      <LifecyclePanel systemId={id} canSubmit={!!user?.permissions?.includes('lifecycle.submit')} onChanged={load} />
     </div>
   );
 }

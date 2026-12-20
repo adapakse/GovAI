@@ -1,5 +1,6 @@
 {
   "agent_inactive": "Agent ma status '{status}' — wywołanie odrzucone przed przetworzeniem",
+  "agent_not_approved": "Agent niezatwierdzony w cyklu życia (etap: {stage}, powód: {reason})",
   "budget_exceeded": "Przekroczony miesięczny budżet agenta ({budget} EUR) — tryb blokady",
   "llm_error": "Błąd modelu językowego ({provider}): {error}",
   "model_not_allowed": "Model '{model}' spoza listy dozwolonych modeli agenta",

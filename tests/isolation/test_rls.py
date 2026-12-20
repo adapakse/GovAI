@@ -116,6 +116,9 @@ INSERT_FOREIGN = {
     "org_units": ("INSERT INTO org_units (tenant_id, code, name) VALUES ($1, 'rls-x', 'x')", ()),
     # systemy AI (032)
     "ai_systems": ("INSERT INTO ai_systems (tenant_id, name) VALUES ($1, 'rls-x')", ()),
+    # cykl życia (034)
+    "approval_templates": ("INSERT INTO approval_templates (tenant_id, risk_level, target_stage, gates) "
+                           "VALUES ($1, 'minimal', 'pilot', '[]'::jsonb)", ()),
 }
 
 

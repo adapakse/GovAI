@@ -6,6 +6,21 @@
     "not_found": "El sistema de IA no existe.",
     "system_has_agents": "El sistema tiene agentes asignados: muévalos primero a otro sistema."
   },
+  "lifecycle": {
+    "errors": {
+      "comment_required": "Rechazar o devolver requiere un comentario.",
+      "gate_closed": "Esta puerta ya ha sido decidida.",
+      "gate_not_found": "No existe esa puerta en la solicitud: {gate}.",
+      "invalid_gates": "Definición de puertas no válida.",
+      "invalid_transition": "Desde la fase «{from}» no se puede solicitar la fase «{to}».",
+      "no_permission_for_gate": "Sin permiso para decidir en la puerta «{gate}» (requerido: {permission}).",
+      "pending_exists": "Este sistema ya tiene una solicitud pendiente.",
+      "request_not_found": "La solicitud no existe.",
+      "request_not_pending": "La solicitud ya no está pendiente.",
+      "self_approval_forbidden": "El solicitante o el propietario del sistema no puede aprobar su propia solicitud.",
+      "stage_blocked": "La fase «{to}» no está disponible para un sistema con este nivel de riesgo."
+    }
+  },
   "versions": {
     "created_from_agent": "creado a partir del agente",
     "moved_agent": "agente {agent} movido"

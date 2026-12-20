@@ -1,4 +1,19 @@
 {
+  "approvals": {
+    "columns": {
+      "by": "Antragsteller",
+      "gates": "Gates",
+      "requested": "Gestellt",
+      "risk": "Risiko",
+      "system": "System",
+      "target": "Zielstufe"
+    },
+    "empty": "Keine offenen Anträge.",
+    "mine": "Ihre Entscheidung",
+    "others": "entscheidet eine andere Rolle",
+    "subtitle": "Pilot- und Produktionsanträge, die in Ihrer Organisation auf eine Entscheidung warten.",
+    "title": "Freigaben"
+  },
   "autonomy": {
     "act": "Handelt autonom",
     "assist": "Unterstützt (Mensch entscheidet)",
@@ -18,6 +33,7 @@
     "name": "System",
     "owner": "Eigentümer",
     "risk": "Risiko",
+    "stage": "Stufe",
     "version": "Version"
   },
   "components": "{active}/{total} aktiv",
@@ -84,6 +100,63 @@
     "status": "Status"
   },
   "inherited": "(von der Organisation)",
+  "lifecycle": {
+    "approvals": "{n}/{min} Freigaben",
+    "blocked": "Diese Stufe ist für Systeme mit unannehmbarem Risiko nicht verfügbar.",
+    "cancel": "Antrag zurückziehen",
+    "comment": "Kommentar (bei Ablehnung und Rückgabe erforderlich)",
+    "decide": {
+      "approve": "Freigeben",
+      "reject": "Ablehnen",
+      "reservation": "Vorbehalt erfassen",
+      "return": "Zur Überarbeitung zurückgeben"
+    },
+    "enforced": "Die Organisation setzt die Stufen im Gateway durch",
+    "gate": {
+      "classification": "Klassifizierung (Compliance)",
+      "production": "Produktionsentscheidung (befugte Stelle)",
+      "risk": "Risikobewertung (CRO)",
+      "technical": "Technischer Test (IT)"
+    },
+    "gateStatus": {
+      "approved": "freigegeben",
+      "pending": "offen",
+      "rejected": "abgelehnt",
+      "returned": "zurückgegeben"
+    },
+    "gates": "Freigabe-Gates",
+    "history": "Antragsverlauf",
+    "legacy": "Bei Einführung des Lebenszyklus ohne Freigabe in die Produktion übernommen — zu prüfen.",
+    "noRights": "Über diese Gates entscheidet eine andere Rolle.",
+    "notEnforced": "Stufen werden erfasst, aber nicht vom Gateway durchgesetzt (Einstellung der Organisation)",
+    "note": "Begründung (optional)",
+    "pending": "Antrag auf Stufe „{stage}“ wartet auf Freigabe",
+    "request": {
+      "pilot": "Pilot beantragen",
+      "production": "Produktion beantragen"
+    },
+    "requestStatus": {
+      "approved": "freigegeben",
+      "cancelled": "zurückgezogen",
+      "pending": "offen",
+      "rejected": "abgelehnt",
+      "returned": "zurückgegeben"
+    },
+    "requestedBy": "gestellt von {name}",
+    "selfConflict": "Sie können diesen Antrag nicht freigeben: Sie sind Antragsteller oder Systemeigentümer (Maker–Checker).",
+    "stage": "Stufe",
+    "stages": {
+      "assessment": "In Bewertung",
+      "pilot": "Pilot",
+      "production": "Produktion",
+      "proposed": "Vorgeschlagen",
+      "rejected": "Abgelehnt",
+      "retired": "Außer Betrieb"
+    },
+    "submit": "Antrag stellen",
+    "templatesHint": "Die Gates stammen aus der Organisationsvorlage für die Risikostufe {risk}.",
+    "title": "Lebenszyklus"
+  },
   "loading": "Wird geladen…",
   "newButton": "+ Neues System",
   "noRisk": "—",

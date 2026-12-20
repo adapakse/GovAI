@@ -1,4 +1,19 @@
 {
+  "approvals": {
+    "columns": {
+      "by": "Podnositelj",
+      "gates": "Vrata",
+      "requested": "Podneseno",
+      "risk": "Rizik",
+      "system": "Sustav",
+      "target": "Ciljna faza"
+    },
+    "empty": "Nema zahtjeva na čekanju.",
+    "mine": "vaša odluka",
+    "others": "odlučuje druga uloga",
+    "subtitle": "Zahtjevi za pilot i produkciju koji čekaju odluku u vašoj organizaciji.",
+    "title": "Odobrenja"
+  },
   "autonomy": {
     "act": "Djeluje samostalno",
     "assist": "Pomaže (čovjek odlučuje)",
@@ -18,6 +33,7 @@
     "name": "Sustav",
     "owner": "Vlasnik",
     "risk": "Rizik",
+    "stage": "Faza",
     "version": "Verzija"
   },
   "components": "{active}/{total} aktivnih",
@@ -84,6 +100,63 @@
     "status": "Status"
   },
   "inherited": "(od organizacije)",
+  "lifecycle": {
+    "approvals": "{n}/{min} odobrenja",
+    "blocked": "Ova faza nije dostupna za sustave neprihvatljivog rizika.",
+    "cancel": "Povuci zahtjev",
+    "comment": "Komentar (obavezan kod odbijanja i vraćanja)",
+    "decide": {
+      "approve": "Odobri",
+      "reject": "Odbij",
+      "reservation": "Zabilježi rezervu",
+      "return": "Vrati na doradu"
+    },
+    "enforced": "Organizacija provodi faze u pristupniku",
+    "gate": {
+      "classification": "Klasifikacija (usklađenost)",
+      "production": "Odluka o produkciji (ovlašteno tijelo)",
+      "risk": "Procjena rizika (CRO)",
+      "technical": "Tehnički test (IT)"
+    },
+    "gateStatus": {
+      "approved": "odobrena",
+      "pending": "čeka",
+      "rejected": "odbijena",
+      "returned": "vraćena"
+    },
+    "gates": "Vrata odobrenja",
+    "history": "Povijest zahtjeva",
+    "legacy": "Prebačen u produkciju bez odobrenja pri uvođenju životnog ciklusa — za pregled.",
+    "noRights": "O ovim vratima odlučuje druga uloga.",
+    "notEnforced": "Faze se prate, ali ih pristupnik ne provodi (postavka organizacije)",
+    "note": "Obrazloženje (neobavezno)",
+    "pending": "Zahtjev za fazu „{stage}” čeka odobrenje",
+    "request": {
+      "pilot": "Zatraži pilot",
+      "production": "Zatraži produkciju"
+    },
+    "requestStatus": {
+      "approved": "odobren",
+      "cancelled": "povučen",
+      "pending": "čeka",
+      "rejected": "odbijen",
+      "returned": "vraćen"
+    },
+    "requestedBy": "podnio: {name}",
+    "selfConflict": "Ne možete odobriti ovaj zahtjev: vi ste podnositelj ili vlasnik sustava (maker–checker).",
+    "stage": "Faza",
+    "stages": {
+      "assessment": "U procjeni",
+      "pilot": "Pilot",
+      "production": "Produkcija",
+      "proposed": "Predložen",
+      "rejected": "Odbijen",
+      "retired": "Povučen"
+    },
+    "submit": "Pošalji zahtjev",
+    "templatesHint": "Vrata proizlaze iz predloška organizacije za razinu rizika {risk}.",
+    "title": "Životni ciklus"
+  },
   "loading": "Učitavanje…",
   "newButton": "+ Novi sustav",
   "noRisk": "—",

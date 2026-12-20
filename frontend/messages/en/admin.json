@@ -29,6 +29,8 @@
       "name": "Name",
       "namePlaceholder": "e.g. Contract assistant — production",
       "noExpiry": "no expiry",
+      "pilot": "Pilot key",
+      "pilotHint": "the only kind of key accepted by an AI system at the “pilot” stage",
       "save": "Create key",
       "saving": "Creating...",
       "title": "New API key"
@@ -37,6 +39,7 @@
     "neverUsed": "never used",
     "noAccess": "API key management is available to the Partner and IT administrator roles.",
     "noExpiry": "no expiry",
+    "pilotBadge": "pilot",
     "revoke": "Revoke",
     "revokeConfirm": {
       "confirm": "Revoke key",

@@ -51,8 +51,37 @@ Panel: `/systems` (inwentarz) i `/systems/{id}` (paszport, komponenty z przenosz
 komunikaty MC, Omnibus 2026/1744) i jak (`fetch_method`: dziś `manual`). Wydania katalogu wymagań (krok 1h) będą
 wskazywać te źródła; `authoritative = false` oznacza opracowanie zewnętrzne do potwierdzenia w źródle urzędowym.
 
+## Cykl życia z akceptacjami (migracja 034, krok 1d)
+
+Etapy systemu (`ai_systems.lifecycle_stage`): `proposed` → `assessment` → `pilot` → `production`, plus `rejected` i `retired`.
+Nowy system z panelu startuje jako `proposed`; system tworzony triggerem z agenta dostaje `production` (organizacja bez
+egzekwowania) albo `proposed` (z egzekwowaniem). Systemy istniejące w chwili migracji są w `production` z notatką
+`legacy_unapproved` — panel pokazuje je do przeglądu.
+
+**Ustawienia organizacji** (`tenants.lifecycle_enforced`, `tenants.allow_self_approval`; API `GET/PATCH /ai-systems/lifecycle/settings`,
+uprawnienie `settings.edit`): domyślnie etapy są tylko śledzone. Po włączeniu egzekwowania bramka hostowana i LGW odrzucają
+ruch agentów systemu, który nie jest w `pilot`/`production` (403 `agent_not_approved`, powód `not_approved`), a w etapie
+`pilot` przyjmują wyłącznie klucze API oznaczone `pilot = true` (powód `pilot_key_required`). `allow_self_approval` wyłącza
+regułę maker–checker (tylko demo/testy).
+
+**Szablony bramek** (`approval_templates`, para ryzyko × etap docelowy, seed z profilu organizacji przy tworzeniu tenanta):
+- profil `law_firm`: każdy etap — jedna bramka `technical` (`lifecycle.approve_technical`); ryzyko niedopuszczalne zablokowane;
+- profil `bank`: pilot — `classification` (+ `technical`, przy wysokim ryzyku także `risk`), produkcja — dodatkowo
+  `production` (`lifecycle.approve_production`: Komitet Ryzyka / CEO).
+Edycja: `PUT /ai-systems/lifecycle/templates/{risk}/{stage}` (`settings.edit`).
+
+**Wniosek** (`approval_requests`, `POST /ai-systems/{id}/lifecycle/requests`, `lifecycle.submit`) zamraża wersję paszportu,
+poziom ryzyka i migawkę bramek. Pusty szablon = zatwierdzenie natychmiastowe. Decyzje (`approval_decisions`, tylko INSERT/SELECT):
+`approve` / `reject` / `return` / `reservation`; odrzucenie i zwrot wymagają komentarza; wnioskodawca i właściciel systemu nie
+zatwierdzają własnego wniosku. Wszystkie bramki zatwierdzone → zmiana etapu i wersja paszportu z notatką `lifecycle:<etap>`.
+Istotna zmiana paszportu (`MATERIAL_FIELDS`) w organizacji z egzekwowaniem cofa system z pilota/produkcji do `assessment`
+i wycofuje oczekujący wniosek. Panel: `/approvals` (wnioski do decyzji) i sekcja „Cykl życia” w paszporcie.
+
+Znana luka do czasu aktualizacji LGW: starszy Local Gateway dostaje w pakiecie systemy niezatwierdzone jako `suspended`
+(`status_source: lifecycle`), ale etap `pilot` przepuszcza każdym kluczem — nowa wersja LGW egzekwuje klucz pilotażowy sama.
+
 ## Co dalej
 
 - Rejestracja agenta: formularz zgłoszenia systemu (CORE-02) zamiast tworzenia systemu 1:1 z agenta.
 - Scalanie agentów pod jednym systemem w UI ekranu „Agenci” (dziś przez paszport systemu docelowego).
-- Zakładki Risk i Value paszportu (kroki 1f, 1g); cykl życia na systemie (1d).
+- Zakładki Risk i Value paszportu (kroki 1f, 1g); powiadomienia e-mail o wnioskach do decyzji (1d, etap 2).

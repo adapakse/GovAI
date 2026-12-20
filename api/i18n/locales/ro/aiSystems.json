@@ -6,6 +6,21 @@
     "not_found": "Sistemul AI nu există.",
     "system_has_agents": "Sistemul are agenți alocați — mutați-i mai întâi în alt sistem."
   },
+  "lifecycle": {
+    "errors": {
+      "comment_required": "Respingerea sau returnarea necesită un comentariu.",
+      "gate_closed": "Această poartă a fost deja decisă.",
+      "gate_not_found": "Nu există o astfel de poartă în cerere: {gate}.",
+      "invalid_gates": "Definiție invalidă a porților.",
+      "invalid_transition": "Din etapa „{from}” nu se poate solicita etapa „{to}”.",
+      "no_permission_for_gate": "Fără permisiune de decizie la poarta „{gate}” (necesar: {permission}).",
+      "pending_exists": "Acest sistem are deja o cerere în așteptare.",
+      "request_not_found": "Cererea nu există.",
+      "request_not_pending": "Cererea nu mai este în așteptare.",
+      "self_approval_forbidden": "Solicitantul sau proprietarul sistemului nu își poate aproba propria cerere.",
+      "stage_blocked": "Etapa „{to}” nu este disponibilă pentru un sistem cu acest nivel de risc."
+    }
+  },
   "versions": {
     "created_from_agent": "creat din agent",
     "moved_agent": "agentul {agent} a fost mutat"

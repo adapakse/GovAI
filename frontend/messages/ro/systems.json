@@ -1,4 +1,19 @@
 {
+  "approvals": {
+    "columns": {
+      "by": "Solicitant",
+      "gates": "Porți",
+      "requested": "Trimisă",
+      "risk": "Risc",
+      "system": "Sistem",
+      "target": "Etapă țintă"
+    },
+    "empty": "Nicio cerere în așteptare.",
+    "mine": "pentru decizia ta",
+    "others": "decide alt rol",
+    "subtitle": "Cereri de pilot și producție care așteaptă o decizie în organizația ta.",
+    "title": "Aprobări"
+  },
   "autonomy": {
     "act": "Acționează autonom",
     "assist": "Asistă (omul decide)",
@@ -18,6 +33,7 @@
     "name": "Sistem",
     "owner": "Proprietar",
     "risk": "Risc",
+    "stage": "Etapă",
     "version": "Versiune"
   },
   "components": "{active}/{total} activi",
@@ -84,6 +100,63 @@
     "status": "Stare"
   },
   "inherited": "(de la organizație)",
+  "lifecycle": {
+    "approvals": "{n}/{min} aprobări",
+    "blocked": "Această etapă nu este disponibilă pentru sisteme cu risc inacceptabil.",
+    "cancel": "Retrage cererea",
+    "comment": "Comentariu (obligatoriu la respingere și returnare)",
+    "decide": {
+      "approve": "Aprobă",
+      "reject": "Respinge",
+      "reservation": "Înregistrează o rezervă",
+      "return": "Returnează pentru revizuire"
+    },
+    "enforced": "Organizația impune etapele în gateway",
+    "gate": {
+      "classification": "Clasificare (Conformitate)",
+      "production": "Decizie de producție (autoritate mandatată)",
+      "risk": "Evaluarea riscului (CRO)",
+      "technical": "Test tehnic (IT)"
+    },
+    "gateStatus": {
+      "approved": "aprobată",
+      "pending": "în așteptare",
+      "rejected": "respinsă",
+      "returned": "returnată"
+    },
+    "gates": "Porți de aprobare",
+    "history": "Istoricul cererilor",
+    "legacy": "Trecut în producție fără aprobare la introducerea ciclului de viață — de revizuit.",
+    "noRights": "La aceste porți decide alt rol.",
+    "notEnforced": "Etapele sunt urmărite, dar nu impuse de gateway (setare a organizației)",
+    "note": "Justificare (opțional)",
+    "pending": "Cererea pentru etapa „{stage}” așteaptă aprobare",
+    "request": {
+      "pilot": "Solicită pilot",
+      "production": "Solicită producție"
+    },
+    "requestStatus": {
+      "approved": "aprobată",
+      "cancelled": "retrasă",
+      "pending": "în așteptare",
+      "rejected": "respinsă",
+      "returned": "returnată"
+    },
+    "requestedBy": "trimisă de {name}",
+    "selfConflict": "Nu poți aproba această cerere: ești solicitantul sau proprietarul sistemului (maker–checker).",
+    "stage": "Etapă",
+    "stages": {
+      "assessment": "În evaluare",
+      "pilot": "Pilot",
+      "production": "Producție",
+      "proposed": "Propus",
+      "rejected": "Respins",
+      "retired": "Retras"
+    },
+    "submit": "Trimite cererea",
+    "templatesHint": "Porțile provin din șablonul organizației pentru nivelul de risc {risk}.",
+    "title": "Ciclu de viață"
+  },
   "loading": "Se încarcă…",
   "newButton": "+ Sistem nou",
   "noRisk": "—",

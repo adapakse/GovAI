@@ -101,15 +101,18 @@ async def complete_enrollment(token_id: str, gateway_id: str, signing_pubkey: st
 
 async def bundle_tenant():
     pool = get_pool()
-    return await pool.fetchrow("SELECT id, slug, status, is_demo FROM tenants WHERE id = current_tenant_id()")
+    return await pool.fetchrow(
+        """SELECT t.id, t.slug, t.status, t.is_demo, ls.lifecycle_enforced
+             FROM tenants t, LATERAL tenant_lifecycle_settings(t.id) ls WHERE t.id = current_tenant_id()""")
 
 
 async def bundle_agents():
     pool = get_pool()
     return await pool.fetch(
-        """SELECT id, name, status, risk_level, requires_oversight, model_id, allowed_models, pii_mode,
-                  pii_profile, feature_rules, allowed_data_cats, monthly_budget_eur, budget_enforcement, annex_iii_cat, owner_email, team
-           FROM agents WHERE status <> 'retired' ORDER BY id""")
+        """SELECT a.id, a.name, a.status, a.risk_level, a.requires_oversight, a.model_id, a.allowed_models, a.pii_mode,
+                  a.pii_profile, a.feature_rules, a.allowed_data_cats, a.monthly_budget_eur, a.budget_enforcement,
+                  a.annex_iii_cat, a.owner_email, a.team, lg.lifecycle_stage
+           FROM agents a, LATERAL agent_lifecycle_gate(a.id) lg WHERE a.status <> 'retired' ORDER BY a.id""")
 
 
 async def bundle_policies():
@@ -122,7 +125,7 @@ async def bundle_policies():
 async def bundle_api_keys():
     pool = get_pool()
     return await pool.fetch(
-        """SELECT id, key_hash, agent_id, expires_at, attribution FROM api_keys
+        """SELECT id, key_hash, agent_id, expires_at, attribution, pilot FROM api_keys
            WHERE active = true AND (expires_at IS NULL OR expires_at > NOW()) ORDER BY id""")
 
 

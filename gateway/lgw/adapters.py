@@ -193,7 +193,7 @@ class BundleConfigSource:
             if exp and datetime.fromisoformat(exp) <= now:
                 return None
             return {"key_id": k["id"], "agent_id": k.get("agent_id"), "tenant_id": b.tenant_id, "name": "lgw",
-                    "attribution": k.get("attribution") or {}}
+                    "attribution": k.get("attribution") or {}, "pilot": bool(k.get("pilot"))}
         return None
 
     async def tenant_status(self, tenant_id: str) -> Optional[dict]:
@@ -212,8 +212,15 @@ class BundleConfigSource:
             return None
         for a in b.payload.get("agents", []):
             if a["id"] == agent_id:
+                # Cykl życia (034): starsza bramka widzi agenta niezatwierdzonego jako suspended (status_source =
+                # lifecycle); nowa odtwarza prawdziwy status i egzekwuje etap sama — dokładniejszy powód odmowy.
+                status = a["status"]
+                if a.get("status_source") == "lifecycle":
+                    status = a.get("real_status") or "active"
                 return AgentRecord(
-                    id=a["id"], name=a["name"], status=a["status"], risk_level=a["risk_level"],
+                    id=a["id"], name=a["name"], status=status, risk_level=a["risk_level"],
+                    lifecycle_stage=a.get("lifecycle_stage") or "production",
+                    lifecycle_enforced=bool(b.payload.get("tenant", {}).get("lifecycle_enforced")),
                     requires_oversight=bool(a["requires_oversight"]), model_id=a["model_id"],
                     allowed_data_cats=list(a.get("allowed_data_cats") or []), owner_email=a.get("owner_email") or "",
                     team=a.get("team") or "", monthly_budget_eur=float(a.get("monthly_budget_eur") or 0),

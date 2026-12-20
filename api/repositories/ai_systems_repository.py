@@ -120,3 +120,125 @@ async def delete_empty_system(system_id: str) -> bool:
              AND NOT EXISTS (SELECT 1 FROM agents a WHERE a.tenant_id = s.tenant_id AND a.ai_system_id = s.id)""",
         system_id)
     return status.endswith("1")
+
+
+# ── Cykl życia i akceptacje (034) ─────────────────────────────────────────────
+
+LIFECYCLE_STAGES = ("proposed", "assessment", "pilot", "production", "rejected", "retired")
+
+
+async def lifecycle_settings(tenant_id: str):
+    pool = get_pool()
+    return await pool.fetchrow("SELECT lifecycle_enforced, allow_self_approval FROM tenant_lifecycle_settings($1)", tenant_id)
+
+
+async def set_lifecycle_settings(tenant_id: str, enforced: Optional[bool], self_approval: Optional[bool]):
+    pool = get_pool()
+    return await pool.fetchrow("SELECT * FROM set_tenant_lifecycle_settings($1, $2, $3)", tenant_id, enforced, self_approval)
+
+
+async def list_templates() -> list:
+    pool = get_pool()
+    return await pool.fetch(
+        "SELECT id, risk_level::text AS risk_level, target_stage, gates, blocked, updated_at FROM approval_templates "
+        "ORDER BY risk_level, target_stage")
+
+
+async def get_template(risk_level: str, target_stage: str):
+    pool = get_pool()
+    return await pool.fetchrow(
+        "SELECT id, gates, blocked FROM approval_templates WHERE risk_level = $1::risk_level AND target_stage = $2",
+        risk_level, target_stage)
+
+
+async def upsert_template(risk_level: str, target_stage: str, gates: list, blocked: bool):
+    pool = get_pool()
+    return await pool.fetchrow(
+        """INSERT INTO approval_templates (risk_level, target_stage, gates, blocked)
+           VALUES ($1::risk_level, $2, $3::jsonb, $4)
+           ON CONFLICT (tenant_id, risk_level, target_stage)
+           DO UPDATE SET gates = EXCLUDED.gates, blocked = EXCLUDED.blocked, updated_at = NOW()
+           RETURNING id, risk_level::text AS risk_level, target_stage, gates, blocked, updated_at""",
+        risk_level, target_stage, gates, blocked)
+
+
+async def set_stage(system_id: str, stage: str, note: Optional[str]) -> None:
+    pool = get_pool()
+    await pool.execute(
+        "UPDATE ai_systems SET lifecycle_stage = $2, lifecycle_note = $3, updated_at = NOW() WHERE id = $1",
+        system_id, stage, note)
+
+
+async def pending_request(system_id: str):
+    pool = get_pool()
+    return await pool.fetchrow(
+        "SELECT * FROM approval_requests WHERE system_id = $1 AND status = 'pending'", system_id)
+
+
+async def get_request(request_id: str):
+    pool = get_pool()
+    return await pool.fetchrow("SELECT * FROM approval_requests WHERE id = $1", request_id)
+
+
+async def list_requests(system_id: str) -> list:
+    pool = get_pool()
+    return await pool.fetch(
+        """SELECT r.*, u.full_name AS requested_by_name
+             FROM approval_requests r LEFT JOIN users u ON u.id = r.requested_by
+            WHERE r.system_id = $1 ORDER BY r.created_at DESC""", system_id)
+
+
+async def insert_request(system_id: str, target_stage: str, requested_by: Optional[str], passport_version: int,
+                         risk_level: str, gates: list, status: str, note: Optional[str]):
+    pool = get_pool()
+    return await pool.fetchrow(
+        """INSERT INTO approval_requests (system_id, target_stage, requested_by, passport_version, risk_level, gates,
+                                          status, note, decided_at)
+           VALUES ($1, $2, $3, $4, $5::risk_level, $6::jsonb, $7, $8, CASE WHEN $7 = 'pending' THEN NULL ELSE NOW() END)
+           RETURNING *""",
+        system_id, target_stage, requested_by, passport_version, risk_level, gates, status, note)
+
+
+async def update_request(request_id: str, gates: list, status: str):
+    pool = get_pool()
+    return await pool.fetchrow(
+        """UPDATE approval_requests SET gates = $2::jsonb, status = $3,
+                  decided_at = CASE WHEN $3 = 'pending' THEN NULL ELSE NOW() END
+            WHERE id = $1 RETURNING *""", request_id, gates, status)
+
+
+async def cancel_pending(system_id: str, note: str) -> int:
+    pool = get_pool()
+    status = await pool.execute(
+        """UPDATE approval_requests SET status = 'cancelled', decided_at = NOW(), note = $2
+            WHERE system_id = $1 AND status = 'pending'""", system_id, note)
+    return int(status.split()[-1] or 0)
+
+
+async def insert_decision(request_id: str, gate: str, user_id: str, user_email: str, decision: str,
+                          comment: Optional[str]):
+    pool = get_pool()
+    return await pool.fetchrow(
+        """INSERT INTO approval_decisions (request_id, gate, user_id, user_email, decision, comment)
+           VALUES ($1, $2, $3, $4, $5, $6) RETURNING id, created_at""",
+        request_id, gate, user_id, user_email, decision, comment)
+
+
+async def list_decisions(request_id: str) -> list:
+    pool = get_pool()
+    return await pool.fetch(
+        """SELECT d.id, d.gate, d.user_id, d.user_email, u.full_name AS user_name, d.decision, d.comment, d.created_at
+             FROM approval_decisions d LEFT JOIN users u ON u.id = d.user_id
+            WHERE d.request_id = $1 ORDER BY d.created_at""", request_id)
+
+
+async def pending_requests_all() -> list:
+    """Wnioski oczekujące w organizacji (ekran akceptacji): z nazwą systemu i wnioskodawcą."""
+    pool = get_pool()
+    return await pool.fetch(
+        """SELECT r.id, r.system_id, s.name AS system_name, r.target_stage, r.risk_level::text AS risk_level,
+                  r.gates, r.created_at, r.requested_by, u.full_name AS requested_by_name, s.owner_user_id
+             FROM approval_requests r
+             JOIN ai_systems s ON s.tenant_id = r.tenant_id AND s.id = r.system_id
+             LEFT JOIN users u ON u.id = r.requested_by
+            WHERE r.status = 'pending' ORDER BY r.created_at""")

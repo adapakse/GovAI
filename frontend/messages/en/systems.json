@@ -1,4 +1,19 @@
 {
+  "approvals": {
+    "columns": {
+      "by": "Requester",
+      "gates": "Gates",
+      "requested": "Submitted",
+      "risk": "Risk",
+      "system": "System",
+      "target": "Target stage"
+    },
+    "empty": "No pending requests.",
+    "mine": "for your decision",
+    "others": "another role decides",
+    "subtitle": "Pilot and production requests awaiting a decision in your organisation.",
+    "title": "Approvals"
+  },
   "autonomy": {
     "act": "Acts autonomously",
     "assist": "Assists (human decides)",
@@ -18,6 +33,7 @@
     "name": "System",
     "owner": "Owner",
     "risk": "Risk",
+    "stage": "Stage",
     "version": "Version"
   },
   "components": "{active}/{total} active",
@@ -84,6 +100,63 @@
     "status": "Status"
   },
   "inherited": "(from organisation)",
+  "lifecycle": {
+    "approvals": "{n}/{min} approvals",
+    "blocked": "This stage is not available for systems with unacceptable risk.",
+    "cancel": "Withdraw request",
+    "comment": "Comment (required for reject and return)",
+    "decide": {
+      "approve": "Approve",
+      "reject": "Reject",
+      "reservation": "Record a reservation",
+      "return": "Return for rework"
+    },
+    "enforced": "The organisation enforces stages in the gateway",
+    "gate": {
+      "classification": "Classification (Compliance)",
+      "production": "Production decision (mandated authority)",
+      "risk": "Risk assessment (CRO)",
+      "technical": "Technical test (IT)"
+    },
+    "gateStatus": {
+      "approved": "approved",
+      "pending": "pending",
+      "rejected": "rejected",
+      "returned": "returned"
+    },
+    "gates": "Approval gates",
+    "history": "Request history",
+    "legacy": "Moved to production without approval when the lifecycle was introduced — to be reviewed.",
+    "noRights": "These gates are decided by another role.",
+    "notEnforced": "Stages are tracked but not enforced by the gateway (organisation setting)",
+    "note": "Rationale (optional)",
+    "pending": "Request for stage “{stage}” awaits approval",
+    "request": {
+      "pilot": "Request pilot",
+      "production": "Request production"
+    },
+    "requestStatus": {
+      "approved": "approved",
+      "cancelled": "withdrawn",
+      "pending": "pending",
+      "rejected": "rejected",
+      "returned": "returned"
+    },
+    "requestedBy": "submitted by {name}",
+    "selfConflict": "You cannot approve this request: you are the requester or the system owner (maker–checker).",
+    "stage": "Stage",
+    "stages": {
+      "assessment": "Under assessment",
+      "pilot": "Pilot",
+      "production": "Production",
+      "proposed": "Proposed",
+      "rejected": "Rejected",
+      "retired": "Retired"
+    },
+    "submit": "Submit request",
+    "templatesHint": "Gates come from the organisation template for risk level {risk}.",
+    "title": "Lifecycle"
+  },
   "loading": "Loading…",
   "newButton": "+ New system",
   "noRisk": "—",

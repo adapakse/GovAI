@@ -6,6 +6,21 @@
     "not_found": "AI system does not exist.",
     "system_has_agents": "The system has agents assigned — move them to another system first."
   },
+  "lifecycle": {
+    "errors": {
+      "comment_required": "Rejecting or returning requires a comment.",
+      "gate_closed": "This gate has already been decided.",
+      "gate_not_found": "No such gate in the request: {gate}.",
+      "invalid_gates": "Invalid gate definition.",
+      "invalid_transition": "A request for stage \"{to}\" cannot be made from stage \"{from}\".",
+      "no_permission_for_gate": "No permission to decide at gate \"{gate}\" (required: {permission}).",
+      "pending_exists": "This system already has a pending request.",
+      "request_not_found": "The request does not exist.",
+      "request_not_pending": "The request is no longer pending.",
+      "self_approval_forbidden": "The requester or the system owner cannot approve their own request.",
+      "stage_blocked": "Stage \"{to}\" is not available for a system with this risk level."
+    }
+  },
   "versions": {
     "created_from_agent": "created from agent",
     "moved_agent": "agent {agent} moved"

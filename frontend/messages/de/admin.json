@@ -29,6 +29,8 @@
       "name": "Name",
       "namePlaceholder": "z. B. Vertragsassistent — Produktion",
       "noExpiry": "unbefristet",
+      "pilot": "Pilotschlüssel",
+      "pilotHint": "der einzige Schlüsseltyp, den ein KI-System in der Stufe „Pilot“ annimmt",
       "save": "Schlüssel erstellen",
       "saving": "Wird erstellt...",
       "title": "Neuer API-Schlüssel"
@@ -37,6 +39,7 @@
     "neverUsed": "nie verwendet",
     "noAccess": "Die Verwaltung der API-Schlüssel steht den Rollen Partner und IT-Administrator zur Verfügung.",
     "noExpiry": "unbefristet",
+    "pilotBadge": "Pilot",
     "revoke": "Widerrufen",
     "revokeConfirm": {
       "confirm": "Schlüssel widerrufen",

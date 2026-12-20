@@ -6,6 +6,21 @@
     "not_found": "AI sustav ne postoji.",
     "system_has_agents": "Sustav ima dodijeljene agente — najprije ih premjestite u drugi sustav."
   },
+  "lifecycle": {
+    "errors": {
+      "comment_required": "Odbijanje ili vraćanje zahtijeva komentar.",
+      "gate_closed": "O ovim je vratima već odlučeno.",
+      "gate_not_found": "U zahtjevu nema takvih vrata: {gate}.",
+      "invalid_gates": "Neispravna definicija vrata.",
+      "invalid_transition": "Iz faze „{from}” ne može se zatražiti faza „{to}”.",
+      "no_permission_for_gate": "Nema dopuštenja za odlučivanje na vratima „{gate}” (potrebno: {permission}).",
+      "pending_exists": "Ovaj sustav već ima zahtjev na čekanju.",
+      "request_not_found": "Zahtjev ne postoji.",
+      "request_not_pending": "Zahtjev više nije na čekanju.",
+      "self_approval_forbidden": "Podnositelj ili vlasnik sustava ne može odobriti vlastiti zahtjev.",
+      "stage_blocked": "Faza „{to}” nije dostupna za sustav s ovom razinom rizika."
+    }
+  },
   "versions": {
     "created_from_agent": "stvoren iz agenta",
     "moved_agent": "agent {agent} premješten"
