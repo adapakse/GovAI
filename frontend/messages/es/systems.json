@@ -1,0 +1,108 @@
+{
+  "autonomy": {
+    "act": "Actúa de forma autónoma",
+    "assist": "Asiste (decide la persona)",
+    "recommend": "Recomienda",
+    "unknown": "sin determinar"
+  },
+  "basis": {
+    "annex_i": "Anexo I (componente de seguridad de un producto)",
+    "annex_iii": "Anexo III (ámbitos de alto riesgo)",
+    "none": "No aplicable",
+    "unknown": "sin determinar"
+  },
+  "columns": {
+    "components": "Componentes",
+    "coverage": "Cobertura",
+    "jurisdictions": "Jurisdicciones",
+    "name": "Sistema",
+    "owner": "Propietario",
+    "risk": "Riesgo",
+    "version": "Versión"
+  },
+  "components": "{active}/{total} activos",
+  "count": "{count} sistemas",
+  "coverage": {
+    "all": "Todos los niveles de cobertura",
+    "controlled": "Controlado",
+    "known": "Conocido",
+    "monitored": "Supervisado",
+    "unmanaged": "No gestionado"
+  },
+  "coverageHelp": {
+    "controlled": "un agente activo con protección de datos personales",
+    "known": "hay agentes, ninguno activo",
+    "monitored": "un agente activo pasa por la pasarela",
+    "unmanaged": "sin agente — la pasarela no ve tráfico"
+  },
+  "create": {
+    "cancel": "Cancelar",
+    "description": "Descripción",
+    "hint": "Para un sistema de IA fuera de la pasarela (p. ej., un servicio comprado como producto). Un agente registrado en el registro obtiene un sistema automáticamente.",
+    "name": "Nombre del sistema",
+    "submit": "Crear",
+    "title": "Nuevo sistema de IA"
+  },
+  "detail": {
+    "back": "← Inventario de sistemas de IA",
+    "byUnknown": "sistema",
+    "cancel": "Cancelar",
+    "changed": "Campos modificados: {fields}",
+    "components": "Componentes (agentes de la pasarela)",
+    "created": "creado",
+    "delete": "Eliminar sistema vacío",
+    "deleteConfirm": "¿Eliminar el sistema «{name}»? No tiene componentes; se borrará el historial de versiones.",
+    "edit": "Editar pasaporte",
+    "material": "cambio sustancial",
+    "move": "Mover",
+    "moveSelect": "— elija un agente de otro sistema —",
+    "moveTitle": "Mover un agente a este sistema",
+    "noAgents": "Este sistema no tiene agente en la pasarela — cobertura: no gestionado.",
+    "passport": "Pasaporte",
+    "save": "Guardar pasaporte",
+    "saved": "Pasaporte guardado como versión {version}.",
+    "saving": "Guardando…",
+    "versionLabel": "Versión {version}",
+    "versions": "Historial de versiones"
+  },
+  "empty": "Sin sistemas.",
+  "fields": {
+    "agents": "Agentes",
+    "ai_act_role": "Rol en la Ley de IA",
+    "autonomy": "Autonomía",
+    "business_process": "Proceso de negocio",
+    "description": "Descripción",
+    "generates_content": "Genera contenido",
+    "high_risk_basis": "Base del alto riesgo",
+    "interacts_with_persons": "Interactúa con personas físicas",
+    "jurisdictions": "Jurisdicciones",
+    "jurisdictionsHelp": "Códigos: EU, PL, DE… Vacío = jurisdicciones de la organización.",
+    "name": "Nombre",
+    "owner_email": "Correo del propietario",
+    "owner_name": "Propietario de negocio",
+    "placed_on_market_at": "Fecha de puesta en servicio",
+    "status": "Estado"
+  },
+  "inherited": "(de la organización)",
+  "loading": "Cargando…",
+  "newButton": "+ Nuevo sistema",
+  "noRisk": "—",
+  "role": {
+    "both": "Proveedor y responsable del despliegue",
+    "deployer": "Responsable del despliegue",
+    "provider": "Proveedor",
+    "unknown": "sin determinar"
+  },
+  "search": "Buscar — nombre, propietario, proceso…",
+  "status": {
+    "active": "Activo",
+    "retired": "Retirado"
+  },
+  "subtitle": "Un uso de IA en un proceso de negocio. Los agentes de la pasarela son componentes del sistema; un sistema sin agente es conocido pero no supervisado.",
+  "title": "Inventario de sistemas de IA",
+  "yesNo": {
+    "no": "no",
+    "unknown": "sin determinar",
+    "yes": "sí"
+  }
+}

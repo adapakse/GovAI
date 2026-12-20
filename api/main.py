@@ -13,7 +13,7 @@ from database import close_pool, init_pool
 from i18n import DEFAULT_LOCALE, match_locale, set_locale
 from routers import (
     agents, audit, auth, compliance, dashboard, demo, edge, gateways, oversight, platform,
-    policies, providers, public, reports, settings as settings_router, usage,
+    policies, providers, public, reports, settings as settings_router, usage, ai_systems, legal_sources,
 )
 from routers.dashboard import set_redis
 from services import budget_alerts, oversight_ttl, settings_service
@@ -127,6 +127,8 @@ app.include_router(gateways.router)
 app.include_router(edge.router)
 app.include_router(public.router)
 app.include_router(usage.router)
+app.include_router(ai_systems.router)
+app.include_router(legal_sources.router)
 
 
 @app.get("/")

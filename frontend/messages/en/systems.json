@@ -1,0 +1,108 @@
+{
+  "autonomy": {
+    "act": "Acts autonomously",
+    "assist": "Assists (human decides)",
+    "recommend": "Recommends",
+    "unknown": "not determined"
+  },
+  "basis": {
+    "annex_i": "Annex I (product safety component)",
+    "annex_iii": "Annex III (high-risk areas)",
+    "none": "Not applicable",
+    "unknown": "not determined"
+  },
+  "columns": {
+    "components": "Components",
+    "coverage": "Coverage",
+    "jurisdictions": "Jurisdictions",
+    "name": "System",
+    "owner": "Owner",
+    "risk": "Risk",
+    "version": "Version"
+  },
+  "components": "{active}/{total} active",
+  "count": "{count} systems",
+  "coverage": {
+    "all": "All coverage levels",
+    "controlled": "Controlled",
+    "known": "Known",
+    "monitored": "Monitored",
+    "unmanaged": "Unmanaged"
+  },
+  "coverageHelp": {
+    "controlled": "an active agent with personal data protection",
+    "known": "agents exist, none is active",
+    "monitored": "an active agent passes through the gateway",
+    "unmanaged": "no agent — the gateway sees no traffic"
+  },
+  "create": {
+    "cancel": "Cancel",
+    "description": "Description",
+    "hint": "For an AI system outside the gateway (e.g. a service bought as a product). An agent registered in the registry gets a system automatically.",
+    "name": "System name",
+    "submit": "Create",
+    "title": "New AI system"
+  },
+  "detail": {
+    "back": "← AI system inventory",
+    "byUnknown": "system",
+    "cancel": "Cancel",
+    "changed": "Changed fields: {fields}",
+    "components": "Components (gateway agents)",
+    "created": "created",
+    "delete": "Delete empty system",
+    "deleteConfirm": "Delete system “{name}”? It has no components; its version history will be removed.",
+    "edit": "Edit passport",
+    "material": "material change",
+    "move": "Move",
+    "moveSelect": "— choose an agent from another system —",
+    "moveTitle": "Move an agent into this system",
+    "noAgents": "This system has no gateway agent — coverage: unmanaged.",
+    "passport": "Passport",
+    "save": "Save passport",
+    "saved": "Passport saved as version {version}.",
+    "saving": "Saving…",
+    "versionLabel": "Version {version}",
+    "versions": "Version history"
+  },
+  "empty": "No systems.",
+  "fields": {
+    "agents": "Agents",
+    "ai_act_role": "AI Act role",
+    "autonomy": "Autonomy",
+    "business_process": "Business process",
+    "description": "Description",
+    "generates_content": "Generates content",
+    "high_risk_basis": "High-risk basis",
+    "interacts_with_persons": "Interacts with natural persons",
+    "jurisdictions": "Jurisdictions",
+    "jurisdictionsHelp": "Codes: EU, PL, DE… Empty = organisation’s jurisdictions.",
+    "name": "Name",
+    "owner_email": "Owner e-mail",
+    "owner_name": "Business owner",
+    "placed_on_market_at": "Date put into service",
+    "status": "Status"
+  },
+  "inherited": "(from organisation)",
+  "loading": "Loading…",
+  "newButton": "+ New system",
+  "noRisk": "—",
+  "role": {
+    "both": "Provider and deployer",
+    "deployer": "Deployer",
+    "provider": "Provider",
+    "unknown": "not determined"
+  },
+  "search": "Search — name, owner, process…",
+  "status": {
+    "active": "Active",
+    "retired": "Retired"
+  },
+  "subtitle": "One AI use in one business process. Gateway agents are the system’s components; a system without an agent is known but not monitored.",
+  "title": "AI system inventory",
+  "yesNo": {
+    "no": "no",
+    "unknown": "not determined",
+    "yes": "yes"
+  }
+}

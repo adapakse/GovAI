@@ -1,0 +1,108 @@
+{
+  "autonomy": {
+    "act": "Acționează autonom",
+    "assist": "Asistă (omul decide)",
+    "recommend": "Recomandă",
+    "unknown": "nedeterminată"
+  },
+  "basis": {
+    "annex_i": "Anexa I (componentă de siguranță a unui produs)",
+    "annex_iii": "Anexa III (domenii cu risc ridicat)",
+    "none": "Nu se aplică",
+    "unknown": "nedeterminat"
+  },
+  "columns": {
+    "components": "Componente",
+    "coverage": "Acoperire",
+    "jurisdictions": "Jurisdicții",
+    "name": "Sistem",
+    "owner": "Proprietar",
+    "risk": "Risc",
+    "version": "Versiune"
+  },
+  "components": "{active}/{total} activi",
+  "count": "{count} sisteme",
+  "coverage": {
+    "all": "Toate nivelurile de acoperire",
+    "controlled": "Controlat",
+    "known": "Cunoscut",
+    "monitored": "Monitorizat",
+    "unmanaged": "Negestionat"
+  },
+  "coverageHelp": {
+    "controlled": "un agent activ cu protecția datelor personale",
+    "known": "există agenți, niciunul activ",
+    "monitored": "un agent activ trece prin gateway",
+    "unmanaged": "fără agent — gateway-ul nu vede trafic"
+  },
+  "create": {
+    "cancel": "Anulează",
+    "description": "Descriere",
+    "hint": "Pentru un sistem AI din afara gateway-ului (de ex. un serviciu cumpărat ca produs). Un agent înregistrat în registru primește automat un sistem.",
+    "name": "Numele sistemului",
+    "submit": "Creează",
+    "title": "Sistem AI nou"
+  },
+  "detail": {
+    "back": "← Inventarul sistemelor AI",
+    "byUnknown": "sistem",
+    "cancel": "Anulează",
+    "changed": "Câmpuri modificate: {fields}",
+    "components": "Componente (agenți gateway)",
+    "created": "creat",
+    "delete": "Șterge sistemul gol",
+    "deleteConfirm": "Ștergeți sistemul „{name}”? Nu are componente; istoricul versiunilor va fi eliminat.",
+    "edit": "Editează pașaportul",
+    "material": "modificare semnificativă",
+    "move": "Mută",
+    "moveSelect": "— alege un agent din alt sistem —",
+    "moveTitle": "Mută un agent în acest sistem",
+    "noAgents": "Acest sistem nu are agent în gateway — acoperire: negestionat.",
+    "passport": "Pașaport",
+    "save": "Salvează pașaportul",
+    "saved": "Pașaport salvat ca versiunea {version}.",
+    "saving": "Se salvează…",
+    "versionLabel": "Versiunea {version}",
+    "versions": "Istoricul versiunilor"
+  },
+  "empty": "Niciun sistem.",
+  "fields": {
+    "agents": "Agenți",
+    "ai_act_role": "Rol în AI Act",
+    "autonomy": "Autonomie",
+    "business_process": "Proces de afaceri",
+    "description": "Descriere",
+    "generates_content": "Generează conținut",
+    "high_risk_basis": "Temeiul riscului ridicat",
+    "interacts_with_persons": "Interacționează cu persoane fizice",
+    "jurisdictions": "Jurisdicții",
+    "jurisdictionsHelp": "Coduri: EU, PL, DE… Gol = jurisdicțiile organizației.",
+    "name": "Nume",
+    "owner_email": "E-mail proprietar",
+    "owner_name": "Proprietar de business",
+    "placed_on_market_at": "Data punerii în funcțiune",
+    "status": "Stare"
+  },
+  "inherited": "(de la organizație)",
+  "loading": "Se încarcă…",
+  "newButton": "+ Sistem nou",
+  "noRisk": "—",
+  "role": {
+    "both": "Furnizor și implementator",
+    "deployer": "Implementator",
+    "provider": "Furnizor",
+    "unknown": "nedeterminat"
+  },
+  "search": "Caută — nume, proprietar, proces…",
+  "status": {
+    "active": "Activ",
+    "retired": "Retras"
+  },
+  "subtitle": "O utilizare AI într-un proces de afaceri. Agenții gateway-ului sunt componente ale sistemului; un sistem fără agent este cunoscut, dar nemonitorizat.",
+  "title": "Inventarul sistemelor AI",
+  "yesNo": {
+    "no": "nu",
+    "unknown": "nedeterminat",
+    "yes": "da"
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "autonomy": {
+    "act": "Agit de façon autonome",
+    "assist": "Assiste (l’humain décide)",
+    "recommend": "Recommande",
+    "unknown": "non déterminée"
+  },
+  "basis": {
+    "annex_i": "Annexe I (composant de sécurité d’un produit)",
+    "annex_iii": "Annexe III (domaines à haut risque)",
+    "none": "Sans objet",
+    "unknown": "non déterminée"
+  },
+  "columns": {
+    "components": "Composants",
+    "coverage": "Couverture",
+    "jurisdictions": "Juridictions",
+    "name": "Système",
+    "owner": "Propriétaire",
+    "risk": "Risque",
+    "version": "Version"
+  },
+  "components": "{active}/{total} actifs",
+  "count": "{count} systèmes",
+  "coverage": {
+    "all": "Tous les niveaux de couverture",
+    "controlled": "Contrôlé",
+    "known": "Connu",
+    "monitored": "Surveillé",
+    "unmanaged": "Non géré"
+  },
+  "coverageHelp": {
+    "controlled": "un agent actif avec protection des données personnelles",
+    "known": "des agents existent, aucun n’est actif",
+    "monitored": "un agent actif passe par la passerelle",
+    "unmanaged": "aucun agent — la passerelle ne voit aucun trafic"
+  },
+  "create": {
+    "cancel": "Annuler",
+    "description": "Description",
+    "hint": "Pour un système d’IA hors passerelle (p. ex. un service acheté comme produit). Un agent enregistré dans le registre reçoit un système automatiquement.",
+    "name": "Nom du système",
+    "submit": "Créer",
+    "title": "Nouveau système d’IA"
+  },
+  "detail": {
+    "back": "← Inventaire des systèmes d’IA",
+    "byUnknown": "système",
+    "cancel": "Annuler",
+    "changed": "Champs modifiés : {fields}",
+    "components": "Composants (agents de la passerelle)",
+    "created": "créé",
+    "delete": "Supprimer le système vide",
+    "deleteConfirm": "Supprimer le système « {name} » ? Il n’a aucun composant ; l’historique des versions sera supprimé.",
+    "edit": "Modifier le passeport",
+    "material": "modification substantielle",
+    "move": "Déplacer",
+    "moveSelect": "— choisir un agent d’un autre système —",
+    "moveTitle": "Déplacer un agent vers ce système",
+    "noAgents": "Ce système n’a aucun agent dans la passerelle — couverture : non géré.",
+    "passport": "Passeport",
+    "save": "Enregistrer le passeport",
+    "saved": "Passeport enregistré en version {version}.",
+    "saving": "Enregistrement…",
+    "versionLabel": "Version {version}",
+    "versions": "Historique des versions"
+  },
+  "empty": "Aucun système.",
+  "fields": {
+    "agents": "Agents",
+    "ai_act_role": "Rôle dans l’AI Act",
+    "autonomy": "Autonomie",
+    "business_process": "Processus métier",
+    "description": "Description",
+    "generates_content": "Génère du contenu",
+    "high_risk_basis": "Base du haut risque",
+    "interacts_with_persons": "Interagit avec des personnes physiques",
+    "jurisdictions": "Juridictions",
+    "jurisdictionsHelp": "Codes : EU, PL, DE… Vide = juridictions de l’organisation.",
+    "name": "Nom",
+    "owner_email": "E-mail du propriétaire",
+    "owner_name": "Propriétaire métier",
+    "placed_on_market_at": "Date de mise en service",
+    "status": "Statut"
+  },
+  "inherited": "(de l’organisation)",
+  "loading": "Chargement…",
+  "newButton": "+ Nouveau système",
+  "noRisk": "—",
+  "role": {
+    "both": "Fournisseur et déployeur",
+    "deployer": "Déployeur",
+    "provider": "Fournisseur",
+    "unknown": "non déterminé"
+  },
+  "search": "Rechercher — nom, propriétaire, processus…",
+  "status": {
+    "active": "Actif",
+    "retired": "Retiré"
+  },
+  "subtitle": "Un usage de l’IA dans un processus métier. Les agents de la passerelle sont les composants du système ; un système sans agent est connu mais non surveillé.",
+  "title": "Inventaire des systèmes d’IA",
+  "yesNo": {
+    "no": "non",
+    "unknown": "non déterminé",
+    "yes": "oui"
+  }
+}

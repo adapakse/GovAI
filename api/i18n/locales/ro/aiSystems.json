@@ -1,0 +1,13 @@
+{
+  "errors": {
+    "agent_not_found": "Agentul nu există în această organizație.",
+    "invalid_jurisdiction": "Cod de jurisdicție invalid: {code} (se așteaptă EU sau un cod de țară din două litere).",
+    "name_required": "Numele sistemului este obligatoriu.",
+    "not_found": "Sistemul AI nu există.",
+    "system_has_agents": "Sistemul are agenți alocați — mutați-i mai întâi în alt sistem."
+  },
+  "versions": {
+    "created_from_agent": "creat din agent",
+    "moved_agent": "agentul {agent} a fost mutat"
+  }
+}

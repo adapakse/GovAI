@@ -1,0 +1,13 @@
+{
+  "errors": {
+    "agent_not_found": "Agent v tej organizaciji ne obstaja.",
+    "invalid_jurisdiction": "Neveljavna koda jurisdikcije: {code} (pričakovano EU ali dvočrkovna koda države).",
+    "name_required": "Ime sistema je obvezno.",
+    "not_found": "Sistem UI ne obstaja.",
+    "system_has_agents": "Sistem ima dodeljene agente — najprej jih premaknite v drug sistem."
+  },
+  "versions": {
+    "created_from_agent": "ustvarjen iz agenta",
+    "moved_agent": "agent {agent} premaknjen"
+  }
+}

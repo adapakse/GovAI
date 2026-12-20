@@ -1,0 +1,108 @@
+{
+  "autonomy": {
+    "act": "Djeluje samostalno",
+    "assist": "Pomaže (čovjek odlučuje)",
+    "recommend": "Preporučuje",
+    "unknown": "nije utvrđena"
+  },
+  "basis": {
+    "annex_i": "Prilog I. (sigurnosna komponenta proizvoda)",
+    "annex_iii": "Prilog III. (područja visokog rizika)",
+    "none": "Nije primjenjivo",
+    "unknown": "nije utvrđena"
+  },
+  "columns": {
+    "components": "Komponente",
+    "coverage": "Pokrivenost",
+    "jurisdictions": "Jurisdikcije",
+    "name": "Sustav",
+    "owner": "Vlasnik",
+    "risk": "Rizik",
+    "version": "Verzija"
+  },
+  "components": "{active}/{total} aktivnih",
+  "count": "{count} sustava",
+  "coverage": {
+    "all": "Sve razine pokrivenosti",
+    "controlled": "Kontroliran",
+    "known": "Poznat",
+    "monitored": "Nadziran",
+    "unmanaged": "Neupravljan"
+  },
+  "coverageHelp": {
+    "controlled": "aktivni agent sa zaštitom osobnih podataka",
+    "known": "agenti postoje, nijedan nije aktivan",
+    "monitored": "aktivni agent prolazi kroz pristupnik",
+    "unmanaged": "nema agenta — pristupnik ne vidi promet"
+  },
+  "create": {
+    "cancel": "Odustani",
+    "description": "Opis",
+    "hint": "Za AI sustav izvan pristupnika (npr. usluga kupljena kao proizvod). Agent registriran u registru automatski dobiva sustav.",
+    "name": "Naziv sustava",
+    "submit": "Stvori",
+    "title": "Novi AI sustav"
+  },
+  "detail": {
+    "back": "← Inventar AI sustava",
+    "byUnknown": "sustav",
+    "cancel": "Odustani",
+    "changed": "Izmijenjena polja: {fields}",
+    "components": "Komponente (agenti pristupnika)",
+    "created": "stvoren",
+    "delete": "Izbriši prazan sustav",
+    "deleteConfirm": "Izbrisati sustav „{name}”? Nema komponenti; povijest verzija bit će uklonjena.",
+    "edit": "Uredi putovnicu",
+    "material": "bitna promjena",
+    "move": "Premjesti",
+    "moveSelect": "— odaberite agenta iz drugog sustava —",
+    "moveTitle": "Premjesti agenta u ovaj sustav",
+    "noAgents": "Ovaj sustav nema agenta u pristupniku — pokrivenost: neupravljan.",
+    "passport": "Putovnica",
+    "save": "Spremi putovnicu",
+    "saved": "Putovnica spremljena kao verzija {version}.",
+    "saving": "Spremanje…",
+    "versionLabel": "Verzija {version}",
+    "versions": "Povijest verzija"
+  },
+  "empty": "Nema sustava.",
+  "fields": {
+    "agents": "Agenti",
+    "ai_act_role": "Uloga prema Aktu o AI",
+    "autonomy": "Autonomija",
+    "business_process": "Poslovni proces",
+    "description": "Opis",
+    "generates_content": "Generira sadržaj",
+    "high_risk_basis": "Osnova visokog rizika",
+    "interacts_with_persons": "Interakcija s fizičkim osobama",
+    "jurisdictions": "Jurisdikcije",
+    "jurisdictionsHelp": "Kodovi: EU, PL, DE… Prazno = jurisdikcije organizacije.",
+    "name": "Naziv",
+    "owner_email": "E-pošta vlasnika",
+    "owner_name": "Poslovni vlasnik",
+    "placed_on_market_at": "Datum stavljanja u uporabu",
+    "status": "Status"
+  },
+  "inherited": "(od organizacije)",
+  "loading": "Učitavanje…",
+  "newButton": "+ Novi sustav",
+  "noRisk": "—",
+  "role": {
+    "both": "Dobavljač i subjekt koji uvodi sustav",
+    "deployer": "Subjekt koji uvodi sustav",
+    "provider": "Dobavljač",
+    "unknown": "nije utvrđena"
+  },
+  "search": "Pretraži — naziv, vlasnik, proces…",
+  "status": {
+    "active": "Aktivan",
+    "retired": "Povučen"
+  },
+  "subtitle": "Jedna primjena AI u jednom poslovnom procesu. Agenti pristupnika komponente su sustava; sustav bez agenta poznat je, ali nije nadziran.",
+  "title": "Inventar AI sustava",
+  "yesNo": {
+    "no": "ne",
+    "unknown": "nije utvrđeno",
+    "yes": "da"
+  }
+}

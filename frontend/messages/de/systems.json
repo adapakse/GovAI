@@ -1,0 +1,108 @@
+{
+  "autonomy": {
+    "act": "Handelt autonom",
+    "assist": "Unterstützt (Mensch entscheidet)",
+    "recommend": "Empfiehlt",
+    "unknown": "nicht bestimmt"
+  },
+  "basis": {
+    "annex_i": "Anhang I (Sicherheitsbauteil eines Produkts)",
+    "annex_iii": "Anhang III (Hochrisikobereiche)",
+    "none": "Nicht zutreffend",
+    "unknown": "nicht bestimmt"
+  },
+  "columns": {
+    "components": "Komponenten",
+    "coverage": "Abdeckung",
+    "jurisdictions": "Jurisdiktionen",
+    "name": "System",
+    "owner": "Eigentümer",
+    "risk": "Risiko",
+    "version": "Version"
+  },
+  "components": "{active}/{total} aktiv",
+  "count": "{count} Systeme",
+  "coverage": {
+    "all": "Alle Abdeckungsstufen",
+    "controlled": "Kontrolliert",
+    "known": "Bekannt",
+    "monitored": "Überwacht",
+    "unmanaged": "Nicht verwaltet"
+  },
+  "coverageHelp": {
+    "controlled": "ein aktiver Agent mit Schutz personenbezogener Daten",
+    "known": "Agenten vorhanden, keiner aktiv",
+    "monitored": "ein aktiver Agent läuft über das Gateway",
+    "unmanaged": "kein Agent — das Gateway sieht keinen Verkehr"
+  },
+  "create": {
+    "cancel": "Abbrechen",
+    "description": "Beschreibung",
+    "hint": "Für ein KI-System außerhalb des Gateways (z. B. ein als Produkt gekaufter Dienst). Ein im Register angelegter Agent erhält automatisch ein System.",
+    "name": "Systemname",
+    "submit": "Erstellen",
+    "title": "Neues KI-System"
+  },
+  "detail": {
+    "back": "← Inventar der KI-Systeme",
+    "byUnknown": "System",
+    "cancel": "Abbrechen",
+    "changed": "Geänderte Felder: {fields}",
+    "components": "Komponenten (Gateway-Agenten)",
+    "created": "erstellt",
+    "delete": "Leeres System löschen",
+    "deleteConfirm": "System „{name}“ löschen? Es hat keine Komponenten; der Versionsverlauf wird entfernt.",
+    "edit": "Pass bearbeiten",
+    "material": "wesentliche Änderung",
+    "move": "Verschieben",
+    "moveSelect": "— Agent aus einem anderen System wählen —",
+    "moveTitle": "Agent in dieses System verschieben",
+    "noAgents": "Dieses System hat keinen Gateway-Agenten — Abdeckung: nicht verwaltet.",
+    "passport": "Pass",
+    "save": "Pass speichern",
+    "saved": "Pass als Version {version} gespeichert.",
+    "saving": "Wird gespeichert…",
+    "versionLabel": "Version {version}",
+    "versions": "Versionsverlauf"
+  },
+  "empty": "Keine Systeme.",
+  "fields": {
+    "agents": "Agenten",
+    "ai_act_role": "Rolle im AI Act",
+    "autonomy": "Autonomie",
+    "business_process": "Geschäftsprozess",
+    "description": "Beschreibung",
+    "generates_content": "Erzeugt Inhalte",
+    "high_risk_basis": "Grundlage für hohes Risiko",
+    "interacts_with_persons": "Interaktion mit natürlichen Personen",
+    "jurisdictions": "Jurisdiktionen",
+    "jurisdictionsHelp": "Codes: EU, PL, DE… Leer = Jurisdiktionen der Organisation.",
+    "name": "Name",
+    "owner_email": "E-Mail des Eigentümers",
+    "owner_name": "Fachlicher Eigentümer",
+    "placed_on_market_at": "Datum der Inbetriebnahme",
+    "status": "Status"
+  },
+  "inherited": "(von der Organisation)",
+  "loading": "Wird geladen…",
+  "newButton": "+ Neues System",
+  "noRisk": "—",
+  "role": {
+    "both": "Anbieter und Betreiber",
+    "deployer": "Betreiber",
+    "provider": "Anbieter",
+    "unknown": "nicht bestimmt"
+  },
+  "search": "Suche — Name, Eigentümer, Prozess…",
+  "status": {
+    "active": "Aktiv",
+    "retired": "Außer Betrieb"
+  },
+  "subtitle": "Eine KI-Anwendung in einem Geschäftsprozess. Gateway-Agenten sind Komponenten des Systems; ein System ohne Agent ist bekannt, aber nicht überwacht.",
+  "title": "Inventar der KI-Systeme",
+  "yesNo": {
+    "no": "nein",
+    "unknown": "nicht bestimmt",
+    "yes": "ja"
+  }
+}

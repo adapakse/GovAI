@@ -1,0 +1,13 @@
+{
+  "errors": {
+    "agent_not_found": "Agent ne postoji u ovoj organizaciji.",
+    "invalid_jurisdiction": "Neispravan kod jurisdikcije: {code} (očekuje se EU ili dvoslovni kod zemlje).",
+    "name_required": "Naziv sustava je obavezan.",
+    "not_found": "AI sustav ne postoji.",
+    "system_has_agents": "Sustav ima dodijeljene agente — najprije ih premjestite u drugi sustav."
+  },
+  "versions": {
+    "created_from_agent": "stvoren iz agenta",
+    "moved_agent": "agent {agent} premješten"
+  }
+}

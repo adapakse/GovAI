@@ -1,0 +1,108 @@
+{
+  "autonomy": {
+    "act": "Działa samodzielnie",
+    "assist": "Wspiera (człowiek decyduje)",
+    "recommend": "Rekomenduje",
+    "unknown": "nieustalona"
+  },
+  "basis": {
+    "annex_i": "Załącznik I (element bezpieczeństwa produktu)",
+    "annex_iii": "Załącznik III (obszary wysokiego ryzyka)",
+    "none": "Nie dotyczy",
+    "unknown": "nieustalona"
+  },
+  "columns": {
+    "components": "Komponenty",
+    "coverage": "Pokrycie",
+    "jurisdictions": "Jurysdykcje",
+    "name": "System",
+    "owner": "Właściciel",
+    "risk": "Ryzyko",
+    "version": "Wersja"
+  },
+  "components": "{active}/{total} aktywnych",
+  "count": "{count} systemów",
+  "coverage": {
+    "all": "Wszystkie pokrycia",
+    "controlled": "Kontrolowany",
+    "known": "Znany",
+    "monitored": "Monitorowany",
+    "unmanaged": "Niezarządzany"
+  },
+  "coverageHelp": {
+    "controlled": "aktywny agent z ochroną danych osobowych",
+    "known": "agenci istnieją, żaden nie jest aktywny",
+    "monitored": "aktywny agent przechodzi przez bramkę",
+    "unmanaged": "brak agenta — bramka nie widzi ruchu"
+  },
+  "create": {
+    "cancel": "Anuluj",
+    "description": "Opis",
+    "hint": "Dla systemu AI spoza bramki (np. usługa kupiona jako gotowy produkt). Agent zarejestrowany w rejestrze dostaje system automatycznie.",
+    "name": "Nazwa systemu",
+    "submit": "Utwórz",
+    "title": "Nowy system AI"
+  },
+  "detail": {
+    "back": "← Inwentarz systemów AI",
+    "byUnknown": "system",
+    "cancel": "Anuluj",
+    "changed": "Zmienione pola: {fields}",
+    "components": "Komponenty (agenci w bramce)",
+    "created": "utworzony",
+    "delete": "Usuń pusty system",
+    "deleteConfirm": "Usunąć system „{name}”? System nie ma komponentów; historia wersji zostanie usunięta.",
+    "edit": "Edytuj paszport",
+    "material": "istotna zmiana",
+    "move": "Przenieś",
+    "moveSelect": "— wybierz agenta z innego systemu —",
+    "moveTitle": "Przenieś agenta do tego systemu",
+    "noAgents": "Ten system nie ma agenta w bramce — pokrycie: niezarządzany.",
+    "passport": "Paszport",
+    "save": "Zapisz paszport",
+    "saved": "Paszport zapisany jako wersja {version}.",
+    "saving": "Zapisywanie…",
+    "versionLabel": "Wersja {version}",
+    "versions": "Historia wersji"
+  },
+  "empty": "Brak systemów.",
+  "fields": {
+    "agents": "Agenci",
+    "ai_act_role": "Rola w AI Act",
+    "autonomy": "Autonomia",
+    "business_process": "Proces biznesowy",
+    "description": "Opis",
+    "generates_content": "Generuje treści",
+    "high_risk_basis": "Podstawa wysokiego ryzyka",
+    "interacts_with_persons": "Interakcja z osobami fizycznymi",
+    "jurisdictions": "Jurysdykcje",
+    "jurisdictionsHelp": "Kody: EU, PL, DE… Puste = jurysdykcje organizacji.",
+    "name": "Nazwa",
+    "owner_email": "E-mail właściciela",
+    "owner_name": "Właściciel biznesowy",
+    "placed_on_market_at": "Data wprowadzenia do użytku",
+    "status": "Status"
+  },
+  "inherited": "(z organizacji)",
+  "loading": "Ładowanie…",
+  "newButton": "+ Nowy system",
+  "noRisk": "—",
+  "role": {
+    "both": "Dostawca i podmiot stosujący",
+    "deployer": "Podmiot stosujący",
+    "provider": "Dostawca",
+    "unknown": "nieustalona"
+  },
+  "search": "Szukaj — nazwa, właściciel, proces…",
+  "status": {
+    "active": "Aktywny",
+    "retired": "Wycofany"
+  },
+  "subtitle": "Jedno zastosowanie AI w jednym procesie biznesowym. Agenci w bramce są komponentami systemu; system bez agenta jest znany, ale nie monitorowany.",
+  "title": "Inwentarz systemów AI",
+  "yesNo": {
+    "no": "nie",
+    "unknown": "nieustalone",
+    "yes": "tak"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "errors": {
+    "agent_not_found": "Agent existiert in dieser Organisation nicht.",
+    "invalid_jurisdiction": "Ungültiger Jurisdiktionscode: {code} (erwartet EU oder zweistelliger Ländercode).",
+    "name_required": "Systemname ist erforderlich.",
+    "not_found": "KI-System existiert nicht.",
+    "system_has_agents": "Dem System sind Agenten zugeordnet — verschieben Sie sie zuerst in ein anderes System."
+  },
+  "versions": {
+    "created_from_agent": "aus Agent erstellt",
+    "moved_agent": "Agent {agent} verschoben"
+  }
+}

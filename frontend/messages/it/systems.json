@@ -1,0 +1,108 @@
+{
+  "autonomy": {
+    "act": "Agisce autonomamente",
+    "assist": "Assiste (decide l’uomo)",
+    "recommend": "Raccomanda",
+    "unknown": "non determinata"
+  },
+  "basis": {
+    "annex_i": "Allegato I (componente di sicurezza di un prodotto)",
+    "annex_iii": "Allegato III (settori ad alto rischio)",
+    "none": "Non applicabile",
+    "unknown": "non determinata"
+  },
+  "columns": {
+    "components": "Componenti",
+    "coverage": "Copertura",
+    "jurisdictions": "Giurisdizioni",
+    "name": "Sistema",
+    "owner": "Proprietario",
+    "risk": "Rischio",
+    "version": "Versione"
+  },
+  "components": "{active}/{total} attivi",
+  "count": "{count} sistemi",
+  "coverage": {
+    "all": "Tutti i livelli di copertura",
+    "controlled": "Controllato",
+    "known": "Noto",
+    "monitored": "Monitorato",
+    "unmanaged": "Non gestito"
+  },
+  "coverageHelp": {
+    "controlled": "un agente attivo con protezione dei dati personali",
+    "known": "agenti presenti, nessuno attivo",
+    "monitored": "un agente attivo passa dal gateway",
+    "unmanaged": "nessun agente — il gateway non vede traffico"
+  },
+  "create": {
+    "cancel": "Annulla",
+    "description": "Descrizione",
+    "hint": "Per un sistema di IA fuori dal gateway (es. un servizio acquistato come prodotto). Un agente registrato nel registro ottiene un sistema automaticamente.",
+    "name": "Nome del sistema",
+    "submit": "Crea",
+    "title": "Nuovo sistema di IA"
+  },
+  "detail": {
+    "back": "← Inventario dei sistemi di IA",
+    "byUnknown": "sistema",
+    "cancel": "Annulla",
+    "changed": "Campi modificati: {fields}",
+    "components": "Componenti (agenti del gateway)",
+    "created": "creato",
+    "delete": "Elimina sistema vuoto",
+    "deleteConfirm": "Eliminare il sistema “{name}”? Non ha componenti; la cronologia versioni sarà rimossa.",
+    "edit": "Modifica passaporto",
+    "material": "modifica sostanziale",
+    "move": "Sposta",
+    "moveSelect": "— scegli un agente di un altro sistema —",
+    "moveTitle": "Sposta un agente in questo sistema",
+    "noAgents": "Questo sistema non ha agenti nel gateway — copertura: non gestito.",
+    "passport": "Passaporto",
+    "save": "Salva passaporto",
+    "saved": "Passaporto salvato come versione {version}.",
+    "saving": "Salvataggio…",
+    "versionLabel": "Versione {version}",
+    "versions": "Cronologia versioni"
+  },
+  "empty": "Nessun sistema.",
+  "fields": {
+    "agents": "Agenti",
+    "ai_act_role": "Ruolo nell’AI Act",
+    "autonomy": "Autonomia",
+    "business_process": "Processo aziendale",
+    "description": "Descrizione",
+    "generates_content": "Genera contenuti",
+    "high_risk_basis": "Base dell’alto rischio",
+    "interacts_with_persons": "Interagisce con persone fisiche",
+    "jurisdictions": "Giurisdizioni",
+    "jurisdictionsHelp": "Codici: EU, PL, DE… Vuoto = giurisdizioni dell’organizzazione.",
+    "name": "Nome",
+    "owner_email": "E-mail del proprietario",
+    "owner_name": "Proprietario aziendale",
+    "placed_on_market_at": "Data di messa in servizio",
+    "status": "Stato"
+  },
+  "inherited": "(dall’organizzazione)",
+  "loading": "Caricamento…",
+  "newButton": "+ Nuovo sistema",
+  "noRisk": "—",
+  "role": {
+    "both": "Fornitore e deployer",
+    "deployer": "Deployer",
+    "provider": "Fornitore",
+    "unknown": "non determinato"
+  },
+  "search": "Cerca — nome, proprietario, processo…",
+  "status": {
+    "active": "Attivo",
+    "retired": "Ritirato"
+  },
+  "subtitle": "Un uso dell’IA in un processo aziendale. Gli agenti del gateway sono componenti del sistema; un sistema senza agente è noto ma non monitorato.",
+  "title": "Inventario dei sistemi di IA",
+  "yesNo": {
+    "no": "no",
+    "unknown": "non determinato",
+    "yes": "sì"
+  }
+}

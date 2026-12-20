@@ -1,0 +1,13 @@
+{
+  "errors": {
+    "agent_not_found": "Agent does not exist in this organisation.",
+    "invalid_jurisdiction": "Invalid jurisdiction code: {code} (expected EU or a two-letter country code).",
+    "name_required": "System name is required.",
+    "not_found": "AI system does not exist.",
+    "system_has_agents": "The system has agents assigned — move them to another system first."
+  },
+  "versions": {
+    "created_from_agent": "created from agent",
+    "moved_agent": "agent {agent} moved"
+  }
+}

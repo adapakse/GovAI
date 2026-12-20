@@ -353,6 +353,33 @@ export interface ComplianceReport {
 export type BudgetEnforcement = 'off' | 'alert' | 'block';
 export type BudgetState = 'no_budget' | 'ok' | 'at_risk' | 'threshold' | 'exceeded' | 'blocked';
 
+// System AI (migracja 032): jedno zastosowanie AI w procesie biznesowym; agenci w bramce są komponentami
+export type Coverage = 'unmanaged' | 'known' | 'monitored' | 'controlled';
+export type AiActRole = 'provider' | 'deployer' | 'both';
+export type HighRiskBasis = 'annex_i' | 'annex_iii' | 'none';
+export type Autonomy = 'assist' | 'recommend' | 'act';
+export interface AiSystemPassport {
+  name: string; description: string | null; business_process: string | null;
+  owner_name: string | null; owner_email: string | null; owner_user_id: string | null; org_unit_id: string | null;
+  jurisdictions: string[]; ai_act_role: AiActRole | null; high_risk_basis: HighRiskBasis | null;
+  interacts_with_persons: boolean | null; generates_content: boolean | null; autonomy: Autonomy | null;
+  placed_on_market_at: string | null; status: 'active' | 'retired';
+}
+export interface AiSystem extends AiSystemPassport {
+  id: string; passport_version: number; created_at: string; updated_at: string;
+  agents_total: number; agents_active: number; risk_level: RiskLevel | null; requires_oversight: boolean;
+  coverage: Coverage; effective_jurisdictions: string[]; tenant_jurisdictions: string[];
+}
+export interface AiSystemComponent {
+  id: string; name: string; status: AgentStatus; risk_level: RiskLevel; requires_oversight: boolean;
+  model_id: string; pii_mode: string | null; has_pii_profile: boolean; monthly_budget_eur: number;
+}
+export interface AiSystemVersion {
+  version: number; changed_fields: string[]; changed_by: string | null; changed_by_name: string | null;
+  note: string | null; created_at: string; snapshot: Record<string, unknown>;
+}
+export interface AiSystemDetail extends AiSystem { agents: AiSystemComponent[]; versions: AiSystemVersion[] }
+
 export interface UsageRow {
   key: string; label: string; cost_eur: number; calls: number;
   tokens_in: number; tokens_out: number; blocked: number;
@@ -386,6 +413,15 @@ export interface BudgetAlert {
 }
 
 export const api = {
+  aiSystems: {
+    list: (params: Record<string, string> = {}) =>
+      get<AiSystem[]>(`/ai-systems${Object.keys(params).length ? `?${new URLSearchParams(params)}` : ''}`),
+    get: (id: string) => get<AiSystemDetail>(`/ai-systems/${id}`),
+    create: (body: Partial<AiSystemPassport> & { name: string }) => post<AiSystemDetail>('/ai-systems', body),
+    update: (id: string, body: Partial<AiSystemPassport>) => patch<AiSystemDetail>(`/ai-systems/${id}`, body),
+    moveAgent: (id: string, agentId: string) => post<AiSystemDetail>(`/ai-systems/${id}/agents`, { agent_id: agentId }),
+    delete: (id: string) => del(`/ai-systems/${id}`),
+  },
   usage: {
     report: (params: Record<string, string>) =>
       get<UsageReport>(`/usage?${new URLSearchParams(params).toString()}`),

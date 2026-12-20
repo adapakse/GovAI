@@ -1,0 +1,108 @@
+{
+  "autonomy": {
+    "act": "Deluje samostojno",
+    "assist": "Pomaga (odloča človek)",
+    "recommend": "Priporoča",
+    "unknown": "ni določena"
+  },
+  "basis": {
+    "annex_i": "Priloga I (varnostna komponenta izdelka)",
+    "annex_iii": "Priloga III (področja visokega tveganja)",
+    "none": "Ni relevantno",
+    "unknown": "ni določena"
+  },
+  "columns": {
+    "components": "Komponente",
+    "coverage": "Pokritost",
+    "jurisdictions": "Jurisdikcije",
+    "name": "Sistem",
+    "owner": "Lastnik",
+    "risk": "Tveganje",
+    "version": "Različica"
+  },
+  "components": "{active}/{total} aktivnih",
+  "count": "{count} sistemov",
+  "coverage": {
+    "all": "Vse ravni pokritosti",
+    "controlled": "Kontroliran",
+    "known": "Znan",
+    "monitored": "Nadzorovan",
+    "unmanaged": "Neupravljan"
+  },
+  "coverageHelp": {
+    "controlled": "aktivni agent z zaščito osebnih podatkov",
+    "known": "agenti obstajajo, noben ni aktiven",
+    "monitored": "aktivni agent gre skozi prehod",
+    "unmanaged": "ni agenta — prehod ne vidi prometa"
+  },
+  "create": {
+    "cancel": "Prekliči",
+    "description": "Opis",
+    "hint": "Za sistem UI zunaj prehoda (npr. storitev, kupljena kot izdelek). Agent, registriran v registru, samodejno dobi sistem.",
+    "name": "Ime sistema",
+    "submit": "Ustvari",
+    "title": "Nov sistem UI"
+  },
+  "detail": {
+    "back": "← Inventar sistemov UI",
+    "byUnknown": "sistem",
+    "cancel": "Prekliči",
+    "changed": "Spremenjena polja: {fields}",
+    "components": "Komponente (agenti prehoda)",
+    "created": "ustvarjen",
+    "delete": "Izbriši prazen sistem",
+    "deleteConfirm": "Izbrišem sistem »{name}«? Nima komponent; zgodovina različic bo odstranjena.",
+    "edit": "Uredi potni list",
+    "material": "bistvena sprememba",
+    "move": "Premakni",
+    "moveSelect": "— izberite agenta iz drugega sistema —",
+    "moveTitle": "Premakni agenta v ta sistem",
+    "noAgents": "Ta sistem nima agenta v prehodu — pokritost: neupravljan.",
+    "passport": "Potni list",
+    "save": "Shrani potni list",
+    "saved": "Potni list shranjen kot različica {version}.",
+    "saving": "Shranjevanje…",
+    "versionLabel": "Različica {version}",
+    "versions": "Zgodovina različic"
+  },
+  "empty": "Ni sistemov.",
+  "fields": {
+    "agents": "Agenti",
+    "ai_act_role": "Vloga po aktu o UI",
+    "autonomy": "Avtonomija",
+    "business_process": "Poslovni proces",
+    "description": "Opis",
+    "generates_content": "Ustvarja vsebine",
+    "high_risk_basis": "Podlaga visokega tveganja",
+    "interacts_with_persons": "Interakcija s fizičnimi osebami",
+    "jurisdictions": "Jurisdikcije",
+    "jurisdictionsHelp": "Kode: EU, PL, DE… Prazno = jurisdikcije organizacije.",
+    "name": "Ime",
+    "owner_email": "E-pošta lastnika",
+    "owner_name": "Poslovni lastnik",
+    "placed_on_market_at": "Datum začetka uporabe",
+    "status": "Stanje"
+  },
+  "inherited": "(od organizacije)",
+  "loading": "Nalaganje…",
+  "newButton": "+ Nov sistem",
+  "noRisk": "—",
+  "role": {
+    "both": "Ponudnik in uvajalec",
+    "deployer": "Uvajalec",
+    "provider": "Ponudnik",
+    "unknown": "ni določena"
+  },
+  "search": "Išči — ime, lastnik, proces…",
+  "status": {
+    "active": "Aktiven",
+    "retired": "Umaknjen"
+  },
+  "subtitle": "Ena uporaba UI v enem poslovnem procesu. Agenti prehoda so komponente sistema; sistem brez agenta je znan, a ni nadzorovan.",
+  "title": "Inventar sistemov UI",
+  "yesNo": {
+    "no": "ne",
+    "unknown": "ni določeno",
+    "yes": "da"
+  }
+}
