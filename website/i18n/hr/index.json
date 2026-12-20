@@ -6,7 +6,7 @@
       "deployer": {
         "art26p2": {
           "article": "Čl. 26. st. 2.",
-          "mechanism": "Red čekanja za nadzor s ulogom „reviewer” — ne izjava; ovdje GovAI to provodi.",
+          "mechanism": "Red čekanja za nadzor s ulogom „reviewer” — ne izjava; ovdje GOVai to provodi.",
           "requirement": "Ljudski nadzor dodijeljen kompetentnoj, ovlaštenoj osobi."
         },
         "art26p5": {
@@ -33,12 +33,12 @@
       },
       "headers": {
         "article": "Članak",
-        "mechanism": "Mehanizam u GovAI",
+        "mechanism": "Mehanizam u GOVai",
         "priority": "Prioritet",
         "requirement": "Zahtjev",
         "verification": "Provjera"
       },
-      "intro": "Ovo nije statičan prodajni popis — većina redaka u nastavku isti je katalog zahtjeva koji mehanizam za procjenu usklađenosti GovAI uspoređuje s registrom svakog agenta, redak po redak. Stupac „Provjera” pokazuje potječe li status iz objektivne činjenice sustava (<span class=\"mono\">auto</span>) ili iz izričite samoprocjene (<span class=\"mono\">izjava</span>) — bez izjave zahtjev se računa kao nedostatak, a ne kao zadana „zelena kvačica”. Odvojili smo obveze dobavljača UI sustava (čl. 9.–17.) od obveza subjekta koji uvodi sustav (čl. 26.–27.) — većina organizacija koje koriste GovAI uvodi agente izgrađene na vanjskim modelima, pa je pravno bliža ulozi subjekta koji uvodi sustav nego ulozi dobavljača. Koji status pojedina organizacija doista ima, ovisi o konkretnom slučaju.",
+      "intro": "Ovo nije statičan prodajni popis — većina redaka u nastavku isti je katalog zahtjeva koji mehanizam za procjenu usklađenosti GOVai uspoređuje s registrom svakog agenta, redak po redak. Stupac „Provjera” pokazuje potječe li status iz objektivne činjenice sustava (<span class=\"mono\">auto</span>) ili iz izričite samoprocjene (<span class=\"mono\">izjava</span>) — bez izjave zahtjev se računa kao nedostatak, a ne kao zadana „zelena kvačica”. Odvojili smo obveze dobavljača UI sustava (čl. 9.–17.) od obveza subjekta koji uvodi sustav (čl. 26.–27.) — većina organizacija koje koriste GOVai uvodi agente izgrađene na vanjskim modelima, pa je pravno bliža ulozi subjekta koji uvodi sustav nego ulozi dobavljača. Koji status pojedina organizacija doista ima, ovisi o konkretnom slučaju.",
       "limited": {
         "art50p1": {
           "article": "Čl. 50. st. 1.",
@@ -52,7 +52,7 @@
         "title": "Ograničeni rizik"
       },
       "mechanismSelfDeclaration": "Samoprocjena u registru agenta.",
-      "note": "<strong>Katalog se može uređivati, nije trajno ugrađen u kôd.</strong> Savjetnik za usklađenost može dodati novi zahtjev, promijeniti rok ili prioritet izravno na upravljačkoj ploči — kada se promijeni tumačenje propisa ili se pojave smjernice Komisije, katalog se ažurira bez promjene kôda. Čl. 26. st. 2. i st. 6. provjeravaju se automatski iz registra, ostalo je samoprocjena. Danas svjesno izostavljamo: čl. 12. (vođenje evidencije događaja — funkcionalno pokriveno revizijskim dnevnikom, ali bez zasebnog retka u katalogu nedostataka), čl. 16. (opća obveza usklađenosti dobavljača), čl. 4. (pismenost u području UI-ja — ublažena Digital Omnibusom s „osiguravanja” na „podupiranje”), čl. 53. (obveze za GPAI — odnose se na dobavljače modela, a ne na korisnike GovAI) i čl. 72. (praćenje nakon stavljanja na tržište — obveza dobavljača modela/sustava, a ne operatera agenta).",
+      "note": "<strong>Katalog se može uređivati, nije trajno ugrađen u kôd.</strong> Savjetnik za usklađenost može dodati novi zahtjev, promijeniti rok ili prioritet izravno na upravljačkoj ploči — kada se promijeni tumačenje propisa ili se pojave smjernice Komisije, katalog se ažurira bez promjene kôda. Čl. 26. st. 2. i st. 6. provjeravaju se automatski iz registra, ostalo je samoprocjena. Danas svjesno izostavljamo: čl. 12. (vođenje evidencije događaja — funkcionalno pokriveno revizijskim dnevnikom, ali bez zasebnog retka u katalogu nedostataka), čl. 16. (opća obveza usklađenosti dobavljača), čl. 4. (pismenost u području UI-ja — ublažena Digital Omnibusom s „osiguravanja” na „podupiranje”), čl. 53. (obveze za GPAI — odnose se na dobavljače modela, a ne na korisnike GOVai) i čl. 72. (praćenje nakon stavljanja na tržište — obveza dobavljača modela/sustava, a ne operatera agenta).",
       "priority": {
         "critical": "Kritično",
         "critical30": "Kritično · 30 dana",
@@ -78,7 +78,7 @@
           "requirement": "Operativna transparentnost prema korisnicima sustava."
         },
         "art14": {
-          "mechanism": "Red čekanja za nadzor na putanji poziva — ne samo izjava; ovdje GovAI to sam provodi.",
+          "mechanism": "Red čekanja za nadzor na putanji poziva — ne samo izjava; ovdje GOVai to sam provodi.",
           "requirement": "Ljudski nadzor — mogućnost zaustavljanja ili poništavanja odluke."
         },
         "art15": {
@@ -108,7 +108,7 @@
         "declared": "izjava u registru",
         "partial": "djelomično — za proširenje"
       },
-      "title": "Karta obveza: koji članak, koji mehanizam u GovAI i kako se zna da je ispunjen.",
+      "title": "Karta obveza: koji članak, koji mehanizam u GOVai i kako se zna da je ispunjen.",
       "unacceptable": {
         "art5": {
           "mechanism": "Klasifikator rizika označuje „unacceptable” pri registraciji agenta, prije uvođenja.",
@@ -174,7 +174,7 @@
     "close": "Zatvori",
     "cta": "Pišite nam",
     "status": "Obično odgovara u roku od nekoliko sati",
-    "team": "Tim GovAI",
+    "team": "Tim GOVai",
     "text": "Imate pitanje o usklađenosti s AI Actom, uvođenju ili cijenama? Pišite nam — odgovaramo u roku od jednog radnog dana.",
     "toggle": "Imate pitanje?"
   },
@@ -205,7 +205,7 @@
       "label": "Izolacija podataka",
       "manual": "Ono što već imate"
     },
-    "lead": "Većina alata za AI Act završava na izradi papirologije. GovAI stoji na putanji zahtjeva.",
+    "lead": "Većina alata za AI Act završava na izradi papirologije. GOVai stoji na putanji zahtjeva.",
     "no": "Ne",
     "oversight": {
       "docs": "Prati se kao zadatak",
@@ -247,8 +247,8 @@
   },
   "faq": {
     "checklist": {
-      "a": "Ne. Alati tipa kontrolnog popisa i dokumentacije govore što ste trebali učiniti. GovAI provodi politiku na stvarnom API pozivu, prije nego što ga pružatelj modela vidi — revizijski dnevnik nusproizvod je, a ne glavni proizvod.",
-      "q": "Je li GovAI još jedan alat za usklađenost tipa kontrolnog popisa?"
+      "a": "Ne. Alati tipa kontrolnog popisa i dokumentacije govore što ste trebali učiniti. GOVai provodi politiku na stvarnom API pozivu, prije nego što ga pružatelj modela vidi — revizijski dnevnik nusproizvod je, a ne glavni proizvod.",
+      "q": "Je li GOVai još jedan alat za usklađenost tipa kontrolnog popisa?"
     },
     "deadlines": {
       "a": "Zabrana neprihvatljivih praksi iz čl. 5. primjenjuje se od veljače 2025., obveze za GPAI od kolovoza 2025., transparentnost iz čl. 50. od kolovoza 2026. — ti su rokovi danas aktualni. Pune obveze za visokorizične sustave iz Priloga III. Digital Omnibus (Uredba 2026/1744) pomaknuo je s kolovoza 2026. na prosinac 2027. — to i dalje dolazi, ali više nije „sada”.",
@@ -256,24 +256,24 @@
     },
     "gatewayOnly": {
       "a": "Ne — to su dva sloja istog sustava. Najprije agent ulazi u registar i dobiva klasifikaciju rizika te procjenu nedostataka u odnosu na konkretne članke AI Acta (kao u alatima za dokumentaciju). Tek se ta ista klasifikacija provodi uživo na sigurnosnom pristupniku — pa status „zahtijeva nadzor” nije samo crvena točka na upravljačkoj ploči, nego stvarno zadržava odgovor agenta.",
-      "q": "Je li GovAI samo sigurnosni pristupnik koji prati promet, bez registra i procjene rizika?"
+      "q": "Je li GOVai samo sigurnosni pristupnik koji prati promet, bez registra i procjene rizika?"
     },
     "onPrem": {
-      "a": "Da. GovAI se jednako uvodi na Vašoj infrastrukturi ili na namjenskoj instanci koju hostiramo za Vas — model usklađenosti se ne mijenja.",
-      "q": "Možemo li pokrenuti GovAI na vlastitoj infrastrukturi?"
+      "a": "Da. GOVai se jednako uvodi na Vašoj infrastrukturi ili na namjenskoj instanci koju hostiramo za Vas — model usklađenosti se ne mijenja.",
+      "q": "Možemo li pokrenuti GOVai na vlastitoj infrastrukturi?"
     },
     "providers": {
       "a": "Anthropic i DeepSeek odmah nakon instalacije, plus mogućnost self-hosted modela (Bielik) za podatke koji ne bi smjeli napustiti Vašu infrastrukturu. Usmjeravanje je automatsko, na temelju osjetljivosti podataka.",
-      "q": "Koje pružatelje modela GovAI podržava?"
+      "q": "Koje pružatelje modela GOVai podržava?"
     },
     "sharedInfra": {
       "a": "To ovisi o odabranom modelu — Vi odlučujete. Za tvrtke s većim volumenom ili strožim zahtjevima nudimo namjensku instancu: vlastitu bazu podataka, vlastiti revizijski dnevnik, ništa zajedničko. Za manje timove kojima je važan niži ulazni trošak dostupna je opcija multi-tenant s logičkom izolacijom po organizaciji. Oba modela koriste isti mehanizam za procjenu usklađenosti i provedbu politika.",
-      "q": "Dijelimo li infrastrukturu s drugim klijentima GovAI?"
+      "q": "Dijelimo li infrastrukturu s drugim klijentima GOVai?"
     },
     "title": "Pitanja koja službenici za usklađenost doista postavljaju.",
     "trial": {
       "a": "Dogovorite demo i uživo ćemo Vam pokazati klasifikaciju jednog od Vaših stvarnih agenata. Uvjete pilot-projekta (trajanje, opseg, eventualni referentni popust) dogovaramo pojedinačno u toj fazi.",
-      "q": "Možemo li isprobati GovAI prije plaćanja?"
+      "q": "Možemo li isprobati GOVai prije plaćanja?"
     }
   },
   "features": {
@@ -287,7 +287,7 @@
     "days60": "60 dana",
     "deployment": {
       "example": "Mali tim počinje s modelom multi-tenant za djelić troška namjenske instance; kada porastu volumen ili regulatorni zahtjevi, prelazi na namjenski VM bez promjene integracije na strani agenta.",
-      "how": "GovAI nudi dva modela uvođenja: namjensku instancu (vlastiti VM, vlastita baza, vlastiti revizijski dnevnik — potpuna fizička izolacija) za tvrtke s većim volumenom ili strogim zahtjevima te jeftiniju instancu multi-tenant s logičkom izolacijom po organizaciji za manje timove. Vi birate kompromis između troška i izolacije, a ne mi umjesto Vas.",
+      "how": "GOVai nudi dva modela uvođenja: namjensku instancu (vlastiti VM, vlastita baza, vlastiti revizijski dnevnik — potpuna fizička izolacija) za tvrtke s većim volumenom ili strogim zahtjevima te jeftiniju instancu multi-tenant s logičkom izolacijom po organizaciji za manje timove. Vi birate kompromis između troška i izolacije, a ne mi umjesto Vas.",
       "mock": {
         "auditIsolated": "Audit log — izolacija po zakupcu",
         "dedicated": "Namjenska · vlastiti VM",
@@ -330,9 +330,9 @@
     },
     "gateway": {
       "example": "agent=hiring-copilot → POST /v1/chat/completions → skeniranje → klasifikacija → usmjeravanje — prije nego što Anthropic uopće vidi sadržaj upita.",
-      "how": "GovAI ulazi u putanju zahtjeva kao krajnja točka kompatibilna s OpenAI Chat Completions — promjena jednog base URL-a i svaki se poziv provjerava prije nego što stigne do pružatelja modela.",
+      "how": "GOVai ulazi u putanju zahtjeva kao krajnja točka kompatibilna s OpenAI Chat Completions — promjena jednog base URL-a i svaki se poziv provjerava prije nego što stigne do pružatelja modela.",
       "mock": {
-        "intercepted": "↓ presreo GovAI ↓",
+        "intercepted": "↓ presreo GOVai ↓",
         "piiScan": "Skeniranje osobnih podataka",
         "policyEngine": "Mehanizam politika",
         "source": "UI agent → POST /v1/chat/completions",
@@ -346,7 +346,7 @@
       "how": "Na koji način",
       "problem": "Koji problem rješava"
     },
-    "lead": "GovAI nije samo sigurnosni pristupnik koji prati promet. Najprije je to registar i procjena usklađenosti — a tek se ta ista klasifikacija provodi uživo pri svakom pozivu.",
+    "lead": "GOVai nije samo sigurnosni pristupnik koji prati promet. Najprije je to registar i procjena usklađenosti — a tek se ta ista klasifikacija provodi uživo pri svakom pozivu.",
     "oversight": {
       "example": "agent=support-bot pii=email → policy=oversight_required — odgovor čeka odobrenje recenzenta.",
       "how": "Pozivi označeni s <span class=\"mono\">oversight_required</span> čekaju u redu na recenzenta s ulogom „reviewer” prije nego što agent dobije odgovor.",
@@ -413,7 +413,7 @@
     },
     "routing": {
       "example": "pii=email → usmjeravanje na self-hosted model; poziv bez osobnih podataka → Anthropic. Kôd agenta se ne mijenja.",
-      "how": "O usmjeravanju odlučuje osjetljivost podataka, a ne navika razvojnog programera — GovAI za svaki poziv bira Anthropic, DeepSeek ili self-hosted instancu (Bielik).",
+      "how": "O usmjeravanju odlučuje osjetljivost podataka, a ne navika razvojnog programera — GOVai za svaki poziv bira Anthropic, DeepSeek ili self-hosted instancu (Bielik).",
       "mock": {
         "lowSensitivity": "niska osjetljivost",
         "noPii": "bez osobnih podataka",
@@ -449,14 +449,14 @@
       "policy": "03 Mehanizam politika",
       "routing": "04 Usmjeravanje"
     },
-    "subhead": "GovAI je registar UI agenata s automatskom klasifikacijom rizika i procjenom nedostataka u odnosu na svaki zahtjev AI Acta — te sigurnosni pristupnik koji tu istu klasifikaciju provodi uživo: skenira osobne podatke, provjerava ih u odnosu na politiku, usmjerava odgovarajućem pružatelju modela i bilježi svaki poziv prije nego što se odgovor vrati agentu.",
-    "title": "Usklađenost s AI Actom uz platformu GovAI."
+    "subhead": "GOVai je registar UI agenata s automatskom klasifikacijom rizika i procjenom nedostataka u odnosu na svaki zahtjev AI Acta — te sigurnosni pristupnik koji tu istu klasifikaciju provodi uživo: skenira osobne podatke, provjerava ih u odnosu na politiku, usmjerava odgovarajućem pružatelju modela i bilježi svaki poziv prije nego što se odgovor vrati agentu.",
+    "title": "Usklađenost s AI Actom uz platformu GOVai."
   },
   "meta": {
-    "description": "GovAI je registar UI agenata s automatskom klasifikacijom rizika i procjenom nedostataka u odnosu na EU AI Act te sigurnosni pristupnik koji tu istu klasifikaciju provodi uživo pri svakom pozivu.",
+    "description": "GOVai je registar UI agenata s automatskom klasifikacijom rizika i procjenom nedostataka u odnosu na EU AI Act te sigurnosni pristupnik koji tu istu klasifikaciju provodi uživo pri svakom pozivu.",
     "ogDescription": "Registar UI agenata, automatska klasifikacija rizika, procjena nedostataka u odnosu na EU AI Act i sigurnosni pristupnik koji provodi politiku uživo.",
-    "ogTitle": "GovAI — provedba EU AI Acta u stvarnom vremenu",
-    "title": "GovAI — provedba EU AI Acta u stvarnom vremenu"
+    "ogTitle": "GOVai — provedba EU AI Acta u stvarnom vremenu",
+    "title": "GOVai — provedba EU AI Acta u stvarnom vremenu"
   },
   "onboarding": {
     "demo": {
@@ -468,11 +468,11 @@
       "step": "uvođenje · korak"
     },
     "eyebrow": "Uvođenje",
-    "lead": "Bez projekta migracije. GovAI govori jezikom API-ja koji Vaši agenti već koriste.",
+    "lead": "Bez projekta migracije. GOVai govori jezikom API-ja koji Vaši agenti već koriste.",
     "steps": {
       "pointAgent": {
-        "text": "Promjena jednog base URL-a. GovAI govori jezikom OpenAI Chat Completions API-ja, pa se ništa drugo ne mijenja.",
-        "title": "Usmjerite agenta na GovAI"
+        "text": "Promjena jednog base URL-a. GOVai govori jezikom OpenAI Chat Completions API-ja, pa se ništa drugo ne mijenja.",
+        "title": "Usmjerite agenta na GOVai"
       },
       "policies": {
         "text": "Odaberite što je dopušteno, što se blokira, a što zahtijeva čovjeka — po agentu, po vrsti podataka.",
@@ -483,7 +483,7 @@
         "title": "Krenite u produkciju s dokazom"
       },
       "register": {
-        "text": "Dodajte agenta u registar; GovAI predlaže razinu rizika prema AI Actu na temelju načina upotrebe.",
+        "text": "Dodajte agenta u registar; GOVai predlaže razinu rizika prema AI Actu na temelju načina upotrebe.",
         "title": "Registrirajte i klasificirajte"
       }
     },

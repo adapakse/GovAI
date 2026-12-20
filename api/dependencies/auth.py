@@ -30,6 +30,7 @@ from i18n import match_locale, set_locale, t
 from repositories import platform_repository as platform_repo
 from services import settings_service
 from services.auth_service import decode_access_token, get_identity
+from services.permissions import load_user_permissions
 from services.tenant_host import request_host, slug_from_host
 
 _bearer = HTTPBearer(auto_error=False)
@@ -69,9 +70,15 @@ class CurrentUser:
     must_change_password: bool = False
     # Organizacja macierzysta konta (różna od tenant_id tylko przy acting_as)
     home_tenant_id: str = ""
+    # Suma uprawnień aktywnych ról użytkownika (migracja 031; kody w services.permissions)
+    permissions: frozenset = frozenset()
 
     def has_role(self, *roles: str) -> bool:
         return self.role in roles
+
+    def has_permission(self, *codes: str) -> bool:
+        """Czy użytkownik ma którekolwiek z podanych uprawnień."""
+        return any(c in self.permissions for c in codes)
 
     def has_min_level(self, min_role: str) -> bool:
         return ROLE_HIERARCHY.get(self.role, 0) >= ROLE_HIERARCHY.get(min_role, 0)
@@ -101,6 +108,7 @@ async def authenticate_token(token: str, host: Optional[str] = None) -> CurrentU
     async with platform_db():
         user = await get_identity(payload.get("sub", ""))
         target = await platform_repo.tenant_by_id(act_tenant_id) if (act_tenant_id and user) else None
+        permissions = await load_user_permissions(str(user["id"])) if user else frozenset()
 
     if not user:
         raise _unauthorized(t("auth.errors.user_does_not_exist"))
@@ -124,6 +132,7 @@ async def authenticate_token(token: str, host: Optional[str] = None) -> CurrentU
         is_super_admin=bool(user["is_super_admin"]),
         must_change_password=bool(user.get("must_change_password")),
         home_tenant_id=str(user["tenant_id"]),
+        permissions=permissions,
     )
 
     if act_tenant_id:
@@ -193,6 +202,23 @@ def require_role(*roles: str) -> Callable:
             raise HTTPException(
                 status_code=status.HTTP_403_FORBIDDEN,
                 detail=t("auth.errors.role_forbidden", role=user.role, required=", ".join(roles)),
+            )
+        return user
+    return _check
+
+
+def require_permission(*codes: str) -> Callable:
+    """
+    Dependency factory sprawdzające uprawnienie (którekolwiek z podanych) — model z migracji 031.
+    Zastępuje require_role w routerach: role są konfigurowalne per organizacja, kontrola zostaje stała.
+
+    Przykład: Depends(require_permission(permissions.USERS_MANAGE))
+    """
+    async def _check(user: CurrentUser = Depends(get_current_user, scope="function")) -> CurrentUser:
+        if not user.has_permission(*codes):
+            raise HTTPException(
+                status_code=status.HTTP_403_FORBIDDEN,
+                detail=t("auth.errors.permission_forbidden", required=", ".join(codes)),
             )
         return user
     return _check

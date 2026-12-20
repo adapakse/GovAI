@@ -4,9 +4,9 @@
     "blocked": "🚫 Bloqueado: {reason}",
     "clear": "Limpar",
     "connectionError": "Erro de ligação: {error}",
-    "defaultBlockReason": "Política de segurança GovAI",
-    "emptyHint": "Escreva uma mensagem abaixo — será processada pelo GovAI Gateway (PII scan → políticas → {model})",
-    "pipeline": "Chat livre · GovAI Gateway → PII scan → políticas → {model}",
+    "defaultBlockReason": "Política de segurança GOVai",
+    "emptyHint": "Escreva uma mensagem abaixo — será processada pelo GOVai Gateway (PII scan → políticas → {model})",
+    "pipeline": "Chat livre · GOVai Gateway → PII scan → políticas → {model}",
     "placeholder": "Escreva uma mensagem ao agente...",
     "sectionTitle": "Chat livre — chamada direta através do Gateway",
     "send": "Enviar ▶"
@@ -68,8 +68,8 @@
         "title": "Fila de supervisão (art. 14.º)"
       },
       "7": {
-        "desc": "Selecione o agente DeepSeek e escreva qualquer mensagem. O GovAI interceta o tráfego, procura PII e verifica as políticas — exatamente como para o Claude.",
-        "title": "Testar o DeepSeek através do GovAI"
+        "desc": "Selecione o agente DeepSeek e escreva qualquer mensagem. O GOVai interceta o tráfego, procura PII e verifica as políticas — exatamente como para o Claude.",
+        "title": "Testar o DeepSeek através do GOVai"
       }
     },
     "title": "📋 Guia da demonstração — 7 passos"
@@ -99,6 +99,6 @@
     "statusSeeded": "● Gerado",
     "title": "Dados de demonstração (30 dias de histórico)"
   },
-  "subtitle": "Cada chamada passa pelo GovAI Gateway → PII scan → Policy engine → modelo de IA. Os resultados são visíveis no Registo de auditoria e na fila de Supervisão.",
+  "subtitle": "Cada chamada passa pelo GOVai Gateway → PII scan → Policy engine → modelo de IA. Os resultados são visíveis no Registo de auditoria e na fila de Supervisão.",
   "title": "Simulador de Agentes de IA"
 }

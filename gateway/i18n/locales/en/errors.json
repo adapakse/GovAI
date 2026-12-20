@@ -1,6 +1,6 @@
 {
   "agentInactive": "Agent '{agent}' has status '{status}' and cannot make calls.",
-  "agentNotRegistered": "Agent '{agent_id}' is not registered in GovAI. Register the agent before using the gateway.",
+  "agentNotRegistered": "Agent '{agent_id}' is not registered in GOVai. Register the agent before using the gateway.",
   "apiKeyAgentMismatch": "This API key is not assigned to agent '{agent_id}'.",
   "auth": {
     "actingNotAllowed": "Acting in the context of another organisation requires super-administrator rights.",
@@ -8,13 +8,13 @@
     "invalidToken": "Token invalid or expired",
     "missing": "Not authorised",
     "missingDetail": "Header Authorization: Bearer <gai_… key or token> or X-API-Key: <key> required",
-    "passwordChangeRequired": "Password change required — set a new password in the GovAI panel before using the gateway.",
+    "passwordChangeRequired": "Password change required — set a new password in the GOVai panel before using the gateway.",
     "tenantInactive": "The organisation is suspended or deleted — access blocked.",
     "userInactive": "The user account is blocked or does not exist."
   },
-  "budgetExceeded": "Agent '{agent}' has exceeded its monthly budget ({budget} EUR). Calls are suspended until the end of the month or until the budget is increased in GovAI.",
+  "budgetExceeded": "Agent '{agent}' has exceeded its monthly budget ({budget} EUR). Calls are suspended until the end of the month or until the budget is increased in GOVai.",
   "configUnavailable": "Gateway configuration is unavailable (no configuration bundle or bundle expired) — try again later.",
-  "internal": "Internal GovAI gateway error.",
+  "internal": "Internal GOVai gateway error.",
   "invalidJson": "The request body must be a JSON object.",
   "invalidParam": "Invalid value of parameter '{param}'.",
   "llmError": "Language model error: {error}",
@@ -22,9 +22,9 @@
   "missingAgentId": "Missing X-Agent-ID header",
   "missingMessages": "No messages in the request",
   "modelNotAllowed": "Model '{model}' is not allowed for agent '{agent}'. Allowed models: {allowed}.",
-  "oversightUnavailable": "Human oversight is temporarily unavailable — the gateway cannot reach the GovAI platform, so nobody could review the case. Try again later.",
+  "oversightUnavailable": "Human oversight is temporarily unavailable — the gateway cannot reach the GOVai platform, so nobody could review the case. Try again later.",
   "piiBlocked": "The request contains personal data ({categories}) — the agent’s PII mode is “block”, call rejected.",
   "policiesUnavailable": "The organisation's policies are temporarily unavailable — please try again later.",
-  "streamNotSupported": "Streaming (stream=true) is not supported by the GovAI gateway — send the request without stream.",
-  "unsupportedN": "The GovAI gateway supports only n=1."
+  "streamNotSupported": "Streaming (stream=true) is not supported by the GOVai gateway — send the request without stream.",
+  "unsupportedN": "The GOVai gateway supports only n=1."
 }

@@ -360,9 +360,9 @@
     "errors": {
       "sessionExpired": "Sesiunea a expirat"
     },
-    "footer": "Raport generat de GovAI v0.2.0 · EU AI Act (Regulamentul (UE) 2024/1689) · Documentul are caracter informativ. Nu constituie consultanță juridică.",
+    "footer": "Raport generat de GOVai v0.2.0 · EU AI Act (Regulamentul (UE) 2024/1689) · Documentul are caracter informativ. Nu constituie consultanță juridică.",
     "generatingPdf": "Se generează PDF-ul...",
-    "header": "GovAI · Raport de conformitate EU AI Act · Regulamentul (UE) 2024/1689",
+    "header": "GOVai · Raport de conformitate EU AI Act · Regulamentul (UE) 2024/1689",
     "immediately": "IMEDIAT",
     "loading": "Se generează raportul de conformitate cu AI Act...",
     "meta": {

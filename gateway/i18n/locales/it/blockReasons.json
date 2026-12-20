@@ -7,5 +7,5 @@
   "pii_blocked": "Dati personali nella richiesta ({categories}) — modalità PII dell’agente: block",
   "policy_custom": "{reason}",
   "policy_default": "Bloccato dalla policy di sicurezza",
-  "unknown_agent": "agent_id sconosciuto: {agent_id} — non presente nel registro GovAI"
+  "unknown_agent": "agent_id sconosciuto: {agent_id} — non presente nel registro GOVai"
 }

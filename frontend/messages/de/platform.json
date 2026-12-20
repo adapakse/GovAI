@@ -90,7 +90,7 @@
       "deleted": "Gelöscht",
       "suspended": "Gesperrt"
     },
-    "subtitle": "Organisationen (Kunden) der GovAI-Plattform — Anlegen, Sperren und Wechsel in den Kontext einer Organisation.",
+    "subtitle": "Organisationen (Kunden) der GOVai-Plattform — Anlegen, Sperren und Wechsel in den Kontext einer Organisation.",
     "suspendConfirm": {
       "confirm": "Sperren",
       "message": "Die Organisation {name} sperren? Ihre Benutzer können sich nicht anmelden, und das Gateway lehnt Aufrufe ihrer Agenten bis zur erneuten Aktivierung ab.",

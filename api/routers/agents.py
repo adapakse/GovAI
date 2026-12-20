@@ -8,7 +8,8 @@ from uuid import uuid4
 from fastapi import APIRouter, Depends, HTTPException, Query
 from pydantic import BaseModel, Field, field_validator
 
-from dependencies.auth import CurrentUser, get_current_user, require_role
+from dependencies.auth import CurrentUser, get_current_user, require_permission
+from services import permissions
 from i18n import t
 from repositories import agents_repository as agents_repo
 from repositories import compliance_repository as compliance_repo
@@ -26,7 +27,6 @@ router = APIRouter(prefix="/agents", tags=["agents"])
 PII_MODES = ("mask", "audit", "block")
 # Ustawienia bramki (tryb PII, dozwolone modele) zmieniają poziom ochrony danych —
 # tylko role administracyjne.
-_GATEWAY_SETTINGS_ROLES = {"partner", "it_admin"}
 _MAX_ALLOWED_MODELS = 50
 
 
@@ -55,7 +55,7 @@ def _normalize_models(v: Optional[list[str]]) -> Optional[list[str]]:
 
 
 def _require_gateway_settings_role(user: CurrentUser) -> None:
-    if user.role not in _GATEWAY_SETTINGS_ROLES:
+    if not user.has_permission(permissions.AGENTS_GATEWAY_SETTINGS):
         raise HTTPException(403, t("agents.errors.gateway_settings_forbidden"))
 
 
@@ -256,7 +256,7 @@ async def list_agents(
 @router.post("", status_code=201)
 async def register_agent(
     data: AgentCreate,
-    user: CurrentUser = Depends(require_role("partner", "it_admin", "associate")),
+    user: CurrentUser = Depends(require_permission(permissions.AGENTS_REGISTER)),
 ):
     """
     Rejestracja nowego agenta z automatyczną klasyfikacją AI Act.
@@ -312,7 +312,7 @@ async def get_agent(agent_id: str, user: CurrentUser = Depends(get_current_user,
 async def update_status(
     agent_id: str,
     body: AgentStatusUpdate,
-    user: CurrentUser = Depends(require_role("partner", "it_admin")),
+    user: CurrentUser = Depends(require_permission(permissions.AGENTS_STATUS)),
 ):
     """
     Zmiana statusu agenta (active / suspended / quarantined / retired).
@@ -345,7 +345,7 @@ class AgentTransfer(BaseModel):
 async def transfer_bindings(
     agent_id: str,
     body: AgentTransfer,
-    user: CurrentUser = Depends(require_role("partner", "it_admin")),
+    user: CurrentUser = Depends(require_permission(permissions.AGENTS_TRANSFER)),
 ):
     """
     Przenosi powiązania agenta na innego agenta tej samej organizacji: aktywne klucze API, odwołania
@@ -372,7 +372,7 @@ async def transfer_bindings(
 @router.delete("/{agent_id}")
 async def delete_agent(
     agent_id: str,
-    user: CurrentUser = Depends(require_role("partner", "it_admin")),
+    user: CurrentUser = Depends(require_permission(permissions.AGENTS_DELETE)),
 ):
     """
     Usunięcie agenta z rejestru — tylko wycofanego (retired) i bez historii (wywołania w dzienniku
@@ -398,7 +398,7 @@ async def delete_agent(
 async def update_registry(
     agent_id: str,
     data: AgentRegistryUpdate,
-    user: CurrentUser = Depends(require_role("partner", "it_admin", "associate")),
+    user: CurrentUser = Depends(require_permission(permissions.AGENTS_REGISTRY_EDIT)),
 ):
     """
     Aktualizacja danych rejestru agenta — deklaracje compliance, wersja,

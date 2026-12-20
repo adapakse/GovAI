@@ -90,7 +90,7 @@
       "deleted": "Eliminada",
       "suspended": "Suspendida"
     },
-    "subtitle": "Organizaciones (clientes) de la plataforma GovAI: alta, suspensión y acceso al contexto de una organización.",
+    "subtitle": "Organizaciones (clientes) de la plataforma GOVai: alta, suspensión y acceso al contexto de una organización.",
     "suspendConfirm": {
       "confirm": "Suspender",
       "message": "¿Suspender la organización {name}? Sus usuarios no podrán iniciar sesión y la pasarela rechazará las llamadas de sus agentes hasta que se reactive.",

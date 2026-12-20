@@ -7,5 +7,5 @@
   "pii_blocked": "Dane osobowe w żądaniu ({categories}) — tryb PII agenta: block",
   "policy_custom": "{reason}",
   "policy_default": "Zablokowane przez politykę bezpieczeństwa",
-  "unknown_agent": "Nieznany agent_id: {agent_id} — brak w rejestrze GovAI"
+  "unknown_agent": "Nieznany agent_id: {agent_id} — brak w rejestrze GOVai"
 }

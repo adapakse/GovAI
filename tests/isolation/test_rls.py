@@ -111,6 +111,9 @@ INSERT_FOREIGN = {
                   "VALUES ($1, gen_random_uuid(), 'x', 'allowed')", ()),
     "app_settings_values": ("INSERT INTO app_settings_values (tenant_id, key, value) "
                             "VALUES ($1, 'pagination.audit_default_limit', '5')", ()),
+    # model uprawnień (031)
+    "roles": ("INSERT INTO roles (tenant_id, code, name) VALUES ($1, 'rls-x', 'x')", ()),
+    "org_units": ("INSERT INTO org_units (tenant_id, code, name) VALUES ($1, 'rls-x', 'x')", ()),
 }
 
 

@@ -59,7 +59,7 @@
     "locked": "zablokowane",
     "overriddenHint": "Twoja organizacja nadpisała wartość domyślną platformy.",
     "platformParam": "Parametr platformy",
-    "platformParamHint": "Parametr techniczny wspólny dla wszystkich organizacji — zmienia go tylko administrator platformy GovAI.",
+    "platformParamHint": "Parametr techniczny wspólny dla wszystkich organizacji — zmienia go tylko administrator platformy GOVai.",
     "range": "zakres: {range}",
     "save": "✓ Zapisz",
     "showHistory": "historia",

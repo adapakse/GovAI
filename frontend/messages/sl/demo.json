@@ -4,9 +4,9 @@
     "blocked": "🚫 Blokirano: {reason}",
     "clear": "Počisti",
     "connectionError": "Napaka povezave: {error}",
-    "defaultBlockReason": "Varnostni pravilnik GovAI",
-    "emptyHint": "Spodaj vnesite sporočilo — obdelal ga bo GovAI Gateway (pregled PII → pravilniki → {model})",
-    "pipeline": "Prosti klepet · GovAI Gateway → pregled PII → pravilniki → {model}",
+    "defaultBlockReason": "Varnostni pravilnik GOVai",
+    "emptyHint": "Spodaj vnesite sporočilo — obdelal ga bo GOVai Gateway (pregled PII → pravilniki → {model})",
+    "pipeline": "Prosti klepet · GOVai Gateway → pregled PII → pravilniki → {model}",
     "placeholder": "Napišite sporočilo agentu ...",
     "sectionTitle": "Prosti klepet — neposreden klic prek varnostnega prehoda",
     "send": "Pošlji ▶"
@@ -68,8 +68,8 @@
         "title": "Čakalna vrsta nadzora (člen 14)"
       },
       "7": {
-        "desc": "Izberite agenta DeepSeek in napišite poljubno sporočilo. GovAI prestreže promet, pregleda PII in preveri pravilnike — enako kot pri Claude.",
-        "title": "Preizkusite DeepSeek prek GovAI"
+        "desc": "Izberite agenta DeepSeek in napišite poljubno sporočilo. GOVai prestreže promet, pregleda PII in preveri pravilnike — enako kot pri Claude.",
+        "title": "Preizkusite DeepSeek prek GOVai"
       }
     },
     "title": "📋 Vodnik po predstavitvi — 7 korakov"
@@ -99,6 +99,6 @@
     "statusSeeded": "● Napolnjeno",
     "title": "Predstavitveni podatki (30 dni zgodovine)"
   },
-  "subtitle": "Vsak klic gre skozi GovAI Gateway → pregled PII → mehanizem pravilnikov → model UI. Rezultati so vidni v dnevniku in čakalni vrsti nadzora.",
+  "subtitle": "Vsak klic gre skozi GOVai Gateway → pregled PII → mehanizem pravilnikov → model UI. Rezultati so vidni v dnevniku in čakalni vrsti nadzora.",
   "title": "Simulator agentov UI"
 }

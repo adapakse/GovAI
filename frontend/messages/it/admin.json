@@ -54,7 +54,7 @@
       "expired": "Scaduta",
       "revoked": "Revocata"
     },
-    "subtitle": "Chiavi con cui gli agenti si autenticano sul gateway GovAI (intestazione X-API-Key).",
+    "subtitle": "Chiavi con cui gli agenti si autenticano sul gateway GOVai (intestazione X-API-Key).",
     "title": "Chiavi API"
   },
   "users": {

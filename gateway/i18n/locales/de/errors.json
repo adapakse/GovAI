@@ -1,6 +1,6 @@
 {
   "agentInactive": "KI-Agent '{agent}' hat den Status '{status}' und kann keine Aufrufe ausführen.",
-  "agentNotRegistered": "KI-Agent '{agent_id}' ist in GovAI nicht registriert. Registrieren Sie den KI-Agenten, bevor Sie das Sicherheits-Gateway nutzen.",
+  "agentNotRegistered": "KI-Agent '{agent_id}' ist in GOVai nicht registriert. Registrieren Sie den KI-Agenten, bevor Sie das Sicherheits-Gateway nutzen.",
   "apiKeyAgentMismatch": "Dieser API-Schlüssel ist nicht dem Agenten '{agent_id}' zugeordnet.",
   "auth": {
     "actingNotAllowed": "Das Handeln im Kontext einer anderen Organisation erfordert Super-Administrator-Rechte.",
@@ -8,13 +8,13 @@
     "invalidToken": "Token ungültig oder abgelaufen",
     "missing": "Keine Autorisierung",
     "missingDetail": "Header Authorization: Bearer <gai_…-Schlüssel oder Token> oder X-API-Key: <Schlüssel> erforderlich",
-    "passwordChangeRequired": "Passwortänderung erforderlich — legen Sie im GovAI-Panel ein neues Passwort fest, bevor Sie das Gateway nutzen.",
+    "passwordChangeRequired": "Passwortänderung erforderlich — legen Sie im GOVai-Panel ein neues Passwort fest, bevor Sie das Gateway nutzen.",
     "tenantInactive": "Die Organisation ist gesperrt oder gelöscht — Zugriff blockiert.",
     "userInactive": "Das Benutzerkonto ist gesperrt oder existiert nicht."
   },
-  "budgetExceeded": "Agent '{agent}' hat sein Monatsbudget ({budget} EUR) überschritten. Aufrufe sind bis Monatsende oder bis zur Erhöhung des Budgets in GovAI ausgesetzt.",
+  "budgetExceeded": "Agent '{agent}' hat sein Monatsbudget ({budget} EUR) überschritten. Aufrufe sind bis Monatsende oder bis zur Erhöhung des Budgets in GOVai ausgesetzt.",
   "configUnavailable": "Die Gateway-Konfiguration ist nicht verfügbar (kein Konfigurationspaket oder Paket abgelaufen) — bitte später erneut versuchen.",
-  "internal": "Interner Fehler des GovAI-Gateways.",
+  "internal": "Interner Fehler des GOVai-Gateways.",
   "invalidJson": "Der Anfragetext muss ein JSON-Objekt sein.",
   "invalidParam": "Ungültiger Wert des Parameters '{param}'.",
   "llmError": "Fehler des Sprachmodells: {error}",
@@ -22,9 +22,9 @@
   "missingAgentId": "Header X-Agent-ID fehlt",
   "missingMessages": "Keine Nachrichten in der Anfrage",
   "modelNotAllowed": "Modell '{model}' ist für den Agenten '{agent}' nicht zulässig. Zulässige Modelle: {allowed}.",
-  "oversightUnavailable": "Die menschliche Aufsicht ist vorübergehend nicht verfügbar — das Gateway hat keine Verbindung zur GovAI-Plattform, sodass niemand den Fall prüfen könnte. Bitte später erneut versuchen.",
+  "oversightUnavailable": "Die menschliche Aufsicht ist vorübergehend nicht verfügbar — das Gateway hat keine Verbindung zur GOVai-Plattform, sodass niemand den Fall prüfen könnte. Bitte später erneut versuchen.",
   "piiBlocked": "Die Anfrage enthält personenbezogene Daten ({categories}) — der PII-Modus des Agenten ist „block“, Aufruf abgelehnt.",
   "policiesUnavailable": "Die Richtlinien der Organisation sind vorübergehend nicht verfügbar — bitte später erneut versuchen.",
-  "streamNotSupported": "Streaming (stream=true) wird vom GovAI-Gateway nicht unterstützt — senden Sie die Anfrage ohne stream.",
-  "unsupportedN": "Das GovAI-Gateway unterstützt nur n=1."
+  "streamNotSupported": "Streaming (stream=true) wird vom GOVai-Gateway nicht unterstützt — senden Sie die Anfrage ohne stream.",
+  "unsupportedN": "Das GOVai-Gateway unterstützt nur n=1."
 }

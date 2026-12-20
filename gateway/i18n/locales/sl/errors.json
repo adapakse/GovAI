@@ -1,6 +1,6 @@
 {
   "agentInactive": "Agent '{agent}' ima status '{status}' in ne more izvajati klicev.",
-  "agentNotRegistered": "Agent '{agent_id}' ni registriran v GovAI. Pred uporabo varnostnega prehoda agenta registrirajte.",
+  "agentNotRegistered": "Agent '{agent_id}' ni registriran v GOVai. Pred uporabo varnostnega prehoda agenta registrirajte.",
   "apiKeyAgentMismatch": "Ta ključ API ni dodeljen agentu '{agent_id}'.",
   "auth": {
     "actingNotAllowed": "Delovanje v kontekstu druge organizacije zahteva pravice superskrbnika.",
@@ -8,13 +8,13 @@
     "invalidToken": "Žeton je neveljaven ali je potekel",
     "missing": "Manjka avtorizacija",
     "missingDetail": "Zahtevana je glava Authorization: Bearer <ključ gai_… ali žeton> ali X-API-Key: <ključ>",
-    "passwordChangeRequired": "Potrebna je sprememba gesla — pred uporabo prehoda nastavite novo geslo v plošči GovAI.",
+    "passwordChangeRequired": "Potrebna je sprememba gesla — pred uporabo prehoda nastavite novo geslo v plošči GOVai.",
     "tenantInactive": "Organizacija je začasno onemogočena ali izbrisana — dostop je blokiran.",
     "userInactive": "Uporabniški račun je blokiran ali ne obstaja."
   },
-  "budgetExceeded": "Agent '{agent}' je prekoračil mesečni proračun ({budget} EUR). Klici so ustavljeni do konca meseca ali do povečanja proračuna v GovAI.",
+  "budgetExceeded": "Agent '{agent}' je prekoračil mesečni proračun ({budget} EUR). Klici so ustavljeni do konca meseca ali do povečanja proračuna v GOVai.",
   "configUnavailable": "Konfiguracija prehoda ni na voljo (ni konfiguracijskega paketa ali je paket potekel) — poskusite znova pozneje.",
-  "internal": "Notranja napaka prehoda GovAI.",
+  "internal": "Notranja napaka prehoda GOVai.",
   "invalidJson": "Telo zahteve mora biti objekt JSON.",
   "invalidParam": "Neveljavna vrednost parametra '{param}'.",
   "llmError": "Napaka jezikovnega modela: {error}",
@@ -22,9 +22,9 @@
   "missingAgentId": "Manjka glava X-Agent-ID",
   "missingMessages": "V zahtevi ni sporočil",
   "modelNotAllowed": "Model '{model}' ni dovoljen za agenta '{agent}'. Dovoljeni modeli: {allowed}.",
-  "oversightUnavailable": "Človeški nadzor trenutno ni na voljo — prehod nima povezave s platformo GovAI, zato primera nihče ne bi mogel pregledati. Poskusite znova pozneje.",
+  "oversightUnavailable": "Človeški nadzor trenutno ni na voljo — prehod nima povezave s platformo GOVai, zato primera nihče ne bi mogel pregledati. Poskusite znova pozneje.",
   "piiBlocked": "Zahteva vsebuje osebne podatke ({categories}) — način PII agenta je »block«, klic zavrnjen.",
   "policiesUnavailable": "Pravilniki organizacije so začasno nedosegljivi — poskusite znova pozneje.",
-  "streamNotSupported": "Pretakanje (stream=true) ni podprto v prehodu GovAI — zahtevo pošljite brez stream.",
-  "unsupportedN": "Prehod GovAI podpira samo n=1."
+  "streamNotSupported": "Pretakanje (stream=true) ni podprto v prehodu GOVai — zahtevo pošljite brez stream.",
+  "unsupportedN": "Prehod GOVai podpira samo n=1."
 }

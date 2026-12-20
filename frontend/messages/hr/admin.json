@@ -54,7 +54,7 @@
       "expired": "Istekao",
       "revoked": "Opozvan"
     },
-    "subtitle": "Ključevi kojima se agenti autentificiraju na pristupniku GovAI (zaglavlje X-API-Key).",
+    "subtitle": "Ključevi kojima se agenti autentificiraju na pristupniku GOVai (zaglavlje X-API-Key).",
     "title": "API ključevi"
   },
   "users": {

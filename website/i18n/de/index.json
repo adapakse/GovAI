@@ -6,7 +6,7 @@
       "deployer": {
         "art26p2": {
           "article": "Art. 26 Abs. 2",
-          "mechanism": "Aufsichtswarteschlange mit der Rolle \"reviewer\" — keine bloße Erklärung, hier setzt GovAI es durch.",
+          "mechanism": "Aufsichtswarteschlange mit der Rolle \"reviewer\" — keine bloße Erklärung, hier setzt GOVai es durch.",
           "requirement": "Menschliche Aufsicht durch eine kompetente, befugte Person."
         },
         "art26p5": {
@@ -33,12 +33,12 @@
       },
       "headers": {
         "article": "Artikel",
-        "mechanism": "Mechanismus in GovAI",
+        "mechanism": "Mechanismus in GOVai",
         "priority": "Priorität",
         "requirement": "Anforderung",
         "verification": "Nachweis"
       },
-      "intro": "Dies ist keine statische Verkaufsliste — die meisten Zeilen unten stammen aus demselben Anforderungskatalog, den die Konformitätsbewertungs-Engine von GovAI Zeile für Zeile mit dem Registereintrag jedes Agenten abgleicht. Die Spalte \"Nachweis\" zeigt, ob der Status aus einem objektiven Systemfakt stammt (<span class=\"mono\">auto</span>) oder aus einer ausdrücklichen Selbsterklärung (<span class=\"mono\">Erklärung</span>) — ohne Erklärung zählt eine Anforderung als Lücke, nicht als standardmäßiges \"grünes Häkchen\". Wir haben die Pflichten des Anbieters eines KI-Systems (Art. 9-17) von den Pflichten des Betreibers (Art. 26-27) getrennt — die meisten Organisationen, die GovAI nutzen, setzen Agenten ein, die auf externen Modellen aufbauen, und stehen daher rechtlich der Rolle des Betreibers näher als der des Anbieters. Welche Rolle eine Organisation tatsächlich hat, hängt vom Einzelfall ab.",
+      "intro": "Dies ist keine statische Verkaufsliste — die meisten Zeilen unten stammen aus demselben Anforderungskatalog, den die Konformitätsbewertungs-Engine von GOVai Zeile für Zeile mit dem Registereintrag jedes Agenten abgleicht. Die Spalte \"Nachweis\" zeigt, ob der Status aus einem objektiven Systemfakt stammt (<span class=\"mono\">auto</span>) oder aus einer ausdrücklichen Selbsterklärung (<span class=\"mono\">Erklärung</span>) — ohne Erklärung zählt eine Anforderung als Lücke, nicht als standardmäßiges \"grünes Häkchen\". Wir haben die Pflichten des Anbieters eines KI-Systems (Art. 9-17) von den Pflichten des Betreibers (Art. 26-27) getrennt — die meisten Organisationen, die GOVai nutzen, setzen Agenten ein, die auf externen Modellen aufbauen, und stehen daher rechtlich der Rolle des Betreibers näher als der des Anbieters. Welche Rolle eine Organisation tatsächlich hat, hängt vom Einzelfall ab.",
       "limited": {
         "art50p1": {
           "article": "Art. 50 Abs. 1",
@@ -52,7 +52,7 @@
         "title": "Begrenztes Risiko"
       },
       "mechanismSelfDeclaration": "Selbsterklärung im Agentenregister.",
-      "note": "<strong>Der Katalog ist editierbar, nicht fest einprogrammiert.</strong> Ein Compliance-Berater kann im Dashboard eine neue Anforderung hinzufügen, eine Frist oder Priorität ändern — wenn sich die Auslegung einer Vorschrift ändert oder eine Leitlinie der Kommission erscheint, wird der Katalog ohne Codeänderung aktualisiert. Art. 26 Abs. 2 und Abs. 6 werden automatisch anhand des Registers geprüft, der Rest beruht auf Selbsterklärung. Bewusst ausgelassen sind derzeit: Art. 12 (Aufzeichnungspflichten — funktional durch das Audit-Log abgedeckt, aber ohne eigene Zeile im Lückenkatalog), Art. 16 (allgemeine Pflichten der Anbieter), Art. 4 (KI-Kompetenz — durch den Digital Omnibus von \"sicherstellen\" auf \"fördern\" abgeschwächt), Art. 53 (Pflichten für GPAI — betreffen Modellanbieter, nicht GovAI-Nutzer) sowie Art. 72 (Beobachtung nach dem Inverkehrbringen — Pflicht des Modell-/Systemanbieters, nicht des Agentenbetreibers).",
+      "note": "<strong>Der Katalog ist editierbar, nicht fest einprogrammiert.</strong> Ein Compliance-Berater kann im Dashboard eine neue Anforderung hinzufügen, eine Frist oder Priorität ändern — wenn sich die Auslegung einer Vorschrift ändert oder eine Leitlinie der Kommission erscheint, wird der Katalog ohne Codeänderung aktualisiert. Art. 26 Abs. 2 und Abs. 6 werden automatisch anhand des Registers geprüft, der Rest beruht auf Selbsterklärung. Bewusst ausgelassen sind derzeit: Art. 12 (Aufzeichnungspflichten — funktional durch das Audit-Log abgedeckt, aber ohne eigene Zeile im Lückenkatalog), Art. 16 (allgemeine Pflichten der Anbieter), Art. 4 (KI-Kompetenz — durch den Digital Omnibus von \"sicherstellen\" auf \"fördern\" abgeschwächt), Art. 53 (Pflichten für GPAI — betreffen Modellanbieter, nicht GOVai-Nutzer) sowie Art. 72 (Beobachtung nach dem Inverkehrbringen — Pflicht des Modell-/Systemanbieters, nicht des Agentenbetreibers).",
       "priority": {
         "critical": "Kritisch",
         "critical30": "Kritisch · 30 Tage",
@@ -78,7 +78,7 @@
           "requirement": "Operative Transparenz gegenüber den Nutzern des Systems."
         },
         "art14": {
-          "mechanism": "Aufsichtswarteschlange im Aufrufpfad — nicht nur eine Erklärung, hier setzt GovAI es selbst durch.",
+          "mechanism": "Aufsichtswarteschlange im Aufrufpfad — nicht nur eine Erklärung, hier setzt GOVai es selbst durch.",
           "requirement": "Menschliche Aufsicht — Möglichkeit, eine Entscheidung anzuhalten oder rückgängig zu machen."
         },
         "art15": {
@@ -108,7 +108,7 @@
         "declared": "Erklärung im Register",
         "partial": "teilweise — im Ausbau"
       },
-      "title": "Pflichtenlandkarte: welcher Artikel, welcher Mechanismus in GovAI und woran man erkennt, dass er erfüllt ist.",
+      "title": "Pflichtenlandkarte: welcher Artikel, welcher Mechanismus in GOVai und woran man erkennt, dass er erfüllt ist.",
       "unacceptable": {
         "art5": {
           "mechanism": "Der Risikoklassifikator markiert \"unacceptable\" bei der Registrierung des Agenten, vor dem Einsatz.",
@@ -174,7 +174,7 @@
     "close": "Schließen",
     "cta": "Schreiben Sie uns",
     "status": "Antwortet in der Regel innerhalb weniger Stunden",
-    "team": "GovAI-Team",
+    "team": "GOVai-Team",
     "text": "Haben Sie eine Frage zur AI-Act-Konformität, zur Einführung oder zu den Preisen? Schreiben Sie uns — wir antworten innerhalb eines Werktags.",
     "toggle": "Haben Sie eine Frage?"
   },
@@ -205,7 +205,7 @@
       "label": "Datenisolation",
       "manual": "Das, was Sie bereits haben"
     },
-    "lead": "Die meisten AI-Act-Tools hören bei der Erstellung von Papieren auf. GovAI steht im Request-Pfad.",
+    "lead": "Die meisten AI-Act-Tools hören bei der Erstellung von Papieren auf. GOVai steht im Request-Pfad.",
     "no": "Nein",
     "oversight": {
       "docs": "Als Aufgabe nachverfolgt",
@@ -247,8 +247,8 @@
   },
   "faq": {
     "checklist": {
-      "a": "Nein. Checklisten- und Dokumentationstools sagen Ihnen, was Sie hätten tun sollen. GovAI setzt die Richtlinie beim tatsächlichen API-Aufruf durch, bevor der Modellanbieter ihn überhaupt sieht — das Audit-Log ist ein Nebenprodukt, nicht das Hauptprodukt.",
-      "q": "Ist GovAI nur ein weiteres Checklisten-Tool für Compliance?"
+      "a": "Nein. Checklisten- und Dokumentationstools sagen Ihnen, was Sie hätten tun sollen. GOVai setzt die Richtlinie beim tatsächlichen API-Aufruf durch, bevor der Modellanbieter ihn überhaupt sieht — das Audit-Log ist ein Nebenprodukt, nicht das Hauptprodukt.",
+      "q": "Ist GOVai nur ein weiteres Checklisten-Tool für Compliance?"
     },
     "deadlines": {
       "a": "Das Verbot der unannehmbaren Praktiken nach Art. 5 gilt seit Februar 2025, die GPAI-Pflichten seit August 2025, die Transparenzpflichten nach Art. 50 seit August 2026 — diese Fristen sind heute aktuell. Die vollständigen Hochrisiko-Pflichten nach Anhang III wurden durch den Digital Omnibus (Verordnung 2026/1744) von August 2026 auf Dezember 2027 verschoben — sie kommen weiterhin, sind aber nicht mehr \"jetzt\".",
@@ -256,24 +256,24 @@
     },
     "gatewayOnly": {
       "a": "Nein — es sind zwei Ebenen desselben Systems. Zuerst wird der Agent ins Register aufgenommen und erhält eine Risikoeinstufung sowie eine Lückenanalyse gegenüber konkreten Artikeln des AI Act (wie bei Dokumentationstools). Erst diese Einstufung wird dann live am Sicherheits-Gateway durchgesetzt — der Status \"Aufsicht erforderlich\" ist also nicht nur ein roter Punkt im Dashboard, sondern hält die Antwort des Agenten tatsächlich an.",
-      "q": "Ist GovAI nur ein Gateway, das den Datenverkehr mithört, ohne Register und Risikobewertung?"
+      "q": "Ist GOVai nur ein Gateway, das den Datenverkehr mithört, ohne Register und Risikobewertung?"
     },
     "onPrem": {
-      "a": "Ja. GovAI wird auf Ihrer eigenen Infrastruktur genauso bereitgestellt wie auf einer dedizierten Instanz, die wir für Sie hosten — das Konformitätsmodell ändert sich nicht.",
-      "q": "Können wir GovAI auf unserer eigenen Infrastruktur betreiben?"
+      "a": "Ja. GOVai wird auf Ihrer eigenen Infrastruktur genauso bereitgestellt wie auf einer dedizierten Instanz, die wir für Sie hosten — das Konformitätsmodell ändert sich nicht.",
+      "q": "Können wir GOVai auf unserer eigenen Infrastruktur betreiben?"
     },
     "providers": {
       "a": "Anthropic und DeepSeek direkt nach der Installation, dazu eine Self-Hosted-Option (Bielik) für Daten, die Ihre Infrastruktur nicht verlassen sollen. Das Routing erfolgt automatisch anhand der Datensensibilität.",
-      "q": "Welche Modellanbieter unterstützt GovAI?"
+      "q": "Welche Modellanbieter unterstützt GOVai?"
     },
     "sharedInfra": {
       "a": "Das hängt vom gewählten Modell ab — Sie entscheiden. Für Unternehmen mit höherem Volumen oder strengeren Anforderungen bieten wir eine dedizierte Instanz an: eigene Datenbank, eigenes Audit-Log, nichts wird geteilt. Für kleinere Teams, denen niedrigere Einstiegskosten wichtig sind, gibt es eine Multi-Tenant-Option mit logischer Isolation pro Organisation. Beide Modelle nutzen dieselbe Engine für Konformitätsbewertung und Richtliniendurchsetzung.",
-      "q": "Teilen wir die Infrastruktur mit anderen GovAI-Kunden?"
+      "q": "Teilen wir die Infrastruktur mit anderen GOVai-Kunden?"
     },
     "title": "Fragen, die Compliance-Beauftragte tatsächlich stellen.",
     "trial": {
       "a": "Vereinbaren Sie eine Demo, und wir zeigen Ihnen live die Einstufung eines Ihrer realen Agenten. Die Bedingungen eines Pilotprojekts (Dauer, Umfang, ggf. Referenzrabatt) legen wir in dieser Phase individuell fest.",
-      "q": "Können wir GovAI vor dem Kauf testen?"
+      "q": "Können wir GOVai vor dem Kauf testen?"
     }
   },
   "features": {
@@ -287,7 +287,7 @@
     "days60": "60 Tage",
     "deployment": {
       "example": "Ein kleines Team startet mit Multi-Tenant zu einem Bruchteil der Kosten einer dedizierten Instanz; wenn Volumen oder regulatorische Anforderungen wachsen, migriert es auf eine dedizierte VM, ohne die Integration auf Agentenseite zu ändern.",
-      "how": "GovAI bietet zwei Bereitstellungsmodelle: eine dedizierte Instanz (eigene VM, eigene Datenbank, eigenes Audit-Log — vollständige physische Isolation) für Unternehmen mit höherem Volumen oder strengen Anforderungen sowie eine günstigere Multi-Tenant-Instanz mit logischer Isolation pro Organisation für kleinere Teams. Sie wählen den Kompromiss zwischen Kosten und Isolation, nicht wir für Sie.",
+      "how": "GOVai bietet zwei Bereitstellungsmodelle: eine dedizierte Instanz (eigene VM, eigene Datenbank, eigenes Audit-Log — vollständige physische Isolation) für Unternehmen mit höherem Volumen oder strengen Anforderungen sowie eine günstigere Multi-Tenant-Instanz mit logischer Isolation pro Organisation für kleinere Teams. Sie wählen den Kompromiss zwischen Kosten und Isolation, nicht wir für Sie.",
       "mock": {
         "auditIsolated": "Audit-Log — Isolation pro Tenant",
         "dedicated": "Dediziert · eigene VM",
@@ -330,9 +330,9 @@
     },
     "gateway": {
       "example": "agent=hiring-copilot → POST /v1/chat/completions → Scan → Einstufung → Routing — bevor Anthropic den Inhalt der Anfrage überhaupt sieht.",
-      "how": "GovAI klinkt sich als OpenAI-Chat-Completions-kompatibler Endpunkt in den Request-Pfad ein — eine einzige Base-URL ändern, und jeder Aufruf wird geprüft, bevor er den Anbieter erreicht.",
+      "how": "GOVai klinkt sich als OpenAI-Chat-Completions-kompatibler Endpunkt in den Request-Pfad ein — eine einzige Base-URL ändern, und jeder Aufruf wird geprüft, bevor er den Anbieter erreicht.",
       "mock": {
-        "intercepted": "↓ von GovAI abgefangen ↓",
+        "intercepted": "↓ von GOVai abgefangen ↓",
         "piiScan": "PII-Scan",
         "policyEngine": "Richtlinien-Engine",
         "source": "KI-Agent → POST /v1/chat/completions",
@@ -346,7 +346,7 @@
       "how": "Wie es funktioniert",
       "problem": "Welches Problem es löst"
     },
-    "lead": "GovAI ist nicht nur ein Gateway, das den Datenverkehr mithört. Zuerst kommen Register und Konformitätsbewertung — und erst dieselbe Einstufung wird dann bei jedem Aufruf live durchgesetzt.",
+    "lead": "GOVai ist nicht nur ein Gateway, das den Datenverkehr mithört. Zuerst kommen Register und Konformitätsbewertung — und erst dieselbe Einstufung wird dann bei jedem Aufruf live durchgesetzt.",
     "oversight": {
       "example": "agent=support-bot pii=email → policy=oversight_required — die Antwort wartet auf die Freigabe durch einen Prüfer.",
       "how": "Mit <span class=\"mono\">oversight_required</span> markierte Aufrufe warten in der Warteschlange auf einen Prüfer mit der Rolle \"reviewer\", bevor der Agent eine Antwort erhält.",
@@ -413,7 +413,7 @@
     },
     "routing": {
       "example": "pii=email → Routing zum Self-Hosted-Modell; Aufruf ohne personenbezogene Daten → Anthropic. Der Code des Agenten ändert sich nicht.",
-      "how": "Über das Routing entscheidet die Datensensibilität, nicht die Gewohnheit des Entwicklers — GovAI wählt pro Aufruf Anthropic, DeepSeek oder eine Self-Hosted-Instanz (Bielik).",
+      "how": "Über das Routing entscheidet die Datensensibilität, nicht die Gewohnheit des Entwicklers — GOVai wählt pro Aufruf Anthropic, DeepSeek oder eine Self-Hosted-Instanz (Bielik).",
       "mock": {
         "lowSensitivity": "geringe Sensibilität",
         "noPii": "keine PII",
@@ -449,14 +449,14 @@
       "policy": "03 Richtlinien-Engine",
       "routing": "04 Routing"
     },
-    "subhead": "GovAI ist ein Register für KI-Agenten mit automatischer Risikoeinstufung und Lückenanalyse gegenüber jeder Anforderung des AI Act — und ein Sicherheits-Gateway, das dieselbe Einstufung live durchsetzt: Es scannt personenbezogene Daten, prüft gegen die Richtlinie, leitet an den richtigen Anbieter weiter und protokolliert jeden Aufruf, bevor die Antwort zum Agenten zurückkehrt.",
-    "title": "AI-Act-Konformität mit der Plattform GovAI."
+    "subhead": "GOVai ist ein Register für KI-Agenten mit automatischer Risikoeinstufung und Lückenanalyse gegenüber jeder Anforderung des AI Act — und ein Sicherheits-Gateway, das dieselbe Einstufung live durchsetzt: Es scannt personenbezogene Daten, prüft gegen die Richtlinie, leitet an den richtigen Anbieter weiter und protokolliert jeden Aufruf, bevor die Antwort zum Agenten zurückkehrt.",
+    "title": "AI-Act-Konformität mit der Plattform GOVai."
   },
   "meta": {
-    "description": "GovAI ist ein Register für KI-Agenten mit automatischer Risikoeinstufung und Lückenanalyse gegenüber dem EU AI Act sowie ein Sicherheits-Gateway, das dieselbe Einstufung bei jedem Aufruf live durchsetzt.",
+    "description": "GOVai ist ein Register für KI-Agenten mit automatischer Risikoeinstufung und Lückenanalyse gegenüber dem EU AI Act sowie ein Sicherheits-Gateway, das dieselbe Einstufung bei jedem Aufruf live durchsetzt.",
     "ogDescription": "Register für KI-Agenten, automatische Risikoeinstufung, Lückenanalyse gegenüber dem EU AI Act und ein Sicherheits-Gateway, das Richtlinien live durchsetzt.",
-    "ogTitle": "GovAI — Durchsetzung des EU AI Act in Echtzeit",
-    "title": "GovAI — Durchsetzung des EU AI Act in Echtzeit"
+    "ogTitle": "GOVai — Durchsetzung des EU AI Act in Echtzeit",
+    "title": "GOVai — Durchsetzung des EU AI Act in Echtzeit"
   },
   "onboarding": {
     "demo": {
@@ -468,11 +468,11 @@
       "step": "Einführung · Schritt"
     },
     "eyebrow": "Einführung",
-    "lead": "Kein Migrationsprojekt. GovAI spricht die API, die Ihre Agenten bereits verwenden.",
+    "lead": "Kein Migrationsprojekt. GOVai spricht die API, die Ihre Agenten bereits verwenden.",
     "steps": {
       "pointAgent": {
-        "text": "Eine einzige Base-URL ändern. GovAI spricht die OpenAI Chat Completions API, sonst ändert sich nichts.",
-        "title": "Agenten auf GovAI richten"
+        "text": "Eine einzige Base-URL ändern. GOVai spricht die OpenAI Chat Completions API, sonst ändert sich nichts.",
+        "title": "Agenten auf GOVai richten"
       },
       "policies": {
         "text": "Legen Sie fest, was erlaubt ist, was blockiert wird oder einen Menschen erfordert — pro Agent, pro Datentyp.",
@@ -483,7 +483,7 @@
         "title": "Mit Nachweis in Produktion gehen"
       },
       "register": {
-        "text": "Fügen Sie den Agenten dem Register hinzu; GovAI schlägt anhand der Nutzung eine Risikostufe nach AI Act vor.",
+        "text": "Fügen Sie den Agenten dem Register hinzu; GOVai schlägt anhand der Nutzung eine Risikostufe nach AI Act vor.",
         "title": "Registrieren und einstufen"
       }
     },

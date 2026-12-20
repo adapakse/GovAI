@@ -7,5 +7,5 @@
   "pii_blocked": "Osobni podaci u zahtjevu ({categories}) — PII način agenta: block",
   "policy_custom": "{reason}",
   "policy_default": "Blokirano sigurnosnim pravilom",
-  "unknown_agent": "Nepoznat agent_id: {agent_id} — ne postoji u registru GovAI"
+  "unknown_agent": "Nepoznat agent_id: {agent_id} — ne postoji u registru GOVai"
 }

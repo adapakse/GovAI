@@ -54,7 +54,7 @@
       "expired": "Expired",
       "revoked": "Revoked"
     },
-    "subtitle": "Keys used by agents to authenticate with the GovAI gateway (X-API-Key header).",
+    "subtitle": "Keys used by agents to authenticate with the GOVai gateway (X-API-Key header).",
     "title": "API keys"
   },
   "users": {

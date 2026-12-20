@@ -59,7 +59,7 @@
     "locked": "blocat",
     "overriddenHint": "Organizația ta a suprascris valoarea implicită a platformei.",
     "platformParam": "Parametru de platformă",
-    "platformParamHint": "Parametru tehnic comun tuturor organizațiilor — îl poate modifica doar administratorul platformei GovAI.",
+    "platformParamHint": "Parametru tehnic comun tuturor organizațiilor — îl poate modifica doar administratorul platformei GOVai.",
     "range": "interval: {range}",
     "save": "✓ Salvați",
     "showHistory": "istoric",

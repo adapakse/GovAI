@@ -90,7 +90,7 @@
       "deleted": "Izbrisana",
       "suspended": "Začasno ustavljena"
     },
-    "subtitle": "Organizacije (stranke) platforme GovAI — ustvarjanje, začasna ustavitev in vstop v kontekst organizacije.",
+    "subtitle": "Organizacije (stranke) platforme GOVai — ustvarjanje, začasna ustavitev in vstop v kontekst organizacije.",
     "suspendConfirm": {
       "confirm": "Ustavi",
       "message": "Začasno ustaviti organizacijo {name}? Njeni uporabniki se ne bodo mogli prijaviti, prehod pa bo zavračal klice njenih agentov do ponovne aktivacije.",

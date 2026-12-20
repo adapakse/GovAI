@@ -17,7 +17,8 @@ from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
 
 from database import platform_db
-from dependencies.auth import CurrentUser, get_current_user, require_role
+from dependencies.auth import CurrentUser, get_current_user, require_permission
+from services import permissions
 from i18n import t
 from repositories import providers_repository as providers_repo
 from services import secret_box
@@ -25,7 +26,7 @@ from services import secret_box
 logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/providers", tags=["providers"])
 
-_WRITE_ROLES = require_role("partner", "it_admin")
+_WRITE_ROLES = require_permission(permissions.PROVIDERS_MANAGE)
 
 # ── Schematy ───────────────────────────────────────────────────────────────────
 

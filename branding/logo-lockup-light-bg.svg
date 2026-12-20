@@ -1,18 +1,9 @@
-<svg width="340" height="100" viewBox="0 0 340 100" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <linearGradient id="ringGradLight" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#00B4D8"/>
-      <stop offset="100%" stop-color="#1E6FBF"/>
-    </linearGradient>
-    <mask id="gapMaskLockupLight">
-      <rect x="0" y="0" width="100" height="100" fill="white"/>
-      <rect x="58" y="10" width="32" height="32" fill="black"/>
-    </mask>
-  </defs>
-  <g transform="translate(0,0)">
-    <circle cx="50" cy="50" r="30" fill="none" stroke="url(#ringGradLight)" stroke-width="13" mask="url(#gapMaskLockupLight)"/>
-    <line x1="74" y1="27" x2="56" y2="27" stroke="url(#ringGradLight)" stroke-width="13" stroke-linecap="round"/>
-    <circle cx="56" cy="27" r="8.5" fill="#0D1B2A"/>
-  </g>
-  <text x="112" y="63" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="46" font-weight="700" fill="#1B355E">Gov<tspan fill="#1E6FBF">AI</tspan></text>
+<svg width="280" height="100" viewBox="0 0 280 100" xmlns="http://www.w3.org/2000/svg">
+  <!-- GOVai — logotyp pełny na jasne tło (dokumenty, raporty PDF, strona). -->
+  <path d="M50 8 L86 22 V52 C86 72 70 86 50 94 C30 86 14 72 14 52 V22 Z" fill="none" stroke="#1B355E" stroke-width="9" stroke-linejoin="round"/>
+  <rect x="34" y="34" width="14" height="14" rx="2" fill="#1B355E"/>
+  <rect x="52" y="34" width="14" height="14" rx="2" fill="#1E6FBF"/>
+  <rect x="34" y="52" width="14" height="14" rx="2" fill="#1B355E"/>
+  <rect x="52" y="52" width="14" height="14" rx="2" fill="#1B355E"/>
+  <text x="112" y="66" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="46" letter-spacing="-0.5" fill="#1B355E"><tspan font-weight="700">GOV</tspan><tspan font-weight="500" fill="#1E6FBF">ai</tspan></text>
 </svg>

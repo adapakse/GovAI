@@ -21,7 +21,8 @@ from datetime import datetime, timedelta, timezone
 import httpx
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
-from dependencies.auth import CurrentUser, get_current_user, require_role
+from dependencies.auth import CurrentUser, get_current_user, require_permission
+from services import permissions
 from services.auth_service import create_access_token
 
 from config import settings
@@ -587,7 +588,7 @@ def _gen_fleet_agents() -> list[dict]:
 # ── Endpointy seedera ──────────────────────────────────────────────────────────
 
 @router.post("/seed-fleet")
-async def seed_fleet(user: CurrentUser = Depends(require_role("partner", "it_admin"))):
+async def seed_fleet(user: CurrentUser = Depends(require_permission(permissions.DEMO_MANAGE))):
     """Wypełnia rejestr flotą 50 agentów z celowymi lukami zgodności EU AI Act."""
     rows = _gen_fleet_agents()
     n = await demo_repo.seed_fleet(rows)
@@ -616,14 +617,14 @@ async def seed_fleet(user: CurrentUser = Depends(require_role("partner", "it_adm
 
 
 @router.delete("/seed-fleet")
-async def reset_fleet(user: CurrentUser = Depends(require_role("partner", "it_admin"))):
+async def reset_fleet(user: CurrentUser = Depends(require_permission(permissions.DEMO_MANAGE))):
     """Usuwa flotę demonstracyjną z rejestru agentów."""
     n = await demo_repo.reset_fleet()
     return {"status": "reset", "deleted_agents": n}
 
 
 @router.post("/seed")
-async def seed_demo_data(user: CurrentUser = Depends(require_role("partner", "it_admin"))):
+async def seed_demo_data(user: CurrentUser = Depends(require_permission(permissions.DEMO_MANAGE))):
     """Wypełnia bazę 30 dniami realistycznych danych historycznych."""
     now   = datetime.now(timezone.utc)
 
@@ -644,7 +645,7 @@ async def seed_demo_data(user: CurrentUser = Depends(require_role("partner", "it
 
 
 @router.delete("/seed")
-async def reset_demo_data(user: CurrentUser = Depends(require_role("partner", "it_admin"))):
+async def reset_demo_data(user: CurrentUser = Depends(require_permission(permissions.DEMO_MANAGE))):
     """Usuwa WSZYSTKIE dane demo: audit_log, oversight_queue (3 agenty) oraz flotę."""
     ids  = [_A1, _A2, _A3]
 

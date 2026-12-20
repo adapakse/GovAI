@@ -32,7 +32,8 @@ from fastapi import APIRouter, Depends, HTTPException, Request, status
 from pydantic import BaseModel, field_validator
 
 from database import platform_db, tenant_db
-from dependencies.auth import CurrentUser, get_current_user, require_role
+from dependencies.auth import CurrentUser, get_current_user, require_permission
+from services import permissions
 from i18n import DEFAULT_LOCALE, LOCALES, is_locale, t
 from repositories import agents_repository as agents_repo
 from repositories import auth_repository as auth_repo
@@ -297,6 +298,7 @@ async def me(user: CurrentUser = Depends(get_current_user, scope="function")):
         "must_change_password": bool(full.get("must_change_password")),
         "is_super_admin": user.is_super_admin,
         "acting_as": user.acting_as,
+        "permissions": sorted(user.permissions),
         "tenant": {"id": user.tenant_id, "slug": user.tenant_slug, "name": user.tenant_name,
                    "is_demo": user.tenant_is_demo},
     }
@@ -320,7 +322,7 @@ async def set_my_locale(body: LocaleUpdate, user: CurrentUser = Depends(get_curr
 
 @router.get("/users")
 async def list_all_users(
-    user: CurrentUser = Depends(require_role("partner", "it_admin", "compliance_officer")),
+    user: CurrentUser = Depends(require_permission(permissions.USERS_READ)),
 ):
     """Lista wszystkich użytkowników systemu."""
     return await list_users()
@@ -329,7 +331,7 @@ async def list_all_users(
 @router.post("/users", status_code=201)
 async def create_new_user(
     body: UserCreate,
-    user: CurrentUser = Depends(require_role("partner", "it_admin")),
+    user: CurrentUser = Depends(require_permission(permissions.USERS_MANAGE)),
 ):
     """Tworzy nowe konto użytkownika. Tylko partner lub it_admin."""
     existing = await get_user_by_email(str(body.email))
@@ -337,7 +339,7 @@ async def create_new_user(
         raise HTTPException(status_code=409, detail=t("auth.errors.user_exists", email=body.email))
 
     # it_admin nie może tworzyć kont partner
-    if user.role == "it_admin" and body.role == "partner":
+    if body.role == "partner" and not user.has_permission(permissions.USERS_MANAGE_ADMINS):
         raise HTTPException(status_code=403, detail=t("auth.errors.it_admin_cannot_create_partner"))
 
     # Bez hasła w żądaniu — hasło tymczasowe (zwracane tylko w tej odpowiedzi),
@@ -363,14 +365,14 @@ async def create_new_user(
 async def update_existing_user(
     target_id: str,
     body: UserUpdate,
-    user: CurrentUser = Depends(require_role("partner", "it_admin")),
+    user: CurrentUser = Depends(require_permission(permissions.USERS_MANAGE)),
 ):
     """Aktualizuje dane użytkownika."""
     # it_admin nie może edytować partnerów
     target = await get_user_by_id(target_id)
     if not target:
         raise HTTPException(404, t("auth.errors.user_not_found"))
-    if user.role == "it_admin" and target.get("role") == "partner":
+    if target.get("role") == "partner" and not user.has_permission(permissions.USERS_MANAGE_ADMINS):
         raise HTTPException(403, t("auth.errors.it_admin_cannot_edit_partner"))
 
     updated = await update_user(
@@ -383,13 +385,13 @@ async def update_existing_user(
 async def reset_password(
     target_id: str,
     body: PasswordChange,
-    user: CurrentUser = Depends(require_role("partner", "it_admin")),
+    user: CurrentUser = Depends(require_permission(permissions.USERS_MANAGE)),
 ):
     """Zmienia hasło użytkownika i unieważnia wszystkie jego sesje."""
     target = await get_user_by_id(target_id)
     if not target:
         raise HTTPException(404, t("auth.errors.user_not_found"))
-    if user.role == "it_admin" and target.get("role") == "partner":
+    if target.get("role") == "partner" and not user.has_permission(permissions.USERS_MANAGE_ADMINS):
         raise HTTPException(403, t("auth.errors.it_admin_cannot_change_partner_password"))
 
     # Hasło nadane przez administratora — użytkownik musi je zmienić przy logowaniu
@@ -412,7 +414,7 @@ async def change_own_password(
 
 @router.get("/api-keys")
 async def list_api_keys(
-    user: CurrentUser = Depends(require_role("partner", "it_admin")),
+    user: CurrentUser = Depends(require_permission(permissions.API_KEYS_MANAGE)),
 ):
     """Lista kluczy API (bez surowych wartości)."""
     rows = await auth_repo.list_api_keys()
@@ -422,7 +424,7 @@ async def list_api_keys(
 @router.post("/api-keys", status_code=201)
 async def new_api_key(
     body: ApiKeyCreate,
-    user: CurrentUser = Depends(require_role("partner", "it_admin")),
+    user: CurrentUser = Depends(require_permission(permissions.API_KEYS_MANAGE)),
 ):
     """
     Tworzy nowy klucz API. Surowy klucz widoczny TYLKO w tej odpowiedzi —
@@ -446,7 +448,7 @@ async def new_api_key(
 @router.delete("/api-keys/{key_id}")
 async def revoke_api_key(
     key_id: str,
-    user: CurrentUser = Depends(require_role("partner", "it_admin")),
+    user: CurrentUser = Depends(require_permission(permissions.API_KEYS_MANAGE)),
 ):
     """Dezaktywuje klucz API."""
     result = await auth_repo.deactivate_api_key(key_id)

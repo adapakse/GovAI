@@ -68,7 +68,7 @@
   },
   "platform": {
     "badge": "Platforma",
-    "rowHint": "Ten wpis zarządza GovAI — jest wspólny dla wszystkich organizacji i dostępny tylko do odczytu."
+    "rowHint": "Ten wpis zarządza GOVai — jest wspólny dla wszystkich organizacji i dostępny tylko do odczytu."
   },
   "policyResult": {
     "allowed": "Dozwolone",

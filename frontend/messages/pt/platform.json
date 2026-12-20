@@ -90,7 +90,7 @@
       "deleted": "Eliminada",
       "suspended": "Suspensa"
     },
-    "subtitle": "Organizações (clientes) da plataforma GovAI — criação, suspensão e entrada no contexto de uma organização.",
+    "subtitle": "Organizações (clientes) da plataforma GOVai — criação, suspensão e entrada no contexto de uma organização.",
     "suspendConfirm": {
       "confirm": "Suspender",
       "message": "Suspender a organização {name}? Os seus utilizadores não poderão iniciar sessão e o gateway rejeitará as chamadas dos seus agentes até à reativação.",

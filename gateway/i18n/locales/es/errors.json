@@ -1,6 +1,6 @@
 {
   "agentInactive": "El agente '{agent}' tiene el estado '{status}' y no puede realizar llamadas.",
-  "agentNotRegistered": "El agente '{agent_id}' no está registrado en GovAI. Registre el agente antes de utilizar la pasarela.",
+  "agentNotRegistered": "El agente '{agent_id}' no está registrado en GOVai. Registre el agente antes de utilizar la pasarela.",
   "apiKeyAgentMismatch": "Esta clave de API no está asignada al agente '{agent_id}'.",
   "auth": {
     "actingNotAllowed": "Actuar en el contexto de otra organización requiere permisos de superadministrador.",
@@ -8,13 +8,13 @@
     "invalidToken": "Token no válido o caducado",
     "missing": "Falta la autorización",
     "missingDetail": "Se requiere la cabecera Authorization: Bearer <clave gai_… o token> o X-API-Key: <clave>",
-    "passwordChangeRequired": "Se requiere cambiar la contraseña: establezca una nueva contraseña en el panel de GovAI antes de usar la pasarela.",
+    "passwordChangeRequired": "Se requiere cambiar la contraseña: establezca una nueva contraseña en el panel de GOVai antes de usar la pasarela.",
     "tenantInactive": "La organización está suspendida o eliminada — acceso bloqueado.",
     "userInactive": "La cuenta de usuario está bloqueada o no existe."
   },
-  "budgetExceeded": "El agente '{agent}' ha superado su presupuesto mensual ({budget} EUR). Las llamadas quedan suspendidas hasta final de mes o hasta que se aumente el presupuesto en GovAI.",
+  "budgetExceeded": "El agente '{agent}' ha superado su presupuesto mensual ({budget} EUR). Las llamadas quedan suspendidas hasta final de mes o hasta que se aumente el presupuesto en GOVai.",
   "configUnavailable": "La configuración de la pasarela no está disponible (sin paquete de configuración o paquete caducado) — inténtalo de nuevo más tarde.",
-  "internal": "Error interno de la pasarela GovAI.",
+  "internal": "Error interno de la pasarela GOVai.",
   "invalidJson": "El cuerpo de la solicitud debe ser un objeto JSON.",
   "invalidParam": "Valor no válido del parámetro '{param}'.",
   "llmError": "Error del modelo de lenguaje: {error}",
@@ -22,9 +22,9 @@
   "missingAgentId": "Falta la cabecera X-Agent-ID",
   "missingMessages": "No hay mensajes en la solicitud",
   "modelNotAllowed": "El modelo '{model}' no está permitido para el agente '{agent}'. Modelos permitidos: {allowed}.",
-  "oversightUnavailable": "La supervisión humana no está disponible temporalmente — la pasarela no tiene conexión con la plataforma GovAI, por lo que nadie podría revisar el caso. Inténtalo de nuevo más tarde.",
+  "oversightUnavailable": "La supervisión humana no está disponible temporalmente — la pasarela no tiene conexión con la plataforma GOVai, por lo que nadie podría revisar el caso. Inténtalo de nuevo más tarde.",
   "piiBlocked": "La solicitud contiene datos personales ({categories}): el modo PII del agente es «block», llamada rechazada.",
   "policiesUnavailable": "Las políticas de la organización no están disponibles temporalmente — inténtelo de nuevo más tarde.",
-  "streamNotSupported": "El streaming (stream=true) no es compatible con la pasarela GovAI: envía la solicitud sin stream.",
-  "unsupportedN": "La pasarela GovAI solo admite n=1."
+  "streamNotSupported": "El streaming (stream=true) no es compatible con la pasarela GOVai: envía la solicitud sin stream.",
+  "unsupportedN": "La pasarela GOVai solo admite n=1."
 }

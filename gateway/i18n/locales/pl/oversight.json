@@ -4,11 +4,11 @@
   "decisionType": "Wywołanie agenta {risk}",
   "page": {
     "agent": "Agent",
-    "closeHint": "Decyzję podejmij w panelu GovAI. Tę kartę możesz zamknąć.",
+    "closeHint": "Decyzję podejmij w panelu GOVai. Tę kartę możesz zamknąć.",
     "decision": "Decyzja",
-    "footer": "Treść pozostaje w sieci organizacji — platforma GovAI jej nie widzi. Wyświetlenie jest rejestrowane w dzienniku audytu.",
+    "footer": "Treść pozostaje w sieci organizacji — platforma GOVai jej nie widzi. Wyświetlenie jest rejestrowane w dzienniku audytu.",
     "forwarded": "Zapytanie przekazane modelowi (po ochronie danych)",
-    "invalidToken": "Link jest nieważny lub wygasł (ważny 5 minut). Wróć do panelu GovAI i kliknij „Pokaż treść” ponownie.",
+    "invalidToken": "Link jest nieważny lub wygasł (ważny 5 minut). Wróć do panelu GOVai i kliknij „Pokaż treść” ponownie.",
     "lang": "pl",
     "loading": "Ładowanie…",
     "notFound": "Sprawy nie ma w lokalnym dzienniku treści tej bramki (inna bramka albo wpis poza retencją).",
@@ -16,6 +16,6 @@
     "pending": "oczekuje na decyzję",
     "role": "Recenzent",
     "submitted": "Zgłoszono",
-    "title": "GovAI Local Gateway — treść sprawy nadzoru"
+    "title": "GOVai Local Gateway — treść sprawy nadzoru"
   }
 }

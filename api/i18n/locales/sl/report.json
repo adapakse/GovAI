@@ -6,7 +6,7 @@
   },
   "fallbackNarrative": "Sistem »{name}« je razvrščen v stopnjo tveganja {risk}. Celovita analiza skladnosti zahteva preverjanje s klasifikatorjem UI. Prosimo, znova ustvarite poročilo.",
   "fileName": "ai-act-porocilo-{name}.pdf",
-  "footer": "GovAI v0.2.0 · Poročilo ustvarjeno {date} UTC · Uredba (EU) 2024/1689 (EU AI Act). Dokument je informativne narave in ne predstavlja pravnega nasveta.",
+  "footer": "GOVai v0.2.0 · Poročilo ustvarjeno {date} UTC · Uredba (EU) 2024/1689 (EU AI Act). Dokument je informativne narave in ne predstavlja pravnega nasveta.",
   "format": {
     "dateTime": "%d.%m.%Y %H:%M"
   },

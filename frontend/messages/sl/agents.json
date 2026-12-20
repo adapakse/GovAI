@@ -360,9 +360,9 @@
     "errors": {
       "sessionExpired": "Seja je potekla"
     },
-    "footer": "Poročilo je ustvaril GovAI v0.2.0 · EU AI Act (Uredba (EU) 2024/1689) · Dokument je informativne narave. Ne predstavlja pravnega nasveta.",
+    "footer": "Poročilo je ustvaril GOVai v0.2.0 · EU AI Act (Uredba (EU) 2024/1689) · Dokument je informativne narave. Ne predstavlja pravnega nasveta.",
     "generatingPdf": "Ustvarjanje PDF ...",
-    "header": "GovAI · Poročilo o skladnosti z EU AI Act · Uredba (EU) 2024/1689",
+    "header": "GOVai · Poročilo o skladnosti z EU AI Act · Uredba (EU) 2024/1689",
     "immediately": "TAKOJ",
     "loading": "Ustvarjanje poročila o skladnosti z AI Act ...",
     "meta": {

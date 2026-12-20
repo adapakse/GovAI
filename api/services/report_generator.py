@@ -275,7 +275,7 @@ def render_pdf(report_data: dict, narrative: str) -> bytes:
 
     story = [
         Spacer(1, 1*cm),
-        Paragraph("GovAI", S["brand"]),
+        Paragraph("GOVai", S["brand"]),
         Paragraph(t(P + "tagline"), S["sub"]),
         HRFlowable(width="100%", thickness=2, color=colors.HexColor("#1E6FBF"),
                    spaceBefore=6, spaceAfter=16),

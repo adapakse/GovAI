@@ -90,7 +90,7 @@
       "deleted": "Supprimée",
       "suspended": "Suspendue"
     },
-    "subtitle": "Organisations (clients) de la plateforme GovAI — création, suspension et accès au contexte d’une organisation.",
+    "subtitle": "Organisations (clients) de la plateforme GOVai — création, suspension et accès au contexte d’une organisation.",
     "suspendConfirm": {
       "confirm": "Suspendre",
       "message": "Suspendre l’organisation {name} ? Ses utilisateurs ne pourront plus se connecter et la passerelle rejettera les appels de ses agents jusqu’à sa réactivation.",

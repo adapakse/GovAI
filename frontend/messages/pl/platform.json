@@ -90,7 +90,7 @@
       "deleted": "Usunięta",
       "suspended": "Zawieszona"
     },
-    "subtitle": "Organizacje (klienci) platformy GovAI — zakładanie, zawieszanie i wejście w kontekst organizacji.",
+    "subtitle": "Organizacje (klienci) platformy GOVai — zakładanie, zawieszanie i wejście w kontekst organizacji.",
     "suspendConfirm": {
       "confirm": "Zawieś",
       "message": "Zawiesić organizację {name}? Jej użytkownicy nie zalogują się, a bramka odrzuci wywołania jej agentów do czasu ponownej aktywacji.",

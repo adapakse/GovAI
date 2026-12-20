@@ -1,6 +1,6 @@
 {
   "agentInactive": "Agent '{agent}' ima status '{status}' i ne može izvršavati pozive.",
-  "agentNotRegistered": "Agent '{agent_id}' nije registriran u sustavu GovAI. Registrirajte agenta prije upotrebe pristupnika.",
+  "agentNotRegistered": "Agent '{agent_id}' nije registriran u sustavu GOVai. Registrirajte agenta prije upotrebe pristupnika.",
   "apiKeyAgentMismatch": "Ovaj API ključ nije dodijeljen agentu '{agent_id}'.",
   "auth": {
     "actingNotAllowed": "Djelovanje u kontekstu druge organizacije zahtijeva prava superadministratora.",
@@ -8,13 +8,13 @@
     "invalidToken": "Token je neispravan ili je istekao",
     "missing": "Nedostaje autorizacija",
     "missingDetail": "Potrebno je zaglavlje Authorization: Bearer <ključ gai_… ili token> ili X-API-Key: <ključ>",
-    "passwordChangeRequired": "Potrebna je promjena lozinke — postavite novu lozinku u GovAI panelu prije korištenja pristupnika.",
+    "passwordChangeRequired": "Potrebna je promjena lozinke — postavite novu lozinku u GOVai panelu prije korištenja pristupnika.",
     "tenantInactive": "Organizacija je suspendirana ili izbrisana — pristup je blokiran.",
     "userInactive": "Korisnički račun je blokiran ili ne postoji."
   },
-  "budgetExceeded": "Agent '{agent}' prekoračio je mjesečni proračun ({budget} EUR). Pozivi su obustavljeni do kraja mjeseca ili do povećanja proračuna u GovAI-ju.",
+  "budgetExceeded": "Agent '{agent}' prekoračio je mjesečni proračun ({budget} EUR). Pozivi su obustavljeni do kraja mjeseca ili do povećanja proračuna u GOVai-ju.",
   "configUnavailable": "Konfiguracija pristupnika nije dostupna (nema konfiguracijskog paketa ili je paket istekao) — pokušajte ponovno kasnije.",
-  "internal": "Interna pogreška GovAI pristupnika.",
+  "internal": "Interna pogreška GOVai pristupnika.",
   "invalidJson": "Tijelo zahtjeva mora biti JSON objekt.",
   "invalidParam": "Nevažeća vrijednost parametra '{param}'.",
   "llmError": "Pogreška jezičnog modela: {error}",
@@ -22,9 +22,9 @@
   "missingAgentId": "Nedostaje zaglavlje X-Agent-ID",
   "missingMessages": "U zahtjevu nema poruka",
   "modelNotAllowed": "Model '{model}' nije dopušten za agenta '{agent}'. Dopušteni modeli: {allowed}.",
-  "oversightUnavailable": "Ljudski nadzor privremeno nije dostupan — pristupnik nema vezu s platformom GovAI pa nitko ne bi mogao pregledati slučaj. Pokušajte ponovno kasnije.",
+  "oversightUnavailable": "Ljudski nadzor privremeno nije dostupan — pristupnik nema vezu s platformom GOVai pa nitko ne bi mogao pregledati slučaj. Pokušajte ponovno kasnije.",
   "piiBlocked": "Zahtjev sadrži osobne podatke ({categories}) — PII način agenta je „block”, poziv odbijen.",
   "policiesUnavailable": "Pravila organizacije privremeno su nedostupna — pokušajte ponovno kasnije.",
-  "streamNotSupported": "Strujanje (stream=true) nije podržano u GovAI pristupniku — pošaljite zahtjev bez stream.",
-  "unsupportedN": "GovAI pristupnik podržava samo n=1."
+  "streamNotSupported": "Strujanje (stream=true) nije podržano u GOVai pristupniku — pošaljite zahtjev bez stream.",
+  "unsupportedN": "GOVai pristupnik podržava samo n=1."
 }

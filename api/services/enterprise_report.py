@@ -436,7 +436,7 @@ def render_enterprise_pdf(data: dict, narrative: str) -> bytes:
 
     story += [
         Spacer(1, 1.5*cm),
-        _p("GovAI", S["brand"]),
+        _p("GOVai", S["brand"]),
         _p(t("report.pdf.tagline"), S["sub"]),
         _hr(thick=3, color="#1E6FBF", before=4, after=20),
         _p(t(P + "title"), _s("rt", fontSize=22, fontName=_FB,
