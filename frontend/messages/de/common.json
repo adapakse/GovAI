@@ -68,7 +68,7 @@
   },
   "platform": {
     "badge": "Plattform",
-    "rowHint": "Dieser Eintrag wird von GovAI verwaltet — er gilt für alle Organisationen und ist schreibgeschützt."
+    "rowHint": "Dieser Eintrag wird von GOVai verwaltet — er gilt für alle Organisationen und ist schreibgeschützt."
   },
   "policyResult": {
     "allowed": "Zulässig",

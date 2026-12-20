@@ -1,6 +1,6 @@
 {
   "agentInactive": "Agent '{agent}' ma status '{status}' i nie może wykonywać wywołań.",
-  "agentNotRegistered": "Agent '{agent_id}' nie jest zarejestrowany w GovAI. Zarejestruj agenta przed użyciem bramki.",
+  "agentNotRegistered": "Agent '{agent_id}' nie jest zarejestrowany w GOVai. Zarejestruj agenta przed użyciem bramki.",
   "apiKeyAgentMismatch": "Klucz API nie jest przypisany do agenta '{agent_id}'.",
   "auth": {
     "actingNotAllowed": "Działanie w kontekście innej organizacji wymaga uprawnień super-administratora.",
@@ -8,13 +8,13 @@
     "invalidToken": "Token nieprawidłowy lub wygasły",
     "missing": "Brak autoryzacji",
     "missingDetail": "Wymagany nagłówek Authorization: Bearer <klucz gai_… lub token> albo X-API-Key: <klucz>",
-    "passwordChangeRequired": "Wymagana zmiana hasła — ustaw nowe hasło w panelu GovAI, zanim skorzystasz z bramki.",
+    "passwordChangeRequired": "Wymagana zmiana hasła — ustaw nowe hasło w panelu GOVai, zanim skorzystasz z bramki.",
     "tenantInactive": "Organizacja jest zawieszona lub usunięta — dostęp zablokowany.",
     "userInactive": "Konto użytkownika jest zablokowane lub nie istnieje."
   },
-  "budgetExceeded": "Agent '{agent}' przekroczył miesięczny budżet ({budget} EUR). Wywołania są wstrzymane do końca miesiąca albo do zwiększenia budżetu w GovAI.",
+  "budgetExceeded": "Agent '{agent}' przekroczył miesięczny budżet ({budget} EUR). Wywołania są wstrzymane do końca miesiąca albo do zwiększenia budżetu w GOVai.",
   "configUnavailable": "Konfiguracja bramki jest niedostępna (brak pakietu konfiguracji albo pakiet przeterminowany) — spróbuj ponownie później.",
-  "internal": "Wewnętrzny błąd bramki GovAI.",
+  "internal": "Wewnętrzny błąd bramki GOVai.",
   "invalidJson": "Treść żądania musi być obiektem JSON.",
   "invalidParam": "Nieprawidłowa wartość parametru '{param}'.",
   "llmError": "Błąd modelu językowego: {error}",
@@ -22,9 +22,9 @@
   "missingAgentId": "Brak nagłówka X-Agent-ID",
   "missingMessages": "Brak wiadomości w żądaniu",
   "modelNotAllowed": "Model '{model}' nie jest dozwolony dla agenta '{agent}'. Dozwolone modele: {allowed}.",
-  "oversightUnavailable": "Nadzór człowieka jest chwilowo niedostępny — bramka nie ma łączności z platformą GovAI, więc nikt nie mógłby rozpatrzyć sprawy. Spróbuj ponownie później.",
+  "oversightUnavailable": "Nadzór człowieka jest chwilowo niedostępny — bramka nie ma łączności z platformą GOVai, więc nikt nie mógłby rozpatrzyć sprawy. Spróbuj ponownie później.",
   "piiBlocked": "Żądanie zawiera dane osobowe ({categories}) — agent ma tryb PII „block”, wywołanie odrzucone.",
   "policiesUnavailable": "Polityki organizacji są chwilowo niedostępne — spróbuj ponownie później.",
-  "streamNotSupported": "Strumieniowanie (stream=true) nie jest obsługiwane przez bramkę GovAI — wyślij żądanie bez stream.",
-  "unsupportedN": "Bramka GovAI obsługuje tylko n=1."
+  "streamNotSupported": "Strumieniowanie (stream=true) nie jest obsługiwane przez bramkę GOVai — wyślij żądanie bez stream.",
+  "unsupportedN": "Bramka GOVai obsługuje tylko n=1."
 }

@@ -86,25 +86,17 @@ export default function Sidebar() {
     <aside className="w-52 bg-navy flex flex-col flex-shrink-0 border-r border-blue/30">
       {/* Logo */}
       <div className="px-5 py-5 border-b border-blue/30 flex items-center gap-3">
-        {/* SVG logo-mark inline */}
-        <svg width="28" height="28" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <defs>
-            <linearGradient id="sbRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#00B4D8"/>
-              <stop offset="100%" stopColor="#1E6FBF"/>
-            </linearGradient>
-            <mask id="sbGapMask">
-              <rect x="0" y="0" width="100" height="100" fill="white"/>
-              <rect x="58" y="10" width="32" height="32" fill="black"/>
-            </mask>
-          </defs>
-          <circle cx="50" cy="50" r="30" fill="none" stroke="url(#sbRingGrad)" strokeWidth="13" mask="url(#sbGapMask)"/>
-          <line x1="74" y1="27" x2="56" y2="27" stroke="url(#sbRingGrad)" strokeWidth="13" strokeLinecap="round"/>
-          <circle cx="56" cy="27" r="8.5" fill="#F0F4F8"/>
+        {/* Znak GOVai (branding/logo-mark-dark-bg.svg) inline */}
+        <svg width="30" height="30" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M50 8 L86 22 V52 C86 72 70 86 50 94 C30 86 14 72 14 52 V22 Z" fill="none" stroke="#FFFFFF" strokeWidth="9" strokeLinejoin="round"/>
+          <rect x="34" y="34" width="14" height="14" rx="2" fill="#FFFFFF"/>
+          <rect x="52" y="34" width="14" height="14" rx="2" fill="#5BA4F0"/>
+          <rect x="34" y="52" width="14" height="14" rx="2" fill="#FFFFFF"/>
+          <rect x="52" y="52" width="14" height="14" rx="2" fill="#FFFFFF"/>
         </svg>
         <div>
-          <div className="text-white font-bold text-xl tracking-wide leading-none">
-            Gov<span className="text-teal">AI</span>
+          <div className="text-white font-bold text-xl tracking-tight leading-none">
+            GOV<span className="font-medium text-[#5BA4F0]">ai</span>
           </div>
           <div className="text-mgray text-[11px] mt-0.5 tracking-wide">EU AI Act Compliance</div>
         </div>

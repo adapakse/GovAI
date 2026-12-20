@@ -54,7 +54,7 @@
       "expired": "Wygasł",
       "revoked": "Odwołany"
     },
-    "subtitle": "Klucze, którymi agenci uwierzytelniają się w bramce GovAI (nagłówek X-API-Key).",
+    "subtitle": "Klucze, którymi agenci uwierzytelniają się w bramce GOVai (nagłówek X-API-Key).",
     "title": "Klucze API"
   },
   "users": {

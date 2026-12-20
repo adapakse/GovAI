@@ -90,7 +90,7 @@
       "deleted": "Izbrisana",
       "suspended": "Suspendirana"
     },
-    "subtitle": "Organizacije (klijenti) platforme GovAI — osnivanje, suspenzija i ulazak u kontekst organizacije.",
+    "subtitle": "Organizacije (klijenti) platforme GOVai — osnivanje, suspenzija i ulazak u kontekst organizacije.",
     "suspendConfirm": {
       "confirm": "Suspendiraj",
       "message": "Suspendirati organizaciju {name}? Njezini se korisnici neće moći prijaviti, a pristupnik će odbijati pozive njezinih agenata do ponovne aktivacije.",

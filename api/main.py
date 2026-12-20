@@ -63,9 +63,9 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(
     redirect_slashes=False,
-    title="GovAI API",
+    title="GOVai API",
     description=(
-        "Backend API platformy GovAI — zarządzanie agentami AI zgodnie z EU AI Act. "
+        "Backend API platformy GOVai — zarządzanie agentami AI zgodnie z EU AI Act. "
         "Rejestr agentów, polityki, nadzór człowieka, dziennik audytowy."
     ),
     version="0.4.0",
@@ -132,7 +132,7 @@ app.include_router(usage.router)
 @app.get("/")
 async def root():
     return {
-        "service": "GovAI API",
+        "service": "GOVai API",
         "version": "0.3.0",
         "docs": "/docs",
         "endpoints": {

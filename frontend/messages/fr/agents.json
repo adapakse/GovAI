@@ -360,9 +360,9 @@
     "errors": {
       "sessionExpired": "Session expirée"
     },
-    "footer": "Rapport généré par GovAI v0.2.0 · EU AI Act (Règlement (UE) 2024/1689) · Document fourni à titre informatif. Il ne constitue pas un conseil juridique.",
+    "footer": "Rapport généré par GOVai v0.2.0 · EU AI Act (Règlement (UE) 2024/1689) · Document fourni à titre informatif. Il ne constitue pas un conseil juridique.",
     "generatingPdf": "Génération du PDF...",
-    "header": "GovAI · Rapport de conformité à l’EU AI Act · Règlement (UE) 2024/1689",
+    "header": "GOVai · Rapport de conformité à l’EU AI Act · Règlement (UE) 2024/1689",
     "immediately": "IMMÉDIATEMENT",
     "loading": "Génération du rapport de conformité à l’AI Act...",
     "meta": {

@@ -7,5 +7,5 @@
   "pii_blocked": "Персональные данные в запросе ({categories}) — режим PII агента: block",
   "policy_custom": "{reason}",
   "policy_default": "Заблокировано политикой безопасности",
-  "unknown_agent": "Неизвестный agent_id: {agent_id} — отсутствует в реестре GovAI"
+  "unknown_agent": "Неизвестный agent_id: {agent_id} — отсутствует в реестре GOVai"
 }

@@ -90,7 +90,7 @@
       "deleted": "Deleted",
       "suspended": "Suspended"
     },
-    "subtitle": "Organisations (customers) of the GovAI platform — creation, suspension and entering an organisation context.",
+    "subtitle": "Organisations (customers) of the GOVai platform — creation, suspension and entering an organisation context.",
     "suspendConfirm": {
       "confirm": "Suspend",
       "message": "Suspend organisation {name}? Its users will not be able to sign in and the gateway will reject calls from its agents until it is reactivated.",

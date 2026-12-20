@@ -54,7 +54,7 @@
       "expired": "Expirée",
       "revoked": "Révoquée"
     },
-    "subtitle": "Clés utilisées par les agents pour s’authentifier auprès de la passerelle GovAI (en-tête X-API-Key).",
+    "subtitle": "Clés utilisées par les agents pour s’authentifier auprès de la passerelle GOVai (en-tête X-API-Key).",
     "title": "Clés API"
   },
   "users": {

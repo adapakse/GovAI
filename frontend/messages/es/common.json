@@ -68,7 +68,7 @@
   },
   "platform": {
     "badge": "Plataforma",
-    "rowHint": "Esta entrada la gestiona GovAI: es común a todas las organizaciones y de solo lectura."
+    "rowHint": "Esta entrada la gestiona GOVai: es común a todas las organizaciones y de solo lectura."
   },
   "policyResult": {
     "allowed": "Permitido",

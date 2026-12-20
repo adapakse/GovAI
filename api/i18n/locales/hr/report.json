@@ -6,7 +6,7 @@
   },
   "fallbackNarrative": "Sustav \"{name}\" klasificiran je na razini rizika {risk}. Potpuna analiza usklađenosti zahtijeva provjeru AI klasifikatora. Molimo ponovno generirajte izvješće.",
   "fileName": "ai-act-izvjesce-{name}.pdf",
-  "footer": "GovAI v0.2.0 · Izvješće generirano {date} UTC · Uredba (EU) 2024/1689 (EU AI Act). Dokument je informativne naravi i ne predstavlja pravni savjet.",
+  "footer": "GOVai v0.2.0 · Izvješće generirano {date} UTC · Uredba (EU) 2024/1689 (EU AI Act). Dokument je informativne naravi i ne predstavlja pravni savjet.",
   "format": {
     "dateTime": "%d.%m.%Y %H:%M"
   },

@@ -81,7 +81,7 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(
-    title="GovAI Security Gateway",
+    title="GOVai Security Gateway",
     description=(
         "Bramka bezpieczeństwa AI — każde wywołanie agenta jest skanowane pod kątem PII, "
         "oceniane przez silnik polityk i rejestrowane w dzienniku audytowym zgodnym z EU AI Act."

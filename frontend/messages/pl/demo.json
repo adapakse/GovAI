@@ -4,9 +4,9 @@
     "blocked": "🚫 Zablokowane: {reason}",
     "clear": "Wyczyść",
     "connectionError": "Błąd połączenia: {error}",
-    "defaultBlockReason": "Polityka bezpieczeństwa GovAI",
-    "emptyHint": "Wpisz wiadomość poniżej — zostanie przetworzona przez GovAI Gateway (PII scan → polityki → {model})",
-    "pipeline": "Wolny czat · GovAI Gateway → PII scan → polityki → {model}",
+    "defaultBlockReason": "Polityka bezpieczeństwa GOVai",
+    "emptyHint": "Wpisz wiadomość poniżej — zostanie przetworzona przez GOVai Gateway (PII scan → polityki → {model})",
+    "pipeline": "Wolny czat · GOVai Gateway → PII scan → polityki → {model}",
     "placeholder": "Napisz wiadomość do agenta...",
     "sectionTitle": "Wolny czat — bezpośrednie wywołanie przez Gateway",
     "send": "Wyślij ▶"
@@ -68,8 +68,8 @@
         "title": "Kolejka Nadzoru (art. 14)"
       },
       "7": {
-        "desc": "Wybierz agenta DeepSeek i napisz dowolną wiadomość. GovAI przechwytuje ruch, skanuje PII i sprawdza polityki — identycznie jak dla Claude.",
-        "title": "Przetestuj DeepSeek przez GovAI"
+        "desc": "Wybierz agenta DeepSeek i napisz dowolną wiadomość. GOVai przechwytuje ruch, skanuje PII i sprawdza polityki — identycznie jak dla Claude.",
+        "title": "Przetestuj DeepSeek przez GOVai"
       }
     },
     "title": "📋 Przewodnik Demo — 7 kroków"
@@ -99,6 +99,6 @@
     "statusSeeded": "● Zasiano",
     "title": "Dane Demo (30 dni historycznych)"
   },
-  "subtitle": "Każde wywołanie przechodzi przez GovAI Gateway → PII scan → Policy engine → model AI. Wyniki widoczne w Dzienniku i kolejce Nadzoru.",
+  "subtitle": "Każde wywołanie przechodzi przez GOVai Gateway → PII scan → Policy engine → model AI. Wyniki widoczne w Dzienniku i kolejce Nadzoru.",
   "title": "Symulator Agentów AI"
 }

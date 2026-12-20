@@ -54,7 +54,7 @@
       "expired": "Caducada",
       "revoked": "Revocada"
     },
-    "subtitle": "Claves con las que los agentes se autentican en la pasarela GovAI (cabecera X-API-Key).",
+    "subtitle": "Claves con las que los agentes se autentican en la pasarela GOVai (cabecera X-API-Key).",
     "title": "Claves API"
   },
   "users": {

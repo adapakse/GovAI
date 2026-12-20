@@ -1,6 +1,6 @@
 {
   "agentInactive": "Agentul '{agent}' are starea '{status}' și nu poate efectua apeluri.",
-  "agentNotRegistered": "Agentul '{agent_id}' nu este înregistrat în GovAI. Înregistrați agentul înainte de a utiliza gateway-ul de securitate.",
+  "agentNotRegistered": "Agentul '{agent_id}' nu este înregistrat în GOVai. Înregistrați agentul înainte de a utiliza gateway-ul de securitate.",
   "apiKeyAgentMismatch": "Această cheie API nu este atribuită agentului '{agent_id}'.",
   "auth": {
     "actingNotAllowed": "Acționarea în contextul altei organizații necesită drepturi de super-administrator.",
@@ -8,13 +8,13 @@
     "invalidToken": "Token nevalid sau expirat",
     "missing": "Lipsește autorizarea",
     "missingDetail": "Este necesar antetul Authorization: Bearer <cheie gai_… sau token> sau X-API-Key: <cheie>",
-    "passwordChangeRequired": "Este necesară schimbarea parolei — setați o parolă nouă în panoul GovAI înainte de a folosi gateway-ul.",
+    "passwordChangeRequired": "Este necesară schimbarea parolei — setați o parolă nouă în panoul GOVai înainte de a folosi gateway-ul.",
     "tenantInactive": "Organizația este suspendată sau ștearsă — acces blocat.",
     "userInactive": "Contul de utilizator este blocat sau nu există."
   },
-  "budgetExceeded": "Agentul '{agent}' și-a depășit bugetul lunar ({budget} EUR). Apelurile sunt suspendate până la sfârșitul lunii sau până la mărirea bugetului în GovAI.",
+  "budgetExceeded": "Agentul '{agent}' și-a depășit bugetul lunar ({budget} EUR). Apelurile sunt suspendate până la sfârșitul lunii sau până la mărirea bugetului în GOVai.",
   "configUnavailable": "Configurația gateway-ului nu este disponibilă (lipsește pachetul de configurare sau pachetul a expirat) — încercați din nou mai târziu.",
-  "internal": "Eroare internă a gateway-ului GovAI.",
+  "internal": "Eroare internă a gateway-ului GOVai.",
   "invalidJson": "Corpul cererii trebuie să fie un obiect JSON.",
   "invalidParam": "Valoare nevalidă a parametrului '{param}'.",
   "llmError": "Eroare a modelului lingvistic: {error}",
@@ -22,9 +22,9 @@
   "missingAgentId": "Lipsește antetul X-Agent-ID",
   "missingMessages": "Solicitarea nu conține mesaje",
   "modelNotAllowed": "Modelul '{model}' nu este permis pentru agentul '{agent}'. Modele permise: {allowed}.",
-  "oversightUnavailable": "Supravegherea umană este temporar indisponibilă — gateway-ul nu are conexiune cu platforma GovAI, așa că nimeni nu ar putea analiza cazul. Încercați din nou mai târziu.",
+  "oversightUnavailable": "Supravegherea umană este temporar indisponibilă — gateway-ul nu are conexiune cu platforma GOVai, așa că nimeni nu ar putea analiza cazul. Încercați din nou mai târziu.",
   "piiBlocked": "Cererea conține date personale ({categories}) — modul PII al agentului este „block”, apel respins.",
   "policiesUnavailable": "Politicile organizației sunt temporar indisponibile — încercați din nou mai târziu.",
-  "streamNotSupported": "Streamingul (stream=true) nu este acceptat de gateway-ul GovAI — trimiteți cererea fără stream.",
-  "unsupportedN": "Gateway-ul GovAI acceptă doar n=1."
+  "streamNotSupported": "Streamingul (stream=true) nu este acceptat de gateway-ul GOVai — trimiteți cererea fără stream.",
+  "unsupportedN": "Gateway-ul GOVai acceptă doar n=1."
 }

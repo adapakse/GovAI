@@ -360,9 +360,9 @@
     "errors": {
       "sessionExpired": "Sitzung abgelaufen"
     },
-    "footer": "Bericht erstellt mit GovAI v0.2.0 · EU AI Act (Verordnung (EU) 2024/1689) · Dieses Dokument dient ausschließlich Informationszwecken und stellt keine Rechtsberatung dar.",
+    "footer": "Bericht erstellt mit GOVai v0.2.0 · EU AI Act (Verordnung (EU) 2024/1689) · Dieses Dokument dient ausschließlich Informationszwecken und stellt keine Rechtsberatung dar.",
     "generatingPdf": "PDF wird erstellt...",
-    "header": "GovAI · Konformitätsbericht zum EU AI Act · Verordnung (EU) 2024/1689",
+    "header": "GOVai · Konformitätsbericht zum EU AI Act · Verordnung (EU) 2024/1689",
     "immediately": "SOFORT",
     "loading": "Konformitätsbericht zum AI Act wird erstellt...",
     "meta": {

@@ -7,5 +7,5 @@
   "pii_blocked": "Date personale în cerere ({categories}) — modul PII al agentului: block",
   "policy_custom": "{reason}",
   "policy_default": "Blocat de politica de securitate",
-  "unknown_agent": "agent_id necunoscut: {agent_id} — nu există în registrul GovAI"
+  "unknown_agent": "agent_id necunoscut: {agent_id} — nu există în registrul GOVai"
 }

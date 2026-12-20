@@ -6,7 +6,7 @@
       "deployer": {
         "art26p2": {
           "article": "Art. 26, paragraphe 2",
-          "mechanism": "File de contrôle humain avec le rôle « reviewer » — pas une déclaration : ici, GovAI l'impose.",
+          "mechanism": "File de contrôle humain avec le rôle « reviewer » — pas une déclaration : ici, GOVai l'impose.",
           "requirement": "Contrôle humain confié à une personne compétente et habilitée."
         },
         "art26p5": {
@@ -33,12 +33,12 @@
       },
       "headers": {
         "article": "Article",
-        "mechanism": "Mécanisme dans GovAI",
+        "mechanism": "Mécanisme dans GOVai",
         "priority": "Priorité",
         "requirement": "Exigence",
         "verification": "Vérification"
       },
-      "intro": "Il ne s'agit pas d'une liste commerciale statique — la plupart des lignes ci-dessous constituent le même catalogue d'exigences que le moteur d'évaluation de la conformité de GovAI confronte au registre de chaque agent, ligne par ligne. La colonne « Vérification » indique si le statut provient d'un fait système objectif (<span class=\"mono\">auto</span>) ou d'une auto-déclaration explicite (<span class=\"mono\">déclaration</span>) — sans déclaration, l'exigence compte comme un écart, et non comme une « coche verte » par défaut. Nous avons séparé les obligations du fournisseur du système d'IA (art. 9-17) de celles du déployeur (art. 26-27) — la plupart des organisations qui utilisent GovAI déploient des agents construits sur des modèles externes et sont donc juridiquement plus proches du rôle de déployeur que de celui de fournisseur. Le statut effectif d'une organisation donnée dépend du cas d'espèce.",
+      "intro": "Il ne s'agit pas d'une liste commerciale statique — la plupart des lignes ci-dessous constituent le même catalogue d'exigences que le moteur d'évaluation de la conformité de GOVai confronte au registre de chaque agent, ligne par ligne. La colonne « Vérification » indique si le statut provient d'un fait système objectif (<span class=\"mono\">auto</span>) ou d'une auto-déclaration explicite (<span class=\"mono\">déclaration</span>) — sans déclaration, l'exigence compte comme un écart, et non comme une « coche verte » par défaut. Nous avons séparé les obligations du fournisseur du système d'IA (art. 9-17) de celles du déployeur (art. 26-27) — la plupart des organisations qui utilisent GOVai déploient des agents construits sur des modèles externes et sont donc juridiquement plus proches du rôle de déployeur que de celui de fournisseur. Le statut effectif d'une organisation donnée dépend du cas d'espèce.",
       "limited": {
         "art50p1": {
           "article": "Art. 50, paragraphe 1",
@@ -52,7 +52,7 @@
         "title": "Risque limité"
       },
       "mechanismSelfDeclaration": "Auto-déclaration dans le registre de l'agent.",
-      "note": "<strong>Le catalogue est modifiable, pas figé dans le code.</strong> Un consultant conformité peut ajouter une nouvelle exigence, modifier une échéance ou une priorité depuis le panneau — lorsque l'interprétation d'une disposition évolue ou qu'une ligne directrice de la Commission est publiée, le catalogue se met à jour sans modification du code. L'art. 26, paragraphes 2 et 6, est vérifié automatiquement à partir du registre, le reste relève de l'auto-déclaration. Nous laissons délibérément de côté pour l'instant : l'art. 12 (enregistrement des événements — fonctionnellement couvert par le journal d'audit, mais sans ligne distincte dans le catalogue des écarts), l'art. 16 (obligation générale de conformité du fournisseur), l'art. 4 (maîtrise de l'IA — assouplie par le Digital Omnibus de « garantir » à « favoriser »), l'art. 53 (obligations GPAI — elles concernent les fournisseurs de modèles, pas les utilisateurs de GovAI) et l'art. 72 (surveillance après commercialisation — obligation du fournisseur du modèle/système, pas de l'opérateur de l'agent).",
+      "note": "<strong>Le catalogue est modifiable, pas figé dans le code.</strong> Un consultant conformité peut ajouter une nouvelle exigence, modifier une échéance ou une priorité depuis le panneau — lorsque l'interprétation d'une disposition évolue ou qu'une ligne directrice de la Commission est publiée, le catalogue se met à jour sans modification du code. L'art. 26, paragraphes 2 et 6, est vérifié automatiquement à partir du registre, le reste relève de l'auto-déclaration. Nous laissons délibérément de côté pour l'instant : l'art. 12 (enregistrement des événements — fonctionnellement couvert par le journal d'audit, mais sans ligne distincte dans le catalogue des écarts), l'art. 16 (obligation générale de conformité du fournisseur), l'art. 4 (maîtrise de l'IA — assouplie par le Digital Omnibus de « garantir » à « favoriser »), l'art. 53 (obligations GPAI — elles concernent les fournisseurs de modèles, pas les utilisateurs de GOVai) et l'art. 72 (surveillance après commercialisation — obligation du fournisseur du modèle/système, pas de l'opérateur de l'agent).",
       "priority": {
         "critical": "Critique",
         "critical30": "Critique · 30 jours",
@@ -78,7 +78,7 @@
           "requirement": "Transparence opérationnelle à l'égard des utilisateurs du système."
         },
         "art14": {
-          "mechanism": "File de contrôle humain dans le chemin de l'appel — pas seulement une déclaration : ici, GovAI l'impose lui-même.",
+          "mechanism": "File de contrôle humain dans le chemin de l'appel — pas seulement une déclaration : ici, GOVai l'impose lui-même.",
           "requirement": "Contrôle humain — possibilité d'arrêter ou d'annuler une décision."
         },
         "art15": {
@@ -108,7 +108,7 @@
         "declared": "déclaration dans le registre",
         "partial": "partiel — à étendre"
       },
-      "title": "Carte des obligations : quel article, quel mécanisme dans GovAI, comment savoir qu'il est respecté.",
+      "title": "Carte des obligations : quel article, quel mécanisme dans GOVai, comment savoir qu'il est respecté.",
       "unacceptable": {
         "art5": {
           "mechanism": "Le classificateur de risques signale « unacceptable » lors de l'enregistrement de l'agent, avant le déploiement.",
@@ -174,7 +174,7 @@
     "close": "Fermer",
     "cta": "Écrivez-nous",
     "status": "Répond généralement en quelques heures",
-    "team": "L'équipe GovAI",
+    "team": "L'équipe GOVai",
     "text": "Vous avez une question sur la conformité à l'AI Act, le déploiement ou les tarifs ? Écrivez-nous — nous répondons sous un jour ouvré.",
     "toggle": "Une question ?"
   },
@@ -205,7 +205,7 @@
       "label": "Isolation des données",
       "manual": "Ce que vous avez déjà"
     },
-    "lead": "La plupart des outils pour l'AI Act s'arrêtent à la production de documents. GovAI se place dans le chemin de la requête.",
+    "lead": "La plupart des outils pour l'AI Act s'arrêtent à la production de documents. GOVai se place dans le chemin de la requête.",
     "no": "Non",
     "oversight": {
       "docs": "Suivi comme une tâche",
@@ -247,8 +247,8 @@
   },
   "faq": {
     "checklist": {
-      "a": "Non. Les outils de type checklist et documentation vous disent ce que vous auriez dû faire. GovAI applique la politique sur l'appel d'API réel, avant que le fournisseur de modèles ne le voie — le journal d'audit est un effet secondaire, pas le produit principal.",
-      "q": "GovAI est-il un énième outil de checklist de conformité ?"
+      "a": "Non. Les outils de type checklist et documentation vous disent ce que vous auriez dû faire. GOVai applique la politique sur l'appel d'API réel, avant que le fournisseur de modèles ne le voie — le journal d'audit est un effet secondaire, pas le produit principal.",
+      "q": "GOVai est-il un énième outil de checklist de conformité ?"
     },
     "deadlines": {
       "a": "L'interdiction des pratiques inacceptables de l'art. 5 s'applique depuis février 2025, les obligations GPAI depuis août 2025, la transparence de l'art. 50 depuis août 2026 — ces échéances sont d'actualité aujourd'hui. Les obligations complètes relatives au haut risque de l'annexe III ont été reportées par le Digital Omnibus (règlement 2026/1744) d'août 2026 à décembre 2027 — elles restent à venir, ce n'est plus « maintenant ».",
@@ -256,24 +256,24 @@
     },
     "gatewayOnly": {
       "a": "Non — ce sont deux couches du même système. L'agent est d'abord inscrit au registre et reçoit une classification des risques ainsi qu'une analyse des écarts au regard d'articles précis de l'AI Act (comme dans les outils documentaires). C'est ensuite cette même classification qui est appliquée en direct par la passerelle de sécurité — ainsi, le statut « contrôle humain requis » n'est pas qu'un point rouge sur un tableau de bord : il suspend réellement la réponse de l'agent.",
-      "q": "GovAI n'est-il qu'une passerelle qui écoute le trafic, sans registre ni évaluation des risques ?"
+      "q": "GOVai n'est-il qu'une passerelle qui écoute le trafic, sans registre ni évaluation des risques ?"
     },
     "onPrem": {
-      "a": "Oui. GovAI se déploie de la même manière sur votre infrastructure ou sur une instance dédiée que nous hébergeons pour vous — le modèle de conformité ne change pas.",
-      "q": "Pouvons-nous exécuter GovAI sur notre propre infrastructure ?"
+      "a": "Oui. GOVai se déploie de la même manière sur votre infrastructure ou sur une instance dédiée que nous hébergeons pour vous — le modèle de conformité ne change pas.",
+      "q": "Pouvons-nous exécuter GOVai sur notre propre infrastructure ?"
     },
     "providers": {
       "a": "Anthropic et DeepSeek dès l'installation, plus une option auto-hébergée (Bielik) pour les données qui ne doivent pas quitter votre infrastructure. Le routage est automatique, en fonction de la sensibilité des données.",
-      "q": "Quels fournisseurs de modèles GovAI prend-il en charge ?"
+      "q": "Quels fournisseurs de modèles GOVai prend-il en charge ?"
     },
     "sharedInfra": {
       "a": "Cela dépend du modèle choisi — c'est vous qui décidez. Pour les entreprises à volume élevé ou soumises à des exigences plus strictes, nous proposons une instance dédiée : votre propre base de données, votre propre journal d'audit, rien de mutualisé. Pour les équipes plus petites qui recherchent un coût d'entrée plus faible, une option multi-tenant avec isolation logique par organisation est disponible. Les deux modèles reposent sur le même moteur d'évaluation de la conformité et d'application des politiques.",
-      "q": "Partageons-nous l'infrastructure avec d'autres clients de GovAI ?"
+      "q": "Partageons-nous l'infrastructure avec d'autres clients de GOVai ?"
     },
     "title": "Les questions que posent réellement les responsables de la conformité.",
     "trial": {
       "a": "Demandez une démo et nous classifierons en direct l'un de vos agents réels. Les conditions du pilote (durée, périmètre, éventuelle remise de référence) sont définies au cas par cas à ce stade.",
-      "q": "Pouvons-nous tester GovAI avant de payer ?"
+      "q": "Pouvons-nous tester GOVai avant de payer ?"
     }
   },
   "features": {
@@ -287,7 +287,7 @@
     "days60": "60 jours",
     "deployment": {
       "example": "Une petite équipe démarre en multi-tenant pour une fraction du coût d'une instance dédiée ; lorsque le volume ou les exigences réglementaires augmentent, elle migre vers une VM dédiée sans modifier l'intégration côté agent.",
-      "how": "GovAI propose deux modèles de déploiement : une instance dédiée (VM propre, base propre, journal d'audit propre — isolation physique complète) pour les entreprises à volume élevé ou aux exigences strictes, et une instance multi-tenant moins chère avec isolation logique par organisation pour les équipes plus petites. C'est vous qui choisissez le compromis coût/isolation, pas nous à votre place.",
+      "how": "GOVai propose deux modèles de déploiement : une instance dédiée (VM propre, base propre, journal d'audit propre — isolation physique complète) pour les entreprises à volume élevé ou aux exigences strictes, et une instance multi-tenant moins chère avec isolation logique par organisation pour les équipes plus petites. C'est vous qui choisissez le compromis coût/isolation, pas nous à votre place.",
       "mock": {
         "auditIsolated": "Audit log — isolation par tenant",
         "dedicated": "Dédiée · VM propre",
@@ -330,9 +330,9 @@
     },
     "gateway": {
       "example": "agent=hiring-copilot → POST /v1/chat/completions → analyse → classification → routage — avant même qu'Anthropic ne voie le contenu de la requête.",
-      "how": "GovAI s'insère dans le chemin de la requête en tant qu'endpoint compatible OpenAI Chat Completions — il suffit de changer une base URL, et chaque appel est contrôlé avant d'atteindre le fournisseur.",
+      "how": "GOVai s'insère dans le chemin de la requête en tant qu'endpoint compatible OpenAI Chat Completions — il suffit de changer une base URL, et chaque appel est contrôlé avant d'atteindre le fournisseur.",
       "mock": {
-        "intercepted": "↓ intercepté par GovAI ↓",
+        "intercepted": "↓ intercepté par GOVai ↓",
         "piiScan": "Analyse des données personnelles",
         "policyEngine": "Moteur de politiques",
         "source": "Agent d'IA → POST /v1/chat/completions",
@@ -346,7 +346,7 @@
       "how": "Comment",
       "problem": "Quel problème cela résout"
     },
-    "lead": "GovAI n'est pas qu'une passerelle qui écoute le trafic. C'est d'abord un registre et une évaluation de la conformité — puis cette même classification est appliquée en direct sur chaque appel.",
+    "lead": "GOVai n'est pas qu'une passerelle qui écoute le trafic. C'est d'abord un registre et une évaluation de la conformité — puis cette même classification est appliquée en direct sur chaque appel.",
     "oversight": {
       "example": "agent=support-bot pii=email → policy=oversight_required — la réponse attend l'approbation de l'examinateur.",
       "how": "Les appels marqués <span class=\"mono\">oversight_required</span> attendent dans une file qu'un examinateur doté du rôle « reviewer » se prononce, avant que l'agent ne reçoive la réponse.",
@@ -413,7 +413,7 @@
     },
     "routing": {
       "example": "pii=email → routage vers un modèle auto-hébergé ; appel sans données personnelles → Anthropic. Le code de l'agent ne change pas.",
-      "how": "La décision de routage est dictée par la sensibilité des données, et non par les habitudes du développeur — GovAI choisit Anthropic, DeepSeek ou une instance auto-hébergée (Bielik) pour chaque appel.",
+      "how": "La décision de routage est dictée par la sensibilité des données, et non par les habitudes du développeur — GOVai choisit Anthropic, DeepSeek ou une instance auto-hébergée (Bielik) pour chaque appel.",
       "mock": {
         "lowSensitivity": "faible sensibilité",
         "noPii": "aucune donnée personnelle",
@@ -449,14 +449,14 @@
       "policy": "03 Moteur de politiques",
       "routing": "04 Routage"
     },
-    "subhead": "GovAI est un registre des agents d'IA doté d'une classification automatique des risques et d'une analyse des écarts au regard de chaque exigence de l'AI Act — ainsi qu'une passerelle de sécurité qui applique cette même classification en direct : elle détecte les données à caractère personnel, vérifie la conformité aux politiques, achemine vers le bon fournisseur et journalise chaque appel avant que la réponse ne revienne à l'agent.",
-    "title": "La conformité à l'AI Act grâce à la plateforme GovAI."
+    "subhead": "GOVai est un registre des agents d'IA doté d'une classification automatique des risques et d'une analyse des écarts au regard de chaque exigence de l'AI Act — ainsi qu'une passerelle de sécurité qui applique cette même classification en direct : elle détecte les données à caractère personnel, vérifie la conformité aux politiques, achemine vers le bon fournisseur et journalise chaque appel avant que la réponse ne revienne à l'agent.",
+    "title": "La conformité à l'AI Act grâce à la plateforme GOVai."
   },
   "meta": {
-    "description": "GovAI est un registre des agents d'IA doté d'une classification automatique des risques et d'une analyse des écarts au regard de l'EU AI Act, ainsi qu'une passerelle de sécurité qui applique cette même classification en direct sur chaque appel.",
+    "description": "GOVai est un registre des agents d'IA doté d'une classification automatique des risques et d'une analyse des écarts au regard de l'EU AI Act, ainsi qu'une passerelle de sécurité qui applique cette même classification en direct sur chaque appel.",
     "ogDescription": "Registre des agents d'IA, classification automatique des risques, analyse des écarts au regard de l'EU AI Act et passerelle de sécurité appliquant les politiques en direct.",
-    "ogTitle": "GovAI — application de l'EU AI Act en temps réel",
-    "title": "GovAI — application de l'EU AI Act en temps réel"
+    "ogTitle": "GOVai — application de l'EU AI Act en temps réel",
+    "title": "GOVai — application de l'EU AI Act en temps réel"
   },
   "onboarding": {
     "demo": {
@@ -468,11 +468,11 @@
       "step": "déploiement · étape"
     },
     "eyebrow": "Déploiement",
-    "lead": "Pas de projet de migration. GovAI parle l'API que vos agents utilisent déjà.",
+    "lead": "Pas de projet de migration. GOVai parle l'API que vos agents utilisent déjà.",
     "steps": {
       "pointAgent": {
-        "text": "Il suffit de changer une base URL. GovAI parle l'API OpenAI Chat Completions, donc rien d'autre ne change.",
-        "title": "Pointez votre agent vers GovAI"
+        "text": "Il suffit de changer une base URL. GOVai parle l'API OpenAI Chat Completions, donc rien d'autre ne change.",
+        "title": "Pointez votre agent vers GOVai"
       },
       "policies": {
         "text": "Choisissez ce qui est autorisé, bloqué ou soumis à un contrôle humain — par agent, par type de données.",
@@ -483,7 +483,7 @@
         "title": "Passez en production, preuves à l'appui"
       },
       "register": {
-        "text": "Ajoutez l'agent au registre ; GovAI propose un niveau de risque AI Act en fonction de son usage.",
+        "text": "Ajoutez l'agent au registre ; GOVai propose un niveau de risque AI Act en fonction de son usage.",
         "title": "Enregistrez et classifiez"
       }
     },

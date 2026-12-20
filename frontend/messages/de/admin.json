@@ -54,7 +54,7 @@
       "expired": "Abgelaufen",
       "revoked": "Widerrufen"
     },
-    "subtitle": "Schlüssel, mit denen sich Agenten am GovAI-Gateway authentifizieren (Header X-API-Key).",
+    "subtitle": "Schlüssel, mit denen sich Agenten am GOVai-Gateway authentifizieren (Header X-API-Key).",
     "title": "API-Schlüssel"
   },
   "users": {

@@ -4,9 +4,9 @@
     "blocked": "🚫 Bloccato: {reason}",
     "clear": "Cancella",
     "connectionError": "Errore di connessione: {error}",
-    "defaultBlockReason": "Policy di sicurezza GovAI",
-    "emptyHint": "Scriva un messaggio qui sotto — sarà elaborato da GovAI Gateway (scansione dati personali → policy → {model})",
-    "pipeline": "Chat libera · GovAI Gateway → scansione dati personali → policy → {model}",
+    "defaultBlockReason": "Policy di sicurezza GOVai",
+    "emptyHint": "Scriva un messaggio qui sotto — sarà elaborato da GOVai Gateway (scansione dati personali → policy → {model})",
+    "pipeline": "Chat libera · GOVai Gateway → scansione dati personali → policy → {model}",
     "placeholder": "Scriva un messaggio all'agente...",
     "sectionTitle": "Chat libera — chiamata diretta tramite il Gateway",
     "send": "Invia ▶"
@@ -68,8 +68,8 @@
         "title": "Coda di sorveglianza (art. 14)"
       },
       "7": {
-        "desc": "Selezioni l'agente DeepSeek e scriva un messaggio qualsiasi. GovAI intercetta il traffico, cerca i dati personali e verifica le policy — esattamente come per Claude.",
-        "title": "Provare DeepSeek tramite GovAI"
+        "desc": "Selezioni l'agente DeepSeek e scriva un messaggio qualsiasi. GOVai intercetta il traffico, cerca i dati personali e verifica le policy — esattamente come per Claude.",
+        "title": "Provare DeepSeek tramite GOVai"
       }
     },
     "title": "📋 Guida alla demo — 7 passaggi"
@@ -99,6 +99,6 @@
     "statusSeeded": "● Popolato",
     "title": "Dati demo (30 giorni di storico)"
   },
-  "subtitle": "Ogni chiamata passa attraverso GovAI Gateway → scansione dati personali → motore delle policy → modello AI. Risultati visibili nel Log e nella coda di Sorveglianza.",
+  "subtitle": "Ogni chiamata passa attraverso GOVai Gateway → scansione dati personali → motore delle policy → modello AI. Risultati visibili nel Log e nella coda di Sorveglianza.",
   "title": "Simulatore di agenti AI"
 }

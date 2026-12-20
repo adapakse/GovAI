@@ -54,7 +54,7 @@
       "expired": "Expirada",
       "revoked": "Revogada"
     },
-    "subtitle": "Chaves utilizadas pelos agentes para se autenticarem no gateway GovAI (cabeçalho X-API-Key).",
+    "subtitle": "Chaves utilizadas pelos agentes para se autenticarem no gateway GOVai (cabeçalho X-API-Key).",
     "title": "Chaves de API"
   },
   "users": {

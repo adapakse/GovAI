@@ -1,6 +1,6 @@
 {
   "agentInactive": "L’agent '{agent}' a le statut '{status}' et ne peut pas effectuer d’appels.",
-  "agentNotRegistered": "L’agent '{agent_id}' n’est pas enregistré dans GovAI. Enregistrez l’agent avant d’utiliser la passerelle.",
+  "agentNotRegistered": "L’agent '{agent_id}' n’est pas enregistré dans GOVai. Enregistrez l’agent avant d’utiliser la passerelle.",
   "apiKeyAgentMismatch": "Cette clé API n’est pas attribuée à l’agent '{agent_id}'.",
   "auth": {
     "actingNotAllowed": "Agir dans le contexte d'une autre organisation nécessite les droits de super-administrateur.",
@@ -8,13 +8,13 @@
     "invalidToken": "Jeton invalide ou expiré",
     "missing": "Autorisation manquante",
     "missingDetail": "En-tête Authorization: Bearer <clé gai_… ou jeton> ou X-API-Key: <clé> requis",
-    "passwordChangeRequired": "Changement de mot de passe requis — définissez un nouveau mot de passe dans le panneau GovAI avant d'utiliser la passerelle.",
+    "passwordChangeRequired": "Changement de mot de passe requis — définissez un nouveau mot de passe dans le panneau GOVai avant d'utiliser la passerelle.",
     "tenantInactive": "L'organisation est suspendue ou supprimée — accès bloqué.",
     "userInactive": "Le compte utilisateur est bloqué ou n'existe pas."
   },
-  "budgetExceeded": "L’agent '{agent}' a dépassé son budget mensuel ({budget} EUR). Les appels sont suspendus jusqu’à la fin du mois ou jusqu’à l’augmentation du budget dans GovAI.",
+  "budgetExceeded": "L’agent '{agent}' a dépassé son budget mensuel ({budget} EUR). Les appels sont suspendus jusqu’à la fin du mois ou jusqu’à l’augmentation du budget dans GOVai.",
   "configUnavailable": "La configuration de la passerelle est indisponible (aucun paquet de configuration ou paquet expiré) — réessayez plus tard.",
-  "internal": "Erreur interne de la passerelle GovAI.",
+  "internal": "Erreur interne de la passerelle GOVai.",
   "invalidJson": "Le corps de la requête doit être un objet JSON.",
   "invalidParam": "Valeur non valide du paramètre '{param}'.",
   "llmError": "Erreur du modèle de langage : {error}",
@@ -22,9 +22,9 @@
   "missingAgentId": "En-tête X-Agent-ID manquant",
   "missingMessages": "Aucun message dans la requête",
   "modelNotAllowed": "Le modèle '{model}' n’est pas autorisé pour l’agent '{agent}'. Modèles autorisés : {allowed}.",
-  "oversightUnavailable": "La supervision humaine est temporairement indisponible — la passerelle ne joint pas la plateforme GovAI, personne ne pourrait donc examiner le cas. Réessayez plus tard.",
+  "oversightUnavailable": "La supervision humaine est temporairement indisponible — la passerelle ne joint pas la plateforme GOVai, personne ne pourrait donc examiner le cas. Réessayez plus tard.",
   "piiBlocked": "La requête contient des données personnelles ({categories}) — le mode PII de l’agent est « block », appel rejeté.",
   "policiesUnavailable": "Les politiques de l'organisation sont temporairement indisponibles — veuillez réessayer plus tard.",
-  "streamNotSupported": "Le streaming (stream=true) n’est pas pris en charge par la passerelle GovAI — envoyez la requête sans stream.",
-  "unsupportedN": "La passerelle GovAI ne prend en charge que n=1."
+  "streamNotSupported": "Le streaming (stream=true) n’est pas pris en charge par la passerelle GOVai — envoyez la requête sans stream.",
+  "unsupportedN": "La passerelle GOVai ne prend en charge que n=1."
 }

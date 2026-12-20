@@ -54,7 +54,7 @@
       "expired": "Expirată",
       "revoked": "Revocată"
     },
-    "subtitle": "Chei cu care agenții se autentifică în gateway-ul GovAI (antetul X-API-Key).",
+    "subtitle": "Chei cu care agenții se autentifică în gateway-ul GOVai (antetul X-API-Key).",
     "title": "Chei API"
   },
   "users": {

@@ -54,7 +54,7 @@
       "expired": "Potekel",
       "revoked": "Preklican"
     },
-    "subtitle": "Ključi, s katerimi se agenti overijo v prehodu GovAI (glava X-API-Key).",
+    "subtitle": "Ključi, s katerimi se agenti overijo v prehodu GOVai (glava X-API-Key).",
     "title": "Ključi API"
   },
   "users": {

@@ -4,11 +4,11 @@
   "decisionType": "Klic agenta {risk}",
   "page": {
     "agent": "Agent",
-    "closeHint": "Odločitev sprejmite v plošči GovAI. Ta zavihek lahko zaprete.",
+    "closeHint": "Odločitev sprejmite v plošči GOVai. Ta zavihek lahko zaprete.",
     "decision": "Odločitev",
-    "footer": "Vsebina ostane v omrežju organizacije — platforma GovAI je ne vidi. Ogled se zabeleži v revizijski dnevnik.",
+    "footer": "Vsebina ostane v omrežju organizacije — platforma GOVai je ne vidi. Ogled se zabeleži v revizijski dnevnik.",
     "forwarded": "Zahteva, posredovana modelu (po zaščiti podatkov)",
-    "invalidToken": "Povezava ni veljavna ali je potekla (veljavna 5 minut). Vrnite se v ploščo GovAI in znova kliknite »Pokaži vsebino«.",
+    "invalidToken": "Povezava ni veljavna ali je potekla (veljavna 5 minut). Vrnite se v ploščo GOVai in znova kliknite »Pokaži vsebino«.",
     "lang": "sl",
     "loading": "Nalaganje…",
     "notFound": "Primera ni v lokalnem dnevniku vsebine tega prehoda (drug prehod ali vnos zunaj hrambe).",
@@ -16,6 +16,6 @@
     "pending": "čaka na odločitev",
     "role": "Pregledovalec",
     "submitted": "Oddano",
-    "title": "GovAI Local Gateway — vsebina primera nadzora"
+    "title": "GOVai Local Gateway — vsebina primera nadzora"
   }
 }

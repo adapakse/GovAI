@@ -90,7 +90,7 @@
       "deleted": "Ștearsă",
       "suspended": "Suspendată"
     },
-    "subtitle": "Organizațiile (clienții) platformei GovAI — creare, suspendare și intrare în contextul unei organizații.",
+    "subtitle": "Organizațiile (clienții) platformei GOVai — creare, suspendare și intrare în contextul unei organizații.",
     "suspendConfirm": {
       "confirm": "Suspendă",
       "message": "Suspendați organizația {name}? Utilizatorii ei nu se vor putea autentifica, iar gateway-ul va respinge apelurile agenților ei până la reactivare.",

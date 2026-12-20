@@ -1,6 +1,6 @@
 {
   "agentInactive": "L'agente '{agent}' ha lo stato '{status}' e non può effettuare chiamate.",
-  "agentNotRegistered": "L'agente '{agent_id}' non è registrato in GovAI. Registri l'agente prima di utilizzare il gateway.",
+  "agentNotRegistered": "L'agente '{agent_id}' non è registrato in GOVai. Registri l'agente prima di utilizzare il gateway.",
   "apiKeyAgentMismatch": "Questa chiave API non è assegnata all'agente '{agent_id}'.",
   "auth": {
     "actingNotAllowed": "Operare nel contesto di un'altra organizzazione richiede i diritti di super-amministratore.",
@@ -8,13 +8,13 @@
     "invalidToken": "Token non valido o scaduto",
     "missing": "Autorizzazione mancante",
     "missingDetail": "Intestazione Authorization: Bearer <chiave gai_… o token> oppure X-API-Key: <chiave> obbligatoria",
-    "passwordChangeRequired": "È richiesta la modifica della password — imposta una nuova password nel pannello GovAI prima di usare il gateway.",
+    "passwordChangeRequired": "È richiesta la modifica della password — imposta una nuova password nel pannello GOVai prima di usare il gateway.",
     "tenantInactive": "L'organizzazione è sospesa o eliminata — accesso bloccato.",
     "userInactive": "L'account utente è bloccato o non esiste."
   },
-  "budgetExceeded": "L'agente '{agent}' ha superato il budget mensile ({budget} EUR). Le chiamate sono sospese fino a fine mese o fino all’aumento del budget in GovAI.",
+  "budgetExceeded": "L'agente '{agent}' ha superato il budget mensile ({budget} EUR). Le chiamate sono sospese fino a fine mese o fino all’aumento del budget in GOVai.",
   "configUnavailable": "La configurazione del gateway non è disponibile (nessun pacchetto di configurazione o pacchetto scaduto) — riprova più tardi.",
-  "internal": "Errore interno del gateway GovAI.",
+  "internal": "Errore interno del gateway GOVai.",
   "invalidJson": "Il corpo della richiesta deve essere un oggetto JSON.",
   "invalidParam": "Valore non valido del parametro '{param}'.",
   "llmError": "Errore del modello linguistico: {error}",
@@ -22,9 +22,9 @@
   "missingAgentId": "Intestazione X-Agent-ID mancante",
   "missingMessages": "Nessun messaggio nella richiesta",
   "modelNotAllowed": "Il modello '{model}' non è consentito per l’agente '{agent}'. Modelli consentiti: {allowed}.",
-  "oversightUnavailable": "La supervisione umana è temporaneamente non disponibile — il gateway non raggiunge la piattaforma GovAI, quindi nessuno potrebbe esaminare il caso. Riprova più tardi.",
+  "oversightUnavailable": "La supervisione umana è temporaneamente non disponibile — il gateway non raggiunge la piattaforma GOVai, quindi nessuno potrebbe esaminare il caso. Riprova più tardi.",
   "piiBlocked": "La richiesta contiene dati personali ({categories}) — la modalità PII dell’agente è «block», chiamata rifiutata.",
   "policiesUnavailable": "Le policy dell'organizzazione sono temporaneamente non disponibili — riprova più tardi.",
-  "streamNotSupported": "Lo streaming (stream=true) non è supportato dal gateway GovAI — invia la richiesta senza stream.",
-  "unsupportedN": "Il gateway GovAI supporta solo n=1."
+  "streamNotSupported": "Lo streaming (stream=true) non è supportato dal gateway GOVai — invia la richiesta senza stream.",
+  "unsupportedN": "Il gateway GOVai supporta solo n=1."
 }

@@ -6,7 +6,7 @@
       "deployer": {
         "art26p2": {
           "article": "Art. 26, apdo. 2",
-          "mechanism": "Cola de supervisión con el rol \"reviewer\": no es una declaración, aquí GovAI lo aplica.",
+          "mechanism": "Cola de supervisión con el rol \"reviewer\": no es una declaración, aquí GOVai lo aplica.",
           "requirement": "Supervisión humana encomendada a una persona competente y autorizada."
         },
         "art26p5": {
@@ -33,12 +33,12 @@
       },
       "headers": {
         "article": "Artículo",
-        "mechanism": "Mecanismo en GovAI",
+        "mechanism": "Mecanismo en GOVai",
         "priority": "Prioridad",
         "requirement": "Requisito",
         "verification": "Verificación"
       },
-      "intro": "No es una lista comercial estática: la mayoría de las filas siguientes forman el mismo catálogo de requisitos que el motor de evaluación de la conformidad de GovAI contrasta con el registro de cada agente, fila por fila. La columna \"Verificación\" indica si el estado procede de un hecho objetivo del sistema (<span class=\"mono\">auto</span>) o de una autodeclaración explícita (<span class=\"mono\">declaración</span>); sin declaración, el requisito cuenta como una brecha, no como una \"marca verde\" por defecto. Hemos separado las obligaciones del proveedor del sistema de IA (arts. 9-17) de las del responsable del despliegue o deployer (arts. 26-27): la mayoría de las organizaciones que utilizan GovAI despliegan agentes construidos sobre modelos externos, por lo que jurídicamente están más cerca del papel de responsable del despliegue que del de proveedor. El estatus que tiene realmente cada organización depende del caso concreto.",
+      "intro": "No es una lista comercial estática: la mayoría de las filas siguientes forman el mismo catálogo de requisitos que el motor de evaluación de la conformidad de GOVai contrasta con el registro de cada agente, fila por fila. La columna \"Verificación\" indica si el estado procede de un hecho objetivo del sistema (<span class=\"mono\">auto</span>) o de una autodeclaración explícita (<span class=\"mono\">declaración</span>); sin declaración, el requisito cuenta como una brecha, no como una \"marca verde\" por defecto. Hemos separado las obligaciones del proveedor del sistema de IA (arts. 9-17) de las del responsable del despliegue o deployer (arts. 26-27): la mayoría de las organizaciones que utilizan GOVai despliegan agentes construidos sobre modelos externos, por lo que jurídicamente están más cerca del papel de responsable del despliegue que del de proveedor. El estatus que tiene realmente cada organización depende del caso concreto.",
       "limited": {
         "art50p1": {
           "article": "Art. 50, apdo. 1",
@@ -52,7 +52,7 @@
         "title": "Riesgo limitado"
       },
       "mechanismSelfDeclaration": "Autodeclaración en el registro del agente.",
-      "note": "<strong>El catálogo es editable, no está fijado en el código.</strong> Un consultor de cumplimiento puede añadir un nuevo requisito o cambiar un plazo o una prioridad desde el panel: cuando cambia la interpretación de una disposición o se publican directrices de la Comisión, el catálogo se actualiza sin modificar el código. El art. 26, apartados 2 y 6, se comprueba automáticamente a partir del registro; el resto es autodeclaración. Hoy omitimos deliberadamente: el art. 12 (conservación de registros: cubierto funcionalmente por el registro de auditoría, pero sin fila propia en el catálogo de brechas), el art. 16 (obligación general de conformidad del proveedor), el art. 4 (alfabetización en materia de IA: suavizado por el Digital Omnibus de \"garantizar\" a \"fomentar\"), el art. 53 (obligaciones de los modelos GPAI: afectan a los proveedores de modelos, no a los usuarios de GovAI) y el art. 72 (vigilancia poscomercialización: obligación del proveedor del modelo o del sistema, no del operador del agente).",
+      "note": "<strong>El catálogo es editable, no está fijado en el código.</strong> Un consultor de cumplimiento puede añadir un nuevo requisito o cambiar un plazo o una prioridad desde el panel: cuando cambia la interpretación de una disposición o se publican directrices de la Comisión, el catálogo se actualiza sin modificar el código. El art. 26, apartados 2 y 6, se comprueba automáticamente a partir del registro; el resto es autodeclaración. Hoy omitimos deliberadamente: el art. 12 (conservación de registros: cubierto funcionalmente por el registro de auditoría, pero sin fila propia en el catálogo de brechas), el art. 16 (obligación general de conformidad del proveedor), el art. 4 (alfabetización en materia de IA: suavizado por el Digital Omnibus de \"garantizar\" a \"fomentar\"), el art. 53 (obligaciones de los modelos GPAI: afectan a los proveedores de modelos, no a los usuarios de GOVai) y el art. 72 (vigilancia poscomercialización: obligación del proveedor del modelo o del sistema, no del operador del agente).",
       "priority": {
         "critical": "Crítico",
         "critical30": "Crítico · 30 días",
@@ -78,7 +78,7 @@
           "requirement": "Transparencia operativa frente a los usuarios del sistema."
         },
         "art14": {
-          "mechanism": "Cola de supervisión en el flujo de la llamada: no es solo una declaración, aquí GovAI lo aplica por sí mismo.",
+          "mechanism": "Cola de supervisión en el flujo de la llamada: no es solo una declaración, aquí GOVai lo aplica por sí mismo.",
           "requirement": "Supervisión humana: posibilidad de detener o revertir una decisión."
         },
         "art15": {
@@ -108,7 +108,7 @@
         "declared": "declaración en el registro",
         "partial": "parcial: pendiente de ampliar"
       },
-      "title": "Mapa de obligaciones: qué artículo, qué mecanismo en GovAI y cómo se sabe que se cumple.",
+      "title": "Mapa de obligaciones: qué artículo, qué mecanismo en GOVai y cómo se sabe que se cumple.",
       "unacceptable": {
         "art5": {
           "mechanism": "El clasificador de riesgos marca \"unacceptable\" al registrar el agente, antes del despliegue.",
@@ -174,7 +174,7 @@
     "close": "Cerrar",
     "cta": "Escríbanos",
     "status": "Suele responder en pocas horas",
-    "team": "Equipo de GovAI",
+    "team": "Equipo de GOVai",
     "text": "¿Tiene alguna pregunta sobre el cumplimiento del AI Act, la implantación o los precios? Escríbanos: respondemos en un plazo de un día hábil.",
     "toggle": "¿Tiene alguna pregunta?"
   },
@@ -205,7 +205,7 @@
       "label": "Aislamiento de datos",
       "manual": "Lo que ya tenga"
     },
-    "lead": "La mayoría de las herramientas para el AI Act se limitan a generar papeles. GovAI está en el flujo de la petición.",
+    "lead": "La mayoría de las herramientas para el AI Act se limitan a generar papeles. GOVai está en el flujo de la petición.",
     "no": "No",
     "oversight": {
       "docs": "Seguida como una tarea",
@@ -247,8 +247,8 @@
   },
   "faq": {
     "checklist": {
-      "a": "No. Las herramientas de tipo lista de comprobación y de documentación le dicen lo que debería haber hecho. GovAI aplica la política sobre la llamada a la API real, antes de que el proveedor de modelos la vea: el registro de auditoría es un efecto secundario, no el producto principal.",
-      "q": "¿Es GovAI otra herramienta de cumplimiento basada en listas de comprobación?"
+      "a": "No. Las herramientas de tipo lista de comprobación y de documentación le dicen lo que debería haber hecho. GOVai aplica la política sobre la llamada a la API real, antes de que el proveedor de modelos la vea: el registro de auditoría es un efecto secundario, no el producto principal.",
+      "q": "¿Es GOVai otra herramienta de cumplimiento basada en listas de comprobación?"
     },
     "deadlines": {
       "a": "La prohibición de las prácticas inaceptables del art. 5 se aplica desde febrero de 2025, las obligaciones GPAI desde agosto de 2025 y la transparencia del art. 50 desde agosto de 2026: estos plazos están vigentes hoy. Las obligaciones plenas de alto riesgo del anexo III han sido aplazadas por el Digital Omnibus (Reglamento 2026/1744) de agosto de 2026 a diciembre de 2027: siguen llegando, pero ya no son \"ahora\".",
@@ -256,24 +256,24 @@
     },
     "gatewayOnly": {
       "a": "No: son dos capas del mismo sistema. Primero, el agente entra en el registro y recibe una clasificación de riesgo y un análisis de brechas frente a artículos concretos del AI Act (como en las herramientas de documentación). Después, esa misma clasificación se aplica en tiempo real en la pasarela, de modo que el estado \"requiere supervisión\" no es solo un punto rojo en el panel, sino que retiene efectivamente la respuesta del agente.",
-      "q": "¿Es GovAI solo una pasarela que escucha el tráfico, sin registro ni evaluación de riesgos?"
+      "q": "¿Es GOVai solo una pasarela que escucha el tráfico, sin registro ni evaluación de riesgos?"
     },
     "onPrem": {
-      "a": "Sí. GovAI se despliega igual en su infraestructura o en una instancia dedicada que alojamos para usted: el modelo de cumplimiento no cambia.",
-      "q": "¿Podemos ejecutar GovAI en nuestra propia infraestructura?"
+      "a": "Sí. GOVai se despliega igual en su infraestructura o en una instancia dedicada que alojamos para usted: el modelo de cumplimiento no cambia.",
+      "q": "¿Podemos ejecutar GOVai en nuestra propia infraestructura?"
     },
     "providers": {
       "a": "Anthropic y DeepSeek desde la instalación, más una opción autoalojada (Bielik) para los datos que no deben salir de su infraestructura. El enrutamiento es automático, en función de la sensibilidad de los datos.",
-      "q": "¿Qué proveedores de modelos admite GovAI?"
+      "q": "¿Qué proveedores de modelos admite GOVai?"
     },
     "sharedInfra": {
       "a": "Depende del modelo elegido: usted decide. Para empresas con mayor volumen o requisitos más estrictos ofrecemos una instancia dedicada: base de datos propia, registro de auditoría propio, nada compartido. Para equipos más pequeños que buscan un coste de entrada menor, está disponible la opción multi-tenant con aislamiento lógico por organización. Ambos modelos utilizan el mismo motor de evaluación de la conformidad y de aplicación de políticas.",
-      "q": "¿Compartimos infraestructura con otros clientes de GovAI?"
+      "q": "¿Compartimos infraestructura con otros clientes de GOVai?"
     },
     "title": "Las preguntas que realmente plantean los responsables de cumplimiento.",
     "trial": {
       "a": "Solicite una demo y le mostraremos en directo la clasificación de uno de sus agentes reales. Las condiciones del piloto (duración, alcance, posible descuento por referencia) se acuerdan individualmente en esa fase.",
-      "q": "¿Podemos probar GovAI antes de pagar?"
+      "q": "¿Podemos probar GOVai antes de pagar?"
     }
   },
   "features": {
@@ -287,7 +287,7 @@
     "days60": "60 días",
     "deployment": {
       "example": "Un equipo pequeño empieza en multi-tenant por una fracción del coste de una instancia dedicada; cuando crece el volumen o los requisitos regulatorios, migra a una VM dedicada sin cambiar la integración del lado del agente.",
-      "how": "GovAI ofrece dos modelos de despliegue: una instancia dedicada (VM propia, base de datos propia, registro de auditoría propio: aislamiento físico total) para empresas con mayor volumen o requisitos estrictos, y una instancia multi-tenant más económica con aislamiento lógico por organización para equipos más pequeños. Usted elige el equilibrio entre coste y aislamiento, no nosotros por usted.",
+      "how": "GOVai ofrece dos modelos de despliegue: una instancia dedicada (VM propia, base de datos propia, registro de auditoría propio: aislamiento físico total) para empresas con mayor volumen o requisitos estrictos, y una instancia multi-tenant más económica con aislamiento lógico por organización para equipos más pequeños. Usted elige el equilibrio entre coste y aislamiento, no nosotros por usted.",
       "mock": {
         "auditIsolated": "Audit log: aislamiento por tenant",
         "dedicated": "Dedicada · VM propia",
@@ -330,9 +330,9 @@
     },
     "gateway": {
       "example": "agent=hiring-copilot → POST /v1/chat/completions → escaneo → clasificación → enrutamiento, antes de que Anthropic llegue siquiera a ver el contenido de la consulta.",
-      "how": "GovAI se sitúa en el flujo de la petición como un endpoint compatible con OpenAI Chat Completions: basta con cambiar una base URL y cada llamada se comprueba antes de llegar al proveedor.",
+      "how": "GOVai se sitúa en el flujo de la petición como un endpoint compatible con OpenAI Chat Completions: basta con cambiar una base URL y cada llamada se comprueba antes de llegar al proveedor.",
       "mock": {
-        "intercepted": "↓ interceptado por GovAI ↓",
+        "intercepted": "↓ interceptado por GOVai ↓",
         "piiScan": "Escaneo de datos personales",
         "policyEngine": "Motor de políticas",
         "source": "Agente de IA → POST /v1/chat/completions",
@@ -346,7 +346,7 @@
       "how": "Cómo funciona",
       "problem": "Qué problema resuelve"
     },
-    "lead": "GovAI no es solo una pasarela que escucha el tráfico. Primero es un registro y una evaluación de la conformidad, y después esa misma clasificación se aplica en tiempo real en cada llamada.",
+    "lead": "GOVai no es solo una pasarela que escucha el tráfico. Primero es un registro y una evaluación de la conformidad, y después esa misma clasificación se aplica en tiempo real en cada llamada.",
     "oversight": {
       "example": "agent=support-bot pii=email → policy=oversight_required: la respuesta espera la aprobación del revisor.",
       "how": "Las llamadas marcadas como <span class=\"mono\">oversight_required</span> esperan en cola a un revisor con el rol \"reviewer\" antes de que el agente reciba la respuesta.",
@@ -413,7 +413,7 @@
     },
     "routing": {
       "example": "pii=email → enrutamiento a un modelo autoalojado; llamada sin datos personales → Anthropic. El código del agente no cambia.",
-      "how": "La decisión de enrutamiento la toma la sensibilidad de los datos, no la costumbre del desarrollador: GovAI elige Anthropic, DeepSeek o una instancia autoalojada (Bielik) en cada llamada.",
+      "how": "La decisión de enrutamiento la toma la sensibilidad de los datos, no la costumbre del desarrollador: GOVai elige Anthropic, DeepSeek o una instancia autoalojada (Bielik) en cada llamada.",
       "mock": {
         "lowSensitivity": "baja sensibilidad",
         "noPii": "sin datos personales",
@@ -449,14 +449,14 @@
       "policy": "03 Motor de políticas",
       "routing": "04 Enrutamiento"
     },
-    "subhead": "GovAI es un registro de agentes de IA con clasificación automática del riesgo y análisis de brechas frente a cada requisito del AI Act, y una pasarela de seguridad que aplica esa misma clasificación en tiempo real: escanea los datos personales, los contrasta con la política, dirige la llamada al proveedor adecuado y registra cada llamada antes de que la respuesta vuelva al agente.",
-    "title": "Cumplimiento del AI Act con la plataforma GovAI."
+    "subhead": "GOVai es un registro de agentes de IA con clasificación automática del riesgo y análisis de brechas frente a cada requisito del AI Act, y una pasarela de seguridad que aplica esa misma clasificación en tiempo real: escanea los datos personales, los contrasta con la política, dirige la llamada al proveedor adecuado y registra cada llamada antes de que la respuesta vuelva al agente.",
+    "title": "Cumplimiento del AI Act con la plataforma GOVai."
   },
   "meta": {
-    "description": "GovAI es un registro de agentes de IA con clasificación automática del riesgo y análisis de brechas frente al AI Act de la UE, y una pasarela de seguridad que aplica esa misma clasificación en tiempo real en cada llamada.",
+    "description": "GOVai es un registro de agentes de IA con clasificación automática del riesgo y análisis de brechas frente al AI Act de la UE, y una pasarela de seguridad que aplica esa misma clasificación en tiempo real en cada llamada.",
     "ogDescription": "Registro de agentes de IA, clasificación automática del riesgo, análisis de brechas frente al AI Act de la UE y una pasarela de seguridad que aplica las políticas en tiempo real.",
-    "ogTitle": "GovAI: aplicación del AI Act de la UE en tiempo real",
-    "title": "GovAI: aplicación del AI Act de la UE en tiempo real"
+    "ogTitle": "GOVai: aplicación del AI Act de la UE en tiempo real",
+    "title": "GOVai: aplicación del AI Act de la UE en tiempo real"
   },
   "onboarding": {
     "demo": {
@@ -468,11 +468,11 @@
       "step": "implantación · paso"
     },
     "eyebrow": "Implantación",
-    "lead": "Sin proyecto de migración. GovAI habla la API que sus agentes ya utilizan.",
+    "lead": "Sin proyecto de migración. GOVai habla la API que sus agentes ya utilizan.",
     "steps": {
       "pointAgent": {
-        "text": "Basta con cambiar una base URL. GovAI habla la API OpenAI Chat Completions, así que no cambia nada más.",
-        "title": "Apunte el agente a GovAI"
+        "text": "Basta con cambiar una base URL. GOVai habla la API OpenAI Chat Completions, así que no cambia nada más.",
+        "title": "Apunte el agente a GOVai"
       },
       "policies": {
         "text": "Elija qué está permitido, qué se bloquea y qué requiere intervención humana, por agente y por tipo de datos.",
@@ -483,7 +483,7 @@
         "title": "Pase a producción con pruebas"
       },
       "register": {
-        "text": "Añada el agente al registro; GovAI propone un nivel de riesgo según el AI Act en función de su uso.",
+        "text": "Añada el agente al registro; GOVai propone un nivel de riesgo según el AI Act en función de su uso.",
         "title": "Registre y clasifique"
       }
     },
