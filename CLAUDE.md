@@ -41,6 +41,9 @@ izolowane przez Row Level Security) + opcjonalnie instancje dedykowane.
 - Klucze obce nie podlegają RLS — powiązania z obiektami organizacji przez złożony FK `(tenant_id, x_id)` albo jawną kontrolę w API.
 - `platform_db()` tylko: logowanie, panel super-admina (`/platform/*`), zadania tła. Każda operacja super-admina → `platform_audit_log`.
 - `audit_log` jest niezmienny (trigger). Nie dodawaj UPDATE/DELETE na nim (wyjątek: reset danych organizacji demo z `app.audit_purge`).
+- Autoryzacja w API przez **uprawnienia**, nie role: `Depends(require_permission(permissions.X))` /
+  `user.has_permission(...)` (kody w `api/services/permissions.py`, katalog i szablony ról w migracji 031,
+  opis `docs/permissions.md`). Nowe `require_role(...)` i porównania `user.role == ...` w routerach są błędem.
 
 ### Baza i migracje
 - Każda zmiana schematu = nowy plik `db/migrations/NNN_opis.sql`, **idempotentny** (`IF NOT EXISTS`, `ON CONFLICT`, bloki `DO $$`).

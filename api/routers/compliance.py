@@ -13,13 +13,14 @@ from fastapi import APIRouter, Depends, HTTPException, Query
 from pydantic import BaseModel
 
 from database import platform_db
-from dependencies.auth import CurrentUser, get_current_user, require_role
+from dependencies.auth import CurrentUser, get_current_user, require_permission
+from services import permissions
 from i18n import DEFAULT_LOCALE, get_locale, localized, t
 from repositories import compliance_repository as compliance_repo
 
 router = APIRouter(prefix="/compliance", tags=["compliance"])
 
-_WRITE_ROLES = require_role("partner", "it_admin")
+_WRITE_ROLES = require_permission(permissions.REQUIREMENTS_MANAGE)
 
 
 class RequirementCreate(BaseModel):
@@ -126,7 +127,7 @@ async def update_requirement(req_id: str, data: RequirementUpdate, user: Current
 
 
 @router.delete("/{req_id}")
-async def delete_requirement(req_id: str, user: CurrentUser = Depends(require_role("partner"))):
+async def delete_requirement(req_id: str, user: CurrentUser = Depends(require_permission(permissions.REQUIREMENTS_DELETE))):
     """Trwałe usunięcie wymagania."""
     # Jawna kontrola konieczna: polityka RLS katalogu przy DELETE sprawdza tylko
     # USING (widoczność), a wiersze platformy są widoczne dla organizacji.

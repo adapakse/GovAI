@@ -15,7 +15,8 @@ from typing import Any
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
 
-from dependencies.auth import CurrentUser, get_current_user, require_role
+from dependencies.auth import CurrentUser, get_current_user, require_permission
+from services import permissions
 from i18n import localized, t
 from repositories import settings_repository as repo
 from services import settings_service
@@ -23,7 +24,7 @@ from services import settings_service
 logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/settings", tags=["settings"])
 
-_IT_ADMIN = require_role("it_admin")
+_IT_ADMIN = require_permission(permissions.SETTINGS_EDIT)
 
 
 async def _ADMIN(user: CurrentUser = Depends(get_current_user, scope="function")) -> CurrentUser:

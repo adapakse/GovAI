@@ -4,7 +4,8 @@ from typing import Optional
 
 from fastapi import APIRouter, Depends, HTTPException, Query
 
-from dependencies.auth import CurrentUser, get_current_user, require_role
+from dependencies.auth import CurrentUser, get_current_user, require_permission
+from services import permissions
 from i18n import t
 from repositories import audit_repository as audit_repo
 from services import settings_service
@@ -13,7 +14,7 @@ from services.block_reasons import localize_block_reason
 logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/audit", tags=["audit"])
 
-_AUDIT_ROLES = require_role("partner", "it_admin", "compliance_officer", "associate")
+_AUDIT_ROLES = require_permission(permissions.AUDIT_READ)
 
 
 @router.get("")

@@ -5,7 +5,8 @@ from uuid import uuid4
 from fastapi import APIRouter, Depends, HTTPException, Query
 from pydantic import BaseModel, field_validator
 
-from dependencies.auth import CurrentUser, get_current_user, require_role
+from dependencies.auth import CurrentUser, get_current_user, require_permission
+from services import permissions
 from i18n import t
 from repositories import agents_repository as agents_repo
 from repositories import policies_repository as policies_repo
@@ -13,7 +14,7 @@ from repositories import policies_repository as policies_repo
 logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/policies", tags=["policies"])
 
-_WRITE_ROLES = require_role("partner", "it_admin")
+_WRITE_ROLES = require_permission(permissions.POLICIES_MANAGE)
 
 
 class PolicyCreate(BaseModel):

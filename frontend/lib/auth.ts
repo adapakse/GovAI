@@ -19,6 +19,8 @@ export interface AuthUser extends LocalePreference {
   must_change_password?: boolean;
   // Super-admin działający w kontekście cudzej organizacji (POST /platform/tenants/{id}/enter)
   acting_as?: boolean;
+  // Suma uprawnień aktywnych ról (migracja 031, docs/permissions.md); panel przechodzi na nie z `role` stopniowo
+  permissions?: string[];
 }
 
 export interface AuthTenant {
