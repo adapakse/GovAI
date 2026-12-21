@@ -66,6 +66,8 @@
   "empty": "Nema pristupnika. Stvorite prvi da biste dobili registracijski token.",
   "gaps": "praznine u slijedu događaja: {count}",
   "loading": "Učitavanje…",
+  "outdated": "potrebno ažuriranje (≥ 0.2.0)",
+  "outdatedHint": "Pristupnik stariji od 0.2.0 ne provodi faze životnog ciklusa: sustav u fazi „pilot” prihvaća svaki ključ, a odbijanja nemaju kod agent_not_approved.",
   "revoke": {
     "message": "Platforma više neće prihvaćati pristupnik „{name}”: neće preuzeti konfiguracijski paket ni slati događaje. Radnja se ne može poništiti — za ponovnu implementaciju stvorite novi pristupnik.",
     "title": "Opozvati pristupnik?"

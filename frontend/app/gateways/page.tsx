@@ -25,6 +25,17 @@ function isStale(g: Gateway): boolean {
   return Date.now() - new Date(g.last_seen_at).getTime() > STALE_MINUTES * 60_000;
 }
 
+// Bramki starsze niż 0.2.0 nie znają etapów cyklu życia (034): system niezatwierdzony widzą jako zawieszonego,
+// ale etap „pilot” przepuszczają każdym kluczem — panel oznacza je do aktualizacji.
+const LGW_MIN_LIFECYCLE_VERSION = [0, 2, 0];
+function isOutdated(version: string | null | undefined): boolean {
+  const m = /(\d+)\.(\d+)\.(\d+)/.exec(version ?? '');
+  if (!m) return false;
+  const v = [Number(m[1]), Number(m[2]), Number(m[3])];
+  for (let i = 0; i < 3; i++) { if (v[i] !== LGW_MIN_LIFECYCLE_VERSION[i]) return v[i] < LGW_MIN_LIFECYCLE_VERSION[i]; }
+  return false;
+}
+
 export default function GatewaysPage() {
   const t = useTranslations('gateways');
   const tc = useTranslations('common');
@@ -238,7 +249,10 @@ export default function GatewaysPage() {
                   {(g.event_gaps ?? 0) > 0 && <div className="text-xs text-orange-400">{t('gaps', { count: g.event_gaps ?? 0 })}</div>}
                 </td>
                 <td className="px-4 py-3 text-xs text-mgray">{g.deployment_kind ?? '—'}</td>
-                <td className="px-4 py-3 text-xs text-mgray font-mono">{g.gateway_version ?? '—'}</td>
+                <td className="px-4 py-3 text-xs text-mgray font-mono">
+                  {g.gateway_version ?? '—'}
+                  {isOutdated(g.gateway_version) && <div className="text-xs text-orange-400 font-sans" title={t('outdatedHint')}>{t('outdated')}</div>}
+                </td>
                 <td className="px-4 py-3 text-xs text-mgray">{g.last_seen_at ? fmt.dateTime(g.last_seen_at) : '—'}</td>
                 <td className="px-4 py-3 text-xs text-mgray">{g.outbox_pending ?? '—'}</td>
                 <td className="px-4 py-3">

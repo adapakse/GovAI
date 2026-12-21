@@ -66,6 +66,8 @@
   "empty": "Niciun gateway. Creați primul pentru a primi un token de înregistrare.",
   "gaps": "goluri în secvența de evenimente: {count}",
   "loading": "Se încarcă…",
+  "outdated": "necesită actualizare (≥ 0.2.0)",
+  "outdatedHint": "Un gateway mai vechi de 0.2.0 nu impune etapele ciclului de viață: un sistem în etapa „pilot” acceptă orice cheie, iar refuzurile nu au codul agent_not_approved.",
   "revoke": {
     "message": "Gateway-ul „{name}” nu va mai fi acceptat de platformă: nu va descărca pachetul de configurare și nu va trimite evenimente. Operațiunea nu poate fi anulată — pentru reimplementare, creați un gateway nou.",
     "title": "Revocați gateway-ul?"

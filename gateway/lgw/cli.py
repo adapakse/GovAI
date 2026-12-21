@@ -111,6 +111,13 @@ def cmd_status(cfg: LgwSettings) -> dict:
     }
     if b:
         p = b.payload
+        # Cykl życia (0.2.0): czy organizacja egzekwuje etapy i ilu agentów bramka odrzuci jako niezatwierdzonych
+        agents = p.get("agents") or []
+        out["lifecycle"] = {
+            "enforced": bool((p.get("tenant") or {}).get("lifecycle_enforced")),
+            "not_approved_agents": sum(1 for a in agents if a.get("status_source") == "lifecycle"),
+            "pilot_agents": sum(1 for a in agents if a.get("lifecycle_stage") == "pilot"),
+        }
         out["bundle"] = {
             "digest": b.digest, "issued_at": b.issued_at, "received_at": _iso(b.received_at),
             "age_days": round(b.age_days(), 2), "max_stale_days": b.max_stale_days, "stale": b.is_stale(),

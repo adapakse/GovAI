@@ -146,6 +146,11 @@ def test_events_import_metadata_only_idempotent_with_gaps(api, org_a, org_b, lgw
     # sprawdzamy więc konkretnie nasze zdarzenie, nie wszystkie wiersze)
     assert admin_val("SELECT count(*) FROM audit_log WHERE call_id = $1", uuid.UUID(foreign["event_id"])) == 0
     assert admin_val("SELECT last_event_seq FROM gateways WHERE id = $1", uuid.UUID(lgw.gateway_id)) == 4
+    # LGW ≥ 0.2.0 raportuje odmowę cyklu życia (034) — platforma musi ją przyjąć
+    r = lgw.request("POST", "/edge/v1/events", {"events": [_event(org_a.agent_id, 7, event_type="agent_not_approved", policy_result="blocked",
+                                                                 block_reason_code="agent_not_approved", block_reason_params={"stage": "proposed", "reason": "not_approved"})]})
+    assert r.status_code == 200, r.text
+    assert admin_val("SELECT last_event_seq FROM gateways WHERE id = $1", uuid.UUID(lgw.gateway_id)) == 7
 
 
 def test_oversight_event_creates_case_without_content(api, org_a, lgw):
