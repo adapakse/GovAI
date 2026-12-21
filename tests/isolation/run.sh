@@ -52,6 +52,7 @@ MSYS_NO_PATHCONV=1 docker run --rm \
     -e GOVAI_DB_PASSWORD="$DB_PASSWORD" \
     -e GOVAI_DB_APP_PASSWORD="$DB_APP_PASSWORD" \
     -e TENANT_BASE_DOMAINS="$TENANT_BASE_DOMAINS" \
+    -e GOVAI_API_URL="${GOVAI_API_URL:-http://api:8000}" \
     -e PYTHONDONTWRITEBYTECODE=1 \
     python:3.12-slim sh -c \
     "pip install -q --root-user-action=ignore --disable-pip-version-check pytest pytest-asyncio httpx asyncpg bcrypt websockets cryptography \

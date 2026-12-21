@@ -50,7 +50,9 @@ METADATA_FIELDS = {
 ATTRIBUTION_FIELDS = {"feature", "end_user", "client", "api_key_id", "auth_via", "user_id"}
 EVENT_TYPES = {"call_completed", "blocked", "llm_error", "model_not_allowed", "no_eligible_provider",
                "unknown_agent", "agent_inactive", "oversight_pending", "oversight_required", "content_viewed",
-               "budget_exceeded"}
+               "budget_exceeded",
+               # LGW ≥ 0.2.0: system AI poza etapem pilot/production przy egzekwowaniu cyklu życia (034)
+               "agent_not_approved"}
 POLICY_RESULTS = {"allowed", "blocked", "oversight_required", "error"}
 
 

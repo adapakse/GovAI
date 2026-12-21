@@ -66,6 +66,8 @@
   "empty": "Brak bramek. Utwórz pierwszą, żeby otrzymać token rejestracyjny.",
   "gaps": "luki w sekwencji zdarzeń: {count}",
   "loading": "Wczytywanie…",
+  "outdated": "wymaga aktualizacji (≥ 0.2.0)",
+  "outdatedHint": "Bramka starsza niż 0.2.0 nie egzekwuje etapów cyklu życia: system w etapie „pilot” przyjmuje każdy klucz, a odmowa nie ma kodu agent_not_approved.",
   "revoke": {
     "message": "Bramka „{name}” przestanie być akceptowana przez platformę: nie pobierze pakietu konfiguracji ani nie wyśle zdarzeń. Operacji nie można cofnąć — do ponownego wdrożenia utwórz nową bramkę.",
     "title": "Unieważnić bramkę?"

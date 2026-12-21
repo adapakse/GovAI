@@ -66,6 +66,8 @@
   "empty": "Nessun gateway. Crea il primo per ricevere un token di registrazione.",
   "gaps": "lacune nella sequenza degli eventi: {count}",
   "loading": "Caricamento…",
+  "outdated": "aggiornamento richiesto (≥ 0.2.0)",
+  "outdatedHint": "Un gateway più vecchio di 0.2.0 non applica le fasi del ciclo di vita: un sistema in fase “pilota” accetta qualsiasi chiave e i rifiuti non hanno il codice agent_not_approved.",
   "revoke": {
     "message": "Il gateway “{name}” non sarà più accettato dalla piattaforma: non scaricherà il pacchetto di configurazione né invierà eventi. Operazione irreversibile — per ridistribuire, crea un nuovo gateway.",
     "title": "Revocare il gateway?"

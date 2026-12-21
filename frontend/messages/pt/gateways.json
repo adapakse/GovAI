@@ -66,6 +66,8 @@
   "empty": "Ainda não há gateways. Crie o primeiro para receber um token de registo.",
   "gaps": "lacunas na sequência de eventos: {count}",
   "loading": "A carregar…",
+  "outdated": "atualização necessária (≥ 0.2.0)",
+  "outdatedHint": "Um gateway anterior a 0.2.0 não aplica as fases do ciclo de vida: um sistema na fase «piloto» aceita qualquer chave e as recusas não têm o código agent_not_approved.",
   "revoke": {
     "message": "O gateway «{name}» deixará de ser aceite pela plataforma: não obterá o pacote de configuração nem enviará eventos. Não é possível anular — para reimplementar, crie um novo gateway.",
     "title": "Revogar o gateway?"

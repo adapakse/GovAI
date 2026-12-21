@@ -396,6 +396,7 @@ z `Accept-Language` (11 języków), inaczej w domyślnym języku organizacji.
 | 400 | `provider_invalid_request` | dostawca odrzucił parametry |
 | 401 | `missing_auth`, `invalid_api_key`, `invalid_token` | uwierzytelnienie |
 | 403 | `api_key_agent_mismatch`, `agent_not_registered`, `agent_inactive`, `tenant_inactive` | dostęp |
+| 403 | `agent_not_approved` | system AI agenta nie jest zatwierdzony do ruchu (organizacja egzekwuje cykl życia, `docs/ai-systems.md`): `error.stage` = etap systemu, `error.reason` = `not_approved` (etap inny niż pilot/produkcja) albo `pilot_key_required` (etap pilot, a klucz API nie jest pilotażowy); wymaga akceptacji w panelu lub klucza pilotażowego — **nie ponawiać** |
 | 403 | `call_blocked` | polityka organizacji (`error.policy_id`, `error.call_id`) |
 | 403 | `pii_detected` | `pii_mode = block` |
 | 429 | `provider_rate_limited` | limit dostawcy |
