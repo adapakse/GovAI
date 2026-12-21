@@ -22,6 +22,111 @@
     "subtitle": "Dejanja skrbnikov platforme: ustvarjanje in spreminjanje organizacij, ponastavitve gesel, vstopi v kontekst organizacij.",
     "title": "Dnevnik platforme"
   },
+  "catalog": {
+    "addressee": {
+      "both": "ponudnik in uvajalec",
+      "deployer": "uvajalec",
+      "provider": "ponudnik"
+    },
+    "cancel": "Prekliči",
+    "changeKind": {
+      "changed": "spremenjena",
+      "date_shift": "prestavljen rok",
+      "editorial": "redakcijska",
+      "new": "nova",
+      "relaxed": "omiljena",
+      "unchanged": "nespremenjena",
+      "withdrawn": "umaknjena"
+    },
+    "delete": "Izbriši",
+    "deleteItemTitle": "Izbrišem postavko?",
+    "documentsCount": "{n} dok.",
+    "download": "Prenesi",
+    "edit": "Uredi",
+    "editItem": "Urejanje postavke",
+    "empty": "Ni izdaj.",
+    "fields": {
+      "effectiveFrom": "Velja od",
+      "jurisdiction": "Jurisdikcija",
+      "notes": "Opomba",
+      "preparedBy": "Pripravil(a)",
+      "reviewedBy": "Pravni pregledovalec",
+      "title": "Naslov",
+      "version": "Različica"
+    },
+    "informative": "informativna (brez izjave)",
+    "item": {
+      "article": "Člen",
+      "deadlineDays": "Rok (dni)",
+      "declKey": "Ključ izjave agenta",
+      "effectiveTo": "Velja do",
+      "key": "Ključ",
+      "keyAuto": "izpeljan iz člena",
+      "quote": "Citat iz akta",
+      "quoteHint": "Dobesedni odlomek pravnega akta — postavka brez citata ne bi smela prestati pregleda.",
+      "riskLevel": "Raven tveganja",
+      "severity": "Resnost",
+      "supersedesHint": "prazno = isti ključ v prejšnji izdaji",
+      "supersedesKey": "Nadomešča (ključ)",
+      "text": "Besedilo zahteve"
+    },
+    "itemCols": {
+      "addressee": "Naslovnik",
+      "change": "Vrsta spremembe",
+      "effective": "Velja",
+      "key": "Člen / ključ",
+      "title": "Zahteva"
+    },
+    "itemsCount": "{n} postavk",
+    "lockedHint": "Objavljena ali nadomeščena izdaja — samo za branje. Nadaljnje spremembe gredo v novo izdajo.",
+    "newItem": "+ Postavka",
+    "newRelease": "+ Nova izdaja",
+    "newSource": "+ Vir",
+    "noAccess": "Samo superadministrator platforme.",
+    "noDocuments": "Ni naloženih dokumentov.",
+    "noItems": "Ta izdaja še nima postavk.",
+    "publish": "Objavi",
+    "publishConfirm": "Objavi",
+    "publishMessage": "Objava je nepovratna: izdaja doseže vse organizacije s to jurisdikcijo, prejšnja izdaja je nadomeščena, izjave pa preidejo na nove različice zahtev (spremenjene in omiljene zahtevajo ponovno potrditev). Vnesite ime pravnega pregledovalca.",
+    "publishTitle": "Objava izdaje {version}",
+    "published": "Objavljeno. Prenesene izjave: {moved}, za ponovno potrditev: {revalidation}.",
+    "publishedAt": "Objavljeno",
+    "reviewerPlaceholder": "npr. odv. Anna Nowak",
+    "save": "Shrani",
+    "source": {
+      "authoritative": "uradni vir",
+      "fetchNotes": "Kako pridobiti naslednjo različico",
+      "identifier": "Identifikator",
+      "key": "Ključ",
+      "kind": "Vrsta",
+      "nonAuthoritative": "komentar",
+      "publisher": "Izdajatelj",
+      "versionDate": "Datum različice"
+    },
+    "sourceKind": {
+      "amending_regulation": "uredba o spremembi",
+      "authority_notice": "obvestilo organa",
+      "commentary": "komentar",
+      "consolidated_text": "prečiščeno besedilo",
+      "implementing_act": "izvedbeni akt",
+      "national_act": "nacionalni zakon",
+      "regulation": "uredba"
+    },
+    "sourcesHint": "Akti, prečiščena besedila in obvestila organov z naslovom objave; naloženo besedilo akta je podlaga izdaje.",
+    "sourcesLabel": "Viri",
+    "sourcesTitle": "Pravni viri",
+    "status": {
+      "draft": "osnutek",
+      "in_review": "v pregledu",
+      "published": "objavljena",
+      "superseded": "nadomeščena"
+    },
+    "subtitle": "Različičen katalog po jurisdikcijah: osnutek → pravni pregled → objava. Organizacije vidijo le objavljene izdaje; objava prenese izjave na nove različice zahtev.",
+    "title": "Katalog zahtev — izdaje",
+    "toDraft": "Nazaj v osnutek",
+    "toReview": "V pravni pregled",
+    "upload": "Naloži besedilo"
+  },
   "tenants": {
     "actingExpired": "Seja v kontekstu organizacije je potekla (60 minut) — vrnjeni ste na ploščo platforme. Za nadaljevanje ponovno vstopite v organizacijo.",
     "actions": {
@@ -88,6 +193,8 @@
       "slugPreview": "Poddomena organizacije: {slug}",
       "title": "Nova organizacija"
     },
+    "jurisdictions": "Jurisdikcije",
+    "jurisdictionsHint": "Kode, ločene z vejico, npr. EU, PL. Nacionalni katalogi so brezplačen dodatek, ki se tu vklopi za vsako organizacijo.",
     "loading": "Nalaganje...",
     "noAccess": "Plošča organizacij je na voljo samo skrbniku platforme.",
     "own": "(vaša organizacija)",

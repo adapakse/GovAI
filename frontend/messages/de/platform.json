@@ -22,6 +22,111 @@
     "subtitle": "Vorgänge der Plattformadministratoren: Anlegen und Ändern von Organisationen, Passwort-Zurücksetzungen, Wechsel in den Kontext von Organisationen.",
     "title": "Plattformprotokoll"
   },
+  "catalog": {
+    "addressee": {
+      "both": "Anbieter und Betreiber",
+      "deployer": "Betreiber",
+      "provider": "Anbieter"
+    },
+    "cancel": "Abbrechen",
+    "changeKind": {
+      "changed": "geändert",
+      "date_shift": "Terminverschiebung",
+      "editorial": "redaktionell",
+      "new": "neu",
+      "relaxed": "gelockert",
+      "unchanged": "unverändert",
+      "withdrawn": "zurückgezogen"
+    },
+    "delete": "Löschen",
+    "deleteItemTitle": "Position löschen?",
+    "documentsCount": "{n} Dok.",
+    "download": "Herunterladen",
+    "edit": "Bearbeiten",
+    "editItem": "Position bearbeiten",
+    "empty": "Keine Ausgaben.",
+    "fields": {
+      "effectiveFrom": "Gültig ab",
+      "jurisdiction": "Jurisdiktion",
+      "notes": "Notiz",
+      "preparedBy": "Erstellt von",
+      "reviewedBy": "Juristische Prüfung",
+      "title": "Titel",
+      "version": "Version"
+    },
+    "informative": "informativ (ohne Erklärung)",
+    "item": {
+      "article": "Artikel",
+      "deadlineDays": "Frist (Tage)",
+      "declKey": "Erklärungsschlüssel des Agenten",
+      "effectiveTo": "Gültig bis",
+      "key": "Schlüssel",
+      "keyAuto": "aus dem Artikel abgeleitet",
+      "quote": "Zitat aus dem Rechtsakt",
+      "quoteHint": "Wörtlicher Auszug aus dem Rechtsakt — ohne Zitat sollte eine Position die Prüfung nicht bestehen.",
+      "riskLevel": "Risikostufe",
+      "severity": "Schwere",
+      "supersedesHint": "leer = gleicher Schlüssel in der vorherigen Ausgabe",
+      "supersedesKey": "Ersetzt (Schlüssel)",
+      "text": "Anforderungstext"
+    },
+    "itemCols": {
+      "addressee": "Adressat",
+      "change": "Änderungsart",
+      "effective": "Gültig",
+      "key": "Artikel / Schlüssel",
+      "title": "Anforderung"
+    },
+    "itemsCount": "{n} Positionen",
+    "lockedHint": "Veröffentlichte oder ersetzte Ausgabe — schreibgeschützt. Weitere Änderungen kommen in eine neue Ausgabe.",
+    "newItem": "+ Position",
+    "newRelease": "+ Neue Ausgabe",
+    "newSource": "+ Quelle",
+    "noAccess": "Nur Plattform-Super-Admin.",
+    "noDocuments": "Keine Dokumente hochgeladen.",
+    "noItems": "Diese Ausgabe hat noch keine Positionen.",
+    "publish": "Veröffentlichen",
+    "publishConfirm": "Veröffentlichen",
+    "publishMessage": "Die Veröffentlichung ist unumkehrbar: Die Ausgabe erreicht alle Organisationen dieser Jurisdiktion, die vorherige Ausgabe wird ersetzt und Erklärungen wandern auf die neuen Anforderungsversionen (geänderte und gelockerte müssen erneut validiert werden). Namen der juristischen Prüferin / des Prüfers eingeben.",
+    "publishTitle": "Ausgabe {version} veröffentlichen",
+    "published": "Veröffentlicht. Übertragene Erklärungen: {moved}, erneut zu validieren: {revalidation}.",
+    "publishedAt": "Veröffentlicht",
+    "reviewerPlaceholder": "z. B. RA Anna Nowak",
+    "save": "Speichern",
+    "source": {
+      "authoritative": "amtliche Quelle",
+      "fetchNotes": "So wird die nächste Fassung bezogen",
+      "identifier": "Kennung",
+      "key": "Schlüssel",
+      "kind": "Art",
+      "nonAuthoritative": "Kommentar",
+      "publisher": "Herausgeber",
+      "versionDate": "Versionsdatum"
+    },
+    "sourceKind": {
+      "amending_regulation": "Änderungsverordnung",
+      "authority_notice": "Behördenmitteilung",
+      "commentary": "Kommentar",
+      "consolidated_text": "konsolidierte Fassung",
+      "implementing_act": "Durchführungsrechtsakt",
+      "national_act": "nationales Gesetz",
+      "regulation": "Verordnung"
+    },
+    "sourcesHint": "Rechtsakte, konsolidierte Fassungen und Behördenmitteilungen mit Fundstelle; der hochgeladene Text des Rechtsakts ist Grundlage einer Ausgabe.",
+    "sourcesLabel": "Quellen",
+    "sourcesTitle": "Rechtsquellen",
+    "status": {
+      "draft": "Entwurf",
+      "in_review": "in Prüfung",
+      "published": "veröffentlicht",
+      "superseded": "ersetzt"
+    },
+    "subtitle": "Versionierter Katalog je Jurisdiktion: Entwurf → juristische Prüfung → Veröffentlichung. Organisationen sehen nur veröffentlichte Ausgaben; die Veröffentlichung überträgt Erklärungen auf die neuen Anforderungsversionen.",
+    "title": "Anforderungskatalog — Ausgaben",
+    "toDraft": "Zurück zum Entwurf",
+    "toReview": "Zur juristischen Prüfung",
+    "upload": "Text hochladen"
+  },
   "tenants": {
     "actingExpired": "Die Sitzung im Kontext der Organisation ist abgelaufen (60 Minuten) — Sie sind zurück in der Plattformverwaltung. Um fortzufahren, wechseln Sie erneut in die Organisation.",
     "actions": {
@@ -88,6 +193,8 @@
       "slugPreview": "Subdomain der Organisation: {slug}",
       "title": "Neue Organisation"
     },
+    "jurisdictions": "Jurisdiktionen",
+    "jurisdictionsHint": "Codes durch Komma getrennt, z. B. EU, PL. Nationale Kataloge sind ein kostenloses Add-on, hier je Organisation aktiviert.",
     "loading": "Wird geladen...",
     "noAccess": "Die Organisationsverwaltung steht nur dem Plattformadministrator zur Verfügung.",
     "own": "(Ihre Organisation)",

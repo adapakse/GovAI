@@ -33,7 +33,7 @@ from i18n import localized, t
 from repositories import ai_systems_repository as systems_repo
 from repositories import assessment_repository as repo
 from repositories import compliance_repository as compliance_repo
-from services import evidence_storage, permissions
+from services import catalog, evidence_storage, permissions
 
 router = APIRouter(tags=["assessment"])
 
@@ -81,7 +81,9 @@ async def _self_approval_allowed(user: CurrentUser) -> bool:
 async def obligations(system_id: str, user: CurrentUser = Depends(get_current_user, scope="function")):
     system = await _system_or_404(system_id)
     risk = system["risk_level"] or "minimal"
-    reqs = await compliance_repo.list_requirements(risk, active_only=True)
+    jurisdictions = list(system["jurisdictions"]) if system["jurisdictions"] else None   # pusta = jurysdykcje organizacji
+    reqs = [r for r in await compliance_repo.list_requirements(risk, active_only=True, jurisdictions=jurisdictions)
+            if catalog.applies_to_system(dict(r), dict(system))]
     own = {str(o["requirement_id"]): o for o in await repo.obligations_for_system(system_id)}
     evid = {str(e["requirement_id"]): e for e in await repo.evidence_counts(system_id)}
     acts = {str(a["requirement_id"]): a["n"] for a in await repo.open_action_counts(system_id)}
@@ -91,7 +93,8 @@ async def obligations(system_id: str, user: CurrentUser = Depends(get_current_us
         for key, entry in (row["compliance_decl"] or {}).items():
             if isinstance(entry, dict) and entry.get("status") in DECLARED and key not in agent_decl:
                 agent_decl[key] = entry
-    items, counts = [], {"declared": 0, "validated": 0, "rejected": 0, "gaps": 0, "with_evidence": 0, "total": 0}
+    items, counts = [], {"declared": 0, "validated": 0, "rejected": 0, "gaps": 0, "with_evidence": 0, "total": 0,
+                         "upcoming": 0, "needs_revalidation": 0, "informative": 0}
     for r in reqs:
         rid = str(r["id"])
         o = own.get(rid)
@@ -99,6 +102,10 @@ async def obligations(system_id: str, user: CurrentUser = Depends(get_current_us
             "requirement_id": rid, "article_ref": r["article_ref"], "title": r["requirement_title"],
             "text": r["requirement_text"], "severity": r["default_severity"], "deadline_days": r["default_deadline_days"],
             "decl_key": r["decl_key"], "is_platform": r["is_platform"],
+            "jurisdiction": r["jurisdiction"], "release_version": r["release_version"], "change_kind": r["change_kind"],
+            "addressee": r["addressee"], "informative": r["informative"], "upcoming": r["upcoming"],
+            "effective_from": r["effective_from"].isoformat() if r["effective_from"] else None,
+            "needs_revalidation": False,
             "declared_status": None, "declared_note": None, "declared_by_name": None, "declared_at": None, "declared_source": None,
             "validation_status": "pending", "validation_note": None, "validated_by_name": None, "validated_at": None,
             "evidence_count": int(evid[rid]["n"]) if rid in evid else 0,
@@ -113,11 +120,20 @@ async def obligations(system_id: str, user: CurrentUser = Depends(get_current_us
                 "validation_status": o["validation_status"], "validation_note": o["validation_note"],
                 "validated_by_name": o["validated_by_name"],
                 "validated_at": o["validated_at"].isoformat() if o["validated_at"] else None,
+                "needs_revalidation": bool(o["needs_revalidation"]),
             })
         elif r["decl_key"] and r["decl_key"] in agent_decl:
             e = agent_decl[r["decl_key"]]
             item.update({"declared_status": e["status"], "declared_note": e.get("notes") or None, "declared_source": "agent"})
+        if item["informative"]:
+            counts["informative"] += 1
+            items.append(item)
+            continue                      # pozycja informacyjna: bez deklaracji i bez luki
         counts["total"] += 1
+        if item["upcoming"]:
+            counts["upcoming"] += 1
+        if item["needs_revalidation"]:
+            counts["needs_revalidation"] += 1
         if item["declared_status"]:
             counts["declared"] += 1
         if item["validation_status"] == "validated":

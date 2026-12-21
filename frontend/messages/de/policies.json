@@ -49,8 +49,10 @@
     "article": "Artikel",
     "days": "{count, plural, one {# Tag} other {# Tage}}",
     "deleteConfirm": "Anforderung „{title}“ löschen?",
+    "informative": "informativ",
     "noDeclKey": "keine Selbsterklärung",
-    "title": "Titel"
+    "title": "Titel",
+    "upcoming": "gilt ab {date}"
   },
   "rule": {
     "activate": "Aktivieren",

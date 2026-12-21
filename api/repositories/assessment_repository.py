@@ -19,7 +19,7 @@ async def obligations_for_system(system_id: str):
     """Deklaracje i walidacje systemu z nazwiskami autorów (jedno zapytanie, klucz = requirement_id)."""
     pool = get_pool()
     return await pool.fetch(
-        f"""SELECT o.requirement_id, o.declared_status, o.declared_note, o.declared_at, o.declared_by,
+        f"""SELECT o.requirement_id, o.declared_status, o.declared_note, o.declared_at, o.declared_by, o.needs_revalidation,
                    {_USER.replace('u.', 'd.')} AS declared_by_name,
                    o.validation_status, o.validation_note, o.validated_at, o.validated_by,
                    {_USER.replace('u.', 'v.')} AS validated_by_name
@@ -73,7 +73,7 @@ async def declare(system_id: str, requirement_id: str, status: str, note: Option
                declared_status = EXCLUDED.declared_status, declared_note = EXCLUDED.declared_note,
                declared_by = EXCLUDED.declared_by, declared_at = NOW(),
                validation_status = 'pending', validation_note = NULL, validated_by = NULL, validated_at = NULL,
-               updated_at = NOW()
+               needs_revalidation = false, updated_at = NOW()
            RETURNING *""",
         system_id, requirement_id, status, note, user_id,
     )
@@ -90,7 +90,7 @@ async def validate(system_id: str, requirement_id: str, status: str, note: Optio
     pool = get_pool()
     return await pool.fetchrow(
         """UPDATE system_obligations SET validation_status = $3, validation_note = $4, validated_by = $5,
-                  validated_at = NOW(), updated_at = NOW()
+                  validated_at = NOW(), needs_revalidation = false, updated_at = NOW()
            WHERE system_id = $1 AND requirement_id = $2 RETURNING *""",
         system_id, requirement_id, status, note, user_id,
     )

@@ -1,0 +1,29 @@
+{
+  "errors": {
+    "document_empty": "Il file è vuoto.",
+    "document_not_found": "Documento inesistente.",
+    "document_too_large": "Il file supera il limite di {limit} MB.",
+    "document_type_not_allowed": "Tipo di file non consentito: {mime}.",
+    "invalid_addressee": "Destinatario non valido (provider, deployer, both).",
+    "invalid_change_kind": "Tipo di modifica non valido.",
+    "invalid_fetch_method": "Metodo di acquisizione non valido (manual, rss, api).",
+    "invalid_jurisdiction": "La giurisdizione è un codice di due lettere (EU, PL, …).",
+    "invalid_key": "Chiave del requisito: giurisdizione.minuscole_cifre_underscore, es. eu.art_9.",
+    "invalid_relation_kind": "Relazione con il requisito UE non valida.",
+    "invalid_risk_level": "Livello di rischio non valido.",
+    "invalid_severity": "Gravità non valida (critical, major, minor).",
+    "invalid_source_kind": "Tipo di fonte non valido.",
+    "invalid_status": "Stati consentiti: draft, in_review (la pubblicazione è una chiamata separata).",
+    "item_fields_required": "Una voce richiede livello di rischio, articolo, titolo e testo.",
+    "item_key_exists": "Una voce con chiave {key} è già in questa edizione.",
+    "item_not_found": "Voce inesistente in questa edizione.",
+    "release_empty": "Un’edizione senza voci non può essere pubblicata.",
+    "release_exists": "Un’edizione con questa versione esiste già in questa giurisdizione.",
+    "release_locked": "Edizione pubblicata o sostituita — le modifiche vanno in una nuova edizione.",
+    "release_not_found": "Edizione del catalogo inesistente.",
+    "source_exists": "Una fonte con questa chiave esiste già.",
+    "source_fields_required": "Una fonte richiede chiave, giurisdizione, tipo, titolo e URL.",
+    "source_not_found": "Fonte normativa inesistente.",
+    "supersedes_not_found": "Nessun requisito pubblicato con chiave {key} che questa voce possa sostituire."
+  }
+}

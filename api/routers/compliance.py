@@ -167,6 +167,9 @@ def _to_dict(row) -> dict:
     d["requirement_title"] = localized(d.pop("title_i18n", None), d.get("requirement_title"))
     d["requirement_text"] = localized(d.pop("text_i18n", None), d.get("requirement_text"))
     d["id"] = str(d["id"])
-    if hasattr(d.get("created_at"), "isoformat"):
-        d["created_at"] = d["created_at"].isoformat()
+    for k in ("created_at", "effective_from", "effective_to"):
+        if hasattr(d.get(k), "isoformat"):
+            d[k] = d[k].isoformat()
+    if d.get("release_id") is not None:
+        d["release_id"] = str(d["release_id"])
     return d

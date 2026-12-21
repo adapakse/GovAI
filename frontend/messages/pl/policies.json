@@ -49,8 +49,10 @@
     "article": "Artykuł",
     "days": "{count, plural, one {# dzień} few {# dni} many {# dni} other {# dnia}}",
     "deleteConfirm": "Usunąć wymaganie \"{title}\"?",
+    "informative": "informacyjne",
     "noDeclKey": "brak samo-deklaracji",
-    "title": "Tytuł"
+    "title": "Tytuł",
+    "upcoming": "nadchodzi od {date}"
   },
   "rule": {
     "activate": "Aktywuj",

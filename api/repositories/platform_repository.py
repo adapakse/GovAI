@@ -15,7 +15,7 @@ from database import get_pool
 
 DEMO_TEMPLATE_TENANT_ID = "d0000000-0000-0000-0000-000000000001"   # govai-demo — szablon polityk
 
-_TENANT_COLUMNS = "t.id, t.slug, t.name, t.status, t.is_demo, t.profile, t.demo_dataset, t.created_at, t.updated_at, t.deleted_at"
+_TENANT_COLUMNS = "t.id, t.slug, t.name, t.status, t.is_demo, t.profile, t.demo_dataset, t.jurisdictions, t.created_at, t.updated_at, t.deleted_at"
 
 
 async def list_tenants() -> list:
@@ -58,14 +58,16 @@ async def insert_tenant(slug: str, name: str):
 
 
 async def update_tenant(tenant_id: str, name: Optional[str], status: Optional[str],
-                        profile: Optional[str] = None, is_demo: Optional[bool] = None):
+                        profile: Optional[str] = None, is_demo: Optional[bool] = None,
+                        jurisdictions: Optional[list[str]] = None):
     return await get_pool().fetchrow(
         f"""UPDATE tenants AS t
             SET name = COALESCE($2, t.name), status = COALESCE($3, t.status),
-                profile = COALESCE($4, t.profile), is_demo = COALESCE($5, t.is_demo), updated_at = NOW()
+                profile = COALESCE($4, t.profile), is_demo = COALESCE($5, t.is_demo),
+                jurisdictions = COALESCE($6::text[], t.jurisdictions), updated_at = NOW()
             WHERE t.id = $1 AND t.deleted_at IS NULL
             RETURNING {_TENANT_COLUMNS}""",
-        tenant_id, name, status, profile, is_demo,
+        tenant_id, name, status, profile, is_demo, jurisdictions,
     )
 
 

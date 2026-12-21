@@ -1,0 +1,29 @@
+{
+  "errors": {
+    "document_empty": "Datoteka je prazna.",
+    "document_not_found": "Ne postoji takav dokument.",
+    "document_too_large": "Datoteka premašuje ograničenje od {limit} MB.",
+    "document_type_not_allowed": "Nedopuštena vrsta datoteke: {mime}.",
+    "invalid_addressee": "Nevažeći adresat (provider, deployer, both).",
+    "invalid_change_kind": "Nevažeća vrsta promjene.",
+    "invalid_fetch_method": "Nevažeći način dohvaćanja (manual, rss, api).",
+    "invalid_jurisdiction": "Jurisdikcija je dvoslovni kod (EU, PL, …).",
+    "invalid_key": "Ključ zahtjeva: jurisdikcija.mala_slova_znamenke_podvlake, npr. eu.art_9.",
+    "invalid_relation_kind": "Nevažeći odnos prema zahtjevu EU-a.",
+    "invalid_risk_level": "Nevažeća razina rizika.",
+    "invalid_severity": "Nevažeća težina (critical, major, minor).",
+    "invalid_source_kind": "Nevažeća vrsta izvora.",
+    "invalid_status": "Dopušteni statusi: draft, in_review (objava je zaseban poziv).",
+    "item_fields_required": "Stavka zahtijeva razinu rizika, članak, naslov i tekst.",
+    "item_key_exists": "Stavka s ključem {key} već je u ovom izdanju.",
+    "item_not_found": "Ne postoji takva stavka u ovom izdanju.",
+    "release_empty": "Izdanje bez stavki ne može se objaviti.",
+    "release_exists": "Izdanje s ovom verzijom već postoji u ovoj jurisdikciji.",
+    "release_locked": "Izdanje je objavljeno ili zamijenjeno — promjene idu u novo izdanje.",
+    "release_not_found": "Ne postoji takvo izdanje kataloga.",
+    "source_exists": "Izvor s ovim ključem već postoji.",
+    "source_fields_required": "Izvor zahtijeva ključ, jurisdikciju, vrstu, naslov i URL.",
+    "source_not_found": "Ne postoji takav pravni izvor.",
+    "supersedes_not_found": "Nema objavljenog zahtjeva s ključem {key} koji bi ova stavka zamijenila."
+  }
+}

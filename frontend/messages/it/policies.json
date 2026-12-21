@@ -49,8 +49,10 @@
     "article": "Articolo",
     "days": "{count, plural, one {# giorno} other {# giorni}}",
     "deleteConfirm": "Eliminare il requisito \"{title}\"?",
+    "informative": "informativo",
     "noDeclKey": "nessuna autodichiarazione",
-    "title": "Titolo"
+    "title": "Titolo",
+    "upcoming": "in vigore dal {date}"
   },
   "rule": {
     "activate": "Attiva",

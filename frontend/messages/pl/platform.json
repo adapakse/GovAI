@@ -22,6 +22,111 @@
     "subtitle": "Operacje administratorów platformy: zakładanie i zmiany organizacji, resety haseł, wejścia w kontekst organizacji.",
     "title": "Dziennik platformy"
   },
+  "catalog": {
+    "addressee": {
+      "both": "dostawca i wdrażający",
+      "deployer": "wdrażający",
+      "provider": "dostawca"
+    },
+    "cancel": "Anuluj",
+    "changeKind": {
+      "changed": "zmienione",
+      "date_shift": "przesunięty termin",
+      "editorial": "redakcyjne",
+      "new": "nowe",
+      "relaxed": "złagodzone",
+      "unchanged": "bez zmian",
+      "withdrawn": "wycofane"
+    },
+    "delete": "Usuń",
+    "deleteItemTitle": "Usunąć pozycję?",
+    "documentsCount": "{n} dok.",
+    "download": "Pobierz",
+    "edit": "Edytuj",
+    "editItem": "Edycja pozycji",
+    "empty": "Brak wydań.",
+    "fields": {
+      "effectiveFrom": "Obowiązuje od",
+      "jurisdiction": "Jurysdykcja",
+      "notes": "Notatka",
+      "preparedBy": "Przygotował(a)",
+      "reviewedBy": "Recenzent prawny",
+      "title": "Tytuł",
+      "version": "Wersja"
+    },
+    "informative": "informacyjne (bez deklaracji)",
+    "item": {
+      "article": "Artykuł",
+      "deadlineDays": "Termin (dni)",
+      "declKey": "Klucz deklaracji agenta",
+      "effectiveTo": "Obowiązuje do",
+      "key": "Klucz",
+      "keyAuto": "automatycznie z artykułu",
+      "quote": "Cytat z aktu",
+      "quoteHint": "Dosłowny fragment aktu prawnego — bez cytatu pozycja nie powinna przejść przeglądu.",
+      "riskLevel": "Poziom ryzyka",
+      "severity": "Waga",
+      "supersedesHint": "puste = ten sam klucz w poprzednim wydaniu",
+      "supersedesKey": "Zastępuje (klucz)",
+      "text": "Treść wymagania"
+    },
+    "itemCols": {
+      "addressee": "Adresat",
+      "change": "Rodzaj zmiany",
+      "effective": "Obowiązuje",
+      "key": "Artykuł / klucz",
+      "title": "Wymaganie"
+    },
+    "itemsCount": "{n} pozycji",
+    "lockedHint": "Wydanie opublikowane lub zastąpione — bez zmian. Kolejne zmiany to nowe wydanie.",
+    "newItem": "+ Pozycja",
+    "newRelease": "+ Nowe wydanie",
+    "newSource": "+ Źródło",
+    "noAccess": "Tylko super-admin platformy.",
+    "noDocuments": "Brak wgranych dokumentów.",
+    "noItems": "Wydanie nie ma jeszcze pozycji.",
+    "publish": "Opublikuj",
+    "publishConfirm": "Publikuję",
+    "publishMessage": "Publikacja jest nieodwracalna: wydanie trafia do wszystkich organizacji z tą jurysdykcją, poprzednie wydanie zostaje zastąpione, deklaracje przechodzą na nowe wersje wymagań (zmienione i złagodzone — do ponownej walidacji). Podaj imię i nazwisko recenzenta prawnego.",
+    "publishTitle": "Publikacja wydania {version}",
+    "published": "Opublikowano. Przeniesione deklaracje: {moved}, do ponownej walidacji: {revalidation}.",
+    "publishedAt": "Opublikowano",
+    "reviewerPlaceholder": "np. r.pr. Anna Nowak",
+    "save": "Zapisz",
+    "source": {
+      "authoritative": "źródło urzędowe",
+      "fetchNotes": "Jak pobrać kolejną wersję",
+      "identifier": "Identyfikator",
+      "key": "Klucz",
+      "kind": "Rodzaj",
+      "nonAuthoritative": "opracowanie",
+      "publisher": "Wydawca",
+      "versionDate": "Data wersji"
+    },
+    "sourceKind": {
+      "amending_regulation": "rozporządzenie zmieniające",
+      "authority_notice": "komunikat organu",
+      "commentary": "opracowanie",
+      "consolidated_text": "tekst skonsolidowany",
+      "implementing_act": "akt wykonawczy",
+      "national_act": "ustawa krajowa",
+      "regulation": "rozporządzenie"
+    },
+    "sourcesHint": "Akty, wersje skonsolidowane i komunikaty organów z adresem publikacji; wgrany tekst aktu jest podstawą wydania.",
+    "sourcesLabel": "Źródła",
+    "sourcesTitle": "Źródła prawa",
+    "status": {
+      "draft": "szkic",
+      "in_review": "w przeglądzie",
+      "published": "opublikowane",
+      "superseded": "zastąpione"
+    },
+    "subtitle": "Wersjonowany katalog per jurysdykcja: szkic → przegląd prawny → publikacja. Organizacje widzą wyłącznie wydania opublikowane; publikacja przenosi deklaracje na nowe wersje wymagań.",
+    "title": "Katalog wymagań — wydania",
+    "toDraft": "Wróć do szkicu",
+    "toReview": "Do przeglądu prawnego",
+    "upload": "Wgraj tekst"
+  },
   "tenants": {
     "actingExpired": "Sesja w kontekście organizacji wygasła (60 minut) — wróciłeś do panelu platformy. Aby kontynuować, wejdź do organizacji ponownie.",
     "actions": {
@@ -88,6 +193,8 @@
       "slugPreview": "Subdomena organizacji: {slug}",
       "title": "Nowa organizacja"
     },
+    "jurisdictions": "Jurysdykcje",
+    "jurisdictionsHint": "Kody rozdzielone przecinkami, np. EU, PL. Krajowe katalogi to bezpłatny dodatek włączany tu per organizacja.",
     "loading": "Ładowanie...",
     "noAccess": "Panel organizacji jest dostępny tylko dla administratora platformy.",
     "own": "(Twoja organizacja)",

@@ -1,0 +1,29 @@
+{
+  "errors": {
+    "document_empty": "Le fichier est vide.",
+    "document_not_found": "Document introuvable.",
+    "document_too_large": "Le fichier dépasse la limite de {limit} Mo.",
+    "document_type_not_allowed": "Type de fichier non autorisé : {mime}.",
+    "invalid_addressee": "Destinataire invalide (provider, deployer, both).",
+    "invalid_change_kind": "Type de changement invalide.",
+    "invalid_fetch_method": "Méthode d’obtention invalide (manual, rss, api).",
+    "invalid_jurisdiction": "La juridiction est un code à deux lettres (EU, PL, …).",
+    "invalid_key": "Clé d’exigence : juridiction.minuscules_chiffres_soulignés, p. ex. eu.art_9.",
+    "invalid_relation_kind": "Relation avec l’exigence UE invalide.",
+    "invalid_risk_level": "Niveau de risque invalide.",
+    "invalid_severity": "Gravité invalide (critical, major, minor).",
+    "invalid_source_kind": "Type de source invalide.",
+    "invalid_status": "Statuts autorisés : draft, in_review (la publication est un appel distinct).",
+    "item_fields_required": "Un élément nécessite un niveau de risque, un article, un titre et un texte.",
+    "item_key_exists": "Un élément avec la clé {key} est déjà dans cette édition.",
+    "item_not_found": "Élément introuvable dans cette édition.",
+    "release_empty": "Une édition sans éléments ne peut pas être publiée.",
+    "release_exists": "Une édition avec cette version existe déjà dans cette juridiction.",
+    "release_locked": "Édition publiée ou remplacée — les modifications vont dans une nouvelle édition.",
+    "release_not_found": "Édition du catalogue introuvable.",
+    "source_exists": "Une source avec cette clé existe déjà.",
+    "source_fields_required": "Une source nécessite une clé, une juridiction, un type, un titre et une URL.",
+    "source_not_found": "Source juridique introuvable.",
+    "supersedes_not_found": "Aucune exigence publiée avec la clé {key} que cet élément pourrait remplacer."
+  }
+}

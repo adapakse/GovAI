@@ -35,6 +35,7 @@ const ADMIN_NAV: { href: string; label: string; icon: React.ReactNode; access: N
   { href: '/api-keys',         label: 'apiKeys', icon: <KeyIcon />, access: 'orgAdmin' },
   { href: '/gateways',         label: 'gateways', icon: <ProvidersIcon />, access: 'orgAdmin' },
   { href: '/platform/tenants', label: 'tenants', icon: <TenantsIcon />, access: 'superAdmin' },
+  { href: '/platform/catalog', label: 'catalog', icon: <PoliciesIcon />, access: 'superAdmin' },
   { href: '/platform/audit',   label: 'platformAudit', icon: <AuditIcon />, access: 'superAdmin' },
 ];
 

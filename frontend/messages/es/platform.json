@@ -22,6 +22,111 @@
     "subtitle": "Operaciones de los administradores de la plataforma: alta y cambios de organizaciones, restablecimientos de contraseñas y accesos al contexto de organizaciones.",
     "title": "Registro de la plataforma"
   },
+  "catalog": {
+    "addressee": {
+      "both": "proveedor y responsable del despliegue",
+      "deployer": "responsable del despliegue",
+      "provider": "proveedor"
+    },
+    "cancel": "Cancelar",
+    "changeKind": {
+      "changed": "modificado",
+      "date_shift": "plazo desplazado",
+      "editorial": "editorial",
+      "new": "nuevo",
+      "relaxed": "flexibilizado",
+      "unchanged": "sin cambios",
+      "withdrawn": "retirado"
+    },
+    "delete": "Eliminar",
+    "deleteItemTitle": "¿Eliminar el elemento?",
+    "documentsCount": "{n} doc.",
+    "download": "Descargar",
+    "edit": "Editar",
+    "editItem": "Editar elemento",
+    "empty": "Sin ediciones.",
+    "fields": {
+      "effectiveFrom": "Vigente desde",
+      "jurisdiction": "Jurisdicción",
+      "notes": "Notas",
+      "preparedBy": "Preparado por",
+      "reviewedBy": "Revisor jurídico",
+      "title": "Título",
+      "version": "Versión"
+    },
+    "informative": "informativo (sin declaración)",
+    "item": {
+      "article": "Artículo",
+      "deadlineDays": "Plazo (días)",
+      "declKey": "Clave de declaración del agente",
+      "effectiveTo": "Vigente hasta",
+      "key": "Clave",
+      "keyAuto": "derivada del artículo",
+      "quote": "Cita del acto",
+      "quoteHint": "Fragmento literal del acto jurídico — un elemento sin cita no debería superar la revisión.",
+      "riskLevel": "Nivel de riesgo",
+      "severity": "Gravedad",
+      "supersedesHint": "vacío = misma clave en la edición anterior",
+      "supersedesKey": "Sustituye (clave)",
+      "text": "Texto del requisito"
+    },
+    "itemCols": {
+      "addressee": "Destinatario",
+      "change": "Tipo de cambio",
+      "effective": "Vigencia",
+      "key": "Artículo / clave",
+      "title": "Requisito"
+    },
+    "itemsCount": "{n} elementos",
+    "lockedHint": "Edición publicada o sustituida — solo lectura. Los cambios posteriores van en una nueva edición.",
+    "newItem": "+ Elemento",
+    "newRelease": "+ Nueva edición",
+    "newSource": "+ Fuente",
+    "noAccess": "Solo superadministrador de la plataforma.",
+    "noDocuments": "No hay documentos cargados.",
+    "noItems": "Esta edición aún no tiene elementos.",
+    "publish": "Publicar",
+    "publishConfirm": "Publicar",
+    "publishMessage": "La publicación es irreversible: la edición llega a todas las organizaciones de esta jurisdicción, la edición anterior queda sustituida y las declaraciones pasan a las nuevas versiones de los requisitos (las modificadas y flexibilizadas requieren revalidación). Indique el nombre del revisor jurídico.",
+    "publishTitle": "Publicar la edición {version}",
+    "published": "Publicada. Declaraciones trasladadas: {moved}, pendientes de revalidar: {revalidation}.",
+    "publishedAt": "Publicado",
+    "reviewerPlaceholder": "p. ej. Anna Nowak, abogada",
+    "save": "Guardar",
+    "source": {
+      "authoritative": "fuente oficial",
+      "fetchNotes": "Cómo obtener la siguiente versión",
+      "identifier": "Identificador",
+      "key": "Clave",
+      "kind": "Tipo",
+      "nonAuthoritative": "comentario",
+      "publisher": "Editor",
+      "versionDate": "Fecha de versión"
+    },
+    "sourceKind": {
+      "amending_regulation": "reglamento modificativo",
+      "authority_notice": "comunicación de autoridad",
+      "commentary": "comentario",
+      "consolidated_text": "texto consolidado",
+      "implementing_act": "acto de ejecución",
+      "national_act": "ley nacional",
+      "regulation": "reglamento"
+    },
+    "sourcesHint": "Actos, textos consolidados y comunicaciones de autoridades con su dirección de publicación; el texto del acto cargado es la base de una edición.",
+    "sourcesLabel": "Fuentes",
+    "sourcesTitle": "Fuentes jurídicas",
+    "status": {
+      "draft": "borrador",
+      "in_review": "en revisión",
+      "published": "publicada",
+      "superseded": "sustituida"
+    },
+    "subtitle": "Catálogo versionado por jurisdicción: borrador → revisión jurídica → publicación. Las organizaciones solo ven ediciones publicadas; publicar traslada las declaraciones a las nuevas versiones de los requisitos.",
+    "title": "Catálogo de requisitos — ediciones",
+    "toDraft": "Volver a borrador",
+    "toReview": "Enviar a revisión jurídica",
+    "upload": "Cargar texto"
+  },
   "tenants": {
     "actingExpired": "La sesión en el contexto de la organización ha caducado (60 minutos) y has vuelto al panel de la plataforma. Para continuar, vuelve a entrar en la organización.",
     "actions": {
@@ -88,6 +193,8 @@
       "slugPreview": "Subdominio de la organización: {slug}",
       "title": "Nueva organización"
     },
+    "jurisdictions": "Jurisdicciones",
+    "jurisdictionsHint": "Códigos separados por comas, p. ej. EU, PL. Los catálogos nacionales son un complemento gratuito que se activa aquí por organización.",
     "loading": "Cargando...",
     "noAccess": "El panel de organizaciones solo está disponible para el administrador de la plataforma.",
     "own": "(tu organización)",
