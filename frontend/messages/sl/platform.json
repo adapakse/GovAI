@@ -45,6 +45,49 @@
     "edit": "Uredi",
     "editItem": "Urejanje postavke",
     "empty": "Ni izdaj.",
+    "extract": {
+      "accept": "Sprejmi",
+      "acceptEdited": "Sprejmi s popravkom",
+      "acceptRate": "{pct}% sprejetih brez popravka",
+      "baseLatest": "zadnja objavljena",
+      "baseRelease": "Osnovna izdaja",
+      "cols": {
+        "proposal": "Predlog",
+        "quote": "Navedek iz akta",
+        "review": "Pregled"
+      },
+      "confidence": {
+        "high": "visoka",
+        "low": "nizka",
+        "medium": "srednja"
+      },
+      "document": "Dokument vira",
+      "edit": "Popravi in sprejmi",
+      "editNote": "Opomba pregledovalca",
+      "editTitle": "Popravek pregledovalca",
+      "empty": "Za to izdajo ni izvlečkov.",
+      "hint": "Model prejme prejšnjo izdajo in besedilo, razdeljeno na člene; vsak predlog ima navedek, preverjen znak za znakom — postavke brez navedka so zavrnjene. Sprejem ustvari postavko izdaje; popravek šteje kot človeška sprememba.",
+      "newKey": "nova zahteva",
+      "noDocuments": "Za vire te jurisdikcije ni naloženih dokumentov — naložite besedilo akta v razdelku »Pravni viri«.",
+      "noItems": "Model ni predlagal nobene razlike.",
+      "reject": "Zavrni",
+      "rejectNote": "razlog zavrnitve",
+      "review": {
+        "accepted": "sprejeto",
+        "edited": "sprejeto s popravkom",
+        "proposed": "za pregled",
+        "rejected": "zavrnjeno"
+      },
+      "run": "Zaženi izvleček",
+      "running": "Analiza…",
+      "stats": "{items} predlogov od {proposed} · zavrnjeni brez navedka: {noQuote} · napačna shema: {schema}",
+      "status": {
+        "done": "končano",
+        "failed": "napaka",
+        "running": "v teku"
+      },
+      "title": "Izvleček razlik kataloga iz besedila akta (model)"
+    },
     "fields": {
       "effectiveFrom": "Velja od",
       "jurisdiction": "Jurisdikcija",

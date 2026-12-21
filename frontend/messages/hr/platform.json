@@ -45,6 +45,49 @@
     "edit": "Uredi",
     "editItem": "Uređivanje stavke",
     "empty": "Nema izdanja.",
+    "extract": {
+      "accept": "Prihvati",
+      "acceptEdited": "Prihvati s ispravkom",
+      "acceptRate": "{pct}% prihvaćeno bez ispravka",
+      "baseLatest": "posljednje objavljeno",
+      "baseRelease": "Osnovno izdanje",
+      "cols": {
+        "proposal": "Prijedlog",
+        "quote": "Citat iz akta",
+        "review": "Pregled"
+      },
+      "confidence": {
+        "high": "visoka",
+        "low": "niska",
+        "medium": "srednja"
+      },
+      "document": "Dokument izvora",
+      "edit": "Ispravi i prihvati",
+      "editNote": "Napomena recenzenta",
+      "editTitle": "Ispravak recenzenta",
+      "empty": "Nema ekstrakcija za ovo izdanje.",
+      "hint": "Model prima prethodno izdanje i tekst podijeljen na članke; svaki prijedlog ima citat provjeren znak po znak — stavke bez citata se odbijaju. Prihvaćanje stvara stavku izdanja; ispravak se računa kao ljudska promjena.",
+      "newKey": "novi zahtjev",
+      "noDocuments": "Nema učitanih dokumenata za izvore ove jurisdikcije — učitajte tekst akta u odjeljku „Pravni izvori”.",
+      "noItems": "Model nije predložio nijednu razliku.",
+      "reject": "Odbij",
+      "rejectNote": "razlog odbijanja",
+      "review": {
+        "accepted": "prihvaćeno",
+        "edited": "prihvaćeno s ispravkom",
+        "proposed": "za pregled",
+        "rejected": "odbijeno"
+      },
+      "run": "Pokreni ekstrakciju",
+      "running": "Analiza…",
+      "stats": "{items} prijedloga od {proposed} · odbijeno bez citata: {noQuote} · pogrešna shema: {schema}",
+      "status": {
+        "done": "dovršena",
+        "failed": "greška",
+        "running": "u tijeku"
+      },
+      "title": "Ekstrakcija razlika kataloga iz teksta akta (model)"
+    },
     "fields": {
       "effectiveFrom": "Vrijedi od",
       "jurisdiction": "Jurisdikcija",

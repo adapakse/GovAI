@@ -45,6 +45,49 @@
     "edit": "Editar",
     "editItem": "Editar item",
     "empty": "Sem edições.",
+    "extract": {
+      "accept": "Aceitar",
+      "acceptEdited": "Aceitar com correção",
+      "acceptRate": "{pct}% aceites sem correção",
+      "baseLatest": "última publicada",
+      "baseRelease": "Edição base",
+      "cols": {
+        "proposal": "Proposta",
+        "quote": "Citação do ato",
+        "review": "Análise"
+      },
+      "confidence": {
+        "high": "elevada",
+        "low": "baixa",
+        "medium": "média"
+      },
+      "document": "Documento da fonte",
+      "edit": "Corrigir e aceitar",
+      "editNote": "Nota do revisor",
+      "editTitle": "Correção do revisor",
+      "empty": "Sem extrações para esta edição.",
+      "hint": "O modelo recebe a edição anterior e o texto dividido em artigos; cada proposta tem uma citação verificada carácter a carácter — itens sem citação são rejeitados. A aceitação cria um item da edição; uma correção conta como alteração humana.",
+      "newKey": "novo requisito",
+      "noDocuments": "Não há documentos carregados para as fontes desta jurisdição — carregue o texto do ato em «Fontes jurídicas».",
+      "noItems": "O modelo não propôs diferenças.",
+      "reject": "Rejeitar",
+      "rejectNote": "motivo da rejeição",
+      "review": {
+        "accepted": "aceite",
+        "edited": "aceite com correção",
+        "proposed": "por analisar",
+        "rejected": "rejeitada"
+      },
+      "run": "Executar extração",
+      "running": "A analisar…",
+      "stats": "{items} propostas de {proposed} · rejeitadas sem citação: {noQuote} · esquema inválido: {schema}",
+      "status": {
+        "done": "concluída",
+        "failed": "erro",
+        "running": "em curso"
+      },
+      "title": "Extração das diferenças do catálogo a partir do texto do ato (modelo)"
+    },
     "fields": {
       "effectiveFrom": "Em vigor desde",
       "jurisdiction": "Jurisdição",

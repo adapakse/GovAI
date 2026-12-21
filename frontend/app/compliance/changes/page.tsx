@@ -7,7 +7,8 @@
 import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { api, ComplianceDelta, ComplianceChangeRelease } from '@/lib/api';
+import { api, downloadImpactReport, ComplianceDelta, ComplianceChangeRelease } from '@/lib/api';
+import RemapPanel from '@/components/RemapPanel';
 import { useFormat } from '@/lib/format';
 
 const PANEL = 'bg-navy rounded-lg border border-blue/30';
@@ -56,7 +57,7 @@ export default function ChangesPage() {
             <thead><tr className="text-xs uppercase tracking-wider text-mgray border-b border-blue/20">
               <th className="text-left px-4 py-2">{t('changes.cols.release')}</th><th className="text-left px-4 py-2">{t('changes.cols.published')}</th>
               <th className="text-left px-4 py-2">{t('changes.cols.status')}</th><th className="text-right px-4 py-2">{t('changes.cols.systems')}</th>
-              <th className="text-right px-4 py-2">{t('changes.cols.deltas')}</th></tr></thead>
+              <th className="text-right px-4 py-2">{t('changes.cols.deltas')}</th><th className="px-4 py-2" /></tr></thead>
             <tbody className="divide-y divide-blue/10">
               {releases.map(r => (
                 <tr key={r.id} className={`hover:bg-dark/40 cursor-pointer ${release === r.id ? 'bg-blue/10' : ''}`} onClick={() => setRelease(release === r.id ? '' : r.id)}>
@@ -66,6 +67,7 @@ export default function ChangesPage() {
                     {r.rollout_status === 'announced' && r.announced_at && <span className="text-xs text-mgray ml-2">{t('changes.announcedAt', { date: fmt.date(r.announced_at) })}</span>}</td>
                   <td className="px-4 py-2 text-right text-mgray">{r.systems}</td>
                   <td className="px-4 py-2 text-right text-white">{r.deltas}</td>
+                  <td className="px-4 py-2 text-right">{r.rollout_status === 'applied' && <button onClick={e => { e.stopPropagation(); downloadImpactReport(r).catch(err => setError(err instanceof Error ? err.message : String(err))); }} className="text-xs px-2 py-1 rounded border border-blue/30 text-teal hover:bg-blue/10">{t('report.pdf')}</button>}</td>
                 </tr>
               ))}
             </tbody>
@@ -99,6 +101,8 @@ export default function ChangesPage() {
           </ul>
         </div>
       ))}
+
+      <RemapPanel />
     </div>
   );
 }

@@ -1,0 +1,71 @@
+{
+  "addressees": {
+    "both": "entrambi",
+    "deployer": "utilizzatore",
+    "provider": "fornitore"
+  },
+  "change_kinds": {
+    "changed": "modificato",
+    "date_shift": "spostamento data",
+    "editorial": "editoriale",
+    "new": "nuovo",
+    "relaxed": "attenuato",
+    "unchanged": "invariato",
+    "withdrawn": "ritirato"
+  },
+  "errors": {
+    "report_not_available": "Il rapporto di impatto è disponibile solo dopo l’applicazione della versione nell’organizzazione.",
+    "suggestion_closed": "Questa proposta è già stata esaminata.",
+    "suggestion_not_found": "Proposta inesistente."
+  },
+  "overall": {
+    "compliant": "conforme",
+    "gaps": "lacune",
+    "unknown": "non valutato",
+    "upcoming_gaps": "lacune imminenti"
+  },
+  "remap": {
+    "action_description": "Azione proposta dal modello dopo l’applicazione della versione {jurisdiction}/{version} ({article}); ruolo esecutore: {role}. Accettata dalla Compliance."
+  },
+  "report": {
+    "actions_title": "Nuove azioni correttive",
+    "changes_title": "Modifiche nella versione",
+    "cols": {
+      "action": "Azione",
+      "addressee": "Destinatario",
+      "after": "Dopo",
+      "article": "Articolo",
+      "before": "Prima",
+      "change": "Modifica",
+      "due": "Scadenza",
+      "effective": "Dal",
+      "identifier": "Identificativo",
+      "indicator": "Indicatore",
+      "new_gaps": "Nuove lacune",
+      "other": "Altre",
+      "owner": "Responsabile",
+      "publisher": "Editore",
+      "quote": "Citazione",
+      "requirement": "Requisito",
+      "revalidate": "Da validare",
+      "severity": "Gravità",
+      "source": "Fonte",
+      "status": "Stato",
+      "system": "Sistema",
+      "version_date": "Versione del"
+    },
+    "footer": "Generato da GOVai dai dati congelati dell’applicazione della versione {release_id}. Il rapporto riflette lo stato al giorno dell’applicazione; i dati non sono modificabili.",
+    "kpi": {
+      "compliant_share": "Quota di sistemi senza lacune",
+      "gaps": "Lacune totali",
+      "needs_revalidation": "Dichiarazioni da rivalidare"
+    },
+    "kpi_title": "Indicatori prima e dopo",
+    "meta": "{org} · versione: {release} · pubblicata {published} · applicata {applied} · revisore della versione: {reviewer}",
+    "none": "Nessun elemento.",
+    "sources_title": "Fonti normative",
+    "summary": "La versione ha interessato {affected} di {total} sistemi di IA: {deltas} differenze, di cui {new_gaps} nuove lacune, {revalidate} dichiarazioni da rivalidare, {reviews} proposte di revisione della classificazione, {shifts} spostamenti di date e {relaxed} attenuazioni o ritiri.",
+    "systems_title": "Sistemi di IA con differenze",
+    "title": "Rapporto di impatto della modifica normativa — {jurisdiction}/{version}"
+  }
+}

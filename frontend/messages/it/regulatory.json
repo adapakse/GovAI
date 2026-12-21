@@ -55,6 +55,58 @@
     },
     "title": "Notifiche"
   },
+  "remap": {
+    "acceptHigh": "Accetta voci ad alta confidenza",
+    "acceptPicked": "Accetta selezionate ({n})",
+    "actionCreated": "azione creata",
+    "applies": {
+      "false": "non si applica",
+      "true": "si applica",
+      "unknown": "dati del passaporto mancanti"
+    },
+    "confidence": {
+      "high": "confidenza alta",
+      "low": "confidenza bassa",
+      "medium": "confidenza media"
+    },
+    "decision": {
+      "accepted": "accettata",
+      "changed_by_human": "modificata da umano"
+    },
+    "declaration": {
+      "closed": "lacuna chiusa",
+      "keep": "dichiarazione attuale",
+      "new_gap": "nuova lacuna",
+      "revalidate": "da rivalidare"
+    },
+    "deterministic": "per regola di applicazione",
+    "dismiss": "Respingi",
+    "hideClosed": "Nascondi esaminate",
+    "hint": "Dopo l’applicazione della versione il modello ha preparato per ogni sistema interessato una proposta: cosa si applica, quali dichiarazioni vanno rivalidate, quali azioni derivano. Nulla cambia senza l’accettazione della Compliance; il livello di rischio non cambia mai automaticamente.",
+    "humanRate": "{pct}% delle voci modificate da un umano",
+    "nonePending": "Nessuna proposta da esaminare.",
+    "note": "Nota",
+    "notePlaceholder": "Nota alla decisione (obbligatoria se respinta)",
+    "openSystem": "Scheda sistema →",
+    "overridden": "modello sovrascritto dalla regola",
+    "riskReview": "proposta revisione classificazione",
+    "roles": {
+      "business": "business",
+      "compliance": "compliance",
+      "it": "IT"
+    },
+    "showClosed": "Mostra esaminate ({n})",
+    "stats": "{n} voci · {high} ad alta confidenza · {overridden} sovrascritte da regola · {unknown} senza dati",
+    "status": {
+      "applied": "accettata",
+      "dismissed": "respinta",
+      "pending_review": "da esaminare"
+    },
+    "title": "Proposte di rimappatura (modello)"
+  },
+  "report": {
+    "pdf": "Rapporto PDF"
+  },
   "rollouts": {
     "cols": {
       "deltas": "Modifiche",

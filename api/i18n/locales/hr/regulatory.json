@@ -1,0 +1,71 @@
+{
+  "addressees": {
+    "both": "oba",
+    "deployer": "subjekt koji uvodi",
+    "provider": "dobavljač"
+  },
+  "change_kinds": {
+    "changed": "izmijenjeno",
+    "date_shift": "pomak roka",
+    "editorial": "redakcijsko",
+    "new": "novo",
+    "relaxed": "ublaženo",
+    "unchanged": "nepromijenjeno",
+    "withdrawn": "povučeno"
+  },
+  "errors": {
+    "report_not_available": "Izvješće o utjecaju dostupno je tek nakon primjene izdanja u organizaciji.",
+    "suggestion_closed": "Ovaj je prijedlog već razmotren.",
+    "suggestion_not_found": "Takav prijedlog ne postoji."
+  },
+  "overall": {
+    "compliant": "usklađen",
+    "gaps": "praznine",
+    "unknown": "nije ocijenjeno",
+    "upcoming_gaps": "nadolazeće praznine"
+  },
+  "remap": {
+    "action_description": "Mjera koju je model predložio nakon primjene izdanja {jurisdiction}/{version} ({article}); izvršna uloga: {role}. Prihvatila usklađenost."
+  },
+  "report": {
+    "actions_title": "Nove korektivne mjere",
+    "changes_title": "Promjene u izdanju",
+    "cols": {
+      "action": "Mjera",
+      "addressee": "Adresat",
+      "after": "Poslije",
+      "article": "Članak",
+      "before": "Prije",
+      "change": "Promjena",
+      "due": "Rok",
+      "effective": "Od",
+      "identifier": "Identifikator",
+      "indicator": "Pokazatelj",
+      "new_gaps": "Nove praznine",
+      "other": "Ostalo",
+      "owner": "Vlasnik",
+      "publisher": "Izdavač",
+      "quote": "Citat",
+      "requirement": "Zahtjev",
+      "revalidate": "Za provjeru",
+      "severity": "Težina",
+      "source": "Izvor",
+      "status": "Status",
+      "system": "Sustav",
+      "version_date": "Verzija od"
+    },
+    "footer": "Generirano u GOVai iz zamrznutih podataka primjene izdanja {release_id}. Izvješće odražava stanje na dan primjene; podaci se ne mogu uređivati.",
+    "kpi": {
+      "compliant_share": "Udio sustava bez praznina",
+      "gaps": "Praznine ukupno",
+      "needs_revalidation": "Izjave za ponovnu provjeru"
+    },
+    "kpi_title": "Pokazatelji prije i poslije",
+    "meta": "{org} · izdanje: {release} · objavljeno {published} · primijenjeno {applied} · recenzent izdanja: {reviewer}",
+    "none": "Nema stavki.",
+    "sources_title": "Pravni izvori",
+    "summary": "Izdanje je zahvatilo {affected} od {total} sustava UI: {deltas} razlika, uključujući {new_gaps} novih praznina, {revalidate} izjava za ponovnu provjeru, {reviews} prijedloga pregleda klasifikacije, {shifts} pomaka rokova i {relaxed} ublažavanja ili povlačenja.",
+    "systems_title": "Sustavi UI s razlikama",
+    "title": "Izvješće o utjecaju regulatorne promjene — {jurisdiction}/{version}"
+  }
+}

@@ -55,6 +55,58 @@
     },
     "title": "Notificações"
   },
+  "remap": {
+    "acceptHigh": "Aceitar itens de confiança elevada",
+    "acceptPicked": "Aceitar selecionados ({n})",
+    "actionCreated": "ação criada",
+    "applies": {
+      "false": "não se aplica",
+      "true": "aplica-se",
+      "unknown": "faltam dados do passaporte"
+    },
+    "confidence": {
+      "high": "confiança elevada",
+      "low": "confiança baixa",
+      "medium": "confiança média"
+    },
+    "decision": {
+      "accepted": "aceite",
+      "changed_by_human": "alterado por pessoa"
+    },
+    "declaration": {
+      "closed": "a lacuna desaparece",
+      "keep": "declaração atual",
+      "new_gap": "nova lacuna",
+      "revalidate": "a revalidar"
+    },
+    "deterministic": "por regra de aplicação",
+    "dismiss": "Rejeitar",
+    "hideClosed": "Ocultar analisadas",
+    "hint": "Após a aplicação da edição, o modelo preparou para cada sistema afetado uma proposta: o que se aplica, que declarações exigem revalidação, que ações decorrem. Nada muda sem a aceitação da Conformidade; o nível de risco nunca muda automaticamente.",
+    "humanRate": "{pct}% dos itens alterados por uma pessoa",
+    "nonePending": "Sem propostas por analisar.",
+    "note": "Nota",
+    "notePlaceholder": "Nota da decisão (obrigatória ao rejeitar)",
+    "openSystem": "Ficha do sistema →",
+    "overridden": "modelo sobreposto pela regra",
+    "riskReview": "revisão da classificação proposta",
+    "roles": {
+      "business": "negócio",
+      "compliance": "conformidade",
+      "it": "TI"
+    },
+    "showClosed": "Mostrar analisadas ({n})",
+    "stats": "{n} itens · {high} de confiança elevada · {overridden} sobrepostos por regra · {unknown} sem dados",
+    "status": {
+      "applied": "aceite",
+      "dismissed": "rejeitada",
+      "pending_review": "por analisar"
+    },
+    "title": "Propostas de remapeamento (modelo)"
+  },
+  "report": {
+    "pdf": "Relatório PDF"
+  },
   "rollouts": {
     "cols": {
       "deltas": "Alterações",

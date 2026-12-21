@@ -14,6 +14,7 @@ import { useAuth } from '@/components/AuthProvider';
 import { ConfirmModal, Modal } from '@/components/SecretModal';
 import RiskBadge from '@/components/RiskBadge';
 import { useFormat } from '@/lib/format';
+import ExtractionPanel from '@/components/ExtractionPanel';
 
 const PANEL = 'bg-navy rounded-lg border border-blue/30';
 const INPUT = 'bg-dark border border-blue/30 rounded px-2 py-1.5 text-sm text-white focus:outline-none focus:border-teal w-full';
@@ -207,6 +208,7 @@ export default function CatalogPage() {
                 {!editable && <p className="text-xs text-mgray mt-2">{t('lockedHint')}</p>}
               </div>
               {(selected.status === 'published' || selected.status === 'superseded') && <RolloutsPanel releaseId={selected.id} />}
+              <ExtractionPanel release={selected} releases={releases} sources={sources} editable={!!editable} onChanged={() => { void openRelease(selected.id); void load(); }} />
 
               <div className={PANEL}>
                 <table className="w-full text-sm">

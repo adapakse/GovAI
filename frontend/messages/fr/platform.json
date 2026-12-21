@@ -45,6 +45,49 @@
     "edit": "Modifier",
     "editItem": "Modifier l’élément",
     "empty": "Aucune édition.",
+    "extract": {
+      "accept": "Accepter",
+      "acceptEdited": "Accepter avec correction",
+      "acceptRate": "{pct}% acceptées sans correction",
+      "baseLatest": "dernière publiée",
+      "baseRelease": "Édition de base",
+      "cols": {
+        "proposal": "Proposition",
+        "quote": "Citation de l’acte",
+        "review": "Examen"
+      },
+      "confidence": {
+        "high": "élevée",
+        "low": "faible",
+        "medium": "moyenne"
+      },
+      "document": "Document source",
+      "edit": "Corriger et accepter",
+      "editNote": "Note du réviseur",
+      "editTitle": "Correction du réviseur",
+      "empty": "Aucune extraction pour cette édition.",
+      "hint": "Le modèle reçoit l’édition précédente et le texte découpé en articles ; chaque proposition porte une citation vérifiée caractère par caractère — les éléments sans citation sont rejetés. L’acceptation crée un élément d’édition ; une correction compte comme modification humaine.",
+      "newKey": "nouvelle exigence",
+      "noDocuments": "Aucun document chargé pour les sources de cette juridiction — chargez le texte de l’acte dans « Sources juridiques ».",
+      "noItems": "Le modèle n’a proposé aucune différence.",
+      "reject": "Rejeter",
+      "rejectNote": "motif du rejet",
+      "review": {
+        "accepted": "acceptée",
+        "edited": "acceptée avec correction",
+        "proposed": "à examiner",
+        "rejected": "rejetée"
+      },
+      "run": "Lancer l’extraction",
+      "running": "Analyse…",
+      "stats": "{items} propositions sur {proposed} · rejetées sans citation : {noQuote} · schéma invalide : {schema}",
+      "status": {
+        "done": "terminée",
+        "failed": "erreur",
+        "running": "en cours"
+      },
+      "title": "Extraction des différences du catalogue depuis le texte de l’acte (modèle)"
+    },
     "fields": {
       "effectiveFrom": "En vigueur à partir du",
       "jurisdiction": "Juridiction",
