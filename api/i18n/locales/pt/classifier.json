@@ -1,6 +1,8 @@
 {
   "fallback": {
     "legalBasis": "Erro de classificação — é necessária verificação manual",
-    "obligation": "É necessária a verificação manual da classificação"
-  }
+    "obligation": "É necessária a verificação manual da classificação",
+    "reviewNote": "O classificador não devolveu uma resposta válida — o nível é definido por defeito como mínimo; é necessária verificação manual."
+  },
+  "inconsistentAnnex": "O nível de risco e a categoria do Anexo III são incoerentes (alto risco sem categoria, ou categoria num nível inferior) — é necessária verificação."
 }

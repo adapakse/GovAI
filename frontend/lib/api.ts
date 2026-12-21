@@ -73,6 +73,7 @@ const del   = <T>(path: string) => request<T>('DELETE', path);
 
 export type RiskLevel = 'minimal' | 'limited' | 'high' | 'unacceptable';
 export type AgentStatus = 'active' | 'suspended' | 'quarantined' | 'retired';
+export type ClassificationConfidence = 'high' | 'medium' | 'low';
 export type PolicyResult = 'allowed' | 'blocked' | 'oversight_required' | 'error';
 export type OversightStatus = 'pending' | 'approved' | 'rejected' | 'escalated';
 
@@ -92,6 +93,9 @@ export interface Agent {
   risk_level: RiskLevel;
   annex_iii_cat: string | null;
   legal_basis: string | null;
+  // Pewność automatycznej klasyfikacji (migracja 035): low = do weryfikacji przez człowieka
+  classification_confidence?: ClassificationConfidence | null;
+  classification_note?: string | null;
   status: AgentStatus;
   requires_oversight: boolean;
   model_id: string;
@@ -428,8 +432,10 @@ export interface UsageReport {
   totals: { cost_eur: number; calls: number; tokens_in: number; tokens_out: number; blocked: number;
             budget_blocked: number; errors: number; avg_latency_ms: number };
   timeseries: { bucket: string; cost_eur: number; calls: number; blocked: number }[];
+  // agents: agent_id ('' = zdarzenia bez agenta) → koszt i wywołania w przedziale
+  timeseries_by_agent: { bucket: string; agents: Record<string, { cost_eur: number; calls: number }> }[];
   breakdowns: { agent: UsageRow[]; feature: UsageRow[]; client: UsageRow[]; model: UsageRow[] };
-  filters: { agents: { id: string; name: string }[]; features: string[]; clients: string[] };
+  filters: { agents: { id: string; name: string; status: string }[]; features: string[]; clients: string[] };
   budgets: AgentBudget[];
   month: string;
 }

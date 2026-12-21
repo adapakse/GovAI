@@ -1,6 +1,8 @@
 {
   "fallback": {
     "legalBasis": "Pogreška klasifikacije — potrebna je ručna provjera",
-    "obligation": "Potrebna je ručna provjera klasifikacije"
-  }
+    "obligation": "Potrebna je ručna provjera klasifikacije",
+    "reviewNote": "Klasifikator nije vratio valjan odgovor — razina je zadano postavljena na minimalnu; potrebna je ručna provjera."
+  },
+  "inconsistentAnnex": "Razina rizika i kategorija Priloga III nisu dosljedne (visoki rizik bez kategorije ili kategorija na nižoj razini) — potrebna je provjera."
 }

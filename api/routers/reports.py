@@ -67,6 +67,7 @@ async def get_enterprise_summary(
         "oversight_hist": data["oversight_hist"],
         "top_agents": data["per_agent"][:5],
         "pii_cats": data["pii_cats"],
+        "pii_actions": data["pii_actions"],
         "policy_hits": data["policy_hits"],
     }
 

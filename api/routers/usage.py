@@ -59,6 +59,20 @@ def _fill(rows: list, start: datetime, end: datetime, bucket: str) -> list[dict]
     return out
 
 
+def _agent_series(rows: list, start: datetime, end: datetime, bucket: str) -> list[dict]:
+    """Seria w podziale na agenta: przedział → {agent_id: (koszt, wywołania)}; puste przedziały z pustą mapą."""
+    step = timedelta(hours=1) if bucket == "hour" else timedelta(days=1)
+    by_key: dict[datetime, dict] = {}
+    for r in rows:
+        by_key.setdefault(r["bucket"].replace(tzinfo=timezone.utc), {})[r["agent_id"] or ""] = {
+            "cost_eur": round(float(r["cost_eur"]), 6), "calls": int(r["calls"])}
+    out, cur = [], start
+    while cur < end:
+        out.append({"bucket": cur.isoformat(), "agents": by_key.get(cur, {})})
+        cur += step
+    return out
+
+
 def budget_row(r, now: datetime) -> dict:
     budget = float(r["monthly_budget_eur"] or 0)
     spend = float(r["month_spend_eur"] or 0)
@@ -105,6 +119,8 @@ async def usage(
 
     totals = await repo.usage_totals(*args)
     series = await repo.usage_timeseries(start, end, bucket, agent_id, feature or None, client or None)
+    series_by_agent = await repo.usage_timeseries_by_agent(start, end, bucket, agent_id, feature or None,
+                                                           client or None)
     names = await repo.agent_names()
     breakdowns = {}
     for dim in ("agent", "feature", "client", "model"):
@@ -115,6 +131,10 @@ async def usage(
             "tokens_in": int(r["tokens_in"]), "tokens_out": int(r["tokens_out"]), "blocked": int(r["blocked"]),
         } for r in rows if dim == "agent" or r["key"]]
     filters = await repo.filter_values(start, end)
+    # Filtr agenta: bez wycofanych agentów bez zdarzeń w okresie (wcześniej lista wszystkich agentów organizacji,
+    # więc ponownie rejestrowani agenci powtarzali się pod tą samą nazwą).
+    agent_options = [{"id": r["id"], "name": r["name"], "status": r["status"]}
+                     for r in await repo.agent_filter_options(start, end)]
     now = datetime.now(timezone.utc)
     budgets = [budget_row(r, now) for r in await repo.agents_budget_rows()]
 
@@ -122,9 +142,9 @@ async def usage(
         "period": {"from": d_from.isoformat(), "to": d_to.isoformat(), "bucket": bucket},
         "totals": {k: (round(float(v), 6) if isinstance(v, float) else int(v or 0)) for k, v in dict(totals).items()},
         "timeseries": _fill(series, start, end, bucket),
+        "timeseries_by_agent": _agent_series(series_by_agent, start, end, bucket),
         "breakdowns": breakdowns,
-        "filters": {"agents": [{"id": k, "name": v} for k, v in sorted(names.items(), key=lambda kv: kv[1].lower())],
-                    **filters},
+        "filters": {"agents": agent_options, **filters},
         "budgets": budgets,
         "month": now.strftime("%Y-%m"),
     }

@@ -71,8 +71,11 @@
   "chart": {
     "calls": "Pozivi",
     "cost": "Trošak",
-    "titleDaily": "Trošak i pozivi po danu (UTC)",
-    "titleHourly": "Trošak i pozivi po satu (UTC)"
+    "empty": "Nema poziva",
+    "other": "Ostali agenti: {count}",
+    "titleDaily": "Dnevni trošak i pozivi po agentima (UTC)",
+    "titleHourly": "Trošak i pozivi po satu po agentima (UTC)",
+    "total": "Ukupno"
   },
   "edit": {
     "alwaysNotified": "Uvijek obaviješteni: administratori organizacije, vlasnik agenta ({owner}) i tehnički kontakt ({technical}). Adrese odvojite novim retkom ili zarezom.",
@@ -95,7 +98,8 @@
     "agent": "Agent",
     "all": "Svi",
     "client": "Klijent (aplikacija)",
-    "feature": "Funkcija"
+    "feature": "Funkcija",
+    "retired": "povučen"
   },
   "kpi": {
     "avgCost": "prosječno {value} / poziv",

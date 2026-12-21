@@ -20,8 +20,8 @@
     "calls": "Pozivi",
     "cost": "Trošak API-ja",
     "costSub": "ukupno",
-    "pii": "Incidenti s osobnim podacima",
-    "piiSub": "otkriveno"
+    "pii": "PII incidenti",
+    "piiSub": "{n} poziva s osobnim podacima"
   },
   "loading": "Učitavanje podataka...",
   "oversight": {

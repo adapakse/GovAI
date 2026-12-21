@@ -64,7 +64,7 @@ izolowane przez Row Level Security) + opcjonalnie instancje dedykowane.
   z `frontend/app/globals.css`, które dają jasny (domyślny) albo ciemny motyw (`<html data-theme="dark">`).
   Żadnych kolorów szesnastkowych w komponentach; nowy odcień = nowy token w `tailwind.config.js` + obu motywach w `globals.css`.
 - Tekst na wypełnionym kolorowym tle (przyciski, plakietki) to `text-onaccent`, nie `text-white` (w jasnym motywie `white` jest granatem).
-- Wykresy Recharts biorą kolory z `chartTheme()` (`frontend/lib/theme.ts`). Wybór motywu: `users.theme` (035) + ciasteczko `govai_theme`.
+- Wykresy Recharts biorą kolory z `chartTheme()` (`frontend/lib/theme.ts`). Wybór motywu: `users.theme` (036) + ciasteczko `govai_theme`.
 
 ### i18n (11 języków)
 - Teksty UI/API/gateway/landing tylko przez klucze tłumaczeń; nowy klucz we **wszystkich** językach

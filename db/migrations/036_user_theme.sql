@@ -1,4 +1,4 @@
--- 035: motyw interfejsu użytkownika (jasny domyślny / ciemny), krok 1c przebudowy panelu.
+-- 036: motyw interfejsu użytkownika (jasny domyślny / ciemny), krok 1c przebudowy panelu.
 -- NULL = domyślny motyw (jasny). Analogicznie do users.locale.
 
 ALTER TABLE users ADD COLUMN IF NOT EXISTS theme TEXT;

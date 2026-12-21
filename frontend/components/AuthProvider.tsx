@@ -56,7 +56,7 @@ export default function AuthProvider({ children }: { children: React.ReactNode }
             return;
           }
         }
-        // Motyw z profilu (035) — bez przeładowania: wystarczy atrybut na <html> i ciasteczko na kolejne rendery.
+        // Motyw z profilu (036) — bez przeładowania: wystarczy atrybut na <html> i ciasteczko na kolejne rendery.
         // Brak wyboru w profilu (null) nie nadpisuje ciasteczka tej przeglądarki.
         if (isTheme(stored.theme) && stored.theme !== getActiveTheme()) {
           applyTheme(stored.theme);

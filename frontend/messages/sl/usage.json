@@ -71,8 +71,11 @@
   "chart": {
     "calls": "Klici",
     "cost": "Strošek",
-    "titleDaily": "Strošek in klici na dan (UTC)",
-    "titleHourly": "Strošek in klici na uro (UTC)"
+    "empty": "Ni klicev",
+    "other": "Drugi agenti: {count}",
+    "titleDaily": "Dnevni stroški in klici po agentih (UTC)",
+    "titleHourly": "Urni stroški in klici po agentih (UTC)",
+    "total": "Skupaj"
   },
   "edit": {
     "alwaysNotified": "Vedno obveščeni: skrbniki organizacije, lastnik agenta ({owner}) in tehnični kontakt ({technical}). Naslove ločite z novo vrstico ali vejico.",
@@ -95,7 +98,8 @@
     "agent": "Agent",
     "all": "Vsi",
     "client": "Odjemalec (aplikacija)",
-    "feature": "Funkcija"
+    "feature": "Funkcija",
+    "retired": "umaknjen"
   },
   "kpi": {
     "avgCost": "povprečno {value} / klic",

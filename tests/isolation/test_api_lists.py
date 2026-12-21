@@ -82,6 +82,27 @@ def test_enterprise_report_counts_only_own_agents(api, orgs):
         assert r.json()["agents_count"] == 3, r.json()
 
 
+def test_enterprise_report_pii_incidents_separate_from_detections(api, orgs):
+    """„Incydenty PII” to suma składowych (blokada polityki PII, tryb cienia, dane osobowe poza
+    deklaracją agenta) — osobno od „wywołań z danymi osobowymi” (pii_calls), które u agentów
+    przetwarzających je z założenia są normalną pracą, nie incydentem."""
+    for org in orgs:
+        r = api.get("/reports/enterprise", headers=auth(org.token))
+        assert r.status_code == 200, r.text
+        body = r.json()
+        kpi = body["kpi"]
+        for key in ("pii_calls", "pii_incidents", "pii_blocked", "pii_shadow_would_block",
+                    "pii_undeclared", "pii_output_calls", "agents_declared_pd"):
+            assert key in kpi, f"{org.label}: brak {key} w kpi: {kpi}"
+            assert int(kpi[key] or 0) >= 0
+        assert int(kpi["pii_incidents"]) == (
+            int(kpi["pii_blocked"]) + int(kpi["pii_shadow_would_block"]) + int(kpi["pii_undeclared"])
+        ), f"{org.label}: {kpi}"
+        assert isinstance(body["pii_actions"], list)
+        for row in body["pii_actions"]:
+            assert row["action"] in ("allow", "audit", "pseudonymize", "mask", "block"), row
+
+
 def test_pending_oversight_only_own(api, orgs):
     for org in orgs:
         r = api.get("/oversight/pending", headers=auth(org.token))

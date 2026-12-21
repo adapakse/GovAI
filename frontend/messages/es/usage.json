@@ -71,8 +71,11 @@
   "chart": {
     "calls": "Llamadas",
     "cost": "Coste",
-    "titleDaily": "Coste y llamadas por día (UTC)",
-    "titleHourly": "Coste y llamadas por hora (UTC)"
+    "empty": "Sin llamadas",
+    "other": "Otros agentes: {count}",
+    "titleDaily": "Coste y llamadas diarios por agente (UTC)",
+    "titleHourly": "Coste y llamadas por hora por agente (UTC)",
+    "total": "Total"
   },
   "edit": {
     "alwaysNotified": "Siempre notificados: administradores de la organización, propietario del agente ({owner}) y contacto técnico ({technical}). Separe las direcciones con una nueva línea o una coma.",
@@ -95,7 +98,8 @@
     "agent": "Agente",
     "all": "Todos",
     "client": "Cliente (aplicación)",
-    "feature": "Función"
+    "feature": "Función",
+    "retired": "retirado"
   },
   "kpi": {
     "avgCost": "media {value} / llamada",

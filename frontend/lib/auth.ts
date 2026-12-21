@@ -21,7 +21,7 @@ export interface AuthUser extends LocalePreference {
   acting_as?: boolean;
   // Suma uprawnień aktywnych ról (migracja 031, docs/permissions.md); panel przechodzi na nie z `role` stopniowo
   permissions?: string[];
-  // Motyw interfejsu z profilu (035): 'light' | 'dark'; null = domyślny (jasny)
+  // Motyw interfejsu z profilu (036): 'light' | 'dark'; null = domyślny (jasny)
   theme?: string | null;
 }
 

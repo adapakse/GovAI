@@ -184,7 +184,7 @@ async def update_user_locale(user_id: str, locale: Optional[str]) -> None:
 
 
 async def update_user_theme(user_id: str, theme: Optional[str]) -> None:
-    """Motyw interfejsu z profilu (035): light | dark, None = domyślny (jasny)."""
+    """Motyw interfejsu z profilu (036): light | dark, None = domyślny (jasny)."""
     pool = get_pool()
     await pool.execute(
         "UPDATE users SET theme = $2, updated_at = NOW() WHERE id = $1", user_id, theme,

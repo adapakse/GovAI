@@ -154,6 +154,18 @@ async def usage_timeseries(start, end, bucket: str, agent_id=None, feature=None,
          GROUP BY 1 ORDER BY 1""", *_args(start, end, agent_id, feature, client))
 
 
+async def usage_timeseries_by_agent(start, end, bucket: str, agent_id=None, feature=None, client=None):
+    """Seria czasowa w podziale na agenta (wykres warstwowy). agent_id NULL = zdarzenia bez agenta."""
+    pool = get_pool()
+    return await pool.fetch(f"""
+        SELECT date_trunc('{bucket}', time AT TIME ZONE 'UTC') AS bucket,
+               agent_id::text AS agent_id,
+               COALESCE(SUM(cost_eur), 0)::float AS cost_eur,
+               COUNT(*) FILTER (WHERE event_type = 'call_completed') AS calls
+          FROM audit_log WHERE {_FILTERS}
+         GROUP BY 1, 2 ORDER BY 1""", *_args(start, end, agent_id, feature, client))
+
+
 _DIMENSIONS = {
     "agent": "agent_id::text",
     "feature": "COALESCE(metadata->'attribution'->>'feature', '')",
@@ -180,6 +192,18 @@ async def agent_names() -> dict[str, str]:
     pool = get_pool()
     rows = await pool.fetch("SELECT id::text AS id, name FROM agents")
     return {r["id"]: r["name"] for r in rows}
+
+
+async def agent_filter_options(start, end) -> list:
+    """Agenci do filtra: aktywni w rejestrze oraz wycofani, którzy mają zdarzenia w okresie."""
+    pool = get_pool()
+    return await pool.fetch(
+        """SELECT a.id::text AS id, a.name, a.status::text AS status
+             FROM agents a
+            WHERE a.status <> 'retired'
+               OR EXISTS (SELECT 1 FROM audit_log l
+                           WHERE l.agent_id = a.id AND l.time >= $1 AND l.time < $2)
+            ORDER BY lower(a.name), a.created_at""", start, end)
 
 
 async def filter_values(start, end) -> dict[str, list[str]]:

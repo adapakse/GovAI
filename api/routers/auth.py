@@ -322,7 +322,7 @@ async def set_my_locale(body: LocaleUpdate, user: CurrentUser = Depends(get_curr
     }
 
 class ThemeUpdate(BaseModel):
-    # Motyw interfejsu (035): light | dark; None = domyślny (jasny)
+    # Motyw interfejsu (036): light | dark; None = domyślny (jasny)
     theme: Optional[Literal["light", "dark"]] = None
 
 
