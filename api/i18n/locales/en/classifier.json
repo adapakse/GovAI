@@ -1,6 +1,8 @@
 {
   "fallback": {
     "legalBasis": "Classification error — manual verification required",
-    "obligation": "Manual verification of the classification required"
-  }
+    "obligation": "Manual verification of the classification required",
+    "reviewNote": "The classifier did not return a valid answer — the level defaults to minimal; manual verification required."
+  },
+  "inconsistentAnnex": "Risk level and Annex III category are inconsistent (high risk without a category, or a category at a lower level) — verification required."
 }

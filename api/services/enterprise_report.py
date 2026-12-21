@@ -63,6 +63,19 @@ Write the summary in {language}.
 Dane organizacji:
 {data}
 
+Jak czytać dane o danych osobowych:
+- "wywolania_z_danymi_osobowymi" to liczba wywołań, w których skaner wykrył dane osobowe w treści.
+  U agentów zadeklarowanych jako przetwarzające dane osobowe (liczba w "agenci_przetwarzajacy_dane_osobowe")
+  to oczekiwana, zgodna z celem praca systemu — NIE incydent i NIE naruszenie. Nie wyciągaj z tej liczby
+  wniosku o ryzyku naruszenia przepisów; co najwyżej odnotuj, że dane osobowe są przetwarzane i wymagają
+  podstawy prawnej oraz obowiązku informacyjnego (RODO).
+- "incydenty_pii" to jedyna liczba, którą wolno nazywać incydentami: blokady przez politykę ochrony danych,
+  wywołania, które profil ochrony danych zablokowałby w trybie cienia, oraz dane osobowe u agentów
+  zadeklarowanych jako NIE przetwarzające danych osobowych (rozbicie w "incydenty_pii_szczegoly").
+- "wykrycia_pii_wg_akcji" mówi, co zrobiono z wykrytymi danymi (allow/audit = przepuszczone zgodnie z profilem,
+  pseudonymize/mask = ukryte przed modelem, block = zatrzymane).
+- "blokady" obejmują wszystkie polityki (finansowe, prompt injection, dane osobowe) — nie utożsamiaj ich z PII.
+
 Streszczenie powinno:
 1. Ocenić ogólny stan zarządzania AI w organizacji
 2. Wskazać najważniejsze ryzyka i luki compliance (EU AI Act)
@@ -72,6 +85,24 @@ Streszczenie powinno:
 
 Pisz profesjonalnie, konkretnie, bez słownictwa technicznego IT.\
 """
+
+# Składowe „incydentu PII” — jedna definicja dla KPI, sekcji 6 PDF, podglądu /reports i streszczenia.
+# Klucz = pole z pii_summary (collect_enterprise_data), wartość = klucz etykiety enterpriseReport.pdf.incidents.*
+PII_INCIDENT_COMPONENTS: tuple[tuple[str, str], ...] = (
+    ("pii_blocked",            "piiBlocked"),       # blokada przez politykę PII (block_reason_code = pii_blocked)
+    ("pii_shadow_would_block", "piiShadowBlock"),   # tryb cienia: profil zablokowałby wywołanie
+    ("pii_undeclared",         "piiUndeclared"),    # dane osobowe u agenta zadeklarowanego jako nieprzetwarzający
+)
+
+
+def pii_incident_metrics(pii_summary: dict, agents_declared_pd: int) -> dict:
+    """Metryki PII do KPI: składowe incydentu, ich suma oraz liczba agentów zadeklarowanych
+    jako przetwarzające dane osobowe. Wartości int (asyncpg zwraca Decimal/None)."""
+    out = {key: int(pii_summary.get(key) or 0) for key, _ in PII_INCIDENT_COMPONENTS}
+    out["pii_output_calls"] = int(pii_summary.get("pii_output_calls") or 0)
+    out["pii_incidents"] = sum(out[key] for key, _ in PII_INCIDENT_COMPONENTS)
+    out["agents_declared_pd"] = int(agents_declared_pd)
+    return out
 
 
 # ── Zbieranie danych ──────────────────────────────────────────────────────────
@@ -91,13 +122,20 @@ async def collect_enterprise_data(days: int = 30) -> dict:
     pool = get_pool()
 
     # ── Agenci ────────────────────────────────────────────────────────────────
+    # Rejestr bieżący = bez wycofanych (retired): wycofany agent nie liczy się do stanu zarządzania AI,
+    # rozkładu ryzyka, listy wysokiego ryzyka ani zaległych przeglądów. Jego wywołania z okresu zostają
+    # w statystykach (sekcja 5, per_agent z audit_log), bo to historia, nie stan rejestru.
     agents = await pool.fetch(
         """SELECT id, name, risk_level, status, requires_oversight,
                   model_id, team, monthly_budget_eur, owner_name,
                   next_review_date, compliance_decl,
-                  version, last_reviewed_at, annex_iii_cat
-           FROM agents ORDER BY risk_level, name"""
+                  version, last_reviewed_at, annex_iii_cat,
+                  processes_personal_data
+           FROM agents
+           WHERE status <> 'retired'
+           ORDER BY risk_level, name"""
     )
+    retired_count = int(await pool.fetchval("SELECT COUNT(*) FROM agents WHERE status = 'retired'") or 0)
     agents_list = []
     for a in agents:
         d = _row(a)
@@ -170,6 +208,40 @@ async def collect_enterprise_data(days: int = 30) -> dict:
         str(days),
     )
 
+    # ── Dane osobowe: wykrycia a incydenty ────────────────────────────────────
+    # „Wywołanie z danymi osobowymi” (pii_calls) = skaner wykrył encję w żądaniu; u agenta
+    # zadeklarowanego jako przetwarzający dane osobowe (transkrypcje, osoby kontaktowe, pasażerowie)
+    # to normalna praca, nie zdarzenie. „Incydent PII” = zdarzenie niezgodne z profilem lub deklaracją
+    # agenta — definicja w PII_INCIDENT_COMPONENTS, wspólna dla KPI, sekcji 6 PDF i streszczenia.
+    pii_summary = await pool.fetchrow(
+        """SELECT
+            COUNT(*) FILTER (WHERE l.policy_result = 'blocked'
+                               AND l.metadata->>'block_reason_code' = 'pii_blocked')   AS pii_blocked,
+            COUNT(*) FILTER (WHERE jsonb_typeof(l.metadata) = 'object'
+                               AND l.metadata ? 'pii_shadow_would_block')               AS pii_shadow_would_block,
+            COUNT(*) FILTER (WHERE (l.pii_count > 0 OR
+                                    (jsonb_typeof(l.metadata->'output_pii') = 'array'
+                                     AND jsonb_array_length(l.metadata->'output_pii') > 0))
+                               AND COALESCE(a.processes_personal_data, false) = false)  AS pii_undeclared,
+            COUNT(*) FILTER (WHERE jsonb_typeof(l.metadata->'output_pii') = 'array'
+                               AND jsonb_array_length(l.metadata->'output_pii') > 0)     AS pii_output_calls
+        FROM audit_log l
+        LEFT JOIN agents a ON a.id = l.agent_id
+        WHERE l.time > NOW() - ($1 || ' days')::INTERVAL""",
+        str(days),
+    )
+    # Wykryte encje według akcji profilu PII (allow / audit / pseudonymize / mask / block) —
+    # metadata.pii_actions = {encja: akcja}; wpisy sprzed profili (lub bez obiektu) pomijane.
+    pii_actions = await pool.fetch(
+        """SELECT e.value AS action, COUNT(*) AS cnt
+        FROM audit_log l,
+             jsonb_each_text(CASE WHEN jsonb_typeof(l.metadata->'pii_actions') = 'object'
+                                  THEN l.metadata->'pii_actions' ELSE '{}'::jsonb END) AS e
+        WHERE l.time > NOW() - ($1 || ' days')::INTERVAL
+        GROUP BY 1 ORDER BY 2 DESC""",
+        str(days),
+    )
+
     # ── Aktywacje polityk ──────────────────────────────────────────────────────
     policy_hits = await pool.fetch(
         f"""SELECT policy_id, COUNT(*) AS cnt
@@ -231,15 +303,23 @@ async def collect_enterprise_data(days: int = 30) -> dict:
         )
     ]
 
+    kpi_dict = _row(kpi) if kpi else {}
+    kpi_dict.update(pii_incident_metrics(
+        _row(pii_summary) if pii_summary else {},
+        agents_declared_pd=sum(1 for a in agents_list if a.get("processes_personal_data")),
+    ))
+
     return {
         "high_risk_requirements": high_risk_requirements,
         "period_days": days,
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "agents": agents_list,
-        "kpi": _row(kpi) if kpi else {},
+        "retired_count": retired_count,
+        "kpi": kpi_dict,
         "per_agent": [_row(r) for r in per_agent],
         "daily": [_row(r) for r in daily],
         "pii_cats": [_row(r) for r in pii_cats],
+        "pii_actions": [_row(r) for r in pii_actions],
         "policy_hits": [_row(r) for r in policy_hits],
         "oversight_hist": _row(oversight_hist) if oversight_hist else {},
         "budget_alerts": budget_alerts,
@@ -258,14 +338,26 @@ async def generate_enterprise_narrative(data: dict) -> str:
     n_agents = len(data["agents"])
     n_high = sum(1 for a in data["agents"] if a.get("risk_level") in ("high", "unacceptable"))
 
+    pii_incidents = int(kpi.get("pii_incidents") or 0)
+
     summary = {
         "okres_dni": days,
         "agenci_łącznie": n_agents,
         "agenci_wysokie_ryzyko": n_high,
+        "agenci_wycofani_poza_rejestrem": int(data.get("retired_count") or 0),
+        "agenci_przetwarzajacy_dane_osobowe": int(kpi.get("agents_declared_pd") or 0),
         "wywołania_łącznie": total,
         "blokady": blocked,
         "blokady_pct": round(blocked / max(total, 1) * 100, 1),
-        "incydenty_pii": pii,
+        "wywolania_z_danymi_osobowymi": pii,
+        "wywolania_z_danymi_osobowymi_pct": round(pii / max(total, 1) * 100, 1),
+        "wykrycia_pii_wg_akcji": {r["action"]: int(r["cnt"]) for r in data.get("pii_actions", [])},
+        "incydenty_pii": pii_incidents,
+        "incydenty_pii_szczegoly": {
+            "blokady_polityka_pii": int(kpi.get("pii_blocked") or 0),
+            "tryb_cienia_zablokowalby": int(kpi.get("pii_shadow_would_block") or 0),
+            "dane_osobowe_u_agenta_bez_deklaracji": int(kpi.get("pii_undeclared") or 0),
+        },
         "koszt_eur": float(kpi.get("total_cost") or 0),
         "kolejka_nadzoru_łącznie": int(data["oversight_hist"].get("total") or 0),
         "kolejka_nadzoru_oczekujące": int(data["oversight_hist"].get("pending") or 0),
@@ -294,7 +386,8 @@ async def generate_enterprise_narrative(data: dict) -> str:
         return t(
             "enterpriseReport.fallbackNarrative",
             days=days, agents=n_agents, high=n_high, total=total, blocked=blocked,
-            block_pct=block_pct, pii=pii, cost=f"{float(kpi.get('total_cost') or 0):.2f}",
+            block_pct=block_pct, pii=pii, pii_incidents=pii_incidents,
+            cost=f"{float(kpi.get('total_cost') or 0):.2f}",
         )
 
 
@@ -422,6 +515,7 @@ def render_enterprise_pdf(data: dict, narrative: str) -> bytes:
     total   = int(kpi.get("total_calls") or 0)
     blocked = int(kpi.get("blocked") or 0)
     pii_c   = int(kpi.get("pii_calls") or 0)
+    pii_inc = int(kpi.get("pii_incidents") or 0)
     cost    = float(kpi.get("total_cost") or 0)
     lat     = kpi.get("avg_latency")
 
@@ -455,7 +549,7 @@ def render_enterprise_pdf(data: dict, narrative: str) -> bytes:
         (t(P + "cover.calls"), f"{total:,}".replace(",", " "), t(P + "cover.lastDays", days=days)),
         (t(P + "cover.blocks"), f"{blocked:,}".replace(",", " "),
          t(P + "cover.blocksShare", pct=f"{blocked/max(total,1)*100:.1f}")),
-        (t(P + "cover.pii"), str(pii_c), t(P + "cover.piiNote")),
+        (t(P + "cover.pii"), str(pii_inc), t(P + "cover.piiNote", n=pii_c)),
         (t(P + "cover.apiCost"), f"{cost:.2f} EUR", t(P + "cover.totalDays", days=days)),
     ]))
     story += [
@@ -540,7 +634,13 @@ def render_enterprise_pdf(data: dict, narrative: str) -> bytes:
         [t(K + "policyBlocks"),  f"{blocked}  ({blocked/max(total,1)*100:.1f}%)",
                                   t(K + "policyBlocksNote")],
         [t(K + "oversight"),     str(int(kpi.get("oversight") or 0)), t(K + "oversightNote")],
-        [t(K + "pii"),           str(pii_c), t(K + "piiNote", n=int(kpi.get("pii_entities") or 0))],
+        [t(K + "pii"),           f"{pii_c}  ({pii_c/max(total,1)*100:.1f}%)",
+                                  t(K + "piiNote", n=int(kpi.get("pii_entities") or 0),
+                                    agents=int(kpi.get("agents_declared_pd") or 0))],
+        [t(K + "piiIncidents"),  str(pii_inc),
+                                  t(K + "piiIncidentsNote", blocked=int(kpi.get("pii_blocked") or 0),
+                                    shadow=int(kpi.get("pii_shadow_would_block") or 0),
+                                    undeclared=int(kpi.get("pii_undeclared") or 0))],
         [t(K + "avgLatency"),    f"{float(lat):.0f} ms" if lat else "—", t(K + "avgLatencyNote")],
         [t(K + "maxLatency"),    f"{int(kpi.get('max_latency') or 0)} ms", t(K + "maxLatencyNote")],
         [t(K + "tokensIn"),      f"{int(kpi.get('tokens_in') or 0):,}".replace(",", " "), t(K + "tokensInNote")],
@@ -579,8 +679,10 @@ def render_enterprise_pdf(data: dict, narrative: str) -> bytes:
 
     story += [
         _tbl(agent_rows, [4.5*cm, 2.3*cm, 2.3*cm, 1.5*cm, 1.8*cm, 1.8*cm, 2.2*cm, 2.1*cm]),
-        Spacer(1, 0.4*cm),
     ]
+    if int(data.get("retired_count") or 0) > 0:
+        story.append(_p(t(P + "registryRetiredNote", n=int(data["retired_count"])), S["small"]))
+    story.append(Spacer(1, 0.4*cm))
 
     # ══════════════════════════════════════════════════════════════════════════
     # 5. TOP AGENCI
@@ -627,14 +729,29 @@ def render_enterprise_pdf(data: dict, narrative: str) -> bytes:
     story += [PageBreak(), _p(t(P + "sections.incidents"), S["h2"]), _hr()]
     I = P + "incidents."
 
+    # Incydenty PII — jedna definicja (PII_INCIDENT_COMPONENTS); wykrycia opisane osobno niżej.
+    story += [_p(t(I + "piiIncidents"), S["h3"]), _p(t(I + "piiDefinition"), S["small"])]
+    inc_rows = [[t(I + "piiIncidentType"), t(I + "incidentCount")]]
+    for key, label_key in PII_INCIDENT_COMPONENTS:
+        inc_rows.append([t(I + label_key), str(int(kpi.get(key) or 0))])
+    inc_rows.append([t(I + "piiIncidentsTotal"), str(pii_inc)])
+    story += [_tbl(inc_rows, [10*cm, 6.5*cm]), Spacer(1, 0.3*cm)]
+
     if data["pii_cats"]:
-        story += [_p(t(I + "piiCategories"), S["h3"])]
-        pii_rows = [[t(I + "piiCategory"), t(I + "incidentCount")]]
+        story += [_p(t(I + "piiCategories"), S["h3"]), _p(t(I + "piiDetectionsNote", n=pii_c), S["small"])]
+        pii_rows = [[t(I + "piiCategory"), t(I + "detectionCount")]]
         for r in data["pii_cats"]:
             pii_rows.append([r["cat"], str(int(r["cnt"]))])
         story += [_tbl(pii_rows, [10*cm, 6.5*cm]), Spacer(1, 0.3*cm)]
     else:
         story += [_p(t(I + "noPii"), S["body"])]
+
+    if data.get("pii_actions"):
+        story += [_p(t(I + "piiActions"), S["h3"])]
+        act_rows = [[t(I + "piiAction"), t(I + "entityCount")]]
+        for r in data["pii_actions"]:
+            act_rows.append([t_dict(I + "piiActionLabels").get(r["action"], r["action"]), str(int(r["cnt"]))])
+        story += [_tbl(act_rows, [10*cm, 6.5*cm]), Spacer(1, 0.3*cm)]
 
     if data["policy_hits"]:
         story += [_p(t(I + "policyHits"), S["h3"])]

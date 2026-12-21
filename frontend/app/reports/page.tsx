@@ -90,6 +90,9 @@ export default function ReportsPage() {
   const total   = Number(kpi.total_calls ?? 0);
   const blocked = Number(kpi.blocked ?? 0);
   const pii     = Number(kpi.pii_calls ?? 0);
+  // Incydenty PII (blokady polityki PII + tryb cienia + dane osobowe poza deklaracją agenta) —
+  // osobno od wywołań z danymi osobowymi, które u agentów przetwarzających je z założenia są normą.
+  const piiIncidents = Number(kpi.pii_incidents ?? 0);
   const cost    = Number(kpi.total_cost ?? 0);
 
   return (
@@ -174,7 +177,8 @@ export default function ReportsPage() {
               { label: t('kpi.agents'), value: summary.agents_count, sub: t('kpi.agentsSub'), color: 'text-teal' },
               { label: t('kpi.calls'), value: fmt.number(total), sub: t('days', { days }), color: 'text-white' },
               { label: t('kpi.blocked'), value: blocked, sub: `${(blocked/Math.max(total,1)*100).toFixed(1)}%`, color: 'text-red-400' },
-              { label: t('kpi.pii'), value: pii, sub: t('kpi.piiSub'), color: 'text-yellow-400' },
+              { label: t('kpi.pii'), value: piiIncidents, sub: t('kpi.piiSub', { n: fmt.number(pii) }),
+                color: piiIncidents > 0 ? 'text-yellow-400' : 'text-green-400' },
               { label: t('kpi.cost'), value: `${cost.toFixed(2)} EUR`, sub: t('kpi.costSub'), color: 'text-orange-400' },
             ].map(({ label, value, sub, color }) => (
               <div key={label} className="bg-navy border border-blue/30 rounded-xl p-4">

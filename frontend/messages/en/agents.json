@@ -1,6 +1,15 @@
 {
   "detail": {
     "breadcrumb": "Agents",
+    "classification": {
+      "confidence": {
+        "high": "high",
+        "low": "low",
+        "medium": "medium"
+      },
+      "confidenceLabel": "Classification confidence:",
+      "reviewHint": "Automatic classification flagged for human verification — review the system description and legal basis."
+    },
     "compliance": {
       "automatic": "automatic",
       "complianceOfficer": "Compliance officer",

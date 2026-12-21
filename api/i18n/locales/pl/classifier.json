@@ -1,6 +1,8 @@
 {
   "fallback": {
     "legalBasis": "Błąd klasyfikacji — wymagana ręczna weryfikacja",
-    "obligation": "Ręczna weryfikacja klasyfikacji wymagana"
-  }
+    "obligation": "Ręczna weryfikacja klasyfikacji wymagana",
+    "reviewNote": "Klasyfikator nie zwrócił poprawnej odpowiedzi — poziom ustawiony domyślnie na minimalny; wymaga ręcznej weryfikacji."
+  },
+  "inconsistentAnnex": "Poziom ryzyka i kategoria Aneksu III są niespójne (wysokie ryzyko bez kategorii albo kategoria przy niższym poziomie) — wymaga weryfikacji."
 }

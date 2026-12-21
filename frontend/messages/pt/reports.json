@@ -20,8 +20,8 @@
     "calls": "Chamadas",
     "cost": "Custo da API",
     "costSub": "total",
-    "pii": "Incidentes de PII",
-    "piiSub": "detetados"
+    "pii": "Incidentes PII",
+    "piiSub": "{n} chamadas com dados pessoais"
   },
   "loading": "A carregar os dados...",
   "oversight": {

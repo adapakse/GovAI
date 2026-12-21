@@ -1,6 +1,8 @@
 {
   "fallback": {
     "legalBasis": "Erreur de classification — vérification manuelle requise",
-    "obligation": "Vérification manuelle de la classification requise"
-  }
+    "obligation": "Vérification manuelle de la classification requise",
+    "reviewNote": "Le classificateur n'a pas renvoyé de réponse valide — le niveau est fixé par défaut à minimal ; vérification manuelle requise."
+  },
+  "inconsistentAnnex": "Le niveau de risque et la catégorie de l'annexe III sont incohérents (haut risque sans catégorie, ou catégorie à un niveau inférieur) — vérification requise."
 }

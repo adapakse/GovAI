@@ -1,6 +1,15 @@
 {
   "detail": {
     "breadcrumb": "KI-Agenten",
+    "classification": {
+      "confidence": {
+        "high": "hoch",
+        "low": "niedrig",
+        "medium": "mittel"
+      },
+      "confidenceLabel": "Sicherheit der Einstufung:",
+      "reviewHint": "Automatische Einstufung zur Prüfung durch einen Menschen markiert — Systembeschreibung und Rechtsgrundlage prüfen."
+    },
     "compliance": {
       "automatic": "automatisch",
       "complianceOfficer": "Compliance Officer",

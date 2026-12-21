@@ -73,6 +73,7 @@ const del   = <T>(path: string) => request<T>('DELETE', path);
 
 export type RiskLevel = 'minimal' | 'limited' | 'high' | 'unacceptable';
 export type AgentStatus = 'active' | 'suspended' | 'quarantined' | 'retired';
+export type ClassificationConfidence = 'high' | 'medium' | 'low';
 export type PolicyResult = 'allowed' | 'blocked' | 'oversight_required' | 'error';
 export type OversightStatus = 'pending' | 'approved' | 'rejected' | 'escalated';
 
@@ -92,6 +93,9 @@ export interface Agent {
   risk_level: RiskLevel;
   annex_iii_cat: string | null;
   legal_basis: string | null;
+  // Pewność automatycznej klasyfikacji (migracja 035): low = do weryfikacji przez człowieka
+  classification_confidence?: ClassificationConfidence | null;
+  classification_note?: string | null;
   status: AgentStatus;
   requires_oversight: boolean;
   model_id: string;

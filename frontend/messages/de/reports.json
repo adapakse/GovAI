@@ -20,8 +20,8 @@
     "calls": "Aufrufe",
     "cost": "API-Kosten",
     "costSub": "insgesamt",
-    "pii": "Vorfälle mit personenbez. Daten",
-    "piiSub": "erkannt"
+    "pii": "PII-Vorfälle",
+    "piiSub": "{n} Aufrufe mit personenbezogenen Daten"
   },
   "loading": "Daten werden geladen...",
   "oversight": {

@@ -1,6 +1,8 @@
 {
   "fallback": {
     "legalBasis": "Napaka pri razvrščanju — potrebno je ročno preverjanje",
-    "obligation": "Potrebno je ročno preverjanje razvrstitve"
-  }
+    "obligation": "Potrebno je ročno preverjanje razvrstitve",
+    "reviewNote": "Klasifikator ni vrnil veljavnega odgovora — raven je privzeto nastavljena na minimalno; potrebno je ročno preverjanje."
+  },
+  "inconsistentAnnex": "Raven tveganja in kategorija Priloge III nista skladni (visoko tveganje brez kategorije ali kategorija pri nižji ravni) — potrebno je preverjanje."
 }

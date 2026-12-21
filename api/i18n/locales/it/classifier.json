@@ -1,6 +1,8 @@
 {
   "fallback": {
     "legalBasis": "Errore di classificazione — è necessaria una verifica manuale",
-    "obligation": "È necessaria una verifica manuale della classificazione"
-  }
+    "obligation": "È necessaria una verifica manuale della classificazione",
+    "reviewNote": "Il classificatore non ha restituito una risposta valida — il livello è impostato per default su minimo; è richiesta una verifica manuale."
+  },
+  "inconsistentAnnex": "Livello di rischio e categoria dell'Allegato III sono incoerenti (alto rischio senza categoria, oppure categoria a un livello inferiore) — verifica richiesta."
 }

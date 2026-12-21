@@ -21,7 +21,7 @@
     "cost": "Strošek API",
     "costSub": "skupaj",
     "pii": "Incidenti PII",
-    "piiSub": "zaznani"
+    "piiSub": "{n} klicev z osebnimi podatki"
   },
   "loading": "Nalaganje podatkov ...",
   "oversight": {

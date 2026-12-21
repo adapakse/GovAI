@@ -59,6 +59,7 @@ async def get_enterprise_summary(
         "kpi": data["kpi"],
         "risk_dist": data["risk_dist"],
         "agents_count": len(data["agents"]),
+        "retired_count": data["retired_count"],
         "budget_alerts": data["budget_alerts"],
         "overdue_reviews": [
             {"name": a["name"], "next_review_date": a.get("next_review_date")}
@@ -67,6 +68,7 @@ async def get_enterprise_summary(
         "oversight_hist": data["oversight_hist"],
         "top_agents": data["per_agent"][:5],
         "pii_cats": data["pii_cats"],
+        "pii_actions": data["pii_actions"],
         "policy_hits": data["policy_hits"],
     }
 

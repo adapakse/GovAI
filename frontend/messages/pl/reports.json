@@ -21,7 +21,7 @@
     "cost": "Koszt API",
     "costSub": "łącznie",
     "pii": "Incydenty PII",
-    "piiSub": "wykryte"
+    "piiSub": "{n} wywołań z danymi osobowymi"
   },
   "loading": "Ładowanie danych...",
   "oversight": {

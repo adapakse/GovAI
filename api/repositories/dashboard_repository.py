@@ -17,7 +17,8 @@ async def agents_stats():
                COUNT(*)                                    AS total,
                COUNT(*) FILTER (WHERE status = 'active')  AS active,
                COUNT(*) FILTER (WHERE status = 'suspended' OR status = 'quarantined') AS suspended,
-               COUNT(*) FILTER (WHERE risk_level = 'high' OR risk_level = 'unacceptable') AS high_risk
+               COUNT(*) FILTER (WHERE status <> 'retired'
+                                  AND (risk_level = 'high' OR risk_level = 'unacceptable')) AS high_risk
            FROM agents"""
     )
 
