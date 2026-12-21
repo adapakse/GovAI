@@ -55,6 +55,58 @@
     },
     "title": "Obvestila"
   },
+  "remap": {
+    "acceptHigh": "Sprejmi postavke z visoko gotovostjo",
+    "acceptPicked": "Sprejmi izbrane ({n})",
+    "actionCreated": "ukrep ustvarjen",
+    "applies": {
+      "false": "ne velja",
+      "true": "velja",
+      "unknown": "manjkajo podatki potnega lista"
+    },
+    "confidence": {
+      "high": "visoka gotovost",
+      "low": "nizka gotovost",
+      "medium": "srednja gotovost"
+    },
+    "decision": {
+      "accepted": "sprejeto",
+      "changed_by_human": "spremenil človek"
+    },
+    "declaration": {
+      "closed": "vrzel izgine",
+      "keep": "izjava velja",
+      "new_gap": "nova vrzel",
+      "revalidate": "za ponovno potrditev"
+    },
+    "deterministic": "po pravilu uporabe",
+    "dismiss": "Zavrni",
+    "hideClosed": "Skrij obravnavane",
+    "hint": "Po uveljavitvi izdaje je model za vsak zadevani sistem pripravil predlog: kaj velja, katere izjave je treba ponovno potrditi, kateri ukrepi sledijo. Brez sprejema s strani skladnosti se nič ne spremeni; stopnja tveganja se nikoli ne spremeni samodejno.",
+    "humanRate": "{pct}% postavk je spremenil človek",
+    "nonePending": "Ni predlogov za obravnavo.",
+    "note": "Opomba",
+    "notePlaceholder": "Opomba k odločitvi (obvezna pri zavrnitvi)",
+    "openSystem": "Kartica sistema →",
+    "overridden": "model preglašen s pravilom",
+    "riskReview": "predlagan pregled razvrstitve",
+    "roles": {
+      "business": "poslovanje",
+      "compliance": "skladnost",
+      "it": "IT"
+    },
+    "showClosed": "Pokaži obravnavane ({n})",
+    "stats": "{n} postavk · {high} z visoko gotovostjo · {overridden} preglašenih s pravilom · {unknown} brez podatkov",
+    "status": {
+      "applied": "sprejet",
+      "dismissed": "zavrnjen",
+      "pending_review": "za obravnavo"
+    },
+    "title": "Predlogi preslikave (model)"
+  },
+  "report": {
+    "pdf": "Poročilo PDF"
+  },
   "rollouts": {
     "cols": {
       "deltas": "Spremembe",

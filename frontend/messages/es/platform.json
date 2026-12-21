@@ -45,6 +45,49 @@
     "edit": "Editar",
     "editItem": "Editar elemento",
     "empty": "Sin ediciones.",
+    "extract": {
+      "accept": "Aceptar",
+      "acceptEdited": "Aceptar con corrección",
+      "acceptRate": "{pct}% aceptadas sin corrección",
+      "baseLatest": "última publicada",
+      "baseRelease": "Versión base",
+      "cols": {
+        "proposal": "Propuesta",
+        "quote": "Cita del acto",
+        "review": "Revisión"
+      },
+      "confidence": {
+        "high": "alta",
+        "low": "baja",
+        "medium": "media"
+      },
+      "document": "Documento de la fuente",
+      "edit": "Corregir y aceptar",
+      "editNote": "Nota del revisor",
+      "editTitle": "Corrección del revisor",
+      "empty": "Sin extracciones para esta versión.",
+      "hint": "El modelo recibe la versión anterior y el texto dividido en artículos; cada propuesta lleva una cita verificada carácter a carácter — los elementos sin cita se rechazan. Aceptar crea un elemento de la versión; una corrección cuenta como cambio humano.",
+      "newKey": "requisito nuevo",
+      "noDocuments": "No hay documentos cargados para las fuentes de esta jurisdicción — cargue el texto legal en «Fuentes jurídicas».",
+      "noItems": "El modelo no propuso diferencias.",
+      "reject": "Rechazar",
+      "rejectNote": "motivo del rechazo",
+      "review": {
+        "accepted": "aceptada",
+        "edited": "aceptada con corrección",
+        "proposed": "por revisar",
+        "rejected": "rechazada"
+      },
+      "run": "Ejecutar extracción",
+      "running": "Analizando…",
+      "stats": "{items} propuestas de {proposed} · rechazadas sin cita: {noQuote} · esquema incorrecto: {schema}",
+      "status": {
+        "done": "completada",
+        "failed": "error",
+        "running": "en curso"
+      },
+      "title": "Extracción de diferencias del catálogo desde el texto legal (modelo)"
+    },
     "fields": {
       "effectiveFrom": "Vigente desde",
       "jurisdiction": "Jurisdicción",

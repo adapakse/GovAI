@@ -45,6 +45,49 @@
     "edit": "Edytuj",
     "editItem": "Edycja pozycji",
     "empty": "Brak wydań.",
+    "extract": {
+      "accept": "Przyjmij",
+      "acceptEdited": "Przyjmij z poprawką",
+      "acceptRate": "{pct}% przyjętych bez poprawki",
+      "baseLatest": "ostatnie opublikowane",
+      "baseRelease": "Wydanie bazowe",
+      "cols": {
+        "proposal": "Propozycja",
+        "quote": "Cytat z aktu",
+        "review": "Przegląd"
+      },
+      "confidence": {
+        "high": "wysoka",
+        "low": "niska",
+        "medium": "średnia"
+      },
+      "document": "Dokument źródła",
+      "edit": "Popraw i przyjmij",
+      "editNote": "Uwaga recenzenta",
+      "editTitle": "Poprawka recenzenta",
+      "empty": "Brak ekstrakcji dla tego wydania.",
+      "hint": "Model dostaje poprzednie wydanie i tekst aktu podzielony na artykuły; każda propozycja ma cytat sprawdzony znakowo w tekście — pozycje bez cytatu są odrzucane. Przyjęcie tworzy pozycję wydania, poprawka liczy się jako zmiana przez człowieka.",
+      "newKey": "nowe wymaganie",
+      "noDocuments": "Brak wgranych dokumentów dla źródeł tej jurysdykcji — wgraj tekst aktu w sekcji „Źródła prawa”.",
+      "noItems": "Model nie zaproponował żadnej różnicy.",
+      "reject": "Odrzuć",
+      "rejectNote": "powód odrzucenia",
+      "review": {
+        "accepted": "przyjęta",
+        "edited": "przyjęta z poprawką",
+        "proposed": "do przeglądu",
+        "rejected": "odrzucona"
+      },
+      "run": "Uruchom ekstrakcję",
+      "running": "Analiza…",
+      "stats": "{items} propozycji z {proposed} · odrzucone bez cytatu: {noQuote} · błędny schemat: {schema}",
+      "status": {
+        "done": "zakończona",
+        "failed": "błąd",
+        "running": "w toku"
+      },
+      "title": "Ekstrakcja różnicy katalogu z tekstu aktu (model)"
+    },
     "fields": {
       "effectiveFrom": "Obowiązuje od",
       "jurisdiction": "Jurysdykcja",

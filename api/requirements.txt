@@ -10,6 +10,7 @@ pydantic-settings==2.16.4
 python-dotenv==1.2.4
 anthropic==0.42.0
 reportlab==4.2.5
+pypdf==5.1.0                # tekst z PDF aktu prawnego dla ekstrakcji różnicy katalogu (Prompt A, 042)
 httpx==0.27.2
 python-jose[cryptography]==3.5.0
 bcrypt==4.3.0

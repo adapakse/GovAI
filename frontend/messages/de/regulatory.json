@@ -55,6 +55,58 @@
     },
     "title": "Benachrichtigungen"
   },
+  "remap": {
+    "acceptHigh": "Positionen mit hoher Sicherheit annehmen",
+    "acceptPicked": "Ausgewählte annehmen ({n})",
+    "actionCreated": "Maßnahme erstellt",
+    "applies": {
+      "false": "gilt nicht",
+      "true": "gilt",
+      "unknown": "Passdaten fehlen"
+    },
+    "confidence": {
+      "high": "hohe Sicherheit",
+      "low": "geringe Sicherheit",
+      "medium": "mittlere Sicherheit"
+    },
+    "decision": {
+      "accepted": "angenommen",
+      "changed_by_human": "von Mensch geändert"
+    },
+    "declaration": {
+      "closed": "Lücke entfällt",
+      "keep": "Erklärung aktuell",
+      "new_gap": "neue Lücke",
+      "revalidate": "erneut validieren"
+    },
+    "deterministic": "laut Anwendungsregel",
+    "dismiss": "Ablehnen",
+    "hideClosed": "Geprüfte ausblenden",
+    "hint": "Nach Anwendung der Ausgabe hat das Modell für jedes betroffene System einen Vorschlag erstellt: was gilt, welche Erklärungen erneut zu validieren sind, welche Maßnahmen folgen. Ohne Annahme durch Compliance ändert sich nichts; die Risikostufe ändert sich nie automatisch.",
+    "humanRate": "{pct}% der Positionen von Menschen geändert",
+    "nonePending": "Keine Vorschläge zur Prüfung.",
+    "note": "Hinweis",
+    "notePlaceholder": "Hinweis zur Entscheidung (bei Ablehnung erforderlich)",
+    "openSystem": "Systemkarte →",
+    "overridden": "Modell durch Regel überschrieben",
+    "riskReview": "Klassifizierungsprüfung vorgeschlagen",
+    "roles": {
+      "business": "Fachbereich",
+      "compliance": "Compliance",
+      "it": "IT"
+    },
+    "showClosed": "Geprüfte anzeigen ({n})",
+    "stats": "{n} Positionen · {high} hohe Sicherheit · {overridden} durch Regel überschrieben · {unknown} ohne Daten",
+    "status": {
+      "applied": "angenommen",
+      "dismissed": "abgelehnt",
+      "pending_review": "zur Prüfung"
+    },
+    "title": "Zuordnungsvorschläge (Modell)"
+  },
+  "report": {
+    "pdf": "PDF-Bericht"
+  },
   "rollouts": {
     "cols": {
       "deltas": "Änderungen",

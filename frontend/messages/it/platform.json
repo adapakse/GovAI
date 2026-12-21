@@ -45,6 +45,49 @@
     "edit": "Modifica",
     "editItem": "Modifica voce",
     "empty": "Nessuna edizione.",
+    "extract": {
+      "accept": "Accetta",
+      "acceptEdited": "Accetta con correzione",
+      "acceptRate": "{pct}% accettate senza correzione",
+      "baseLatest": "ultima pubblicata",
+      "baseRelease": "Versione base",
+      "cols": {
+        "proposal": "Proposta",
+        "quote": "Citazione dall’atto",
+        "review": "Esame"
+      },
+      "confidence": {
+        "high": "alta",
+        "low": "bassa",
+        "medium": "media"
+      },
+      "document": "Documento della fonte",
+      "edit": "Correggi e accetta",
+      "editNote": "Nota del revisore",
+      "editTitle": "Correzione del revisore",
+      "empty": "Nessuna estrazione per questa versione.",
+      "hint": "Il modello riceve la versione precedente e il testo diviso in articoli; ogni proposta ha una citazione verificata carattere per carattere — le voci senza citazione sono respinte. L’accettazione crea una voce della versione; una correzione conta come modifica umana.",
+      "newKey": "nuovo requisito",
+      "noDocuments": "Nessun documento caricato per le fonti di questa giurisdizione — carica il testo dell’atto in “Fonti normative”.",
+      "noItems": "Il modello non ha proposto differenze.",
+      "reject": "Respingi",
+      "rejectNote": "motivo del rifiuto",
+      "review": {
+        "accepted": "accettata",
+        "edited": "accettata con correzione",
+        "proposed": "da esaminare",
+        "rejected": "respinta"
+      },
+      "run": "Avvia estrazione",
+      "running": "Analisi…",
+      "stats": "{items} proposte su {proposed} · respinte senza citazione: {noQuote} · schema errato: {schema}",
+      "status": {
+        "done": "completata",
+        "failed": "errore",
+        "running": "in corso"
+      },
+      "title": "Estrazione delle differenze del catalogo dal testo dell’atto (modello)"
+    },
     "fields": {
       "effectiveFrom": "In vigore dal",
       "jurisdiction": "Giurisdizione",

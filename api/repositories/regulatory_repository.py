@@ -44,7 +44,7 @@ async def tenants_for_jurisdiction(jurisdiction: str):
 async def rollouts_for_release(release_id: str):
     return await get_pool().fetch(
         """SELECT ro.id, ro.tenant_id, t.slug AS tenant_slug, t.name AS tenant_name, ro.status, ro.announced_at, ro.applied_at,
-                  ro.attempts, ro.error, ro.systems_total, ro.deltas_total, ro.updated_at
+                  ro.attempts, ro.error, ro.systems_total, ro.deltas_total, ro.updated_at, ro.remap_status, ro.remap_error
              FROM catalog_release_rollouts ro JOIN tenants t ON t.id = ro.tenant_id
             WHERE ro.release_id = $1 ORDER BY t.name""", release_id)
 
@@ -267,3 +267,11 @@ async def mark_read(user_id: str, notification_id: str) -> bool:
 async def mark_all_read(user_id: str) -> int:
     res = await get_pool().execute("UPDATE notifications SET read_at = NOW() WHERE user_id = $1 AND read_at IS NULL", user_id)
     return int(res.split()[-1]) if res else 0
+
+
+async def systems_without_snapshot() -> set[str]:
+    """Systemy bez żadnej migawki — dostają migawkę bazową przy najbliższym przebiegu (także dodane po pierwszym wdrożeniu)."""
+    rows = await get_pool().fetch(
+        """SELECT s.id FROM ai_systems s WHERE s.status <> 'retired'
+              AND NOT EXISTS (SELECT 1 FROM compliance_snapshots c WHERE c.system_id = s.id)""")
+    return {str(r["id"]) for r in rows}

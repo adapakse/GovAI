@@ -54,6 +54,8 @@ class Settings(BaseSettings):
     budget_alert_interval_seconds: int = 300
     # Pętla wdrożeń wydań katalogu wymagań w organizacjach (s); 0 = wyłączona.
     catalog_rollout_interval_seconds: int = 300
+    # Tryb zastępczy modelu dla promptów A/B (testy izolacji, CI): odpowiedź czytana z wejścia promptu
+    llm_fake: bool = False
     # Adres panelu w treści powiadomień, gdy brak TENANT_BASE_DOMAINS (instancja dedykowana), np. https://govai.firma.pl
     panel_base_url: str = ""
 

@@ -45,6 +45,49 @@
     "edit": "Edit",
     "editItem": "Edit item",
     "empty": "No releases.",
+    "extract": {
+      "accept": "Accept",
+      "acceptEdited": "Accept with correction",
+      "acceptRate": "{pct}% accepted without correction",
+      "baseLatest": "latest published",
+      "baseRelease": "Base release",
+      "cols": {
+        "proposal": "Proposal",
+        "quote": "Quote from the act",
+        "review": "Review"
+      },
+      "confidence": {
+        "high": "high",
+        "low": "low",
+        "medium": "medium"
+      },
+      "document": "Source document",
+      "edit": "Correct and accept",
+      "editNote": "Reviewer note",
+      "editTitle": "Reviewer correction",
+      "empty": "No extractions for this release.",
+      "hint": "The model receives the previous release and the act split into articles; every proposal carries a quote verified character by character in the text — items without a quote are rejected. Accepting creates a release item; a correction counts as a human change.",
+      "newKey": "new requirement",
+      "noDocuments": "No documents uploaded for sources of this jurisdiction — upload the act text under “Legal sources”.",
+      "noItems": "The model proposed no differences.",
+      "reject": "Reject",
+      "rejectNote": "rejection reason",
+      "review": {
+        "accepted": "accepted",
+        "edited": "accepted with correction",
+        "proposed": "to review",
+        "rejected": "rejected"
+      },
+      "run": "Run extraction",
+      "running": "Analysing…",
+      "stats": "{items} proposals of {proposed} · rejected without quote: {noQuote} · bad schema: {schema}",
+      "status": {
+        "done": "done",
+        "failed": "failed",
+        "running": "running"
+      },
+      "title": "Catalogue diff extraction from the act text (model)"
+    },
     "fields": {
       "effectiveFrom": "Effective from",
       "jurisdiction": "Jurisdiction",

@@ -1,10 +1,12 @@
-# Aktualizacja przepisów — wersjonowany katalog wymagań (krok 1h, części 1–2)
+# Aktualizacja przepisów — wersjonowany katalog wymagań (krok 1h, części 1–3)
 
 Katalog wymagań AI Act jest obiektem wersjonowanym per jurysdykcja (migracja 040). Projekt i decyzje:
 dokument planu, zakładka „Aktualizacja przepisów” (19–20.12.2026). Ta część wdraża sekcje 1–2 koncepcji:
 źródła prawa z dokumentami, wydania katalogu, reguła widoczności, publikacja z bramką prawną i przeniesieniem
 deklaracji. Część 2 (migracja 041, sekcja na końcu) wdraża sekcje 4–5: migawki oceny, różnice per system, zadania naprawcze,
-skrzynkę powiadomień i okno zapowiedzi. Raport wpływu i ekstrakcja LLM (prompty A/B) to część 3.
+skrzynkę powiadomień i okno zapowiedzi. Część 3 (migracja 042, dwie ostatnie sekcje) wdraża sekcję 3 i „Projekt promptów”:
+raport wpływu zmiany, ekstrakcję różnicy katalogu z tekstu aktu (Prompt A) i przemapowanie systemów (Prompt B) — oba za bramką
+przeglądu człowieka.
 
 ## Model
 
@@ -69,7 +71,7 @@ Publikacja wydania (część 1) przenosi deklaracje; **wdrożenie** w organizacj
 przebieg: `POST /platform/catalog/rollouts/run`). Dla każdego opublikowanego wydania i każdej organizacji z jego
 jurysdykcją (EU = wszystkie; krajowe = `tenants.jurisdictions`), w kontekście organizacji i jednej transakcji:
 
-1. **Migawka bazowa** — przy pierwszym kontakcie organizacji z mechanizmem zamrażamy ocenę każdego systemu wobec katalogu
+1. **Migawka bazowa** — przy pierwszym kontakcie systemu z mechanizmem (także systemu dodanego później) zamrażamy jego ocenę wobec katalogu
    obowiązującego dziś (`compliance_snapshots`: pozycje z deklaracją, walidacją, `needs_revalidation`, `upcoming`;
    ocena ogólna compliant / gaps / upcoming_gaps / unknown).
 2. **Okno zapowiedzi** — do `published_at + catalog.announce_days` (ustawienie organizacji, domyślnie 14 dni, 0 = od razu;
@@ -109,3 +111,79 @@ systemów, nigdy treść deklaracji ani dowodów.
 **Panel:** „Zmiany przepisów” (`/compliance/changes`, link z widoku Compliance i z menu), sekcja „Zmiany przepisów”
 w karcie systemu (ocena), „Powiadomienia” (`/notifications`) z licznikiem nieprzeczytanych w menu, stan wdrożeń per
 organizacja przy opublikowanym wydaniu w `/platform/catalog` (z przyciskami „Ponów” i „Uruchom przebieg teraz”).
+
+## Raport wpływu zmiany (042, część 3)
+
+`GET /compliance/changes/releases/{release_id}/report.pdf` (każdy zalogowany użytkownik organizacji; 404, dopóki wydanie nie jest
+w organizacji wdrożone) — `services/impact_report.py`. Liczony **wyłącznie z zamrożonych danych wdrożenia**: stan wdrożenia,
+migawki oceny przed (ostatnia wcześniejsza migawka systemu) i po (migawka wobec wydania), różnice per system, zadania powiązane
+z różnicami. Zawartość: wskaźniki przed/po (odsetek systemów bez luk, luki łącznie, deklaracje do ponownej walidacji),
+podsumowanie, źródła prawa wydania, zestawienie zmian wydania (artykuł, rodzaj, adresat, data, cytat), systemy z różnicami,
+nowe zadania. Teksty z i18n `regulatory.report.*`. Przycisk „Raport PDF” przy wdrożonym wydaniu na `/compliance/changes`.
+
+Blok `regulatory` (ostatnie wdrożone wydanie: systemy dotknięte, nowe luki, do ponownej walidacji, propozycje przeglądu
+klasyfikacji; zapowiedziane wydanie; propozycje modelu do rozpatrzenia) wchodzi do widoków Compliance i Rady
+(`workspace_data.build`), do wskaźników migawki pakietu (`regulatory_systems_affected`, `regulatory_new_gaps`,
+`regulatory_revalidate`) i do PDF pakietu (sekcja „Zmiany przepisów”) — czyli do pakietów komitetu (CRO-08 / COMP-08).
+
+## Prompty A i B (042, część 3)
+
+Wspólne zasady: oba zwracają JSON według stałego schematu, oba mają zakaz twierdzeń bez cytatu i oba są **propozycją** —
+nic nie trafia do katalogu ani do organizacji bez decyzji człowieka. Model: ten sam klient co klasyfikator
+(`services/llm_client.anthropic_client`, klucz platformy; organizacja z własnym providerem Anthropic używa swojego), nazwa
+z ustawienia `models.classifier_model`. Kod: `services/regulatory_llm.py`, SQL: `repositories/regulatory_llm_repository.py`.
+
+**Tryb zastępczy `LLM_FAKE=1`** (testy izolacji, CI — `.github/workflows/ci.yml` ustawia go w `.env`; produkcja: 0): odpowiedź
+modelu jest czytana z wejścia promptu — blok `FAKE_LLM_RESPONSE: … END_FAKE_LLM_RESPONSE` w treści dokumentu (Prompt A; blok jest
+usuwany z tekstu przed weryfikacją cytatów) albo w opisie systemu (Prompt B). Bez bloku model zastępczy zwraca pustą listę.
+Testy sterują odpowiedzią, a walidacja cytatów, reguł i przeglądu działa na prawdziwym kodzie (`tests/isolation/test_regulatory_llm.py`).
+
+### Prompt A — różnica katalogu (platforma)
+
+`POST /platform/catalog/sources/{source_id}/documents/{doc_id}/extract` `{release_id, base_release_id?}` (super-admin; wydanie
+docelowe w szkicu/przeglądzie; baza domyślnie = ostatnie opublikowane wydanie jurysdykcji). Tekst dokumentu (PDF przez `pypdf`,
+HTML bez znaczników, tekst wprost) dzielony na artykuły (`Artykuł n` / `Art. n` / `Article n`, fragmenty do 12 000 znaków,
+najwyżej 60). Model dostaje poprzednie wydanie (klucz, artykuł, tytuł, ryzyko, adresat, reguły, data, treść) i fragment aktu.
+
+Schemat pozycji: `requirement_key` (null dla nowej), `change_kind` (changed | relaxed | withdrawn | date_shift | new | editorial —
+`unchanged` nie jest wypisywane), `article_ref`, `quote`, `addressee`, `applies_when`, `effective_from/to`, `confidence`, `note`,
+dla `new` także `requirement_title`, `requirement_text`, `risk_level`.
+
+Kontrola automatyczna (`validate_extraction_item`): cytat musi wystąpić w tekście fragmentu (dopasowanie znakowe po normalizacji
+białych znaków, cudzysłowów i myślników, min. 12 znaków), artykuł musi wystąpić w tekście, schemat (rodzaj zmiany, klucz) poprawny,
+a zmiana „istniejącego” wymagania musi wskazywać klucz z wydania bazowego. Pozycje odrzucone są liczone (`rejected_no_quote`,
+`rejected_schema`), duplikaty (klucz/artykuł × rodzaj) pomijane, błąd modelu dla jednego fragmentu nie zatrzymuje reszty
+(`model_errors`). Wynik: `catalog_extractions` + `catalog_extraction_items` (status `proposed`), audyt `catalog.extraction_run`.
+
+Przegląd prawny (`POST /platform/catalog/extractions/{id}/items/{item_id}/review` `{status: accepted|edited|rejected, note, poprawki}`):
+przyjęcie (także z poprawkami) tworzy pozycję wydania tym samym mechanizmem co ręczny formularz (klucz z artykułu, `supersedes_id`
+dla zmian istniejących, dziedziczenie brakujących pól z zastępowanego wiersza, 409 przy duplikacie klucza); odrzucenie zostawia
+ślad z powodem; druga decyzja → 409. Miara jakości: odsetek pozycji przyjętych bez poprawki (w `stats` ekstrakcji i w panelu).
+Publikacja wydania bez zmian (bramka z części 1). Panel: sekcja „Ekstrakcja różnicy katalogu” w szczególe wydania
+(`components/ExtractionPanel.tsx`): dokument źródła, wydanie bazowe, lista ekstrakcji ze statystykami, pozycje obok cytatu
+z przyciskami przyjmij / popraw i przyjmij / odrzuć.
+
+### Prompt B — przemapowanie systemu (organizacja)
+
+Uruchamiane tylko, gdy organizacja włączyła ustawienie `catalog.llm_remap` (kategoria „compliance”, domyślnie wyłączone —
+paszport systemu idzie do zasobu modelu platformy, więc włączenie jest świadomą zgodą administratora). Po wdrożeniu wydania
+(`process_release_for_tenant`) rollout dostaje `remap_status = pending` (albo `skipped`); kolejkę obsługuje `run_remaps` w tym samym
+przebiegu zadania tła, najwyżej `catalog.llm_max_systems` systemów na organizację i przebieg (reszta w kolejnym). Błąd modelu
+nie cofa wdrożenia — część deterministyczna z części 2 jest źródłem prawdy; nieudany system dostaje propozycję z `error`
+i jest ponawiany.
+
+Wejście: pozycje wydania (różnica), **część deterministyczna** (pozycje, które według `item_applies` dotyczą systemu), paszport
+(pola `ai_systems`, klasyfikacja, jurysdykcje, bieżące deklaracje, **tylko metadane** dowodów). Wyjście per pozycja: `applies`
+(true | false | unknown) z `reason` cytującym paszport, `declaration_action` (keep | revalidate | new_gap | closed),
+`risk_review_suggested` + powód (nigdy nowy poziom ryzyka), `actions` (`owner_role` it | business | compliance, tytuł, termin =
+`effective_from`), `confidence`. Scalanie (`enforce_rules`): reguła „dotyczy” jest nienaruszalna (model mówiący „nie dotyczy”
+zostaje nadpisany i oznaczony `overridden`), brak pozycji od modelu = `unknown` z pewnością `low`. Wynik: `compliance_remap_suggestions`
+(RLS, jedna propozycja na system × wydanie).
+
+Przegląd Compliance (`compliance.validate`): `GET /compliance/remap`, `GET /ai-systems/{id}/compliance/remap`,
+`POST /compliance/remap/{id}/apply` `{min_confidence: high (domyślnie, hurtowo) | requirement_keys: [...], note}` — przyjęte pozycje
+tworzą zadania naprawcze z działań modelu (źródło `gap`, właściciel = właściciel systemu) i wpis `classification_review` w różnicach
+systemu, gdy model sugeruje przegląd; `POST /compliance/remap/{id}/dismiss` `{note}`. Pozostałe pozycje liczą się jako zmienione
+przez człowieka (`stats.human_change_rate` — miara jakości promptu). Panel: `components/RemapPanel.tsx` na `/compliance/changes`
+(pozycje z pewnością, regułą, nadpisaniem, działaniami; przyjmij wysokie / przyjmij zaznaczone / odrzuć z uwagą);
+stan kolejki (`remap_status`) przy wdrożeniach w `/platform/catalog`.

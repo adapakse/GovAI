@@ -50,6 +50,8 @@ jobs:
             # Podpis pakietów konfiguracji Local Gateway (Ed25519 seed) — bez niego /gateways/bundle/* zwraca 503
             echo "BUNDLE_SIGNING_KEY=$(openssl rand -hex 32)"
             echo "BUDGET_ALERT_INTERVAL_SECONDS=5"
+            # Prompty A/B aktualizacji przepisów z modelem zastępczym (odpowiedź z wejścia promptu)
+            echo "LLM_FAKE=1"
           } > .env
 
       - name: Build api + gateway

@@ -1,0 +1,71 @@
+{
+  "addressees": {
+    "both": "les deux",
+    "deployer": "déployeur",
+    "provider": "fournisseur"
+  },
+  "change_kinds": {
+    "changed": "modifié",
+    "date_shift": "report de date",
+    "editorial": "rédactionnel",
+    "new": "nouveau",
+    "relaxed": "assoupli",
+    "unchanged": "inchangé",
+    "withdrawn": "retiré"
+  },
+  "errors": {
+    "report_not_available": "Le rapport d’impact n’est disponible qu’après l’application de l’édition dans l’organisation.",
+    "suggestion_closed": "Cette proposition a déjà été examinée.",
+    "suggestion_not_found": "Proposition introuvable."
+  },
+  "overall": {
+    "compliant": "conforme",
+    "gaps": "lacunes",
+    "unknown": "non évalué",
+    "upcoming_gaps": "lacunes à venir"
+  },
+  "remap": {
+    "action_description": "Action proposée par le modèle après l’application de l’édition {jurisdiction}/{version} ({article}) ; rôle exécutant : {role}. Acceptée par la Conformité."
+  },
+  "report": {
+    "actions_title": "Nouvelles actions correctives",
+    "changes_title": "Changements de l’édition",
+    "cols": {
+      "action": "Action",
+      "addressee": "Destinataire",
+      "after": "Après",
+      "article": "Article",
+      "before": "Avant",
+      "change": "Changement",
+      "due": "Échéance",
+      "effective": "À partir du",
+      "identifier": "Identifiant",
+      "indicator": "Indicateur",
+      "new_gaps": "Nouvelles lacunes",
+      "other": "Autres",
+      "owner": "Responsable",
+      "publisher": "Éditeur",
+      "quote": "Citation",
+      "requirement": "Exigence",
+      "revalidate": "À valider",
+      "severity": "Gravité",
+      "source": "Source",
+      "status": "Statut",
+      "system": "Système",
+      "version_date": "Version du"
+    },
+    "footer": "Généré par GOVai à partir des données figées de l’application de l’édition {release_id}. Le rapport reflète l’état au jour de l’application ; les données ne sont pas modifiables.",
+    "kpi": {
+      "compliant_share": "Part des systèmes sans lacune",
+      "gaps": "Lacunes au total",
+      "needs_revalidation": "Déclarations à revalider"
+    },
+    "kpi_title": "Indicateurs avant et après",
+    "meta": "{org} · édition : {release} · publiée le {published} · appliquée le {applied} · réviseur de l’édition : {reviewer}",
+    "none": "Aucun élément.",
+    "sources_title": "Sources juridiques",
+    "summary": "L’édition a touché {affected} des {total} systèmes d’IA : {deltas} écarts, dont {new_gaps} nouvelles lacunes, {revalidate} déclarations à revalider, {reviews} propositions de revue de classification, {shifts} reports de date et {relaxed} assouplissements ou retraits.",
+    "systems_title": "Systèmes d’IA avec écarts",
+    "title": "Rapport d’impact du changement réglementaire — {jurisdiction}/{version}"
+  }
+}

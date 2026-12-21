@@ -54,6 +54,12 @@ def kpis_from_payload(p: dict[str, Any]) -> dict[str, float]:
         k["cost_eur"] = round(float(c.get("cost_eur") or 0), 2)
     if isinstance(p.get("decisions"), list):
         k["decisions"] = len(p["decisions"])
+    reg = p.get("regulatory")
+    if isinstance(reg, dict):
+        latest = reg.get("latest") or {}
+        k["regulatory_systems_affected"] = latest.get("systems_affected", 0)
+        k["regulatory_new_gaps"] = latest.get("new_gaps", 0)
+        k["regulatory_revalidate"] = reg.get("needs_revalidation", 0)
     return k
 
 

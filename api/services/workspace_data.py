@@ -4,6 +4,7 @@ Dane widoku roli (038) w jednym miejscu — używane przez GET /workspace/{kind}
 """
 from __future__ import annotations
 
+from repositories import regulatory_llm_repository as llm_repo
 from repositories import workspace_repository as repo
 
 
@@ -20,6 +21,7 @@ async def build(kind: str) -> dict:
         out["approvals"] = [a for a in await repo.pending_approvals_by_gate() if "classification" in (a["pending_gates"] or [])]
         out["actions"] = await repo.actions_overview()
         out["reviews_overdue"] = await repo.reviews_overdue()
+        out["regulatory"] = await llm_repo.regulatory_overview()      # zmiany przepisów (042): ostatnie wdrożone wydanie
     elif kind == "cto":
         out["gateway"] = await repo.gateway_overview(7)
         out["approvals"] = [a for a in await repo.pending_approvals_by_gate() if "technical" in (a["pending_gates"] or [])]
@@ -45,4 +47,5 @@ async def build(kind: str) -> dict:
         out["gateway"] = {"calls": gateway["calls"], "oversight_pending": gateway["oversight_pending"]}
         out["decisions"] = await repo.decisions_recent(90)
         out["approvals_pending"] = len(await repo.pending_approvals_by_gate())
+        out["regulatory"] = await llm_repo.regulatory_overview()      # agregaty bez nazw systemów
     return out

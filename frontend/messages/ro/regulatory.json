@@ -55,6 +55,58 @@
     },
     "title": "Notificări"
   },
+  "remap": {
+    "acceptHigh": "Acceptă pozițiile cu încredere ridicată",
+    "acceptPicked": "Acceptă selectate ({n})",
+    "actionCreated": "acțiune creată",
+    "applies": {
+      "false": "nu se aplică",
+      "true": "se aplică",
+      "unknown": "date lipsă în pașaport"
+    },
+    "confidence": {
+      "high": "încredere ridicată",
+      "low": "încredere scăzută",
+      "medium": "încredere medie"
+    },
+    "decision": {
+      "accepted": "acceptată",
+      "changed_by_human": "modificată de om"
+    },
+    "declaration": {
+      "closed": "lacuna dispare",
+      "keep": "declarație actuală",
+      "new_gap": "lacună nouă",
+      "revalidate": "de revalidat"
+    },
+    "deterministic": "prin regula de aplicare",
+    "dismiss": "Respinge",
+    "hideClosed": "Ascunde analizate",
+    "hint": "După aplicarea ediției, modelul a pregătit pentru fiecare sistem afectat o propunere: ce se aplică, ce declarații necesită revalidare, ce acțiuni rezultă. Nimic nu se schimbă fără acceptarea de către Conformitate; nivelul de risc nu se schimbă niciodată automat.",
+    "humanRate": "{pct}% din poziții modificate de om",
+    "nonePending": "Nicio propunere de analizat.",
+    "note": "Notă",
+    "notePlaceholder": "Notă la decizie (obligatorie la respingere)",
+    "openSystem": "Fișa sistemului →",
+    "overridden": "model suprascris de regulă",
+    "riskReview": "propunere de revizuire a clasificării",
+    "roles": {
+      "business": "business",
+      "compliance": "conformitate",
+      "it": "IT"
+    },
+    "showClosed": "Arată analizate ({n})",
+    "stats": "{n} poziții · {high} cu încredere ridicată · {overridden} suprascrise de regulă · {unknown} fără date",
+    "status": {
+      "applied": "acceptată",
+      "dismissed": "respinsă",
+      "pending_review": "de analizat"
+    },
+    "title": "Propuneri de remapare (model)"
+  },
+  "report": {
+    "pdf": "Raport PDF"
+  },
   "rollouts": {
     "cols": {
       "deltas": "Modificări",

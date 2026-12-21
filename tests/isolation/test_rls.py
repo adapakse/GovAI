@@ -135,6 +135,9 @@ INSERT_FOREIGN = {
     "compliance_deltas": ("INSERT INTO compliance_deltas (tenant_id, system_id, to_release_id, kind, title) "
                           "VALUES ($1, (SELECT id FROM ai_systems LIMIT 1), (SELECT id FROM catalog_releases LIMIT 1), 'new_gap', 'rls-x')", ()),
     "notifications": ("INSERT INTO notifications (tenant_id, user_id, kind) VALUES ($1, (SELECT id FROM users LIMIT 1), 'rls-x')", ()),
+    # przemapowanie modelem (042)
+    "compliance_remap_suggestions": ("INSERT INTO compliance_remap_suggestions (tenant_id, system_id, release_id, model) "
+                                     "VALUES ($1, (SELECT id FROM ai_systems LIMIT 1), (SELECT id FROM catalog_releases LIMIT 1), 'x')", ()),
 }
 
 

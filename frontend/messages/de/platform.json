@@ -45,6 +45,49 @@
     "edit": "Bearbeiten",
     "editItem": "Position bearbeiten",
     "empty": "Keine Ausgaben.",
+    "extract": {
+      "accept": "Annehmen",
+      "acceptEdited": "Mit Korrektur annehmen",
+      "acceptRate": "{pct}% ohne Korrektur angenommen",
+      "baseLatest": "zuletzt veröffentlichte",
+      "baseRelease": "Basisausgabe",
+      "cols": {
+        "proposal": "Vorschlag",
+        "quote": "Zitat aus dem Gesetz",
+        "review": "Prüfung"
+      },
+      "confidence": {
+        "high": "hoch",
+        "low": "gering",
+        "medium": "mittel"
+      },
+      "document": "Quelldokument",
+      "edit": "Korrigieren und annehmen",
+      "editNote": "Hinweis des Prüfers",
+      "editTitle": "Korrektur des Prüfers",
+      "empty": "Keine Extraktionen für diese Ausgabe.",
+      "hint": "Das Modell erhält die vorherige Ausgabe und den in Artikel gegliederten Text; jeder Vorschlag trägt ein zeichengenau geprüftes Zitat — Positionen ohne Zitat werden verworfen. Annahme erzeugt eine Ausgabenposition; eine Korrektur zählt als menschliche Änderung.",
+      "newKey": "neue Anforderung",
+      "noDocuments": "Keine Dokumente für Quellen dieser Jurisdiktion hochgeladen — Gesetzestext unter „Rechtsquellen“ hochladen.",
+      "noItems": "Das Modell hat keine Unterschiede vorgeschlagen.",
+      "reject": "Ablehnen",
+      "rejectNote": "Ablehnungsgrund",
+      "review": {
+        "accepted": "angenommen",
+        "edited": "mit Korrektur angenommen",
+        "proposed": "zu prüfen",
+        "rejected": "abgelehnt"
+      },
+      "run": "Extraktion starten",
+      "running": "Analyse…",
+      "stats": "{items} Vorschläge von {proposed} · ohne Zitat verworfen: {noQuote} · falsches Schema: {schema}",
+      "status": {
+        "done": "abgeschlossen",
+        "failed": "Fehler",
+        "running": "läuft"
+      },
+      "title": "Extraktion der Katalogänderungen aus dem Gesetzestext (Modell)"
+    },
     "fields": {
       "effectiveFrom": "Gültig ab",
       "jurisdiction": "Jurisdiktion",
