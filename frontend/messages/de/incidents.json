@@ -30,6 +30,7 @@
     "evidenceNoSystem": "Vorfall ohne KI-System: System zuordnen, um einen Abschlussnachweis anzugeben.",
     "impact": "Auswirkung",
     "makerChecker": "Einen kritischen Vorfall schließt eine andere Person als Verantwortlicher und Melder.",
+    "noActions": "Keine Abhilfemaßnahmen.",
     "note": "Notiz (optional)",
     "owner": "Verantwortlich",
     "pickAgent": "Agent wählen…",

@@ -30,6 +30,7 @@
     "evidenceNoSystem": "Incydent bez systemu AI: przypisz system, żeby wskazać dowód zamknięcia.",
     "impact": "Skutek",
     "makerChecker": "Krytyczny incydent zamyka inna osoba niż właściciel i zgłaszający.",
+    "noActions": "Brak działań naprawczych.",
     "note": "Notatka (opcjonalnie)",
     "owner": "Właściciel",
     "pickAgent": "Wybierz agenta…",

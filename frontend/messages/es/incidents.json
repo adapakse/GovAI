@@ -30,6 +30,7 @@
     "evidenceNoSystem": "Incidente sin sistema de IA: asigna un sistema para indicar la evidencia de cierre.",
     "impact": "Impacto",
     "makerChecker": "Un incidente crítico lo cierra una persona distinta del responsable y del notificante.",
+    "noActions": "Sin acciones correctivas.",
     "note": "Nota (opcional)",
     "owner": "Responsable",
     "pickAgent": "Elige un agente…",

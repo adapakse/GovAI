@@ -30,6 +30,7 @@
     "evidenceNoSystem": "Incident sans système d’IA : attribuez un système pour indiquer la preuve de clôture.",
     "impact": "Impact",
     "makerChecker": "Un incident critique est clôturé par une personne autre que le responsable et le déclarant.",
+    "noActions": "Aucune action corrective.",
     "note": "Note (facultatif)",
     "owner": "Responsable",
     "pickAgent": "Choisir un agent…",

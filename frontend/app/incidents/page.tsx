@@ -8,16 +8,12 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { api, AiSystem, Incident, IncidentKind, IncidentSeverity } from '@/lib/api';
 import { useFormat } from '@/lib/format';
+import { SEVERITY_STYLE, STATUS_STYLE } from '@/lib/incidents-ui';
 
 const PANEL = 'bg-navy rounded-lg border border-blue/30';
 const INPUT = 'bg-dark border border-blue/30 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-teal';
 const BTN = 'px-3 py-1.5 text-xs rounded-lg border border-blue/40 text-mgray hover:text-white hover:border-teal disabled:opacity-40';
 const BTN_PRIMARY = 'px-3 py-1.5 text-xs bg-teal text-onaccent font-semibold rounded-lg hover:bg-teal/90 disabled:opacity-50';
-export const SEVERITY_STYLE: Record<IncidentSeverity, string> = { critical: 'bg-red-900/60 text-red-300', major: 'bg-orange-900/40 text-orange-300', minor: 'bg-gray-500/20 text-mgray' };
-export const STATUS_STYLE: Record<string, string> = {
-  open: 'border-orange-700 text-orange-300', investigating: 'border-blue/40 text-blue-300', contained: 'border-purple-700 text-purple-300',
-  closed: 'border-green-700 text-green-300', rejected: 'border-blue/30 text-mgray',
-};
 const KINDS: IncidentKind[] = ['security', 'pii', 'availability', 'compliance', 'model_behaviour', 'cost', 'other'];
 const SEVERITIES: IncidentSeverity[] = ['critical', 'major', 'minor'];
 

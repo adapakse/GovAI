@@ -30,6 +30,7 @@
     "evidenceNoSystem": "Incident bez sustava UI: dodijelite sustav kako biste naveli dokaz zatvaranja.",
     "impact": "Učinak",
     "makerChecker": "Kritični incident zatvara osoba različita od vlasnika i prijavitelja.",
+    "noActions": "Nema korektivnih mjera.",
     "note": "Bilješka (neobavezno)",
     "owner": "Vlasnik",
     "pickAgent": "Odaberite agenta…",

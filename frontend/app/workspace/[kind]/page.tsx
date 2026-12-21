@@ -29,6 +29,7 @@ export default function WorkspacePage() {
   const { kind } = useParams<{ kind: string }>();
   const t = useTranslations('workspace');
   const ts = useTranslations('systems');
+  const tk = useTranslations('kris');
   const fmt = useFormat();
   const [data, setData] = useState<Workspace | null>(null);
   const [error, setError] = useState('');
@@ -293,7 +294,7 @@ export default function WorkspacePage() {
               {data.kris.items.map(k => (
                 <li key={k.id} className="px-4 py-2.5 text-sm flex flex-wrap items-center gap-3">
                   <span className={`px-2 py-0.5 rounded text-xs font-semibold ${k.last_status === 'critical' ? 'bg-red-900/60 text-red-300' : 'bg-orange-900/40 text-orange-300'}`}>{k.last_value ?? '—'}{k.unit}</span>
-                  <Link href="/kris" className="text-white hover:text-teal">{k.name}</Link>
+                  <Link href="/kris" className="text-white hover:text-teal">{k.is_default ? tk(`codes.${k.code}`) : k.name}</Link>
                   <span className="text-xs text-mgray">{k.scope_name ?? ''}</span>
                   <span className="text-xs text-mgray ml-auto">{k.warn_threshold ?? '—'} / {k.critical_threshold ?? '—'}{k.unit}</span>
                 </li>

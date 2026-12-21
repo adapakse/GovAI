@@ -30,6 +30,7 @@
     "evidenceNoSystem": "Incident without an AI system: assign a system to reference closure evidence.",
     "impact": "Impact",
     "makerChecker": "A critical incident is closed by someone other than its owner and reporter.",
+    "noActions": "No remediation actions.",
     "note": "Note (optional)",
     "owner": "Owner",
     "pickAgent": "Pick an agent…",

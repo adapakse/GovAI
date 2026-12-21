@@ -30,6 +30,7 @@
     "evidenceNoSystem": "Incident brez sistema UI: dodelite sistem, da navedete dokazilo o zaprtju.",
     "impact": "Vpliv",
     "makerChecker": "Kritični incident zapre druga oseba kot lastnik in prijavitelj.",
+    "noActions": "Ni popravnih ukrepov.",
     "note": "Opomba (neobvezno)",
     "owner": "Lastnik",
     "pickAgent": "Izberite agenta…",

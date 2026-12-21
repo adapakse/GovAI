@@ -10,7 +10,7 @@ import { useTranslations } from 'next-intl';
 import { useAuth } from '@/components/AuthProvider';
 import { api, Agent, Evidence, Incident, IncidentStatus, Severity } from '@/lib/api';
 import { useFormat } from '@/lib/format';
-import { SEVERITY_STYLE, STATUS_STYLE } from '../page';
+import { SEVERITY_STYLE, STATUS_STYLE } from '@/lib/incidents-ui';
 
 const PANEL = 'bg-navy rounded-lg border border-blue/30';
 const INPUT = 'bg-dark border border-blue/30 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-teal';
@@ -50,7 +50,7 @@ export default function IncidentPage() {
   useEffect(() => { load(); }, [load]);
   useEffect(() => {
     if (!inc?.system_id) return;
-    api.assessment.evidence(inc.system_id).then(setEvidence).catch(() => setEvidence([]));
+    api.aiSystems.evidence(inc.system_id).then(setEvidence).catch(() => setEvidence([]));
   }, [inc?.system_id]);
   useEffect(() => { api.agents.list().then(a => setAgents(Array.isArray(a) ? a : [])).catch(() => setAgents([])); }, []);
 
@@ -118,7 +118,7 @@ export default function IncidentPage() {
           {/* Działania naprawcze */}
           <div className={PANEL}>
             <div className="p-4 border-b border-blue/20 flex items-center justify-between"><h2 className="text-sm font-semibold text-white">{t('detail.actions')}</h2></div>
-            {(inc.actions ?? []).length === 0 ? <div className="p-4 text-sm text-mgray">{t('none')}</div> : (
+            {(inc.actions ?? []).length === 0 ? <div className="p-4 text-sm text-mgray">{t('detail.noActions')}</div> : (
               <ul className="divide-y divide-blue/10">
                 {(inc.actions ?? []).map(a => (
                   <li key={a.id} className="px-4 py-2.5 text-sm flex flex-wrap items-center gap-3">

@@ -30,6 +30,7 @@
     "evidenceNoSystem": "Incidente sem sistema de IA: atribua um sistema para indicar a evidência de fecho.",
     "impact": "Impacto",
     "makerChecker": "Um incidente crítico é fechado por alguém que não o responsável nem o notificante.",
+    "noActions": "Sem ações corretivas.",
     "note": "Nota (opcional)",
     "owner": "Responsável",
     "pickAgent": "Escolha um agente…",

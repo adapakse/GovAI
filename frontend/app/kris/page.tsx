@@ -135,7 +135,7 @@ export default function KrisPage() {
           <tbody className="divide-y divide-blue/10">
             {items.map(k => (
               <tr key={k.id} className={`hover:bg-dark/40 ${k.enabled ? '' : 'opacity-50'}`}>
-                <td className="px-4 py-2"><div className="text-white">{k.name}</div><div className="text-xs text-mgray">{t(`category.${k.category}`)} · {t(`window.${k.time_window}`)}{k.is_default ? ` · ${t('default')}` : ''}{k.auto_incident ? ` · ${t('autoIncidentShort')}` : ''}</div></td>
+                <td className="px-4 py-2"><div className="text-white">{k.is_default ? t(`codes.${k.code}`) : k.name}</div><div className="text-xs text-mgray">{t(`category.${k.category}`)} · {t(`window.${k.time_window}`)}{k.is_default ? ` · ${t('default')}` : ''}{k.auto_incident ? ` · ${t('autoIncidentShort')}` : ''}</div></td>
                 <td className="px-4 py-2 text-mgray text-xs">{k.scope === 'tenant' ? t('scope.tenant') : k.scope_name ?? k.scope}</td>
                 <td className="px-4 py-2 text-right text-white">{k.last_value ?? '—'}{k.unit}</td>
                 <td className="px-4 py-2 text-right text-xs text-mgray">{k.warn_threshold ?? '—'} / {k.critical_threshold ?? '—'}{k.unit} {k.direction === 'below' ? '↓' : '↑'}</td>
@@ -152,7 +152,7 @@ export default function KrisPage() {
 
       {editing && canManage && (
         <div className={`${PANEL} p-4 grid grid-cols-2 md:grid-cols-4 gap-3`}>
-          <div className="col-span-2 md:col-span-4 text-sm font-semibold text-white">{t('editing', { name: editing.name })}</div>
+          <div className="col-span-2 md:col-span-4 text-sm font-semibold text-white">{t('editing', { name: editing.is_default ? t(`codes.${editing.code}`) : editing.name })}</div>
           <input value={editing.name} onChange={e => setEditing({ ...editing, name: e.target.value })} className={`${INPUT} col-span-2`} />
           <select value={editing.time_window} onChange={e => setEditing({ ...editing, time_window: e.target.value as Kri['time_window'] })} className={INPUT}>
             {WINDOWS.map(w => <option key={w} value={w}>{t(`window.${w}`)}</option>)}
@@ -187,7 +187,7 @@ export default function KrisPage() {
             {breaches.map(b => (
               <li key={b.id} className="px-4 py-2.5 text-sm flex flex-wrap items-center gap-3">
                 <span className={`px-2 py-0.5 rounded text-xs font-semibold ${STATUS_STYLE[b.level]}`}>{b.peak_value}{b.unit}</span>
-                <span className="text-white">{b.kri_name}</span>
+                <span className="text-white">{t(`codes.${b.code}`)}</span>
                 <span className="text-xs text-mgray">{b.kind === 'anomaly' ? t('anomaly', { baseline: b.baseline ?? 0 }) : t('threshold', { threshold: b.threshold ?? 0 })} · {t(`breachStatus.${b.status}`)} · {fmt.dateTime(b.started_at)}{b.ended_at ? ` → ${fmt.dateTime(b.ended_at)}` : ''}</span>
                 {b.incident_id && <Link href={`/incidents/${b.incident_id}`} className="text-xs text-teal hover:underline">INC-{String(b.incident_seq ?? 0).padStart(4, '0')}</Link>}
                 {b.note && <span className="text-xs text-mgray/70">„{b.note}”</span>}

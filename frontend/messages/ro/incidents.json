@@ -30,6 +30,7 @@
     "evidenceNoSystem": "Incident fără sistem de IA: atribuiți un sistem pentru a indica dovada închiderii.",
     "impact": "Impact",
     "makerChecker": "Un incident critic este închis de altă persoană decât responsabilul și raportorul.",
+    "noActions": "Nicio acțiune corectivă.",
     "note": "Notă (opțional)",
     "owner": "Responsabil",
     "pickAgent": "Alege un agent…",
