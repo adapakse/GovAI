@@ -123,8 +123,8 @@ def _trace_steps(rows, oversight, providers: dict[str, str]) -> list[dict]:
             steps.append({**base, "kind": "tool_calls", "tools": md["tool_calls"], "verified": False})
     for o in oversight:
         steps.append({"time": o["created_at"].isoformat(), "kind": "oversight", "oversight_id": str(o["id"]), "status": o["status"],
-                      "decision_type": o["decision_type"], "decided_at": o["decided_at"].isoformat() if o["decided_at"] else None,
-                      "decided_by": str(o["decided_by"]) if o["decided_by"] else None, "verified": True})
+                      "decision_type": o["decision_type"], "decided_at": o["reviewed_at"].isoformat() if o["reviewed_at"] else None,
+                      "decided_by": o["reviewer_id"], "verified": True})
     steps.sort(key=lambda x: x["time"])
     return steps
 
@@ -140,7 +140,7 @@ async def _trace(rows) -> dict:
         incidents.extend(await audit_repo.incidents_for_call(cid))
     return {"calls": sorted({str(r["call_id"]) for r in rows}), "task_ids": task_ids,
             "steps": _trace_steps(rows, oversight, providers),
-            "incidents": [{**dict(i), "id": str(i["id"])} for i in incidents],
+            "incidents": [{**dict(i), "id": str(i["id"]), "number": f"INC-{int(i['seq']):04d}"} for i in incidents],
             "note": "tools_observed"}
 
 

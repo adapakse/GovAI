@@ -133,6 +133,18 @@ DO $$ BEGIN
 END $$;
 GRANT SELECT, INSERT ON provider_failover_tests TO govai_app;
 
+-- KRI (044) „agenci bez planu awaryjnego” — z ostatniego testu przełączenia każdego dostawcy; rozszerzenie listy kodów.
+-- Wartość liczy repositories/kri_repository.compute, definicja w services/kri.py; posiew domyślny dopisze go
+-- istniejącym organizacjom przy najbliższym przebiegu (seed_defaults jest idempotentny po kodzie).
+DO $$ BEGIN
+    IF to_regclass('public.kris') IS NOT NULL THEN
+        ALTER TABLE kris DROP CONSTRAINT IF EXISTS kris_code_check;
+        ALTER TABLE kris ADD CONSTRAINT kris_code_check CHECK (code IN (
+            'blocked_ratio', 'pii_detections', 'cost_eur', 'error_ratio', 'oversight_pending_age_h', 'actions_overdue',
+            'evidence_expired', 'high_risk_without_validation', 'providers_without_failover'));
+    END IF;
+END $$;
+
 -- ── Odporność bramki ──────────────────────────────────────────────────────────
 
 ALTER TABLE agents ADD COLUMN IF NOT EXISTS failover_allowed BOOLEAN NOT NULL DEFAULT true;

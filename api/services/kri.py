@@ -50,6 +50,9 @@ DEFINITIONS: dict[str, dict[str, Any]] = {
                          "auto_incident": False, "incident_kind": "compliance"},
     "high_risk_without_validation": {"category": "risk", "unit": "", "window": "24h", "direction": "above", "warn": 1, "critical": 2,
                                      "auto_incident": False, "incident_kind": "compliance"},
+    # odporność (045): agenci bez planu awaryjnego wg ostatniego testu przełączenia każdego dostawcy
+    "providers_without_failover": {"category": "technical", "unit": "", "window": "24h", "direction": "above", "warn": 1, "critical": 3,
+                                   "auto_incident": False, "incident_kind": "availability"},
 }
 
 

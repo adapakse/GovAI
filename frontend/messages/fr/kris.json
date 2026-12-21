@@ -22,7 +22,8 @@
     "evidence_expired": "Preuves expirées",
     "high_risk_without_validation": "Systèmes à haut risque sans validation",
     "oversight_pending_age_h": "Plus ancien dossier de supervision en attente (h)",
-    "pii_detections": "Détections de PII"
+    "pii_detections": "Détections de PII",
+    "providers_without_failover": "Agents sans plan de bascule (fournisseurs)"
   },
   "cols": {
     "breaches30": "Dépassements 30 jours",

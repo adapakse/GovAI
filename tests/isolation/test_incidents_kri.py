@@ -130,7 +130,8 @@ def test_kri_defaults_breach_auto_incident_and_triage(api, org_a, org_b, super_o
     assert kris["can_manage"] is True
     by_code = {k["code"]: k for k in kris["items"] if k["is_default"]}
     assert set(by_code) == {"blocked_ratio", "pii_detections", "cost_eur", "error_ratio", "oversight_pending_age_h", "actions_overdue",
-                            "evidence_expired", "high_risk_without_validation"}
+                            "evidence_expired", "high_risk_without_validation",
+                            "providers_without_failover"}            # 045: agenci bez planu awaryjnego
     assert all(k["last_status"] in ("ok", "warn", "critical") for k in by_code.values())
     overdue = by_code["actions_overdue"]
     assert overdue["last_status"] == "ok", overdue

@@ -554,7 +554,7 @@ export interface Incident {
   contained_agent_id: string | null; created_by: string | null; created_by_name: string | null; created_at: string; updated_at: string;
   actions_total: number; actions_open: number; events?: IncidentEvent[]; actions?: IncidentAction[];
 }
-export type KriCode = 'blocked_ratio' | 'pii_detections' | 'cost_eur' | 'error_ratio' | 'oversight_pending_age_h' | 'actions_overdue' | 'evidence_expired' | 'high_risk_without_validation';
+export type KriCode = 'blocked_ratio' | 'pii_detections' | 'cost_eur' | 'error_ratio' | 'oversight_pending_age_h' | 'actions_overdue' | 'evidence_expired' | 'high_risk_without_validation' | 'providers_without_failover';
 export type KriStatus = 'ok' | 'warn' | 'critical';
 export interface Kri {
   id: string; code: KriCode; name: string; category: 'technical' | 'compliance' | 'risk'; scope: 'tenant' | 'system' | 'agent'; scope_id: string | null; scope_name: string | null;

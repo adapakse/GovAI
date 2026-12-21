@@ -21,6 +21,7 @@
     "evidence_expired": "Dovezi expirate",
     "high_risk_without_validation": "Sisteme cu risc ridicat fără validare",
     "oversight_pending_age_h": "Cel mai vechi caz de supraveghere în așteptare (h)",
-    "pii_detections": "Detectări PII"
+    "pii_detections": "Detectări PII",
+    "providers_without_failover": "Agenți fără plan de comutare (furnizori)"
   }
 }

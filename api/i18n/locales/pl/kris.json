@@ -21,6 +21,7 @@
     "evidence_expired": "Dowody wygasłe",
     "high_risk_without_validation": "Systemy wysokiego ryzyka bez walidacji",
     "oversight_pending_age_h": "Najstarsza sprawa nadzoru (h)",
-    "pii_detections": "Wykrycia danych osobowych"
+    "pii_detections": "Wykrycia danych osobowych",
+    "providers_without_failover": "Agenci bez planu awaryjnego (dostawcy)"
   }
 }

@@ -136,7 +136,7 @@ async def trace_by_task(task_id: str, limit: int = 200):
 
 async def oversight_for_task(task_id: str):
     return await get_pool().fetch(
-        """SELECT id, agent_id, status, decision_type, created_at, decided_at, decided_by, decision_note
+        """SELECT id, agent_id, status::text AS status, decision_type, created_at, reviewed_at, reviewer_id, reviewer_decision
              FROM oversight_queue WHERE task_id = $1 ORDER BY created_at""", task_id)
 
 
@@ -153,4 +153,4 @@ async def incidents_for_call(call_id: str):
     if await pool.fetchval("SELECT to_regclass('public.incidents')") is None:
         return []
     return await pool.fetch(
-        "SELECT id, number, title, severity, status FROM incidents WHERE source_ref = $1 ORDER BY created_at", call_id)
+        "SELECT id, seq, title, severity, status FROM incidents WHERE source_ref = $1 ORDER BY created_at", call_id)

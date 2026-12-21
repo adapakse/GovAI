@@ -22,7 +22,8 @@
     "evidence_expired": "Abgelaufene Nachweise",
     "high_risk_without_validation": "Hochrisiko-Systeme ohne Validierung",
     "oversight_pending_age_h": "Ältester offener Aufsichtsfall (h)",
-    "pii_detections": "PII-Erkennungen"
+    "pii_detections": "PII-Erkennungen",
+    "providers_without_failover": "Agenten ohne Failover-Plan (Anbieter)"
   },
   "cols": {
     "breaches30": "Verletzungen 30 Tage",

@@ -112,7 +112,8 @@ def test_provider_probe_hysteresis_notifications_and_recovery(api, org_a, org_b)
     assert r1["source"] == "traffic" and r2["changed"] is True and r2["provider"]["is_healthy"] is True
     recovered = [n for n in api.get("/notifications", headers=h).json()["items"] if n["kind"] == "provider.health" and n["object_id"] == pid]
     assert recovered and recovered[0]["payload"]["healthy"] is True   # to samo powiadomienie odnowione nową treścią
-    api.delete(f"/providers/{pid}", headers=h)
+    # audit_log jest niezmienny i wskazuje dostawcę (FK) — dostawcy testowego nie da się usunąć; wyłączamy go
+    assert api.patch(f"/providers/{pid}", json={"active": False}, headers=h).status_code == 200
 
 
 def test_failover_test_and_agent_flag(api, org_a, org_b):
@@ -139,7 +140,8 @@ def test_failover_test_and_agent_flag(api, org_a, org_b):
 
 def test_call_trace_by_call_and_task(api, gateway, org_a, org_b):
     task_id = f"iso-trace-{uuid.uuid4().hex}"
-    r = gateway.post("/v1/chat/completions", headers={"X-API-Key": org_a.api_key, "X-Agent-ID": org_a.agent_own_model_id, "X-Task-ID": task_id},
+    # klucz API organizacji jest przypisany do agenta org_a.agent_id (model platformy) — tylko on przyjmie ten klucz
+    r = gateway.post("/v1/chat/completions", headers={"X-API-Key": org_a.api_key, "X-Agent-ID": org_a.agent_id, "X-Task-ID": task_id},
                      json={"max_tokens": 8, "messages": MSG, "tools": [{"type": "function", "function": {"name": "lookup_client", "parameters": {}}}]})
     assert r.status_code in (200, 502, 503, 504), r.text
     call_id = r.headers.get("X-GovAI-Call-ID") or (r.json().get("error") or {}).get("call_id")

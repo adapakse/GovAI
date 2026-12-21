@@ -32,25 +32,25 @@
     "audience": {
       "compliance": "Conformitate",
       "executive": "conducere",
+      "incident": "incident",
+      "kri": "KRI",
       "owner": "responsabil de sistem",
-      "risk": "risc",
-      "technical": "IT",
       "policy_tests": "politici",
       "provider_health": "furnizori",
-      "incident": "incident",
-      "kri": "KRI"
+      "risk": "risc",
+      "technical": "IT"
     },
     "emailed": "e-mail trimis",
     "empty": "Nicio notificare.",
     "kinds": {
       "announced": "Modificări de reglementare viitoare — {jurisdiction}/{version}",
       "applied": "Modificări de reglementare aplicate — {jurisdiction}/{version}",
-      "provider_recovered": "Furnizorul {name} din nou sănătos",
-      "provider_unhealthy": "Furnizorul {name} indisponibil",
-      "tests_failed": "{failed} cazuri de test ale politicilor eșuează",
       "escalated": "Incident {number} escaladat: {title}",
       "incident": "Incident {number}: {title}",
-      "kri": "Încălcări ale indicatorilor de risc ({total})"
+      "kri": "Încălcări ale indicatorilor de risc ({total})",
+      "provider_recovered": "Furnizorul {name} din nou sănătos",
+      "provider_unhealthy": "Furnizorul {name} indisponibil",
+      "tests_failed": "{failed} cazuri de test ale politicilor eșuează"
     },
     "markAll": "Marchează toate ca citite",
     "markRead": "Marchează ca citită",
@@ -59,13 +59,13 @@
       "announced": "{title} — aplicare după fereastra de anunț; analizați modificările din timp.",
       "compliance": "{title}: {total} modificări în {systems} sisteme — obligațiile noi au acțiuni, cele modificate necesită revalidare.",
       "executive": "{title}: {total} modificări, {systems} sisteme afectate — decizii necesare.",
+      "incident": "Gravitate: {severity} · sistem: {system}",
+      "kri": "{total} încălcări noi, dintre care {critical} critice — triaj în Indicatori de risc.",
       "owner": "{title}: {total} poziții de declarat sau revalidat în sistemele dvs.",
-      "risk": "{title}: cerințe critice noi în producție sau propuneri de revizuire a clasificării ({total} modificări).",
-      "technical": "{title}: modificări ale cerințelor tehnice ({total}).",
       "policy_tests": "După o modificare a politicilor sau a unui profil PII, {failed} din {total} cazuri de test nu mai trec.",
       "provider_health": "{name}: stare schimbată pe baza: {source}; eroare: {error}. Gateway-ul ocolește un furnizor nesănătos și comută traficul.",
-      "incident": "Gravitate: {severity} · sistem: {system}",
-      "kri": "{total} încălcări noi, dintre care {critical} critice — triaj în Indicatori de risc."
+      "risk": "{title}: cerințe critice noi în producție sau propuneri de revizuire a clasificării ({total} modificări).",
+      "technical": "{title}: modificări ale cerințelor tehnice ({total})."
     },
     "title": "Notificări"
   },

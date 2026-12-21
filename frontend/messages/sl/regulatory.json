@@ -32,25 +32,25 @@
     "audience": {
       "compliance": "Skladnost",
       "executive": "uprava",
+      "incident": "incident",
+      "kri": "KRI",
       "owner": "lastnik sistema",
-      "risk": "tveganje",
-      "technical": "IT",
       "policy_tests": "pravilniki",
       "provider_health": "ponudniki",
-      "incident": "incident",
-      "kri": "KRI"
+      "risk": "tveganje",
+      "technical": "IT"
     },
     "emailed": "e-pošta poslana",
     "empty": "Ni obvestil.",
     "kinds": {
       "announced": "Prihajajoče regulativne spremembe — {jurisdiction}/{version}",
       "applied": "Regulativne spremembe uveljavljene — {jurisdiction}/{version}",
-      "provider_recovered": "Ponudnik {name} spet zdrav",
-      "provider_unhealthy": "Ponudnik {name} ni dosegljiv",
-      "tests_failed": "{failed} testnih primerov pravilnikov ne uspe",
       "escalated": "Incident {number} eskaliran: {title}",
       "incident": "Incident {number}: {title}",
-      "kri": "Kršitve kazalnikov tveganja ({total})"
+      "kri": "Kršitve kazalnikov tveganja ({total})",
+      "provider_recovered": "Ponudnik {name} spet zdrav",
+      "provider_unhealthy": "Ponudnik {name} ni dosegljiv",
+      "tests_failed": "{failed} testnih primerov pravilnikov ne uspe"
     },
     "markAll": "Označi vse kot prebrano",
     "markRead": "Označi kot prebrano",
@@ -59,13 +59,13 @@
       "announced": "{title} — uveljavitev po napovednem oknu; spremembe preglejte vnaprej.",
       "compliance": "{title}: {total} sprememb v {systems} sistemih — nove obveznosti imajo ukrepe, spremenjene zahtevajo ponovno potrditev.",
       "executive": "{title}: {total} sprememb, {systems} prizadetih sistemov — potrebne odločitve.",
+      "incident": "Resnost: {severity} · sistem: {system}",
+      "kri": "{total} novih kršitev, od tega {critical} kritičnih — triaža v Kazalnikih tveganja.",
       "owner": "{title}: {total} postavk za izjavo ali ponovno potrditev v vaših sistemih.",
-      "risk": "{title}: nove kritične zahteve v produkciji ali predlogi za pregled razvrstitve ({total} sprememb).",
-      "technical": "{title}: spremembe tehničnih zahtev ({total}).",
       "policy_tests": "Po spremembi pravilnikov ali profila PII {failed} od {total} testnih primerov ne uspe več.",
       "provider_health": "{name}: stanje spremenjeno na podlagi: {source}; napaka: {error}. Prehod preskoči nezdravega ponudnika in preusmeri promet.",
-      "incident": "Resnost: {severity} · sistem: {system}",
-      "kri": "{total} novih kršitev, od tega {critical} kritičnih — triaža v Kazalnikih tveganja."
+      "risk": "{title}: nove kritične zahteve v produkciji ali predlogi za pregled razvrstitve ({total} sprememb).",
+      "technical": "{title}: spremembe tehničnih zahtev ({total})."
     },
     "title": "Obvestila"
   },

@@ -245,6 +245,12 @@ async def compute(code: str, scope: str, scope_id: Optional[str], time_window: s
         v = await pool.fetchval(
             f"SELECT COUNT(*) FROM evidence WHERE status = 'current' AND valid_until IS NOT NULL AND valid_until < CURRENT_DATE {scope_sql}", *params)
         return float(v or 0)
+    if code == "providers_without_failover":
+        # agenci bez planu awaryjnego: suma „uncovered” z ostatniego testu przełączenia każdego dostawcy (045)
+        v = await pool.fetchval(
+            """SELECT COALESCE(SUM(t.uncovered), 0) FROM (
+                   SELECT DISTINCT ON (provider_id) uncovered FROM provider_failover_tests ORDER BY provider_id, run_at DESC) t""")
+        return float(v or 0)
     if code == "high_risk_without_validation":
         # systemy wysokiego ryzyka w pilocie/produkcji z co najmniej jednym obowiązkiem bez walidacji albo niezadeklarowanym
         v = await pool.fetchval(
