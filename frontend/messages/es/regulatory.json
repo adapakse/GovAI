@@ -32,6 +32,8 @@
     "audience": {
       "compliance": "Cumplimiento",
       "executive": "dirección",
+      "incident": "incidente",
+      "kri": "KRI",
       "owner": "responsable del sistema",
       "risk": "riesgo",
       "technical": "TI"
@@ -40,7 +42,10 @@
     "empty": "Sin notificaciones.",
     "kinds": {
       "announced": "Próximos cambios normativos — {jurisdiction}/{version}",
-      "applied": "Cambios normativos aplicados — {jurisdiction}/{version}"
+      "applied": "Cambios normativos aplicados — {jurisdiction}/{version}",
+      "escalated": "Incidente {number} escalado: {title}",
+      "incident": "Incidente {number}: {title}",
+      "kri": "Infracciones de indicadores de riesgo ({total})"
     },
     "markAll": "Marcar todas como leídas",
     "markRead": "Marcar como leída",
@@ -49,6 +54,8 @@
       "announced": "{title} — se aplicará tras la ventana de anuncio; revisa los cambios con antelación.",
       "compliance": "{title}: {total} cambios en {systems} sistemas — las nuevas obligaciones tienen acciones, las modificadas requieren revalidación.",
       "executive": "{title}: {total} cambios, {systems} sistemas afectados — se requieren decisiones.",
+      "incident": "Gravedad: {severity} · sistema: {system}",
+      "kri": "{total} nuevas infracciones, {critical} críticas — triaje en Indicadores de riesgo.",
       "owner": "{title}: {total} elementos que declarar o revalidar en tus sistemas.",
       "risk": "{title}: nuevos requisitos críticos en producción o propuestas de revisión de clasificación ({total} cambios).",
       "technical": "{title}: cambios en requisitos técnicos ({total})."

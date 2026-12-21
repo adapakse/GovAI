@@ -32,6 +32,8 @@
     "audience": {
       "compliance": "Compliance",
       "executive": "executive",
+      "incident": "incident",
+      "kri": "KRI",
       "owner": "system owner",
       "risk": "risk",
       "technical": "IT"
@@ -40,7 +42,10 @@
     "empty": "No notifications.",
     "kinds": {
       "announced": "Upcoming regulatory changes — {jurisdiction}/{version}",
-      "applied": "Regulatory changes applied — {jurisdiction}/{version}"
+      "applied": "Regulatory changes applied — {jurisdiction}/{version}",
+      "escalated": "Incident {number} escalated: {title}",
+      "incident": "Incident {number}: {title}",
+      "kri": "Risk indicator breaches ({total})"
     },
     "markAll": "Mark all as read",
     "markRead": "Mark as read",
@@ -49,6 +54,8 @@
       "announced": "{title} — applied after the announcement window; review the changes early.",
       "compliance": "{title}: {total} changes across {systems} systems — new obligations have actions, changed ones need revalidation.",
       "executive": "{title}: {total} changes, {systems} systems affected — decisions required.",
+      "incident": "Severity: {severity} · system: {system}",
+      "kri": "{total} new breaches, {critical} critical — triage in Risk indicators.",
       "owner": "{title}: {total} items to declare or revalidate in your systems.",
       "risk": "{title}: new critical requirements in production or classification review proposals ({total} changes).",
       "technical": "{title}: technical requirement changes ({total})."

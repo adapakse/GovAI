@@ -1,0 +1,119 @@
+{
+  "cols": {
+    "detected": "Detected",
+    "number": "No.",
+    "owner": "Owner",
+    "severity": "Severity",
+    "status": "Status",
+    "system": "System",
+    "title": "Incident"
+  },
+  "detail": {
+    "actionTitle": "New action…",
+    "actions": "Remediation actions",
+    "addAction": "Add action",
+    "affected": "{n} affected",
+    "agent": "Agent",
+    "apply": "Apply",
+    "changeStatus": "Change status",
+    "closed": "Closed",
+    "closure": "Closure",
+    "closureEvidence": "Closure evidence",
+    "contained": "Contained",
+    "containment": "Containment",
+    "containmentHint": "Suspending the agent stops its gateway traffic immediately; it is released from here too.",
+    "description": "Description",
+    "detected": "Detected",
+    "escalate": "Escalation",
+    "escalateNow": "Escalate",
+    "evidenceHint": "A critical/major incident is closed with evidence from the system library (report, test result).",
+    "evidenceNoSystem": "Incident without an AI system: assign a system to reference closure evidence.",
+    "impact": "Impact",
+    "makerChecker": "A critical incident is closed by someone other than its owner and reporter.",
+    "noActions": "No remediation actions.",
+    "note": "Note (optional)",
+    "owner": "Owner",
+    "pickAgent": "Pick an agent…",
+    "pickEvidence": "Pick closure evidence…",
+    "pickStatus": "Pick a status…",
+    "release": "Release agent",
+    "reportedBy": "Reported by",
+    "rootCause": "Root cause",
+    "rootCausePlaceholder": "Established cause…",
+    "save": "Save",
+    "suspendAgent": "Suspend agent",
+    "suspendConfirm": "Agent “{agent}” will stop serving calls. Confirm?",
+    "suspendNow": "Yes, suspend",
+    "system": "AI system",
+    "timeline": "Timeline",
+    "toCeo": "to the executive board",
+    "toCro": "to the CRO"
+  },
+  "escalatedTo": "escalated to {to}",
+  "event": {
+    "action": "Remediation action added",
+    "contained": "Agent {agent} suspended",
+    "created": "Incident reported",
+    "escalated": "Escalated to {to_role}",
+    "note": "Note",
+    "released": "Agent {agent} released",
+    "status": "Status: {from} → {to}",
+    "updated": "Details updated"
+  },
+  "filters": {
+    "all": "All",
+    "anyKind": "Any kind",
+    "anySeverity": "Any severity",
+    "anySystem": "Any system",
+    "open": "Open"
+  },
+  "form": {
+    "affected": "People / customers affected",
+    "cancel": "Cancel",
+    "description": "Description — what happened",
+    "impact": "Impact (who and how)",
+    "noSystem": "No AI system",
+    "saving": "Saving…",
+    "submit": "Report",
+    "title": "Incident title"
+  },
+  "kind": {
+    "availability": "availability",
+    "compliance": "compliance",
+    "cost": "cost",
+    "model_behaviour": "model behaviour",
+    "other": "other",
+    "pii": "personal data",
+    "security": "security"
+  },
+  "loading": "Loading…",
+  "none": "No incidents.",
+  "openActions": "{n} open actions",
+  "report": "Report incident",
+  "severity": {
+    "critical": "critical",
+    "major": "major",
+    "minor": "minor"
+  },
+  "source": {
+    "gateway_event": "gateway event",
+    "kri_breach": "KRI breach",
+    "manual": "manual report",
+    "oversight": "oversight"
+  },
+  "status": {
+    "closed": "closed",
+    "contained": "contained",
+    "investigating": "investigating",
+    "open": "open",
+    "rejected": "rejected"
+  },
+  "subtitle": "{critical} critical open · {escalated} escalated",
+  "systemPanel": {
+    "all": "All →",
+    "none": "No incidents for this system.",
+    "report": "Report",
+    "title": "Incidents"
+  },
+  "title": "Incidents"
+}

@@ -32,6 +32,8 @@
     "audience": {
       "compliance": "Skladnost",
       "executive": "uprava",
+      "incident": "incident",
+      "kri": "KRI",
       "owner": "lastnik sistema",
       "risk": "tveganje",
       "technical": "IT"
@@ -40,7 +42,10 @@
     "empty": "Ni obvestil.",
     "kinds": {
       "announced": "Prihajajoče regulativne spremembe — {jurisdiction}/{version}",
-      "applied": "Regulativne spremembe uveljavljene — {jurisdiction}/{version}"
+      "applied": "Regulativne spremembe uveljavljene — {jurisdiction}/{version}",
+      "escalated": "Incident {number} eskaliran: {title}",
+      "incident": "Incident {number}: {title}",
+      "kri": "Kršitve kazalnikov tveganja ({total})"
     },
     "markAll": "Označi vse kot prebrano",
     "markRead": "Označi kot prebrano",
@@ -49,6 +54,8 @@
       "announced": "{title} — uveljavitev po napovednem oknu; spremembe preglejte vnaprej.",
       "compliance": "{title}: {total} sprememb v {systems} sistemih — nove obveznosti imajo ukrepe, spremenjene zahtevajo ponovno potrditev.",
       "executive": "{title}: {total} sprememb, {systems} prizadetih sistemov — potrebne odločitve.",
+      "incident": "Resnost: {severity} · sistem: {system}",
+      "kri": "{total} novih kršitev, od tega {critical} kritičnih — triaža v Kazalnikih tveganja.",
       "owner": "{title}: {total} postavk za izjavo ali ponovno potrditev v vaših sistemih.",
       "risk": "{title}: nove kritične zahteve v produkciji ali predlogi za pregled razvrstitve ({total} sprememb).",
       "technical": "{title}: spremembe tehničnih zahtev ({total})."

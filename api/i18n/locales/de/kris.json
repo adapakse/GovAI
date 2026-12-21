@@ -1,0 +1,26 @@
+{
+  "errors": {
+    "breach_not_found": "Keine solche Verletzung.",
+    "breach_not_open": "Die Verletzung ist nicht offen.",
+    "breach_resolved": "Die Verletzung ist bereits behoben.",
+    "default_not_deletable": "Ein Standardindikator kann nicht gelöscht werden — deaktivieren Sie ihn.",
+    "incident_exists": "Aus dieser Verletzung läuft bereits Vorfall {number}.",
+    "invalid_code": "Unbekannter Indikatorcode.",
+    "invalid_direction": "Ungültige Richtung (above / below).",
+    "invalid_scope": "Ungültiger Bereich (Organisation / System / Agent).",
+    "invalid_window": "Ungültiges Fenster (1h, 24h, 7d, 30d).",
+    "not_found": "Kein solcher Indikator.",
+    "scope_id_required": "Bereich System/Agent erfordert eine Kennung.",
+    "threshold_required": "Mindestens einen Schwellenwert angeben (Warnung oder kritisch)."
+  },
+  "names": {
+    "actions_overdue": "Überfällige Maßnahmen",
+    "blocked_ratio": "Anteil blockierter Aufrufe",
+    "cost_eur": "Aufrufkosten (EUR)",
+    "error_ratio": "Fehlerquote",
+    "evidence_expired": "Abgelaufene Nachweise",
+    "high_risk_without_validation": "Hochrisiko-Systeme ohne Validierung",
+    "oversight_pending_age_h": "Ältester offener Aufsichtsfall (h)",
+    "pii_detections": "PII-Erkennungen"
+  }
+}

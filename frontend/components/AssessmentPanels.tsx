@@ -10,7 +10,9 @@ import {
   api, downloadEvidence, uploadEvidence, ActionStatus, DeclaredStatus, Evidence, EvidenceKind, Obligation, Obligations,
   RemediationAction, Risk, RiskCategory, RiskTreatment, Severity, ComplianceDelta, ComplianceSnapshot,
 } from '@/lib/api';
+import Link from 'next/link';
 import { useFormat } from '@/lib/format';
+import type { Incident } from '@/lib/api';
 
 const INPUT = 'w-full bg-dark border border-blue/30 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-teal';
 const PANEL = 'bg-navy rounded-lg border border-blue/30';
@@ -63,6 +65,7 @@ export default function AssessmentPanels({ systemId, permissions }: { systemId: 
       {error && <div className="text-red-400 text-sm">{error}</div>}
       <ObligationsPanel systemId={systemId} data={obligations} evidence={evidence} canDeclare={can('agents.registry_edit')}
         canValidate={can('compliance.validate')} onChanged={load} />
+      <IncidentsPanel systemId={systemId} canManage={can('incidents.manage')} />
       <EvidencePanel systemId={systemId} items={evidence} obligations={obligations} canManage={can('evidence.manage')}
         canReview={can('compliance.validate')} onChanged={load} />
       <ActionsPanel systemId={systemId} items={actions} obligations={obligations} risks={risks} canManage={can('remediation.manage')} onChanged={load} />
@@ -525,6 +528,39 @@ function ChangesPanel({ systemId }: { systemId: string }) {
               <span className="text-white">{d.article_ref} — {d.title}</span>
               <span className="text-xs text-mgray">{d.jurisdiction}/{d.release_version}{d.effective_from ? ` · ${t('changes.effectiveFrom', { date: fmt.date(d.effective_from) })}` : ''}</span>
               {d.action_id && <span className={`text-xs ml-auto ${d.action_status === 'done' ? 'text-green-400' : 'text-orange-300'}`}>{t('changes.action', { status: d.action_status ?? '' })}{d.action_due_date ? ` · ${fmt.date(d.action_due_date)}` : ''}</span>}
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+
+// ── Incydenty systemu (044) ─────────────────────────────────────────────────
+function IncidentsPanel({ systemId, canManage }: { systemId: string; canManage: boolean }) {
+  const t = useTranslations('incidents');
+  const fmt = useFormat();
+  const [items, setItems] = useState<Incident[] | null>(null);
+  useEffect(() => { api.incidents.list({ system_id: systemId }).then(r => setItems(r.items)).catch(() => setItems([])); }, [systemId]);
+  if (items === null) return null;
+  const sevStyle = (s: string) => (s === 'critical' ? 'text-red-300' : s === 'major' ? 'text-orange-300' : 'text-mgray');
+  return (
+    <div className={PANEL}>
+      <div className="p-4 border-b border-blue/20 flex items-center justify-between">
+        <h2 className="text-sm font-semibold text-white">{t('systemPanel.title')}</h2>
+        <div className="flex items-center gap-3">
+          {canManage && <Link href={`/incidents?system=${systemId}&new=1`} className="text-xs text-teal hover:underline">{t('systemPanel.report')}</Link>}
+          <Link href={`/incidents?system=${systemId}`} className="text-xs text-teal hover:underline">{t('systemPanel.all')}</Link>
+        </div>
+      </div>
+      {items.length === 0 ? <div className="p-4 text-sm text-mgray">{t('systemPanel.none')}</div> : (
+        <ul className="divide-y divide-blue/10">
+          {items.slice(0, 8).map(i => (
+            <li key={i.id} className="px-4 py-2.5 text-sm flex flex-wrap items-center gap-3">
+              <span className={`text-xs font-mono ${sevStyle(i.severity)}`}>{i.number}</span>
+              <Link href={`/incidents/${i.id}`} className="text-white hover:text-teal">{i.title}</Link>
+              <span className="text-xs text-mgray">{t(`severity.${i.severity}`)} · {t(`status.${i.status}`)}</span>
+              <span className="text-xs text-mgray ml-auto">{fmt.dateTime(i.detected_at)}</span>
             </li>
           ))}
         </ul>

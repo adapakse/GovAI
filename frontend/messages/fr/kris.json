@@ -1,0 +1,85 @@
+{
+  "ack": "Accuser réception",
+  "anomaly": "anomalie (médiane {baseline})",
+  "autoIncidentShort": "auto-incident",
+  "breachStatus": {
+    "acknowledged": "accusé",
+    "open": "ouvert",
+    "openAll": "Ouverts et accusés",
+    "resolved": "résolu"
+  },
+  "breaches": "Dépassements et anomalies",
+  "category": {
+    "compliance": "conformité",
+    "risk": "risque",
+    "technical": "techniques"
+  },
+  "codes": {
+    "actions_overdue": "Actions en retard",
+    "blocked_ratio": "Part d’appels bloqués",
+    "cost_eur": "Coût des appels (EUR)",
+    "error_ratio": "Taux d’erreurs",
+    "evidence_expired": "Preuves expirées",
+    "high_risk_without_validation": "Systèmes à haut risque sans validation",
+    "oversight_pending_age_h": "Plus ancien dossier de supervision en attente (h)",
+    "pii_detections": "Détections de PII"
+  },
+  "cols": {
+    "breaches30": "Dépassements 30 jours",
+    "name": "Indicateur",
+    "scope": "Périmètre",
+    "status": "Statut",
+    "thresholds": "Seuils (alerte/crit.)",
+    "trend": "Tendance",
+    "value": "Valeur"
+  },
+  "default": "par défaut",
+  "delete": "Supprimer",
+  "direction": {
+    "above": "au-dessus du seuil",
+    "below": "en dessous du seuil"
+  },
+  "edit": "Modifier",
+  "editing": "Modification : {name}",
+  "filters": {
+    "all": "Tous"
+  },
+  "form": {
+    "anomaly": "Détecter les anomalies",
+    "autoIncident": "Dépassement critique → incident",
+    "cancel": "Annuler",
+    "create": "Créer",
+    "critical": "Seuil critique",
+    "enabled": "Actif",
+    "name": "Nom",
+    "pickSystem": "Choisir un système…",
+    "save": "Enregistrer",
+    "warn": "Seuil d’alerte"
+  },
+  "indicators": "Indicateurs et seuils",
+  "newKri": "Nouvel indicateur",
+  "noBreaches": "Aucun dépassement.",
+  "noneYet": "Les indicateurs apparaissent après la première exécution en arrière-plan (toutes les 5 minutes).",
+  "resolve": "Résoudre",
+  "scope": {
+    "agent": "agent",
+    "system": "système d’IA",
+    "tenant": "organisation"
+  },
+  "status": {
+    "critical": "critique",
+    "none": "pas de données",
+    "ok": "dans les limites",
+    "warn": "alerte"
+  },
+  "subtitle": "{critical} critiques · {warn} alertes · {open} dépassements ouverts",
+  "threshold": "seuil {threshold}",
+  "title": "Indicateurs de risque (KRI)",
+  "toIncident": "Incident",
+  "window": {
+    "1h": "1 h",
+    "24h": "24 h",
+    "30d": "30 jours",
+    "7d": "7 jours"
+  }
+}

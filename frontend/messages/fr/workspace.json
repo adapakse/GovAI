@@ -15,8 +15,11 @@
   "gatewaysTitle": "Passerelles locales",
   "goApprovals": "Toutes les approbations →",
   "goChanges": "Changements réglementaires →",
+  "goIncidents": "Tous les incidents →",
+  "goKris": "Tous les indicateurs →",
   "heatmap": "Carte des risques (probabilité × impact)",
   "impactShort": "I",
+  "incidentsTitle": "Incidents ouverts",
   "kinds": {
     "board": {
       "subtitle": "Agrégats sans données opérationnelles : risques, obligations, preuves, décisions du dernier trimestre.",
@@ -49,6 +52,10 @@
     "callsSub": "{blocked} bloqués · {pii} détections PII · {cost} €",
     "evidence": "Preuves",
     "evidenceSub": "{review} à revoir · {expiring} à échéance/expirées",
+    "incidents": "Incidents ouverts",
+    "incidentsSub": "{critical} critiques · {escalated} escaladés",
+    "kris": "Dépassements KRI",
+    "krisSub": "{critical} critiques · {warn} alertes",
     "regulatory": "Dernier changement réglementaire",
     "regulatoryNone": "aucun changement appliqué",
     "regulatorySub": "{systems} systèmes touchés · {gaps} nouvelles lacunes · {reval} à revalider",
@@ -59,6 +66,8 @@
     "validated": "Obligations validées",
     "validatedSub": "{validated}/{declared} validées · {gaps} écarts"
   },
+  "krisOk": "Tous les indicateurs dans les limites.",
+  "krisTitle": "Indicateurs de risque hors limites",
   "likelihoodShort": "P",
   "loading": "Chargement de l’espace…",
   "noGateways": "Aucune passerelle locale enregistrée.",

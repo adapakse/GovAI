@@ -32,6 +32,8 @@
     "audience": {
       "compliance": "Compliance",
       "executive": "Vorstand",
+      "incident": "Vorfall",
+      "kri": "KRI",
       "owner": "Systemverantwortlicher",
       "risk": "Risiko",
       "technical": "IT"
@@ -40,7 +42,10 @@
     "empty": "Keine Benachrichtigungen.",
     "kinds": {
       "announced": "Bevorstehende Rechtsänderungen — {jurisdiction}/{version}",
-      "applied": "Rechtsänderungen angewendet — {jurisdiction}/{version}"
+      "applied": "Rechtsänderungen angewendet — {jurisdiction}/{version}",
+      "escalated": "Vorfall {number} eskaliert: {title}",
+      "incident": "Vorfall {number}: {title}",
+      "kri": "Verletzungen von Risikoindikatoren ({total})"
     },
     "markAll": "Alle als gelesen markieren",
     "markRead": "Als gelesen markieren",
@@ -49,6 +54,8 @@
       "announced": "{title} — Anwendung nach dem Ankündigungsfenster; prüfen Sie die Änderungen vorab.",
       "compliance": "{title}: {total} Änderungen in {systems} Systemen — neue Pflichten haben Maßnahmen, geänderte brauchen erneute Validierung.",
       "executive": "{title}: {total} Änderungen, {systems} betroffene Systeme — Entscheidungen erforderlich.",
+      "incident": "Schwere: {severity} · System: {system}",
+      "kri": "{total} neue Verletzungen, davon {critical} kritisch — Triage unter Risikoindikatoren.",
       "owner": "{title}: {total} Positionen in Ihren Systemen zu erklären oder erneut zu validieren.",
       "risk": "{title}: neue kritische Anforderungen in Produktion oder Vorschläge zur Klassifizierungsprüfung ({total} Änderungen).",
       "technical": "{title}: Änderungen technischer Anforderungen ({total})."

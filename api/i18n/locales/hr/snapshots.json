@@ -24,6 +24,11 @@
     "evidence_current": "Važeći dokazi",
     "evidence_expiring": "Dokazi koji istječu/istekli",
     "evidence_review": "Dokazi na pregledu",
+    "incidents_critical": "Kritični incidenti",
+    "incidents_material": "Značajni incidenti (razdoblje)",
+    "incidents_open": "Otvoreni incidenti",
+    "kri_breaches_open": "Otvorena kršenja KRI",
+    "kri_critical": "KRI u kritičnom stanju",
     "obligations_declared": "Prijavljene obveze",
     "obligations_gaps": "Praznine u obvezama",
     "obligations_validated": "Potvrđene obveze",
@@ -52,6 +57,18 @@
       "production": "produkcija",
       "risk": "rizik",
       "technical": "tehnička"
+    },
+    "incident_status": {
+      "closed": "zatvoren",
+      "contained": "obuzdan",
+      "investigating": "u analizi",
+      "open": "otvoren",
+      "rejected": "odbijen"
+    },
+    "kri_status": {
+      "critical": "kritično",
+      "ok": "u granicama",
+      "warn": "upozorenje"
     },
     "review": {
       "accepted": "prihvaćen",
@@ -98,6 +115,7 @@
     "by_stage": "Po fazi",
     "cols": {
       "action": "Mjera",
+      "critical": "Kritično",
       "current": "Sada",
       "decided": "Datum",
       "decision": "Odluka",
@@ -108,8 +126,10 @@
       "gaps": "Praznine",
       "gates": "Vrata na čekanju",
       "gateway": "Pristupnik",
+      "incident": "Incident",
       "indicator": "Pokazatelj",
       "last_seen": "Zadnji kontakt",
+      "number": "Br.",
       "owner": "Vlasnik",
       "previous": "Prije",
       "risk": "Rizik",
@@ -124,7 +144,8 @@
       "treatment": "Postupanje",
       "valid_until": "Vrijedi do",
       "validated": "Potvrđeno",
-      "version": "Verzija"
+      "version": "Verzija",
+      "warn": "Upozorenje"
     },
     "compared": "Usporedba s prethodnom snimkom ovog prikaza.",
     "decisions_title": "Odluke u razdoblju",
@@ -132,7 +153,9 @@
     "first": "Prva snimka ovog prikaza — bez usporedbe.",
     "footer": "Generirano u GOVai iz snimke {id} (razdoblje {period} dana). Dokument odražava stanje na dan spremanja; snimke se ne mogu uređivati.",
     "gateways_title": "Lokalni pristupnici",
+    "incidents_title": "Incidenti",
     "kpi_title": "Pokazatelji",
+    "kris_title": "Pokazatelji rizika izvan granica",
     "meta": "{org} · prikaz: {kind} · stanje na {date} · pripremio/la: {by}",
     "none": "Nema stavki.",
     "obligations_title": "Obveze po sustavu",

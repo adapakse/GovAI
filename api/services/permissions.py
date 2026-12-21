@@ -44,6 +44,11 @@ REMEDIATION_MANAGE = "remediation.manage"
 RISK_ASSESS = "risk.assess"
 RISK_ACCEPT = "risk.accept"
 BOARD_READ = "board.read"
+# incydenty i KRI (044)
+INCIDENTS_MANAGE = "incidents.manage"
+INCIDENTS_CLOSE = "incidents.close"
+KRI_MANAGE = "kri.manage"
+DECISIONS_RECORD = "decisions.record"
 
 
 async def load_user_permissions(user_id: str) -> frozenset[str]:

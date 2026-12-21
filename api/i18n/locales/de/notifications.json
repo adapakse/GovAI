@@ -5,6 +5,8 @@
     "body_announced": "Die Katalogausgabe {jurisdiction}/{version} „{title}“ wurde veröffentlicht. Die Änderungen werden nach dem Ankündigungsfenster in Ihrer Organisation angewendet; Details im Panel (Rechtsänderungen).",
     "body_compliance": "Ausgabe {jurisdiction}/{version} „{title}“ wurde angewendet: {total} Änderungen in {systems} KI-Systemen. Neue Pflichten haben Abhilfemaßnahmen; geänderte erfordern eine erneute Validierung der Erklärungen.",
     "body_executive": "Ausgabe {jurisdiction}/{version}: {total} Änderungen, betroffene Systeme: {systems}. Entscheidungen betreffen kritische Lücken oder die Klassifizierungsprüfung — Details in der Vorstandsansicht.",
+    "body_incident": "Der Vorfall „{title}“ wurde erfasst oder eskaliert. Details, Zeitleiste und Maßnahmen im Panel (Vorfälle).",
+    "body_kri": "Der letzte Lauf der Risikoindikatoren hat {total} neue Schwellenwertverletzungen oder Anomalien erkannt. Details und Triage im Panel (Risikoindikatoren).",
     "body_owner": "Ausgabe {jurisdiction}/{version} betrifft Systeme in Ihrer Verantwortung: {total} Positionen zu erklären oder erneut zu validieren.",
     "body_risk": "Ausgabe {jurisdiction}/{version} führt neue kritische Anforderungen für Produktivsysteme oder Vorschläge zur Klassifizierungsprüfung ein. Risikostufen wurden nicht automatisch geändert.",
     "body_technical": "Ausgabe {jurisdiction}/{version} ändert technische Anforderungen (Protokollierung, Aufsicht, Robustheit, Registrierung). Prüfen Sie Gateway- und Integrationskonfiguration.",
@@ -13,6 +15,8 @@
     "subject_announced": "GOVai: bevorstehende Rechtsänderungen — {jurisdiction}/{version}",
     "subject_compliance": "GOVai: Rechtsänderungen angewendet — {jurisdiction}/{version}",
     "subject_executive": "GOVai: Zusammenfassung der Rechtsänderungen — {jurisdiction}/{version}",
+    "subject_incident": "GOVai: Vorfall {title}",
+    "subject_kri": "GOVai: Verletzungen von Risikoindikatoren ({total})",
     "subject_owner": "GOVai: neue Pflichten für Ihre KI-Systeme — {jurisdiction}/{version}",
     "subject_risk": "GOVai: Rechtsänderungen erfordern Risikoaufmerksamkeit — {jurisdiction}/{version}",
     "subject_technical": "GOVai: Änderungen technischer Anforderungen — {jurisdiction}/{version}"

@@ -20,6 +20,8 @@
     "dashboard": "Pulpit",
     "demo": "Symulator",
     "gateways": "Bramki",
+    "incidents": "Incydenty",
+    "kris": "Wskaźniki ryzyka",
     "notifications": "Powiadomienia",
     "oversight": "Nadzór",
     "platformAudit": "Dziennik platformy",

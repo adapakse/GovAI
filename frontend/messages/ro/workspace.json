@@ -15,8 +15,11 @@
   "gatewaysTitle": "Gateway-uri locale",
   "goApprovals": "Toate aprobările →",
   "goChanges": "Modificări de reglementare →",
+  "goIncidents": "Toate incidentele →",
+  "goKris": "Toți indicatorii →",
   "heatmap": "Harta riscurilor (probabilitate × impact)",
   "impactShort": "I",
+  "incidentsTitle": "Incidente deschise",
   "kinds": {
     "board": {
       "subtitle": "Agregate fără date operaționale: riscuri, obligații, dovezi, deciziile ultimului trimestru.",
@@ -49,6 +52,10 @@
     "callsSub": "{blocked} blocate · {pii} detecții PII · {cost} €",
     "evidence": "Dovezi",
     "evidenceSub": "{review} de revizuit · {expiring} expiră/expirate",
+    "incidents": "Incidente deschise",
+    "incidentsSub": "{critical} critice · {escalated} escaladate",
+    "kris": "Încălcări KRI",
+    "krisSub": "{critical} critice · {warn} avertizări",
     "regulatory": "Ultima modificare legislativă",
     "regulatoryNone": "nicio modificare aplicată",
     "regulatorySub": "{systems} sisteme afectate · {gaps} lacune noi · {reval} de revalidat",
@@ -59,6 +66,8 @@
     "validated": "Obligații validate",
     "validatedSub": "{validated}/{declared} validate · {gaps} lacune"
   },
+  "krisOk": "Toți indicatorii în limite.",
+  "krisTitle": "Indicatori de risc în afara limitelor",
   "likelihoodShort": "P",
   "loading": "Se încarcă spațiul…",
   "noGateways": "Niciun gateway local înregistrat.",

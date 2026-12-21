@@ -45,6 +45,8 @@ export const INTL_LOCALE: Record<Locale, string> = {
 // Przestrzenie nazw komunikatów: messages/<locale>/<namespace>.json.
 // Nowy plik namespace trzeba dopisać tutaj (ładowanie w i18n/request.ts).
 export const NAMESPACES = [
+  'incidents',
+  'kris',
   'regulatory',
   'common',
   'shell',

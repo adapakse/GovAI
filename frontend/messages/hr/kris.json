@@ -1,0 +1,85 @@
+{
+  "ack": "Potvrdi",
+  "anomaly": "anomalija (medijan {baseline})",
+  "autoIncidentShort": "auto-incident",
+  "breachStatus": {
+    "acknowledged": "potvrđeno",
+    "open": "otvoreno",
+    "openAll": "Otvorena i potvrđena",
+    "resolved": "riješeno"
+  },
+  "breaches": "Kršenja i anomalije",
+  "category": {
+    "compliance": "usklađenost",
+    "risk": "rizik",
+    "technical": "tehnički"
+  },
+  "codes": {
+    "actions_overdue": "Zakašnjele mjere",
+    "blocked_ratio": "Udio blokiranih poziva",
+    "cost_eur": "Trošak poziva (EUR)",
+    "error_ratio": "Udio pogrešaka",
+    "evidence_expired": "Istekli dokazi",
+    "high_risk_without_validation": "Sustavi visokog rizika bez potvrde",
+    "oversight_pending_age_h": "Najstariji slučaj nadzora na čekanju (h)",
+    "pii_detections": "Detekcije PII"
+  },
+  "cols": {
+    "breaches30": "Kršenja 30 dana",
+    "name": "Pokazatelj",
+    "scope": "Opseg",
+    "status": "Status",
+    "thresholds": "Pragovi (upoz./krit.)",
+    "trend": "Trend",
+    "value": "Vrijednost"
+  },
+  "default": "zadani",
+  "delete": "Izbriši",
+  "direction": {
+    "above": "iznad praga",
+    "below": "ispod praga"
+  },
+  "edit": "Uredi",
+  "editing": "Uređivanje: {name}",
+  "filters": {
+    "all": "Svi"
+  },
+  "form": {
+    "anomaly": "Otkrivaj anomalije",
+    "autoIncident": "Kritično kršenje → incident",
+    "cancel": "Odustani",
+    "create": "Stvori",
+    "critical": "Kritični prag",
+    "enabled": "Omogućen",
+    "name": "Naziv",
+    "pickSystem": "Odaberite sustav…",
+    "save": "Spremi",
+    "warn": "Prag upozorenja"
+  },
+  "indicators": "Pokazatelji i pragovi",
+  "newKri": "Novi pokazatelj",
+  "noBreaches": "Nema kršenja.",
+  "noneYet": "Pokazatelji se pojavljuju nakon prvog izračuna u pozadini (svakih 5 minuta).",
+  "resolve": "Riješi",
+  "scope": {
+    "agent": "agent",
+    "system": "sustav UI",
+    "tenant": "organizacija"
+  },
+  "status": {
+    "critical": "kritično",
+    "none": "nema podataka",
+    "ok": "u granicama",
+    "warn": "upozorenje"
+  },
+  "subtitle": "{critical} kritičnih · {warn} upozorenja · {open} otvorenih kršenja",
+  "threshold": "prag {threshold}",
+  "title": "Pokazatelji rizika (KRI)",
+  "toIncident": "Incident",
+  "window": {
+    "1h": "1 h",
+    "24h": "24 h",
+    "30d": "30 dana",
+    "7d": "7 dana"
+  }
+}

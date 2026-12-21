@@ -466,6 +466,7 @@ export interface Workspace {
   gateway?: WorkspaceGateway;
   decisions?: { id: string; system_id: string; system_name: string; target_stage: LifecycleTarget; status: 'approved' | 'rejected'; decided_at: string | null; risk_level: RiskLevel }[];
   reviews_overdue?: { id: string; name: string; risk_level: RiskLevel; next_review_date: string; system_id: string | null }[];
+  incidents?: WorkspaceIncidents; kris?: WorkspaceKris;
   regulatory?: RegulatoryOverview;
 }
 // Migawki pakietów (039): zamrożony stan widoku roli z datą, różnica do poprzedniej, PDF
@@ -528,6 +529,38 @@ export interface ComplianceSnapshot {
   id: string; release_id: string | null; release_version: string | null; jurisdiction: string;
   overall: 'compliant' | 'gaps' | 'upcoming_gaps' | 'unknown'; gaps: number; upcoming_gaps: number; computed_at: string;
 }
+// Incydenty i KRI (044)
+export type IncidentSeverity = 'critical' | 'major' | 'minor';
+export type IncidentKind = 'security' | 'pii' | 'availability' | 'compliance' | 'model_behaviour' | 'cost' | 'other';
+export type IncidentStatus = 'open' | 'investigating' | 'contained' | 'closed' | 'rejected';
+export interface IncidentEvent { id: string; kind: string; from_status: string | null; to_status: string | null; note: string | null; payload: Record<string, unknown>; user_id: string | null; user_name: string | null; created_at: string }
+export interface IncidentAction { id: string; title: string; severity: Severity; status: ActionStatus; due_date: string | null; system_id: string; system_name: string; owner_name: string | null }
+export interface Incident {
+  id: string; seq: number; number: string; title: string; description: string | null; severity: IncidentSeverity; kind: IncidentKind; status: IncidentStatus;
+  system_id: string | null; system_name: string | null; agent_id: string | null; agent_name: string | null; agent_status: string | null;
+  source: 'manual' | 'kri_breach' | 'oversight' | 'gateway_event'; source_ref: string | null; impact: string | null; affected_count: number | null;
+  root_cause: string | null; detected_at: string; contained_at: string | null; closed_at: string | null; owner_user_id: string | null; owner_name: string | null;
+  escalated_to: 'cro' | 'ceo' | null; escalated_at: string | null; closure_note: string | null; closure_evidence_id: string | null; closure_evidence_title: string | null;
+  contained_agent_id: string | null; created_by: string | null; created_by_name: string | null; created_at: string; updated_at: string;
+  actions_total: number; actions_open: number; events?: IncidentEvent[]; actions?: IncidentAction[];
+}
+export type KriCode = 'blocked_ratio' | 'pii_detections' | 'cost_eur' | 'error_ratio' | 'oversight_pending_age_h' | 'actions_overdue' | 'evidence_expired' | 'high_risk_without_validation';
+export type KriStatus = 'ok' | 'warn' | 'critical';
+export interface Kri {
+  id: string; code: KriCode; name: string; category: 'technical' | 'compliance' | 'risk'; scope: 'tenant' | 'system' | 'agent'; scope_id: string | null; scope_name: string | null;
+  time_window: '1h' | '24h' | '7d' | '30d'; direction: 'above' | 'below'; warn_threshold: number | null; critical_threshold: number | null;
+  anomaly_factor: number; anomaly_windows: number; anomaly_enabled: boolean; auto_incident: boolean; enabled: boolean; is_default: boolean;
+  owner_user_id: string | null; owner_name: string | null; last_value: number | null; last_status: KriStatus | null; last_computed_at: string | null;
+  open_breaches: number; unit: string; trend?: { computed_at: string; value: number; status: KriStatus }[]; breaches_30d?: number;
+}
+export interface KriBreach {
+  id: string; kri_id: string; code: KriCode; kri_name: string; category: string; scope: string; scope_id: string | null; kind: 'threshold' | 'anomaly';
+  level: 'warn' | 'critical'; status: 'open' | 'acknowledged' | 'resolved'; started_at: string; ended_at: string | null; peak_value: number;
+  threshold: number | null; baseline: number | null; acknowledged_at: string | null; note: string | null; incident_id: string | null; incident_seq: number | null; unit: string;
+}
+export interface WorkspaceIncidents { open: number; open_critical: number; open_major: number; critical_unowned: number; closed_period: number; material_period: number; avg_close_days: number; escalated_open: number; days: number; items?: { id: string; seq: number; title: string; severity: IncidentSeverity; kind: IncidentKind; status: IncidentStatus; detected_at: string; system_id: string | null; system_name: string | null; owner_name: string | null; escalated_to: string | null }[] }
+export interface WorkspaceKris { enabled: number; critical: number; warn: number; breaches_open: number; breaches_30d: number; items?: Kri[] }
+
 export interface Notification {
   id: string; kind: string; object_type: string | null; object_id: string | null; payload: Record<string, unknown>;
   read_at: string | null; sent_email_at: string | null; created_at: string;
@@ -681,6 +714,32 @@ export interface BudgetAlert {
 }
 
 export const api = {
+  incidents: {
+    list: (params: { status?: string; severity?: string; kind?: string; system_id?: string; open?: boolean } = {}) => {
+      const q = new URLSearchParams(Object.entries(params).filter(([, v]) => v !== undefined && v !== '' && v !== false).map(([k, v]) => [k, String(v)])).toString();
+      return get<{ items: Incident[]; can_manage: boolean; can_close: boolean }>(`/incidents${q ? `?${q}` : ''}`);
+    },
+    get: (id: string) => get<Incident>(`/incidents/${id}`),
+    create: (body: Partial<Incident> & { title: string; severity: IncidentSeverity }) => post<Incident>('/incidents', body),
+    update: (id: string, body: Partial<Incident>) => patch<Incident>(`/incidents/${id}`, body),
+    transition: (id: string, body: { status: IncidentStatus; note?: string; closure_evidence_id?: string }) => post<Incident>(`/incidents/${id}/transition`, body),
+    escalate: (id: string, to: 'cro' | 'ceo', note?: string) => post<Incident>(`/incidents/${id}/escalate`, { to, note }),
+    contain: (id: string, agent_id: string, note?: string) => post<Incident & { containment: { agent_name: string; new_status: string } }>(`/incidents/${id}/contain`, { agent_id, note }),
+    release: (id: string, note?: string) => post<Incident>(`/incidents/${id}/release`, { note }),
+    addAction: (id: string, body: { title: string; description?: string; severity?: Severity; owner_user_id?: string; due_date?: string; system_id?: string }) => post<Incident>(`/incidents/${id}/actions`, body),
+  },
+  kris: {
+    list: (category?: string) => get<{ items: Kri[]; definitions: Record<string, { category: string; unit: string; window: string; direction: string }>; can_manage: boolean }>(`/kris${category ? `?category=${category}` : ''}`),
+    overview: (category?: string) => get<{ items: Kri[]; breaches_open: KriBreach[] }>(`/kris/overview${category ? `?category=${category}` : ''}`),
+    breaches: (status?: string, days = 30) => get<{ items: KriBreach[]; can_triage: boolean }>(`/kris/breaches?days=${days}${status ? `&status=${status}` : ''}`),
+    history: (id: string) => get<{ kri: Kri; values: { computed_at: string; value: number; status: KriStatus }[]; breaches: KriBreach[] }>(`/kris/${id}/history`),
+    create: (body: Partial<Kri> & { code: KriCode; name: string }) => post<Kri>('/kris', body),
+    update: (id: string, body: Partial<Kri>) => patch<Kri>(`/kris/${id}`, body),
+    delete: (id: string) => del(`/kris/${id}`),
+    acknowledge: (id: string, note?: string) => post<KriBreach>(`/kris/breaches/${id}/acknowledge`, { note }),
+    resolve: (id: string, note?: string) => post<KriBreach>(`/kris/breaches/${id}/resolve`, { note }),
+    toIncident: (id: string, note?: string) => post<{ incident_id: string; breach: KriBreach }>(`/kris/breaches/${id}/incident`, { note }),
+  },
   notifications: {
     list: (limit = 50, offset = 0, unreadOnly = false) => get<{ items: Notification[]; unread: number; limit: number; offset: number }>(`/notifications?limit=${limit}&offset=${offset}${unreadOnly ? '&unread_only=true' : ''}`),
     unreadCount: () => get<{ unread: number }>('/notifications/unread-count'),

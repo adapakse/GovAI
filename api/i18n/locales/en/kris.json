@@ -1,0 +1,26 @@
+{
+  "errors": {
+    "breach_not_found": "No such breach.",
+    "breach_not_open": "The breach is not open.",
+    "breach_resolved": "The breach is already resolved.",
+    "default_not_deletable": "A default indicator cannot be deleted — disable it instead.",
+    "incident_exists": "Incident {number} from this breach is already open.",
+    "invalid_code": "Unknown indicator code.",
+    "invalid_direction": "Invalid direction (above / below).",
+    "invalid_scope": "Invalid scope (tenant / system / agent).",
+    "invalid_window": "Invalid window (1h, 24h, 7d, 30d).",
+    "not_found": "No such indicator.",
+    "scope_id_required": "System/agent scope requires an identifier.",
+    "threshold_required": "Provide at least one threshold (warning or critical)."
+  },
+  "names": {
+    "actions_overdue": "Overdue actions",
+    "blocked_ratio": "Blocked call ratio",
+    "cost_eur": "Call cost (EUR)",
+    "error_ratio": "Error ratio",
+    "evidence_expired": "Expired evidence",
+    "high_risk_without_validation": "High-risk systems without validation",
+    "oversight_pending_age_h": "Oldest pending oversight case (h)",
+    "pii_detections": "PII detections"
+  }
+}

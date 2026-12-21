@@ -5,6 +5,8 @@
     "body_announced": "Foi publicada a edição do catálogo de requisitos {jurisdiction}/{version} «{title}». As alterações serão aplicadas na sua organização após a janela de anúncio; detalhes no painel (Alterações regulamentares).",
     "body_compliance": "A edição {jurisdiction}/{version} «{title}» foi aplicada: {total} alterações em {systems} sistemas de IA. As novas obrigações têm ações corretivas; as alteradas exigem revalidação das declarações.",
     "body_executive": "Edição {jurisdiction}/{version}: {total} alterações, sistemas afetados: {systems}. As decisões dizem respeito a lacunas críticas ou à revisão da classificação — detalhes na vista da Direção.",
+    "body_incident": "O incidente «{title}» foi registado ou escalado. Detalhes, cronologia e ações no painel (Incidentes).",
+    "body_kri": "A última execução dos indicadores de risco detetou {total} novas violações de limiar ou anomalias. Detalhes e triagem no painel (Indicadores de risco).",
     "body_owner": "A edição {jurisdiction}/{version} abrange sistemas de que é responsável: {total} itens a declarar ou revalidar.",
     "body_risk": "A edição {jurisdiction}/{version} introduz novos requisitos críticos para sistemas em produção ou propostas de revisão da classificação. Os níveis de risco não foram alterados automaticamente.",
     "body_technical": "A edição {jurisdiction}/{version} altera requisitos técnicos (registos, supervisão, robustez, registo). Verifique a configuração de gateways e integrações.",
@@ -13,6 +15,8 @@
     "subject_announced": "GOVai: alterações regulamentares a chegar — {jurisdiction}/{version}",
     "subject_compliance": "GOVai: alterações regulamentares aplicadas — {jurisdiction}/{version}",
     "subject_executive": "GOVai: resumo das alterações regulamentares — {jurisdiction}/{version}",
+    "subject_incident": "GOVai: incidente {title}",
+    "subject_kri": "GOVai: violações de indicadores de risco ({total})",
     "subject_owner": "GOVai: novas obrigações para os seus sistemas de IA — {jurisdiction}/{version}",
     "subject_risk": "GOVai: alterações regulamentares exigem atenção ao risco — {jurisdiction}/{version}",
     "subject_technical": "GOVai: alterações de requisitos técnicos — {jurisdiction}/{version}"

@@ -15,8 +15,11 @@
   "gatewaysTitle": "Local gateways",
   "goApprovals": "All approvals →",
   "goChanges": "Regulatory changes →",
+  "goIncidents": "All incidents →",
+  "goKris": "All indicators →",
   "heatmap": "Risk heatmap (likelihood × impact)",
   "impactShort": "I",
+  "incidentsTitle": "Open incidents",
   "kinds": {
     "board": {
       "subtitle": "Aggregates without operational data: risks, obligations, evidence, last quarter’s decisions.",
@@ -49,6 +52,10 @@
     "callsSub": "{blocked} blocked · {pii} PII detections · {cost} €",
     "evidence": "Evidence",
     "evidenceSub": "{review} to review · {expiring} expiring/expired",
+    "incidents": "Open incidents",
+    "incidentsSub": "{critical} critical · {escalated} escalated",
+    "kris": "KRI breaches",
+    "krisSub": "{critical} critical · {warn} warnings",
     "regulatory": "Latest regulatory change",
     "regulatoryNone": "no changes applied",
     "regulatorySub": "{systems} systems affected · {gaps} new gaps · {reval} to revalidate",
@@ -59,6 +66,8 @@
     "validated": "Validated obligations",
     "validatedSub": "{validated}/{declared} validated · {gaps} gaps"
   },
+  "krisOk": "All indicators within limits.",
+  "krisTitle": "Risk indicators outside limits",
   "likelihoodShort": "L",
   "loading": "Loading workspace…",
   "noGateways": "No local gateways registered.",

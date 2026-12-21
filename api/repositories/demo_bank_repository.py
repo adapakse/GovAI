@@ -124,6 +124,41 @@ async def insert_risk(system_id: str, r: dict[str, Any], created_by: str) -> str
     ))
 
 
+INCIDENT_MARKER = "[demo-bank]"
+
+
+async def insert_incident(values: dict[str, Any], created_by: str) -> str:
+    pool = get_pool()
+    iid = await pool.fetchval(
+        """INSERT INTO incidents (seq, title, description, severity, kind, status, system_id, agent_id, source, impact, affected_count,
+                                  root_cause, detected_at, contained_at, closed_at, owner_user_id, closure_note, closure_evidence_id,
+                                  closed_by, created_by)
+           VALUES ((SELECT COALESCE(MAX(seq), 0) + 1 FROM incidents), $1, $2, $3, $4, $5, $6::uuid, $7::uuid, 'manual', $8, $9, $10,
+                   $11::timestamptz, $12::timestamptz, $13::timestamptz, $14::uuid, $15, $16::uuid, $17::uuid, $18::uuid) RETURNING id""",
+        values["title"], INCIDENT_MARKER + " " + values.get("description", ""), values["severity"], values["kind"], values["status"],
+        values.get("system_id"), values.get("agent_id"), values.get("impact"), values.get("affected_count"), values.get("root_cause"),
+        values.get("detected_at"), values.get("contained_at"), values.get("closed_at"), values.get("owner_user_id"),
+        values.get("closure_note"), values.get("closure_evidence_id"), values.get("closed_by"), created_by)
+    for ev in values.get("events", []):
+        await pool.execute(
+            """INSERT INTO incident_events (incident_id, kind, from_status, to_status, note, user_id, user_name, created_at)
+               VALUES ($1, $2, $3, $4, $5, $6::uuid, $7, $8::timestamptz)""",
+            iid, ev["kind"], ev.get("from_status"), ev.get("to_status"), ev.get("note"), ev.get("user_id"), ev.get("user_name"), ev.get("at"))
+    return str(iid)
+
+
+async def insert_kri_breach(code: str, level: str, peak: float, threshold: float, started_days_ago: int) -> Optional[str]:
+    """Otwarte naruszenie domyślnego KRI (gdy zestaw domyślny już istnieje — inaczej posieje go przebieg tła)."""
+    pool = get_pool()
+    kri_id = await pool.fetchval("SELECT id FROM kris WHERE code = $1 AND is_default LIMIT 1", code)
+    if not kri_id:
+        return None
+    return str(await pool.fetchval(
+        """INSERT INTO kri_breaches (kri_id, kind, level, peak_value, threshold, started_at, note)
+           VALUES ($1, 'threshold', $2, $3, $4, NOW() - ($5::int || ' days')::interval, $6) RETURNING id""",
+        kri_id, level, peak, threshold, started_days_ago, INCIDENT_MARKER))
+
+
 async def counts() -> dict[str, int]:
     pool = get_pool()
     row = await pool.fetchrow(
@@ -139,6 +174,8 @@ async def reset() -> dict[str, int]:
     pool = get_pool()
     async with pool.acquire() as conn:
         async with conn.transaction():
+            await conn.execute(f"DELETE FROM kri_breaches WHERE note = '{INCIDENT_MARKER}'")
+            await conn.execute(f"DELETE FROM incidents WHERE description LIKE '{INCIDENT_MARKER}%'")
             systems = await conn.fetch(
                 f"SELECT DISTINCT ai_system_id AS id FROM agents WHERE description LIKE '{AGENT_MARKER}%' AND ai_system_id IS NOT NULL",
             )

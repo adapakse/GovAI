@@ -15,8 +15,11 @@
   "gatewaysTitle": "Bramki lokalne",
   "goApprovals": "Wszystkie akceptacje →",
   "goChanges": "Zmiany przepisów →",
+  "goIncidents": "Wszystkie incydenty →",
+  "goKris": "Wszystkie wskaźniki →",
   "heatmap": "Mapa ryzyk (prawdopodobieństwo × wpływ)",
   "impactShort": "W",
+  "incidentsTitle": "Incydenty otwarte",
   "kinds": {
     "board": {
       "subtitle": "Agregaty bez danych operacyjnych: ryzyka, obowiązki, dowody, decyzje ostatniego kwartału.",
@@ -49,6 +52,10 @@
     "callsSub": "{blocked} zablokowanych · {pii} wykryć PII · {cost} €",
     "evidence": "Dowody",
     "evidenceSub": "{review} do recenzji · {expiring} wygasa/wygasło",
+    "incidents": "Otwarte incydenty",
+    "incidentsSub": "{critical} krytycznych · {escalated} eskalowanych",
+    "kris": "Naruszenia KRI",
+    "krisSub": "{critical} krytycznych · {warn} ostrzeżeń",
     "regulatory": "Ostatnia zmiana przepisów",
     "regulatoryNone": "brak wdrożonych zmian",
     "regulatorySub": "{systems} systemów dotkniętych · {gaps} nowych luk · {reval} do ponownej walidacji",
@@ -59,6 +66,8 @@
     "validated": "Zwalidowane obowiązki",
     "validatedSub": "{validated}/{declared} zwalidowanych · {gaps} luk"
   },
+  "krisOk": "Wszystkie wskaźniki w normie.",
+  "krisTitle": "Wskaźniki ryzyka poza normą",
   "likelihoodShort": "P",
   "loading": "Ładowanie widoku…",
   "noGateways": "Brak zarejestrowanych bramek lokalnych.",
