@@ -413,6 +413,28 @@ export interface SystemLifecycle {
 }
 export interface PendingApproval extends ApprovalRequest { system_name: string; owner_user_id: string | null; can_decide_gates: string[] }
 
+// Widoki ról (krok 1g)
+export type WorkspaceKind = 'cro' | 'compliance' | 'cto' | 'ceo' | 'board';
+export interface WorkspaceApproval { id: string; system_id: string; system_name: string; target_stage: LifecycleTarget; risk_level: RiskLevel; created_at: string; pending_gates: string[] | null }
+export interface WorkspaceRisks { open: number; high: number; accepted: number; review_overdue: number; max_score: number; heatmap?: { likelihood: number; impact: number; n: number }[]; items?: (Risk & { owner_name: string | null })[] }
+export interface WorkspaceActions { open: number; overdue: number; critical_open: number; done_30d: number; items?: RemediationAction[] }
+export interface WorkspaceObligations { declared: number; validated: number; awaiting_validation: number; rejected: number; declared_gaps: number; systems?: { system_id: string; name: string; risk_level: RiskLevel; lifecycle_stage: LifecycleStage; required: number; declared: number; validated: number; declared_gaps: number }[] }
+export interface WorkspaceEvidenceItem { id: string; title: string; valid_until: string | null; system_id: string; system_name: string; review_status: string }
+export interface WorkspaceEvidence { current: number; awaiting_review: number; expired: number; expiring: number; expiring_items?: WorkspaceEvidenceItem[] }
+export interface WorkspaceGateway { calls: { total: number; blocked: number; budget_blocked: number; lifecycle_blocked: number; errors: number; cost_eur: number; pii_detected: number; days: number }; gateways?: { id: string; name: string; status: string; gateway_version: string | null; last_seen_at: string | null; outbox_pending: number | null; stale: boolean }[]; agents?: { active: number; suspended: number; quarantined: number; budget_block: number }; oversight_pending: number }
+export interface Workspace {
+  kind: WorkspaceKind;
+  systems: { total: number; by_stage: Record<string, number>; by_risk: Record<string, number> };
+  approvals?: WorkspaceApproval[]; approvals_pending?: number;
+  risks?: WorkspaceRisks; actions?: WorkspaceActions; obligations?: WorkspaceObligations;
+  evidence?: WorkspaceEvidence;
+  gateway?: WorkspaceGateway;
+  decisions?: { id: string; system_id: string; system_name: string; target_stage: LifecycleTarget; status: 'approved' | 'rejected'; decided_at: string | null; risk_level: RiskLevel }[];
+  reviews_overdue?: { id: string; name: string; risk_level: RiskLevel; next_review_date: string; system_id: string | null }[];
+}
+export interface BankDemoSeeded { accounts: { email: string; full_name: string; role: string; password: string }[]; system_ids: Record<string, string>; systems: number; agents: number; users: number }
+
+
 // Ocena i dowody (migracja 037): obowiązki w trzech kolumnach, biblioteka dowodów, działania naprawcze, rejestr ryzyk
 export type DeclaredStatus = 'yes' | 'partial' | 'no' | 'na';
 export type ValidationStatus = 'pending' | 'validated' | 'rejected';
@@ -694,15 +716,21 @@ export const api = {
     revoke: (id: string) => del<{ message: string }>(`/auth/api-keys/${id}`),
   },
   // Panel super-admina platformy
+  workspace: {
+    list: () => get<{ available: WorkspaceKind[] }>('/workspace'),
+    get: (kind: WorkspaceKind) => get<Workspace>(`/workspace/${kind}`),
+  },
   platform: {
     tenants: () => get<PlatformTenant[]>('/platform/tenants'),
     createTenant: (body: {
       slug: string; name: string; default_locale?: string;
       admin_email: string; admin_full_name: string;
     }) => post<TenantCreated>('/platform/tenants', body),
-    updateTenant: (id: string, body: { name?: string; status?: TenantStatus }) =>
+    updateTenant: (id: string, body: { name?: string; status?: TenantStatus; profile?: TenantProfile; is_demo?: boolean }) =>
       patch<PlatformTenant>(`/platform/tenants/${id}`, body),
     deleteTenant: (id: string) => del<unknown>(`/platform/tenants/${id}`),
+    seedBankDemo: (id: string) => post<BankDemoSeeded>(`/platform/tenants/${id}/demo/bank`),
+    resetBankDemo: (id: string) => del<{ agents: number; systems: number; users: number }>(`/platform/tenants/${id}/demo/bank`),
     tenantUsers: (id: string) => get<TenantUser[]>(`/platform/tenants/${id}/users`),
     resetPassword: (id: string, userId: string) =>
       post<{ temporary_password: string }>(`/platform/tenants/${id}/users/${userId}/reset-password`),
@@ -759,12 +787,15 @@ export interface ApiKeyCreated {
 
 export type TenantStatus = 'active' | 'suspended';
 
+export type TenantProfile = 'law_firm' | 'bank' | 'enterprise';
 export interface PlatformTenant {
   id: string;
   slug: string;
   name: string;
   status: TenantStatus;
   is_demo: boolean;
+  profile: TenantProfile;
+  demo_dataset: 'law_firm' | 'bank' | null;
   created_at: string;
   deleted_at: string | null;
   users_count: number;

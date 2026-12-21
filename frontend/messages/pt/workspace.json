@@ -1,0 +1,71 @@
+{
+  "actionsTitle": "Ações corretivas",
+  "agentsSummary": "agentes: {active} ativos, {suspended} suspensos · supervisão: {oversight} pendentes",
+  "approvalsTitle": "Pedidos à espera da decisão desta função",
+  "cols": {
+    "declared": "Declaradas",
+    "gaps": "Lacunas",
+    "risk": "Risco",
+    "stage": "Fase",
+    "system": "Sistema",
+    "validated": "Validadas"
+  },
+  "decisionsTitle": "Decisões dos últimos 90 dias",
+  "evidenceExpiring": "Evidências a expirar ou expiradas",
+  "gatewaysTitle": "Gateways locais",
+  "goApprovals": "Todas as aprovações →",
+  "heatmap": "Mapa de riscos (probabilidade × impacto)",
+  "impactShort": "I",
+  "kinds": {
+    "board": {
+      "subtitle": "Agregados sem dados operacionais: riscos, obrigações, evidências, decisões do último trimestre.",
+      "title": "Governance Oversight — Conselho"
+    },
+    "ceo": {
+      "subtitle": "Decisões de produção, principais riscos, ações em atraso, custos e histórico de decisões.",
+      "title": "Executive Intelligence — Administração"
+    },
+    "compliance": {
+      "subtitle": "Validações, evidências a rever ou a expirar, classificações a aprovar, revisões em atraso.",
+      "title": "Regulatory Assurance — Compliance"
+    },
+    "cro": {
+      "subtitle": "Mapa de riscos, pedidos na porta de risco, lacunas de obrigações dos sistemas de alto risco.",
+      "title": "Risk Intelligence — CRO"
+    },
+    "cto": {
+      "subtitle": "Tráfego dos gateways, bloqueios, agentes, gateways locais, testes técnicos a aprovar.",
+      "title": "AI Control Centre — CTO / TI"
+    }
+  },
+  "kpi": {
+    "actionsOpen": "Ações abertas",
+    "actionsSub": "{overdue} em atraso · {critical} críticas",
+    "approvals": "Pedidos a decidir",
+    "approvalsAllSub": "todos pendentes",
+    "approvalsSub": "portas desta função",
+    "calls": "Chamadas ({days} dias)",
+    "callsSub": "{blocked} bloqueadas · {pii} deteções PII · {cost} €",
+    "evidence": "Evidências",
+    "evidenceSub": "{review} a rever · {expiring} a expirar/expiradas",
+    "risksOpen": "Riscos abertos",
+    "risksSub": "{high} ≥ 15 · pontuação máxima {max}",
+    "systems": "Sistemas de IA",
+    "systemsSub": "{high} de alto risco · {production} em produção",
+    "validated": "Obrigações validadas",
+    "validatedSub": "{validated}/{declared} validadas · {gaps} lacunas"
+  },
+  "likelihoodShort": "P",
+  "loading": "A carregar a área…",
+  "noGateways": "Sem gateways locais registados.",
+  "noRiskYet": "{n} sem componentes (risco por definir)",
+  "none": "Sem elementos.",
+  "obligationsTitle": "Obrigações do AI Act por sistema",
+  "pendingGates": "portas",
+  "reviewsOverdue": "Revisões do registo em atraso",
+  "stale": "sem contacto",
+  "systemsByRisk": "Sistemas por risco",
+  "systemsByStage": "Sistemas por fase",
+  "topRisks": "Principais riscos",
+  "unknown": "Não existe tal área de função."
+}

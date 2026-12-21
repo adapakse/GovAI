@@ -1,0 +1,71 @@
+{
+  "actionsTitle": "Actions correctives",
+  "agentsSummary": "agents : {active} actifs, {suspended} suspendus · supervision : {oversight} en attente",
+  "approvalsTitle": "Demandes en attente de la décision de ce rôle",
+  "cols": {
+    "declared": "Déclarées",
+    "gaps": "Écarts",
+    "risk": "Risque",
+    "stage": "Stade",
+    "system": "Système",
+    "validated": "Validées"
+  },
+  "decisionsTitle": "Décisions des 90 derniers jours",
+  "evidenceExpiring": "Preuves arrivant à échéance ou expirées",
+  "gatewaysTitle": "Passerelles locales",
+  "goApprovals": "Toutes les approbations →",
+  "heatmap": "Carte des risques (probabilité × impact)",
+  "impactShort": "I",
+  "kinds": {
+    "board": {
+      "subtitle": "Agrégats sans données opérationnelles : risques, obligations, preuves, décisions du dernier trimestre.",
+      "title": "Governance Oversight — Conseil"
+    },
+    "ceo": {
+      "subtitle": "Décisions de production, principaux risques, actions en retard, coûts et historique des décisions.",
+      "title": "Executive Intelligence — Direction"
+    },
+    "compliance": {
+      "subtitle": "Validations, preuves à revoir ou à échéance, classifications à approuver, revues en retard.",
+      "title": "Regulatory Assurance — Conformité"
+    },
+    "cro": {
+      "subtitle": "Carte des risques, demandes à l’étape risque, écarts d’obligations des systèmes à haut risque.",
+      "title": "Risk Intelligence — CRO"
+    },
+    "cto": {
+      "subtitle": "Trafic des passerelles, blocages, agents, passerelles locales, tests techniques à approuver.",
+      "title": "AI Control Centre — CTO / IT"
+    }
+  },
+  "kpi": {
+    "actionsOpen": "Actions ouvertes",
+    "actionsSub": "{overdue} en retard · {critical} critiques",
+    "approvals": "Demandes à trancher",
+    "approvalsAllSub": "toutes en attente",
+    "approvalsSub": "étapes de ce rôle",
+    "calls": "Appels ({days} jours)",
+    "callsSub": "{blocked} bloqués · {pii} détections PII · {cost} €",
+    "evidence": "Preuves",
+    "evidenceSub": "{review} à revoir · {expiring} à échéance/expirées",
+    "risksOpen": "Risques ouverts",
+    "risksSub": "{high} ≥ 15 · score maximal {max}",
+    "systems": "Systèmes d’IA",
+    "systemsSub": "{high} à haut risque · {production} en production",
+    "validated": "Obligations validées",
+    "validatedSub": "{validated}/{declared} validées · {gaps} écarts"
+  },
+  "likelihoodShort": "P",
+  "loading": "Chargement de l’espace…",
+  "noGateways": "Aucune passerelle locale enregistrée.",
+  "noRiskYet": "{n} sans composants (risque non défini)",
+  "none": "Aucun élément.",
+  "obligationsTitle": "Obligations AI Act par système",
+  "pendingGates": "étapes",
+  "reviewsOverdue": "Revues du registre en retard",
+  "stale": "pas de contact",
+  "systemsByRisk": "Systèmes par risque",
+  "systemsByStage": "Systèmes par stade",
+  "topRisks": "Principaux risques",
+  "unknown": "Aucun espace de rôle de ce type."
+}

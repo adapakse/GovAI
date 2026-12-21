@@ -27,7 +27,8 @@
     "systems": "AI sustavi",
     "tenants": "Organizacije",
     "usage": "Potrošnja",
-    "users": "Korisnici"
+    "users": "Korisnici",
+    "workspaces": "Radni prostori uloga"
   },
   "roles": {
     "associate": "Suradnik",
@@ -40,5 +41,12 @@
     "dark": "Tamna",
     "label": "Tema",
     "light": "Svijetla"
+  },
+  "workspaces": {
+    "board": "Nadzorni odbor",
+    "ceo": "Uprava",
+    "compliance": "Usklađenost",
+    "cro": "CRO — rizik",
+    "cto": "CTO — kontrola AI"
   }
 }

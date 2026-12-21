@@ -55,6 +55,14 @@
       "typeSlug": "Geben Sie zur Bestätigung den Slug der Organisation ein: <code>{slug}</code>"
     },
     "demo": "Demo",
+    "demoBank": {
+      "accounts": "Demo-Konten (Passwörter nur jetzt sichtbar)",
+      "confirmReset": "Alle Bank-Demo-Objekte aus dieser Organisation entfernen?",
+      "hint": "Erfordert eine Demo-Organisation mit dem Profil „bank“. Fünf Meridian-Bank-Systeme, Bankrollen, Erklärungen, Nachweise, Maßnahmen, Risiken und ein offener Antrag.",
+      "reset": "Bank-Demo entfernen",
+      "seed": "Bank-Demo einspielen",
+      "seeded": "Bank-Demo"
+    },
     "empty": "Keine Organisationen",
     "form": {
       "adminEmail": "E-Mail-Adresse",
@@ -83,6 +91,12 @@
     "loading": "Wird geladen...",
     "noAccess": "Die Organisationsverwaltung steht nur dem Plattformadministrator zur Verfügung.",
     "own": "(Ihre Organisation)",
+    "profile": "Profil",
+    "profiles": {
+      "bank": "Bank",
+      "enterprise": "Unternehmen",
+      "law_firm": "Kanzlei"
+    },
     "searchPlaceholder": "Nach Name oder Slug suchen...",
     "showDeleted": "Gelöschte anzeigen ({count})",
     "state": {

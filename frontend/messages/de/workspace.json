@@ -1,0 +1,71 @@
+{
+  "actionsTitle": "Abhilfemaßnahmen",
+  "agentsSummary": "Agenten: {active} aktiv, {suspended} gesperrt · Aufsicht: {oversight} offen",
+  "approvalsTitle": "Anträge, die auf die Entscheidung dieser Rolle warten",
+  "cols": {
+    "declared": "Erklärt",
+    "gaps": "Lücken",
+    "risk": "Risiko",
+    "stage": "Stufe",
+    "system": "System",
+    "validated": "Validiert"
+  },
+  "decisionsTitle": "Entscheidungen der letzten 90 Tage",
+  "evidenceExpiring": "Ablaufende oder abgelaufene Nachweise",
+  "gatewaysTitle": "Lokale Gateways",
+  "goApprovals": "Alle Freigaben →",
+  "heatmap": "Risikomatrix (Wahrscheinlichkeit × Auswirkung)",
+  "impactShort": "A",
+  "kinds": {
+    "board": {
+      "subtitle": "Aggregate ohne operative Daten: Risiken, Pflichten, Nachweise, Entscheidungen des letzten Quartals.",
+      "title": "Governance Oversight — Aufsichtsrat"
+    },
+    "ceo": {
+      "subtitle": "Produktionsentscheidungen, höchste Risiken, überfällige Maßnahmen, Kosten und Entscheidungshistorie.",
+      "title": "Executive Intelligence — Vorstand"
+    },
+    "compliance": {
+      "subtitle": "Validierungen, zu prüfende oder ablaufende Nachweise, freizugebende Klassifizierungen, überfällige Prüfungen.",
+      "title": "Regulatory Assurance — Compliance"
+    },
+    "cro": {
+      "subtitle": "Risikomatrix, Anträge am Risiko-Gate, Pflichtlücken der Hochrisikosysteme.",
+      "title": "Risk Intelligence — CRO"
+    },
+    "cto": {
+      "subtitle": "Gateway-Verkehr, Sperren, Agenten, lokale Gateways, technische Tests zur Freigabe.",
+      "title": "AI Control Centre — CTO / IT"
+    }
+  },
+  "kpi": {
+    "actionsOpen": "Offene Maßnahmen",
+    "actionsSub": "{overdue} überfällig · {critical} kritisch",
+    "approvals": "Zu entscheidende Anträge",
+    "approvalsAllSub": "alle offenen",
+    "approvalsSub": "Gates dieser Rolle",
+    "calls": "Aufrufe ({days} Tage)",
+    "callsSub": "{blocked} blockiert · {pii} PII-Treffer · {cost} €",
+    "evidence": "Nachweise",
+    "evidenceSub": "{review} zu prüfen · {expiring} laufen ab/abgelaufen",
+    "risksOpen": "Offene Risiken",
+    "risksSub": "{high} ≥ 15 · höchster Wert {max}",
+    "systems": "KI-Systeme",
+    "systemsSub": "{high} Hochrisiko · {production} in Produktion",
+    "validated": "Validierte Pflichten",
+    "validatedSub": "{validated}/{declared} validiert · {gaps} Lücken"
+  },
+  "likelihoodShort": "W",
+  "loading": "Arbeitsbereich wird geladen…",
+  "noGateways": "Keine lokalen Gateways registriert.",
+  "noRiskYet": "{n} ohne Komponenten (Risiko offen)",
+  "none": "Keine Einträge.",
+  "obligationsTitle": "AI-Act-Pflichten je System",
+  "pendingGates": "Gates",
+  "reviewsOverdue": "Überfällige Registerprüfungen",
+  "stale": "kein Kontakt",
+  "systemsByRisk": "Systeme nach Risiko",
+  "systemsByStage": "Systeme nach Stufe",
+  "topRisks": "Höchste Risiken",
+  "unknown": "Kein solcher Rollen-Arbeitsbereich."
+}

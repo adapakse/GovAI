@@ -15,7 +15,7 @@ from database import get_pool
 
 DEMO_TEMPLATE_TENANT_ID = "d0000000-0000-0000-0000-000000000001"   # govai-demo — szablon polityk
 
-_TENANT_COLUMNS = "t.id, t.slug, t.name, t.status, t.is_demo, t.created_at, t.updated_at, t.deleted_at"
+_TENANT_COLUMNS = "t.id, t.slug, t.name, t.status, t.is_demo, t.profile, t.demo_dataset, t.created_at, t.updated_at, t.deleted_at"
 
 
 async def list_tenants() -> list:
@@ -57,13 +57,15 @@ async def insert_tenant(slug: str, name: str):
     )
 
 
-async def update_tenant(tenant_id: str, name: Optional[str], status: Optional[str]):
+async def update_tenant(tenant_id: str, name: Optional[str], status: Optional[str],
+                        profile: Optional[str] = None, is_demo: Optional[bool] = None):
     return await get_pool().fetchrow(
         f"""UPDATE tenants AS t
-            SET name = COALESCE($2, t.name), status = COALESCE($3, t.status), updated_at = NOW()
+            SET name = COALESCE($2, t.name), status = COALESCE($3, t.status),
+                profile = COALESCE($4, t.profile), is_demo = COALESCE($5, t.is_demo), updated_at = NOW()
             WHERE t.id = $1 AND t.deleted_at IS NULL
             RETURNING {_TENANT_COLUMNS}""",
-        tenant_id, name, status,
+        tenant_id, name, status, profile, is_demo,
     )
 
 
@@ -146,3 +148,8 @@ async def list_audit(limit: int) -> list:
            LIMIT $1""",
         limit,
     )
+
+
+async def set_demo_dataset(tenant_id: str, dataset: Optional[str]) -> None:
+    """Znacznik posianego zestawu demo (038) — zapis w kontekście platformy (RLS na tenants)."""
+    await get_pool().execute("UPDATE tenants SET demo_dataset = $2, updated_at = NOW() WHERE id = $1", tenant_id, dataset)

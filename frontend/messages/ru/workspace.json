@@ -1,0 +1,71 @@
+{
+  "actionsTitle": "Корректирующие действия",
+  "agentsSummary": "агенты: {active} активных, {suspended} приостановлено · надзор: {oversight} ожидают",
+  "approvalsTitle": "Запросы, ожидающие решения этой роли",
+  "cols": {
+    "declared": "Задекларировано",
+    "gaps": "Пробелы",
+    "risk": "Риск",
+    "stage": "Этап",
+    "system": "Система",
+    "validated": "Валидировано"
+  },
+  "decisionsTitle": "Решения за последние 90 дней",
+  "evidenceExpiring": "Истекающие или истёкшие свидетельства",
+  "gatewaysTitle": "Локальные шлюзы",
+  "goApprovals": "Все согласования →",
+  "heatmap": "Карта рисков (вероятность × последствия)",
+  "impactShort": "П",
+  "kinds": {
+    "board": {
+      "subtitle": "Агрегаты без операционных данных: риски, обязанности, свидетельства, решения последнего квартала.",
+      "title": "Governance Oversight — Совет"
+    },
+    "ceo": {
+      "subtitle": "Решения о продуктиве, главные риски, просроченные действия, затраты и история решений.",
+      "title": "Executive Intelligence — Правление"
+    },
+    "compliance": {
+      "subtitle": "Валидации, свидетельства на проверку или истекающие, классификации на утверждение, просроченные пересмотры.",
+      "title": "Regulatory Assurance — Комплаенс"
+    },
+    "cro": {
+      "subtitle": "Карта рисков, запросы на шлюзе риска, пробелы в обязанностях систем высокого риска.",
+      "title": "Risk Intelligence — CRO"
+    },
+    "cto": {
+      "subtitle": "Трафик шлюзов, блокировки, агенты, локальные шлюзы, технические проверки на утверждение.",
+      "title": "AI Control Centre — CTO / ИТ"
+    }
+  },
+  "kpi": {
+    "actionsOpen": "Открытые действия",
+    "actionsSub": "{overdue} просрочено · {critical} критических",
+    "approvals": "Запросы на решение",
+    "approvalsAllSub": "все ожидающие",
+    "approvalsSub": "шлюзы этой роли",
+    "calls": "Вызовы ({days} дн.)",
+    "callsSub": "{blocked} заблокировано · {pii} обнаружений PII · {cost} €",
+    "evidence": "Свидетельства",
+    "evidenceSub": "{review} на проверку · {expiring} истекает/истекло",
+    "risksOpen": "Открытые риски",
+    "risksSub": "{high} ≥ 15 · максимальный балл {max}",
+    "systems": "Системы ИИ",
+    "systemsSub": "{high} высокого риска · {production} в продуктиве",
+    "validated": "Валидированные обязанности",
+    "validatedSub": "{validated}/{declared} валидировано · {gaps} пробелов"
+  },
+  "likelihoodShort": "В",
+  "loading": "Загрузка рабочего пространства…",
+  "noGateways": "Локальные шлюзы не зарегистрированы.",
+  "noRiskYet": "{n} без компонентов (риск не определён)",
+  "none": "Нет записей.",
+  "obligationsTitle": "Обязанности по AI Act по системам",
+  "pendingGates": "шлюзы",
+  "reviewsOverdue": "Просроченные пересмотры реестра",
+  "stale": "нет связи",
+  "systemsByRisk": "Системы по риску",
+  "systemsByStage": "Системы по этапам",
+  "topRisks": "Главные риски",
+  "unknown": "Нет такого рабочего пространства роли."
+}

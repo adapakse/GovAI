@@ -1,0 +1,71 @@
+{
+  "actionsTitle": "Korektivne mjere",
+  "agentsSummary": "agenti: {active} aktivnih, {suspended} suspendiranih · nadzor: {oversight} na čekanju",
+  "approvalsTitle": "Zahtjevi koji čekaju odluku ove uloge",
+  "cols": {
+    "declared": "Izjavljeno",
+    "gaps": "Praznine",
+    "risk": "Rizik",
+    "stage": "Faza",
+    "system": "Sustav",
+    "validated": "Validirano"
+  },
+  "decisionsTitle": "Odluke u zadnjih 90 dana",
+  "evidenceExpiring": "Dokazi koji istječu ili su istekli",
+  "gatewaysTitle": "Lokalni pristupnici",
+  "goApprovals": "Sva odobrenja →",
+  "heatmap": "Karta rizika (vjerojatnost × utjecaj)",
+  "impactShort": "U",
+  "kinds": {
+    "board": {
+      "subtitle": "Agregati bez operativnih podataka: rizici, obveze, dokazi, odluke zadnjeg kvartala.",
+      "title": "Governance Oversight — Nadzorni odbor"
+    },
+    "ceo": {
+      "subtitle": "Odluke o produkciji, najveći rizici, zakašnjele mjere, troškovi i povijest odluka.",
+      "title": "Executive Intelligence — Uprava"
+    },
+    "compliance": {
+      "subtitle": "Validacije, dokazi za pregled ili koji istječu, klasifikacije za odobrenje, zakašnjeli pregledi.",
+      "title": "Regulatory Assurance — Usklađenost"
+    },
+    "cro": {
+      "subtitle": "Karta rizika, zahtjevi na vratima rizika, praznine u obvezama sustava visokog rizika.",
+      "title": "Risk Intelligence — CRO"
+    },
+    "cto": {
+      "subtitle": "Promet kroz pristupnike, blokade, agenti, lokalni pristupnici, tehnički testovi za odobrenje.",
+      "title": "AI Control Centre — CTO / IT"
+    }
+  },
+  "kpi": {
+    "actionsOpen": "Otvorene mjere",
+    "actionsSub": "{overdue} zakašnjelih · {critical} kritičnih",
+    "approvals": "Zahtjevi za odluku",
+    "approvalsAllSub": "svi na čekanju",
+    "approvalsSub": "vrata ove uloge",
+    "calls": "Pozivi ({days} dana)",
+    "callsSub": "{blocked} blokiranih · {pii} detekcija PII · {cost} €",
+    "evidence": "Dokazi",
+    "evidenceSub": "{review} za pregled · {expiring} istječe/isteklo",
+    "risksOpen": "Otvoreni rizici",
+    "risksSub": "{high} ≥ 15 · najviši rezultat {max}",
+    "systems": "AI sustavi",
+    "systemsSub": "{high} visokog rizika · {production} u produkciji",
+    "validated": "Validirane obveze",
+    "validatedSub": "{validated}/{declared} validiranih · {gaps} praznina"
+  },
+  "likelihoodShort": "V",
+  "loading": "Učitavanje radnog prostora…",
+  "noGateways": "Nema registriranih lokalnih pristupnika.",
+  "noRiskYet": "{n} bez komponenti (rizik nije utvrđen)",
+  "none": "Nema stavki.",
+  "obligationsTitle": "Obveze AI Acta po sustavu",
+  "pendingGates": "vrata",
+  "reviewsOverdue": "Zakašnjeli pregledi registra",
+  "stale": "nema kontakta",
+  "systemsByRisk": "Sustavi po riziku",
+  "systemsByStage": "Sustavi po fazi",
+  "topRisks": "Najveći rizici",
+  "unknown": "Ne postoji takav radni prostor uloge."
+}

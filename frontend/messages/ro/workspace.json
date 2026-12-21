@@ -1,0 +1,71 @@
+{
+  "actionsTitle": "Acțiuni corective",
+  "agentsSummary": "agenți: {active} activi, {suspended} suspendați · supraveghere: {oversight} în așteptare",
+  "approvalsTitle": "Cereri care așteaptă decizia acestui rol",
+  "cols": {
+    "declared": "Declarate",
+    "gaps": "Lacune",
+    "risk": "Risc",
+    "stage": "Etapă",
+    "system": "Sistem",
+    "validated": "Validate"
+  },
+  "decisionsTitle": "Decizii din ultimele 90 de zile",
+  "evidenceExpiring": "Dovezi care expiră sau au expirat",
+  "gatewaysTitle": "Gateway-uri locale",
+  "goApprovals": "Toate aprobările →",
+  "heatmap": "Harta riscurilor (probabilitate × impact)",
+  "impactShort": "I",
+  "kinds": {
+    "board": {
+      "subtitle": "Agregate fără date operaționale: riscuri, obligații, dovezi, deciziile ultimului trimestru.",
+      "title": "Governance Oversight — Consiliu"
+    },
+    "ceo": {
+      "subtitle": "Decizii de producție, riscuri principale, acțiuni depășite, costuri și istoricul deciziilor.",
+      "title": "Executive Intelligence — Conducere"
+    },
+    "compliance": {
+      "subtitle": "Validări, dovezi de revizuit sau care expiră, clasificări de aprobat, revizuiri depășite.",
+      "title": "Regulatory Assurance — Conformitate"
+    },
+    "cro": {
+      "subtitle": "Harta riscurilor, cereri la poarta de risc, lacune ale obligațiilor sistemelor cu risc ridicat.",
+      "title": "Risk Intelligence — CRO"
+    },
+    "cto": {
+      "subtitle": "Trafic prin gateway-uri, blocări, agenți, gateway-uri locale, teste tehnice de aprobat.",
+      "title": "AI Control Centre — CTO / IT"
+    }
+  },
+  "kpi": {
+    "actionsOpen": "Acțiuni deschise",
+    "actionsSub": "{overdue} depășite · {critical} critice",
+    "approvals": "Cereri de decis",
+    "approvalsAllSub": "toate în așteptare",
+    "approvalsSub": "porțile acestui rol",
+    "calls": "Apeluri ({days} zile)",
+    "callsSub": "{blocked} blocate · {pii} detecții PII · {cost} €",
+    "evidence": "Dovezi",
+    "evidenceSub": "{review} de revizuit · {expiring} expiră/expirate",
+    "risksOpen": "Riscuri deschise",
+    "risksSub": "{high} ≥ 15 · scor maxim {max}",
+    "systems": "Sisteme AI",
+    "systemsSub": "{high} cu risc ridicat · {production} în producție",
+    "validated": "Obligații validate",
+    "validatedSub": "{validated}/{declared} validate · {gaps} lacune"
+  },
+  "likelihoodShort": "P",
+  "loading": "Se încarcă spațiul…",
+  "noGateways": "Niciun gateway local înregistrat.",
+  "noRiskYet": "{n} fără componente (risc nestabilit)",
+  "none": "Niciun element.",
+  "obligationsTitle": "Obligații AI Act pe sistem",
+  "pendingGates": "porți",
+  "reviewsOverdue": "Revizuiri ale registrului depășite",
+  "stale": "fără contact",
+  "systemsByRisk": "Sisteme după risc",
+  "systemsByStage": "Sisteme după etapă",
+  "topRisks": "Riscuri principale",
+  "unknown": "Nu există un astfel de spațiu de rol."
+}

@@ -1,5 +1,6 @@
 import { getActiveLocale, type LocalePreference } from './locale';
 import type { Locale } from '@/i18n/locales';
+import type { WorkspaceKind } from '@/lib/api';
 
 const API = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:8000';
 
@@ -23,6 +24,9 @@ export interface AuthUser extends LocalePreference {
   permissions?: string[];
   // Motyw interfejsu z profilu (036): 'light' | 'dark'; null = domyślny (jasny)
   theme?: string | null;
+  // Kody ról (user_roles) i dostępne widoki ról (z uprawnień) — menu „Widoki ról” (1g)
+  roles?: string[];
+  workspaces?: WorkspaceKind[];
 }
 
 export interface AuthTenant {
