@@ -38,6 +38,11 @@ LIFECYCLE_APPROVE_TECHNICAL = "lifecycle.approve_technical"
 LIFECYCLE_APPROVE_RISK = "lifecycle.approve_risk"
 LIFECYCLE_APPROVE_PRODUCTION = "lifecycle.approve_production"
 COMPLIANCE_VALIDATE = "compliance.validate"
+# ocena i dowody (037)
+EVIDENCE_MANAGE = "evidence.manage"
+REMEDIATION_MANAGE = "remediation.manage"
+RISK_ASSESS = "risk.assess"
+RISK_ACCEPT = "risk.accept"
 BOARD_READ = "board.read"
 
 

@@ -1,4 +1,23 @@
 {
+  "assessment": {
+    "errors": {
+      "acceptance_note_required": "Die Risikoakzeptanz erfordert eine Begründung.",
+      "action_not_found": "Die Maßnahme existiert nicht.",
+      "closure_note_required": "Das Schließen einer Maßnahme erfordert eine Begründung.",
+      "evidence_not_current": "Dieser Nachweis ist nicht mehr aktuell.",
+      "evidence_not_found": "Der Nachweis existiert nicht.",
+      "file_empty": "Die Datei ist leer.",
+      "file_too_large": "Die Datei überschreitet das Limit von {limit} MB.",
+      "file_type_not_allowed": "Dateityp nicht erlaubt: {mime}.",
+      "invalid_kind": "Ungültige Nachweisart.",
+      "not_declared": "Der Eigentümer hat diese Anforderung noch nicht erklärt.",
+      "requirement_not_found": "Keine solche Anforderung im Katalog der Organisation.",
+      "risk_accept_forbidden": "Die Risikoakzeptanz erfordert die Berechtigung des Vorstands oder Risikoausschusses.",
+      "risk_not_found": "Das Risiko existiert nicht.",
+      "self_validation_forbidden": "Der Verfasser einer Erklärung darf sie nicht selbst validieren (Maker–Checker).",
+      "validation_note_required": "Eine Ablehnung erfordert eine Begründung."
+    }
+  },
   "errors": {
     "agent_not_found": "Agent existiert in dieser Organisation nicht.",
     "invalid_jurisdiction": "Ungültiger Jurisdiktionscode: {code} (erwartet EU oder zweistelliger Ländercode).",

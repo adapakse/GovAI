@@ -14,6 +14,158 @@
     "subtitle": "Solicitudes de piloto y producción pendientes de decisión en tu organización.",
     "title": "Aprobaciones"
   },
+  "assessment": {
+    "actions": {
+      "add": "+ Añadir acción",
+      "cancelAction": "Cancelada",
+      "close": "Cerrar",
+      "closedWith": "Cerrada ({name})",
+      "closureNote": "Justificación del cierre (obligatoria)",
+      "done": "Completada",
+      "due": "plazo {date}",
+      "empty": "Sin acciones.",
+      "fields": {
+        "description": "Descripción",
+        "dueDate": "Fecha límite",
+        "requirement": "Requisito",
+        "risk": "Riesgo",
+        "severity": "Gravedad",
+        "title": "Título"
+      },
+      "openCount": "{n} abiertas",
+      "overdue": "vencida",
+      "start": "Iniciar",
+      "status": {
+        "cancelled": "cancelada",
+        "done": "completada",
+        "in_progress": "en curso",
+        "open": "abierta"
+      },
+      "title": "Acciones correctivas"
+    },
+    "cancel": "Cancelar",
+    "declared": {
+      "na": "No aplica",
+      "no": "No cumplido",
+      "partial": "Parcialmente",
+      "undeclared": "Sin declaración",
+      "yes": "Cumplido"
+    },
+    "evidence": {
+      "accept": "Aceptar",
+      "add": "+ Añadir evidencia",
+      "covers": "cubre",
+      "empty": "Sin evidencias. Añade documentos, resultados de pruebas o políticas y vincúlalos a requisitos.",
+      "fields": {
+        "description": "Descripción",
+        "file": "Archivo",
+        "kind": "Tipo",
+        "requirements": "Requisitos (Ctrl para varios)",
+        "supersedes": "Sustituye la versión",
+        "title": "Título",
+        "validUntil": "Válida hasta"
+      },
+      "kinds": {
+        "assessment": "evaluación (EIPD, FRIA)",
+        "certificate": "certificado",
+        "document": "documento",
+        "other": "otro",
+        "policy": "política / procedimiento",
+        "test_result": "resultado de prueba"
+      },
+      "rejectBtn": "Rechazar",
+      "review": {
+        "accepted": "aceptada",
+        "pending": "pendiente de revisión",
+        "rejected": "rechazada"
+      },
+      "reviewNote": "notas de revisión",
+      "title": "Biblioteca de evidencias",
+      "upload": "Subir",
+      "uploading": "Subiendo…",
+      "validUntil": "válida hasta {date}",
+      "withdraw": "Retirar"
+    },
+    "obligations": {
+      "columns": {
+        "declaration": "Declaración del propietario",
+        "evidence": "Evidencias",
+        "requirement": "Requisito",
+        "validation": "Validación de compliance"
+      },
+      "deadlineDays": "plazo {days} días desde la detección de la brecha",
+      "declareAs": "Declarar: {status}",
+      "declaredNote": "Justificación de la declaración",
+      "empty": "Sin requisitos para este nivel de riesgo.",
+      "evidenceCount": "{n} evidencias ({accepted} aceptadas)",
+      "fromAgent": "de la autodeclaración del componente (pre-037)",
+      "intro": "Los requisitos derivan del nivel de riesgo del sistema. El propietario declara el cumplimiento, compliance valida, las evidencias confirman. Cambiar una declaración reinicia la validación.",
+      "linkedEvidence": "Evidencias vinculadas",
+      "noEvidence": "sin evidencias",
+      "notePlaceholder": "Justificación / notas (opcional; obligatoria al rechazar)",
+      "openActions": "{n} acciones abiertas",
+      "reject": "Rechazar",
+      "summary": "declarados {declared}/{total} · validados {validated} · brechas {gaps}",
+      "title": "Obligaciones del AI Act",
+      "validate": "Validar",
+      "validationNote": "Notas de validación"
+    },
+    "risks": {
+      "accept": "Aceptar",
+      "acceptanceNote": "Justificación de la aceptación del riesgo (obligatoria)",
+      "acceptedBy": "Aceptado ({name})",
+      "add": "+ Añadir riesgo",
+      "categories": {
+        "data": "datos",
+        "ethical": "ético",
+        "financial": "financiero",
+        "legal": "legal",
+        "model": "modelo",
+        "operational": "operativo",
+        "security": "seguridad"
+      },
+      "closeRisk": "Cerrar",
+      "confirmAccept": "Confirmar aceptación",
+      "empty": "Sin riesgos identificados.",
+      "fields": {
+        "category": "Categoría",
+        "description": "Descripción",
+        "impact": "Impacto (1–5)",
+        "likelihood": "Probabilidad (1–5)",
+        "reviewDate": "Fecha de revisión",
+        "title": "Título",
+        "treatment": "Tratamiento"
+      },
+      "lxi": "P {l} × I {i}",
+      "maxScore": "puntuación máxima {score}",
+      "mitigate": "Mitigar",
+      "review": "revisión {date}",
+      "status": {
+        "accepted": "aceptado",
+        "closed": "cerrado",
+        "mitigating": "en mitigación",
+        "open": "abierto"
+      },
+      "title": "Registro de riesgos",
+      "treatments": {
+        "accept": "aceptar",
+        "avoid": "evitar",
+        "mitigate": "mitigar",
+        "transfer": "transferir"
+      }
+    },
+    "save": "Guardar",
+    "severity": {
+      "critical": "crítica",
+      "major": "importante",
+      "minor": "menor"
+    },
+    "validation": {
+      "pending": "pendiente de validación",
+      "rejected": "rechazado",
+      "validated": "validado"
+    }
+  },
   "autonomy": {
     "act": "Actúa de forma autónoma",
     "assist": "Asiste (decide la persona)",

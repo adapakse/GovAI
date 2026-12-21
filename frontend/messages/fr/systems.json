@@ -14,6 +14,158 @@
     "subtitle": "Demandes de pilote et de production en attente de décision dans votre organisation.",
     "title": "Approbations"
   },
+  "assessment": {
+    "actions": {
+      "add": "+ Ajouter une action",
+      "cancelAction": "Annulée",
+      "close": "Clore",
+      "closedWith": "Close ({name})",
+      "closureNote": "Justification de la clôture (requise)",
+      "done": "Terminée",
+      "due": "échéance {date}",
+      "empty": "Aucune action.",
+      "fields": {
+        "description": "Description",
+        "dueDate": "Échéance",
+        "requirement": "Exigence",
+        "risk": "Risque",
+        "severity": "Gravité",
+        "title": "Titre"
+      },
+      "openCount": "{n} ouvertes",
+      "overdue": "en retard",
+      "start": "Démarrer",
+      "status": {
+        "cancelled": "annulée",
+        "done": "terminée",
+        "in_progress": "en cours",
+        "open": "ouverte"
+      },
+      "title": "Actions correctives"
+    },
+    "cancel": "Annuler",
+    "declared": {
+      "na": "Sans objet",
+      "no": "Non satisfaite",
+      "partial": "Partiellement",
+      "undeclared": "Non déclarée",
+      "yes": "Satisfaite"
+    },
+    "evidence": {
+      "accept": "Accepter",
+      "add": "+ Ajouter une preuve",
+      "covers": "couvre",
+      "empty": "Aucune preuve. Ajoutez des documents, résultats de tests ou politiques et liez-les aux exigences.",
+      "fields": {
+        "description": "Description",
+        "file": "Fichier",
+        "kind": "Type",
+        "requirements": "Exigences (Ctrl pour plusieurs)",
+        "supersedes": "Remplace la version",
+        "title": "Titre",
+        "validUntil": "Valide jusqu’au"
+      },
+      "kinds": {
+        "assessment": "évaluation (AIPD, FRIA)",
+        "certificate": "certificat",
+        "document": "document",
+        "other": "autre",
+        "policy": "politique / procédure",
+        "test_result": "résultat de test"
+      },
+      "rejectBtn": "Rejeter",
+      "review": {
+        "accepted": "acceptée",
+        "pending": "en attente de revue",
+        "rejected": "rejetée"
+      },
+      "reviewNote": "notes de revue",
+      "title": "Bibliothèque de preuves",
+      "upload": "Envoyer",
+      "uploading": "Envoi…",
+      "validUntil": "valide jusqu’au {date}",
+      "withdraw": "Retirer"
+    },
+    "obligations": {
+      "columns": {
+        "declaration": "Déclaration du propriétaire",
+        "evidence": "Preuves",
+        "requirement": "Exigence",
+        "validation": "Validation conformité"
+      },
+      "deadlineDays": "délai {days} jours après constat de l’écart",
+      "declareAs": "Déclarer : {status}",
+      "declaredNote": "Justification de la déclaration",
+      "empty": "Aucune exigence pour ce niveau de risque.",
+      "evidenceCount": "{n} preuves ({accepted} acceptées)",
+      "fromAgent": "de l’autodéclaration du composant (avant 037)",
+      "intro": "Les exigences découlent du niveau de risque du système. Le propriétaire déclare la conformité, la conformité valide, les preuves confirment. Modifier une déclaration réinitialise la validation.",
+      "linkedEvidence": "Preuves liées",
+      "noEvidence": "aucune preuve",
+      "notePlaceholder": "Justification / notes (facultatif ; requis en cas de rejet)",
+      "openActions": "{n} actions ouvertes",
+      "reject": "Rejeter",
+      "summary": "déclarées {declared}/{total} · validées {validated} · écarts {gaps}",
+      "title": "Obligations AI Act",
+      "validate": "Valider",
+      "validationNote": "Notes de validation"
+    },
+    "risks": {
+      "accept": "Accepter",
+      "acceptanceNote": "Justification de l’acceptation du risque (requise)",
+      "acceptedBy": "Accepté ({name})",
+      "add": "+ Ajouter un risque",
+      "categories": {
+        "data": "données",
+        "ethical": "éthique",
+        "financial": "financier",
+        "legal": "juridique",
+        "model": "modèle",
+        "operational": "opérationnel",
+        "security": "sécurité"
+      },
+      "closeRisk": "Clore",
+      "confirmAccept": "Confirmer l’acceptation",
+      "empty": "Aucun risque identifié.",
+      "fields": {
+        "category": "Catégorie",
+        "description": "Description",
+        "impact": "Impact (1–5)",
+        "likelihood": "Probabilité (1–5)",
+        "reviewDate": "Date de revue",
+        "title": "Titre",
+        "treatment": "Traitement"
+      },
+      "lxi": "P {l} × I {i}",
+      "maxScore": "score maximal {score}",
+      "mitigate": "Atténuer",
+      "review": "revue {date}",
+      "status": {
+        "accepted": "accepté",
+        "closed": "clos",
+        "mitigating": "en atténuation",
+        "open": "ouvert"
+      },
+      "title": "Registre des risques",
+      "treatments": {
+        "accept": "accepter",
+        "avoid": "éviter",
+        "mitigate": "atténuer",
+        "transfer": "transférer"
+      }
+    },
+    "save": "Enregistrer",
+    "severity": {
+      "critical": "critique",
+      "major": "majeure",
+      "minor": "mineure"
+    },
+    "validation": {
+      "pending": "en attente de validation",
+      "rejected": "rejetée",
+      "validated": "validée"
+    }
+  },
   "autonomy": {
     "act": "Agit de façon autonome",
     "assist": "Assiste (l’humain décide)",

@@ -1,4 +1,23 @@
 {
+  "assessment": {
+    "errors": {
+      "acceptance_note_required": "Prihvaćanje rizika zahtijeva obrazloženje.",
+      "action_not_found": "Mjera ne postoji.",
+      "closure_note_required": "Zatvaranje mjere zahtijeva obrazloženje.",
+      "evidence_not_current": "Ovaj dokaz više nije aktualan.",
+      "evidence_not_found": "Dokaz ne postoji.",
+      "file_empty": "Datoteka je prazna.",
+      "file_too_large": "Datoteka premašuje ograničenje od {limit} MB.",
+      "file_type_not_allowed": "Nedopuštena vrsta datoteke: {mime}.",
+      "invalid_kind": "Neispravna vrsta dokaza.",
+      "not_declared": "Vlasnik još nije deklarirao ovaj zahtjev.",
+      "requirement_not_found": "Nema takvog zahtjeva u katalogu organizacije.",
+      "risk_accept_forbidden": "Prihvaćanje rizika zahtijeva ovlaštenje uprave ili Odbora za rizike.",
+      "risk_not_found": "Rizik ne postoji.",
+      "self_validation_forbidden": "Autor deklaracije ne može je sam validirati (maker–checker).",
+      "validation_note_required": "Odbijanje zahtijeva obrazloženje."
+    }
+  },
   "errors": {
     "agent_not_found": "Agent ne postoji u ovoj organizaciji.",
     "invalid_jurisdiction": "Neispravan kod jurisdikcije: {code} (očekuje se EU ili dvoslovni kod zemlje).",

@@ -1,4 +1,23 @@
 {
+  "assessment": {
+    "errors": {
+      "acceptance_note_required": "Для принятия риска нужно обоснование.",
+      "action_not_found": "Действие не существует.",
+      "closure_note_required": "Для закрытия действия нужно обоснование.",
+      "evidence_not_current": "Это свидетельство больше не актуально.",
+      "evidence_not_found": "Свидетельство не существует.",
+      "file_empty": "Файл пуст.",
+      "file_too_large": "Файл превышает лимит {limit} МБ.",
+      "file_type_not_allowed": "Недопустимый тип файла: {mime}.",
+      "invalid_kind": "Недопустимый тип свидетельства.",
+      "not_declared": "Владелец ещё не задекларировал это требование.",
+      "requirement_not_found": "Такого требования нет в каталоге организации.",
+      "risk_accept_forbidden": "Принятие риска требует полномочий правления или Комитета по рискам.",
+      "risk_not_found": "Риск не существует.",
+      "self_validation_forbidden": "Автор декларации не может сам её валидировать (maker–checker).",
+      "validation_note_required": "Для отклонения нужно обоснование."
+    }
+  },
   "errors": {
     "agent_not_found": "Агент не существует в этой организации.",
     "invalid_jurisdiction": "Недопустимый код юрисдикции: {code} (ожидается EU или двухбуквенный код страны).",

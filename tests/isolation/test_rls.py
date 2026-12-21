@@ -119,6 +119,11 @@ INSERT_FOREIGN = {
     # cykl życia (034)
     "approval_templates": ("INSERT INTO approval_templates (tenant_id, risk_level, target_stage, gates) "
                            "VALUES ($1, 'minimal', 'pilot', '[]'::jsonb)", ()),
+    # ocena i dowody (037) — FK złożony do ai_systems innej organizacji też musi paść na RLS
+    "risks": ("INSERT INTO risks (tenant_id, system_id, title, likelihood, impact) "
+              "VALUES ($1, (SELECT id FROM ai_systems LIMIT 1), 'rls-x', 1, 1)", ()),
+    "remediation_actions": ("INSERT INTO remediation_actions (tenant_id, system_id, title) "
+                            "VALUES ($1, (SELECT id FROM ai_systems LIMIT 1), 'rls-x')", ()),
 }
 
 

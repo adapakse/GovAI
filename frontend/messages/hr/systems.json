@@ -14,6 +14,158 @@
     "subtitle": "Zahtjevi za pilot i produkciju koji čekaju odluku u vašoj organizaciji.",
     "title": "Odobrenja"
   },
+  "assessment": {
+    "actions": {
+      "add": "+ Dodaj mjeru",
+      "cancelAction": "Otkazano",
+      "close": "Zatvori",
+      "closedWith": "Zatvoreno ({name})",
+      "closureNote": "Obrazloženje zatvaranja (obavezno)",
+      "done": "Izvršeno",
+      "due": "rok {date}",
+      "empty": "Nema mjera.",
+      "fields": {
+        "description": "Opis",
+        "dueDate": "Rok",
+        "requirement": "Zahtjev",
+        "risk": "Rizik",
+        "severity": "Ozbiljnost",
+        "title": "Naslov"
+      },
+      "openCount": "{n} otvorenih",
+      "overdue": "kasni",
+      "start": "Započni",
+      "status": {
+        "cancelled": "otkazano",
+        "done": "izvršeno",
+        "in_progress": "u tijeku",
+        "open": "otvoreno"
+      },
+      "title": "Korektivne mjere"
+    },
+    "cancel": "Odustani",
+    "declared": {
+      "na": "Nije primjenjivo",
+      "no": "Neispunjeno",
+      "partial": "Djelomično",
+      "undeclared": "Bez izjave",
+      "yes": "Ispunjeno"
+    },
+    "evidence": {
+      "accept": "Prihvati",
+      "add": "+ Dodaj dokaz",
+      "covers": "pokriva",
+      "empty": "Nema dokaza. Dodajte dokumente, rezultate testova ili politike i povežite ih sa zahtjevima.",
+      "fields": {
+        "description": "Opis",
+        "file": "Datoteka",
+        "kind": "Vrsta",
+        "requirements": "Zahtjevi (Ctrl za više)",
+        "supersedes": "Zamjenjuje verziju",
+        "title": "Naslov",
+        "validUntil": "Vrijedi do"
+      },
+      "kinds": {
+        "assessment": "procjena (DPIA, FRIA)",
+        "certificate": "certifikat",
+        "document": "dokument",
+        "other": "ostalo",
+        "policy": "politika / postupak",
+        "test_result": "rezultat testa"
+      },
+      "rejectBtn": "Odbij",
+      "review": {
+        "accepted": "prihvaćen",
+        "pending": "čeka pregled",
+        "rejected": "odbijen"
+      },
+      "reviewNote": "napomene pregleda",
+      "title": "Knjižnica dokaza",
+      "upload": "Učitaj",
+      "uploading": "Učitavanje…",
+      "validUntil": "vrijedi do {date}",
+      "withdraw": "Povuci"
+    },
+    "obligations": {
+      "columns": {
+        "declaration": "Izjava vlasnika",
+        "evidence": "Dokazi",
+        "requirement": "Zahtjev",
+        "validation": "Validacija usklađenosti"
+      },
+      "deadlineDays": "rok {days} dana od utvrđivanja praznine",
+      "declareAs": "Izjavi: {status}",
+      "declaredNote": "Obrazloženje izjave",
+      "empty": "Nema zahtjeva za ovu razinu rizika.",
+      "evidenceCount": "{n} dokaza ({accepted} prihvaćenih)",
+      "fromAgent": "iz samoizjave komponente (prije 037)",
+      "intro": "Zahtjevi proizlaze iz razine rizika sustava. Vlasnik izjavljuje ispunjenje, usklađenost validira, dokazi potvrđuju. Promjena izjave poništava validaciju.",
+      "linkedEvidence": "Povezani dokazi",
+      "noEvidence": "nema dokaza",
+      "notePlaceholder": "Obrazloženje / napomene (neobavezno; obavezno pri odbijanju)",
+      "openActions": "{n} otvorenih mjera",
+      "reject": "Odbij",
+      "summary": "izjavljeno {declared}/{total} · validirano {validated} · praznine {gaps}",
+      "title": "Obveze prema AI Actu",
+      "validate": "Validiraj",
+      "validationNote": "Napomene validacije"
+    },
+    "risks": {
+      "accept": "Prihvati",
+      "acceptanceNote": "Obrazloženje prihvaćanja rizika (obavezno)",
+      "acceptedBy": "Prihvaćeno ({name})",
+      "add": "+ Dodaj rizik",
+      "categories": {
+        "data": "podaci",
+        "ethical": "etički",
+        "financial": "financijski",
+        "legal": "pravni",
+        "model": "model",
+        "operational": "operativni",
+        "security": "sigurnost"
+      },
+      "closeRisk": "Zatvori",
+      "confirmAccept": "Potvrdi prihvaćanje",
+      "empty": "Nema utvrđenih rizika.",
+      "fields": {
+        "category": "Kategorija",
+        "description": "Opis",
+        "impact": "Utjecaj (1–5)",
+        "likelihood": "Vjerojatnost (1–5)",
+        "reviewDate": "Datum pregleda",
+        "title": "Naslov",
+        "treatment": "Postupanje"
+      },
+      "lxi": "V {l} × U {i}",
+      "maxScore": "najviši rezultat {score}",
+      "mitigate": "Ublaži",
+      "review": "pregled {date}",
+      "status": {
+        "accepted": "prihvaćen",
+        "closed": "zatvoren",
+        "mitigating": "u ublažavanju",
+        "open": "otvoren"
+      },
+      "title": "Registar rizika",
+      "treatments": {
+        "accept": "prihvaćanje",
+        "avoid": "izbjegavanje",
+        "mitigate": "ublažavanje",
+        "transfer": "prijenos"
+      }
+    },
+    "save": "Spremi",
+    "severity": {
+      "critical": "kritična",
+      "major": "značajna",
+      "minor": "manja"
+    },
+    "validation": {
+      "pending": "čeka validaciju",
+      "rejected": "odbijeno",
+      "validated": "validirano"
+    }
+  },
   "autonomy": {
     "act": "Djeluje samostalno",
     "assist": "Pomaže (čovjek odlučuje)",

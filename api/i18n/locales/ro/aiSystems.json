@@ -1,4 +1,23 @@
 {
+  "assessment": {
+    "errors": {
+      "acceptance_note_required": "Acceptarea riscului necesită o justificare.",
+      "action_not_found": "Acțiunea nu există.",
+      "closure_note_required": "Închiderea unei acțiuni necesită o justificare.",
+      "evidence_not_current": "Această dovadă nu mai este actuală.",
+      "evidence_not_found": "Dovada nu există.",
+      "file_empty": "Fișierul este gol.",
+      "file_too_large": "Fișierul depășește limita de {limit} MB.",
+      "file_type_not_allowed": "Tip de fișier nepermis: {mime}.",
+      "invalid_kind": "Tip de dovadă nevalid.",
+      "not_declared": "Proprietarul nu a declarat încă această cerință.",
+      "requirement_not_found": "Nu există o astfel de cerință în catalogul organizației.",
+      "risk_accept_forbidden": "Acceptarea riscului necesită permisiunea conducerii sau a Comitetului de Risc.",
+      "risk_not_found": "Riscul nu există.",
+      "self_validation_forbidden": "Autorul unei declarații nu o poate valida singur (maker–checker).",
+      "validation_note_required": "Respingerea necesită o justificare."
+    }
+  },
   "errors": {
     "agent_not_found": "Agentul nu există în această organizație.",
     "invalid_jurisdiction": "Cod de jurisdicție invalid: {code} (se așteaptă EU sau un cod de țară din două litere).",
