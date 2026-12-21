@@ -1,6 +1,15 @@
 {
   "detail": {
     "breadcrumb": "Agenti",
+    "classification": {
+      "confidence": {
+        "high": "visoka",
+        "low": "nizka",
+        "medium": "srednja"
+      },
+      "confidenceLabel": "Zanesljivost razvrstitve:",
+      "reviewHint": "Samodejna razvrstitev označena za preverjanje s strani človeka — preverite opis sistema in pravno podlago."
+    },
     "compliance": {
       "automatic": "samodejno",
       "complianceOfficer": "Pooblaščenec za skladnost",

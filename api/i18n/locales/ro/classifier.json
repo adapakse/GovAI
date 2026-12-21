@@ -1,6 +1,8 @@
 {
   "fallback": {
     "legalBasis": "Eroare de clasificare — este necesară verificarea manuală",
-    "obligation": "Este necesară verificarea manuală a clasificării"
-  }
+    "obligation": "Este necesară verificarea manuală a clasificării",
+    "reviewNote": "Clasificatorul nu a returnat un răspuns valid — nivelul este setat implicit la minim; este necesară verificarea manuală."
+  },
+  "inconsistentAnnex": "Nivelul de risc și categoria din Anexa III sunt inconsecvente (risc ridicat fără categorie sau categorie la un nivel inferior) — este necesară verificarea."
 }

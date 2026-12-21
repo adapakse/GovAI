@@ -1,6 +1,15 @@
 {
   "detail": {
     "breadcrumb": "Agenti",
+    "classification": {
+      "confidence": {
+        "high": "alta",
+        "low": "bassa",
+        "medium": "media"
+      },
+      "confidenceLabel": "Affidabilità della classificazione:",
+      "reviewHint": "Classificazione automatica segnalata per verifica umana — controllare la descrizione del sistema e la base giuridica."
+    },
     "compliance": {
       "automatic": "automatico",
       "complianceOfficer": "Compliance officer",

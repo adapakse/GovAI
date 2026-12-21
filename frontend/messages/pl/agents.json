@@ -1,6 +1,15 @@
 {
   "detail": {
     "breadcrumb": "Agenci",
+    "classification": {
+      "confidence": {
+        "high": "wysoka",
+        "low": "niska",
+        "medium": "średnia"
+      },
+      "confidenceLabel": "Pewność klasyfikacji:",
+      "reviewHint": "Klasyfikacja automatyczna oznaczona do weryfikacji przez człowieka — sprawdź opis systemu i podstawę prawną."
+    },
     "compliance": {
       "automatic": "automatyczne",
       "complianceOfficer": "Oficer compliance",

@@ -379,6 +379,17 @@ function RegisterModal({ onClose, onDone }: { onClose: () => void; onDone: () =>
               {result.legal_basis && (
                 <div className="mt-3 bg-navy rounded-lg p-3 text-xs text-mgray">{String(result.legal_basis)}</div>
               )}
+              {result.classification_confidence && result.classification_confidence !== 'high' && (
+                <div className={`mt-2 rounded-lg p-3 text-xs border ${
+                  result.classification_confidence === 'low'
+                    ? 'bg-orange-900/20 border-orange-700/60 text-orange-200'
+                    : 'bg-yellow-900/15 border-yellow-700/50 text-yellow-100'
+                }`}>
+                  <span className="font-semibold">{t('detail.classification.confidenceLabel')}</span>{' '}
+                  {t(`detail.classification.confidence.${result.classification_confidence}`)}
+                  {result.classification_note && <> — {result.classification_note}</>}
+                </div>
+              )}
             </div>
             <button onClick={onDone} className="w-full py-2.5 bg-teal text-dark font-semibold rounded-lg hover:bg-teal/90">
               {t('form.done')}

@@ -277,8 +277,9 @@ async def register_agent(
     logger.info("Klasyfikuję agenta: %s", data.name)
     classification = await classify_risk(data.description)
     logger.info(
-        "Klasyfikacja: risk=%s cat=%s oversight=%s",
+        "Klasyfikacja: risk=%s cat=%s oversight=%s confidence=%s",
         classification.risk_level, classification.annex_iii_cat, classification.requires_oversight,
+        classification.confidence,
     )
 
     agent_id = str(uuid4())
@@ -288,6 +289,8 @@ async def register_agent(
         classification.requires_oversight, model_id, monthly_budget,
         data.allowed_data_cats, data.allowed_tools,
         allowed_models, data.pii_mode,
+        classification_confidence=classification.confidence,
+        classification_note=classification.review_note,
     )
 
     row = await agents_repo.get_agent_by_id(agent_id)
@@ -295,6 +298,8 @@ async def register_agent(
     result["classification_details"] = {
         "key_obligations": classification.key_obligations,
         "auto_classified": True,
+        "confidence": classification.confidence,
+        "review_note": classification.review_note,
     }
     return result
 

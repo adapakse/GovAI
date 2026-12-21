@@ -1,6 +1,8 @@
 {
   "fallback": {
     "legalBasis": "Klassifizierungsfehler — manuelle Überprüfung erforderlich",
-    "obligation": "Manuelle Überprüfung der Klassifizierung erforderlich"
-  }
+    "obligation": "Manuelle Überprüfung der Klassifizierung erforderlich",
+    "reviewNote": "Der Klassifikator lieferte keine gültige Antwort — die Stufe wurde standardmäßig auf minimal gesetzt; manuelle Prüfung erforderlich."
+  },
+  "inconsistentAnnex": "Risikostufe und Anhang-III-Kategorie sind inkonsistent (Hochrisiko ohne Kategorie oder Kategorie bei niedrigerer Stufe) — Prüfung erforderlich."
 }
