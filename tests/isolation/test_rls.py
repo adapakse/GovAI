@@ -127,6 +127,14 @@ INSERT_FOREIGN = {
     # migawki pakietów (039)
     "snapshots": ("INSERT INTO snapshots (tenant_id, kind, title, payload, kpis) "
                   "VALUES ($1, 'cro', 'rls-x', '{}'::jsonb, '{}'::jsonb)", ()),
+    # wdrożenia wydań katalogu (041)
+    "catalog_release_rollouts": ("INSERT INTO catalog_release_rollouts (tenant_id, release_id) "
+                                 "VALUES ($1, (SELECT id FROM catalog_releases LIMIT 1))", ()),
+    "compliance_snapshots": ("INSERT INTO compliance_snapshots (tenant_id, system_id, overall) "
+                             "VALUES ($1, (SELECT id FROM ai_systems LIMIT 1), 'unknown')", ()),
+    "compliance_deltas": ("INSERT INTO compliance_deltas (tenant_id, system_id, to_release_id, kind, title) "
+                          "VALUES ($1, (SELECT id FROM ai_systems LIMIT 1), (SELECT id FROM catalog_releases LIMIT 1), 'new_gap', 'rls-x')", ()),
+    "notifications": ("INSERT INTO notifications (tenant_id, user_id, kind) VALUES ($1, (SELECT id FROM users LIMIT 1), 'rls-x')", ()),
 }
 
 

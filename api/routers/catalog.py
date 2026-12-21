@@ -27,12 +27,13 @@ from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
 
-from database import platform_db
+from database import platform_db, tenant_db
 from dependencies.auth import CurrentUser, require_super_admin
 from i18n import t
 from repositories import catalog_repository as repo
 from repositories import platform_repository as platform_repo
-from services import catalog, evidence_storage
+from repositories import regulatory_repository as regulatory_repo
+from services import catalog, evidence_storage, regulatory
 
 logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/platform/catalog", tags=["platform"])
@@ -289,6 +290,49 @@ async def delete_item(release_id: str, item_id: str, user: CurrentUser = Depends
             raise _err("item_not_found", 404)
         await repo.delete_item(item_id)
         await _audit(user, "catalog.item_delete", {"release_id": release_id, "item_id": item_id, "key": item["requirement_key"]})
+
+
+# ── Wdrożenia wydania w organizacjach (041) ────────────────────────────────────
+
+def _rollout(r) -> dict:
+    return {"id": str(r["id"]), "tenant_id": str(r["tenant_id"]), "tenant_slug": r["tenant_slug"], "tenant_name": r["tenant_name"],
+            "status": r["status"], "announced_at": r["announced_at"].isoformat() if r["announced_at"] else None,
+            "applied_at": r["applied_at"].isoformat() if r["applied_at"] else None, "attempts": r["attempts"], "error": r["error"],
+            "systems_total": r["systems_total"], "deltas_total": r["deltas_total"], "updated_at": r["updated_at"].isoformat()}
+
+
+@router.get("/releases/{release_id}/rollouts")
+async def release_rollouts(release_id: str, user: CurrentUser = Depends(require_super_admin)):
+    async with platform_db():
+        if not await repo.get_release(release_id):
+            raise _err("release_not_found", 404)
+        return [_rollout(r) for r in await regulatory_repo.rollouts_for_release(release_id)]
+
+
+@router.post("/releases/{release_id}/rollouts/{tenant_id}/retry")
+async def retry_rollout(release_id: str, tenant_id: str, user: CurrentUser = Depends(require_super_admin)):
+    """Ponowienie wdrożenia w jednej organizacji (failed/announced → pending); samo wdrożenie robi najbliższy przebieg
+    zadania tła albo POST /rollouts/run."""
+    async with platform_db():
+        if not await repo.get_release(release_id):
+            raise _err("release_not_found", 404)
+        if not await platform_repo.tenant_by_id(tenant_id):
+            raise _err("rollout_not_found", 404)
+    async with tenant_db(tenant_id):
+        if not await regulatory_repo.reset_rollout(release_id):
+            raise _err("rollout_not_found", 404)
+    async with platform_db():
+        await _audit(user, "catalog.rollout_retry", {"release_id": release_id, "tenant_id": tenant_id})
+    return {"ok": True}
+
+
+@router.post("/rollouts/run")
+async def run_rollouts(user: CurrentUser = Depends(require_super_admin)):
+    """Natychmiastowy przebieg zadania tła (panel platformy, testy) — zamiast czekać na interwał."""
+    counts = await regulatory.run_once()
+    async with platform_db():
+        await _audit(user, "catalog.rollout_run", counts)
+    return counts
 
 
 # ── Źródła prawa i dokumenty ──────────────────────────────────────────────────

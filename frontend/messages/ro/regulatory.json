@@ -1,0 +1,89 @@
+{
+  "changes": {
+    "action": "acțiune: {status}",
+    "all": "toate",
+    "announcedAt": "anunțată {date}",
+    "clearRelease": "toate edițiile",
+    "cols": {
+      "deltas": "Modificări",
+      "published": "Publicată",
+      "release": "Ediție",
+      "status": "Stare",
+      "systems": "Sisteme"
+    },
+    "count": "{n} modificări",
+    "effectiveFrom": "în vigoare de la {date}",
+    "empty": "Nicio modificare pentru filtrele selectate.",
+    "filterKind": "Tip",
+    "noReleases": "Nicio ediție nu a fost încă aplicată în această organizație.",
+    "releasesTitle": "Ediții",
+    "subtitle": "Edițiile catalogului de cerințe aplicate în organizație și efectele lor per sistem de IA.",
+    "title": "Modificări de reglementare"
+  },
+  "kinds": {
+    "changed_revalidate": "necesită revalidare",
+    "classification_review": "revizuire a clasificării propusă",
+    "date_shift": "termen amânat",
+    "new_gap": "lacună nouă",
+    "relaxed": "relaxat",
+    "withdrawn": "retras"
+  },
+  "notifications": {
+    "audience": {
+      "compliance": "Conformitate",
+      "executive": "conducere",
+      "owner": "responsabil de sistem",
+      "risk": "risc",
+      "technical": "IT"
+    },
+    "emailed": "e-mail trimis",
+    "empty": "Nicio notificare.",
+    "kinds": {
+      "announced": "Modificări de reglementare viitoare — {jurisdiction}/{version}",
+      "applied": "Modificări de reglementare aplicate — {jurisdiction}/{version}"
+    },
+    "markAll": "Marchează toate ca citite",
+    "markRead": "Marchează ca citită",
+    "subtitle": "{unread} necitite",
+    "summary": {
+      "announced": "{title} — aplicare după fereastra de anunț; analizați modificările din timp.",
+      "compliance": "{title}: {total} modificări în {systems} sisteme — obligațiile noi au acțiuni, cele modificate necesită revalidare.",
+      "executive": "{title}: {total} modificări, {systems} sisteme afectate — decizii necesare.",
+      "owner": "{title}: {total} poziții de declarat sau revalidat în sistemele dvs.",
+      "risk": "{title}: cerințe critice noi în producție sau propuneri de revizuire a clasificării ({total} modificări).",
+      "technical": "{title}: modificări ale cerințelor tehnice ({total})."
+    },
+    "title": "Notificări"
+  },
+  "rollouts": {
+    "cols": {
+      "deltas": "Modificări",
+      "status": "Stare",
+      "systems": "Sisteme",
+      "tenant": "Organizație",
+      "updated": "Actualizat"
+    },
+    "empty": "Nicio organizație nu a fost încă acoperită de această ediție.",
+    "ran": "Rulare: {applied} aplicate · {announced} anunțate · {failed} erori · {emails} e-mailuri",
+    "retry": "Reîncearcă",
+    "run": "Rulează acum",
+    "status": {
+      "announced": "anunțat",
+      "applied": "aplicat",
+      "failed": "eroare",
+      "pending": "în așteptare"
+    },
+    "title": "Implementare în organizații"
+  },
+  "system": {
+    "empty": "Nicio ediție a catalogului nu a modificat încă obligațiile acestui sistem.",
+    "overall": {
+      "compliant": "conform",
+      "gaps": "lacune",
+      "unknown": "neevaluat",
+      "upcoming_gaps": "lacune viitoare"
+    },
+    "snapshot": "ultimul instantaneu {version}: {overall} · lacune {gaps} · viitoare {upcoming} · {date}",
+    "title": "Modificări de reglementare"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "action_description": "Nuovo obbligo dalla release del catalogo {jurisdiction}/{version} ({release}). Presentare la dichiarazione e allegare l’evidenza entro la scadenza.",
+  "action_title": "{article}: {title}",
+  "email": {
+    "body_announced": "È stata pubblicata la release del catalogo requisiti {jurisdiction}/{version} “{title}”. Le modifiche saranno applicate nella tua organizzazione dopo la finestra di annuncio; dettagli nel pannello (Modifiche normative).",
+    "body_compliance": "La release {jurisdiction}/{version} “{title}” è stata applicata: {total} modifiche in {systems} sistemi di IA. I nuovi obblighi hanno azioni correttive; quelli modificati richiedono la rivalidazione delle dichiarazioni.",
+    "body_executive": "Release {jurisdiction}/{version}: {total} modifiche, sistemi interessati: {systems}. Le decisioni riguardano lacune critiche o la revisione della classificazione — dettagli nella vista Direzione.",
+    "body_owner": "La release {jurisdiction}/{version} riguarda sistemi di cui sei responsabile: {total} voci da dichiarare o rivalidare.",
+    "body_risk": "La release {jurisdiction}/{version} introduce nuovi requisiti critici per sistemi in produzione o proposte di revisione della classificazione. I livelli di rischio non sono stati modificati automaticamente.",
+    "body_technical": "La release {jurisdiction}/{version} modifica requisiti tecnici (log, supervisione, robustezza, registrazione). Verificare la configurazione di gateway e integrazioni.",
+    "footer": "Messaggio automatico di GOVai. Contiene solo metadati della release e nomi dei sistemi.",
+    "link": "Pannello: {url}",
+    "subject_announced": "GOVai: modifiche normative in arrivo — {jurisdiction}/{version}",
+    "subject_compliance": "GOVai: modifiche normative applicate — {jurisdiction}/{version}",
+    "subject_executive": "GOVai: sintesi delle modifiche normative — {jurisdiction}/{version}",
+    "subject_owner": "GOVai: nuovi obblighi per i tuoi sistemi di IA — {jurisdiction}/{version}",
+    "subject_risk": "GOVai: modifiche normative da valutare per il rischio — {jurisdiction}/{version}",
+    "subject_technical": "GOVai: modifiche ai requisiti tecnici — {jurisdiction}/{version}"
+  },
+  "errors": {
+    "not_found": "Notifica inesistente."
+  }
+}

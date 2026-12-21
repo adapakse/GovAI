@@ -1,0 +1,23 @@
+{
+  "action_description": "Obligație nouă din ediția catalogului {jurisdiction}/{version} ({release}). Depuneți declarația și atașați dovada înainte de termen.",
+  "action_title": "{article}: {title}",
+  "email": {
+    "body_announced": "A fost publicată ediția catalogului de cerințe {jurisdiction}/{version} „{title}”. Modificările vor fi aplicate în organizația dvs. după fereastra de anunț; detalii în panou (Modificări de reglementare).",
+    "body_compliance": "Ediția {jurisdiction}/{version} „{title}” a fost aplicată: {total} modificări în {systems} sisteme de IA. Obligațiile noi au acțiuni corective; cele modificate necesită revalidarea declarațiilor.",
+    "body_executive": "Ediția {jurisdiction}/{version}: {total} modificări, sisteme afectate: {systems}. Deciziile privesc lacune critice sau revizuirea clasificării — detalii în vizualizarea Conducere.",
+    "body_owner": "Ediția {jurisdiction}/{version} privește sisteme pe care le dețineți: {total} poziții de declarat sau revalidat.",
+    "body_risk": "Ediția {jurisdiction}/{version} introduce cerințe critice noi pentru sisteme în producție sau propuneri de revizuire a clasificării. Nivelurile de risc nu au fost modificate automat.",
+    "body_technical": "Ediția {jurisdiction}/{version} modifică cerințe tehnice (jurnale, supraveghere, robustețe, înregistrare). Verificați configurația gateway-urilor și integrărilor.",
+    "footer": "Mesaj automat din GOVai. Conține doar metadatele ediției și numele sistemelor.",
+    "link": "Panou: {url}",
+    "subject_announced": "GOVai: modificări de reglementare viitoare — {jurisdiction}/{version}",
+    "subject_compliance": "GOVai: modificări de reglementare aplicate — {jurisdiction}/{version}",
+    "subject_executive": "GOVai: rezumatul modificărilor de reglementare — {jurisdiction}/{version}",
+    "subject_owner": "GOVai: obligații noi pentru sistemele dvs. de IA — {jurisdiction}/{version}",
+    "subject_risk": "GOVai: modificări de reglementare care necesită atenție privind riscul — {jurisdiction}/{version}",
+    "subject_technical": "GOVai: modificări ale cerințelor tehnice — {jurisdiction}/{version}"
+  },
+  "errors": {
+    "not_found": "Nu există o astfel de notificare."
+  }
+}

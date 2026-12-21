@@ -8,7 +8,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import {
   api, downloadEvidence, uploadEvidence, ActionStatus, DeclaredStatus, Evidence, EvidenceKind, Obligation, Obligations,
-  RemediationAction, Risk, RiskCategory, RiskTreatment, Severity,
+  RemediationAction, Risk, RiskCategory, RiskTreatment, Severity, ComplianceDelta, ComplianceSnapshot,
 } from '@/lib/api';
 import { useFormat } from '@/lib/format';
 
@@ -67,6 +67,7 @@ export default function AssessmentPanels({ systemId, permissions }: { systemId: 
         canReview={can('compliance.validate')} onChanged={load} />
       <ActionsPanel systemId={systemId} items={actions} obligations={obligations} risks={risks} canManage={can('remediation.manage')} onChanged={load} />
       <RisksPanel systemId={systemId} items={risks} canAssess={can('risk.assess')} canAccept={can('risk.accept')} onChanged={load} />
+      <ChangesPanel systemId={systemId} />
     </>
   );
 }
@@ -487,6 +488,43 @@ function RisksPanel({ systemId, items, canAssess, canAccept, onChanged }: {
                   <button disabled={busy || !acceptNote.trim()} onClick={() => run(() => api.aiSystems.updateRisk(systemId, r.id, { status: 'accepted', treatment: 'accept', acceptance_note: acceptNote }))} className={BTN_PRIMARY}>{t('risks.confirmAccept')}</button>
                 </div>
               )}
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+
+// ── Zmiany przepisów (041): różnice z wdrożeń wydań katalogu i migawki oceny systemu ──
+const DELTA_STYLE: Record<string, string> = {
+  new_gap: 'border-red-700 text-red-300 bg-red-900/20', changed_revalidate: 'border-orange-700 text-orange-300 bg-orange-900/20',
+  relaxed: 'border-green-700 text-green-300 bg-green-900/20', withdrawn: 'border-green-700 text-green-300 bg-green-900/20',
+  date_shift: 'border-blue/40 text-blue-300 bg-blue/10', classification_review: 'border-purple-700 text-purple-300 bg-purple-900/20',
+};
+
+function ChangesPanel({ systemId }: { systemId: string }) {
+  const t = useTranslations('regulatory');
+  const fmt = useFormat();
+  const [items, setItems] = useState<ComplianceDelta[]>([]);
+  const [snapshots, setSnapshots] = useState<ComplianceSnapshot[]>([]);
+  useEffect(() => {
+    api.aiSystems.changes(systemId).then(r => { setItems(r.items); setSnapshots(r.snapshots); }).catch(() => { setItems([]); setSnapshots([]); });
+  }, [systemId]);
+  return (
+    <div className={PANEL}>
+      <div className="p-4 border-b border-blue/20 flex items-center justify-between">
+        <h2 className="text-sm font-semibold text-white">{t('system.title')}</h2>
+        {snapshots[0] && <span className="text-xs text-mgray">{t('system.snapshot', { version: snapshots[0].release_version ?? '—', overall: t(`system.overall.${snapshots[0].overall}`), gaps: snapshots[0].gaps, upcoming: snapshots[0].upcoming_gaps, date: fmt.date(snapshots[0].computed_at) })}</span>}
+      </div>
+      {items.length === 0 ? <div className="p-4 text-sm text-mgray">{t('system.empty')}</div> : (
+        <ul className="divide-y divide-blue/10">
+          {items.map(d => (
+            <li key={d.id} className="px-4 py-2.5 text-sm flex flex-wrap items-center gap-3">
+              <span className={`text-[10px] px-1.5 py-0.5 rounded border ${DELTA_STYLE[d.kind] ?? ''}`}>{t(`kinds.${d.kind}`)}</span>
+              <span className="text-white">{d.article_ref} — {d.title}</span>
+              <span className="text-xs text-mgray">{d.jurisdiction}/{d.release_version}{d.effective_from ? ` · ${t('changes.effectiveFrom', { date: fmt.date(d.effective_from) })}` : ''}</span>
+              {d.action_id && <span className={`text-xs ml-auto ${d.action_status === 'done' ? 'text-green-400' : 'text-orange-300'}`}>{t('changes.action', { status: d.action_status ?? '' })}{d.action_due_date ? ` · ${fmt.date(d.action_due_date)}` : ''}</span>}
             </li>
           ))}
         </ul>

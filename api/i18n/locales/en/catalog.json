@@ -21,6 +21,7 @@
     "release_exists": "A release with this version already exists in this jurisdiction.",
     "release_locked": "Release is published or superseded — changes go into a new release.",
     "release_not_found": "No such catalog release.",
+    "rollout_not_found": "No rollout of this release for this organisation (or it is already applied).",
     "source_exists": "A source with this key already exists.",
     "source_fields_required": "A source needs a key, jurisdiction, kind, title and URL.",
     "source_not_found": "No such legal source.",

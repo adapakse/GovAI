@@ -1,0 +1,89 @@
+{
+  "changes": {
+    "action": "mjera: {status}",
+    "all": "sve",
+    "announcedAt": "najavljeno {date}",
+    "clearRelease": "sva izdanja",
+    "cols": {
+      "deltas": "Promjene",
+      "published": "Objavljeno",
+      "release": "Izdanje",
+      "status": "Stanje",
+      "systems": "Sustavi"
+    },
+    "count": "{n} promjena",
+    "effectiveFrom": "vrijedi od {date}",
+    "empty": "Nema promjena za odabrane filtre.",
+    "filterKind": "Vrsta",
+    "noReleases": "U ovoj organizaciji još nije primijenjeno nijedno izdanje.",
+    "releasesTitle": "Izdanja",
+    "subtitle": "Izdanja kataloga zahtjeva primijenjena u organizaciji i njihovi učinci po sustavu UI.",
+    "title": "Regulatorne promjene"
+  },
+  "kinds": {
+    "changed_revalidate": "potrebna ponovna potvrda",
+    "classification_review": "predloženo preispitivanje klasifikacije",
+    "date_shift": "rok pomaknut",
+    "new_gap": "nova praznina",
+    "relaxed": "ublaženo",
+    "withdrawn": "povučeno"
+  },
+  "notifications": {
+    "audience": {
+      "compliance": "Usklađenost",
+      "executive": "uprava",
+      "owner": "vlasnik sustava",
+      "risk": "rizik",
+      "technical": "IT"
+    },
+    "emailed": "e-pošta poslana",
+    "empty": "Nema obavijesti.",
+    "kinds": {
+      "announced": "Nadolazeće regulatorne promjene — {jurisdiction}/{version}",
+      "applied": "Regulatorne promjene primijenjene — {jurisdiction}/{version}"
+    },
+    "markAll": "Označi sve kao pročitano",
+    "markRead": "Označi kao pročitano",
+    "subtitle": "{unread} nepročitanih",
+    "summary": {
+      "announced": "{title} — primjena nakon razdoblja najave; pregledajte promjene unaprijed.",
+      "compliance": "{title}: {total} promjena u {systems} sustava — nove obveze imaju mjere, izmijenjene zahtijevaju ponovnu potvrdu.",
+      "executive": "{title}: {total} promjena, {systems} zahvaćenih sustava — potrebne odluke.",
+      "owner": "{title}: {total} stavki za izjavu ili ponovnu potvrdu u vašim sustavima.",
+      "risk": "{title}: novi kritični zahtjevi u produkciji ili prijedlozi preispitivanja klasifikacije ({total} promjena).",
+      "technical": "{title}: promjene tehničkih zahtjeva ({total})."
+    },
+    "title": "Obavijesti"
+  },
+  "rollouts": {
+    "cols": {
+      "deltas": "Promjene",
+      "status": "Stanje",
+      "systems": "Sustavi",
+      "tenant": "Organizacija",
+      "updated": "Ažurirano"
+    },
+    "empty": "Nijedna organizacija još nije obuhvaćena ovim izdanjem.",
+    "ran": "Pokretanje: {applied} primijenjenih · {announced} najavljenih · {failed} grešaka · {emails} e-poruka",
+    "retry": "Ponovi",
+    "run": "Pokreni sada",
+    "status": {
+      "announced": "najavljeno",
+      "applied": "primijenjeno",
+      "failed": "greška",
+      "pending": "na čekanju"
+    },
+    "title": "Uvođenje u organizacije"
+  },
+  "system": {
+    "empty": "Nijedno izdanje kataloga još nije promijenilo obveze ovog sustava.",
+    "overall": {
+      "compliant": "usklađen",
+      "gaps": "praznine",
+      "unknown": "nije ocijenjeno",
+      "upcoming_gaps": "nadolazeće praznine"
+    },
+    "snapshot": "zadnja snimka {version}: {overall} · praznine {gaps} · nadolazeće {upcoming} · {date}",
+    "title": "Regulatorne promjene"
+  }
+}

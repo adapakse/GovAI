@@ -1,0 +1,89 @@
+{
+  "changes": {
+    "action": "zadanie: {status}",
+    "all": "wszystkie",
+    "announcedAt": "zapowiedziane {date}",
+    "clearRelease": "wszystkie wydania",
+    "cols": {
+      "deltas": "Zmiany",
+      "published": "Opublikowane",
+      "release": "Wydanie",
+      "status": "Stan",
+      "systems": "Systemy"
+    },
+    "count": "{n} zmian",
+    "effectiveFrom": "obowiązuje od {date}",
+    "empty": "Brak zmian dla wybranych filtrów.",
+    "filterKind": "Rodzaj",
+    "noReleases": "Żadne wydanie nie zostało jeszcze wdrożone w tej organizacji.",
+    "releasesTitle": "Wydania",
+    "subtitle": "Wydania katalogu wymagań wdrożone w organizacji i ich skutki per system AI.",
+    "title": "Zmiany przepisów"
+  },
+  "kinds": {
+    "changed_revalidate": "do ponownej walidacji",
+    "classification_review": "propozycja przeglądu klasyfikacji",
+    "date_shift": "przesunięty termin",
+    "new_gap": "nowa luka",
+    "relaxed": "złagodzone",
+    "withdrawn": "wycofane"
+  },
+  "notifications": {
+    "audience": {
+      "compliance": "Compliance",
+      "executive": "zarząd",
+      "owner": "właściciel systemu",
+      "risk": "ryzyko",
+      "technical": "IT"
+    },
+    "emailed": "wysłano e-mail",
+    "empty": "Brak powiadomień.",
+    "kinds": {
+      "announced": "Nadchodzące zmiany przepisów — {jurisdiction}/{version}",
+      "applied": "Zmiany przepisów wdrożone — {jurisdiction}/{version}"
+    },
+    "markAll": "Oznacz wszystkie jako przeczytane",
+    "markRead": "Oznacz jako przeczytane",
+    "subtitle": "{unread} nieprzeczytanych",
+    "summary": {
+      "announced": "{title} — wdrożenie po oknie zapowiedzi; przejrzyj zmiany wcześniej.",
+      "compliance": "{title}: {total} zmian w {systems} systemach — nowe obowiązki mają zadania, zmienione wymagają ponownej walidacji.",
+      "executive": "{title}: {total} zmian, {systems} systemów dotkniętych — wymagane decyzje.",
+      "owner": "{title}: {total} pozycji do zadeklarowania lub ponownej walidacji w Twoich systemach.",
+      "risk": "{title}: nowe wymagania krytyczne w produkcji lub propozycje przeglądu klasyfikacji ({total} zmian).",
+      "technical": "{title}: zmiany wymagań technicznych ({total})."
+    },
+    "title": "Powiadomienia"
+  },
+  "rollouts": {
+    "cols": {
+      "deltas": "Zmiany",
+      "status": "Stan",
+      "systems": "Systemy",
+      "tenant": "Organizacja",
+      "updated": "Aktualizacja"
+    },
+    "empty": "Żadna organizacja nie została jeszcze objęta tym wydaniem.",
+    "ran": "Przebieg: {applied} wdrożonych · {announced} zapowiedzianych · {failed} błędów · {emails} e-maili",
+    "retry": "Ponów",
+    "run": "Uruchom przebieg teraz",
+    "status": {
+      "announced": "zapowiedziane",
+      "applied": "wdrożone",
+      "failed": "błąd",
+      "pending": "oczekuje"
+    },
+    "title": "Wdrożenie w organizacjach"
+  },
+  "system": {
+    "empty": "Żadne wydanie katalogu nie zmieniło jeszcze obowiązków tego systemu.",
+    "overall": {
+      "compliant": "zgodny",
+      "gaps": "luki",
+      "unknown": "brak oceny",
+      "upcoming_gaps": "nadchodzące luki"
+    },
+    "snapshot": "ostatnia migawka {version}: {overall} · luki {gaps} · nadchodzące {upcoming} · {date}",
+    "title": "Zmiany przepisów"
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "changes": {
+    "action": "action : {status}",
+    "all": "tous",
+    "announcedAt": "annoncée le {date}",
+    "clearRelease": "toutes les éditions",
+    "cols": {
+      "deltas": "Changements",
+      "published": "Publiée",
+      "release": "Édition",
+      "status": "Statut",
+      "systems": "Systèmes"
+    },
+    "count": "{n} changements",
+    "effectiveFrom": "applicable à partir du {date}",
+    "empty": "Aucun changement pour les filtres sélectionnés.",
+    "filterKind": "Type",
+    "noReleases": "Aucune édition n’a encore été appliquée dans cette organisation.",
+    "releasesTitle": "Éditions",
+    "subtitle": "Éditions du catalogue d’exigences appliquées dans l’organisation et leurs effets par système d’IA.",
+    "title": "Changements réglementaires"
+  },
+  "kinds": {
+    "changed_revalidate": "revalidation requise",
+    "classification_review": "revue de classification proposée",
+    "date_shift": "échéance décalée",
+    "new_gap": "nouvelle lacune",
+    "relaxed": "assoupli",
+    "withdrawn": "retiré"
+  },
+  "notifications": {
+    "audience": {
+      "compliance": "Conformité",
+      "executive": "direction",
+      "owner": "responsable du système",
+      "risk": "risque",
+      "technical": "IT"
+    },
+    "emailed": "e-mail envoyé",
+    "empty": "Aucune notification.",
+    "kinds": {
+      "announced": "Changements réglementaires à venir — {jurisdiction}/{version}",
+      "applied": "Changements réglementaires appliqués — {jurisdiction}/{version}"
+    },
+    "markAll": "Tout marquer comme lu",
+    "markRead": "Marquer comme lu",
+    "subtitle": "{unread} non lues",
+    "summary": {
+      "announced": "{title} — application après la fenêtre d’annonce ; examinez les changements à l’avance.",
+      "compliance": "{title} : {total} changements sur {systems} systèmes — les nouvelles obligations ont des actions, les modifiées nécessitent une revalidation.",
+      "executive": "{title} : {total} changements, {systems} systèmes concernés — décisions requises.",
+      "owner": "{title} : {total} éléments à déclarer ou revalider dans vos systèmes.",
+      "risk": "{title} : nouvelles exigences critiques en production ou propositions de revue de classification ({total} changements).",
+      "technical": "{title} : changements d’exigences techniques ({total})."
+    },
+    "title": "Notifications"
+  },
+  "rollouts": {
+    "cols": {
+      "deltas": "Changements",
+      "status": "Statut",
+      "systems": "Systèmes",
+      "tenant": "Organisation",
+      "updated": "Mis à jour"
+    },
+    "empty": "Aucune organisation n’est encore couverte par cette édition.",
+    "ran": "Exécution : {applied} appliquées · {announced} annoncées · {failed} erreurs · {emails} e-mails",
+    "retry": "Réessayer",
+    "run": "Exécuter maintenant",
+    "status": {
+      "announced": "annoncé",
+      "applied": "appliqué",
+      "failed": "erreur",
+      "pending": "en attente"
+    },
+    "title": "Déploiement dans les organisations"
+  },
+  "system": {
+    "empty": "Aucune édition du catalogue n’a encore modifié les obligations de ce système.",
+    "overall": {
+      "compliant": "conforme",
+      "gaps": "lacunes",
+      "unknown": "non évalué",
+      "upcoming_gaps": "lacunes à venir"
+    },
+    "snapshot": "dernier instantané {version} : {overall} · lacunes {gaps} · à venir {upcoming} · {date}",
+    "title": "Changements réglementaires"
+  }
+}
