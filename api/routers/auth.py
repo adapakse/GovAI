@@ -26,7 +26,7 @@ from __future__ import annotations
 import logging
 import re
 from contextlib import nullcontext
-from typing import Optional
+from typing import Optional, Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Request, status
 from pydantic import BaseModel, field_validator
@@ -43,7 +43,7 @@ from services.auth_service import (
     change_password, create_api_key, create_refresh_token, create_user,
     find_login_identities, generate_temporary_password, get_identity,
     get_user_by_email, get_user_by_id, list_users, revoke_refresh_token,
-    update_last_login, update_user, update_user_locale, verify_api_key,
+    update_last_login, update_user, update_user_locale, update_user_theme, verify_api_key,
     verify_refresh_token, create_access_token,
 )
 
@@ -122,6 +122,8 @@ class ApiKeyCreate(BaseModel):
     expires_days: Optional[int] = None
     # Etykiety klucza do audytu bez nagłówków X-GovAI-* (E8.2): {"client": "crm-prod", "feature": "call-analysis"}
     attribution: Optional[dict] = None
+    # Klucz pilotażowy (034): jedyny, którym system AI na etapie „pilot” przyjmuje ruch
+    pilot: bool = False
 
     @field_validator("attribution")
     @classmethod
@@ -158,6 +160,7 @@ def _locale_fields(user: dict) -> dict:
     """Język z profilu + domyślny instancji — frontend wylicza z nich język UI."""
     return {
         "locale": user.get("locale"),
+        "theme": user.get("theme"),
         "default_locale": settings_service.get_str("i18n.default_locale", DEFAULT_LOCALE),
     }
 
@@ -318,6 +321,25 @@ async def set_my_locale(body: LocaleUpdate, user: CurrentUser = Depends(get_curr
         **_locale_fields(full),
     }
 
+class ThemeUpdate(BaseModel):
+    # Motyw interfejsu (036): light | dark; None = domyślny (jasny)
+    theme: Optional[Literal["light", "dark"]] = None
+
+
+@router.put("/me/theme")
+async def set_my_theme(body: ThemeUpdate, user: CurrentUser = Depends(get_current_user, scope="function")):
+    """Zmiana motywu interfejsu zalogowanego użytkownika (null = domyślny, jasny)."""
+    async with _own_account_scope(user):
+        await update_user_theme(user.id, body.theme)
+        full = await get_user_by_id(user.id)
+    return {
+        "id": str(full["id"]),
+        "email": full["email"],
+        "full_name": full["full_name"],
+        "role": full["role"],
+        **_locale_fields(full),
+    }
+
 # ── Zarządzanie użytkownikami (partner / it_admin) ────────────────────────────
 
 @router.get("/users")
@@ -440,6 +462,7 @@ async def new_api_key(
         agent_id=body.agent_id,
         expires_days=body.expires_days,
         attribution=body.attribution,
+        pilot=body.pilot,
     )
     logger.info("Nowy klucz API '%s' — utworzył: %s", body.name, user.email)
     return result

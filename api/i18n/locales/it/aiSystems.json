@@ -1,0 +1,28 @@
+{
+  "errors": {
+    "agent_not_found": "L’agente non esiste in questa organizzazione.",
+    "invalid_jurisdiction": "Codice giurisdizione non valido: {code} (atteso EU o codice paese a due lettere).",
+    "name_required": "Il nome del sistema è obbligatorio.",
+    "not_found": "Il sistema di IA non esiste.",
+    "system_has_agents": "Il sistema ha agenti assegnati: spostali prima in un altro sistema."
+  },
+  "lifecycle": {
+    "errors": {
+      "comment_required": "Rifiuto e rinvio richiedono un commento.",
+      "gate_closed": "Questo gate è già stato deciso.",
+      "gate_not_found": "Nessun gate di questo tipo nella richiesta: {gate}.",
+      "invalid_gates": "Definizione dei gate non valida.",
+      "invalid_transition": "Dalla fase “{from}” non si può richiedere la fase “{to}”.",
+      "no_permission_for_gate": "Nessuna autorizzazione a decidere al gate “{gate}” (richiesta: {permission}).",
+      "pending_exists": "Per questo sistema esiste già una richiesta in sospeso.",
+      "request_not_found": "La richiesta non esiste.",
+      "request_not_pending": "La richiesta non è più in sospeso.",
+      "self_approval_forbidden": "Il richiedente o il proprietario del sistema non può approvare la propria richiesta.",
+      "stage_blocked": "La fase “{to}” non è disponibile per un sistema con questo livello di rischio."
+    }
+  },
+  "versions": {
+    "created_from_agent": "creato dall’agente",
+    "moved_agent": "agente {agent} spostato"
+  }
+}

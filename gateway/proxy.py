@@ -461,6 +461,19 @@ async def handle_chat_completion(request: Request, deployment: Optional[str] = N
                 common_metadata["routed_from_agent"] = agent.id
                 agent = target
 
+    # Cykl życia systemu AI (034): w organizacji z egzekwowaniem ruch przyjmują tylko etapy production i pilot
+    # (pilot wyłącznie kluczem pilotażowym). Sprawdzane na agencie po regułach funkcji (E8.7) — jak budżet.
+    lifecycle_reason = agent.lifecycle_blocks(bool(getattr(request.state, "auth_key_pilot", False)))
+    if lifecycle_reason:
+        logger.warning("Agent %s odrzucony przez cykl życia: etap %s (%s)", agent.name, agent.lifecycle_stage, lifecycle_reason)
+        audit(
+            agent_id=agent.id, agent_name=agent.name, event_type="agent_not_approved", policy_result="blocked",
+            model_used=agent.model_id,
+            **_block_reason("agent_not_approved", stage=agent.lifecycle_stage, reason=lifecycle_reason),
+        )
+        raise GatewayError(403, t("errors.agentNotApproved", agent=agent.name, stage=agent.lifecycle_stage,
+                                  reason=lifecycle_reason), code="agent_not_approved")
+
     # Budżet agenta (030): w trybie block po przekroczeniu miesięcznego budżetu — 429 jak „insufficient_quota”
     # dostawcy, przed PII, politykami i wyborem dostawcy (nic nie trafia do modelu). Agent po regułach (E8.7).
     budget_check = getattr(runtime.config, "budget_exhausted", None)

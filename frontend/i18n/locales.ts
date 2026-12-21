@@ -50,6 +50,7 @@ export const NAMESPACES = [
   'auth',
   'dashboard',
   'agents',
+  'systems',
   'policies',
   'providers',
   'gateways',

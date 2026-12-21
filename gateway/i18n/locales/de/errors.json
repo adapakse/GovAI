@@ -1,5 +1,6 @@
 {
   "agentInactive": "KI-Agent '{agent}' hat den Status '{status}' und kann keine Aufrufe ausführen.",
+  "agentNotApproved": "Agent „{agent}“ gehört zu einem KI-System in der Stufe „{stage}“ — die Organisation verlangt eine Freigabe, bevor er Datenverkehr annehmen darf ({reason}).",
   "agentNotRegistered": "KI-Agent '{agent_id}' ist in GOVai nicht registriert. Registrieren Sie den KI-Agenten, bevor Sie das Sicherheits-Gateway nutzen.",
   "apiKeyAgentMismatch": "Dieser API-Schlüssel ist nicht dem Agenten '{agent_id}' zugeordnet.",
   "auth": {

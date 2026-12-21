@@ -1,0 +1,181 @@
+{
+  "approvals": {
+    "columns": {
+      "by": "Solicitante",
+      "gates": "Puertas",
+      "requested": "Enviada",
+      "risk": "Riesgo",
+      "system": "Sistema",
+      "target": "Fase objetivo"
+    },
+    "empty": "Sin solicitudes pendientes.",
+    "mine": "para tu decisión",
+    "others": "decide otro rol",
+    "subtitle": "Solicitudes de piloto y producción pendientes de decisión en tu organización.",
+    "title": "Aprobaciones"
+  },
+  "autonomy": {
+    "act": "Actúa de forma autónoma",
+    "assist": "Asiste (decide la persona)",
+    "recommend": "Recomienda",
+    "unknown": "sin determinar"
+  },
+  "basis": {
+    "annex_i": "Anexo I (componente de seguridad de un producto)",
+    "annex_iii": "Anexo III (ámbitos de alto riesgo)",
+    "none": "No aplicable",
+    "unknown": "sin determinar"
+  },
+  "columns": {
+    "components": "Componentes",
+    "coverage": "Cobertura",
+    "jurisdictions": "Jurisdicciones",
+    "name": "Sistema",
+    "owner": "Propietario",
+    "risk": "Riesgo",
+    "stage": "Fase",
+    "version": "Versión"
+  },
+  "components": "{active}/{total} activos",
+  "count": "{count} sistemas",
+  "coverage": {
+    "all": "Todos los niveles de cobertura",
+    "controlled": "Controlado",
+    "known": "Conocido",
+    "monitored": "Supervisado",
+    "unmanaged": "No gestionado"
+  },
+  "coverageHelp": {
+    "controlled": "un agente activo con protección de datos personales",
+    "known": "hay agentes, ninguno activo",
+    "monitored": "un agente activo pasa por la pasarela",
+    "unmanaged": "sin agente — la pasarela no ve tráfico"
+  },
+  "create": {
+    "cancel": "Cancelar",
+    "description": "Descripción",
+    "hint": "Para un sistema de IA fuera de la pasarela (p. ej., un servicio comprado como producto). Un agente registrado en el registro obtiene un sistema automáticamente.",
+    "name": "Nombre del sistema",
+    "submit": "Crear",
+    "title": "Nuevo sistema de IA"
+  },
+  "detail": {
+    "back": "← Inventario de sistemas de IA",
+    "byUnknown": "sistema",
+    "cancel": "Cancelar",
+    "changed": "Campos modificados: {fields}",
+    "components": "Componentes (agentes de la pasarela)",
+    "created": "creado",
+    "delete": "Eliminar sistema vacío",
+    "deleteConfirm": "¿Eliminar el sistema «{name}»? No tiene componentes; se borrará el historial de versiones.",
+    "edit": "Editar pasaporte",
+    "material": "cambio sustancial",
+    "move": "Mover",
+    "moveSelect": "— elija un agente de otro sistema —",
+    "moveTitle": "Mover un agente a este sistema",
+    "noAgents": "Este sistema no tiene agente en la pasarela — cobertura: no gestionado.",
+    "passport": "Pasaporte",
+    "save": "Guardar pasaporte",
+    "saved": "Pasaporte guardado como versión {version}.",
+    "saving": "Guardando…",
+    "versionLabel": "Versión {version}",
+    "versions": "Historial de versiones"
+  },
+  "empty": "Sin sistemas.",
+  "fields": {
+    "agents": "Agentes",
+    "ai_act_role": "Rol en la Ley de IA",
+    "autonomy": "Autonomía",
+    "business_process": "Proceso de negocio",
+    "description": "Descripción",
+    "generates_content": "Genera contenido",
+    "high_risk_basis": "Base del alto riesgo",
+    "interacts_with_persons": "Interactúa con personas físicas",
+    "jurisdictions": "Jurisdicciones",
+    "jurisdictionsHelp": "Códigos: EU, PL, DE… Vacío = jurisdicciones de la organización.",
+    "name": "Nombre",
+    "owner_email": "Correo del propietario",
+    "owner_name": "Propietario de negocio",
+    "placed_on_market_at": "Fecha de puesta en servicio",
+    "status": "Estado"
+  },
+  "inherited": "(de la organización)",
+  "lifecycle": {
+    "approvals": "{n}/{min} aprobaciones",
+    "blocked": "Esta fase no está disponible para sistemas de riesgo inaceptable.",
+    "cancel": "Retirar solicitud",
+    "comment": "Comentario (obligatorio al rechazar y devolver)",
+    "decide": {
+      "approve": "Aprobar",
+      "reject": "Rechazar",
+      "reservation": "Registrar una reserva",
+      "return": "Devolver para revisión"
+    },
+    "enforced": "La organización aplica las fases en la pasarela",
+    "gate": {
+      "classification": "Clasificación (Compliance)",
+      "production": "Decisión de producción (autoridad con mandato)",
+      "risk": "Evaluación de riesgos (CRO)",
+      "technical": "Prueba técnica (TI)"
+    },
+    "gateStatus": {
+      "approved": "aprobada",
+      "pending": "pendiente",
+      "rejected": "rechazada",
+      "returned": "devuelta"
+    },
+    "gates": "Puertas de aprobación",
+    "history": "Historial de solicitudes",
+    "legacy": "Pasó a producción sin aprobación al introducir el ciclo de vida; pendiente de revisión.",
+    "noRights": "En estas puertas decide otro rol.",
+    "notEnforced": "Las fases se registran pero la pasarela no las aplica (ajuste de la organización)",
+    "note": "Justificación (opcional)",
+    "pending": "La solicitud de la fase «{stage}» espera aprobación",
+    "request": {
+      "pilot": "Solicitar piloto",
+      "production": "Solicitar producción"
+    },
+    "requestStatus": {
+      "approved": "aprobada",
+      "cancelled": "retirada",
+      "pending": "pendiente",
+      "rejected": "rechazada",
+      "returned": "devuelta"
+    },
+    "requestedBy": "enviada por {name}",
+    "selfConflict": "No puedes aprobar esta solicitud: eres el solicitante o el propietario del sistema (maker–checker).",
+    "stage": "Fase",
+    "stages": {
+      "assessment": "En evaluación",
+      "pilot": "Piloto",
+      "production": "Producción",
+      "proposed": "Propuesto",
+      "rejected": "Rechazado",
+      "retired": "Retirado"
+    },
+    "submit": "Enviar solicitud",
+    "templatesHint": "Las puertas provienen de la plantilla de la organización para el nivel de riesgo {risk}.",
+    "title": "Ciclo de vida"
+  },
+  "loading": "Cargando…",
+  "newButton": "+ Nuevo sistema",
+  "noRisk": "—",
+  "role": {
+    "both": "Proveedor y responsable del despliegue",
+    "deployer": "Responsable del despliegue",
+    "provider": "Proveedor",
+    "unknown": "sin determinar"
+  },
+  "search": "Buscar — nombre, propietario, proceso…",
+  "status": {
+    "active": "Activo",
+    "retired": "Retirado"
+  },
+  "subtitle": "Un uso de IA en un proceso de negocio. Los agentes de la pasarela son componentes del sistema; un sistema sin agente es conocido pero no supervisado.",
+  "title": "Inventario de sistemas de IA",
+  "yesNo": {
+    "no": "no",
+    "unknown": "sin determinar",
+    "yes": "sí"
+  }
+}

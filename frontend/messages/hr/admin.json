@@ -29,6 +29,8 @@
       "name": "Naziv",
       "namePlaceholder": "npr. Asistent za ugovore — produkcija",
       "noExpiry": "bez isteka",
+      "pilot": "Pilot-ključ",
+      "pilotHint": "jedina vrsta ključa koju prihvaća AI sustav u fazi „pilot”",
       "save": "Stvori ključ",
       "saving": "Stvaranje...",
       "title": "Novi API ključ"
@@ -37,6 +39,7 @@
     "neverUsed": "nekorišten",
     "noAccess": "Upravljanje API ključevima dostupno je ulogama Partner i IT administrator.",
     "noExpiry": "bez isteka",
+    "pilotBadge": "pilot",
     "revoke": "Opozovi",
     "revokeConfirm": {
       "confirm": "Opozovi ključ",

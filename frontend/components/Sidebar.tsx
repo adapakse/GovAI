@@ -6,11 +6,14 @@ import { useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { useAuth } from '@/components/AuthProvider';
 import LanguagePicker from '@/components/LanguagePicker';
+import ThemePicker from '@/components/ThemePicker';
 import { isActingAsTenant } from '@/lib/auth';
 
 // label = klucz shell.nav.<label> w messages/<locale>/shell.json
 const NAV = [
   { href: '/dashboard', label: 'dashboard', icon: <DashIcon /> },
+  { href: '/systems',   label: 'systems', icon: <AgentsIcon /> },
+  { href: '/approvals', label: 'approvals', icon: <OversightIcon /> },
   { href: '/agents',    label: 'agents', icon: <AgentsIcon /> },
   { href: '/oversight', label: 'oversight', icon: <OversightIcon /> },
   { href: '/audit',     label: 'audit', icon: <AuditIcon /> },
@@ -87,16 +90,16 @@ export default function Sidebar() {
       {/* Logo */}
       <div className="px-5 py-5 border-b border-blue/30 flex items-center gap-3">
         {/* Znak GOVai (branding/logo-mark-dark-bg.svg) inline */}
-        <svg width="30" height="30" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <path d="M50 8 L86 22 V52 C86 72 70 86 50 94 C30 86 14 72 14 52 V22 Z" fill="none" stroke="#FFFFFF" strokeWidth="9" strokeLinejoin="round"/>
-          <rect x="34" y="34" width="14" height="14" rx="2" fill="#FFFFFF"/>
-          <rect x="52" y="34" width="14" height="14" rx="2" fill="#5BA4F0"/>
-          <rect x="34" y="52" width="14" height="14" rx="2" fill="#FFFFFF"/>
-          <rect x="52" y="52" width="14" height="14" rx="2" fill="#FFFFFF"/>
+        <svg width="30" height="30" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" className="text-white">
+          <path d="M50 8 L86 22 V52 C86 72 70 86 50 94 C30 86 14 72 14 52 V22 Z" fill="none" stroke="currentColor" strokeWidth="9" strokeLinejoin="round"/>
+          <rect x="34" y="34" width="14" height="14" rx="2" fill="currentColor"/>
+          <rect x="52" y="34" width="14" height="14" rx="2" className="fill-accent"/>
+          <rect x="34" y="52" width="14" height="14" rx="2" fill="currentColor"/>
+          <rect x="52" y="52" width="14" height="14" rx="2" fill="currentColor"/>
         </svg>
         <div>
           <div className="text-white font-bold text-xl tracking-tight leading-none">
-            GOV<span className="font-medium text-[#5BA4F0]">ai</span>
+            GOV<span className="font-medium text-accent">ai</span>
           </div>
           <div className="text-mgray text-[11px] mt-0.5 tracking-wide">EU AI Act Compliance</div>
         </div>
@@ -122,7 +125,7 @@ export default function Sidebar() {
               </span>
               <span className="flex-1 font-medium">{t(`nav.${label}`)}</span>
               {showBadge && (
-                <span className="text-xs font-bold bg-orange-500 text-white rounded-full w-5 h-5 flex items-center justify-center">
+                <span className="text-xs font-bold bg-orange-500 text-onaccent rounded-full w-5 h-5 flex items-center justify-center">
                   {pendingCount > 9 ? '9+' : pendingCount}
                 </span>
               )}
@@ -180,6 +183,11 @@ export default function Sidebar() {
         {user && (
           <div className="mb-2.5">
             <LanguagePicker mode="user" />
+          </div>
+        )}
+        {user && (
+          <div className="mb-2.5">
+            <ThemePicker />
           </div>
         )}
         {/* Wszystkie konta mają lokalne hasło (brak SSO/LDAP) — link dla każdego zalogowanego */}

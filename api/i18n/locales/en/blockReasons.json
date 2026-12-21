@@ -1,5 +1,6 @@
 {
   "agent_inactive": "Agent has status '{status}' — call rejected before processing",
+  "agent_not_approved": "Agent not approved in the lifecycle (stage: {stage}, reason: {reason})",
   "budget_exceeded": "Monthly agent budget exceeded ({budget} EUR) — block mode",
   "llm_error": "Language model error ({provider}): {error}",
   "model_not_allowed": "Model '{model}' is not on the agent’s list of allowed models",

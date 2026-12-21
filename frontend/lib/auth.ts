@@ -21,6 +21,8 @@ export interface AuthUser extends LocalePreference {
   acting_as?: boolean;
   // Suma uprawnień aktywnych ról (migracja 031, docs/permissions.md); panel przechodzi na nie z `role` stopniowo
   permissions?: string[];
+  // Motyw interfejsu z profilu (036): 'light' | 'dark'; null = domyślny (jasny)
+  theme?: string | null;
 }
 
 export interface AuthTenant {
@@ -302,4 +304,26 @@ export async function ensureFreshToken(): Promise<string | null> {
       .finally(() => { _refreshPromise = null; });
   }
   return _refreshPromise;
+}
+
+// Zapis motywu interfejsu w profilu (null = domyślny, jasny) — jak apiSetLocale.
+export async function apiSetTheme(theme: 'light' | 'dark' | null): Promise<AuthUser> {
+  const token = await ensureFreshToken();
+  const r = await fetch(`${API}/auth/me/theme`, {
+    method: 'PUT',
+    headers: {
+      'Content-Type': 'application/json',
+      'Accept-Language': getActiveLocale(),
+      ...(token ? { 'Authorization': `Bearer ${token}` } : {}),
+    },
+    body: JSON.stringify({ theme }),
+  });
+  if (!r.ok) {
+    const err = await r.json().catch(() => ({}));
+    throw new Error(err?.detail ?? `PUT /auth/me/theme → ${r.status}`);
+  }
+  const user: AuthUser = await r.json();
+  const stored = getUser();
+  if (stored) localStorage.setItem(T_USER, JSON.stringify({ ...stored, ...user }));
+  return user;
 }

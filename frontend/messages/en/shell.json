@@ -13,6 +13,7 @@
     "admin": "Admin",
     "agents": "Agents",
     "apiKeys": "API keys",
+    "approvals": "Approvals",
     "audit": "Audit log",
     "dashboard": "Dashboard",
     "demo": "Simulator",
@@ -23,6 +24,7 @@
     "providers": "Model providers",
     "reports": "Reports",
     "settings": "Settings",
+    "systems": "AI systems",
     "tenants": "Organisations",
     "usage": "Usage",
     "users": "Users"
@@ -33,5 +35,10 @@
     "it_admin": "IT administrator",
     "partner": "Partner",
     "reviewer": "Reviewer"
+  },
+  "theme": {
+    "dark": "Dark",
+    "label": "Theme",
+    "light": "Light"
   }
 }

@@ -29,6 +29,8 @@
       "name": "Nume",
       "namePlaceholder": "ex. Asistent contracte — producție",
       "noExpiry": "fără expirare",
+      "pilot": "Cheie pilot",
+      "pilotHint": "singurul tip de cheie acceptat de un sistem AI în etapa „pilot”",
       "save": "Creează cheia",
       "saving": "Se creează...",
       "title": "Cheie API nouă"
@@ -37,6 +39,7 @@
     "neverUsed": "neutilizată",
     "noAccess": "Gestionarea cheilor API este disponibilă pentru rolurile Partner și Administrator IT.",
     "noExpiry": "fără expirare",
+    "pilotBadge": "pilot",
     "revoke": "Revocă",
     "revokeConfirm": {
       "confirm": "Revocă cheia",

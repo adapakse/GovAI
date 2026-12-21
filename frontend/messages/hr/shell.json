@@ -13,6 +13,7 @@
     "admin": "Administracija",
     "agents": "Agenti",
     "apiKeys": "API ključevi",
+    "approvals": "Odobrenja",
     "audit": "Zapisnik",
     "dashboard": "Nadzorna ploča",
     "demo": "Simulator",
@@ -23,6 +24,7 @@
     "providers": "Pružatelji modela",
     "reports": "Izvješća",
     "settings": "Parametri",
+    "systems": "AI sustavi",
     "tenants": "Organizacije",
     "usage": "Potrošnja",
     "users": "Korisnici"
@@ -33,5 +35,10 @@
     "it_admin": "IT administrator",
     "partner": "Partner",
     "reviewer": "Recenzent"
+  },
+  "theme": {
+    "dark": "Tamna",
+    "label": "Tema",
+    "light": "Svijetla"
   }
 }

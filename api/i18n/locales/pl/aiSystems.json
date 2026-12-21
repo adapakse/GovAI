@@ -1,0 +1,28 @@
+{
+  "errors": {
+    "agent_not_found": "Agent nie istnieje w tej organizacji.",
+    "invalid_jurisdiction": "Nieprawidłowy kod jurysdykcji: {code} (oczekiwane EU albo dwuliterowy kod kraju).",
+    "name_required": "Nazwa systemu jest wymagana.",
+    "not_found": "System AI nie istnieje.",
+    "system_has_agents": "System ma przypisanych agentów — najpierw przenieś je do innego systemu."
+  },
+  "lifecycle": {
+    "errors": {
+      "comment_required": "Odrzucenie i zwrot do poprawy wymagają komentarza.",
+      "gate_closed": "Ta bramka została już rozstrzygnięta.",
+      "gate_not_found": "Nie ma takiej bramki we wniosku: {gate}.",
+      "invalid_gates": "Nieprawidłowa definicja bramek.",
+      "invalid_transition": "Z etapu „{from}” nie można wnioskować o etap „{to}”.",
+      "no_permission_for_gate": "Brak uprawnienia do decyzji przy bramce „{gate}” (wymagane: {permission}).",
+      "pending_exists": "Dla tego systemu jest już oczekujący wniosek.",
+      "request_not_found": "Wniosek nie istnieje.",
+      "request_not_pending": "Wniosek nie oczekuje już na decyzję.",
+      "self_approval_forbidden": "Wnioskodawca ani właściciel systemu nie może zatwierdzić własnego wniosku.",
+      "stage_blocked": "Etap „{to}” jest niedostępny dla systemu o tym poziomie ryzyka."
+    }
+  },
+  "versions": {
+    "created_from_agent": "utworzony z agenta",
+    "moved_agent": "przeniesiono agenta {agent}"
+  }
+}

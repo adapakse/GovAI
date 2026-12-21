@@ -1,5 +1,6 @@
 {
   "agent_inactive": "Agentul are starea '{status}' — apelul a fost respins înainte de procesare",
+  "agent_not_approved": "Agent neaprobat în ciclul de viață (etapă: {stage}, motiv: {reason})",
   "budget_exceeded": "Bugetul lunar al agentului a fost depășit ({budget} EUR) — mod blocare",
   "llm_error": "Eroare a modelului lingvistic ({provider}): {error}",
   "model_not_allowed": "Modelul '{model}' nu se află pe lista modelelor permise ale agentului",

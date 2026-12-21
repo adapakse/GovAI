@@ -136,6 +136,16 @@ def _jsonb(v: Any, fallback: Any) -> Any:
     return v if v is not None else fallback
 
 
+def _lifecycle_status(a: Any, enforced: bool) -> dict:
+    """Pola statusu agenta w pakiecie z uwzględnieniem cyklu życia (034). Etap pilot zostaje active:
+    starsza bramka przepuści go każdym kluczem (znana luka do czasu aktualizacji), nowa wymaga klucza pilotażowego."""
+    stage = a.get("lifecycle_stage") or "production"
+    out: dict = {"status": a["status"], "lifecycle_stage": stage}
+    if enforced and a["status"] == "active" and stage not in ("pilot", "production"):
+        out.update({"status": "suspended", "status_source": "lifecycle", "real_status": a["status"]})
+    return out
+
+
 def build_payload(*, tenant: dict, agents: list, policies: list, api_keys: list, providers: list,
                   settings: dict[str, Any], gateway_id: Optional[str] = None,
                   platform_key_next: Optional[dict] = None) -> dict:
@@ -146,13 +156,18 @@ def build_payload(*, tenant: dict, agents: list, policies: list, api_keys: list,
         "tenant": {
             "id": str(tenant["id"]), "slug": tenant["slug"], "status": tenant["status"],
             "is_demo": bool(tenant.get("is_demo")),
+            # cykl życia (034): czy bramka ma egzekwować etapy systemów AI
+            "lifecycle_enforced": bool(tenant.get("lifecycle_enforced")),
         },
         "gateway_id": gateway_id,
         # następny klucz platformy w okresie przejściowym rotacji (next_platform_key) albo null
         "platform_key_next": platform_key_next,
         "max_stale_days": int(settings.get("gateway.max_stale_days", 7)),
         "agents": sorted(({
-            "id": str(a["id"]), "name": a["name"], "status": a["status"], "risk_level": a["risk_level"],
+            "id": str(a["id"]), "name": a["name"], "risk_level": a["risk_level"],
+            # Cykl życia (034): agent systemu niezatwierdzonego idzie do starszych bramek jako suspended
+            # (one znają tylko status); nowe bramki czytają lifecycle_stage i status_source.
+            **_lifecycle_status(a, bool(tenant.get("lifecycle_enforced"))),
             "requires_oversight": bool(a["requires_oversight"]), "model_id": a["model_id"],
             "allowed_models": sorted(a["allowed_models"] or []), "pii_mode": a["pii_mode"] or "mask",
             "pii_profile": _jsonb(a.get("pii_profile"), None),
@@ -174,6 +189,8 @@ def build_payload(*, tenant: dict, agents: list, policies: list, api_keys: list,
             "expires_at": _iso(k["expires_at"]),
             # etykiety klucza do audytu bez nagłówków (E8.2)
             "attribution": _jsonb(k.get("attribution"), {}) or {},
+            # klucz pilotażowy (034)
+            "pilot": bool(k.get("pilot")),
         } for k in api_keys), key=lambda x: x["id"]),
         # Dostawcy bez sekretów: klucze do modeli są u klienta (D14) — bramka łączy je po id/nazwie.
         "providers": sorted(({
