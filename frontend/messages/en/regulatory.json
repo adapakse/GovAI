@@ -62,6 +62,58 @@
     },
     "title": "Notifications"
   },
+  "remap": {
+    "acceptHigh": "Accept high-confidence items",
+    "acceptPicked": "Accept selected ({n})",
+    "actionCreated": "action created",
+    "applies": {
+      "false": "does not apply",
+      "true": "applies",
+      "unknown": "passport data missing"
+    },
+    "confidence": {
+      "high": "high confidence",
+      "low": "low confidence",
+      "medium": "medium confidence"
+    },
+    "decision": {
+      "accepted": "accepted",
+      "changed_by_human": "changed by human"
+    },
+    "declaration": {
+      "closed": "gap closes",
+      "keep": "declaration current",
+      "new_gap": "new gap",
+      "revalidate": "to revalidate"
+    },
+    "deterministic": "by applicability rule",
+    "dismiss": "Dismiss",
+    "hideClosed": "Hide reviewed",
+    "hint": "After the release was applied, the model prepared a proposal for each affected system: what applies, which declarations need revalidation, what actions follow. Nothing changes until Compliance accepts it; the risk level never changes automatically.",
+    "humanRate": "{pct}% of items changed by a human",
+    "nonePending": "No proposals awaiting review.",
+    "note": "Note",
+    "notePlaceholder": "Decision note (required when dismissing)",
+    "openSystem": "System card →",
+    "overridden": "model overridden by rule",
+    "riskReview": "classification review proposed",
+    "roles": {
+      "business": "business",
+      "compliance": "compliance",
+      "it": "IT"
+    },
+    "showClosed": "Show reviewed ({n})",
+    "stats": "{n} items · {high} high confidence · {overridden} overridden by rule · {unknown} missing data",
+    "status": {
+      "applied": "accepted",
+      "dismissed": "dismissed",
+      "pending_review": "awaiting review"
+    },
+    "title": "Remapping proposals (model)"
+  },
+  "report": {
+    "pdf": "PDF report"
+  },
   "rollouts": {
     "cols": {
       "deltas": "Changes",

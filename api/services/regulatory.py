@@ -326,11 +326,13 @@ async def process_release_for_tenant(tenant: Any, release: Any, items: list[Any]
         if rollout["status"] == "applied":
             return "applied"
         systems = await repo.systems_for_rollout()
-        # migawka bazowa: pierwszy kontakt organizacji z mechanizmem — stan „dziś” dla każdego systemu
-        if not await repo.has_any_snapshot():
+        # migawka bazowa: pierwszy kontakt systemu z mechanizmem (także system dodany później) — stan „dziś”
+        missing = await repo.systems_without_snapshot()
+        if missing:
             base = await repo.latest_published_release("EU")
             for s in systems:
-                await snapshot_system(s, str(base["id"]) if base else None)
+                if str(s["id"]) in missing:
+                    await snapshot_system(s, str(base["id"]) if base else None)
         if release["changes"] == 0:
             # wydanie bazowe (same pozycje „bez zmian”) — bez różnic i bez powiadomień
             await repo.set_rollout(str(release["id"]), "applied", systems_total=len(systems), deltas_total=0)
@@ -351,6 +353,11 @@ async def process_release_for_tenant(tenant: Any, release: Any, items: list[Any]
         if deltas:
             await notify_release(release, deltas, systems, KIND_APPLIED)
         await repo.set_rollout(str(release["id"]), "applied", systems_total=len(systems), deltas_total=len(deltas), bump_attempts=True)
+        # Prompt B (042): przemapowanie systemów modelem tylko za zgodą organizacji (ustawienie catalog.llm_remap); kolejka
+        # obsługiwana po wdrożeniach w tym samym przebiegu — błąd modelu nie cofa wdrożenia (część deterministyczna jest źródłem prawdy)
+        from repositories import regulatory_llm_repository as llm_repo
+        enabled = deltas and await llm_repo.tenant_bool_setting("catalog.llm_remap", False)
+        await llm_repo.set_remap_status(str(release["id"]), "pending" if enabled else "skipped")
         return "applied"
 
 
@@ -386,6 +393,12 @@ async def run_once(now: Optional[datetime] = None) -> dict[str, int]:
             counts["emails"] += await send_pending_emails(tid, slug)
         except Exception:
             logger.exception("Błąd wysyłki e-maili powiadomień dla %s", slug)
+    try:
+        from services import regulatory_llm
+        counts["remapped"] = await regulatory_llm.run_remaps()
+    except Exception:
+        counts["remapped"] = 0
+        logger.exception("Błąd kolejki przemapowań (Prompt B)")
     return counts
 
 

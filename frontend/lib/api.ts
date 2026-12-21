@@ -467,6 +467,7 @@ export interface Workspace {
   decisions?: { id: string; system_id: string; system_name: string; target_stage: LifecycleTarget; status: 'approved' | 'rejected'; decided_at: string | null; risk_level: RiskLevel }[];
   reviews_overdue?: { id: string; name: string; risk_level: RiskLevel; next_review_date: string; system_id: string | null }[];
   incidents?: WorkspaceIncidents; kris?: WorkspaceKris;
+  regulatory?: RegulatoryOverview;
 }
 // Migawki pakietów (039): zamrożony stan widoku roli z datą, różnica do poprzedniej, PDF
 export interface SnapshotDiffEntry { previous: number; current: number; delta: number }
@@ -564,9 +565,40 @@ export interface Notification {
   id: string; kind: string; object_type: string | null; object_id: string | null; payload: Record<string, unknown>;
   read_at: string | null; sent_email_at: string | null; created_at: string;
 }
+// Raport wpływu, Prompt A (ekstrakcja) i Prompt B (przemapowanie) — 042
+export interface CatalogExtraction {
+  id: string; release_id: string; base_release_id: string | null; document_id: string; document_name: string; model: string;
+  status: 'running' | 'done' | 'failed'; stats: Record<string, number>; error: string | null; items_count: number;
+  created_by_name: string | null; created_at: string; finished_at: string | null;
+}
+export interface CatalogExtractionItem {
+  id: string; extraction_id: string; position: number; requirement_key: string | null; change_kind: ChangeKind; article_ref: string;
+  quote: string; quote_verified: boolean; requirement_title: string | null; requirement_text: string | null; risk_level: RiskLevel | null;
+  addressee: Addressee; applies_when: Record<string, unknown>; effective_from: string | null; effective_to: string | null;
+  confidence: 'high' | 'medium' | 'low'; note: string | null; review_status: 'proposed' | 'accepted' | 'edited' | 'rejected';
+  review_note: string | null; reviewed_by_name: string | null; reviewed_at: string | null; requirement_id: string | null; created_at: string;
+}
+export interface RemapAction { owner_role: 'it' | 'business' | 'compliance'; title: string; due_date: string | null; accepted: boolean | null; action_id?: string }
+export interface RemapItem {
+  requirement_key: string; article_ref: string | null; title: string | null; change_kind: ChangeKind | null; deterministic: boolean;
+  applies: boolean | 'unknown'; overridden: boolean; reason: string | null; declaration_action: 'keep' | 'revalidate' | 'new_gap' | 'closed';
+  risk_review_suggested: boolean; risk_review_reason: string | null; actions: RemapAction[]; confidence: 'high' | 'medium' | 'low';
+  decision: 'accepted' | 'changed_by_human' | null;
+}
+export interface RemapSuggestion {
+  id: string; system_id: string; system_name: string; release_id: string; jurisdiction: string; release_version: string; release_title: string;
+  model: string; status: 'pending_review' | 'applied' | 'dismissed'; items: RemapItem[]; stats: Record<string, number>; error: string | null;
+  review_note: string | null; reviewed_by_name: string | null; reviewed_at: string | null; created_at: string; updated_at: string;
+}
+export interface RegulatoryOverview {
+  needs_revalidation: number; pending_suggestions: number;
+  latest: { release_id: string; jurisdiction: string; version: string; title: string; published_at: string | null; applied_at: string | null; systems_affected: number; new_gaps: number; revalidate: number; classification_review: number; remap_status: string } | null;
+  announced: { jurisdiction: string; version: string; announced_at: string | null } | null;
+}
 export interface ReleaseRollout {
   id: string; tenant_id: string; tenant_slug: string; tenant_name: string; status: RolloutStatus; announced_at: string | null;
   applied_at: string | null; attempts: number; error: string | null; systems_total: number; deltas_total: number; updated_at: string;
+  remap_status: 'none' | 'pending' | 'done' | 'failed' | 'skipped'; remap_error: string | null;
 }
 
 export interface RemediationAction {
@@ -595,6 +627,14 @@ export async function uploadLegalDocument(sourceId: string, file: File, versionD
   if (r.status === 401) { handle401(); throw new Error('HTTP 401'); }
   if (!r.ok) { const err = await r.json().catch(() => ({})); throw new Error(errorDetail(err) ?? `POST document → ${r.status}`); }
   return r.json();
+}
+export async function downloadImpactReport(r: ComplianceChangeRelease): Promise<void> {
+  const headers = await authHeaders(); delete headers['Content-Type'];
+  const res = await fetch(`${API}/compliance/changes/releases/${r.id}/report.pdf`, { headers, cache: 'no-store' });
+  if (!res.ok) throw new Error(`report → ${res.status}`);
+  const blob = await res.blob(); const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href = url; a.download = `govai-impact-${r.jurisdiction}-${r.version}.pdf`; document.body.appendChild(a); a.click();
+  a.remove(); URL.revokeObjectURL(url);
 }
 export async function downloadLegalDocument(d: LegalDocument): Promise<void> {
   const headers = await authHeaders(); delete headers['Content-Type'];
@@ -709,8 +749,12 @@ export const api = {
   regulatory: {
     changes: (params: { system_id?: string; release_id?: string } = {}) => {
       const q = new URLSearchParams(Object.entries(params).filter(([, v]) => v) as [string, string][]).toString();
-      return get<{ releases: ComplianceChangeRelease[]; items: ComplianceDelta[] }>(`/compliance/changes${q ? `?${q}` : ''}`);
+      return get<{ releases: ComplianceChangeRelease[]; items: ComplianceDelta[]; pending_suggestions: number }>(`/compliance/changes${q ? `?${q}` : ''}`);
     },
+    remap: (status?: string) => get<{ items: RemapSuggestion[]; can_review: boolean }>(`/compliance/remap${status ? `?status=${status}` : ''}`),
+    systemRemap: (systemId: string) => get<{ items: RemapSuggestion[]; can_review: boolean }>(`/ai-systems/${systemId}/compliance/remap`),
+    applyRemap: (id: string, body: { requirement_keys?: string[]; min_confidence?: 'high' | 'medium' | 'low'; note?: string }) => post<RemapSuggestion>(`/compliance/remap/${id}/apply`, body),
+    dismissRemap: (id: string, note: string) => post<RemapSuggestion>(`/compliance/remap/${id}/dismiss`, { note }),
   },
   aiSystems: {
     list: (params: Record<string, string> = {}) =>
@@ -930,7 +974,13 @@ export const api = {
       documents: (sourceId: string) => get<LegalDocument[]>(`/platform/catalog/sources/${sourceId}/documents`),
       rollouts: (releaseId: string) => get<ReleaseRollout[]>(`/platform/catalog/releases/${releaseId}/rollouts`),
       retryRollout: (releaseId: string, tenantId: string) => post<{ ok: boolean }>(`/platform/catalog/releases/${releaseId}/rollouts/${tenantId}/retry`, {}),
-      runRollouts: () => post<{ applied: number; announced: number; failed: number; emails: number }>('/platform/catalog/rollouts/run', {}),
+      runRollouts: () => post<{ applied: number; announced: number; failed: number; emails: number; remapped?: number }>('/platform/catalog/rollouts/run', {}),
+      extract: (sourceId: string, docId: string, body: { release_id: string; base_release_id?: string }) =>
+        post<CatalogExtraction & { items: CatalogExtractionItem[] }>(`/platform/catalog/sources/${sourceId}/documents/${docId}/extract`, body),
+      extractions: (releaseId: string) => get<CatalogExtraction[]>(`/platform/catalog/releases/${releaseId}/extractions`),
+      extraction: (id: string) => get<CatalogExtraction & { items: CatalogExtractionItem[] }>(`/platform/catalog/extractions/${id}`),
+      reviewExtractionItem: (extractionId: string, itemId: string, body: Record<string, unknown>) =>
+        post<CatalogExtractionItem>(`/platform/catalog/extractions/${extractionId}/items/${itemId}/review`, body),
     },
   },
 };

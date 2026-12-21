@@ -24,7 +24,7 @@ _KPI_ORDER = ("systems_total", "systems_high", "systems_production", "risks_open
               "obligations_declared", "obligations_validated", "obligations_gaps", "evidence_current",
               "evidence_review", "evidence_expiring", "actions_open", "actions_overdue", "actions_critical",
               "approvals_pending", "calls_total", "calls_blocked", "calls_pii", "cost_eur", "decisions",
-              "incidents_open", "incidents_critical", "incidents_material", "kri_breaches_open", "kri_critical")
+              "regulatory_systems_affected", "regulatory_new_gaps", "regulatory_revalidate")
 
 
 def _s(name: str, **kw) -> ParagraphStyle:
@@ -202,6 +202,19 @@ def render(snap: dict[str, Any], *, org_name: str) -> bytes:
             el.append(_table(rows, [W*0.40, W*0.15, W*0.20, W*0.25]))
         else:
             el.append(Paragraph(t("snapshots.pdf.none"), S["small"]))
+
+    # Zmiany przepisów (042)
+    reg = p.get("regulatory")
+    if isinstance(reg, dict):
+        el.append(Paragraph(t("snapshots.pdf.regulatory_title"), S["h2"]))
+        latest = reg.get("latest")
+        if latest:
+            el.append(Paragraph(_esc(t("snapshots.pdf.regulatory_latest", jurisdiction=latest.get("jurisdiction"), version=latest.get("version"),
+                                       date=_date(latest.get("applied_at") or "")[:10], systems=latest.get("systems_affected", 0),
+                                       gaps=latest.get("new_gaps", 0), reval=reg.get("needs_revalidation", 0),
+                                       reviews=latest.get("classification_review", 0))), S["body"]))
+        else:
+            el.append(Paragraph(t("snapshots.pdf.regulatory_none"), S["small"]))
 
     # Decyzje
     dec = p.get("decisions")

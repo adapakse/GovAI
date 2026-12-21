@@ -62,6 +62,58 @@
     },
     "title": "Notificaciones"
   },
+  "remap": {
+    "acceptHigh": "Aceptar elementos de alta confianza",
+    "acceptPicked": "Aceptar seleccionados ({n})",
+    "actionCreated": "acción creada",
+    "applies": {
+      "false": "no aplica",
+      "true": "aplica",
+      "unknown": "faltan datos del pasaporte"
+    },
+    "confidence": {
+      "high": "confianza alta",
+      "low": "confianza baja",
+      "medium": "confianza media"
+    },
+    "decision": {
+      "accepted": "aceptado",
+      "changed_by_human": "cambiado por persona"
+    },
+    "declaration": {
+      "closed": "la brecha desaparece",
+      "keep": "declaración vigente",
+      "new_gap": "brecha nueva",
+      "revalidate": "por revalidar"
+    },
+    "deterministic": "por regla de aplicación",
+    "dismiss": "Rechazar",
+    "hideClosed": "Ocultar revisadas",
+    "hint": "Tras aplicar la versión, el modelo preparó para cada sistema afectado una propuesta: qué aplica, qué declaraciones requieren revalidación, qué acciones se derivan. Nada cambia sin la aceptación de Cumplimiento; el nivel de riesgo nunca cambia automáticamente.",
+    "humanRate": "{pct}% de elementos cambiados por una persona",
+    "nonePending": "Sin propuestas pendientes.",
+    "note": "Nota",
+    "notePlaceholder": "Nota de la decisión (obligatoria al rechazar)",
+    "openSystem": "Ficha del sistema →",
+    "overridden": "modelo sobrescrito por regla",
+    "riskReview": "revisión de clasificación propuesta",
+    "roles": {
+      "business": "negocio",
+      "compliance": "cumplimiento",
+      "it": "TI"
+    },
+    "showClosed": "Mostrar revisadas ({n})",
+    "stats": "{n} elementos · {high} de alta confianza · {overridden} sobrescritos por regla · {unknown} sin datos",
+    "status": {
+      "applied": "aceptada",
+      "dismissed": "rechazada",
+      "pending_review": "pendiente"
+    },
+    "title": "Propuestas de reasignación (modelo)"
+  },
+  "report": {
+    "pdf": "Informe PDF"
+  },
   "rollouts": {
     "cols": {
       "deltas": "Cambios",

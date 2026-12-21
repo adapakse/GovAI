@@ -45,6 +45,49 @@
     "edit": "Editează",
     "editItem": "Editare poziție",
     "empty": "Nicio ediție.",
+    "extract": {
+      "accept": "Acceptă",
+      "acceptEdited": "Acceptă cu corecție",
+      "acceptRate": "{pct}% acceptate fără corecție",
+      "baseLatest": "ultima publicată",
+      "baseRelease": "Ediție de bază",
+      "cols": {
+        "proposal": "Propunere",
+        "quote": "Citat din act",
+        "review": "Analiză"
+      },
+      "confidence": {
+        "high": "ridicată",
+        "low": "scăzută",
+        "medium": "medie"
+      },
+      "document": "Documentul sursei",
+      "edit": "Corectează și acceptă",
+      "editNote": "Nota revizorului",
+      "editTitle": "Corecția revizorului",
+      "empty": "Nicio extragere pentru această ediție.",
+      "hint": "Modelul primește ediția anterioară și textul împărțit pe articole; fiecare propunere are un citat verificat caracter cu caracter — pozițiile fără citat sunt respinse. Acceptarea creează o poziție a ediției; o corecție contează ca modificare umană.",
+      "newKey": "cerință nouă",
+      "noDocuments": "Nu există documente încărcate pentru sursele acestei jurisdicții — încărcați textul actului la „Surse juridice”.",
+      "noItems": "Modelul nu a propus nicio diferență.",
+      "reject": "Respinge",
+      "rejectNote": "motivul respingerii",
+      "review": {
+        "accepted": "acceptată",
+        "edited": "acceptată cu corecție",
+        "proposed": "de analizat",
+        "rejected": "respinsă"
+      },
+      "run": "Rulează extragerea",
+      "running": "Analiză…",
+      "stats": "{items} propuneri din {proposed} · respinse fără citat: {noQuote} · schemă greșită: {schema}",
+      "status": {
+        "done": "finalizată",
+        "failed": "eroare",
+        "running": "în curs"
+      },
+      "title": "Extragerea diferențelor catalogului din textul actului (model)"
+    },
     "fields": {
       "effectiveFrom": "În vigoare de la",
       "jurisdiction": "Jurisdicție",

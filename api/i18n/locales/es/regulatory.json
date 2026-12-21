@@ -1,0 +1,71 @@
+{
+  "addressees": {
+    "both": "ambos",
+    "deployer": "responsable del despliegue",
+    "provider": "proveedor"
+  },
+  "change_kinds": {
+    "changed": "modificado",
+    "date_shift": "cambio de fecha",
+    "editorial": "editorial",
+    "new": "nuevo",
+    "relaxed": "relajado",
+    "unchanged": "sin cambios",
+    "withdrawn": "retirado"
+  },
+  "errors": {
+    "report_not_available": "El informe de impacto solo está disponible después de aplicar la versión en la organización.",
+    "suggestion_closed": "Esta propuesta ya fue revisada.",
+    "suggestion_not_found": "No existe esa propuesta."
+  },
+  "overall": {
+    "compliant": "conforme",
+    "gaps": "brechas",
+    "unknown": "sin evaluar",
+    "upcoming_gaps": "brechas próximas"
+  },
+  "remap": {
+    "action_description": "Acción propuesta por el modelo tras aplicar la versión {jurisdiction}/{version} ({article}); rol ejecutor: {role}. Aceptada por Cumplimiento."
+  },
+  "report": {
+    "actions_title": "Nuevas acciones correctivas",
+    "changes_title": "Cambios en la versión",
+    "cols": {
+      "action": "Acción",
+      "addressee": "Destinatario",
+      "after": "Después",
+      "article": "Artículo",
+      "before": "Antes",
+      "change": "Cambio",
+      "due": "Plazo",
+      "effective": "Desde",
+      "identifier": "Identificador",
+      "indicator": "Indicador",
+      "new_gaps": "Brechas nuevas",
+      "other": "Otras",
+      "owner": "Responsable",
+      "publisher": "Editor",
+      "quote": "Cita",
+      "requirement": "Requisito",
+      "revalidate": "Por validar",
+      "severity": "Gravedad",
+      "source": "Fuente",
+      "status": "Estado",
+      "system": "Sistema",
+      "version_date": "Versión de"
+    },
+    "footer": "Generado por GOVai a partir de los datos congelados de la aplicación de la versión {release_id}. El informe refleja el estado del día de aplicación; los datos no se pueden editar.",
+    "kpi": {
+      "compliant_share": "Porcentaje de sistemas sin brechas",
+      "gaps": "Brechas en total",
+      "needs_revalidation": "Declaraciones por revalidar"
+    },
+    "kpi_title": "Indicadores antes y después",
+    "meta": "{org} · versión: {release} · publicada {published} · aplicada {applied} · revisor de la versión: {reviewer}",
+    "none": "Sin elementos.",
+    "sources_title": "Fuentes jurídicas",
+    "summary": "La versión afectó a {affected} de {total} sistemas de IA: {deltas} diferencias, incluidas {new_gaps} brechas nuevas, {revalidate} declaraciones por revalidar, {reviews} propuestas de revisión de la clasificación, {shifts} cambios de fecha y {relaxed} relajaciones o retiradas.",
+    "systems_title": "Sistemas de IA con diferencias",
+    "title": "Informe de impacto del cambio normativo — {jurisdiction}/{version}"
+  }
+}

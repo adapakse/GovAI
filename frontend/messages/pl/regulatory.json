@@ -62,6 +62,58 @@
     },
     "title": "Powiadomienia"
   },
+  "remap": {
+    "acceptHigh": "Przyjmij pozycje o wysokiej pewności",
+    "acceptPicked": "Przyjmij zaznaczone ({n})",
+    "actionCreated": "zadanie utworzone",
+    "applies": {
+      "false": "nie dotyczy",
+      "true": "dotyczy",
+      "unknown": "brak danych w paszporcie"
+    },
+    "confidence": {
+      "high": "pewność wysoka",
+      "low": "pewność niska",
+      "medium": "pewność średnia"
+    },
+    "decision": {
+      "accepted": "przyjęte",
+      "changed_by_human": "zmienione przez człowieka"
+    },
+    "declaration": {
+      "closed": "luka znika",
+      "keep": "deklaracja aktualna",
+      "new_gap": "nowa luka",
+      "revalidate": "do ponownej walidacji"
+    },
+    "deterministic": "z reguły zastosowania",
+    "dismiss": "Odrzuć",
+    "hideClosed": "Ukryj rozpatrzone",
+    "hint": "Po wdrożeniu wydania model przygotował dla dotkniętych systemów propozycję: co ma zastosowanie, które deklaracje wymagają ponownej walidacji, jakie działania wynikają ze zmiany. Nic nie zmienia się bez przyjęcia przez Compliance; poziom ryzyka nigdy nie zmienia się automatycznie.",
+    "humanRate": "{pct}% pozycji zmienionych przez człowieka",
+    "nonePending": "Brak propozycji do rozpatrzenia.",
+    "note": "Uwaga",
+    "notePlaceholder": "Uwaga do decyzji (wymagana przy odrzuceniu)",
+    "openSystem": "Karta systemu →",
+    "overridden": "model nadpisany regułą",
+    "riskReview": "propozycja przeglądu klasyfikacji",
+    "roles": {
+      "business": "biznes",
+      "compliance": "compliance",
+      "it": "IT"
+    },
+    "showClosed": "Pokaż rozpatrzone ({n})",
+    "stats": "{n} pozycji · {high} o wysokiej pewności · {overridden} nadpisanych regułą · {unknown} bez danych",
+    "status": {
+      "applied": "przyjęta",
+      "dismissed": "odrzucona",
+      "pending_review": "do rozpatrzenia"
+    },
+    "title": "Propozycje przemapowania (model)"
+  },
+  "report": {
+    "pdf": "Raport PDF"
+  },
   "rollouts": {
     "cols": {
       "deltas": "Zmiany",

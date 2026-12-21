@@ -61,6 +61,12 @@ def kpis_from_payload(p: dict[str, Any]) -> dict[str, float]:
     kr = p.get("kris")
     if kr:
         k["kri_breaches_open"], k["kri_critical"] = kr.get("breaches_open", 0), kr.get("critical", 0)
+    reg = p.get("regulatory")
+    if isinstance(reg, dict):
+        latest = reg.get("latest") or {}
+        k["regulatory_systems_affected"] = latest.get("systems_affected", 0)
+        k["regulatory_new_gaps"] = latest.get("new_gaps", 0)
+        k["regulatory_revalidate"] = reg.get("needs_revalidation", 0)
     return k
 
 

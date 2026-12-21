@@ -126,6 +126,8 @@ services:
       BUNDLE_SIGNING_KEY: ${BUNDLE_SIGNING_KEY:-}
       REDIS_URL: redis://redis:6379
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
+      # Model zastępczy dla promptów aktualizacji przepisów (tylko testy/CI; produkcja: 0)
+      LLM_FAKE: ${LLM_FAKE:-0}
       JWT_SECRET: ${JWT_SECRET:-ZMIEN_MNIE_NA_LOSOWY_32_BAJTOWY_KLUCZ_HEX}
       JWT_ALGORITHM: HS256
       ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-https://localhost}

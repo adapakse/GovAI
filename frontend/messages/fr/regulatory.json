@@ -62,6 +62,58 @@
     },
     "title": "Notifications"
   },
+  "remap": {
+    "acceptHigh": "Accepter les éléments à confiance élevée",
+    "acceptPicked": "Accepter la sélection ({n})",
+    "actionCreated": "action créée",
+    "applies": {
+      "false": "ne s’applique pas",
+      "true": "s’applique",
+      "unknown": "données du passeport manquantes"
+    },
+    "confidence": {
+      "high": "confiance élevée",
+      "low": "confiance faible",
+      "medium": "confiance moyenne"
+    },
+    "decision": {
+      "accepted": "acceptée",
+      "changed_by_human": "modifiée par un humain"
+    },
+    "declaration": {
+      "closed": "la lacune disparaît",
+      "keep": "déclaration à jour",
+      "new_gap": "nouvelle lacune",
+      "revalidate": "à revalider"
+    },
+    "deterministic": "par règle d’application",
+    "dismiss": "Rejeter",
+    "hideClosed": "Masquer les examinées",
+    "hint": "Après l’application de l’édition, le modèle a préparé pour chaque système touché une proposition : ce qui s’applique, quelles déclarations revalider, quelles actions en découlent. Rien ne change sans l’acceptation de la Conformité ; le niveau de risque ne change jamais automatiquement.",
+    "humanRate": "{pct}% des éléments modifiés par un humain",
+    "nonePending": "Aucune proposition en attente.",
+    "note": "Note",
+    "notePlaceholder": "Note de décision (obligatoire en cas de rejet)",
+    "openSystem": "Fiche système →",
+    "overridden": "modèle écrasé par la règle",
+    "riskReview": "revue de classification proposée",
+    "roles": {
+      "business": "métier",
+      "compliance": "conformité",
+      "it": "IT"
+    },
+    "showClosed": "Afficher les examinées ({n})",
+    "stats": "{n} éléments · {high} à confiance élevée · {overridden} écrasés par règle · {unknown} sans données",
+    "status": {
+      "applied": "acceptée",
+      "dismissed": "rejetée",
+      "pending_review": "en attente"
+    },
+    "title": "Propositions de réaffectation (modèle)"
+  },
+  "report": {
+    "pdf": "Rapport PDF"
+  },
   "rollouts": {
     "cols": {
       "deltas": "Changements",

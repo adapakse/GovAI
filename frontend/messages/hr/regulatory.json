@@ -62,6 +62,58 @@
     },
     "title": "Obavijesti"
   },
+  "remap": {
+    "acceptHigh": "Prihvati stavke visoke pouzdanosti",
+    "acceptPicked": "Prihvati odabrane ({n})",
+    "actionCreated": "mjera stvorena",
+    "applies": {
+      "false": "ne primjenjuje se",
+      "true": "primjenjuje se",
+      "unknown": "nedostaju podaci putovnice"
+    },
+    "confidence": {
+      "high": "visoka pouzdanost",
+      "low": "niska pouzdanost",
+      "medium": "srednja pouzdanost"
+    },
+    "decision": {
+      "accepted": "prihvaćeno",
+      "changed_by_human": "promijenio čovjek"
+    },
+    "declaration": {
+      "closed": "praznina nestaje",
+      "keep": "izjava važeća",
+      "new_gap": "nova praznina",
+      "revalidate": "za ponovnu provjeru"
+    },
+    "deterministic": "prema pravilu primjene",
+    "dismiss": "Odbij",
+    "hideClosed": "Sakrij razmotrene",
+    "hint": "Nakon primjene izdanja model je za svaki zahvaćeni sustav pripremio prijedlog: što se primjenjuje, koje izjave treba ponovno provjeriti, koje mjere slijede. Ništa se ne mijenja bez prihvaćanja usklađenosti; razina rizika nikada se ne mijenja automatski.",
+    "humanRate": "{pct}% stavki promijenio je čovjek",
+    "nonePending": "Nema prijedloga za razmatranje.",
+    "note": "Napomena",
+    "notePlaceholder": "Napomena uz odluku (obvezna pri odbijanju)",
+    "openSystem": "Kartica sustava →",
+    "overridden": "model nadjačan pravilom",
+    "riskReview": "predložen pregled klasifikacije",
+    "roles": {
+      "business": "poslovanje",
+      "compliance": "usklađenost",
+      "it": "IT"
+    },
+    "showClosed": "Prikaži razmotrene ({n})",
+    "stats": "{n} stavki · {high} visoke pouzdanosti · {overridden} nadjačanih pravilom · {unknown} bez podataka",
+    "status": {
+      "applied": "prihvaćen",
+      "dismissed": "odbijen",
+      "pending_review": "za razmatranje"
+    },
+    "title": "Prijedlozi premapiranja (model)"
+  },
+  "report": {
+    "pdf": "Izvješće PDF"
+  },
   "rollouts": {
     "cols": {
       "deltas": "Promjene",

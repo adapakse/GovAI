@@ -32,8 +32,9 @@ from dependencies.auth import CurrentUser, require_super_admin
 from i18n import t
 from repositories import catalog_repository as repo
 from repositories import platform_repository as platform_repo
+from repositories import regulatory_llm_repository as llm_repo
 from repositories import regulatory_repository as regulatory_repo
-from services import catalog, evidence_storage, regulatory
+from services import catalog, evidence_storage, regulatory, regulatory_llm
 
 logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/platform/catalog", tags=["platform"])
@@ -298,7 +299,8 @@ def _rollout(r) -> dict:
     return {"id": str(r["id"]), "tenant_id": str(r["tenant_id"]), "tenant_slug": r["tenant_slug"], "tenant_name": r["tenant_name"],
             "status": r["status"], "announced_at": r["announced_at"].isoformat() if r["announced_at"] else None,
             "applied_at": r["applied_at"].isoformat() if r["applied_at"] else None, "attempts": r["attempts"], "error": r["error"],
-            "systems_total": r["systems_total"], "deltas_total": r["deltas_total"], "updated_at": r["updated_at"].isoformat()}
+            "systems_total": r["systems_total"], "deltas_total": r["deltas_total"], "updated_at": r["updated_at"].isoformat(),
+            "remap_status": r["remap_status"], "remap_error": r["remap_error"]}
 
 
 @router.get("/releases/{release_id}/rollouts")
@@ -440,3 +442,147 @@ async def download_document(doc_id: str, user: CurrentUser = Depends(require_sup
     name = quote(row["file_name"])
     return StreamingResponse(io.BytesIO(data), media_type=row["mime_type"],
                              headers={"Content-Disposition": f"attachment; filename*=UTF-8''{name}"})
+
+
+# ── Prompt A: ekstrakcja różnicy katalogu z dokumentu i przegląd prawny (042) ───────────────────────────────
+
+class ExtractBody(BaseModel):
+    release_id: str
+    base_release_id: Optional[str] = None     # domyślnie: ostatnie opublikowane wydanie tej jurysdykcji
+
+
+class ExtractionReviewBody(BaseModel):
+    status: str = Field(pattern="^(accepted|edited|rejected)$")
+    note: Optional[str] = Field(default=None, max_length=1000)
+    # poprawki recenzenta (tylko przy „edited”; przy „accepted” pozycja wchodzi jak zaproponował model)
+    requirement_key: Optional[str] = None
+    change_kind: Optional[str] = None
+    article_ref: Optional[str] = Field(default=None, max_length=50)
+    quote: Optional[str] = None
+    requirement_title: Optional[str] = Field(default=None, max_length=200)
+    requirement_text: Optional[str] = None
+    risk_level: Optional[str] = None
+    addressee: Optional[str] = None
+    applies_when: Optional[dict[str, Any]] = None
+    effective_from: Optional[date] = None
+    effective_to: Optional[date] = None
+    default_severity: Optional[str] = None
+    informative: Optional[bool] = None
+
+
+_ITEM_FIELDS = ("requirement_key", "change_kind", "article_ref", "quote", "requirement_title", "requirement_text", "risk_level",
+                "addressee", "applies_when", "effective_from", "effective_to")
+
+
+def _extraction(r) -> dict:
+    return {"id": str(r["id"]), "release_id": str(r["release_id"]), "base_release_id": str(r["base_release_id"]) if r["base_release_id"] else None,
+            "document_id": str(r["document_id"]), "document_name": r["document_name"], "model": r["model"], "status": r["status"],
+            "stats": r["stats"], "error": r["error"], "items_count": r["items_count"], "created_by_name": r["created_by_name"],
+            "created_at": _iso(r["created_at"]), "finished_at": _iso(r["finished_at"])}
+
+
+def _extraction_item(r) -> dict:
+    d = dict(r)
+    for k in ("id", "extraction_id", "reviewed_by", "requirement_id"):
+        if d.get(k) is not None:
+            d[k] = str(d[k])
+    for k in ("effective_from", "effective_to", "reviewed_at", "created_at"):
+        d[k] = _iso(d.get(k))
+    return d
+
+
+@router.post("/sources/{source_id}/documents/{doc_id}/extract", status_code=201)
+async def extract_document(source_id: str, doc_id: str, body: ExtractBody, user: CurrentUser = Depends(require_super_admin)):
+    """Prompt A: różnica katalogu z tekstu aktu do wydania w szkicu/przeglądzie. Wynik to propozycje do przeglądu, nie pozycje wydania."""
+    async with platform_db():
+        rel = await _editable_release(body.release_id)
+        doc = await repo.get_document(doc_id)
+        if not doc or str(doc["source_id"]) != source_id:
+            raise _err("document_not_found", 404)
+        base_id = body.base_release_id
+        if not base_id:
+            latest = await regulatory_repo.latest_published_release(rel["jurisdiction"])
+            base_id = str(latest["id"]) if latest else None
+        base_items = await repo.list_items(base_id) if base_id else []
+        data = await evidence_storage.load(doc)
+        ext_id = await llm_repo.insert_extraction(body.release_id, base_id, doc_id, regulatory_llm.model_name(), user.id)
+    try:
+        items, stats = await regulatory_llm.extract_diff(doc["mime_type"], data, base_items, rel)
+    except Exception as exc:
+        logger.exception("Ekstrakcja różnicy katalogu nie powiodła się")
+        async with platform_db():
+            await llm_repo.finish_extraction(ext_id, "failed", {}, f"{type(exc).__name__}: {exc}"[:1000])
+        raise _err("extraction_failed", 502)
+    async with platform_db():
+        for pos, it in enumerate(items):
+            await llm_repo.insert_extraction_item(ext_id, pos, it)
+        await llm_repo.finish_extraction(ext_id, "done", stats)
+        await _audit(user, "catalog.extraction_run", {"extraction_id": ext_id, "release_id": body.release_id, "document_id": doc_id,
+                                                      "model": regulatory_llm.model_name(), **{k: v for k, v in stats.items() if isinstance(v, int)}})
+        return {**_extraction(await llm_repo.get_extraction(ext_id)), "items": [_extraction_item(i) for i in await llm_repo.list_extraction_items(ext_id)]}
+
+
+@router.get("/releases/{release_id}/extractions")
+async def list_extractions(release_id: str, user: CurrentUser = Depends(require_super_admin)):
+    async with platform_db():
+        if not await repo.get_release(release_id):
+            raise _err("release_not_found", 404)
+        return [_extraction(r) for r in await llm_repo.list_extractions(release_id)]
+
+
+@router.get("/extractions/{extraction_id}")
+async def get_extraction(extraction_id: str, user: CurrentUser = Depends(require_super_admin)):
+    async with platform_db():
+        e = await llm_repo.get_extraction(extraction_id)
+        if not e:
+            raise _err("extraction_not_found", 404)
+        return {**_extraction(e), "items": [_extraction_item(i) for i in await llm_repo.list_extraction_items(extraction_id)]}
+
+
+@router.post("/extractions/{extraction_id}/items/{item_id}/review")
+async def review_extraction_item(extraction_id: str, item_id: str, body: ExtractionReviewBody,
+                                 user: CurrentUser = Depends(require_super_admin)):
+    """Bramka prawna pozycja po pozycji: przyjęcie (także z poprawkami) tworzy pozycję wydania tym samym mechanizmem co ręczny
+    formularz; odrzucenie zostawia ślad z powodem. Miara jakości promptu: odsetek pozycji przyjętych bez poprawki."""
+    async with platform_db():
+        e = await llm_repo.get_extraction(extraction_id)
+        it = await llm_repo.get_extraction_item(item_id)
+        if not e or not it or str(it["extraction_id"]) != extraction_id:
+            raise _err("extraction_not_found", 404)
+        if it["review_status"] != "proposed":
+            raise _err("extraction_item_reviewed", 409)
+        rel = await _editable_release(str(e["release_id"]))
+        overrides = body.model_dump(exclude_none=True, exclude={"status", "note", "default_severity", "informative"}) if body.status == "edited" else {}
+        requirement_id = None
+        if body.status in ("accepted", "edited"):
+            merged = {**{k: it[k] for k in _ITEM_FIELDS}, **overrides}
+            if merged.get("risk_level") is not None:
+                merged["risk_level"] = str(merged["risk_level"])
+            item_body = ItemBody(**merged, default_severity=body.default_severity, informative=body.informative)
+            _check_item_enums(item_body)
+            ck = item_body.change_kind or "new"
+            key = item_body.requirement_key or catalog.key_from_ref(rel["jurisdiction"], item_body.article_ref or "")
+            if ck == "new" and not (item_body.risk_level and item_body.requirement_title and item_body.requirement_text):
+                raise _err("item_fields_required", 422)
+            if any(x["requirement_key"] == key for x in await repo.list_items(str(rel["id"]))):
+                raise _err("item_key_exists", 409, key=key)
+            values = item_body.model_dump(exclude_none=True)
+            values.pop("supersedes_key", None)
+            supersedes_id = None
+            if ck != "new":
+                old = await repo.find_superseded(rel["jurisdiction"], key, str(rel["id"]))
+                if not old:
+                    raise _err("supersedes_not_found", 422, key=key)
+                supersedes_id = str(old["id"])
+                prev = await repo.get_item(supersedes_id)
+                # zmiana istniejącego wymagania: brakujące pola dziedziczone z zastępowanego wiersza
+                for col in ("requirement_title", "requirement_text", "default_severity", "default_deadline_days", "decl_key", "sort_order"):
+                    values.setdefault(col, prev[col])
+                values.setdefault("risk_level", str(prev["risk_level"]))
+            values.update(jurisdiction=rel["jurisdiction"], requirement_key=key, change_kind=ck, supersedes_id=supersedes_id)
+            requirement_id = await repo.insert_item(str(rel["id"]), values)
+        await llm_repo.review_extraction_item(item_id, body.status, user.id, body.note, requirement_id, overrides)
+        await llm_repo.bump_extraction_stats(extraction_id, body.status)
+        await _audit(user, "catalog.extraction_review", {"extraction_id": extraction_id, "item_id": item_id, "status": body.status,
+                                                         "requirement_id": requirement_id})
+        return _extraction_item(await llm_repo.get_extraction_item(item_id))
