@@ -432,6 +432,13 @@ export interface Workspace {
   decisions?: { id: string; system_id: string; system_name: string; target_stage: LifecycleTarget; status: 'approved' | 'rejected'; decided_at: string | null; risk_level: RiskLevel }[];
   reviews_overdue?: { id: string; name: string; risk_level: RiskLevel; next_review_date: string; system_id: string | null }[];
 }
+// Migawki pakietów (039): zamrożony stan widoku roli z datą, różnica do poprzedniej, PDF
+export interface SnapshotDiffEntry { previous: number; current: number; delta: number }
+export interface Snapshot {
+  id: string; kind: WorkspaceKind; title: string; period_days: number;
+  kpis: Record<string, number>; diff: Record<string, SnapshotDiffEntry> | null; previous_id: string | null;
+  created_at: string; created_by_name: string | null; payload?: Workspace;
+}
 export interface BankDemoSeeded { accounts: { email: string; full_name: string; role: string; password: string }[]; system_ids: Record<string, string>; systems: number; agents: number; users: number }
 
 
@@ -496,6 +503,15 @@ export async function uploadEvidence(systemId: string, u: EvidenceUpload): Promi
 }
 
 /** Pobranie pliku dowodu z tokenem (adres API nie przyjmuje tokenu w URL). */
+export async function downloadSnapshotPdf(kind: WorkspaceKind, s: Snapshot): Promise<void> {
+  const headers = await authHeaders(); delete headers['Content-Type'];
+  const r = await fetch(`${API}/workspace/${kind}/snapshots/${s.id}/pdf`, { headers, cache: 'no-store' });
+  if (!r.ok) throw new Error(`pdf → ${r.status}`);
+  const blob = await r.blob(); const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href = url; a.download = `govai-${kind}-pack-${s.created_at.slice(0, 10)}.pdf`;
+  document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+}
+
 export async function downloadEvidence(systemId: string, e: Evidence): Promise<void> {
   const headers = await authHeaders(); delete headers['Content-Type'];
   const r = await fetch(`${API}/ai-systems/${systemId}/evidence/${e.id}/download`, { headers, cache: 'no-store' });
@@ -719,6 +735,11 @@ export const api = {
   workspace: {
     list: () => get<{ available: WorkspaceKind[] }>('/workspace'),
     get: (kind: WorkspaceKind) => get<Workspace>(`/workspace/${kind}`),
+    snapshots: {
+      list: (kind: WorkspaceKind) => get<{ items: Snapshot[]; can_create: boolean }>(`/workspace/${kind}/snapshots`),
+      create: (kind: WorkspaceKind, body: { title?: string; period_days?: number }) => post<Snapshot>(`/workspace/${kind}/snapshots`, body),
+      get: (kind: WorkspaceKind, id: string) => get<Snapshot>(`/workspace/${kind}/snapshots/${id}`),
+    },
   },
   platform: {
     tenants: () => get<PlatformTenant[]>('/platform/tenants'),

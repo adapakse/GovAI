@@ -8,7 +8,7 @@ import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { api, Workspace, WorkspaceKind } from '@/lib/api';
+import { api, downloadSnapshotPdf, Snapshot, Workspace, WorkspaceKind } from '@/lib/api';
 import KpiCard from '@/components/KpiCard';
 import RiskBadge from '@/components/RiskBadge';
 import { StageBadge } from '@/components/LifecyclePanel';
@@ -32,11 +32,26 @@ export default function WorkspacePage() {
   const fmt = useFormat();
   const [data, setData] = useState<Workspace | null>(null);
   const [error, setError] = useState('');
+  const [snaps, setSnaps] = useState<Snapshot[]>([]);
+  const [canSnap, setCanSnap] = useState(false);
+  const [snapTitle, setSnapTitle] = useState('');
+  const [saving, setSaving] = useState(false);
+  const [snapError, setSnapError] = useState('');
+
+  const loadSnaps = (k: WorkspaceKind) => api.workspace.snapshots.list(k).then(r => { setSnaps(r.items); setCanSnap(r.can_create); }).catch(() => { setSnaps([]); setCanSnap(false); });
+  const saveSnapshot = async () => {
+    setSaving(true); setSnapError('');
+    try { await api.workspace.snapshots.create(kind as WorkspaceKind, { title: snapTitle.trim() || undefined }); setSnapTitle(''); await loadSnaps(kind as WorkspaceKind); }
+    catch (e) { setSnapError(e instanceof Error ? e.message : String(e)); }
+    finally { setSaving(false); }
+  };
+  const changedCount = (s: Snapshot) => s.diff ? Object.values(s.diff).filter(d => d.delta !== 0).length : null;
 
   useEffect(() => {
     if (!KINDS.includes(kind as WorkspaceKind)) { setError(t('unknown')); return; }
     setData(null);
     api.workspace.get(kind as WorkspaceKind).then(d => { setData(d); setError(''); }).catch(e => setError(e instanceof Error ? e.message : String(e)));
+    loadSnaps(kind as WorkspaceKind);
   }, [kind, t]);
 
   if (error) return <div className="text-red-400 text-sm">{error}</div>;
@@ -47,10 +62,22 @@ export default function WorkspacePage() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold text-white">{t(`kinds.${kind}.title`)}</h1>
-        <p className="text-mgray text-sm mt-0.5">{t(`kinds.${kind}.subtitle`)}</p>
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h1 className="text-2xl font-bold text-white">{t(`kinds.${kind}.title`)}</h1>
+          <p className="text-mgray text-sm mt-0.5">{t(`kinds.${kind}.subtitle`)}</p>
+        </div>
+        {canSnap && (
+          <form className="flex items-center gap-2" onSubmit={e => { e.preventDefault(); void saveSnapshot(); }}>
+            <input value={snapTitle} onChange={e => setSnapTitle(e.target.value)} maxLength={200} placeholder={t('snapshots.titlePlaceholder')}
+              className="bg-dark border border-blue/30 rounded px-3 py-1.5 text-sm text-white placeholder:text-mgray/60 w-64" />
+            <button type="submit" disabled={saving} className="px-3 py-1.5 rounded bg-teal text-onaccent text-sm font-semibold hover:bg-teal/90 disabled:opacity-50">
+              {saving ? t('snapshots.saving') : t('snapshots.save')}
+            </button>
+          </form>
+        )}
       </div>
+      {snapError && <div className="text-red-400 text-sm">{snapError}</div>}
 
       {/* Wskaźniki nagłówkowe — zależne od roli */}
       <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
@@ -263,6 +290,32 @@ export default function WorkspacePage() {
           </ul>
         </div>
       )}
+
+      {/* Migawki pakietu — zamrożony stan widoku z datą, różnica do poprzedniej, PDF */}
+      <div className={PANEL}>
+        <div className="p-4 border-b border-blue/20">
+          <h2 className="text-sm font-semibold text-white">{t('snapshots.title')}</h2>
+          <p className="text-xs text-mgray mt-0.5">{t('snapshots.hint')}</p>
+        </div>
+        {snaps.length === 0 ? <div className="p-4 text-sm text-mgray">{t('snapshots.none')}</div> : (
+          <ul className="divide-y divide-blue/10">
+            {snaps.map(s => {
+              const n = changedCount(s);
+              return (
+                <li key={s.id} className="px-4 py-2.5 text-sm flex flex-wrap items-center gap-3">
+                  <span className="text-white">{s.title}</span>
+                  <span className="text-xs text-mgray">{fmt.dateTime(s.created_at)}{s.created_by_name ? ` · ${t('snapshots.by', { by: s.created_by_name })}` : ''}</span>
+                  <span className={`text-xs ${n === null ? 'text-mgray' : n > 0 ? 'text-orange-300' : 'text-green-400'}`}>
+                    {n === null ? t('snapshots.first') : n > 0 ? t('snapshots.changed', { n }) : t('snapshots.unchanged')}
+                  </span>
+                  <button type="button" onClick={() => downloadSnapshotPdf(kind as WorkspaceKind, s).catch(e => setSnapError(e instanceof Error ? e.message : String(e)))}
+                    className="ml-auto text-xs px-2 py-1 rounded border border-blue/30 text-teal hover:bg-blue/10">{t('snapshots.pdf')}</button>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </div>
     </div>
   );
 }

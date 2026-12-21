@@ -1,0 +1,140 @@
+{
+  "default_title": "Pakiet {kind}",
+  "errors": {
+    "forbidden_create": "Brak uprawnień do sporządzenia migawki tego widoku.",
+    "not_found": "Nie ma takiej migawki."
+  },
+  "kinds": {
+    "board": "Rada",
+    "ceo": "Zarząd",
+    "compliance": "Compliance",
+    "cro": "CRO",
+    "cto": "CTO / IT"
+  },
+  "kpi": {
+    "actions_critical": "Działania krytyczne",
+    "actions_open": "Otwarte działania",
+    "actions_overdue": "Działania po terminie",
+    "approvals_pending": "Wnioski oczekujące",
+    "calls_blocked": "Wywołania zablokowane",
+    "calls_pii": "Wykrycia PII",
+    "calls_total": "Wywołania przez bramkę",
+    "cost_eur": "Koszt (EUR)",
+    "decisions": "Decyzje w okresie",
+    "evidence_current": "Dowody aktualne",
+    "evidence_expiring": "Dowody wygasające/wygasłe",
+    "evidence_review": "Dowody do recenzji",
+    "obligations_declared": "Obowiązki zadeklarowane",
+    "obligations_gaps": "Luki w obowiązkach",
+    "obligations_validated": "Obowiązki zwalidowane",
+    "risks_high": "Ryzyka ≥ 15",
+    "risks_open": "Otwarte ryzyka",
+    "systems_high": "Systemy wysokiego ryzyka",
+    "systems_production": "Systemy w produkcji",
+    "systems_total": "Systemy AI"
+  },
+  "labels": {
+    "action_status": {
+      "cancelled": "anulowane",
+      "done": "zakończone",
+      "in_progress": "w toku",
+      "open": "otwarte"
+    },
+    "decision": {
+      "approved": "zatwierdzono",
+      "rejected": "odrzucono"
+    },
+    "gates": {
+      "classification": "klasyfikacja",
+      "production": "produkcja",
+      "risk": "ryzyko",
+      "technical": "techniczna"
+    },
+    "review": {
+      "accepted": "przyjęty",
+      "pending": "do recenzji",
+      "rejected": "odrzucony"
+    },
+    "risk": {
+      "high": "wysokie",
+      "limited": "ograniczone",
+      "minimal": "minimalne",
+      "none": "bez klasyfikacji",
+      "unacceptable": "niedopuszczalne"
+    },
+    "risk_status": {
+      "accepted": "zaakceptowane",
+      "closed": "zamknięte",
+      "mitigated": "ograniczone",
+      "open": "otwarte"
+    },
+    "severity": {
+      "critical": "krytyczne",
+      "major": "istotne",
+      "minor": "drobne"
+    },
+    "stages": {
+      "assessment": "ocena",
+      "pilot": "pilot",
+      "production": "produkcja",
+      "proposed": "zgłoszony",
+      "rejected": "odrzucony",
+      "retired": "wycofany"
+    },
+    "treatments": {
+      "accept": "akceptacja",
+      "avoid": "unikanie",
+      "mitigate": "ograniczenie",
+      "transfer": "transfer"
+    }
+  },
+  "pdf": {
+    "actions_title": "Działania naprawcze",
+    "approvals_title": "Wnioski czekające na decyzję",
+    "by_risk": "Wg ryzyka",
+    "by_stage": "Wg etapu",
+    "cols": {
+      "action": "Działanie",
+      "current": "Teraz",
+      "decided": "Data",
+      "decision": "Decyzja",
+      "declared": "Zadeklarowane",
+      "delta": "Zmiana",
+      "due": "Termin",
+      "evidence": "Dowód",
+      "gaps": "Luki",
+      "gates": "Bramki oczekujące",
+      "gateway": "Bramka",
+      "indicator": "Wskaźnik",
+      "last_seen": "Ostatni kontakt",
+      "owner": "Właściciel",
+      "previous": "Poprzednio",
+      "risk": "Ryzyko",
+      "risk_title": "Ryzyko",
+      "score": "Wynik",
+      "severity": "Waga",
+      "since": "Od",
+      "stage": "Etap",
+      "status": "Status",
+      "system": "System",
+      "target": "Etap docelowy",
+      "treatment": "Postępowanie",
+      "valid_until": "Ważny do",
+      "validated": "Zwalidowane",
+      "version": "Wersja"
+    },
+    "compared": "Porównanie z poprzednią migawką tego widoku.",
+    "decisions_title": "Decyzje w okresie",
+    "evidence_title": "Dowody wygasające lub wygasłe",
+    "first": "Pierwsza migawka tego widoku — brak porównania.",
+    "footer": "Wygenerowano z GOVai na podstawie migawki {id} (okres {period} dni). Dokument odzwierciedla stan z dnia zapisu; migawki nie podlegają edycji.",
+    "gateways_title": "Bramki lokalne",
+    "kpi_title": "Wskaźniki",
+    "meta": "{org} · widok: {kind} · stan na {date} · sporządził(a): {by}",
+    "none": "Brak pozycji.",
+    "obligations_title": "Obowiązki per system",
+    "risks_title": "Najwyższe ryzyka",
+    "stale": "brak kontaktu",
+    "systems_title": "Systemy AI"
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "default_title": "Pacchetto {kind}",
+  "errors": {
+    "forbidden_create": "Non sei autorizzato a creare uno snapshot di questa vista.",
+    "not_found": "Snapshot inesistente."
+  },
+  "kinds": {
+    "board": "Consiglio",
+    "ceo": "Direzione",
+    "compliance": "Compliance",
+    "cro": "CRO",
+    "cto": "CTO / IT"
+  },
+  "kpi": {
+    "actions_critical": "Azioni critiche",
+    "actions_open": "Azioni aperte",
+    "actions_overdue": "Azioni in ritardo",
+    "approvals_pending": "Richieste in attesa",
+    "calls_blocked": "Chiamate bloccate",
+    "calls_pii": "Rilevamenti PII",
+    "calls_total": "Chiamate al gateway",
+    "cost_eur": "Costo (EUR)",
+    "decisions": "Decisioni nel periodo",
+    "evidence_current": "Evidenze correnti",
+    "evidence_expiring": "Evidenze in scadenza/scadute",
+    "evidence_review": "Evidenze da revisionare",
+    "obligations_declared": "Obblighi dichiarati",
+    "obligations_gaps": "Lacune negli obblighi",
+    "obligations_validated": "Obblighi validati",
+    "risks_high": "Rischi ≥ 15",
+    "risks_open": "Rischi aperti",
+    "systems_high": "Sistemi ad alto rischio",
+    "systems_production": "Sistemi in produzione",
+    "systems_total": "Sistemi di IA"
+  },
+  "labels": {
+    "action_status": {
+      "cancelled": "annullata",
+      "done": "completata",
+      "in_progress": "in corso",
+      "open": "aperta"
+    },
+    "decision": {
+      "approved": "approvato",
+      "rejected": "respinto"
+    },
+    "gates": {
+      "classification": "classificazione",
+      "production": "produzione",
+      "risk": "rischio",
+      "technical": "tecnica"
+    },
+    "review": {
+      "accepted": "accettata",
+      "pending": "da revisionare",
+      "rejected": "respinta"
+    },
+    "risk": {
+      "high": "alto",
+      "limited": "limitato",
+      "minimal": "minimo",
+      "none": "non classificato",
+      "unacceptable": "inaccettabile"
+    },
+    "risk_status": {
+      "accepted": "accettato",
+      "closed": "chiuso",
+      "mitigated": "mitigato",
+      "open": "aperto"
+    },
+    "severity": {
+      "critical": "critica",
+      "major": "rilevante",
+      "minor": "minore"
+    },
+    "stages": {
+      "assessment": "valutazione",
+      "pilot": "pilota",
+      "production": "produzione",
+      "proposed": "proposto",
+      "rejected": "respinto",
+      "retired": "ritirato"
+    },
+    "treatments": {
+      "accept": "accettare",
+      "avoid": "evitare",
+      "mitigate": "mitigare",
+      "transfer": "trasferire"
+    }
+  },
+  "pdf": {
+    "actions_title": "Azioni correttive",
+    "approvals_title": "Richieste in attesa di decisione",
+    "by_risk": "Per rischio",
+    "by_stage": "Per fase",
+    "cols": {
+      "action": "Azione",
+      "current": "Ora",
+      "decided": "Data",
+      "decision": "Decisione",
+      "declared": "Dichiarati",
+      "delta": "Variazione",
+      "due": "Scadenza",
+      "evidence": "Evidenza",
+      "gaps": "Lacune",
+      "gates": "Gate in attesa",
+      "gateway": "Gateway",
+      "indicator": "Indicatore",
+      "last_seen": "Ultimo contatto",
+      "owner": "Responsabile",
+      "previous": "Precedente",
+      "risk": "Rischio",
+      "risk_title": "Rischio",
+      "score": "Punteggio",
+      "severity": "Gravità",
+      "since": "Dal",
+      "stage": "Fase",
+      "status": "Stato",
+      "system": "Sistema",
+      "target": "Fase obiettivo",
+      "treatment": "Trattamento",
+      "valid_until": "Valida fino al",
+      "validated": "Validati",
+      "version": "Versione"
+    },
+    "compared": "Confronto con lo snapshot precedente di questa vista.",
+    "decisions_title": "Decisioni nel periodo",
+    "evidence_title": "Evidenze in scadenza o scadute",
+    "first": "Primo snapshot di questa vista — nessun confronto.",
+    "footer": "Generato da GOVai dallo snapshot {id} (periodo {period} giorni). Il documento riflette lo stato al giorno del salvataggio; gli snapshot non sono modificabili.",
+    "gateways_title": "Gateway locali",
+    "kpi_title": "Indicatori",
+    "meta": "{org} · vista: {kind} · al {date} · preparato da: {by}",
+    "none": "Nessun elemento.",
+    "obligations_title": "Obblighi per sistema",
+    "risks_title": "Rischi principali",
+    "stale": "nessun contatto",
+    "systems_title": "Sistemi di IA"
+  }
+}

@@ -1,0 +1,69 @@
+"""
+Migawki pakietów (039; plan Ricardo CRO-08, COMP-08, CEO-09, BOARD-07): zamrożony stan widoku roli z datą,
+płaskie wskaźniki do porównań i różnica względem poprzedniej migawki tego samego rodzaju.
+
+Kto zapisuje: każdy, kto otwiera dany widok — poza radą, której pakiet przygotowuje zarząd/compliance/CRO
+(rada czyta, nie sporządza). Migawki są dopisywane; nie ma edycji ani usuwania (dowód „co wiedzieliśmy w dniu X”).
+"""
+from __future__ import annotations
+
+from typing import Any, Optional
+
+from services import workspaces
+
+BOARD_PACK_AUTHORS = frozenset({"decisions.record", "compliance.validate", "risk.accept"})
+
+
+def can_create(kind: str, permissions: frozenset[str] | set[str]) -> bool:
+    if kind == "board":
+        return bool(BOARD_PACK_AUTHORS & set(permissions))
+    return workspaces.can_open(kind, permissions)
+
+
+def kpis_from_payload(p: dict[str, Any]) -> dict[str, float]:
+    """Płaskie wskaźniki liczbowe — tylko te, które dany widok zawiera."""
+    k: dict[str, float] = {}
+    sysm = p.get("systems") or {}
+    if sysm:
+        br, bs = sysm.get("by_risk") or {}, sysm.get("by_stage") or {}
+        k["systems_total"] = sysm.get("total", 0)
+        k["systems_high"] = (br.get("high") or 0) + (br.get("unacceptable") or 0)
+        k["systems_production"] = bs.get("production") or 0
+    r = p.get("risks")
+    if r:
+        k["risks_open"], k["risks_high"] = r.get("open", 0), r.get("high", 0)
+    o = p.get("obligations")
+    if o:
+        k["obligations_declared"], k["obligations_validated"] = o.get("declared", 0), o.get("validated", 0)
+        k["obligations_gaps"] = o.get("declared_gaps", 0)
+    e = p.get("evidence")
+    if e:
+        k["evidence_current"], k["evidence_review"] = e.get("current", 0), e.get("awaiting_review", 0)
+        k["evidence_expiring"] = (e.get("expiring") or 0) + (e.get("expired") or 0)
+    a = p.get("actions")
+    if a:
+        k["actions_open"], k["actions_overdue"], k["actions_critical"] = a.get("open", 0), a.get("overdue", 0), a.get("critical_open", 0)
+    if isinstance(p.get("approvals"), list):
+        k["approvals_pending"] = len(p["approvals"])
+    elif isinstance(p.get("approvals_pending"), int):
+        k["approvals_pending"] = p["approvals_pending"]
+    g = p.get("gateway")
+    if g and g.get("calls"):
+        c = g["calls"]
+        k["calls_total"], k["calls_blocked"], k["calls_pii"] = c.get("total", 0), c.get("blocked", 0), c.get("pii_detected", 0)
+        k["cost_eur"] = round(float(c.get("cost_eur") or 0), 2)
+    if isinstance(p.get("decisions"), list):
+        k["decisions"] = len(p["decisions"])
+    return k
+
+
+def diff(current: dict[str, float], previous: Optional[dict[str, float]]) -> Optional[dict[str, dict[str, float]]]:
+    if previous is None:
+        return None
+    out: dict[str, dict[str, float]] = {}
+    for key, cur in current.items():
+        prev = previous.get(key)
+        if prev is None:
+            continue
+        out[key] = {"previous": prev, "current": cur, "delta": round(cur - prev, 2)}
+    return out

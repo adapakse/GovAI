@@ -48,3 +48,23 @@ pakiety demo ruchu z LGW to osobny zestaw (instrukcja użytkownika).
 nadrzędnego próbowało wyzerować `tenant_id` (NOT NULL) — błąd ujawniony przez posiew demo (właściciel systemu).
 Migracja 038 poprawia FK z 032 i 037 na `ON DELETE SET NULL (x_id)` (PostgreSQL ≥ 15). Każdy nowy złożony FK
 z `SET NULL` musi wskazywać listę kolumn.
+
+## Migawki pakietów (039)
+
+Migawka to zamrożony stan widoku roli z datą: pełne dane widoku (`payload` — dokładnie to, co rola widzi
+na ekranie, liczone tą samą funkcją `services/workspace_data.build`), płaskie wskaźniki (`kpis`) i różnica
+względem poprzedniej migawki tego samego rodzaju (`diff`: poprzednio / teraz / zmiana, `previous_id`).
+Służy komitetom i radzie jako materiał na posiedzenie i jako dowód „co wiedzieliśmy w dniu X” — dlatego tabela
+`snapshots` jest **tylko dopisywana** (rola aplikacji nie ma UPDATE ani DELETE), a PDF jest liczony z zapisanego
+payloadu, nie ze stanu bieżącego.
+
+| Wywołanie | Kto |
+|---|---|
+| `GET /workspace/{kind}/snapshots` — lista (bez payloadu) + `can_create` | kto otwiera widok **albo** sporządza pakiet |
+| `POST /workspace/{kind}/snapshots` `{title?, period_days?}` | kto otwiera widok; dla `board` — `decisions.record`, `compliance.validate` lub `risk.accept` (rada czyta, nie sporządza) |
+| `GET /workspace/{kind}/snapshots/{id}` — pełna migawka | jak lista |
+| `GET /workspace/{kind}/snapshots/{id}/pdf` — pakiet PDF (`services/snapshot_pdf.py`, i18n `snapshots.*`) | jak lista |
+
+W panelu: nagłówek widoku ma pole tytułu i przycisk „Zapisz migawkę”; na dole widoku panel „Migawki pakietu”
+z datą, autorem, liczbą zmienionych wskaźników i przyciskiem PDF. Pakiet rady zawiera wyłącznie agregaty
+(bez nazwisk i treści działań), tak jak sam widok rady.

@@ -1,0 +1,140 @@
+{
+  "default_title": "Пакет {kind}",
+  "errors": {
+    "forbidden_create": "Нет прав на создание снимка этого представления.",
+    "not_found": "Такого снимка нет."
+  },
+  "kinds": {
+    "board": "Совет",
+    "ceo": "Правление",
+    "compliance": "Комплаенс",
+    "cro": "CRO",
+    "cto": "CTO / ИТ"
+  },
+  "kpi": {
+    "actions_critical": "Критические действия",
+    "actions_open": "Открытые действия",
+    "actions_overdue": "Просроченные действия",
+    "approvals_pending": "Ожидающие запросы",
+    "calls_blocked": "Заблокированные вызовы",
+    "calls_pii": "Обнаружения PII",
+    "calls_total": "Вызовы через шлюз",
+    "cost_eur": "Стоимость (EUR)",
+    "decisions": "Решения за период",
+    "evidence_current": "Актуальные доказательства",
+    "evidence_expiring": "Доказательства истекающие/истёкшие",
+    "evidence_review": "Доказательства на проверке",
+    "obligations_declared": "Обязанности заявлены",
+    "obligations_gaps": "Пробелы в обязанностях",
+    "obligations_validated": "Обязанности подтверждены",
+    "risks_high": "Риски ≥ 15",
+    "risks_open": "Открытые риски",
+    "systems_high": "Системы высокого риска",
+    "systems_production": "Системы в продуктиве",
+    "systems_total": "Системы ИИ"
+  },
+  "labels": {
+    "action_status": {
+      "cancelled": "отменено",
+      "done": "выполнено",
+      "in_progress": "в работе",
+      "open": "открыто"
+    },
+    "decision": {
+      "approved": "утверждено",
+      "rejected": "отклонено"
+    },
+    "gates": {
+      "classification": "классификация",
+      "production": "продуктив",
+      "risk": "риск",
+      "technical": "техническая"
+    },
+    "review": {
+      "accepted": "принято",
+      "pending": "на проверке",
+      "rejected": "отклонено"
+    },
+    "risk": {
+      "high": "высокий",
+      "limited": "ограниченный",
+      "minimal": "минимальный",
+      "none": "без классификации",
+      "unacceptable": "недопустимый"
+    },
+    "risk_status": {
+      "accepted": "принят",
+      "closed": "закрыт",
+      "mitigated": "снижен",
+      "open": "открыт"
+    },
+    "severity": {
+      "critical": "критическая",
+      "major": "существенная",
+      "minor": "незначительная"
+    },
+    "stages": {
+      "assessment": "оценка",
+      "pilot": "пилот",
+      "production": "продуктив",
+      "proposed": "предложен",
+      "rejected": "отклонён",
+      "retired": "выведен"
+    },
+    "treatments": {
+      "accept": "принять",
+      "avoid": "избежать",
+      "mitigate": "снизить",
+      "transfer": "передать"
+    }
+  },
+  "pdf": {
+    "actions_title": "Корректирующие действия",
+    "approvals_title": "Запросы, ожидающие решения",
+    "by_risk": "По риску",
+    "by_stage": "По этапу",
+    "cols": {
+      "action": "Действие",
+      "current": "Сейчас",
+      "decided": "Дата",
+      "decision": "Решение",
+      "declared": "Заявлено",
+      "delta": "Изменение",
+      "due": "Срок",
+      "evidence": "Доказательство",
+      "gaps": "Пробелы",
+      "gates": "Ожидающие ворота",
+      "gateway": "Шлюз",
+      "indicator": "Показатель",
+      "last_seen": "Последняя связь",
+      "owner": "Владелец",
+      "previous": "Ранее",
+      "risk": "Риск",
+      "risk_title": "Риск",
+      "score": "Балл",
+      "severity": "Серьёзность",
+      "since": "С",
+      "stage": "Этап",
+      "status": "Статус",
+      "system": "Система",
+      "target": "Целевой этап",
+      "treatment": "Обработка",
+      "valid_until": "Действует до",
+      "validated": "Подтверждено",
+      "version": "Версия"
+    },
+    "compared": "Сравнение с предыдущим снимком этого представления.",
+    "decisions_title": "Решения за период",
+    "evidence_title": "Истекающие или истёкшие доказательства",
+    "first": "Первый снимок этого представления — сравнения нет.",
+    "footer": "Сформировано GOVai на основе снимка {id} (период {period} дней). Документ отражает состояние на день сохранения; снимки не редактируются.",
+    "gateways_title": "Локальные шлюзы",
+    "kpi_title": "Показатели",
+    "meta": "{org} · представление: {kind} · по состоянию на {date} · подготовил(а): {by}",
+    "none": "Нет позиций.",
+    "obligations_title": "Обязанности по системам",
+    "risks_title": "Главные риски",
+    "stale": "нет связи",
+    "systems_title": "Системы ИИ"
+  }
+}
