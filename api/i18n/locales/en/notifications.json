@@ -1,0 +1,23 @@
+{
+  "action_description": "New obligation from catalog release {jurisdiction}/{version} ({release}). Submit a declaration and attach evidence before the deadline.",
+  "action_title": "{article}: {title}",
+  "email": {
+    "body_announced": "Requirements catalog release {jurisdiction}/{version} “{title}” has been published. Changes will be applied in your organisation after the announcement window; details in the panel (Regulatory changes).",
+    "body_compliance": "Release {jurisdiction}/{version} “{title}” has been applied: {total} changes across {systems} AI systems. New obligations have remediation actions; changed ones need declaration revalidation.",
+    "body_executive": "Release {jurisdiction}/{version}: {total} changes, systems affected: {systems}. Decisions concern critical gaps or classification review — details in the Executive view.",
+    "body_owner": "Release {jurisdiction}/{version} affects systems you own: {total} items to declare or revalidate.",
+    "body_risk": "Release {jurisdiction}/{version} introduces new critical requirements for systems in production or classification review proposals. Risk levels were not changed automatically.",
+    "body_technical": "Release {jurisdiction}/{version} changes technical requirements (logging, oversight, robustness, registration). Check gateway and integration configuration.",
+    "footer": "Automatic message from GOVai. It contains only release metadata and system names.",
+    "link": "Panel: {url}",
+    "subject_announced": "GOVai: upcoming regulatory changes — {jurisdiction}/{version}",
+    "subject_compliance": "GOVai: regulatory changes applied — {jurisdiction}/{version}",
+    "subject_executive": "GOVai: regulatory change summary — {jurisdiction}/{version}",
+    "subject_owner": "GOVai: new obligations for your AI systems — {jurisdiction}/{version}",
+    "subject_risk": "GOVai: regulatory changes need risk attention — {jurisdiction}/{version}",
+    "subject_technical": "GOVai: technical requirement changes — {jurisdiction}/{version}"
+  },
+  "errors": {
+    "not_found": "No such notification."
+  }
+}

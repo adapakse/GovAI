@@ -1,0 +1,89 @@
+{
+  "changes": {
+    "action": "Maßnahme: {status}",
+    "all": "alle",
+    "announcedAt": "angekündigt {date}",
+    "clearRelease": "alle Ausgaben",
+    "cols": {
+      "deltas": "Änderungen",
+      "published": "Veröffentlicht",
+      "release": "Ausgabe",
+      "status": "Status",
+      "systems": "Systeme"
+    },
+    "count": "{n} Änderungen",
+    "effectiveFrom": "gültig ab {date}",
+    "empty": "Keine Änderungen für die gewählten Filter.",
+    "filterKind": "Art",
+    "noReleases": "In dieser Organisation wurde noch keine Ausgabe angewendet.",
+    "releasesTitle": "Ausgaben",
+    "subtitle": "In der Organisation angewendete Katalogausgaben und ihre Auswirkungen je KI-System.",
+    "title": "Rechtsänderungen"
+  },
+  "kinds": {
+    "changed_revalidate": "erneute Validierung nötig",
+    "classification_review": "Klassifizierungsprüfung vorgeschlagen",
+    "date_shift": "Termin verschoben",
+    "new_gap": "neue Lücke",
+    "relaxed": "gelockert",
+    "withdrawn": "zurückgezogen"
+  },
+  "notifications": {
+    "audience": {
+      "compliance": "Compliance",
+      "executive": "Vorstand",
+      "owner": "Systemverantwortlicher",
+      "risk": "Risiko",
+      "technical": "IT"
+    },
+    "emailed": "E-Mail gesendet",
+    "empty": "Keine Benachrichtigungen.",
+    "kinds": {
+      "announced": "Bevorstehende Rechtsänderungen — {jurisdiction}/{version}",
+      "applied": "Rechtsänderungen angewendet — {jurisdiction}/{version}"
+    },
+    "markAll": "Alle als gelesen markieren",
+    "markRead": "Als gelesen markieren",
+    "subtitle": "{unread} ungelesen",
+    "summary": {
+      "announced": "{title} — Anwendung nach dem Ankündigungsfenster; prüfen Sie die Änderungen vorab.",
+      "compliance": "{title}: {total} Änderungen in {systems} Systemen — neue Pflichten haben Maßnahmen, geänderte brauchen erneute Validierung.",
+      "executive": "{title}: {total} Änderungen, {systems} betroffene Systeme — Entscheidungen erforderlich.",
+      "owner": "{title}: {total} Positionen in Ihren Systemen zu erklären oder erneut zu validieren.",
+      "risk": "{title}: neue kritische Anforderungen in Produktion oder Vorschläge zur Klassifizierungsprüfung ({total} Änderungen).",
+      "technical": "{title}: Änderungen technischer Anforderungen ({total})."
+    },
+    "title": "Benachrichtigungen"
+  },
+  "rollouts": {
+    "cols": {
+      "deltas": "Änderungen",
+      "status": "Status",
+      "systems": "Systeme",
+      "tenant": "Organisation",
+      "updated": "Aktualisiert"
+    },
+    "empty": "Noch keine Organisation von dieser Ausgabe erfasst.",
+    "ran": "Lauf: {applied} angewendet · {announced} angekündigt · {failed} Fehler · {emails} E-Mails",
+    "retry": "Wiederholen",
+    "run": "Jetzt ausführen",
+    "status": {
+      "announced": "angekündigt",
+      "applied": "angewendet",
+      "failed": "Fehler",
+      "pending": "ausstehend"
+    },
+    "title": "Rollout in Organisationen"
+  },
+  "system": {
+    "empty": "Noch keine Katalogausgabe hat die Pflichten dieses Systems geändert.",
+    "overall": {
+      "compliant": "konform",
+      "gaps": "Lücken",
+      "unknown": "nicht bewertet",
+      "upcoming_gaps": "bevorstehende Lücken"
+    },
+    "snapshot": "letzter Snapshot {version}: {overall} · Lücken {gaps} · bevorstehend {upcoming} · {date}",
+    "title": "Rechtsänderungen"
+  }
+}

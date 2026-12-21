@@ -21,6 +21,7 @@
     "release_exists": "Există deja o ediție cu această versiune în această jurisdicție.",
     "release_locked": "Ediția este publicată sau înlocuită — modificările merg într-o ediție nouă.",
     "release_not_found": "Nu există o astfel de ediție a catalogului.",
+    "rollout_not_found": "Nu există o implementare a acestei ediții pentru această organizație (sau este deja aplicată).",
     "source_exists": "Există deja o sursă cu această cheie.",
     "source_fields_required": "O sursă necesită cheie, jurisdicție, tip, titlu și URL.",
     "source_not_found": "Nu există o astfel de sursă juridică.",

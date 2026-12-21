@@ -18,6 +18,8 @@ const NAV = [
   { href: '/oversight', label: 'oversight', icon: <OversightIcon /> },
   { href: '/audit',     label: 'audit', icon: <AuditIcon /> },
   { href: '/policies',  label: 'policies', icon: <PoliciesIcon /> },
+  { href: '/compliance/changes', label: 'changes', icon: <PoliciesIcon /> },
+  { href: '/notifications', label: 'notifications', icon: <OversightIcon /> },
   { href: '/providers', label: 'providers', icon: <ProvidersIcon /> },
   { href: '/usage',     label: 'usage', icon: <ReportsIcon /> },
   { href: '/reports',   label: 'reports', icon: <ReportsIcon /> },
@@ -47,6 +49,7 @@ const NO_SIDEBAR = ['/login', '/change-password'];
 export default function Sidebar() {
   const path = usePathname();
   const [pendingCount, setPendingCount] = useState(0);
+  const [unreadCount, setUnreadCount] = useState(0);
   const { user, logout } = useAuth();
   const t = useTranslations('shell');
   const isOrgAdmin = user?.role === 'partner' || user?.role === 'it_admin';
@@ -78,6 +81,12 @@ export default function Sidebar() {
           const data = await r.json();
           setPendingCount(Array.isArray(data) ? data.length : 0);
         }
+        // skrzynka powiadomień (041): licznik nieprzeczytanych przy pozycji menu
+        const n = await fetch(`${API}/notifications/unread-count`, {
+          cache: 'no-store',
+          headers: { Authorization: `Bearer ${token}`, 'Accept-Language': document.documentElement.lang },
+        });
+        if (n.ok) setUnreadCount(Number((await n.json()).unread ?? 0));
       } catch {}
     }
 
@@ -128,7 +137,8 @@ export default function Sidebar() {
         )}
         {NAV.map(({ href, icon, label }) => {
           const active = path === href || path.startsWith(href + '/');
-          const showBadge = href === '/oversight' && pendingCount > 0;
+          const badge = href === '/oversight' ? pendingCount : href === '/notifications' ? unreadCount : 0;
+          const showBadge = badge > 0;
           return (
             <Link
               key={href}
@@ -145,7 +155,7 @@ export default function Sidebar() {
               <span className="flex-1 font-medium">{t(`nav.${label}`)}</span>
               {showBadge && (
                 <span className="text-xs font-bold bg-orange-500 text-onaccent rounded-full w-5 h-5 flex items-center justify-center">
-                  {pendingCount > 9 ? '9+' : pendingCount}
+                  {badge > 9 ? '9+' : badge}
                 </span>
               )}
             </Link>

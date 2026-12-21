@@ -1,0 +1,89 @@
+{
+  "changes": {
+    "action": "azione: {status}",
+    "all": "tutte",
+    "announcedAt": "annunciata {date}",
+    "clearRelease": "tutte le release",
+    "cols": {
+      "deltas": "Modifiche",
+      "published": "Pubblicata",
+      "release": "Release",
+      "status": "Stato",
+      "systems": "Sistemi"
+    },
+    "count": "{n} modifiche",
+    "effectiveFrom": "in vigore dal {date}",
+    "empty": "Nessuna modifica per i filtri selezionati.",
+    "filterKind": "Tipo",
+    "noReleases": "Nessuna release è ancora stata applicata in questa organizzazione.",
+    "releasesTitle": "Release",
+    "subtitle": "Release del catalogo requisiti applicate nell’organizzazione e i loro effetti per sistema di IA.",
+    "title": "Modifiche normative"
+  },
+  "kinds": {
+    "changed_revalidate": "rivalidazione necessaria",
+    "classification_review": "revisione classificazione proposta",
+    "date_shift": "termine spostato",
+    "new_gap": "nuova lacuna",
+    "relaxed": "attenuato",
+    "withdrawn": "ritirato"
+  },
+  "notifications": {
+    "audience": {
+      "compliance": "Compliance",
+      "executive": "direzione",
+      "owner": "responsabile del sistema",
+      "risk": "rischio",
+      "technical": "IT"
+    },
+    "emailed": "e-mail inviata",
+    "empty": "Nessuna notifica.",
+    "kinds": {
+      "announced": "Modifiche normative in arrivo — {jurisdiction}/{version}",
+      "applied": "Modifiche normative applicate — {jurisdiction}/{version}"
+    },
+    "markAll": "Segna tutte come lette",
+    "markRead": "Segna come letta",
+    "subtitle": "{unread} non lette",
+    "summary": {
+      "announced": "{title} — applicazione dopo la finestra di annuncio; rivedi le modifiche in anticipo.",
+      "compliance": "{title}: {total} modifiche in {systems} sistemi — i nuovi obblighi hanno azioni, quelli modificati richiedono rivalidazione.",
+      "executive": "{title}: {total} modifiche, {systems} sistemi interessati — decisioni richieste.",
+      "owner": "{title}: {total} voci da dichiarare o rivalidare nei tuoi sistemi.",
+      "risk": "{title}: nuovi requisiti critici in produzione o proposte di revisione della classificazione ({total} modifiche).",
+      "technical": "{title}: modifiche ai requisiti tecnici ({total})."
+    },
+    "title": "Notifiche"
+  },
+  "rollouts": {
+    "cols": {
+      "deltas": "Modifiche",
+      "status": "Stato",
+      "systems": "Sistemi",
+      "tenant": "Organizzazione",
+      "updated": "Aggiornato"
+    },
+    "empty": "Nessuna organizzazione è ancora coperta da questa release.",
+    "ran": "Esecuzione: {applied} applicate · {announced} annunciate · {failed} errori · {emails} e-mail",
+    "retry": "Riprova",
+    "run": "Esegui ora",
+    "status": {
+      "announced": "annunciato",
+      "applied": "applicato",
+      "failed": "errore",
+      "pending": "in attesa"
+    },
+    "title": "Distribuzione alle organizzazioni"
+  },
+  "system": {
+    "empty": "Nessuna release del catalogo ha ancora modificato gli obblighi di questo sistema.",
+    "overall": {
+      "compliant": "conforme",
+      "gaps": "lacune",
+      "unknown": "non valutato",
+      "upcoming_gaps": "lacune in arrivo"
+    },
+    "snapshot": "ultimo snapshot {version}: {overall} · lacune {gaps} · in arrivo {upcoming} · {date}",
+    "title": "Modifiche normative"
+  }
+}

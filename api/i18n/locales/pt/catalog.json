@@ -21,6 +21,7 @@
     "release_exists": "Já existe uma edição com esta versão nesta jurisdição.",
     "release_locked": "A edição está publicada ou substituída — as alterações vão para uma nova edição.",
     "release_not_found": "Não existe essa edição do catálogo.",
+    "rollout_not_found": "Não há implementação desta edição para esta organização (ou já está aplicada).",
     "source_exists": "Já existe uma fonte com esta chave.",
     "source_fields_required": "Uma fonte precisa de chave, jurisdição, tipo, título e URL.",
     "source_not_found": "Não existe essa fonte jurídica.",

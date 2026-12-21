@@ -21,6 +21,7 @@
     "release_exists": "Izdaja s to različico v tej jurisdikciji že obstaja.",
     "release_locked": "Izdaja je objavljena ali nadomeščena — spremembe gredo v novo izdajo.",
     "release_not_found": "Take izdaje kataloga ni.",
+    "rollout_not_found": "Ni uveljavitve te izdaje za to organizacijo (ali je že uveljavljena).",
     "source_exists": "Vir s tem ključem že obstaja.",
     "source_fields_required": "Vir potrebuje ključ, jurisdikcijo, vrsto, naslov in URL.",
     "source_not_found": "Takega pravnega vira ni.",

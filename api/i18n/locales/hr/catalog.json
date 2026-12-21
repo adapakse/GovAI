@@ -21,6 +21,7 @@
     "release_exists": "Izdanje s ovom verzijom već postoji u ovoj jurisdikciji.",
     "release_locked": "Izdanje je objavljeno ili zamijenjeno — promjene idu u novo izdanje.",
     "release_not_found": "Ne postoji takvo izdanje kataloga.",
+    "rollout_not_found": "Nema uvođenja ovog izdanja za ovu organizaciju (ili je već primijenjeno).",
     "source_exists": "Izvor s ovim ključem već postoji.",
     "source_fields_required": "Izvor zahtijeva ključ, jurisdikciju, vrstu, naslov i URL.",
     "source_not_found": "Ne postoji takav pravni izvor.",

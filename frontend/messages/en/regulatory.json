@@ -1,0 +1,89 @@
+{
+  "changes": {
+    "action": "action: {status}",
+    "all": "all",
+    "announcedAt": "announced {date}",
+    "clearRelease": "all releases",
+    "cols": {
+      "deltas": "Changes",
+      "published": "Published",
+      "release": "Release",
+      "status": "Status",
+      "systems": "Systems"
+    },
+    "count": "{n} changes",
+    "effectiveFrom": "effective from {date}",
+    "empty": "No changes for the selected filters.",
+    "filterKind": "Kind",
+    "noReleases": "No release has been applied in this organisation yet.",
+    "releasesTitle": "Releases",
+    "subtitle": "Requirements catalog releases applied in the organisation and their effects per AI system.",
+    "title": "Regulatory changes"
+  },
+  "kinds": {
+    "changed_revalidate": "revalidation needed",
+    "classification_review": "classification review proposed",
+    "date_shift": "date shifted",
+    "new_gap": "new gap",
+    "relaxed": "relaxed",
+    "withdrawn": "withdrawn"
+  },
+  "notifications": {
+    "audience": {
+      "compliance": "Compliance",
+      "executive": "executive",
+      "owner": "system owner",
+      "risk": "risk",
+      "technical": "IT"
+    },
+    "emailed": "e-mail sent",
+    "empty": "No notifications.",
+    "kinds": {
+      "announced": "Upcoming regulatory changes — {jurisdiction}/{version}",
+      "applied": "Regulatory changes applied — {jurisdiction}/{version}"
+    },
+    "markAll": "Mark all as read",
+    "markRead": "Mark as read",
+    "subtitle": "{unread} unread",
+    "summary": {
+      "announced": "{title} — applied after the announcement window; review the changes early.",
+      "compliance": "{title}: {total} changes across {systems} systems — new obligations have actions, changed ones need revalidation.",
+      "executive": "{title}: {total} changes, {systems} systems affected — decisions required.",
+      "owner": "{title}: {total} items to declare or revalidate in your systems.",
+      "risk": "{title}: new critical requirements in production or classification review proposals ({total} changes).",
+      "technical": "{title}: technical requirement changes ({total})."
+    },
+    "title": "Notifications"
+  },
+  "rollouts": {
+    "cols": {
+      "deltas": "Changes",
+      "status": "Status",
+      "systems": "Systems",
+      "tenant": "Organisation",
+      "updated": "Updated"
+    },
+    "empty": "No organisation has been covered by this release yet.",
+    "ran": "Run: {applied} applied · {announced} announced · {failed} failed · {emails} e-mails",
+    "retry": "Retry",
+    "run": "Run now",
+    "status": {
+      "announced": "announced",
+      "applied": "applied",
+      "failed": "failed",
+      "pending": "pending"
+    },
+    "title": "Rollout to organisations"
+  },
+  "system": {
+    "empty": "No catalog release has changed this system’s obligations yet.",
+    "overall": {
+      "compliant": "compliant",
+      "gaps": "gaps",
+      "unknown": "not assessed",
+      "upcoming_gaps": "upcoming gaps"
+    },
+    "snapshot": "latest snapshot {version}: {overall} · gaps {gaps} · upcoming {upcoming} · {date}",
+    "title": "Regulatory changes"
+  }
+}

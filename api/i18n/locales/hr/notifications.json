@@ -1,0 +1,23 @@
+{
+  "action_description": "Nova obveza iz izdanja kataloga {jurisdiction}/{version} ({release}). Podnesite izjavu i priložite dokaz prije roka.",
+  "action_title": "{article}: {title}",
+  "email": {
+    "body_announced": "Objavljeno je izdanje kataloga zahtjeva {jurisdiction}/{version} „{title}”. Promjene će se primijeniti u vašoj organizaciji nakon razdoblja najave; detalji u panelu (Regulatorne promjene).",
+    "body_compliance": "Izdanje {jurisdiction}/{version} „{title}” je primijenjeno: {total} promjena u {systems} sustava UI. Nove obveze imaju korektivne mjere; izmijenjene zahtijevaju ponovnu potvrdu izjava.",
+    "body_executive": "Izdanje {jurisdiction}/{version}: {total} promjena, zahvaćenih sustava: {systems}. Odluke se odnose na kritične praznine ili preispitivanje klasifikacije — detalji u prikazu Uprave.",
+    "body_owner": "Izdanje {jurisdiction}/{version} odnosi se na sustave čiji ste vlasnik: {total} stavki za izjavu ili ponovnu potvrdu.",
+    "body_risk": "Izdanje {jurisdiction}/{version} uvodi nove kritične zahtjeve za sustave u produkciji ili prijedloge preispitivanja klasifikacije. Razine rizika nisu automatski promijenjene.",
+    "body_technical": "Izdanje {jurisdiction}/{version} mijenja tehničke zahtjeve (zapisi, nadzor, otpornost, registracija). Provjerite konfiguraciju pristupnika i integracija.",
+    "footer": "Automatska poruka iz GOVai. Sadrži samo metapodatke izdanja i nazive sustava.",
+    "link": "Panel: {url}",
+    "subject_announced": "GOVai: nadolazeće regulatorne promjene — {jurisdiction}/{version}",
+    "subject_compliance": "GOVai: regulatorne promjene primijenjene — {jurisdiction}/{version}",
+    "subject_executive": "GOVai: sažetak regulatornih promjena — {jurisdiction}/{version}",
+    "subject_owner": "GOVai: nove obveze za vaše sustave UI — {jurisdiction}/{version}",
+    "subject_risk": "GOVai: regulatorne promjene zahtijevaju pozornost rizika — {jurisdiction}/{version}",
+    "subject_technical": "GOVai: promjene tehničkih zahtjeva — {jurisdiction}/{version}"
+  },
+  "errors": {
+    "not_found": "Takva obavijest ne postoji."
+  }
+}

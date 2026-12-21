@@ -1,0 +1,89 @@
+{
+  "changes": {
+    "action": "acción: {status}",
+    "all": "todos",
+    "announcedAt": "anunciada {date}",
+    "clearRelease": "todas las versiones",
+    "cols": {
+      "deltas": "Cambios",
+      "published": "Publicada",
+      "release": "Versión",
+      "status": "Estado",
+      "systems": "Sistemas"
+    },
+    "count": "{n} cambios",
+    "effectiveFrom": "vigente desde {date}",
+    "empty": "Sin cambios para los filtros seleccionados.",
+    "filterKind": "Tipo",
+    "noReleases": "Aún no se ha aplicado ninguna versión en esta organización.",
+    "releasesTitle": "Versiones",
+    "subtitle": "Versiones del catálogo de requisitos aplicadas en la organización y sus efectos por sistema de IA.",
+    "title": "Cambios normativos"
+  },
+  "kinds": {
+    "changed_revalidate": "requiere revalidación",
+    "classification_review": "revisión de clasificación propuesta",
+    "date_shift": "plazo desplazado",
+    "new_gap": "nueva brecha",
+    "relaxed": "relajado",
+    "withdrawn": "retirado"
+  },
+  "notifications": {
+    "audience": {
+      "compliance": "Cumplimiento",
+      "executive": "dirección",
+      "owner": "responsable del sistema",
+      "risk": "riesgo",
+      "technical": "TI"
+    },
+    "emailed": "correo enviado",
+    "empty": "Sin notificaciones.",
+    "kinds": {
+      "announced": "Próximos cambios normativos — {jurisdiction}/{version}",
+      "applied": "Cambios normativos aplicados — {jurisdiction}/{version}"
+    },
+    "markAll": "Marcar todas como leídas",
+    "markRead": "Marcar como leída",
+    "subtitle": "{unread} sin leer",
+    "summary": {
+      "announced": "{title} — se aplicará tras la ventana de anuncio; revisa los cambios con antelación.",
+      "compliance": "{title}: {total} cambios en {systems} sistemas — las nuevas obligaciones tienen acciones, las modificadas requieren revalidación.",
+      "executive": "{title}: {total} cambios, {systems} sistemas afectados — se requieren decisiones.",
+      "owner": "{title}: {total} elementos que declarar o revalidar en tus sistemas.",
+      "risk": "{title}: nuevos requisitos críticos en producción o propuestas de revisión de clasificación ({total} cambios).",
+      "technical": "{title}: cambios en requisitos técnicos ({total})."
+    },
+    "title": "Notificaciones"
+  },
+  "rollouts": {
+    "cols": {
+      "deltas": "Cambios",
+      "status": "Estado",
+      "systems": "Sistemas",
+      "tenant": "Organización",
+      "updated": "Actualizado"
+    },
+    "empty": "Ninguna organización ha sido cubierta aún por esta versión.",
+    "ran": "Ejecución: {applied} aplicadas · {announced} anunciadas · {failed} errores · {emails} correos",
+    "retry": "Reintentar",
+    "run": "Ejecutar ahora",
+    "status": {
+      "announced": "anunciado",
+      "applied": "aplicado",
+      "failed": "error",
+      "pending": "pendiente"
+    },
+    "title": "Despliegue en organizaciones"
+  },
+  "system": {
+    "empty": "Ninguna versión del catálogo ha cambiado aún las obligaciones de este sistema.",
+    "overall": {
+      "compliant": "conforme",
+      "gaps": "brechas",
+      "unknown": "sin evaluar",
+      "upcoming_gaps": "brechas próximas"
+    },
+    "snapshot": "última instantánea {version}: {overall} · brechas {gaps} · próximas {upcoming} · {date}",
+    "title": "Cambios normativos"
+  }
+}

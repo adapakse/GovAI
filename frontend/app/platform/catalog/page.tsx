@@ -8,7 +8,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import {
   api, downloadLegalDocument, uploadLegalDocument, CatalogItem, CatalogItemBody, CatalogRelease, LegalDocument, LegalSource,
-  RiskLevel,
+  RiskLevel, ReleaseRollout,
 } from '@/lib/api';
 import { useAuth } from '@/components/AuthProvider';
 import { ConfirmModal, Modal } from '@/components/SecretModal';
@@ -206,6 +206,7 @@ export default function CatalogPage() {
                 </div>
                 {!editable && <p className="text-xs text-mgray mt-2">{t('lockedHint')}</p>}
               </div>
+              {(selected.status === 'published' || selected.status === 'superseded') && <RolloutsPanel releaseId={selected.id} />}
 
               <div className={PANEL}>
                 <table className="w-full text-sm">
@@ -337,6 +338,50 @@ export default function CatalogPage() {
       {deleteItem && (
         <ConfirmModal title={t('deleteItemTitle')} message={`${deleteItem.article_ref} · ${deleteItem.requirement_title}`} confirmLabel={t('delete')} danger busy={busy}
           onConfirm={removeItem} onCancel={() => setDeleteItem(null)} />
+      )}
+    </div>
+  );
+}
+
+// ── Wdrożenia wydania w organizacjach (041): stan per organizacja, ponowienie, natychmiastowy przebieg ──
+function RolloutsPanel({ releaseId }: { releaseId: string }) {
+  const t = useTranslations('regulatory');
+  const fmt = useFormat();
+  const [rows, setRows] = useState<ReleaseRollout[]>([]);
+  const [msg, setMsg] = useState('');
+  const load = useCallback(() => { api.platform.catalog.rollouts(releaseId).then(setRows).catch(() => setRows([])); }, [releaseId]);
+  useEffect(() => { load(); }, [load]);
+  const run = async () => { try { const r = await api.platform.catalog.runRollouts(); setMsg(t('rollouts.ran', r)); load(); } catch (e) { setMsg(e instanceof Error ? e.message : String(e)); } };
+  const retry = async (tenantId: string) => { try { await api.platform.catalog.retryRollout(releaseId, tenantId); load(); } catch (e) { setMsg(e instanceof Error ? e.message : String(e)); } };
+  const style: Record<string, string> = { pending: 'border-blue/40 text-mgray', announced: 'border-orange-700 text-orange-300', applied: 'border-green-700 text-green-300', failed: 'border-red-700 text-red-300' };
+  return (
+    <div className={PANEL}>
+      <div className="p-4 border-b border-blue/20 flex items-center justify-between gap-3">
+        <h3 className="text-sm font-semibold text-white">{t('rollouts.title')}</h3>
+        <div className="flex items-center gap-3">
+          {msg && <span className="text-xs text-mgray">{msg}</span>}
+          <button onClick={run} className={`${BTN} border border-teal/40 text-teal`}>{t('rollouts.run')}</button>
+        </div>
+      </div>
+      {rows.length === 0 ? <div className="p-4 text-sm text-mgray">{t('rollouts.empty')}</div> : (
+        <table className="w-full text-sm">
+          <thead><tr className="text-xs uppercase tracking-wider text-mgray border-b border-blue/20">
+            <th className="text-left px-3 py-2">{t('rollouts.cols.tenant')}</th><th className="text-left px-3 py-2">{t('rollouts.cols.status')}</th>
+            <th className="text-right px-3 py-2">{t('rollouts.cols.systems')}</th><th className="text-right px-3 py-2">{t('rollouts.cols.deltas')}</th>
+            <th className="text-left px-3 py-2">{t('rollouts.cols.updated')}</th><th className="px-3 py-2" /></tr></thead>
+          <tbody className="divide-y divide-blue/10">
+            {rows.map(r => (
+              <tr key={r.id}>
+                <td className="px-3 py-2 text-white">{r.tenant_name} <span className="text-xs text-mgray">({r.tenant_slug})</span></td>
+                <td className="px-3 py-2"><span className={`text-[10px] px-1.5 py-0.5 rounded border ${style[r.status]}`}>{t(`rollouts.status.${r.status}`)}</span>{r.error && <span className="block text-[11px] text-red-300 mt-0.5 truncate max-w-xs" title={r.error}>{r.error}</span>}</td>
+                <td className="px-3 py-2 text-right text-mgray">{r.systems_total}</td>
+                <td className="px-3 py-2 text-right text-white">{r.deltas_total}</td>
+                <td className="px-3 py-2 text-mgray text-xs">{fmt.dateTime(r.updated_at)}</td>
+                <td className="px-3 py-2 text-right">{r.status !== 'applied' && <button onClick={() => retry(r.tenant_id)} className={`${BTN} border border-blue/30 text-mgray`}>{t('rollouts.retry')}</button>}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       )}
     </div>
   );

@@ -66,6 +66,7 @@ export default function WorkspacePage() {
         <div>
           <h1 className="text-2xl font-bold text-white">{t(`kinds.${kind}.title`)}</h1>
           <p className="text-mgray text-sm mt-0.5">{t(`kinds.${kind}.subtitle`)}</p>
+          {kind === 'compliance' && <Link href="/compliance/changes" className="text-xs text-teal hover:underline">{t('goChanges')}</Link>}
         </div>
         {canSnap && (
           <form className="flex items-center gap-2" onSubmit={e => { e.preventDefault(); void saveSnapshot(); }}>

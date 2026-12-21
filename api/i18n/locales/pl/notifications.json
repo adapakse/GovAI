@@ -1,0 +1,23 @@
+{
+  "action_description": "Nowy obowiązek z wydania katalogu {jurisdiction}/{version} ({release}). Złóż deklarację i dołącz dowód przed terminem.",
+  "action_title": "{article}: {title}",
+  "email": {
+    "body_announced": "Opublikowano wydanie katalogu wymagań {jurisdiction}/{version} „{title}”. Zmiany zostaną wdrożone w Twojej organizacji po oknie zapowiedzi; szczegóły w panelu (Zmiany przepisów).",
+    "body_compliance": "Wydanie {jurisdiction}/{version} „{title}” zostało wdrożone: {total} zmian w {systems} systemach AI. Nowe obowiązki mają zadania naprawcze, zmienione wymagają ponownej walidacji deklaracji.",
+    "body_executive": "Wydanie {jurisdiction}/{version}: {total} zmian, dotkniętych systemów: {systems}. Wymagane decyzje dotyczą luk krytycznych lub przeglądu klasyfikacji — szczegóły w widoku Zarządu.",
+    "body_owner": "Wydanie {jurisdiction}/{version} dotyczy systemów, których jesteś właścicielem: {total} pozycji do zadeklarowania lub ponownej walidacji.",
+    "body_risk": "Wydanie {jurisdiction}/{version} wprowadza nowe wymagania krytyczne dla systemów w produkcji lub propozycje przeglądu klasyfikacji. Poziom ryzyka nie został zmieniony automatycznie.",
+    "body_technical": "Wydanie {jurisdiction}/{version} zmienia wymagania techniczne (logi, nadzór, odporność, rejestracja). Sprawdź konfigurację bramek i integracji.",
+    "footer": "Wiadomość automatyczna z GOVai. Treść zawiera tylko metadane wydania i nazwy systemów.",
+    "link": "Panel: {url}",
+    "subject_announced": "GOVai: nadchodzące zmiany przepisów — {jurisdiction}/{version}",
+    "subject_compliance": "GOVai: zmiany przepisów wdrożone — {jurisdiction}/{version}",
+    "subject_executive": "GOVai: podsumowanie zmian przepisów — {jurisdiction}/{version}",
+    "subject_owner": "GOVai: nowe obowiązki dla Twoich systemów AI — {jurisdiction}/{version}",
+    "subject_risk": "GOVai: zmiany przepisów wymagają uwagi ryzyka — {jurisdiction}/{version}",
+    "subject_technical": "GOVai: zmiany wymagań technicznych — {jurisdiction}/{version}"
+  },
+  "errors": {
+    "not_found": "Nie ma takiego powiadomienia."
+  }
+}

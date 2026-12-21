@@ -1,0 +1,89 @@
+{
+  "changes": {
+    "action": "ação: {status}",
+    "all": "todas",
+    "announcedAt": "anunciada {date}",
+    "clearRelease": "todas as edições",
+    "cols": {
+      "deltas": "Alterações",
+      "published": "Publicada",
+      "release": "Edição",
+      "status": "Estado",
+      "systems": "Sistemas"
+    },
+    "count": "{n} alterações",
+    "effectiveFrom": "em vigor desde {date}",
+    "empty": "Sem alterações para os filtros selecionados.",
+    "filterKind": "Tipo",
+    "noReleases": "Ainda não foi aplicada nenhuma edição nesta organização.",
+    "releasesTitle": "Edições",
+    "subtitle": "Edições do catálogo de requisitos aplicadas na organização e os seus efeitos por sistema de IA.",
+    "title": "Alterações regulamentares"
+  },
+  "kinds": {
+    "changed_revalidate": "revalidação necessária",
+    "classification_review": "revisão da classificação proposta",
+    "date_shift": "prazo adiado",
+    "new_gap": "nova lacuna",
+    "relaxed": "atenuado",
+    "withdrawn": "retirado"
+  },
+  "notifications": {
+    "audience": {
+      "compliance": "Conformidade",
+      "executive": "direção",
+      "owner": "responsável do sistema",
+      "risk": "risco",
+      "technical": "TI"
+    },
+    "emailed": "e-mail enviado",
+    "empty": "Sem notificações.",
+    "kinds": {
+      "announced": "Alterações regulamentares a chegar — {jurisdiction}/{version}",
+      "applied": "Alterações regulamentares aplicadas — {jurisdiction}/{version}"
+    },
+    "markAll": "Marcar todas como lidas",
+    "markRead": "Marcar como lida",
+    "subtitle": "{unread} por ler",
+    "summary": {
+      "announced": "{title} — aplicação após a janela de anúncio; reveja as alterações antecipadamente.",
+      "compliance": "{title}: {total} alterações em {systems} sistemas — as novas obrigações têm ações, as alteradas exigem revalidação.",
+      "executive": "{title}: {total} alterações, {systems} sistemas afetados — decisões necessárias.",
+      "owner": "{title}: {total} itens a declarar ou revalidar nos seus sistemas.",
+      "risk": "{title}: novos requisitos críticos em produção ou propostas de revisão da classificação ({total} alterações).",
+      "technical": "{title}: alterações de requisitos técnicos ({total})."
+    },
+    "title": "Notificações"
+  },
+  "rollouts": {
+    "cols": {
+      "deltas": "Alterações",
+      "status": "Estado",
+      "systems": "Sistemas",
+      "tenant": "Organização",
+      "updated": "Atualizado"
+    },
+    "empty": "Nenhuma organização foi ainda abrangida por esta edição.",
+    "ran": "Execução: {applied} aplicadas · {announced} anunciadas · {failed} erros · {emails} e-mails",
+    "retry": "Repetir",
+    "run": "Executar agora",
+    "status": {
+      "announced": "anunciado",
+      "applied": "aplicado",
+      "failed": "erro",
+      "pending": "pendente"
+    },
+    "title": "Implementação nas organizações"
+  },
+  "system": {
+    "empty": "Nenhuma edição do catálogo alterou ainda as obrigações deste sistema.",
+    "overall": {
+      "compliant": "conforme",
+      "gaps": "lacunas",
+      "unknown": "não avaliado",
+      "upcoming_gaps": "lacunas futuras"
+    },
+    "snapshot": "último instantâneo {version}: {overall} · lacunas {gaps} · futuras {upcoming} · {date}",
+    "title": "Alterações regulamentares"
+  }
+}

@@ -509,6 +509,33 @@ export interface Evidence {
   review_status: 'pending' | 'accepted' | 'rejected'; review_note: string | null; reviewed_at: string | null;
   created_at: string; uploaded_by: string | null; uploaded_by_name: string | null; reviewed_by_name: string | null; requirement_ids: string[];
 }
+// Zmiany przepisów i powiadomienia (041)
+export type DeltaKind = 'new_gap' | 'changed_revalidate' | 'relaxed' | 'withdrawn' | 'date_shift' | 'classification_review';
+export type RolloutStatus = 'pending' | 'announced' | 'applied' | 'failed';
+export interface ComplianceDelta {
+  id: string; system_id: string; system_name: string; from_release_id: string | null; to_release_id: string;
+  jurisdiction: string; release_version: string; release_title: string; published_at: string | null;
+  kind: DeltaKind; requirement_id: string | null; requirement_key: string | null; article_ref: string | null; title: string;
+  severity: Severity; effective_from: string | null; action_id: string | null; action_status: ActionStatus | null;
+  action_due_date: string | null; created_at: string;
+}
+export interface ComplianceChangeRelease {
+  id: string; jurisdiction: string; version: string; title: string; published_at: string | null; effective_from: string | null;
+  rollout_status: RolloutStatus; announced_at: string | null; applied_at: string | null; deltas: number; systems: number;
+}
+export interface ComplianceSnapshot {
+  id: string; release_id: string | null; release_version: string | null; jurisdiction: string;
+  overall: 'compliant' | 'gaps' | 'upcoming_gaps' | 'unknown'; gaps: number; upcoming_gaps: number; computed_at: string;
+}
+export interface Notification {
+  id: string; kind: string; object_type: string | null; object_id: string | null; payload: Record<string, unknown>;
+  read_at: string | null; sent_email_at: string | null; created_at: string;
+}
+export interface ReleaseRollout {
+  id: string; tenant_id: string; tenant_slug: string; tenant_name: string; status: RolloutStatus; announced_at: string | null;
+  applied_at: string | null; attempts: number; error: string | null; systems_total: number; deltas_total: number; updated_at: string;
+}
+
 export interface RemediationAction {
   id: string; system_id: string; system_name: string; requirement_id: string | null; article_ref: string | null; risk_id: string | null;
   title: string; description: string | null; severity: Severity; status: ActionStatus; source: string;
@@ -614,6 +641,18 @@ export interface BudgetAlert {
 }
 
 export const api = {
+  notifications: {
+    list: (limit = 50, offset = 0, unreadOnly = false) => get<{ items: Notification[]; unread: number; limit: number; offset: number }>(`/notifications?limit=${limit}&offset=${offset}${unreadOnly ? '&unread_only=true' : ''}`),
+    unreadCount: () => get<{ unread: number }>('/notifications/unread-count'),
+    read: (id: string) => post<{ ok: boolean }>(`/notifications/${id}/read`, {}),
+    readAll: () => post<{ marked: number }>('/notifications/read-all', {}),
+  },
+  regulatory: {
+    changes: (params: { system_id?: string; release_id?: string } = {}) => {
+      const q = new URLSearchParams(Object.entries(params).filter(([, v]) => v) as [string, string][]).toString();
+      return get<{ releases: ComplianceChangeRelease[]; items: ComplianceDelta[] }>(`/compliance/changes${q ? `?${q}` : ''}`);
+    },
+  },
   aiSystems: {
     list: (params: Record<string, string> = {}) =>
       get<AiSystem[]>(`/ai-systems${Object.keys(params).length ? `?${new URLSearchParams(params)}` : ''}`),
@@ -642,6 +681,7 @@ export const api = {
     createAction: (id: string, body: Partial<RemediationAction>) => post<RemediationAction>(`/ai-systems/${id}/actions`, body),
     updateAction: (id: string, aid: string, body: Partial<RemediationAction>) => patch<RemediationAction>(`/ai-systems/${id}/actions/${aid}`, body),
     risks: (id: string) => get<Risk[]>(`/ai-systems/${id}/risks`),
+    changes: (id: string) => get<{ items: ComplianceDelta[]; snapshots: ComplianceSnapshot[] }>(`/ai-systems/${id}/compliance/changes`),
     createRisk: (id: string, body: Partial<Risk>) => post<Risk>(`/ai-systems/${id}/risks`, body),
     updateRisk: (id: string, rid: string, body: Partial<Risk>) => patch<Risk>(`/ai-systems/${id}/risks/${rid}`, body),
     allActions: (open = false) => get<RemediationAction[]>(`/assessment/actions${open ? '?open=true' : ''}`),
@@ -829,6 +869,9 @@ export const api = {
       createSource: (body: Record<string, unknown>) => post<LegalSource>('/platform/catalog/sources', body),
       updateSource: (id: string, body: Record<string, unknown>) => patch<LegalSource>(`/platform/catalog/sources/${id}`, body),
       documents: (sourceId: string) => get<LegalDocument[]>(`/platform/catalog/sources/${sourceId}/documents`),
+      rollouts: (releaseId: string) => get<ReleaseRollout[]>(`/platform/catalog/releases/${releaseId}/rollouts`),
+      retryRollout: (releaseId: string, tenantId: string) => post<{ ok: boolean }>(`/platform/catalog/releases/${releaseId}/rollouts/${tenantId}/retry`, {}),
+      runRollouts: () => post<{ applied: number; announced: number; failed: number; emails: number }>('/platform/catalog/rollouts/run', {}),
     },
   },
 };

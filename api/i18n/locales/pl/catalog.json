@@ -21,6 +21,7 @@
     "release_exists": "Wydanie o tej wersji już istnieje w tej jurysdykcji.",
     "release_locked": "Wydanie opublikowane lub zastąpione — zmiany tylko w nowym wydaniu.",
     "release_not_found": "Nie ma takiego wydania katalogu.",
+    "rollout_not_found": "Brak wdrożenia tego wydania w tej organizacji (albo jest już zastosowane).",
     "source_exists": "Źródło o tym kluczu już istnieje.",
     "source_fields_required": "Źródło wymaga klucza, jurysdykcji, rodzaju, tytułu i adresu.",
     "source_not_found": "Nie ma takiego źródła prawa.",

@@ -14,10 +14,10 @@ from i18n import DEFAULT_LOCALE, match_locale, set_locale
 from services import evidence_storage
 from routers import (
     agents, audit, auth, compliance, dashboard, demo, edge, gateways, oversight, platform,
-    policies, providers, public, reports, settings as settings_router, usage, ai_systems, legal_sources, lifecycle, assessment, workspace, snapshots, catalog,
+    policies, providers, public, reports, settings as settings_router, usage, ai_systems, legal_sources, lifecycle, assessment, workspace, snapshots, notifications, regulatory as regulatory_router, catalog,
 )
 from routers.dashboard import set_redis
-from services import budget_alerts, oversight_ttl, settings_service
+from services import budget_alerts, oversight_ttl, regulatory, settings_service
 
 logging.basicConfig(
     level=logging.INFO,
@@ -49,10 +49,12 @@ async def lifespan(app: FastAPI):
     ttl_task = asyncio.create_task(oversight_ttl.ttl_loop(redis))
     # Powiadomienia o budżecie agentów (e-mail; jedno na agenta, miesiąc i poziom — UNIQUE w bazie).
     budget_task = asyncio.create_task(budget_alerts.alert_loop())
+    # Wdrożenia opublikowanych wydań katalogu w organizacjach: migawki, różnice, zadania, powiadomienia (041).
+    rollout_task = asyncio.create_task(regulatory.rollout_loop())
     logger.info("GovAI API gotowa")
     yield
 
-    for task in (refresh_task, ttl_task, budget_task):
+    for task in (refresh_task, ttl_task, budget_task, rollout_task):
         task.cancel()
         try:
             await task
@@ -135,6 +137,8 @@ app.include_router(ai_systems.router)
 app.include_router(assessment.router)
 app.include_router(workspace.router)  # /ai-systems/{id}/obligations|evidence|actions|risks, /assessment/*
 app.include_router(snapshots.router)  # /workspace/{kind}/snapshots — migawki pakietów (039)
+app.include_router(notifications.router)  # /notifications — skrzynka powiadomień (041)
+app.include_router(regulatory_router.router)  # /compliance/changes, /ai-systems/{id}/compliance/changes (041)
 app.include_router(catalog.router)  # /platform/catalog — wydania katalogu wymagań (040)
 app.include_router(legal_sources.router)
 
