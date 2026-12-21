@@ -114,7 +114,6 @@
       "priority": "Prioritate",
       "recommendation": "Recomandare"
     },
-    "registryRetiredNote": "{n} agenți retrași omiși — nu fac parte din starea registrului sau din distribuția riscului; apelurile lor din perioadă rămân în statisticile de activitate.",
     "risk": {
       "agentCount": "Număr de agenți",
       "agents": "Agenți",

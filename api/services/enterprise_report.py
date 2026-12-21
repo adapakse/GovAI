@@ -75,6 +75,11 @@ Jak czytać dane o danych osobowych:
 - "wykrycia_pii_wg_akcji" mówi, co zrobiono z wykrytymi danymi (allow/audit = przepuszczone zgodnie z profilem,
   pseudonymize/mask = ukryte przed modelem, block = zatrzymane).
 - "blokady" obejmują wszystkie polityki (finansowe, prompt injection, dane osobowe) — nie utożsamiaj ich z PII.
+- Składowa "dane_osobowe_u_agenta_bez_deklaracji" to sygnał do weryfikacji: albo deklaracja agenta w rejestrze
+  jest niekompletna, albo skaner rozpoznał dane osobowe fałszywie (np. nazwiska w nazwach firm). Zalecaj
+  sprawdzenie, nie stwierdzaj naruszenia.
+- Z samych liczb nie wyciągaj wniosku o naruszeniu przepisów ani o działaniu systemów poza rejestrem.
+  Wszystkie agenty w danych są zarejestrowane. Pisz o sygnałach i o tym, co zweryfikować.
 
 Streszczenie powinno:
 1. Ocenić ogólny stan zarządzania AI w organizacji
@@ -123,8 +128,9 @@ async def collect_enterprise_data(days: int = 30) -> dict:
 
     # ── Agenci ────────────────────────────────────────────────────────────────
     # Rejestr bieżący = bez wycofanych (retired): wycofany agent nie liczy się do stanu zarządzania AI,
-    # rozkładu ryzyka, listy wysokiego ryzyka ani zaległych przeglądów. Jego wywołania z okresu zostają
-    # w statystykach (sekcja 5, per_agent z audit_log), bo to historia, nie stan rejestru.
+    # rozkładu ryzyka, listy wysokiego ryzyka ani zaległych przeglądów i raport o nim nie wspomina
+    # (decyzja 2026-12-21: wycofani to zwykle poprzednie wersje wpisu po ponownej rejestracji, nie zdarzenie).
+    # Jego wywołania z okresu zostają w statystykach (sekcja 5, per_agent z audit_log), bo to historia.
     agents = await pool.fetch(
         """SELECT id, name, risk_level, status, requires_oversight,
                   model_id, team, monthly_budget_eur, owner_name,
@@ -135,7 +141,6 @@ async def collect_enterprise_data(days: int = 30) -> dict:
            WHERE status <> 'retired'
            ORDER BY risk_level, name"""
     )
-    retired_count = int(await pool.fetchval("SELECT COUNT(*) FROM agents WHERE status = 'retired'") or 0)
     agents_list = []
     for a in agents:
         d = _row(a)
@@ -213,6 +218,8 @@ async def collect_enterprise_data(days: int = 30) -> dict:
     # zadeklarowanego jako przetwarzający dane osobowe (transkrypcje, osoby kontaktowe, pasażerowie)
     # to normalna praca, nie zdarzenie. „Incydent PII” = zdarzenie niezgodne z profilem lub deklaracją
     # agenta — definicja w PII_INCIDENT_COMPONENTS, wspólna dla KPI, sekcji 6 PDF i streszczenia.
+    # Wpisy bez istniejącego agenta (usunięty albo nierozpoznany w bramce) nie liczą się do „bez deklaracji”
+    # — nie ma deklaracji, z którą można je porównać.
     pii_summary = await pool.fetchrow(
         """SELECT
             COUNT(*) FILTER (WHERE l.policy_result = 'blocked'
@@ -222,7 +229,8 @@ async def collect_enterprise_data(days: int = 30) -> dict:
             COUNT(*) FILTER (WHERE (l.pii_count > 0 OR
                                     (jsonb_typeof(l.metadata->'output_pii') = 'array'
                                      AND jsonb_array_length(l.metadata->'output_pii') > 0))
-                               AND COALESCE(a.processes_personal_data, false) = false)  AS pii_undeclared,
+                               AND a.id IS NOT NULL
+                               AND NOT COALESCE(a.processes_personal_data, false))     AS pii_undeclared,
             COUNT(*) FILTER (WHERE jsonb_typeof(l.metadata->'output_pii') = 'array'
                                AND jsonb_array_length(l.metadata->'output_pii') > 0)     AS pii_output_calls
         FROM audit_log l
@@ -314,7 +322,6 @@ async def collect_enterprise_data(days: int = 30) -> dict:
         "period_days": days,
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "agents": agents_list,
-        "retired_count": retired_count,
         "kpi": kpi_dict,
         "per_agent": [_row(r) for r in per_agent],
         "daily": [_row(r) for r in daily],
@@ -344,7 +351,6 @@ async def generate_enterprise_narrative(data: dict) -> str:
         "okres_dni": days,
         "agenci_łącznie": n_agents,
         "agenci_wysokie_ryzyko": n_high,
-        "agenci_wycofani_poza_rejestrem": int(data.get("retired_count") or 0),
         "agenci_przetwarzajacy_dane_osobowe": int(kpi.get("agents_declared_pd") or 0),
         "wywołania_łącznie": total,
         "blokady": blocked,
@@ -679,10 +685,8 @@ def render_enterprise_pdf(data: dict, narrative: str) -> bytes:
 
     story += [
         _tbl(agent_rows, [4.5*cm, 2.3*cm, 2.3*cm, 1.5*cm, 1.8*cm, 1.8*cm, 2.2*cm, 2.1*cm]),
+        Spacer(1, 0.4*cm),
     ]
-    if int(data.get("retired_count") or 0) > 0:
-        story.append(_p(t(P + "registryRetiredNote", n=int(data["retired_count"])), S["small"]))
-    story.append(Spacer(1, 0.4*cm))
 
     # ══════════════════════════════════════════════════════════════════════════
     # 5. TOP AGENCI

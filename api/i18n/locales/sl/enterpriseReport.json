@@ -114,7 +114,6 @@
       "priority": "Prioriteta",
       "recommendation": "Priporočilo"
     },
-    "registryRetiredNote": "Izpuščenih {n} umaknjenih agentov — niso del stanja registra ali porazdelitve tveganja; njihovi klici v obdobju ostajajo v statistiki dejavnosti.",
     "risk": {
       "agentCount": "Število agentov",
       "agents": "Agenti",

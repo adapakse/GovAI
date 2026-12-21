@@ -114,7 +114,6 @@
       "priority": "Priorytet",
       "recommendation": "Zalecenie"
     },
-    "registryRetiredNote": "Pominięto {n} wycofanych agentów — nie wchodzą do stanu rejestru ani rozkładu ryzyka; ich wywołania z okresu pozostają w statystykach aktywności.",
     "risk": {
       "agentCount": "Liczba agentów",
       "agents": "Agenci",

@@ -114,7 +114,6 @@
       "priority": "Priorité",
       "recommendation": "Recommandation"
     },
-    "registryRetiredNote": "{n} agents retirés omis — ils ne font pas partie de l'état du registre ni de la répartition des risques ; leurs appels de la période restent dans les statistiques d'activité.",
     "risk": {
       "agentCount": "Nombre d’agents",
       "agents": "Agents",

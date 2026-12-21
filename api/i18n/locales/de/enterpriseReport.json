@@ -114,7 +114,6 @@
       "priority": "Priorität",
       "recommendation": "Empfehlung"
     },
-    "registryRetiredNote": "{n} stillgelegte Agenten ausgelassen — sie zählen nicht zum Registerstand oder zur Risikoverteilung; ihre Aufrufe im Zeitraum bleiben in der Aktivitätsstatistik.",
     "risk": {
       "agentCount": "Anzahl der KI-Agenten",
       "agents": "KI-Agenten",
