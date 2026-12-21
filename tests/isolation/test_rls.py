@@ -124,6 +124,9 @@ INSERT_FOREIGN = {
               "VALUES ($1, (SELECT id FROM ai_systems LIMIT 1), 'rls-x', 1, 1)", ()),
     "remediation_actions": ("INSERT INTO remediation_actions (tenant_id, system_id, title) "
                             "VALUES ($1, (SELECT id FROM ai_systems LIMIT 1), 'rls-x')", ()),
+    # migawki pakietów (039)
+    "snapshots": ("INSERT INTO snapshots (tenant_id, kind, title, payload, kpis) "
+                  "VALUES ($1, 'cro', 'rls-x', '{}'::jsonb, '{}'::jsonb)", ()),
 }
 
 

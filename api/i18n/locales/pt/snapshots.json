@@ -1,0 +1,140 @@
+{
+  "default_title": "Pacote {kind}",
+  "errors": {
+    "forbidden_create": "Não tem permissão para criar um instantâneo desta vista.",
+    "not_found": "Instantâneo inexistente."
+  },
+  "kinds": {
+    "board": "Conselho",
+    "ceo": "Direção",
+    "compliance": "Conformidade",
+    "cro": "CRO",
+    "cto": "CTO / TI"
+  },
+  "kpi": {
+    "actions_critical": "Ações críticas",
+    "actions_open": "Ações em aberto",
+    "actions_overdue": "Ações em atraso",
+    "approvals_pending": "Pedidos pendentes",
+    "calls_blocked": "Chamadas bloqueadas",
+    "calls_pii": "Deteções de PII",
+    "calls_total": "Chamadas pelo gateway",
+    "cost_eur": "Custo (EUR)",
+    "decisions": "Decisões no período",
+    "evidence_current": "Evidências em vigor",
+    "evidence_expiring": "Evidências a expirar/expiradas",
+    "evidence_review": "Evidências por rever",
+    "obligations_declared": "Obrigações declaradas",
+    "obligations_gaps": "Lacunas nas obrigações",
+    "obligations_validated": "Obrigações validadas",
+    "risks_high": "Riscos ≥ 15",
+    "risks_open": "Riscos em aberto",
+    "systems_high": "Sistemas de risco elevado",
+    "systems_production": "Sistemas em produção",
+    "systems_total": "Sistemas de IA"
+  },
+  "labels": {
+    "action_status": {
+      "cancelled": "cancelada",
+      "done": "concluída",
+      "in_progress": "em curso",
+      "open": "aberta"
+    },
+    "decision": {
+      "approved": "aprovado",
+      "rejected": "rejeitado"
+    },
+    "gates": {
+      "classification": "classificação",
+      "production": "produção",
+      "risk": "risco",
+      "technical": "técnica"
+    },
+    "review": {
+      "accepted": "aceite",
+      "pending": "por rever",
+      "rejected": "rejeitada"
+    },
+    "risk": {
+      "high": "elevado",
+      "limited": "limitado",
+      "minimal": "mínimo",
+      "none": "não classificado",
+      "unacceptable": "inaceitável"
+    },
+    "risk_status": {
+      "accepted": "aceite",
+      "closed": "fechado",
+      "mitigated": "mitigado",
+      "open": "aberto"
+    },
+    "severity": {
+      "critical": "crítica",
+      "major": "relevante",
+      "minor": "menor"
+    },
+    "stages": {
+      "assessment": "avaliação",
+      "pilot": "piloto",
+      "production": "produção",
+      "proposed": "proposto",
+      "rejected": "rejeitado",
+      "retired": "retirado"
+    },
+    "treatments": {
+      "accept": "aceitar",
+      "avoid": "evitar",
+      "mitigate": "mitigar",
+      "transfer": "transferir"
+    }
+  },
+  "pdf": {
+    "actions_title": "Ações corretivas",
+    "approvals_title": "Pedidos a aguardar decisão",
+    "by_risk": "Por risco",
+    "by_stage": "Por fase",
+    "cols": {
+      "action": "Ação",
+      "current": "Agora",
+      "decided": "Data",
+      "decision": "Decisão",
+      "declared": "Declaradas",
+      "delta": "Variação",
+      "due": "Prazo",
+      "evidence": "Evidência",
+      "gaps": "Lacunas",
+      "gates": "Portas pendentes",
+      "gateway": "Gateway",
+      "indicator": "Indicador",
+      "last_seen": "Último contacto",
+      "owner": "Responsável",
+      "previous": "Anterior",
+      "risk": "Risco",
+      "risk_title": "Risco",
+      "score": "Pontuação",
+      "severity": "Gravidade",
+      "since": "Desde",
+      "stage": "Fase",
+      "status": "Estado",
+      "system": "Sistema",
+      "target": "Fase-alvo",
+      "treatment": "Tratamento",
+      "valid_until": "Válida até",
+      "validated": "Validadas",
+      "version": "Versão"
+    },
+    "compared": "Comparação com o instantâneo anterior desta vista.",
+    "decisions_title": "Decisões no período",
+    "evidence_title": "Evidências a expirar ou expiradas",
+    "first": "Primeiro instantâneo desta vista — sem comparação.",
+    "footer": "Gerado pelo GOVai a partir do instantâneo {id} (período de {period} dias). O documento reflete o estado no dia em que foi guardado; os instantâneos não podem ser editados.",
+    "gateways_title": "Gateways locais",
+    "kpi_title": "Indicadores",
+    "meta": "{org} · vista: {kind} · em {date} · preparado por: {by}",
+    "none": "Sem itens.",
+    "obligations_title": "Obrigações por sistema",
+    "risks_title": "Principais riscos",
+    "stale": "sem contacto",
+    "systems_title": "Sistemas de IA"
+  }
+}

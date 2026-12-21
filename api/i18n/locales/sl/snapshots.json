@@ -1,0 +1,140 @@
+{
+  "default_title": "Paket {kind}",
+  "errors": {
+    "forbidden_create": "Nimate dovoljenja za izdelavo posnetka tega pogleda.",
+    "not_found": "Takega posnetka ni."
+  },
+  "kinds": {
+    "board": "Nadzorni svet",
+    "ceo": "Uprava",
+    "compliance": "Skladnost",
+    "cro": "CRO",
+    "cto": "CTO / IT"
+  },
+  "kpi": {
+    "actions_critical": "Kritični ukrepi",
+    "actions_open": "Odprti ukrepi",
+    "actions_overdue": "Zamujeni ukrepi",
+    "approvals_pending": "Čakajoče zahteve",
+    "calls_blocked": "Blokirani klici",
+    "calls_pii": "Zaznave PII",
+    "calls_total": "Klici prek prehoda",
+    "cost_eur": "Strošek (EUR)",
+    "decisions": "Odločitve v obdobju",
+    "evidence_current": "Veljavna dokazila",
+    "evidence_expiring": "Dokazila, ki potečejo/potekla",
+    "evidence_review": "Dokazila v pregledu",
+    "obligations_declared": "Prijavljene obveznosti",
+    "obligations_gaps": "Vrzeli v obveznostih",
+    "obligations_validated": "Potrjene obveznosti",
+    "risks_high": "Tveganja ≥ 15",
+    "risks_open": "Odprta tveganja",
+    "systems_high": "Sistemi visokega tveganja",
+    "systems_production": "Sistemi v produkciji",
+    "systems_total": "Sistemi UI"
+  },
+  "labels": {
+    "action_status": {
+      "cancelled": "preklican",
+      "done": "končan",
+      "in_progress": "v teku",
+      "open": "odprt"
+    },
+    "decision": {
+      "approved": "odobreno",
+      "rejected": "zavrnjeno"
+    },
+    "gates": {
+      "classification": "razvrstitev",
+      "production": "produkcija",
+      "risk": "tveganje",
+      "technical": "tehnična"
+    },
+    "review": {
+      "accepted": "sprejeto",
+      "pending": "v pregledu",
+      "rejected": "zavrnjeno"
+    },
+    "risk": {
+      "high": "visoko",
+      "limited": "omejeno",
+      "minimal": "minimalno",
+      "none": "nerazvrščeno",
+      "unacceptable": "nesprejemljivo"
+    },
+    "risk_status": {
+      "accepted": "sprejeto",
+      "closed": "zaprto",
+      "mitigated": "ublaženo",
+      "open": "odprto"
+    },
+    "severity": {
+      "critical": "kritično",
+      "major": "pomembno",
+      "minor": "manjše"
+    },
+    "stages": {
+      "assessment": "ocena",
+      "pilot": "pilot",
+      "production": "produkcija",
+      "proposed": "predlagan",
+      "rejected": "zavrnjen",
+      "retired": "umaknjen"
+    },
+    "treatments": {
+      "accept": "sprejeti",
+      "avoid": "izogniti se",
+      "mitigate": "ublažiti",
+      "transfer": "prenesti"
+    }
+  },
+  "pdf": {
+    "actions_title": "Popravni ukrepi",
+    "approvals_title": "Zahteve, ki čakajo na odločitev",
+    "by_risk": "Po tveganju",
+    "by_stage": "Po fazi",
+    "cols": {
+      "action": "Ukrep",
+      "current": "Zdaj",
+      "decided": "Datum",
+      "decision": "Odločitev",
+      "declared": "Prijavljeno",
+      "delta": "Sprememba",
+      "due": "Rok",
+      "evidence": "Dokazilo",
+      "gaps": "Vrzeli",
+      "gates": "Čakajoča vrata",
+      "gateway": "Prehod",
+      "indicator": "Kazalnik",
+      "last_seen": "Zadnji stik",
+      "owner": "Lastnik",
+      "previous": "Prej",
+      "risk": "Tveganje",
+      "risk_title": "Tveganje",
+      "score": "Ocena",
+      "severity": "Resnost",
+      "since": "Od",
+      "stage": "Faza",
+      "status": "Stanje",
+      "system": "Sistem",
+      "target": "Ciljna faza",
+      "treatment": "Obravnava",
+      "valid_until": "Velja do",
+      "validated": "Potrjeno",
+      "version": "Različica"
+    },
+    "compared": "Primerjava s prejšnjim posnetkom tega pogleda.",
+    "decisions_title": "Odločitve v obdobju",
+    "evidence_title": "Dokazila, ki potečejo ali so potekla",
+    "first": "Prvi posnetek tega pogleda — brez primerjave.",
+    "footer": "Ustvarjeno z GOVai iz posnetka {id} (obdobje {period} dni). Dokument odraža stanje na dan shranjevanja; posnetkov ni mogoče urejati.",
+    "gateways_title": "Lokalni prehodi",
+    "kpi_title": "Kazalniki",
+    "meta": "{org} · pogled: {kind} · stanje na {date} · pripravil(a): {by}",
+    "none": "Ni postavk.",
+    "obligations_title": "Obveznosti po sistemih",
+    "risks_title": "Največja tveganja",
+    "stale": "ni stika",
+    "systems_title": "Sistemi UI"
+  }
+}

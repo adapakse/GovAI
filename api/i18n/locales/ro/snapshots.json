@@ -1,0 +1,140 @@
+{
+  "default_title": "Pachet {kind}",
+  "errors": {
+    "forbidden_create": "Nu aveți permisiunea de a crea un instantaneu al acestei vizualizări.",
+    "not_found": "Nu există un astfel de instantaneu."
+  },
+  "kinds": {
+    "board": "Consiliu",
+    "ceo": "Conducere",
+    "compliance": "Conformitate",
+    "cro": "CRO",
+    "cto": "CTO / IT"
+  },
+  "kpi": {
+    "actions_critical": "Acțiuni critice",
+    "actions_open": "Acțiuni deschise",
+    "actions_overdue": "Acțiuni întârziate",
+    "approvals_pending": "Cereri în așteptare",
+    "calls_blocked": "Apeluri blocate",
+    "calls_pii": "Detectări PII",
+    "calls_total": "Apeluri prin gateway",
+    "cost_eur": "Cost (EUR)",
+    "decisions": "Decizii în perioadă",
+    "evidence_current": "Dovezi curente",
+    "evidence_expiring": "Dovezi care expiră/expirate",
+    "evidence_review": "Dovezi de revizuit",
+    "obligations_declared": "Obligații declarate",
+    "obligations_gaps": "Lacune în obligații",
+    "obligations_validated": "Obligații validate",
+    "risks_high": "Riscuri ≥ 15",
+    "risks_open": "Riscuri deschise",
+    "systems_high": "Sisteme cu risc ridicat",
+    "systems_production": "Sisteme în producție",
+    "systems_total": "Sisteme de IA"
+  },
+  "labels": {
+    "action_status": {
+      "cancelled": "anulată",
+      "done": "finalizată",
+      "in_progress": "în curs",
+      "open": "deschisă"
+    },
+    "decision": {
+      "approved": "aprobat",
+      "rejected": "respins"
+    },
+    "gates": {
+      "classification": "clasificare",
+      "production": "producție",
+      "risk": "risc",
+      "technical": "tehnică"
+    },
+    "review": {
+      "accepted": "acceptată",
+      "pending": "de revizuit",
+      "rejected": "respinsă"
+    },
+    "risk": {
+      "high": "ridicat",
+      "limited": "limitat",
+      "minimal": "minim",
+      "none": "neclasificat",
+      "unacceptable": "inacceptabil"
+    },
+    "risk_status": {
+      "accepted": "acceptat",
+      "closed": "închis",
+      "mitigated": "atenuat",
+      "open": "deschis"
+    },
+    "severity": {
+      "critical": "critică",
+      "major": "majoră",
+      "minor": "minoră"
+    },
+    "stages": {
+      "assessment": "evaluare",
+      "pilot": "pilot",
+      "production": "producție",
+      "proposed": "propus",
+      "rejected": "respins",
+      "retired": "retras"
+    },
+    "treatments": {
+      "accept": "acceptare",
+      "avoid": "evitare",
+      "mitigate": "atenuare",
+      "transfer": "transfer"
+    }
+  },
+  "pdf": {
+    "actions_title": "Acțiuni corective",
+    "approvals_title": "Cereri în așteptarea deciziei",
+    "by_risk": "După risc",
+    "by_stage": "După etapă",
+    "cols": {
+      "action": "Acțiune",
+      "current": "Acum",
+      "decided": "Data",
+      "decision": "Decizie",
+      "declared": "Declarate",
+      "delta": "Schimbare",
+      "due": "Termen",
+      "evidence": "Dovadă",
+      "gaps": "Lacune",
+      "gates": "Porți în așteptare",
+      "gateway": "Gateway",
+      "indicator": "Indicator",
+      "last_seen": "Ultimul contact",
+      "owner": "Responsabil",
+      "previous": "Anterior",
+      "risk": "Risc",
+      "risk_title": "Risc",
+      "score": "Scor",
+      "severity": "Gravitate",
+      "since": "Din",
+      "stage": "Etapă",
+      "status": "Stare",
+      "system": "Sistem",
+      "target": "Etapă țintă",
+      "treatment": "Tratament",
+      "valid_until": "Valabilă până la",
+      "validated": "Validate",
+      "version": "Versiune"
+    },
+    "compared": "Comparație cu instantaneul anterior al acestei vizualizări.",
+    "decisions_title": "Decizii în perioadă",
+    "evidence_title": "Dovezi care expiră sau au expirat",
+    "first": "Primul instantaneu al acestei vizualizări — fără comparație.",
+    "footer": "Generat de GOVai din instantaneul {id} (perioadă de {period} zile). Documentul reflectă starea din ziua salvării; instantaneele nu pot fi editate.",
+    "gateways_title": "Gateway-uri locale",
+    "kpi_title": "Indicatori",
+    "meta": "{org} · vizualizare: {kind} · la {date} · întocmit de: {by}",
+    "none": "Nicio poziție.",
+    "obligations_title": "Obligații per sistem",
+    "risks_title": "Riscuri principale",
+    "stale": "fără contact",
+    "systems_title": "Sisteme de IA"
+  }
+}

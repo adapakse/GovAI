@@ -1,0 +1,140 @@
+{
+  "default_title": "Dossier {kind}",
+  "errors": {
+    "forbidden_create": "Vous n’êtes pas autorisé à créer un instantané de cette vue.",
+    "not_found": "Instantané introuvable."
+  },
+  "kinds": {
+    "board": "Conseil",
+    "ceo": "Direction",
+    "compliance": "Conformité",
+    "cro": "CRO",
+    "cto": "CTO / IT"
+  },
+  "kpi": {
+    "actions_critical": "Actions critiques",
+    "actions_open": "Actions ouvertes",
+    "actions_overdue": "Actions en retard",
+    "approvals_pending": "Demandes en attente",
+    "calls_blocked": "Appels bloqués",
+    "calls_pii": "Détections de PII",
+    "calls_total": "Appels via la passerelle",
+    "cost_eur": "Coût (EUR)",
+    "decisions": "Décisions sur la période",
+    "evidence_current": "Preuves en vigueur",
+    "evidence_expiring": "Preuves expirant/expirées",
+    "evidence_review": "Preuves à examiner",
+    "obligations_declared": "Obligations déclarées",
+    "obligations_gaps": "Lacunes d’obligations",
+    "obligations_validated": "Obligations validées",
+    "risks_high": "Risques ≥ 15",
+    "risks_open": "Risques ouverts",
+    "systems_high": "Systèmes à haut risque",
+    "systems_production": "Systèmes en production",
+    "systems_total": "Systèmes d’IA"
+  },
+  "labels": {
+    "action_status": {
+      "cancelled": "annulée",
+      "done": "terminée",
+      "in_progress": "en cours",
+      "open": "ouverte"
+    },
+    "decision": {
+      "approved": "approuvé",
+      "rejected": "rejeté"
+    },
+    "gates": {
+      "classification": "classification",
+      "production": "production",
+      "risk": "risque",
+      "technical": "technique"
+    },
+    "review": {
+      "accepted": "acceptée",
+      "pending": "à examiner",
+      "rejected": "rejetée"
+    },
+    "risk": {
+      "high": "élevé",
+      "limited": "limité",
+      "minimal": "minimal",
+      "none": "non classé",
+      "unacceptable": "inacceptable"
+    },
+    "risk_status": {
+      "accepted": "accepté",
+      "closed": "clos",
+      "mitigated": "atténué",
+      "open": "ouvert"
+    },
+    "severity": {
+      "critical": "critique",
+      "major": "majeure",
+      "minor": "mineure"
+    },
+    "stages": {
+      "assessment": "évaluation",
+      "pilot": "pilote",
+      "production": "production",
+      "proposed": "proposé",
+      "rejected": "rejeté",
+      "retired": "retiré"
+    },
+    "treatments": {
+      "accept": "accepter",
+      "avoid": "éviter",
+      "mitigate": "atténuer",
+      "transfer": "transférer"
+    }
+  },
+  "pdf": {
+    "actions_title": "Actions correctives",
+    "approvals_title": "Demandes en attente de décision",
+    "by_risk": "Par risque",
+    "by_stage": "Par étape",
+    "cols": {
+      "action": "Action",
+      "current": "Maintenant",
+      "decided": "Date",
+      "decision": "Décision",
+      "declared": "Déclarées",
+      "delta": "Évolution",
+      "due": "Échéance",
+      "evidence": "Preuve",
+      "gaps": "Lacunes",
+      "gates": "Portes en attente",
+      "gateway": "Passerelle",
+      "indicator": "Indicateur",
+      "last_seen": "Dernier contact",
+      "owner": "Responsable",
+      "previous": "Précédent",
+      "risk": "Risque",
+      "risk_title": "Risque",
+      "score": "Score",
+      "severity": "Gravité",
+      "since": "Depuis",
+      "stage": "Étape",
+      "status": "Statut",
+      "system": "Système",
+      "target": "Étape cible",
+      "treatment": "Traitement",
+      "valid_until": "Valable jusqu’au",
+      "validated": "Validées",
+      "version": "Version"
+    },
+    "compared": "Comparaison avec l’instantané précédent de cette vue.",
+    "decisions_title": "Décisions sur la période",
+    "evidence_title": "Preuves expirant ou expirées",
+    "first": "Premier instantané de cette vue — pas de comparaison.",
+    "footer": "Généré par GOVai à partir de l’instantané {id} (période de {period} jours). Le document reflète l’état au jour de l’enregistrement ; les instantanés ne sont pas modifiables.",
+    "gateways_title": "Passerelles locales",
+    "kpi_title": "Indicateurs",
+    "meta": "{org} · vue : {kind} · au {date} · préparé par : {by}",
+    "none": "Aucun élément.",
+    "obligations_title": "Obligations par système",
+    "risks_title": "Principaux risques",
+    "stale": "aucun contact",
+    "systems_title": "Systèmes d’IA"
+  }
+}

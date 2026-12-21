@@ -1,0 +1,140 @@
+{
+  "default_title": "Paket {kind}",
+  "errors": {
+    "forbidden_create": "Keine Berechtigung, einen Snapshot dieser Ansicht zu erstellen.",
+    "not_found": "Kein solcher Snapshot."
+  },
+  "kinds": {
+    "board": "Aufsichtsrat",
+    "ceo": "Vorstand",
+    "compliance": "Compliance",
+    "cro": "CRO",
+    "cto": "CTO / IT"
+  },
+  "kpi": {
+    "actions_critical": "Kritische Maßnahmen",
+    "actions_open": "Offene Maßnahmen",
+    "actions_overdue": "Überfällige Maßnahmen",
+    "approvals_pending": "Offene Anträge",
+    "calls_blocked": "Blockierte Aufrufe",
+    "calls_pii": "PII-Erkennungen",
+    "calls_total": "Gateway-Aufrufe",
+    "cost_eur": "Kosten (EUR)",
+    "decisions": "Entscheidungen im Zeitraum",
+    "evidence_current": "Aktuelle Nachweise",
+    "evidence_expiring": "Nachweise ablaufend/abgelaufen",
+    "evidence_review": "Nachweise zur Prüfung",
+    "obligations_declared": "Pflichten deklariert",
+    "obligations_gaps": "Lücken bei Pflichten",
+    "obligations_validated": "Pflichten validiert",
+    "risks_high": "Risiken ≥ 15",
+    "risks_open": "Offene Risiken",
+    "systems_high": "Hochrisiko-Systeme",
+    "systems_production": "Systeme in Produktion",
+    "systems_total": "KI-Systeme"
+  },
+  "labels": {
+    "action_status": {
+      "cancelled": "abgebrochen",
+      "done": "erledigt",
+      "in_progress": "in Arbeit",
+      "open": "offen"
+    },
+    "decision": {
+      "approved": "genehmigt",
+      "rejected": "abgelehnt"
+    },
+    "gates": {
+      "classification": "Klassifizierung",
+      "production": "Produktion",
+      "risk": "Risiko",
+      "technical": "technisch"
+    },
+    "review": {
+      "accepted": "angenommen",
+      "pending": "zur Prüfung",
+      "rejected": "abgelehnt"
+    },
+    "risk": {
+      "high": "hoch",
+      "limited": "begrenzt",
+      "minimal": "minimal",
+      "none": "nicht klassifiziert",
+      "unacceptable": "inakzeptabel"
+    },
+    "risk_status": {
+      "accepted": "akzeptiert",
+      "closed": "geschlossen",
+      "mitigated": "gemindert",
+      "open": "offen"
+    },
+    "severity": {
+      "critical": "kritisch",
+      "major": "wesentlich",
+      "minor": "gering"
+    },
+    "stages": {
+      "assessment": "Bewertung",
+      "pilot": "Pilot",
+      "production": "Produktion",
+      "proposed": "vorgeschlagen",
+      "rejected": "abgelehnt",
+      "retired": "stillgelegt"
+    },
+    "treatments": {
+      "accept": "akzeptieren",
+      "avoid": "vermeiden",
+      "mitigate": "mindern",
+      "transfer": "übertragen"
+    }
+  },
+  "pdf": {
+    "actions_title": "Abhilfemaßnahmen",
+    "approvals_title": "Anträge, die auf Entscheidung warten",
+    "by_risk": "Nach Risiko",
+    "by_stage": "Nach Phase",
+    "cols": {
+      "action": "Maßnahme",
+      "current": "Jetzt",
+      "decided": "Datum",
+      "decision": "Entscheidung",
+      "declared": "Deklariert",
+      "delta": "Änderung",
+      "due": "Termin",
+      "evidence": "Nachweis",
+      "gaps": "Lücken",
+      "gates": "Offene Gates",
+      "gateway": "Gateway",
+      "indicator": "Kennzahl",
+      "last_seen": "Letzter Kontakt",
+      "owner": "Verantwortlich",
+      "previous": "Vorher",
+      "risk": "Risiko",
+      "risk_title": "Risiko",
+      "score": "Wert",
+      "severity": "Schwere",
+      "since": "Seit",
+      "stage": "Phase",
+      "status": "Status",
+      "system": "System",
+      "target": "Zielphase",
+      "treatment": "Behandlung",
+      "valid_until": "Gültig bis",
+      "validated": "Validiert",
+      "version": "Version"
+    },
+    "compared": "Vergleich mit dem vorherigen Snapshot dieser Ansicht.",
+    "decisions_title": "Entscheidungen im Zeitraum",
+    "evidence_title": "Ablaufende oder abgelaufene Nachweise",
+    "first": "Erster Snapshot dieser Ansicht — kein Vergleich.",
+    "footer": "Erstellt mit GOVai aus Snapshot {id} (Zeitraum {period} Tage). Das Dokument gibt den Stand am Tag der Speicherung wieder; Snapshots können nicht bearbeitet werden.",
+    "gateways_title": "Lokale Gateways",
+    "kpi_title": "Kennzahlen",
+    "meta": "{org} · Ansicht: {kind} · Stand {date} · erstellt von: {by}",
+    "none": "Keine Einträge.",
+    "obligations_title": "Pflichten je System",
+    "risks_title": "Höchste Risiken",
+    "stale": "kein Kontakt",
+    "systems_title": "KI-Systeme"
+  }
+}

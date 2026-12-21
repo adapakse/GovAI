@@ -1,0 +1,140 @@
+{
+  "default_title": "Paket {kind}",
+  "errors": {
+    "forbidden_create": "Nemate ovlasti za izradu snimke ovog prikaza.",
+    "not_found": "Takva snimka ne postoji."
+  },
+  "kinds": {
+    "board": "Nadzorni odbor",
+    "ceo": "Uprava",
+    "compliance": "Usklađenost",
+    "cro": "CRO",
+    "cto": "CTO / IT"
+  },
+  "kpi": {
+    "actions_critical": "Kritične mjere",
+    "actions_open": "Otvorene mjere",
+    "actions_overdue": "Zakašnjele mjere",
+    "approvals_pending": "Zahtjevi na čekanju",
+    "calls_blocked": "Blokirani pozivi",
+    "calls_pii": "Detekcije PII",
+    "calls_total": "Pozivi kroz pristupnik",
+    "cost_eur": "Trošak (EUR)",
+    "decisions": "Odluke u razdoblju",
+    "evidence_current": "Važeći dokazi",
+    "evidence_expiring": "Dokazi koji istječu/istekli",
+    "evidence_review": "Dokazi na pregledu",
+    "obligations_declared": "Prijavljene obveze",
+    "obligations_gaps": "Praznine u obvezama",
+    "obligations_validated": "Potvrđene obveze",
+    "risks_high": "Rizici ≥ 15",
+    "risks_open": "Otvoreni rizici",
+    "systems_high": "Sustavi visokog rizika",
+    "systems_production": "Sustavi u produkciji",
+    "systems_total": "Sustavi UI"
+  },
+  "labels": {
+    "action_status": {
+      "cancelled": "otkazana",
+      "done": "dovršena",
+      "in_progress": "u tijeku",
+      "open": "otvorena"
+    },
+    "decision": {
+      "approved": "odobreno",
+      "rejected": "odbijeno"
+    },
+    "gates": {
+      "classification": "klasifikacija",
+      "production": "produkcija",
+      "risk": "rizik",
+      "technical": "tehnička"
+    },
+    "review": {
+      "accepted": "prihvaćen",
+      "pending": "na pregledu",
+      "rejected": "odbijen"
+    },
+    "risk": {
+      "high": "visoko",
+      "limited": "ograničeno",
+      "minimal": "minimalno",
+      "none": "neklasificirano",
+      "unacceptable": "neprihvatljivo"
+    },
+    "risk_status": {
+      "accepted": "prihvaćen",
+      "closed": "zatvoren",
+      "mitigated": "ublažen",
+      "open": "otvoren"
+    },
+    "severity": {
+      "critical": "kritično",
+      "major": "značajno",
+      "minor": "manje"
+    },
+    "stages": {
+      "assessment": "procjena",
+      "pilot": "pilot",
+      "production": "produkcija",
+      "proposed": "predložen",
+      "rejected": "odbijen",
+      "retired": "povučen"
+    },
+    "treatments": {
+      "accept": "prihvatiti",
+      "avoid": "izbjeći",
+      "mitigate": "ublažiti",
+      "transfer": "prenijeti"
+    }
+  },
+  "pdf": {
+    "actions_title": "Korektivne mjere",
+    "approvals_title": "Zahtjevi koji čekaju odluku",
+    "by_risk": "Po riziku",
+    "by_stage": "Po fazi",
+    "cols": {
+      "action": "Mjera",
+      "current": "Sada",
+      "decided": "Datum",
+      "decision": "Odluka",
+      "declared": "Prijavljeno",
+      "delta": "Promjena",
+      "due": "Rok",
+      "evidence": "Dokaz",
+      "gaps": "Praznine",
+      "gates": "Vrata na čekanju",
+      "gateway": "Pristupnik",
+      "indicator": "Pokazatelj",
+      "last_seen": "Zadnji kontakt",
+      "owner": "Vlasnik",
+      "previous": "Prije",
+      "risk": "Rizik",
+      "risk_title": "Rizik",
+      "score": "Ocjena",
+      "severity": "Težina",
+      "since": "Od",
+      "stage": "Faza",
+      "status": "Status",
+      "system": "Sustav",
+      "target": "Ciljna faza",
+      "treatment": "Postupanje",
+      "valid_until": "Vrijedi do",
+      "validated": "Potvrđeno",
+      "version": "Verzija"
+    },
+    "compared": "Usporedba s prethodnom snimkom ovog prikaza.",
+    "decisions_title": "Odluke u razdoblju",
+    "evidence_title": "Dokazi koji istječu ili su istekli",
+    "first": "Prva snimka ovog prikaza — bez usporedbe.",
+    "footer": "Generirano u GOVai iz snimke {id} (razdoblje {period} dana). Dokument odražava stanje na dan spremanja; snimke se ne mogu uređivati.",
+    "gateways_title": "Lokalni pristupnici",
+    "kpi_title": "Pokazatelji",
+    "meta": "{org} · prikaz: {kind} · stanje na {date} · pripremio/la: {by}",
+    "none": "Nema stavki.",
+    "obligations_title": "Obveze po sustavu",
+    "risks_title": "Najveći rizici",
+    "stale": "nema kontakta",
+    "systems_title": "Sustavi UI"
+  }
+}
