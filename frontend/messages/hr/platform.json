@@ -55,6 +55,14 @@
       "typeSlug": "Za potvrdu upišite slug organizacije: <code>{slug}</code>"
     },
     "demo": "demo",
+    "demoBank": {
+      "accounts": "Demo računi (lozinke vidljive samo sada)",
+      "confirmReset": "Ukloniti sve objekte bankovnog dema iz ove organizacije?",
+      "hint": "Zahtijeva demonstracijsku organizaciju s profilom „bank”. Pet sustava Meridian Bank, bankovne uloge, izjave, dokazi, mjere, rizici i zahtjev u tijeku.",
+      "reset": "Ukloni bankovni demo",
+      "seed": "Učitaj bankovni demo",
+      "seeded": "bankovni demo"
+    },
     "empty": "Nema organizacija",
     "form": {
       "adminEmail": "Adresa e-pošte",
@@ -83,6 +91,12 @@
     "loading": "Učitavanje...",
     "noAccess": "Ploča organizacija dostupna je samo administratoru platforme.",
     "own": "(vaša organizacija)",
+    "profile": "Profil",
+    "profiles": {
+      "bank": "banka",
+      "enterprise": "poduzeće",
+      "law_firm": "odvjetnički ured"
+    },
     "searchPlaceholder": "Pretraži po nazivu ili slugu...",
     "showDeleted": "Prikaži izbrisane ({count})",
     "state": {

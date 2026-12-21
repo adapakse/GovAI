@@ -51,3 +51,14 @@ async def load_user_permissions(user_id: str) -> frozenset[str]:
     Funkcja SQL user_permissions pomija przypisania z datą ważności poza zakresem (delegacje)."""
     rows = await get_pool().fetch("SELECT permission_code FROM user_permissions($1)", user_id)
     return frozenset(r["permission_code"] for r in rows)
+
+
+async def load_user_roles(user_id: str) -> list[str]:
+    """Kody aktywnych ról użytkownika (user_roles w terminie ważności) — panel wybiera z nich widok roli (1g)."""
+    rows = await get_pool().fetch(
+        """SELECT DISTINCT r.code FROM user_roles ur JOIN roles r ON r.id = ur.role_id
+           WHERE ur.user_id = $1 AND ur.valid_from <= NOW() AND (ur.valid_to IS NULL OR ur.valid_to > NOW())
+           ORDER BY r.code""",
+        user_id,
+    )
+    return [r["code"] for r in rows]

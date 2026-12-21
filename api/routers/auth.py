@@ -34,6 +34,7 @@ from pydantic import BaseModel, field_validator
 from database import platform_db, tenant_db
 from dependencies.auth import CurrentUser, get_current_user, require_permission
 from services import permissions
+from services import workspaces
 from i18n import DEFAULT_LOCALE, LOCALES, is_locale, t
 from repositories import agents_repository as agents_repo
 from repositories import auth_repository as auth_repo
@@ -302,6 +303,8 @@ async def me(user: CurrentUser = Depends(get_current_user, scope="function")):
         "is_super_admin": user.is_super_admin,
         "acting_as": user.acting_as,
         "permissions": sorted(user.permissions),
+        "roles": await permissions.load_user_roles(user.id),
+        "workspaces": workspaces.available(user.permissions),
         "tenant": {"id": user.tenant_id, "slug": user.tenant_slug, "name": user.tenant_name,
                    "is_demo": user.tenant_is_demo},
     }

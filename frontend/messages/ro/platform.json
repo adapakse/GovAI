@@ -55,6 +55,14 @@
       "typeSlug": "Pentru confirmare, introduceți slug-ul organizației: <code>{slug}</code>"
     },
     "demo": "demo",
+    "demoBank": {
+      "accounts": "Conturi demo (parole vizibile doar acum)",
+      "confirmReset": "Eliminați toate obiectele demo bancar din această organizație?",
+      "hint": "Necesită o organizație demo cu profilul „bank”. Cinci sisteme Meridian Bank, roluri bancare, declarații, dovezi, acțiuni, riscuri și o cerere în curs.",
+      "reset": "Elimină demo bancar",
+      "seed": "Încarcă demo bancar",
+      "seeded": "demo bancar"
+    },
     "empty": "Nicio organizație",
     "form": {
       "adminEmail": "Adresă de e-mail",
@@ -83,6 +91,12 @@
     "loading": "Se încarcă...",
     "noAccess": "Panoul organizațiilor este disponibil doar administratorului platformei.",
     "own": "(organizația dvs.)",
+    "profile": "Profil",
+    "profiles": {
+      "bank": "bancă",
+      "enterprise": "întreprindere",
+      "law_firm": "firmă de avocatură"
+    },
     "searchPlaceholder": "Căutați după nume sau slug...",
     "showDeleted": "Afișează șterse ({count})",
     "state": {

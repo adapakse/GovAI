@@ -55,6 +55,14 @@
       "typeSlug": "To confirm, type the organisation slug: <code>{slug}</code>"
     },
     "demo": "demo",
+    "demoBank": {
+      "accounts": "Demo accounts (passwords shown only now)",
+      "confirmReset": "Remove all bank demo objects from this organisation?",
+      "hint": "Requires a demo organisation with the “bank” profile. Five Meridian Bank systems, bank roles, declarations, evidence, actions, risks and a pending request.",
+      "reset": "Remove bank demo",
+      "seed": "Seed bank demo",
+      "seeded": "bank demo"
+    },
     "empty": "No organisations",
     "form": {
       "adminEmail": "E-mail address",
@@ -83,6 +91,12 @@
     "loading": "Loading...",
     "noAccess": "The organisations panel is available only to the platform administrator.",
     "own": "(your organisation)",
+    "profile": "Profile",
+    "profiles": {
+      "bank": "bank",
+      "enterprise": "enterprise",
+      "law_firm": "law firm"
+    },
     "searchPlaceholder": "Search by name or slug...",
     "showDeleted": "Show deleted ({count})",
     "state": {

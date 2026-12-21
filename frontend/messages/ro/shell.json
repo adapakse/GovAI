@@ -27,7 +27,8 @@
     "systems": "Sisteme AI",
     "tenants": "Organizații",
     "usage": "Utilizare",
-    "users": "Utilizatori"
+    "users": "Utilizatori",
+    "workspaces": "Spații de rol"
   },
   "roles": {
     "associate": "Associate",
@@ -40,5 +41,12 @@
     "dark": "Întunecată",
     "label": "Temă",
     "light": "Luminoasă"
+  },
+  "workspaces": {
+    "board": "Consiliu",
+    "ceo": "Conducere",
+    "compliance": "Conformitate",
+    "cro": "CRO — risc",
+    "cto": "CTO — control AI"
   }
 }

@@ -1,0 +1,6 @@
+{
+  "errors": {
+    "forbidden": "Brak uprawnień do tego widoku roli.",
+    "unknown": "Nie ma takiego widoku roli."
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "errors": {
+    "forbidden": "Nessuna autorizzazione per quest’area di ruolo.",
+    "unknown": "Nessuna area di ruolo di questo tipo."
+  }
+}

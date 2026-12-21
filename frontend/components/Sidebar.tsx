@@ -38,6 +38,8 @@ const ADMIN_NAV: { href: string; label: string; icon: React.ReactNode; access: N
   { href: '/platform/audit',   label: 'platformAudit', icon: <AuditIcon />, access: 'superAdmin' },
 ];
 
+const WORKSPACE_KINDS = ['cro', 'compliance', 'cto', 'ceo', 'board'] as const;
+
 // Strony bez paska bocznego
 const NO_SIDEBAR = ['/login', '/change-password'];
 
@@ -107,6 +109,22 @@ export default function Sidebar() {
 
       {/* Nav */}
       <nav className="flex-1 py-3">
+        {/* Widoki ról (1g): strona startowa roli; użytkownik z kilkoma rolami przełącza się między nimi */}
+        {(user?.workspaces ?? []).length > 0 && (
+          <div className="mb-1">
+            <div className="px-4 pt-1 pb-1 text-[10px] uppercase tracking-wider text-mgray/50">{t('nav.workspaces')}</div>
+            {WORKSPACE_KINDS.filter(k => user?.workspaces?.includes(k)).map(k => {
+              const href = `/workspace/${k}`; const active = path === href;
+              return (
+                <Link key={k} href={href} className={`flex items-center gap-3 px-4 py-2 text-sm transition-colors ${active ? 'bg-blue/30 text-teal border-r-2 border-teal' : 'text-mgray hover:bg-blue/20 hover:text-white'}`}>
+                  <span className={`w-4 h-4 flex-shrink-0 ${active ? 'text-teal' : 'text-mgray/70'}`}><DashIcon /></span>
+                  <span className="flex-1 font-medium">{t(`workspaces.${k}`)}</span>
+                </Link>
+              );
+            })}
+            <div className="mx-4 my-2 border-t border-blue/20" />
+          </div>
+        )}
         {NAV.map(({ href, icon, label }) => {
           const active = path === href || path.startsWith(href + '/');
           const showBadge = href === '/oversight' && pendingCount > 0;

@@ -1,0 +1,6 @@
+{
+  "errors": {
+    "forbidden": "Fără permisiune pentru acest spațiu de rol.",
+    "unknown": "Nu există un astfel de spațiu de rol."
+  }
+}

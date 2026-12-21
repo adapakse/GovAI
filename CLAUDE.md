@@ -39,6 +39,7 @@ izolowane przez Row Level Security) + opcjonalnie instancje dedykowane.
 - Nowa tabela z danymi organizacji = kolumna `tenant_id` + FK + `ENABLE/FORCE ROW LEVEL SECURITY` + polityka
   `tenant_isolation` (wzór: `db/migrations/015_multitenancy.sql`) + test w `tests/isolation/`.
 - Klucze obce nie podlegają RLS — powiązania z obiektami organizacji przez złożony FK `(tenant_id, x_id)` albo jawną kontrolę w API.
+  Złożony FK z `ON DELETE SET NULL` **musi** wskazać kolumnę: `ON DELETE SET NULL (x_id)` — inaczej zeruje też `tenant_id` (NOT NULL → błąd; poprawione w 038).
 - `platform_db()` tylko: logowanie, panel super-admina (`/platform/*`), zadania tła. Każda operacja super-admina → `platform_audit_log`.
 - `audit_log` jest niezmienny (trigger). Nie dodawaj UPDATE/DELETE na nim (wyjątek: reset danych organizacji demo z `app.audit_purge`).
 - Autoryzacja w API przez **uprawnienia**, nie role: `Depends(require_permission(permissions.X))` /
