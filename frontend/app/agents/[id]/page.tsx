@@ -527,6 +527,20 @@ export default function AgentDetailPage() {
           </div>
         )}
 
+        {/* Pewność automatycznej klasyfikacji — low/medium to sygnał do weryfikacji, nie blokada */}
+        {agent.classification_confidence && agent.classification_confidence !== 'high' && (
+          <div className={`mt-3 rounded-lg px-4 py-3 text-xs border ${
+            agent.classification_confidence === 'low'
+              ? 'bg-orange-900/20 border-orange-700/60 text-orange-200'
+              : 'bg-yellow-900/15 border-yellow-700/50 text-yellow-100'
+          }`}>
+            <span className="font-semibold">{t('detail.classification.confidenceLabel')}</span>{' '}
+            {t(`detail.classification.confidence.${agent.classification_confidence}`)}
+            {agent.classification_note && <> — {agent.classification_note}</>}
+            <div className="mt-1 opacity-80">{t('detail.classification.reviewHint')}</div>
+          </div>
+        )}
+
         {/* Przegląd compliance — daty */}
         {(agent.last_reviewed_at || agent.next_review_date) && (
           <div className="mt-3 flex gap-6 text-xs text-mgray">
