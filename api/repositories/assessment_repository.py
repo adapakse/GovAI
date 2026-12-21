@@ -126,7 +126,7 @@ async def get_evidence_content(evidence_id: str):
     )
 
 
-async def insert_evidence(system_id: str, *, title: str, kind: str, description: Optional[str], file_name: str,
+async def insert_evidence(system_id: str, *, evidence_id: Optional[str] = None, title: str, kind: str, description: Optional[str], file_name: str,
                           mime_type: str, size_bytes: int, sha256: str, storage: str, storage_ref: Optional[str],
                           content: Optional[bytes], valid_until: Optional[date], uploaded_by: str,
                           supersedes_id: Optional[str]) -> str:
@@ -142,11 +142,11 @@ async def insert_evidence(system_id: str, *, title: str, kind: str, description:
                 )
                 version = (prev["version"] if prev else 0) + 1
             eid = await conn.fetchval(
-                """INSERT INTO evidence (system_id, title, kind, description, file_name, mime_type, size_bytes, sha256,
+                """INSERT INTO evidence (id, system_id, title, kind, description, file_name, mime_type, size_bytes, sha256,
                                          storage, storage_ref, content, version, supersedes_id, valid_until, uploaded_by)
-                   VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15) RETURNING id""",
+                   VALUES (COALESCE($16::uuid, gen_random_uuid()), $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15) RETURNING id""",
                 system_id, title, kind, description, file_name, mime_type, size_bytes, sha256,
-                storage, storage_ref, content, version, supersedes_id, valid_until, uploaded_by,
+                storage, storage_ref, content, version, supersedes_id, valid_until, uploaded_by, evidence_id,
             )
             if supersedes_id:
                 # powiązania z wymaganiami przechodzą na nową wersję

@@ -1,5 +1,7 @@
 fastapi==0.165.1
 python-multipart==0.0.20   # UploadFile: pliki dowodów zgodności (037)
+azure-storage-blob[aio]==12.24.0  # magazyn dowodów w Azure Blob (EVIDENCE_STORAGE=blob); [aio] = aiohttp dla klienta asynchronicznego
+azure-identity==1.19.0       # tożsamość zarządzana API dla Blob
 uvicorn[standard]==0.55.0
 asyncpg==0.30.0
 redis[asyncio]==5.2.0
