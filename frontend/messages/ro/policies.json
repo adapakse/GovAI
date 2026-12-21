@@ -49,8 +49,10 @@
     "article": "Articol",
     "days": "{count, plural, one {# zi} few {# zile} other {# de zile}}",
     "deleteConfirm": "Ștergeți cerința „{title}”?",
+    "informative": "informativ",
     "noDeclKey": "fără autodeclarare",
-    "title": "Titlu"
+    "title": "Titlu",
+    "upcoming": "se aplică de la {date}"
   },
   "rule": {
     "activate": "Activare",

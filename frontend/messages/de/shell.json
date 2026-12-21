@@ -15,6 +15,7 @@
     "apiKeys": "API-Schlüssel",
     "approvals": "Freigaben",
     "audit": "Audit-Log",
+    "catalog": "Anforderungskatalog",
     "dashboard": "Dashboard",
     "demo": "Simulator",
     "gateways": "Gateways",

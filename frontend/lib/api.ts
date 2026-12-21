@@ -299,6 +299,41 @@ export interface AiActRequirement {
   created_at: string;
   // true = wiersz katalogu platformy (zarządza GovAI) — zmiana tylko przez super-admina
   is_platform?: boolean;
+  // katalog wersjonowany (040)
+  jurisdiction?: string; requirement_key?: string | null; release_id?: string | null; release_version?: string | null;
+  effective_from?: string | null; effective_to?: string | null; upcoming?: boolean; change_kind?: ChangeKind | null;
+  addressee?: Addressee; informative?: boolean; quote?: string | null; applies_when?: Record<string, unknown>;
+}
+export type ChangeKind = 'unchanged' | 'new' | 'changed' | 'relaxed' | 'withdrawn' | 'date_shift' | 'editorial';
+export type Addressee = 'provider' | 'deployer' | 'both';
+export type ReleaseStatus = 'draft' | 'in_review' | 'published' | 'superseded';
+export interface CatalogRelease {
+  id: string; jurisdiction: string; version: string; status: ReleaseStatus; title: string; notes: string | null; source_ids: string[];
+  prepared_by: string | null; reviewed_by: string | null; published_at: string | null; effective_from: string | null;
+  created_at: string; updated_at: string; items_count: number;
+}
+export interface CatalogItem {
+  id: string; release_id: string; risk_level: RiskLevel; article_ref: string; requirement_title: string; requirement_text: string;
+  active: boolean; sort_order: number; default_severity: 'critical' | 'major' | 'minor'; default_deadline_days: number; decl_key: string | null;
+  source_id: string | null; jurisdiction: string; requirement_key: string | null; applies_when: Record<string, unknown>;
+  effective_from: string | null; effective_to: string | null; change_kind: ChangeKind | null; supersedes_id: string | null;
+  supersedes_article_ref: string | null; supersedes_title: string | null; refines_requirement_id: string | null; relation_kind: string | null;
+  addressee: Addressee; informative: boolean; quote: string | null; created_at: string;
+}
+export interface CatalogItemBody {
+  risk_level: RiskLevel; article_ref: string; requirement_title: string; requirement_text: string; requirement_key?: string;
+  change_kind: ChangeKind; supersedes_key?: string; supersedes_id?: string; effective_from?: string; effective_to?: string;
+  addressee: Addressee; informative: boolean; quote?: string; default_severity: 'critical' | 'major' | 'minor'; default_deadline_days: number;
+  decl_key?: string; applies_when?: Record<string, unknown>; source_id?: string;
+}
+export interface LegalSource {
+  id: string; key: string; jurisdiction: string; kind: string; identifier: string | null; title: string; publisher: string | null; url: string;
+  fetch_method: string; fetch_notes: string | null; version_date: string | null; in_force_from: string | null; authoritative: boolean;
+  notes: string | null; created_at: string; updated_at: string; documents_count: number;
+}
+export interface LegalDocument {
+  id: string; source_id: string; file_name: string; mime_type: string; size_bytes: number; sha256: string; storage: string;
+  version_date: string | null; note: string | null; created_at: string; uploaded_by_name: string | null;
 }
 
 export type DataSensitivityLevel = 'public' | 'internal' | 'confidential' | 'privileged';
@@ -458,10 +493,13 @@ export interface Obligation {
   declared_at: string | null; declared_source: 'system' | 'agent' | null;
   validation_status: ValidationStatus; validation_note: string | null; validated_by_name: string | null; validated_at: string | null;
   evidence_count: number; evidence_accepted: number; open_actions: number;
+  jurisdiction?: string; release_version?: string | null; change_kind?: ChangeKind | null; addressee?: Addressee; informative?: boolean;
+  upcoming?: boolean; effective_from?: string | null; needs_revalidation?: boolean;
 }
 export interface ObligationsSummary {
   total: number; declared: number; validated: number; rejected: number; gaps: number; with_evidence: number;
   evidence_current: number; actions_open: number; actions_overdue: number; risks_open: number; risk_max_score: number | null;
+  upcoming?: number; needs_revalidation?: number; informative?: number;
 }
 export interface Obligations { system_id: string; risk_level: RiskLevel; summary: ObligationsSummary; items: Obligation[] }
 export interface Evidence {
@@ -488,6 +526,25 @@ export interface EvidenceUpload {
 }
 
 /** Wysyłka pliku dowodu (multipart) — poza request(), bo bez Content-Type JSON. */
+export async function uploadLegalDocument(sourceId: string, file: File, versionDate?: string, note?: string): Promise<LegalDocument> {
+  const fd = new FormData(); fd.append('file', file);
+  if (versionDate) fd.append('version_date', versionDate);
+  if (note) fd.append('note', note);
+  const headers = await authHeaders(); delete headers['Content-Type'];
+  const r = await fetch(`${API}/platform/catalog/sources/${sourceId}/documents`, { method: 'POST', headers, body: fd, cache: 'no-store' });
+  if (r.status === 401) { handle401(); throw new Error('HTTP 401'); }
+  if (!r.ok) { const err = await r.json().catch(() => ({})); throw new Error(errorDetail(err) ?? `POST document → ${r.status}`); }
+  return r.json();
+}
+export async function downloadLegalDocument(d: LegalDocument): Promise<void> {
+  const headers = await authHeaders(); delete headers['Content-Type'];
+  const r = await fetch(`${API}/platform/catalog/documents/${d.id}/download`, { headers, cache: 'no-store' });
+  if (!r.ok) throw new Error(`download → ${r.status}`);
+  const blob = await r.blob(); const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href = url; a.download = d.file_name; document.body.appendChild(a); a.click();
+  a.remove(); URL.revokeObjectURL(url);
+}
+
 export async function uploadEvidence(systemId: string, u: EvidenceUpload): Promise<Evidence> {
   const fd = new FormData();
   fd.append('file', u.file); fd.append('title', u.title); fd.append('kind', u.kind);
@@ -747,7 +804,7 @@ export const api = {
       slug: string; name: string; default_locale?: string;
       admin_email: string; admin_full_name: string;
     }) => post<TenantCreated>('/platform/tenants', body),
-    updateTenant: (id: string, body: { name?: string; status?: TenantStatus; profile?: TenantProfile; is_demo?: boolean }) =>
+    updateTenant: (id: string, body: { name?: string; status?: TenantStatus; profile?: TenantProfile; is_demo?: boolean; jurisdictions?: string[] }) =>
       patch<PlatformTenant>(`/platform/tenants/${id}`, body),
     deleteTenant: (id: string) => del<unknown>(`/platform/tenants/${id}`),
     seedBankDemo: (id: string) => post<BankDemoSeeded>(`/platform/tenants/${id}/demo/bank`),
@@ -757,6 +814,22 @@ export const api = {
       post<{ temporary_password: string }>(`/platform/tenants/${id}/users/${userId}/reset-password`),
     enter: (id: string) => post<{ access_token: string }>(`/platform/tenants/${id}/enter`),
     audit: (limit = 200) => get<PlatformAuditEntry[]>(`/platform/audit?limit=${limit}`),
+    catalog: {
+      releases: (jurisdiction?: string) => get<CatalogRelease[]>(`/platform/catalog/releases${jurisdiction ? `?jurisdiction=${jurisdiction}` : ''}`),
+      release: (id: string) => get<CatalogRelease & { items: CatalogItem[] }>(`/platform/catalog/releases/${id}`),
+      createRelease: (body: { jurisdiction: string; version: string; title: string; notes?: string; effective_from?: string; source_ids?: string[]; prepared_by?: string }) =>
+        post<CatalogRelease>('/platform/catalog/releases', body),
+      updateRelease: (id: string, body: { title?: string; notes?: string; effective_from?: string; source_ids?: string[]; prepared_by?: string; status?: 'draft' | 'in_review' }) =>
+        patch<CatalogRelease>(`/platform/catalog/releases/${id}`, body),
+      publish: (id: string, reviewed_by: string) => post<CatalogRelease & { moved_obligations: number; revalidation: number }>(`/platform/catalog/releases/${id}/publish`, { reviewed_by }),
+      addItem: (id: string, body: CatalogItemBody) => post<CatalogItem>(`/platform/catalog/releases/${id}/items`, body),
+      updateItem: (id: string, itemId: string, body: Partial<CatalogItemBody>) => patch<CatalogItem>(`/platform/catalog/releases/${id}/items/${itemId}`, body),
+      deleteItem: (id: string, itemId: string) => del<unknown>(`/platform/catalog/releases/${id}/items/${itemId}`),
+      sources: () => get<LegalSource[]>('/platform/catalog/sources'),
+      createSource: (body: Record<string, unknown>) => post<LegalSource>('/platform/catalog/sources', body),
+      updateSource: (id: string, body: Record<string, unknown>) => patch<LegalSource>(`/platform/catalog/sources/${id}`, body),
+      documents: (sourceId: string) => get<LegalDocument[]>(`/platform/catalog/sources/${sourceId}/documents`),
+    },
   },
 };
 
@@ -816,6 +889,7 @@ export interface PlatformTenant {
   status: TenantStatus;
   is_demo: boolean;
   profile: TenantProfile;
+  jurisdictions: string[];
   demo_dataset: 'law_firm' | 'bank' | null;
   created_at: string;
   deleted_at: string | null;

@@ -1,0 +1,29 @@
+{
+  "errors": {
+    "document_empty": "El archivo está vacío.",
+    "document_not_found": "No existe ese documento.",
+    "document_too_large": "El archivo supera el límite de {limit} MB.",
+    "document_type_not_allowed": "Tipo de archivo no permitido: {mime}.",
+    "invalid_addressee": "Destinatario no válido (provider, deployer, both).",
+    "invalid_change_kind": "Tipo de cambio no válido.",
+    "invalid_fetch_method": "Método de obtención no válido (manual, rss, api).",
+    "invalid_jurisdiction": "La jurisdicción es un código de dos letras (EU, PL, …).",
+    "invalid_key": "Clave del requisito: jurisdicción.minúsculas_dígitos_guiones_bajos, p. ej. eu.art_9.",
+    "invalid_relation_kind": "Relación con el requisito de la UE no válida.",
+    "invalid_risk_level": "Nivel de riesgo no válido.",
+    "invalid_severity": "Gravedad no válida (critical, major, minor).",
+    "invalid_source_kind": "Tipo de fuente no válido.",
+    "invalid_status": "Estados permitidos: draft, in_review (la publicación es una llamada aparte).",
+    "item_fields_required": "Un elemento necesita nivel de riesgo, artículo, título y texto.",
+    "item_key_exists": "Ya hay un elemento con la clave {key} en esta edición.",
+    "item_not_found": "No existe ese elemento en esta edición.",
+    "release_empty": "Una edición sin elementos no puede publicarse.",
+    "release_exists": "Ya existe una edición con esta versión en esta jurisdicción.",
+    "release_locked": "La edición está publicada o sustituida — los cambios van en una nueva edición.",
+    "release_not_found": "No existe esa edición del catálogo.",
+    "source_exists": "Ya existe una fuente con esta clave.",
+    "source_fields_required": "Una fuente necesita clave, jurisdicción, tipo, título y URL.",
+    "source_not_found": "No existe esa fuente jurídica.",
+    "supersedes_not_found": "No hay ningún requisito publicado con la clave {key} que este elemento pueda sustituir."
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "errors": {
+    "document_empty": "Datoteka je prazna.",
+    "document_not_found": "Takega dokumenta ni.",
+    "document_too_large": "Datoteka presega omejitev {limit} MB.",
+    "document_type_not_allowed": "Nedovoljena vrsta datoteke: {mime}.",
+    "invalid_addressee": "Neveljaven naslovnik (provider, deployer, both).",
+    "invalid_change_kind": "Neveljavna vrsta spremembe.",
+    "invalid_fetch_method": "Neveljaven način pridobivanja (manual, rss, api).",
+    "invalid_jurisdiction": "Jurisdikcija je dvočrkovna koda (EU, PL, …).",
+    "invalid_key": "Ključ zahteve: jurisdikcija.male_črke_števke_podčrtaji, npr. eu.art_9.",
+    "invalid_relation_kind": "Neveljavno razmerje do zahteve EU.",
+    "invalid_risk_level": "Neveljavna raven tveganja.",
+    "invalid_severity": "Neveljavna resnost (critical, major, minor).",
+    "invalid_source_kind": "Neveljavna vrsta vira.",
+    "invalid_status": "Dovoljena stanja: draft, in_review (objava je ločen klic).",
+    "item_fields_required": "Postavka potrebuje raven tveganja, člen, naslov in besedilo.",
+    "item_key_exists": "Postavka s ključem {key} je že v tej izdaji.",
+    "item_not_found": "Take postavke v tej izdaji ni.",
+    "release_empty": "Izdaje brez postavk ni mogoče objaviti.",
+    "release_exists": "Izdaja s to različico v tej jurisdikciji že obstaja.",
+    "release_locked": "Izdaja je objavljena ali nadomeščena — spremembe gredo v novo izdajo.",
+    "release_not_found": "Take izdaje kataloga ni.",
+    "source_exists": "Vir s tem ključem že obstaja.",
+    "source_fields_required": "Vir potrebuje ključ, jurisdikcijo, vrsto, naslov in URL.",
+    "source_not_found": "Takega pravnega vira ni.",
+    "supersedes_not_found": "Ni objavljene zahteve s ključem {key}, ki bi jo ta postavka nadomestila."
+  }
+}

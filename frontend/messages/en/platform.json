@@ -22,6 +22,111 @@
     "subtitle": "Operations of platform administrators: creating and changing organisations, password resets, entering organisation contexts.",
     "title": "Platform log"
   },
+  "catalog": {
+    "addressee": {
+      "both": "provider and deployer",
+      "deployer": "deployer",
+      "provider": "provider"
+    },
+    "cancel": "Cancel",
+    "changeKind": {
+      "changed": "changed",
+      "date_shift": "date shift",
+      "editorial": "editorial",
+      "new": "new",
+      "relaxed": "relaxed",
+      "unchanged": "unchanged",
+      "withdrawn": "withdrawn"
+    },
+    "delete": "Delete",
+    "deleteItemTitle": "Delete item?",
+    "documentsCount": "{n} doc.",
+    "download": "Download",
+    "edit": "Edit",
+    "editItem": "Edit item",
+    "empty": "No releases.",
+    "fields": {
+      "effectiveFrom": "Effective from",
+      "jurisdiction": "Jurisdiction",
+      "notes": "Notes",
+      "preparedBy": "Prepared by",
+      "reviewedBy": "Legal reviewer",
+      "title": "Title",
+      "version": "Version"
+    },
+    "informative": "informative (no declaration)",
+    "item": {
+      "article": "Article",
+      "deadlineDays": "Deadline (days)",
+      "declKey": "Agent declaration key",
+      "effectiveTo": "Effective to",
+      "key": "Key",
+      "keyAuto": "derived from the article",
+      "quote": "Quote from the act",
+      "quoteHint": "Verbatim fragment of the legal act — an item without a quote should not pass review.",
+      "riskLevel": "Risk level",
+      "severity": "Severity",
+      "supersedesHint": "empty = same key in the previous release",
+      "supersedesKey": "Supersedes (key)",
+      "text": "Requirement text"
+    },
+    "itemCols": {
+      "addressee": "Addressee",
+      "change": "Change kind",
+      "effective": "Effective",
+      "key": "Article / key",
+      "title": "Requirement"
+    },
+    "itemsCount": "{n} items",
+    "lockedHint": "Published or superseded release — read only. Further changes go into a new release.",
+    "newItem": "+ Item",
+    "newRelease": "+ New release",
+    "newSource": "+ Source",
+    "noAccess": "Platform super-admin only.",
+    "noDocuments": "No documents uploaded.",
+    "noItems": "This release has no items yet.",
+    "publish": "Publish",
+    "publishConfirm": "Publish",
+    "publishMessage": "Publishing is irreversible: the release reaches every organisation with this jurisdiction, the previous release is superseded and declarations move to the new requirement versions (changed and relaxed ones need revalidation). Enter the legal reviewer’s name.",
+    "publishTitle": "Publish release {version}",
+    "published": "Published. Declarations carried over: {moved}, needing revalidation: {revalidation}.",
+    "publishedAt": "Published",
+    "reviewerPlaceholder": "e.g. Anna Nowak, attorney-at-law",
+    "save": "Save",
+    "source": {
+      "authoritative": "official source",
+      "fetchNotes": "How to fetch the next version",
+      "identifier": "Identifier",
+      "key": "Key",
+      "kind": "Kind",
+      "nonAuthoritative": "commentary",
+      "publisher": "Publisher",
+      "versionDate": "Version date"
+    },
+    "sourceKind": {
+      "amending_regulation": "amending regulation",
+      "authority_notice": "authority notice",
+      "commentary": "commentary",
+      "consolidated_text": "consolidated text",
+      "implementing_act": "implementing act",
+      "national_act": "national act",
+      "regulation": "regulation"
+    },
+    "sourcesHint": "Acts, consolidated texts and authority notices with their publication address; the uploaded text of the act is the basis of a release.",
+    "sourcesLabel": "Sources",
+    "sourcesTitle": "Legal sources",
+    "status": {
+      "draft": "draft",
+      "in_review": "in review",
+      "published": "published",
+      "superseded": "superseded"
+    },
+    "subtitle": "Versioned catalog per jurisdiction: draft → legal review → publication. Organisations only see published releases; publishing carries declarations over to the new requirement versions.",
+    "title": "Requirements catalog — releases",
+    "toDraft": "Back to draft",
+    "toReview": "Send to legal review",
+    "upload": "Upload text"
+  },
   "tenants": {
     "actingExpired": "The session in the organisation context has expired (60 minutes) — you are back in the platform panel. Enter the organisation again to continue.",
     "actions": {
@@ -88,6 +193,8 @@
       "slugPreview": "Organisation subdomain: {slug}",
       "title": "New organisation"
     },
+    "jurisdictions": "Jurisdictions",
+    "jurisdictionsHint": "Comma-separated codes, e.g. EU, PL. National catalogs are a free add-on enabled here per organisation.",
     "loading": "Loading...",
     "noAccess": "The organisations panel is available only to the platform administrator.",
     "own": "(your organisation)",

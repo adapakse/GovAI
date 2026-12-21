@@ -49,8 +49,10 @@
     "article": "Article",
     "days": "{count, plural, one {# day} other {# days}}",
     "deleteConfirm": "Delete requirement \"{title}\"?",
+    "informative": "informative",
     "noDeclKey": "no self-declaration",
-    "title": "Title"
+    "title": "Title",
+    "upcoming": "upcoming from {date}"
   },
   "rule": {
     "activate": "Activate",

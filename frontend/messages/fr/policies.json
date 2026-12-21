@@ -49,8 +49,10 @@
     "article": "Article",
     "days": "{count, plural, one {# jour} other {# jours}}",
     "deleteConfirm": "Supprimer l’exigence « {title} » ?",
+    "informative": "informatif",
     "noDeclKey": "pas d’auto-déclaration",
-    "title": "Intitulé"
+    "title": "Intitulé",
+    "upcoming": "applicable à partir du {date}"
   },
   "rule": {
     "activate": "Activer",

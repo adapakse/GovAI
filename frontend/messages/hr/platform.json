@@ -22,6 +22,111 @@
     "subtitle": "Radnje administratora platforme: osnivanje i promjene organizacija, resetiranja lozinki, ulasci u kontekst organizacija.",
     "title": "Dnevnik platforme"
   },
+  "catalog": {
+    "addressee": {
+      "both": "dobavljač i subjekt koji uvodi",
+      "deployer": "subjekt koji uvodi",
+      "provider": "dobavljač"
+    },
+    "cancel": "Odustani",
+    "changeKind": {
+      "changed": "izmijenjeno",
+      "date_shift": "pomaknut rok",
+      "editorial": "redakcijsko",
+      "new": "novo",
+      "relaxed": "ublaženo",
+      "unchanged": "nepromijenjeno",
+      "withdrawn": "povučeno"
+    },
+    "delete": "Obriši",
+    "deleteItemTitle": "Obrisati stavku?",
+    "documentsCount": "{n} dok.",
+    "download": "Preuzmi",
+    "edit": "Uredi",
+    "editItem": "Uređivanje stavke",
+    "empty": "Nema izdanja.",
+    "fields": {
+      "effectiveFrom": "Vrijedi od",
+      "jurisdiction": "Jurisdikcija",
+      "notes": "Bilješka",
+      "preparedBy": "Pripremio/la",
+      "reviewedBy": "Pravni recenzent",
+      "title": "Naslov",
+      "version": "Verzija"
+    },
+    "informative": "informativno (bez izjave)",
+    "item": {
+      "article": "Članak",
+      "deadlineDays": "Rok (dani)",
+      "declKey": "Ključ izjave agenta",
+      "effectiveTo": "Vrijedi do",
+      "key": "Ključ",
+      "keyAuto": "izveden iz članka",
+      "quote": "Citat iz akta",
+      "quoteHint": "Doslovni ulomak pravnog akta — stavka bez citata ne bi smjela proći pregled.",
+      "riskLevel": "Razina rizika",
+      "severity": "Težina",
+      "supersedesHint": "prazno = isti ključ u prethodnom izdanju",
+      "supersedesKey": "Zamjenjuje (ključ)",
+      "text": "Tekst zahtjeva"
+    },
+    "itemCols": {
+      "addressee": "Adresat",
+      "change": "Vrsta promjene",
+      "effective": "Vrijedi",
+      "key": "Članak / ključ",
+      "title": "Zahtjev"
+    },
+    "itemsCount": "{n} stavki",
+    "lockedHint": "Objavljeno ili zamijenjeno izdanje — samo za čitanje. Daljnje promjene idu u novo izdanje.",
+    "newItem": "+ Stavka",
+    "newRelease": "+ Novo izdanje",
+    "newSource": "+ Izvor",
+    "noAccess": "Samo superadministrator platforme.",
+    "noDocuments": "Nema učitanih dokumenata.",
+    "noItems": "Ovo izdanje još nema stavki.",
+    "publish": "Objavi",
+    "publishConfirm": "Objavi",
+    "publishMessage": "Objava je nepovratna: izdanje dolazi do svih organizacija s ovom jurisdikcijom, prethodno izdanje se zamjenjuje, a izjave prelaze na nove verzije zahtjeva (izmijenjene i ublažene treba ponovno potvrditi). Unesite ime pravnog recenzenta.",
+    "publishTitle": "Objava izdanja {version}",
+    "published": "Objavljeno. Prenesene izjave: {moved}, za ponovnu potvrdu: {revalidation}.",
+    "publishedAt": "Objavljeno",
+    "reviewerPlaceholder": "npr. odvj. Anna Nowak",
+    "save": "Spremi",
+    "source": {
+      "authoritative": "službeni izvor",
+      "fetchNotes": "Kako dohvatiti sljedeću verziju",
+      "identifier": "Identifikator",
+      "key": "Ključ",
+      "kind": "Vrsta",
+      "nonAuthoritative": "komentar",
+      "publisher": "Izdavač",
+      "versionDate": "Datum verzije"
+    },
+    "sourceKind": {
+      "amending_regulation": "uredba o izmjeni",
+      "authority_notice": "priopćenje tijela",
+      "commentary": "komentar",
+      "consolidated_text": "pročišćeni tekst",
+      "implementing_act": "provedbeni akt",
+      "national_act": "nacionalni zakon",
+      "regulation": "uredba"
+    },
+    "sourcesHint": "Akti, pročišćeni tekstovi i priopćenja tijela s adresom objave; učitani tekst akta temelj je izdanja.",
+    "sourcesLabel": "Izvori",
+    "sourcesTitle": "Pravni izvori",
+    "status": {
+      "draft": "nacrt",
+      "in_review": "u pregledu",
+      "published": "objavljeno",
+      "superseded": "zamijenjeno"
+    },
+    "subtitle": "Verzionirani katalog po jurisdikciji: nacrt → pravni pregled → objava. Organizacije vide samo objavljena izdanja; objava prenosi izjave na nove verzije zahtjeva.",
+    "title": "Katalog zahtjeva — izdanja",
+    "toDraft": "Natrag u nacrt",
+    "toReview": "Na pravni pregled",
+    "upload": "Učitaj tekst"
+  },
   "tenants": {
     "actingExpired": "Sesija u kontekstu organizacije je istekla (60 minuta) — vraćeni ste na ploču platforme. Za nastavak ponovno uđite u organizaciju.",
     "actions": {
@@ -88,6 +193,8 @@
       "slugPreview": "Poddomena organizacije: {slug}",
       "title": "Nova organizacija"
     },
+    "jurisdictions": "Jurisdikcije",
+    "jurisdictionsHint": "Kodovi odvojeni zarezom, npr. EU, PL. Nacionalni katalozi besplatan su dodatak koji se ovdje uključuje po organizaciji.",
     "loading": "Učitavanje...",
     "noAccess": "Ploča organizacija dostupna je samo administratoru platforme.",
     "own": "(vaša organizacija)",

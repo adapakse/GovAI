@@ -22,6 +22,111 @@
     "subtitle": "Opérations des administrateurs de la plateforme : création et modification d’organisations, réinitialisations de mots de passe, accès au contexte d’organisations.",
     "title": "Journal de la plateforme"
   },
+  "catalog": {
+    "addressee": {
+      "both": "fournisseur et déployeur",
+      "deployer": "déployeur",
+      "provider": "fournisseur"
+    },
+    "cancel": "Annuler",
+    "changeKind": {
+      "changed": "modifié",
+      "date_shift": "délai décalé",
+      "editorial": "rédactionnel",
+      "new": "nouveau",
+      "relaxed": "assoupli",
+      "unchanged": "inchangé",
+      "withdrawn": "retiré"
+    },
+    "delete": "Supprimer",
+    "deleteItemTitle": "Supprimer l’élément ?",
+    "documentsCount": "{n} doc.",
+    "download": "Télécharger",
+    "edit": "Modifier",
+    "editItem": "Modifier l’élément",
+    "empty": "Aucune édition.",
+    "fields": {
+      "effectiveFrom": "En vigueur à partir du",
+      "jurisdiction": "Juridiction",
+      "notes": "Notes",
+      "preparedBy": "Préparé par",
+      "reviewedBy": "Réviseur juridique",
+      "title": "Titre",
+      "version": "Version"
+    },
+    "informative": "informatif (sans déclaration)",
+    "item": {
+      "article": "Article",
+      "deadlineDays": "Délai (jours)",
+      "declKey": "Clé de déclaration de l’agent",
+      "effectiveTo": "En vigueur jusqu’au",
+      "key": "Clé",
+      "keyAuto": "dérivée de l’article",
+      "quote": "Citation de l’acte",
+      "quoteHint": "Extrait littéral de l’acte juridique — un élément sans citation ne devrait pas passer la revue.",
+      "riskLevel": "Niveau de risque",
+      "severity": "Gravité",
+      "supersedesHint": "vide = même clé dans l’édition précédente",
+      "supersedesKey": "Remplace (clé)",
+      "text": "Texte de l’exigence"
+    },
+    "itemCols": {
+      "addressee": "Destinataire",
+      "change": "Type de changement",
+      "effective": "En vigueur",
+      "key": "Article / clé",
+      "title": "Exigence"
+    },
+    "itemsCount": "{n} éléments",
+    "lockedHint": "Édition publiée ou remplacée — lecture seule. Les modifications ultérieures vont dans une nouvelle édition.",
+    "newItem": "+ Élément",
+    "newRelease": "+ Nouvelle édition",
+    "newSource": "+ Source",
+    "noAccess": "Réservé au super-administrateur de la plateforme.",
+    "noDocuments": "Aucun document téléversé.",
+    "noItems": "Cette édition n’a pas encore d’éléments.",
+    "publish": "Publier",
+    "publishConfirm": "Publier",
+    "publishMessage": "La publication est irréversible : l’édition atteint toutes les organisations de cette juridiction, l’édition précédente est remplacée et les déclarations passent sur les nouvelles versions des exigences (les éléments modifiés et assouplis doivent être revalidés). Indiquez le nom du réviseur juridique.",
+    "publishTitle": "Publier l’édition {version}",
+    "published": "Publiée. Déclarations reportées : {moved}, à revalider : {revalidation}.",
+    "publishedAt": "Publié",
+    "reviewerPlaceholder": "p. ex. Me Anna Nowak",
+    "save": "Enregistrer",
+    "source": {
+      "authoritative": "source officielle",
+      "fetchNotes": "Comment obtenir la version suivante",
+      "identifier": "Identifiant",
+      "key": "Clé",
+      "kind": "Type",
+      "nonAuthoritative": "commentaire",
+      "publisher": "Éditeur",
+      "versionDate": "Date de version"
+    },
+    "sourceKind": {
+      "amending_regulation": "règlement modificatif",
+      "authority_notice": "communication d’autorité",
+      "commentary": "commentaire",
+      "consolidated_text": "texte consolidé",
+      "implementing_act": "acte d’exécution",
+      "national_act": "loi nationale",
+      "regulation": "règlement"
+    },
+    "sourcesHint": "Actes, textes consolidés et communications des autorités avec leur adresse de publication ; le texte téléversé de l’acte est la base d’une édition.",
+    "sourcesLabel": "Sources",
+    "sourcesTitle": "Sources juridiques",
+    "status": {
+      "draft": "brouillon",
+      "in_review": "en revue",
+      "published": "publiée",
+      "superseded": "remplacée"
+    },
+    "subtitle": "Catalogue versionné par juridiction : brouillon → revue juridique → publication. Les organisations ne voient que les éditions publiées ; la publication reporte les déclarations sur les nouvelles versions des exigences.",
+    "title": "Catalogue des exigences — éditions",
+    "toDraft": "Revenir au brouillon",
+    "toReview": "Envoyer en revue juridique",
+    "upload": "Téléverser le texte"
+  },
   "tenants": {
     "actingExpired": "La session dans le contexte de l’organisation a expiré (60 minutes) — vous êtes revenu au panneau de la plateforme. Pour continuer, accédez de nouveau à l’organisation.",
     "actions": {
@@ -88,6 +193,8 @@
       "slugPreview": "Sous-domaine de l’organisation : {slug}",
       "title": "Nouvelle organisation"
     },
+    "jurisdictions": "Juridictions",
+    "jurisdictionsHint": "Codes séparés par des virgules, p. ex. EU, PL. Les catalogues nationaux sont un complément gratuit activé ici par organisation.",
     "loading": "Chargement...",
     "noAccess": "Le panneau des organisations est réservé à l’administrateur de la plateforme.",
     "own": "(votre organisation)",

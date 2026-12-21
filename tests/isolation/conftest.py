@@ -342,8 +342,12 @@ def org_b(orgs) -> Org:
 def platform_ids() -> dict[str, list[str]]:
     return {
         "providers": [str(r["id"]) for r in admin_fetch("SELECT id FROM providers WHERE tenant_id IS NULL")],
+        # katalog wersjonowany (040): organizacje widzą tylko wiersze z wydań opublikowanych/zastąpionych,
+        # jurysdykcji EU i w oknie obowiązywania — wydania w przeglądzie i katalogi krajowe celowo nie
         "requirements": [str(r["id"]) for r in admin_fetch(
-            "SELECT id FROM ai_act_requirements WHERE tenant_id IS NULL")],
+            "SELECT id FROM ai_act_requirements WHERE tenant_id IS NULL AND jurisdiction = 'EU' "
+            "AND (release_id IS NULL OR release_id IN (SELECT id FROM catalog_releases WHERE status IN ('published', 'superseded'))) "
+            "AND (effective_to IS NULL OR effective_to >= CURRENT_DATE)")],
     }
 
 

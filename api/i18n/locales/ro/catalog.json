@@ -1,0 +1,29 @@
+{
+  "errors": {
+    "document_empty": "Fișierul este gol.",
+    "document_not_found": "Nu există un astfel de document.",
+    "document_too_large": "Fișierul depășește limita de {limit} MB.",
+    "document_type_not_allowed": "Tip de fișier nepermis: {mime}.",
+    "invalid_addressee": "Destinatar invalid (provider, deployer, both).",
+    "invalid_change_kind": "Tip de modificare invalid.",
+    "invalid_fetch_method": "Metodă de obținere invalidă (manual, rss, api).",
+    "invalid_jurisdiction": "Jurisdicția este un cod din două litere (EU, PL, …).",
+    "invalid_key": "Cheia cerinței: jurisdicție.litere_mici_cifre_underscore, de ex. eu.art_9.",
+    "invalid_relation_kind": "Relație invalidă cu cerința UE.",
+    "invalid_risk_level": "Nivel de risc invalid.",
+    "invalid_severity": "Gravitate invalidă (critical, major, minor).",
+    "invalid_source_kind": "Tip de sursă invalid.",
+    "invalid_status": "Stări permise: draft, in_review (publicarea este un apel separat).",
+    "item_fields_required": "O poziție necesită nivel de risc, articol, titlu și text.",
+    "item_key_exists": "O poziție cu cheia {key} există deja în această ediție.",
+    "item_not_found": "Nu există o astfel de poziție în această ediție.",
+    "release_empty": "O ediție fără poziții nu poate fi publicată.",
+    "release_exists": "Există deja o ediție cu această versiune în această jurisdicție.",
+    "release_locked": "Ediția este publicată sau înlocuită — modificările merg într-o ediție nouă.",
+    "release_not_found": "Nu există o astfel de ediție a catalogului.",
+    "source_exists": "Există deja o sursă cu această cheie.",
+    "source_fields_required": "O sursă necesită cheie, jurisdicție, tip, titlu și URL.",
+    "source_not_found": "Nu există o astfel de sursă juridică.",
+    "supersedes_not_found": "Nu există o cerință publicată cu cheia {key} pe care această poziție să o înlocuiască."
+  }
+}

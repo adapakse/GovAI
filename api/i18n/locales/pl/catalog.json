@@ -1,0 +1,29 @@
+{
+  "errors": {
+    "document_empty": "Plik jest pusty.",
+    "document_not_found": "Nie ma takiego dokumentu.",
+    "document_too_large": "Plik przekracza limit {limit} MB.",
+    "document_type_not_allowed": "Niedozwolony typ pliku: {mime}.",
+    "invalid_addressee": "Nieprawidłowy adresat (provider, deployer, both).",
+    "invalid_change_kind": "Nieprawidłowy rodzaj zmiany.",
+    "invalid_fetch_method": "Nieprawidłowy sposób pozyskania (manual, rss, api).",
+    "invalid_jurisdiction": "Jurysdykcja to kod dwuliterowy (EU, PL, …).",
+    "invalid_key": "Klucz wymagania: jurysdykcja.małe_litery_cyfry_podkreślenia, np. eu.art_9.",
+    "invalid_relation_kind": "Nieprawidłowa relacja do wymagania unijnego.",
+    "invalid_risk_level": "Nieprawidłowy poziom ryzyka.",
+    "invalid_severity": "Nieprawidłowa waga (critical, major, minor).",
+    "invalid_source_kind": "Nieprawidłowy rodzaj źródła.",
+    "invalid_status": "Dozwolone statusy: draft, in_review (publikacja osobnym wywołaniem).",
+    "item_fields_required": "Pozycja wymaga poziomu ryzyka, artykułu, tytułu i treści.",
+    "item_key_exists": "Pozycja o kluczu {key} już jest w tym wydaniu.",
+    "item_not_found": "Nie ma takiej pozycji w tym wydaniu.",
+    "release_empty": "Wydanie bez pozycji nie może być opublikowane.",
+    "release_exists": "Wydanie o tej wersji już istnieje w tej jurysdykcji.",
+    "release_locked": "Wydanie opublikowane lub zastąpione — zmiany tylko w nowym wydaniu.",
+    "release_not_found": "Nie ma takiego wydania katalogu.",
+    "source_exists": "Źródło o tym kluczu już istnieje.",
+    "source_fields_required": "Źródło wymaga klucza, jurysdykcji, rodzaju, tytułu i adresu.",
+    "source_not_found": "Nie ma takiego źródła prawa.",
+    "supersedes_not_found": "Brak opublikowanego wymagania o kluczu {key}, które ta pozycja miałaby zastąpić."
+  }
+}

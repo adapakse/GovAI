@@ -1,0 +1,29 @@
+{
+  "errors": {
+    "document_empty": "The file is empty.",
+    "document_not_found": "No such document.",
+    "document_too_large": "The file exceeds the {limit} MB limit.",
+    "document_type_not_allowed": "File type not allowed: {mime}.",
+    "invalid_addressee": "Invalid addressee (provider, deployer, both).",
+    "invalid_change_kind": "Invalid change kind.",
+    "invalid_fetch_method": "Invalid fetch method (manual, rss, api).",
+    "invalid_jurisdiction": "Jurisdiction is a two-letter code (EU, PL, …).",
+    "invalid_key": "Requirement key: jurisdiction.lowercase_digits_underscores, e.g. eu.art_9.",
+    "invalid_relation_kind": "Invalid relation to the EU requirement.",
+    "invalid_risk_level": "Invalid risk level.",
+    "invalid_severity": "Invalid severity (critical, major, minor).",
+    "invalid_source_kind": "Invalid source kind.",
+    "invalid_status": "Allowed statuses: draft, in_review (publishing is a separate call).",
+    "item_fields_required": "An item needs a risk level, article, title and text.",
+    "item_key_exists": "An item with key {key} is already in this release.",
+    "item_not_found": "No such item in this release.",
+    "release_empty": "A release without items cannot be published.",
+    "release_exists": "A release with this version already exists in this jurisdiction.",
+    "release_locked": "Release is published or superseded — changes go into a new release.",
+    "release_not_found": "No such catalog release.",
+    "source_exists": "A source with this key already exists.",
+    "source_fields_required": "A source needs a key, jurisdiction, kind, title and URL.",
+    "source_not_found": "No such legal source.",
+    "supersedes_not_found": "No published requirement with key {key} for this item to supersede."
+  }
+}

@@ -49,8 +49,10 @@
     "article": "Статья",
     "days": "{count, plural, one {# день} few {# дня} many {# дней} other {# дня}}",
     "deleteConfirm": "Удалить требование «{title}»?",
+    "informative": "информационное",
     "noDeclKey": "без самодекларации",
-    "title": "Название"
+    "title": "Название",
+    "upcoming": "действует с {date}"
   },
   "rule": {
     "activate": "Активировать",

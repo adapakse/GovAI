@@ -34,6 +34,7 @@ from services.auth_service import (
     generate_temporary_password,
 )
 from services.tenant_host import is_valid_slug
+from routers.ai_systems import _validate_jurisdictions
 
 logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/platform", tags=["platform"])
@@ -86,6 +87,7 @@ class TenantUpdate(BaseModel):
     profile: Optional[Literal["law_firm", "bank", "enterprise"]] = None
     # organizacja demonstracyjna (symulator, posiew danych)
     is_demo: Optional[bool] = None
+    jurisdictions: Optional[list[str]] = None
 
     @field_validator("name")
     @classmethod
@@ -114,6 +116,7 @@ def _tenant_dict(row) -> dict:
     for k in ("users_count", "agents_count"):
         if k in d:
             d[k] = int(d[k] or 0)
+    d["jurisdictions"] = list(row["jurisdictions"]) if "jurisdictions" in row.keys() and row["jurisdictions"] else ["EU"]
     return d
 
 
@@ -202,10 +205,17 @@ async def update_tenant(tenant_id: str, body: TenantUpdate, user: CurrentUser = 
             raise HTTPException(400, t("platform.errors.tenant_deleted"))
         if body.status == "suspended" and str(existing["id"]) == user.home_tenant_id:
             raise HTTPException(400, t("platform.errors.cannot_suspend_own"))
-        if body.name is None and body.status is None and body.profile is None and body.is_demo is None:
+        jurisdictions = None
+        if body.jurisdictions is not None:
+            try:
+                jurisdictions = _validate_jurisdictions(body.jurisdictions) or ["EU"]
+            except ValueError as exc:
+                raise HTTPException(400, str(exc)) from exc
+        if body.name is None and body.status is None and body.profile is None and body.is_demo is None and jurisdictions is None:
             return _tenant_dict(existing)
-        row = await platform_repo.update_tenant(str(existing["id"]), body.name, body.status, body.profile, body.is_demo)
-        changes = {k: v for k, v in (("name", body.name), ("status", body.status), ("profile", body.profile), ("is_demo", body.is_demo)) if v is not None}
+        row = await platform_repo.update_tenant(str(existing["id"]), body.name, body.status, body.profile, body.is_demo, jurisdictions)
+        changes = {k: v for k, v in (("name", body.name), ("status", body.status), ("profile", body.profile), ("is_demo", body.is_demo),
+                                     ("jurisdictions", jurisdictions)) if v is not None}
         await _audit(user, "tenant.update", str(existing["id"]), {
             "slug": existing["slug"], "changes": changes,
             "previous": {k: existing[k] for k in changes},

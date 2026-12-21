@@ -1,0 +1,29 @@
+{
+  "errors": {
+    "document_empty": "Файл пуст.",
+    "document_not_found": "Такого документа нет.",
+    "document_too_large": "Файл превышает лимит {limit} МБ.",
+    "document_type_not_allowed": "Недопустимый тип файла: {mime}.",
+    "invalid_addressee": "Недопустимый адресат (provider, deployer, both).",
+    "invalid_change_kind": "Недопустимый вид изменения.",
+    "invalid_fetch_method": "Недопустимый способ получения (manual, rss, api).",
+    "invalid_jurisdiction": "Юрисдикция — двухбуквенный код (EU, PL, …).",
+    "invalid_key": "Ключ требования: юрисдикция.строчные_цифры_подчёркивания, напр. eu.art_9.",
+    "invalid_relation_kind": "Недопустимая связь с требованием ЕС.",
+    "invalid_risk_level": "Недопустимый уровень риска.",
+    "invalid_severity": "Недопустимая серьёзность (critical, major, minor).",
+    "invalid_source_kind": "Недопустимый вид источника.",
+    "invalid_status": "Допустимые статусы: draft, in_review (публикация — отдельный вызов).",
+    "item_fields_required": "Позиции нужны уровень риска, статья, название и текст.",
+    "item_key_exists": "Позиция с ключом {key} уже есть в этом выпуске.",
+    "item_not_found": "Такой позиции в этом выпуске нет.",
+    "release_empty": "Выпуск без позиций нельзя опубликовать.",
+    "release_exists": "Выпуск с такой версией уже существует в этой юрисдикции.",
+    "release_locked": "Выпуск опубликован или заменён — изменения вносятся в новый выпуск.",
+    "release_not_found": "Такого выпуска каталога нет.",
+    "source_exists": "Источник с таким ключом уже существует.",
+    "source_fields_required": "Источнику нужны ключ, юрисдикция, вид, название и URL.",
+    "source_not_found": "Такого правового источника нет.",
+    "supersedes_not_found": "Нет опубликованного требования с ключом {key}, которое могла бы заменить эта позиция."
+  }
+}

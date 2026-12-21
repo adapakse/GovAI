@@ -49,8 +49,10 @@
     "article": "Članak",
     "days": "{count, plural, one {# dan} few {# dana} many {# dana} other {# dana}}",
     "deleteConfirm": "Izbrisati zahtjev \"{title}\"?",
+    "informative": "informativno",
     "noDeclKey": "bez samoprocjene",
-    "title": "Naslov"
+    "title": "Naslov",
+    "upcoming": "vrijedi od {date}"
   },
   "rule": {
     "activate": "Aktiviraj",

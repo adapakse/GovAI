@@ -575,6 +575,9 @@ function RequirementRow({ req, onChanged }: { req: AiActRequirement; onChanged: 
           <span className="text-xs font-mono font-bold text-teal">{req.article_ref}</span>
           <span className="text-sm font-semibold text-white">{req.requirement_title}</span>
           {req.is_platform && <PlatformBadge />}
+          {req.release_version && <span className="text-[10px] px-1.5 py-0.5 rounded border border-blue/30 text-mgray">{req.jurisdiction}/{req.release_version}</span>}
+          {req.upcoming && req.effective_from && <span className="text-[10px] px-1.5 py-0.5 rounded border border-blue-700 text-blue-300 bg-blue-900/20">{t('requirement.upcoming', { date: req.effective_from })}</span>}
+          {req.informative && <span className="text-[10px] px-1.5 py-0.5 rounded border border-mgray/40 text-mgray">{t('requirement.informative')}</span>}
           <span className={`text-[10px] px-1.5 py-0.5 rounded ${SEVERITY_BADGE[req.default_severity]}`}>
             {t.has(`severity.${req.default_severity}`) ? t(`severity.${req.default_severity}`) : req.default_severity}
           </span>

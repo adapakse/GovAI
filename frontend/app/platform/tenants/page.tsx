@@ -369,6 +369,14 @@ export default function PlatformTenantsPage() {
     finally { setBusy(null); }
   }
 
+  async function setJurisdictions(tenant: PlatformTenant, raw: string) {
+    const codes = raw.split(/[,\s]+/).map(x => x.trim().toUpperCase()).filter(Boolean);
+    if (codes.join(',') === (tenant.jurisdictions ?? []).join(',')) return;
+    setBusy(tenant.id);
+    try { await api.platform.updateTenant(tenant.id, { jurisdictions: codes.length ? codes : ['EU'] }); await load(); }
+    catch (e) { setError(e instanceof Error ? e.message : String(e)); }
+    finally { setBusy(null); }
+  }
   async function setDemo(tenant: PlatformTenant, is_demo: boolean) {
     setBusy(tenant.id);
     try { await api.platform.updateTenant(tenant.id, { is_demo }); await load(); }
@@ -508,6 +516,11 @@ export default function PlatformTenantsPage() {
                               <span>{t('demo').toLowerCase()}</span>
                             </label>
                           )}
+                          <label className="flex items-center gap-1" title={t('jurisdictionsHint')}>
+                            <span>{t('jurisdictions')}:</span>
+                            <input defaultValue={(x.jurisdictions ?? ['EU']).join(', ')} disabled={rowBusy} onBlur={e => setJurisdictions(x, e.target.value)}
+                              className="bg-navy border border-blue/30 rounded px-1 py-0.5 text-[11px] text-white w-24" />
+                          </label>
                           {x.demo_dataset === 'bank' && <span className="px-1.5 py-0.5 rounded bg-purple-900/20 border border-purple-800 text-purple-300">{t('demoBank.seeded')}</span>}
                         </div>
                       )}

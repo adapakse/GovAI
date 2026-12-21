@@ -14,7 +14,7 @@ from i18n import DEFAULT_LOCALE, match_locale, set_locale
 from services import evidence_storage
 from routers import (
     agents, audit, auth, compliance, dashboard, demo, edge, gateways, oversight, platform,
-    policies, providers, public, reports, settings as settings_router, usage, ai_systems, legal_sources, lifecycle, assessment, workspace, snapshots,
+    policies, providers, public, reports, settings as settings_router, usage, ai_systems, legal_sources, lifecycle, assessment, workspace, snapshots, catalog,
 )
 from routers.dashboard import set_redis
 from services import budget_alerts, oversight_ttl, settings_service
@@ -135,6 +135,7 @@ app.include_router(ai_systems.router)
 app.include_router(assessment.router)
 app.include_router(workspace.router)  # /ai-systems/{id}/obligations|evidence|actions|risks, /assessment/*
 app.include_router(snapshots.router)  # /workspace/{kind}/snapshots — migawki pakietów (039)
+app.include_router(catalog.router)  # /platform/catalog — wydania katalogu wymagań (040)
 app.include_router(legal_sources.router)
 
 
