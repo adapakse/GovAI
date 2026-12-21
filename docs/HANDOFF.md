@@ -111,7 +111,7 @@ względem CRMtree: **`docs/azure-environments-plan.md`**. Model VM zostaje jako 
 
 ### P3 — jakość treści
 16. Tłumaczenia poza pl/en są maszynowe — przegląd native speakerów; polityka prywatności (wszystkie języki) — przegląd prawnika.
-17. Katalog wymagań AI Act: art. 50 ust. 4 przy oznaczaniu treści AI (powinien być ust. 2); art. 26 ust. 8 („podmiot publiczny”) — zweryfikować merytorycznie.
+17. Katalog wymagań AI Act: ~~art. 50 ust. 4 przy oznaczaniu treści AI~~ (poprawione erratą 043, 21.12.2026); art. 26 ust. 8 („podmiot publiczny”) — zweryfikować merytorycznie.
 
 ## 5. Decyzje podjęte z Adamem (nie zmieniać bez konsultacji)
 - Izolacja: wspólna baza + **Row Level Security** (nie schema/baza per klient).
