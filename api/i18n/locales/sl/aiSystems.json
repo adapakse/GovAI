@@ -1,4 +1,23 @@
 {
+  "assessment": {
+    "errors": {
+      "acceptance_note_required": "Sprejem tveganja zahteva utemeljitev.",
+      "action_not_found": "Ukrep ne obstaja.",
+      "closure_note_required": "Zaprtje ukrepa zahteva utemeljitev.",
+      "evidence_not_current": "Ta dokaz ni več aktualen.",
+      "evidence_not_found": "Dokaz ne obstaja.",
+      "file_empty": "Datoteka je prazna.",
+      "file_too_large": "Datoteka presega omejitev {limit} MB.",
+      "file_type_not_allowed": "Nedovoljena vrsta datoteke: {mime}.",
+      "invalid_kind": "Neveljavna vrsta dokaza.",
+      "not_declared": "Lastnik te zahteve še ni deklariral.",
+      "requirement_not_found": "Take zahteve ni v katalogu organizacije.",
+      "risk_accept_forbidden": "Sprejem tveganja zahteva dovoljenje uprave ali odbora za tveganja.",
+      "risk_not_found": "Tveganje ne obstaja.",
+      "self_validation_forbidden": "Avtor deklaracije je ne more sam potrditi (maker–checker).",
+      "validation_note_required": "Zavrnitev zahteva utemeljitev."
+    }
+  },
   "errors": {
     "agent_not_found": "Agent v tej organizaciji ne obstaja.",
     "invalid_jurisdiction": "Neveljavna koda jurisdikcije: {code} (pričakovano EU ali dvočrkovna koda države).",

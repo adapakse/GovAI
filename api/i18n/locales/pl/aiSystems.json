@@ -1,4 +1,23 @@
 {
+  "assessment": {
+    "errors": {
+      "acceptance_note_required": "Akceptacja ryzyka wymaga uzasadnienia.",
+      "action_not_found": "Działanie nie istnieje.",
+      "closure_note_required": "Zamknięcie działania wymaga uzasadnienia.",
+      "evidence_not_current": "Ten dowód nie jest już aktualny.",
+      "evidence_not_found": "Dowód nie istnieje.",
+      "file_empty": "Plik jest pusty.",
+      "file_too_large": "Plik przekracza limit {limit} MB.",
+      "file_type_not_allowed": "Niedozwolony typ pliku: {mime}.",
+      "invalid_kind": "Nieprawidłowy rodzaj dowodu.",
+      "not_declared": "Właściciel nie złożył jeszcze deklaracji dla tego wymagania.",
+      "requirement_not_found": "Nie ma takiego wymagania w katalogu organizacji.",
+      "risk_accept_forbidden": "Akceptacja ryzyka wymaga uprawnienia zarządu lub Komitetu Ryzyka.",
+      "risk_not_found": "Ryzyko nie istnieje.",
+      "self_validation_forbidden": "Autor deklaracji nie może jej sam walidować (maker–checker).",
+      "validation_note_required": "Odrzucenie wymaga uzasadnienia."
+    }
+  },
   "errors": {
     "agent_not_found": "Agent nie istnieje w tej organizacji.",
     "invalid_jurisdiction": "Nieprawidłowy kod jurysdykcji: {code} (oczekiwane EU albo dwuliterowy kod kraju).",

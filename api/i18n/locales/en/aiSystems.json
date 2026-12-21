@@ -1,4 +1,23 @@
 {
+  "assessment": {
+    "errors": {
+      "acceptance_note_required": "Accepting a risk requires a justification.",
+      "action_not_found": "The action does not exist.",
+      "closure_note_required": "Closing an action requires a justification.",
+      "evidence_not_current": "This evidence is no longer current.",
+      "evidence_not_found": "The evidence does not exist.",
+      "file_empty": "The file is empty.",
+      "file_too_large": "The file exceeds the {limit} MB limit.",
+      "file_type_not_allowed": "File type not allowed: {mime}.",
+      "invalid_kind": "Invalid evidence kind.",
+      "not_declared": "The owner has not declared this requirement yet.",
+      "requirement_not_found": "No such requirement in the organisation catalogue.",
+      "risk_accept_forbidden": "Accepting a risk requires board or Risk Committee permission.",
+      "risk_not_found": "The risk does not exist.",
+      "self_validation_forbidden": "The author of a declaration cannot validate it (maker–checker).",
+      "validation_note_required": "Rejection requires a justification."
+    }
+  },
   "errors": {
     "agent_not_found": "Agent does not exist in this organisation.",
     "invalid_jurisdiction": "Invalid jurisdiction code: {code} (expected EU or a two-letter country code).",

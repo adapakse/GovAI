@@ -14,6 +14,158 @@
     "subtitle": "Wnioski o pilota i produkcję czekające na decyzję w Twojej organizacji.",
     "title": "Akceptacje"
   },
+  "assessment": {
+    "actions": {
+      "add": "+ Dodaj działanie",
+      "cancelAction": "Anulowane",
+      "close": "Zamknij",
+      "closedWith": "Zamknięte ({name})",
+      "closureNote": "Uzasadnienie zamknięcia (wymagane)",
+      "done": "Wykonane",
+      "due": "termin {date}",
+      "empty": "Brak działań.",
+      "fields": {
+        "description": "Opis",
+        "dueDate": "Termin",
+        "requirement": "Wymaganie",
+        "risk": "Ryzyko",
+        "severity": "Ważność",
+        "title": "Tytuł"
+      },
+      "openCount": "{n} otwartych",
+      "overdue": "po terminie",
+      "start": "Rozpocznij",
+      "status": {
+        "cancelled": "anulowane",
+        "done": "wykonane",
+        "in_progress": "w toku",
+        "open": "otwarte"
+      },
+      "title": "Działania naprawcze"
+    },
+    "cancel": "Anuluj",
+    "declared": {
+      "na": "Nie dotyczy",
+      "no": "Niespełnione",
+      "partial": "Częściowo",
+      "undeclared": "Brak deklaracji",
+      "yes": "Spełnione"
+    },
+    "evidence": {
+      "accept": "Akceptuj",
+      "add": "+ Dodaj dowód",
+      "covers": "pokrywa",
+      "empty": "Brak dowodów. Dodaj dokumenty, wyniki testów lub polityki i powiąż je z wymaganiami.",
+      "fields": {
+        "description": "Opis",
+        "file": "Plik",
+        "kind": "Rodzaj",
+        "requirements": "Wymagania (Ctrl — wiele)",
+        "supersedes": "Zastępuje wersję",
+        "title": "Tytuł",
+        "validUntil": "Ważny do"
+      },
+      "kinds": {
+        "assessment": "ocena (DPIA, FRIA)",
+        "certificate": "certyfikat",
+        "document": "dokument",
+        "other": "inne",
+        "policy": "polityka / procedura",
+        "test_result": "wynik testu"
+      },
+      "rejectBtn": "Odrzuć",
+      "review": {
+        "accepted": "zaakceptowany",
+        "pending": "czeka na recenzję",
+        "rejected": "odrzucony"
+      },
+      "reviewNote": "uwagi recenzji",
+      "title": "Biblioteka dowodów",
+      "upload": "Wyślij",
+      "uploading": "Wysyłanie…",
+      "validUntil": "ważny do {date}",
+      "withdraw": "Wycofaj"
+    },
+    "obligations": {
+      "columns": {
+        "declaration": "Deklaracja właściciela",
+        "evidence": "Dowody",
+        "requirement": "Wymaganie",
+        "validation": "Walidacja compliance"
+      },
+      "deadlineDays": "termin {days} dni od oznaczenia luki",
+      "declareAs": "Deklaruj: {status}",
+      "declaredNote": "Uzasadnienie deklaracji",
+      "empty": "Brak wymagań dla tego poziomu ryzyka.",
+      "evidenceCount": "{n} dowodów ({accepted} zaakceptowanych)",
+      "fromAgent": "z samo-deklaracji komponentu (przed 037)",
+      "intro": "Wymagania wynikają z poziomu ryzyka systemu. Właściciel deklaruje spełnienie, compliance waliduje, dowody potwierdzają. Zmiana deklaracji cofa walidację.",
+      "linkedEvidence": "Powiązane dowody",
+      "noEvidence": "brak dowodów",
+      "notePlaceholder": "Uzasadnienie / uwagi (opcjonalnie; wymagane przy odrzuceniu)",
+      "openActions": "{n} otwartych działań",
+      "reject": "Odrzuć",
+      "summary": "zadeklarowane {declared}/{total} · zwalidowane {validated} · luki {gaps}",
+      "title": "Obowiązki AI Act",
+      "validate": "Zwaliduj",
+      "validationNote": "Uwagi walidacji"
+    },
+    "risks": {
+      "accept": "Akceptuj",
+      "acceptanceNote": "Uzasadnienie akceptacji ryzyka (wymagane)",
+      "acceptedBy": "Zaakceptowane ({name})",
+      "add": "+ Dodaj ryzyko",
+      "categories": {
+        "data": "danych",
+        "ethical": "etyczne",
+        "financial": "finansowe",
+        "legal": "prawne",
+        "model": "modelu",
+        "operational": "operacyjne",
+        "security": "bezpieczeństwa"
+      },
+      "closeRisk": "Zamknij",
+      "confirmAccept": "Potwierdź akceptację",
+      "empty": "Brak zidentyfikowanych ryzyk.",
+      "fields": {
+        "category": "Kategoria",
+        "description": "Opis",
+        "impact": "Wpływ (1–5)",
+        "likelihood": "Prawdopodobieństwo (1–5)",
+        "reviewDate": "Data przeglądu",
+        "title": "Tytuł",
+        "treatment": "Postępowanie"
+      },
+      "lxi": "P {l} × W {i}",
+      "maxScore": "najwyższy wynik {score}",
+      "mitigate": "Mitygacja",
+      "review": "przegląd {date}",
+      "status": {
+        "accepted": "zaakceptowane",
+        "closed": "zamknięte",
+        "mitigating": "w mitygacji",
+        "open": "otwarte"
+      },
+      "title": "Rejestr ryzyk",
+      "treatments": {
+        "accept": "akceptacja",
+        "avoid": "unikanie",
+        "mitigate": "mitygacja",
+        "transfer": "transfer"
+      }
+    },
+    "save": "Zapisz",
+    "severity": {
+      "critical": "krytyczne",
+      "major": "istotne",
+      "minor": "drobne"
+    },
+    "validation": {
+      "pending": "oczekuje na walidację",
+      "rejected": "odrzucone",
+      "validated": "zwalidowane"
+    }
+  },
   "autonomy": {
     "act": "Działa samodzielnie",
     "assist": "Wspiera (człowiek decyduje)",

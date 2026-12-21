@@ -1,4 +1,23 @@
 {
+  "assessment": {
+    "errors": {
+      "acceptance_note_required": "L’accettazione del rischio richiede una motivazione.",
+      "action_not_found": "L’azione non esiste.",
+      "closure_note_required": "La chiusura di un’azione richiede una motivazione.",
+      "evidence_not_current": "Questa evidenza non è più attuale.",
+      "evidence_not_found": "L’evidenza non esiste.",
+      "file_empty": "Il file è vuoto.",
+      "file_too_large": "Il file supera il limite di {limit} MB.",
+      "file_type_not_allowed": "Tipo di file non consentito: {mime}.",
+      "invalid_kind": "Tipo di evidenza non valido.",
+      "not_declared": "Il proprietario non ha ancora dichiarato questo requisito.",
+      "requirement_not_found": "Nessun requisito di questo tipo nel catalogo dell’organizzazione.",
+      "risk_accept_forbidden": "L’accettazione del rischio richiede l’autorizzazione del consiglio o del Comitato Rischi.",
+      "risk_not_found": "Il rischio non esiste.",
+      "self_validation_forbidden": "L’autore di una dichiarazione non può convalidarla (maker–checker).",
+      "validation_note_required": "Il rifiuto richiede una motivazione."
+    }
+  },
   "errors": {
     "agent_not_found": "L’agente non esiste in questa organizzazione.",
     "invalid_jurisdiction": "Codice giurisdizione non valido: {code} (atteso EU o codice paese a due lettere).",

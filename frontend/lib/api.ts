@@ -413,6 +413,77 @@ export interface SystemLifecycle {
 }
 export interface PendingApproval extends ApprovalRequest { system_name: string; owner_user_id: string | null; can_decide_gates: string[] }
 
+// Ocena i dowody (migracja 037): obowiązki w trzech kolumnach, biblioteka dowodów, działania naprawcze, rejestr ryzyk
+export type DeclaredStatus = 'yes' | 'partial' | 'no' | 'na';
+export type ValidationStatus = 'pending' | 'validated' | 'rejected';
+export type EvidenceKind = 'document' | 'test_result' | 'policy' | 'certificate' | 'assessment' | 'other';
+export type ActionStatus = 'open' | 'in_progress' | 'done' | 'cancelled';
+export type Severity = 'critical' | 'major' | 'minor';
+export type RiskCategory = 'legal' | 'operational' | 'model' | 'data' | 'security' | 'ethical' | 'financial';
+export type RiskTreatment = 'accept' | 'mitigate' | 'transfer' | 'avoid';
+export type RiskStatus = 'open' | 'mitigating' | 'accepted' | 'closed';
+export interface Obligation {
+  requirement_id: string; article_ref: string; title: string; text: string; severity: Severity; deadline_days: number;
+  decl_key: string | null; is_platform: boolean;
+  declared_status: DeclaredStatus | null; declared_note: string | null; declared_by_name: string | null; declared_by?: string | null;
+  declared_at: string | null; declared_source: 'system' | 'agent' | null;
+  validation_status: ValidationStatus; validation_note: string | null; validated_by_name: string | null; validated_at: string | null;
+  evidence_count: number; evidence_accepted: number; open_actions: number;
+}
+export interface ObligationsSummary {
+  total: number; declared: number; validated: number; rejected: number; gaps: number; with_evidence: number;
+  evidence_current: number; actions_open: number; actions_overdue: number; risks_open: number; risk_max_score: number | null;
+}
+export interface Obligations { system_id: string; risk_level: RiskLevel; summary: ObligationsSummary; items: Obligation[] }
+export interface Evidence {
+  id: string; system_id: string; title: string; kind: EvidenceKind; description: string | null; file_name: string; mime_type: string;
+  size_bytes: number; sha256: string; storage: string; version: number; supersedes_id: string | null;
+  status: 'current' | 'superseded' | 'withdrawn'; valid_until: string | null;
+  review_status: 'pending' | 'accepted' | 'rejected'; review_note: string | null; reviewed_at: string | null;
+  created_at: string; uploaded_by: string | null; uploaded_by_name: string | null; reviewed_by_name: string | null; requirement_ids: string[];
+}
+export interface RemediationAction {
+  id: string; system_id: string; system_name: string; requirement_id: string | null; article_ref: string | null; risk_id: string | null;
+  title: string; description: string | null; severity: Severity; status: ActionStatus; source: string;
+  owner_user_id: string | null; owner_name: string | null; due_date: string | null; closure_note: string | null; closed_at: string | null;
+  closed_by_name: string | null; created_at: string; updated_at: string; overdue: boolean;
+}
+export interface Risk {
+  id: string; system_id: string; system_name: string; title: string; description: string | null; category: RiskCategory;
+  likelihood: number; impact: number; score: number; treatment: RiskTreatment; status: RiskStatus;
+  owner_user_id: string | null; owner_name: string | null; review_date: string | null; accepted_at: string | null;
+  accepted_by_name: string | null; acceptance_note: string | null; created_at: string; updated_at: string; open_actions: number;
+}
+export interface EvidenceUpload {
+  file: File; title: string; kind: EvidenceKind; description?: string; valid_until?: string; requirement_ids?: string[]; supersedes_id?: string;
+}
+
+/** Wysyłka pliku dowodu (multipart) — poza request(), bo bez Content-Type JSON. */
+export async function uploadEvidence(systemId: string, u: EvidenceUpload): Promise<Evidence> {
+  const fd = new FormData();
+  fd.append('file', u.file); fd.append('title', u.title); fd.append('kind', u.kind);
+  if (u.description) fd.append('description', u.description);
+  if (u.valid_until) fd.append('valid_until', u.valid_until);
+  if (u.requirement_ids?.length) fd.append('requirement_ids', u.requirement_ids.join(','));
+  if (u.supersedes_id) fd.append('supersedes_id', u.supersedes_id);
+  const headers = await authHeaders(); delete headers['Content-Type'];
+  const r = await fetch(`${API}/ai-systems/${systemId}/evidence`, { method: 'POST', headers, body: fd, cache: 'no-store' });
+  if (r.status === 401) { handle401(); throw new Error('HTTP 401'); }
+  if (!r.ok) { const err = await r.json().catch(() => ({})); throw new Error(errorDetail(err) ?? `POST evidence → ${r.status}`); }
+  return r.json();
+}
+
+/** Pobranie pliku dowodu z tokenem (adres API nie przyjmuje tokenu w URL). */
+export async function downloadEvidence(systemId: string, e: Evidence): Promise<void> {
+  const headers = await authHeaders(); delete headers['Content-Type'];
+  const r = await fetch(`${API}/ai-systems/${systemId}/evidence/${e.id}/download`, { headers, cache: 'no-store' });
+  if (!r.ok) throw new Error(`download → ${r.status}`);
+  const blob = await r.blob(); const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href = url; a.download = e.file_name; document.body.appendChild(a); a.click();
+  a.remove(); URL.revokeObjectURL(url);
+}
+
+
 export interface UsageRow {
   key: string; label: string; cost_eur: number; calls: number;
   tokens_in: number; tokens_out: number; blocked: number;
@@ -464,6 +535,22 @@ export const api = {
     cancelRequest: (id: string) => post<SystemLifecycle>(`/ai-systems/${id}/lifecycle/cancel`),
     pending: () => get<PendingApproval[]>('/ai-systems/lifecycle/pending'),
     lifecycleSettings: () => get<LifecycleSettings>('/ai-systems/lifecycle/settings'),
+    // ocena i dowody (037)
+    obligations: (id: string) => get<Obligations>(`/ai-systems/${id}/obligations`),
+    declare: (id: string, reqId: string, status: DeclaredStatus, note?: string) => put<Obligations>(`/ai-systems/${id}/obligations/${reqId}`, { status, note }),
+    validate: (id: string, reqId: string, status: 'validated' | 'rejected', note?: string) => post<Obligations>(`/ai-systems/${id}/obligations/${reqId}/validate`, { status, note }),
+    evidence: (id: string, history = false) => get<Evidence[]>(`/ai-systems/${id}/evidence${history ? '?history=true' : ''}`),
+    linkEvidence: (id: string, eid: string, requirementIds: string[]) => put<Evidence>(`/ai-systems/${id}/evidence/${eid}/requirements`, { requirement_ids: requirementIds }),
+    reviewEvidence: (id: string, eid: string, status: 'accepted' | 'rejected', note?: string) => post<Evidence>(`/ai-systems/${id}/evidence/${eid}/review`, { status, note }),
+    withdrawEvidence: (id: string, eid: string) => post<Evidence>(`/ai-systems/${id}/evidence/${eid}/withdraw`),
+    actions: (id: string) => get<RemediationAction[]>(`/ai-systems/${id}/actions`),
+    createAction: (id: string, body: Partial<RemediationAction>) => post<RemediationAction>(`/ai-systems/${id}/actions`, body),
+    updateAction: (id: string, aid: string, body: Partial<RemediationAction>) => patch<RemediationAction>(`/ai-systems/${id}/actions/${aid}`, body),
+    risks: (id: string) => get<Risk[]>(`/ai-systems/${id}/risks`),
+    createRisk: (id: string, body: Partial<Risk>) => post<Risk>(`/ai-systems/${id}/risks`, body),
+    updateRisk: (id: string, rid: string, body: Partial<Risk>) => patch<Risk>(`/ai-systems/${id}/risks/${rid}`, body),
+    allActions: (open = false) => get<RemediationAction[]>(`/assessment/actions${open ? '?open=true' : ''}`),
+    allRisks: (open = false) => get<Risk[]>(`/assessment/risks${open ? '?open=true' : ''}`),
     updateLifecycleSettings: (body: Partial<LifecycleSettings>) => patch<LifecycleSettings>('/ai-systems/lifecycle/settings', body),
   },
   usage: {

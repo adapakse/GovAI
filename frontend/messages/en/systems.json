@@ -14,6 +14,158 @@
     "subtitle": "Pilot and production requests awaiting a decision in your organisation.",
     "title": "Approvals"
   },
+  "assessment": {
+    "actions": {
+      "add": "+ Add action",
+      "cancelAction": "Cancelled",
+      "close": "Close",
+      "closedWith": "Closed ({name})",
+      "closureNote": "Closure justification (required)",
+      "done": "Done",
+      "due": "due {date}",
+      "empty": "No actions.",
+      "fields": {
+        "description": "Description",
+        "dueDate": "Due date",
+        "requirement": "Requirement",
+        "risk": "Risk",
+        "severity": "Severity",
+        "title": "Title"
+      },
+      "openCount": "{n} open",
+      "overdue": "overdue",
+      "start": "Start",
+      "status": {
+        "cancelled": "cancelled",
+        "done": "done",
+        "in_progress": "in progress",
+        "open": "open"
+      },
+      "title": "Remediation actions"
+    },
+    "cancel": "Cancel",
+    "declared": {
+      "na": "Not applicable",
+      "no": "Not met",
+      "partial": "Partially",
+      "undeclared": "Not declared",
+      "yes": "Met"
+    },
+    "evidence": {
+      "accept": "Accept",
+      "add": "+ Add evidence",
+      "covers": "covers",
+      "empty": "No evidence yet. Add documents, test results or policies and link them to requirements.",
+      "fields": {
+        "description": "Description",
+        "file": "File",
+        "kind": "Kind",
+        "requirements": "Requirements (Ctrl for several)",
+        "supersedes": "Supersedes version",
+        "title": "Title",
+        "validUntil": "Valid until"
+      },
+      "kinds": {
+        "assessment": "assessment (DPIA, FRIA)",
+        "certificate": "certificate",
+        "document": "document",
+        "other": "other",
+        "policy": "policy / procedure",
+        "test_result": "test result"
+      },
+      "rejectBtn": "Reject",
+      "review": {
+        "accepted": "accepted",
+        "pending": "awaiting review",
+        "rejected": "rejected"
+      },
+      "reviewNote": "review notes",
+      "title": "Evidence library",
+      "upload": "Upload",
+      "uploading": "Uploading…",
+      "validUntil": "valid until {date}",
+      "withdraw": "Withdraw"
+    },
+    "obligations": {
+      "columns": {
+        "declaration": "Owner declaration",
+        "evidence": "Evidence",
+        "requirement": "Requirement",
+        "validation": "Compliance validation"
+      },
+      "deadlineDays": "deadline {days} days from gap identification",
+      "declareAs": "Declare: {status}",
+      "declaredNote": "Declaration rationale",
+      "empty": "No requirements for this risk level.",
+      "evidenceCount": "{n} evidence items ({accepted} accepted)",
+      "fromAgent": "from component self-declaration (pre-037)",
+      "intro": "Requirements follow the system’s risk level. The owner declares fulfilment, compliance validates, evidence confirms. Changing a declaration resets validation.",
+      "linkedEvidence": "Linked evidence",
+      "noEvidence": "no evidence",
+      "notePlaceholder": "Rationale / notes (optional; required when rejecting)",
+      "openActions": "{n} open actions",
+      "reject": "Reject",
+      "summary": "declared {declared}/{total} · validated {validated} · gaps {gaps}",
+      "title": "AI Act obligations",
+      "validate": "Validate",
+      "validationNote": "Validation notes"
+    },
+    "risks": {
+      "accept": "Accept",
+      "acceptanceNote": "Risk acceptance justification (required)",
+      "acceptedBy": "Accepted ({name})",
+      "add": "+ Add risk",
+      "categories": {
+        "data": "data",
+        "ethical": "ethical",
+        "financial": "financial",
+        "legal": "legal",
+        "model": "model",
+        "operational": "operational",
+        "security": "security"
+      },
+      "closeRisk": "Close",
+      "confirmAccept": "Confirm acceptance",
+      "empty": "No risks identified.",
+      "fields": {
+        "category": "Category",
+        "description": "Description",
+        "impact": "Impact (1–5)",
+        "likelihood": "Likelihood (1–5)",
+        "reviewDate": "Review date",
+        "title": "Title",
+        "treatment": "Treatment"
+      },
+      "lxi": "L {l} × I {i}",
+      "maxScore": "highest score {score}",
+      "mitigate": "Mitigate",
+      "review": "review {date}",
+      "status": {
+        "accepted": "accepted",
+        "closed": "closed",
+        "mitigating": "mitigating",
+        "open": "open"
+      },
+      "title": "Risk register",
+      "treatments": {
+        "accept": "accept",
+        "avoid": "avoid",
+        "mitigate": "mitigate",
+        "transfer": "transfer"
+      }
+    },
+    "save": "Save",
+    "severity": {
+      "critical": "critical",
+      "major": "major",
+      "minor": "minor"
+    },
+    "validation": {
+      "pending": "awaiting validation",
+      "rejected": "rejected",
+      "validated": "validated"
+    }
+  },
   "autonomy": {
     "act": "Acts autonomously",
     "assist": "Assists (human decides)",

@@ -14,6 +14,158 @@
     "subtitle": "Pilot- und Produktionsanträge, die in Ihrer Organisation auf eine Entscheidung warten.",
     "title": "Freigaben"
   },
+  "assessment": {
+    "actions": {
+      "add": "+ Maßnahme hinzufügen",
+      "cancelAction": "Abgebrochen",
+      "close": "Schließen",
+      "closedWith": "Geschlossen ({name})",
+      "closureNote": "Begründung des Abschlusses (erforderlich)",
+      "done": "Erledigt",
+      "due": "fällig {date}",
+      "empty": "Keine Maßnahmen.",
+      "fields": {
+        "description": "Beschreibung",
+        "dueDate": "Fälligkeit",
+        "requirement": "Anforderung",
+        "risk": "Risiko",
+        "severity": "Schwere",
+        "title": "Titel"
+      },
+      "openCount": "{n} offen",
+      "overdue": "überfällig",
+      "start": "Beginnen",
+      "status": {
+        "cancelled": "abgebrochen",
+        "done": "erledigt",
+        "in_progress": "in Arbeit",
+        "open": "offen"
+      },
+      "title": "Abhilfemaßnahmen"
+    },
+    "cancel": "Abbrechen",
+    "declared": {
+      "na": "Nicht zutreffend",
+      "no": "Nicht erfüllt",
+      "partial": "Teilweise",
+      "undeclared": "Keine Erklärung",
+      "yes": "Erfüllt"
+    },
+    "evidence": {
+      "accept": "Akzeptieren",
+      "add": "+ Nachweis hinzufügen",
+      "covers": "deckt ab",
+      "empty": "Noch keine Nachweise. Fügen Sie Dokumente, Testergebnisse oder Richtlinien hinzu und verknüpfen Sie sie mit Anforderungen.",
+      "fields": {
+        "description": "Beschreibung",
+        "file": "Datei",
+        "kind": "Art",
+        "requirements": "Anforderungen (Strg für mehrere)",
+        "supersedes": "Ersetzt Version",
+        "title": "Titel",
+        "validUntil": "Gültig bis"
+      },
+      "kinds": {
+        "assessment": "Bewertung (DSFA, FRIA)",
+        "certificate": "Zertifikat",
+        "document": "Dokument",
+        "other": "Sonstiges",
+        "policy": "Richtlinie / Verfahren",
+        "test_result": "Testergebnis"
+      },
+      "rejectBtn": "Ablehnen",
+      "review": {
+        "accepted": "akzeptiert",
+        "pending": "wartet auf Prüfung",
+        "rejected": "abgelehnt"
+      },
+      "reviewNote": "Anmerkungen zur Prüfung",
+      "title": "Nachweisbibliothek",
+      "upload": "Hochladen",
+      "uploading": "Wird hochgeladen…",
+      "validUntil": "gültig bis {date}",
+      "withdraw": "Zurückziehen"
+    },
+    "obligations": {
+      "columns": {
+        "declaration": "Erklärung des Eigentümers",
+        "evidence": "Nachweise",
+        "requirement": "Anforderung",
+        "validation": "Compliance-Validierung"
+      },
+      "deadlineDays": "Frist {days} Tage ab Feststellung der Lücke",
+      "declareAs": "Erklären: {status}",
+      "declaredNote": "Begründung der Erklärung",
+      "empty": "Keine Anforderungen für diese Risikostufe.",
+      "evidenceCount": "{n} Nachweise ({accepted} akzeptiert)",
+      "fromAgent": "aus der Selbsterklärung der Komponente (vor 037)",
+      "intro": "Die Anforderungen folgen der Risikostufe des Systems. Der Eigentümer erklärt die Erfüllung, Compliance validiert, Nachweise belegen. Eine geänderte Erklärung setzt die Validierung zurück.",
+      "linkedEvidence": "Verknüpfte Nachweise",
+      "noEvidence": "keine Nachweise",
+      "notePlaceholder": "Begründung / Anmerkungen (optional; bei Ablehnung erforderlich)",
+      "openActions": "{n} offene Maßnahmen",
+      "reject": "Ablehnen",
+      "summary": "erklärt {declared}/{total} · validiert {validated} · Lücken {gaps}",
+      "title": "Pflichten nach dem AI Act",
+      "validate": "Validieren",
+      "validationNote": "Anmerkungen der Validierung"
+    },
+    "risks": {
+      "accept": "Akzeptieren",
+      "acceptanceNote": "Begründung der Risikoakzeptanz (erforderlich)",
+      "acceptedBy": "Akzeptiert ({name})",
+      "add": "+ Risiko hinzufügen",
+      "categories": {
+        "data": "Daten",
+        "ethical": "ethisch",
+        "financial": "finanziell",
+        "legal": "rechtlich",
+        "model": "Modell",
+        "operational": "operativ",
+        "security": "Sicherheit"
+      },
+      "closeRisk": "Schließen",
+      "confirmAccept": "Akzeptanz bestätigen",
+      "empty": "Keine Risiken identifiziert.",
+      "fields": {
+        "category": "Kategorie",
+        "description": "Beschreibung",
+        "impact": "Auswirkung (1–5)",
+        "likelihood": "Wahrscheinlichkeit (1–5)",
+        "reviewDate": "Überprüfungsdatum",
+        "title": "Titel",
+        "treatment": "Behandlung"
+      },
+      "lxi": "W {l} × A {i}",
+      "maxScore": "höchster Wert {score}",
+      "mitigate": "Mindern",
+      "review": "Überprüfung {date}",
+      "status": {
+        "accepted": "akzeptiert",
+        "closed": "geschlossen",
+        "mitigating": "in Minderung",
+        "open": "offen"
+      },
+      "title": "Risikoregister",
+      "treatments": {
+        "accept": "akzeptieren",
+        "avoid": "vermeiden",
+        "mitigate": "mindern",
+        "transfer": "übertragen"
+      }
+    },
+    "save": "Speichern",
+    "severity": {
+      "critical": "kritisch",
+      "major": "wesentlich",
+      "minor": "gering"
+    },
+    "validation": {
+      "pending": "wartet auf Validierung",
+      "rejected": "abgelehnt",
+      "validated": "validiert"
+    }
+  },
   "autonomy": {
     "act": "Handelt autonom",
     "assist": "Unterstützt (Mensch entscheidet)",
