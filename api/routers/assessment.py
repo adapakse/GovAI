@@ -23,6 +23,7 @@ from __future__ import annotations
 from datetime import date
 from typing import Any, Optional
 from urllib.parse import quote
+from uuid import uuid4
 
 from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, Response, UploadFile
 from pydantic import BaseModel, field_validator
@@ -212,12 +213,13 @@ async def upload_evidence(system_id: str,
     except evidence_storage.EvidenceTypeNotAllowed as exc:
         raise _err("file_type_not_allowed", 415, mime=str(exc))
     data = await file.read(evidence_storage.max_file_bytes() + 1)
-    try:
-        stored = evidence_storage.store(data)
-    except evidence_storage.EvidenceTooLarge as exc:
-        raise _err("file_too_large", 413, limit=exc.limit_mb)
     if not data:
         raise _err("file_empty", 422)
+    evidence_id = str(uuid4())   # id z góry: nazwa blobu zawiera id dowodu i organizacji
+    try:
+        stored = await evidence_storage.store(data, tenant_id=user.tenant_id, evidence_id=evidence_id)
+    except evidence_storage.EvidenceTooLarge as exc:
+        raise _err("file_too_large", 413, limit=exc.limit_mb)
     ids = _parse_ids(requirement_ids)
     if ids and len(await repo.requirement_ids_exist(ids)) != len(set(ids)):
         raise _err("requirement_not_found", 404)
@@ -226,7 +228,7 @@ async def upload_evidence(system_id: str,
         if not prev or str(prev["system_id"]) != system_id or prev["status"] != "current":
             raise _err("evidence_not_found", 404)
     eid = await repo.insert_evidence(
-        system_id, title=title.strip(), kind=kind, description=(description or "")[:4000] or None,
+        system_id, evidence_id=evidence_id, title=title.strip(), kind=kind, description=(description or "")[:4000] or None,
         file_name=(file.filename or "plik")[:255], mime_type=mime, size_bytes=stored.size_bytes, sha256=stored.sha256,
         storage=stored.storage, storage_ref=stored.storage_ref, content=stored.content, valid_until=valid_until,
         uploaded_by=user.id, supersedes_id=supersedes_id or None,
@@ -248,7 +250,7 @@ async def download_evidence(system_id: str, evidence_id: str,
                             user: CurrentUser = Depends(get_current_user, scope="function")):
     await _evidence_or_404(system_id, evidence_id)
     row = await repo.get_evidence_content(evidence_id)
-    data = evidence_storage.load(row)
+    data = await evidence_storage.load(row)
     ascii_name = "".join(ch if ch.isascii() and ch.isprintable() and ch not in '";' else "_" for ch in row["file_name"]) or "plik"
     return Response(content=data, media_type=row["mime_type"], headers={
         "Content-Disposition": f"attachment; filename=\"{ascii_name}\"; filename*=UTF-8''{quote(row['file_name'])}",

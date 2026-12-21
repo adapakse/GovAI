@@ -96,9 +96,12 @@ Luką jest wymaganie bez deklaracji albo zadeklarowane `no` / `partial`.
 (dokument, wynik testu, polityka, certyfikat, ocena DPIA/FRIA, inne), opisem, datą ważności i mapowaniem na wiele wymagań.
 Nowa wersja (`supersedes_id`) przejmuje mapowania i oznacza poprzednią jako `superseded`; dowody nie są kasowane
 (`withdraw` → `withdrawn`), rola aplikacji nie ma `DELETE` na tabeli. Recenzja (`compliance.validate`, recenzent ≠ autor):
-`accepted` / `rejected`. Plik w bazie (`storage = db`, limit `evidence.max_file_mb`, domyślnie 20 MB, typy: dokumenty,
-arkusze, obrazy, tekst, archiwa); `services/evidence_storage.py` izoluje magazyn — Azure Blob (`storage = blob`) wejdzie
-jako drugi backend bez zmian w routerze. Pobranie: `GET /ai-systems/{id}/evidence/{eid}/download`.
+`accepted` / `rejected`. Limit `evidence.max_file_mb` (domyślnie 20 MB) i biała lista typów (dokumenty, arkusze, obrazy,
+tekst, archiwa). Magazyn plików (`services/evidence_storage.py`, `EVIDENCE_STORAGE`): `db` — treść w kolumnie
+`evidence.content` (lokalny dev); `blob` — Azure Blob Storage w Polsce Środkowej (`infra/aca/evidence-storage.sh`:
+konto Standard_ZRS tylko HTTPS/TLS 1.2, bez klucza współdzielonego, soft delete 30 dni, wersjonowanie; API uwierzytelnia
+się tożsamością zarządzaną z rolą Storage Blob Data Contributor). Nazwa blobu `{tenant_id}/{evidence_id}/{sha256}`,
+bez nadpisywania; wiersz trzyma `storage` + `storage_ref`, więc stare dowody z bazy i nowe z Bloba współistnieją. Pobranie: `GET /ai-systems/{id}/evidence/{eid}/download`.
 
 **Działania naprawcze** (`remediation_actions`, `remediation.manage`): tytuł, ważność, źródło (`manual` / `gap` /
 `validation` / `risk` / `incident`), wymaganie albo ryzyko, właściciel, termin; stany `open → in_progress → done | cancelled`,

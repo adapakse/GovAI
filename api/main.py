@@ -11,6 +11,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from config import settings
 from database import close_pool, init_pool
 from i18n import DEFAULT_LOCALE, match_locale, set_locale
+from services import evidence_storage
 from routers import (
     agents, audit, auth, compliance, dashboard, demo, edge, gateways, oversight, platform,
     policies, providers, public, reports, settings as settings_router, usage, ai_systems, legal_sources, lifecycle, assessment,
@@ -34,6 +35,8 @@ async def _settings_refresh_loop(interval: int = 60) -> None:
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    # magazyn dowodów: blob bez konfiguracji zatrzymuje start (fail closed)
+    logger.info("Magazyn dowodów: %s", evidence_storage.validate_config())
     logger.info("GovAI API uruchamiana...")
     await init_pool()
     await settings_service.load()
