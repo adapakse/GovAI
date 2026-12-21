@@ -55,6 +55,14 @@
       "typeSlug": "Za potrditev vpišite slug organizacije: <code>{slug}</code>"
     },
     "demo": "demo",
+    "demoBank": {
+      "accounts": "Demo računi (gesla vidna samo zdaj)",
+      "confirmReset": "Odstranim vse objekte bančnega dema iz te organizacije?",
+      "hint": "Zahteva demonstracijsko organizacijo s profilom »bank«. Pet sistemov Meridian Bank, bančne vloge, izjave, dokazi, ukrepi, tveganja in zahteva v teku.",
+      "reset": "Odstrani bančni demo",
+      "seed": "Naloži bančni demo",
+      "seeded": "bančni demo"
+    },
     "empty": "Ni organizacij",
     "form": {
       "adminEmail": "E-poštni naslov",
@@ -83,6 +91,12 @@
     "loading": "Nalaganje...",
     "noAccess": "Plošča organizacij je na voljo samo skrbniku platforme.",
     "own": "(vaša organizacija)",
+    "profile": "Profil",
+    "profiles": {
+      "bank": "banka",
+      "enterprise": "podjetje",
+      "law_firm": "odvetniška pisarna"
+    },
     "searchPlaceholder": "Iskanje po imenu ali slugu...",
     "showDeleted": "Prikaži izbrisane ({count})",
     "state": {

@@ -55,6 +55,14 @@
       "typeSlug": "Aby potwierdzić, wpisz slug organizacji: <code>{slug}</code>"
     },
     "demo": "demo",
+    "demoBank": {
+      "accounts": "Konta demo (hasła widoczne tylko teraz)",
+      "confirmReset": "Usunąć wszystkie obiekty demo banku z tej organizacji?",
+      "hint": "Wymaga organizacji demo o profilu „bank”. Pięć systemów Meridian Bank, role bankowe, deklaracje, dowody, działania, ryzyka i wniosek w toku.",
+      "reset": "Usuń demo banku",
+      "seed": "Posiej demo banku",
+      "seeded": "demo banku"
+    },
     "empty": "Brak organizacji",
     "form": {
       "adminEmail": "Adres e-mail",
@@ -83,6 +91,12 @@
     "loading": "Ładowanie...",
     "noAccess": "Panel organizacji jest dostępny tylko dla administratora platformy.",
     "own": "(Twoja organizacja)",
+    "profile": "Profil",
+    "profiles": {
+      "bank": "bank",
+      "enterprise": "przedsiębiorstwo",
+      "law_firm": "kancelaria"
+    },
     "searchPlaceholder": "Szukaj po nazwie lub slugu...",
     "showDeleted": "Pokaż usunięte ({count})",
     "state": {

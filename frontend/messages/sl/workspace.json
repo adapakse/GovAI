@@ -1,0 +1,71 @@
+{
+  "actionsTitle": "Popravni ukrepi",
+  "agentsSummary": "agenti: {active} aktivnih, {suspended} zadržanih · nadzor: {oversight} čakajočih",
+  "approvalsTitle": "Zahteve, ki čakajo na odločitev te vloge",
+  "cols": {
+    "declared": "Izjavljeno",
+    "gaps": "Vrzeli",
+    "risk": "Tveganje",
+    "stage": "Faza",
+    "system": "Sistem",
+    "validated": "Potrjeno"
+  },
+  "decisionsTitle": "Odločitve zadnjih 90 dni",
+  "evidenceExpiring": "Dokazi, ki potečejo ali so potekli",
+  "gatewaysTitle": "Lokalni prehodi",
+  "goApprovals": "Vse odobritve →",
+  "heatmap": "Zemljevid tveganj (verjetnost × učinek)",
+  "impactShort": "U",
+  "kinds": {
+    "board": {
+      "subtitle": "Agregati brez operativnih podatkov: tveganja, obveznosti, dokazi, odločitve zadnjega četrtletja.",
+      "title": "Governance Oversight — Nadzorni svet"
+    },
+    "ceo": {
+      "subtitle": "Odločitve o produkciji, največja tveganja, zamujeni ukrepi, stroški in zgodovina odločitev.",
+      "title": "Executive Intelligence — Uprava"
+    },
+    "compliance": {
+      "subtitle": "Potrditve, dokazi za pregled ali s potekom, razvrstitve za odobritev, zamujeni pregledi.",
+      "title": "Regulatory Assurance — Skladnost"
+    },
+    "cro": {
+      "subtitle": "Zemljevid tveganj, zahteve na vratih tveganja, vrzeli obveznosti sistemov visokega tveganja.",
+      "title": "Risk Intelligence — CRO"
+    },
+    "cto": {
+      "subtitle": "Promet prek prehodov, blokade, agenti, lokalni prehodi, tehnični preizkusi za odobritev.",
+      "title": "AI Control Centre — CTO / IT"
+    }
+  },
+  "kpi": {
+    "actionsOpen": "Odprti ukrepi",
+    "actionsSub": "{overdue} zamujenih · {critical} kritičnih",
+    "approvals": "Zahteve za odločitev",
+    "approvalsAllSub": "vse čakajoče",
+    "approvalsSub": "vrata te vloge",
+    "calls": "Klici ({days} dni)",
+    "callsSub": "{blocked} blokiranih · {pii} zaznav PII · {cost} €",
+    "evidence": "Dokazi",
+    "evidenceSub": "{review} za pregled · {expiring} poteče/poteklo",
+    "risksOpen": "Odprta tveganja",
+    "risksSub": "{high} ≥ 15 · najvišja ocena {max}",
+    "systems": "Sistemi UI",
+    "systemsSub": "{high} visokega tveganja · {production} v produkciji",
+    "validated": "Potrjene obveznosti",
+    "validatedSub": "{validated}/{declared} potrjenih · {gaps} vrzeli"
+  },
+  "likelihoodShort": "V",
+  "loading": "Nalaganje delovnega prostora…",
+  "noGateways": "Ni registriranih lokalnih prehodov.",
+  "noRiskYet": "{n} brez komponent (tveganje ni določeno)",
+  "none": "Ni vnosov.",
+  "obligationsTitle": "Obveznosti AI Act po sistemu",
+  "pendingGates": "vrata",
+  "reviewsOverdue": "Zamujeni pregledi registra",
+  "stale": "ni stika",
+  "systemsByRisk": "Sistemi po tveganju",
+  "systemsByStage": "Sistemi po fazi",
+  "topRisks": "Največja tveganja",
+  "unknown": "Tak delovni prostor vloge ne obstaja."
+}

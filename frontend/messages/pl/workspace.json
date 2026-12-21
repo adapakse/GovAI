@@ -1,0 +1,71 @@
+{
+  "actionsTitle": "Działania naprawcze",
+  "agentsSummary": "agenci: {active} aktywnych, {suspended} zawieszonych · nadzór: {oversight} oczekujących",
+  "approvalsTitle": "Wnioski czekające na decyzję tej roli",
+  "cols": {
+    "declared": "Zadeklarowane",
+    "gaps": "Luki",
+    "risk": "Ryzyko",
+    "stage": "Etap",
+    "system": "System",
+    "validated": "Zwalidowane"
+  },
+  "decisionsTitle": "Decyzje z ostatnich 90 dni",
+  "evidenceExpiring": "Dowody wygasające lub wygasłe",
+  "gatewaysTitle": "Bramki lokalne",
+  "goApprovals": "Wszystkie akceptacje →",
+  "heatmap": "Mapa ryzyk (prawdopodobieństwo × wpływ)",
+  "impactShort": "W",
+  "kinds": {
+    "board": {
+      "subtitle": "Agregaty bez danych operacyjnych: ryzyka, obowiązki, dowody, decyzje ostatniego kwartału.",
+      "title": "Governance Oversight — Rada"
+    },
+    "ceo": {
+      "subtitle": "Decyzje o produkcji, najwyższe ryzyka, zaległe działania, koszty i historia decyzji.",
+      "title": "Executive Intelligence — Zarząd"
+    },
+    "compliance": {
+      "subtitle": "Walidacje, dowody do recenzji i wygasające, klasyfikacje do zatwierdzenia, zaległe przeglądy.",
+      "title": "Regulatory Assurance — Compliance"
+    },
+    "cro": {
+      "subtitle": "Mapa ryzyk, wnioski do bramki ryzyka, luki w obowiązkach systemów wysokiego ryzyka.",
+      "title": "Risk Intelligence — CRO"
+    },
+    "cto": {
+      "subtitle": "Ruch przez bramki, blokady, agenci, bramki lokalne, testy techniczne do zatwierdzenia.",
+      "title": "AI Control Centre — CTO / IT"
+    }
+  },
+  "kpi": {
+    "actionsOpen": "Otwarte działania",
+    "actionsSub": "{overdue} po terminie · {critical} krytycznych",
+    "approvals": "Wnioski do decyzji",
+    "approvalsAllSub": "wszystkie oczekujące",
+    "approvalsSub": "bramki tej roli",
+    "calls": "Wywołania ({days} dni)",
+    "callsSub": "{blocked} zablokowanych · {pii} wykryć PII · {cost} €",
+    "evidence": "Dowody",
+    "evidenceSub": "{review} do recenzji · {expiring} wygasa/wygasło",
+    "risksOpen": "Otwarte ryzyka",
+    "risksSub": "{high} ≥ 15 · najwyższy wynik {max}",
+    "systems": "Systemy AI",
+    "systemsSub": "{high} wysokiego ryzyka · {production} w produkcji",
+    "validated": "Zwalidowane obowiązki",
+    "validatedSub": "{validated}/{declared} zwalidowanych · {gaps} luk"
+  },
+  "likelihoodShort": "P",
+  "loading": "Ładowanie widoku…",
+  "noGateways": "Brak zarejestrowanych bramek lokalnych.",
+  "noRiskYet": "{n} bez komponentów (ryzyko nieustalone)",
+  "none": "Brak pozycji.",
+  "obligationsTitle": "Obowiązki AI Act wg systemu",
+  "pendingGates": "bramki",
+  "reviewsOverdue": "Zaległe przeglądy rejestru",
+  "stale": "brak kontaktu",
+  "systemsByRisk": "Systemy wg ryzyka",
+  "systemsByStage": "Systemy wg etapu",
+  "topRisks": "Najwyższe ryzyka",
+  "unknown": "Nie ma takiego widoku roli."
+}

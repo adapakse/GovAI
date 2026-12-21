@@ -27,7 +27,8 @@
     "systems": "KI-Systeme",
     "tenants": "Organisationen",
     "usage": "Nutzung",
-    "users": "Benutzer"
+    "users": "Benutzer",
+    "workspaces": "Rollen-Arbeitsbereiche"
   },
   "roles": {
     "associate": "Associate",
@@ -40,5 +41,12 @@
     "dark": "Dunkel",
     "label": "Design",
     "light": "Hell"
+  },
+  "workspaces": {
+    "board": "Aufsichtsrat",
+    "ceo": "Vorstand",
+    "compliance": "Compliance",
+    "cro": "CRO — Risiko",
+    "cto": "CTO — KI-Kontrolle"
   }
 }

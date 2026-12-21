@@ -1,0 +1,6 @@
+{
+  "errors": {
+    "forbidden": "No permission for this role workspace.",
+    "unknown": "No such role workspace."
+  }
+}

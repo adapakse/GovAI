@@ -27,7 +27,8 @@
     "systems": "Sistemi di IA",
     "tenants": "Organizzazioni",
     "usage": "Utilizzo",
-    "users": "Utenti"
+    "users": "Utenti",
+    "workspaces": "Aree di ruolo"
   },
   "roles": {
     "associate": "Associate",
@@ -40,5 +41,12 @@
     "dark": "Scuro",
     "label": "Tema",
     "light": "Chiaro"
+  },
+  "workspaces": {
+    "board": "Consiglio",
+    "ceo": "Direzione",
+    "compliance": "Compliance",
+    "cro": "CRO — rischio",
+    "cto": "CTO — controllo IA"
   }
 }

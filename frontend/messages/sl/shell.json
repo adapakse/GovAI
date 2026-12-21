@@ -27,7 +27,8 @@
     "systems": "Sistemi UI",
     "tenants": "Organizacije",
     "usage": "Poraba",
-    "users": "Uporabniki"
+    "users": "Uporabniki",
+    "workspaces": "Delovni prostori vlog"
   },
   "roles": {
     "associate": "Sodelavec",
@@ -40,5 +41,12 @@
     "dark": "Temna",
     "label": "Tema",
     "light": "Svetla"
+  },
+  "workspaces": {
+    "board": "Nadzorni svet",
+    "ceo": "Uprava",
+    "compliance": "Skladnost",
+    "cro": "CRO — tveganje",
+    "cto": "CTO — nadzor UI"
   }
 }

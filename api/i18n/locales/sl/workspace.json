@@ -1,0 +1,6 @@
+{
+  "errors": {
+    "forbidden": "Ni dovoljenja za ta delovni prostor vloge.",
+    "unknown": "Tak delovni prostor vloge ne obstaja."
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "actionsTitle": "Azioni correttive",
+  "agentsSummary": "agenti: {active} attivi, {suspended} sospesi · supervisione: {oversight} in attesa",
+  "approvalsTitle": "Richieste in attesa della decisione di questo ruolo",
+  "cols": {
+    "declared": "Dichiarati",
+    "gaps": "Lacune",
+    "risk": "Rischio",
+    "stage": "Fase",
+    "system": "Sistema",
+    "validated": "Convalidati"
+  },
+  "decisionsTitle": "Decisioni degli ultimi 90 giorni",
+  "evidenceExpiring": "Evidenze in scadenza o scadute",
+  "gatewaysTitle": "Gateway locali",
+  "goApprovals": "Tutte le approvazioni →",
+  "heatmap": "Mappa dei rischi (probabilità × impatto)",
+  "impactShort": "I",
+  "kinds": {
+    "board": {
+      "subtitle": "Aggregati senza dati operativi: rischi, obblighi, evidenze, decisioni dell’ultimo trimestre.",
+      "title": "Governance Oversight — Consiglio"
+    },
+    "ceo": {
+      "subtitle": "Decisioni di produzione, rischi principali, azioni in ritardo, costi e storico decisioni.",
+      "title": "Executive Intelligence — Direzione"
+    },
+    "compliance": {
+      "subtitle": "Convalide, evidenze da revisionare o in scadenza, classificazioni da approvare, revisioni in ritardo.",
+      "title": "Regulatory Assurance — Compliance"
+    },
+    "cro": {
+      "subtitle": "Mappa dei rischi, richieste al gate rischio, lacune degli obblighi dei sistemi ad alto rischio.",
+      "title": "Risk Intelligence — CRO"
+    },
+    "cto": {
+      "subtitle": "Traffico gateway, blocchi, agenti, gateway locali, test tecnici da approvare.",
+      "title": "AI Control Centre — CTO / IT"
+    }
+  },
+  "kpi": {
+    "actionsOpen": "Azioni aperte",
+    "actionsSub": "{overdue} in ritardo · {critical} critiche",
+    "approvals": "Richieste da decidere",
+    "approvalsAllSub": "tutte in attesa",
+    "approvalsSub": "gate di questo ruolo",
+    "calls": "Chiamate ({days} giorni)",
+    "callsSub": "{blocked} bloccate · {pii} rilevamenti PII · {cost} €",
+    "evidence": "Evidenze",
+    "evidenceSub": "{review} da revisionare · {expiring} in scadenza/scadute",
+    "risksOpen": "Rischi aperti",
+    "risksSub": "{high} ≥ 15 · punteggio massimo {max}",
+    "systems": "Sistemi di IA",
+    "systemsSub": "{high} ad alto rischio · {production} in produzione",
+    "validated": "Obblighi convalidati",
+    "validatedSub": "{validated}/{declared} convalidati · {gaps} lacune"
+  },
+  "likelihoodShort": "P",
+  "loading": "Caricamento area…",
+  "noGateways": "Nessun gateway locale registrato.",
+  "noRiskYet": "{n} senza componenti (rischio non definito)",
+  "none": "Nessun elemento.",
+  "obligationsTitle": "Obblighi AI Act per sistema",
+  "pendingGates": "gate",
+  "reviewsOverdue": "Revisioni del registro in ritardo",
+  "stale": "nessun contatto",
+  "systemsByRisk": "Sistemi per rischio",
+  "systemsByStage": "Sistemi per fase",
+  "topRisks": "Rischi principali",
+  "unknown": "Nessuna area di ruolo di questo tipo."
+}
