@@ -24,6 +24,11 @@
     "evidence_current": "Dowody aktualne",
     "evidence_expiring": "Dowody wygasające/wygasłe",
     "evidence_review": "Dowody do recenzji",
+    "incidents_critical": "Incydenty krytyczne",
+    "incidents_material": "Incydenty istotne (okres)",
+    "incidents_open": "Otwarte incydenty",
+    "kri_breaches_open": "Naruszenia KRI otwarte",
+    "kri_critical": "KRI w stanie krytycznym",
     "obligations_declared": "Obowiązki zadeklarowane",
     "obligations_gaps": "Luki w obowiązkach",
     "obligations_validated": "Obowiązki zwalidowane",
@@ -52,6 +57,18 @@
       "production": "produkcja",
       "risk": "ryzyko",
       "technical": "techniczna"
+    },
+    "incident_status": {
+      "closed": "zamknięty",
+      "contained": "opanowany",
+      "investigating": "w analizie",
+      "open": "otwarty",
+      "rejected": "odrzucony"
+    },
+    "kri_status": {
+      "critical": "krytyczny",
+      "ok": "w normie",
+      "warn": "ostrzeżenie"
     },
     "review": {
       "accepted": "przyjęty",
@@ -98,6 +115,7 @@
     "by_stage": "Wg etapu",
     "cols": {
       "action": "Działanie",
+      "critical": "Krytyczny",
       "current": "Teraz",
       "decided": "Data",
       "decision": "Decyzja",
@@ -108,8 +126,10 @@
       "gaps": "Luki",
       "gates": "Bramki oczekujące",
       "gateway": "Bramka",
+      "incident": "Incydent",
       "indicator": "Wskaźnik",
       "last_seen": "Ostatni kontakt",
+      "number": "Nr",
       "owner": "Właściciel",
       "previous": "Poprzednio",
       "risk": "Ryzyko",
@@ -124,7 +144,8 @@
       "treatment": "Postępowanie",
       "valid_until": "Ważny do",
       "validated": "Zwalidowane",
-      "version": "Wersja"
+      "version": "Wersja",
+      "warn": "Ostrzeżenie"
     },
     "compared": "Porównanie z poprzednią migawką tego widoku.",
     "decisions_title": "Decyzje w okresie",
@@ -132,7 +153,9 @@
     "first": "Pierwsza migawka tego widoku — brak porównania.",
     "footer": "Wygenerowano z GOVai na podstawie migawki {id} (okres {period} dni). Dokument odzwierciedla stan z dnia zapisu; migawki nie podlegają edycji.",
     "gateways_title": "Bramki lokalne",
+    "incidents_title": "Incydenty",
     "kpi_title": "Wskaźniki",
+    "kris_title": "Wskaźniki ryzyka poza normą",
     "meta": "{org} · widok: {kind} · stan na {date} · sporządził(a): {by}",
     "none": "Brak pozycji.",
     "obligations_title": "Obowiązki per system",

@@ -56,6 +56,8 @@ class Settings(BaseSettings):
     catalog_rollout_interval_seconds: int = 300
     # Zdrowie dostawców (045): co ile sekund pętla sprawdza dostawców (sonda / ocena z ruchu)
     provider_health_interval_seconds: int = 300
+    # Pętla wskaźników ryzyka KRI (wartości, naruszenia, anomalie, powiadomienia) (s); 0 = wyłączona.
+    kri_interval_seconds: int = 300
     # Tryb zastępczy modelu dla promptów A/B (testy izolacji, CI): odpowiedź czytana z wejścia promptu
     llm_fake: bool = False
     # Adres panelu w treści powiadomień, gdy brak TENANT_BASE_DOMAINS (instancja dedykowana), np. https://govai.firma.pl

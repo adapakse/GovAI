@@ -1,0 +1,85 @@
+{
+  "ack": "Confirmă",
+  "anomaly": "anomalie (mediană {baseline})",
+  "autoIncidentShort": "auto-incident",
+  "breachStatus": {
+    "acknowledged": "confirmată",
+    "open": "deschisă",
+    "openAll": "Deschise și confirmate",
+    "resolved": "rezolvată"
+  },
+  "breaches": "Încălcări și anomalii",
+  "category": {
+    "compliance": "conformitate",
+    "risk": "risc",
+    "technical": "tehnici"
+  },
+  "codes": {
+    "actions_overdue": "Acțiuni întârziate",
+    "blocked_ratio": "Ponderea apelurilor blocate",
+    "cost_eur": "Cost apeluri (EUR)",
+    "error_ratio": "Rata erorilor",
+    "evidence_expired": "Dovezi expirate",
+    "high_risk_without_validation": "Sisteme cu risc ridicat fără validare",
+    "oversight_pending_age_h": "Cel mai vechi caz de supraveghere în așteptare (h)",
+    "pii_detections": "Detectări PII"
+  },
+  "cols": {
+    "breaches30": "Încălcări 30 de zile",
+    "name": "Indicator",
+    "scope": "Domeniu",
+    "status": "Stare",
+    "thresholds": "Praguri (avert./crit.)",
+    "trend": "Tendință",
+    "value": "Valoare"
+  },
+  "default": "implicit",
+  "delete": "Șterge",
+  "direction": {
+    "above": "peste prag",
+    "below": "sub prag"
+  },
+  "edit": "Editează",
+  "editing": "Editare: {name}",
+  "filters": {
+    "all": "Toate"
+  },
+  "form": {
+    "anomaly": "Detectează anomalii",
+    "autoIncident": "Încălcare critică → incident",
+    "cancel": "Anulează",
+    "create": "Creează",
+    "critical": "Prag critic",
+    "enabled": "Activ",
+    "name": "Nume",
+    "pickSystem": "Alege un sistem…",
+    "save": "Salvează",
+    "warn": "Prag de avertizare"
+  },
+  "indicators": "Indicatori și praguri",
+  "newKri": "Indicator nou",
+  "noBreaches": "Nicio încălcare.",
+  "noneYet": "Indicatorii apar după prima rulare în fundal (la fiecare 5 minute).",
+  "resolve": "Rezolvă",
+  "scope": {
+    "agent": "agent",
+    "system": "sistem de IA",
+    "tenant": "organizație"
+  },
+  "status": {
+    "critical": "critic",
+    "none": "fără date",
+    "ok": "în limite",
+    "warn": "avertizare"
+  },
+  "subtitle": "{critical} critici · {warn} avertizări · {open} încălcări deschise",
+  "threshold": "prag {threshold}",
+  "title": "Indicatori de risc (KRI)",
+  "toIncident": "Incident",
+  "window": {
+    "1h": "1 h",
+    "24h": "24 h",
+    "30d": "30 de zile",
+    "7d": "7 zile"
+  }
+}

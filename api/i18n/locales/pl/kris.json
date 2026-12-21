@@ -1,0 +1,26 @@
+{
+  "errors": {
+    "breach_not_found": "Nie ma takiego naruszenia.",
+    "breach_not_open": "Naruszenie nie jest otwarte.",
+    "breach_resolved": "Naruszenie jest już rozwiązane.",
+    "default_not_deletable": "Domyślnego wskaźnika nie można usunąć — wyłącz go.",
+    "incident_exists": "Z tego naruszenia trwa już incydent {number}.",
+    "invalid_code": "Nieznany kod wskaźnika.",
+    "invalid_direction": "Nieprawidłowy kierunek (above / below).",
+    "invalid_scope": "Nieprawidłowy zakres (organizacja / system / agent).",
+    "invalid_window": "Nieprawidłowe okno (1h, 24h, 7d, 30d).",
+    "not_found": "Nie ma takiego wskaźnika.",
+    "scope_id_required": "Zakres system/agent wymaga identyfikatora.",
+    "threshold_required": "Podaj co najmniej jeden próg (ostrzeżenie albo krytyczny)."
+  },
+  "names": {
+    "actions_overdue": "Działania po terminie",
+    "blocked_ratio": "Odsetek zablokowanych wywołań",
+    "cost_eur": "Koszt wywołań (EUR)",
+    "error_ratio": "Odsetek błędów",
+    "evidence_expired": "Dowody wygasłe",
+    "high_risk_without_validation": "Systemy wysokiego ryzyka bez walidacji",
+    "oversight_pending_age_h": "Najstarsza sprawa nadzoru (h)",
+    "pii_detections": "Wykrycia danych osobowych"
+  }
+}

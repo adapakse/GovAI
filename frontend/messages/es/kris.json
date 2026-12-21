@@ -1,0 +1,85 @@
+{
+  "ack": "Confirmar",
+  "anomaly": "anomalía (mediana {baseline})",
+  "autoIncidentShort": "auto-incidente",
+  "breachStatus": {
+    "acknowledged": "confirmada",
+    "open": "abierta",
+    "openAll": "Abiertas y confirmadas",
+    "resolved": "resuelta"
+  },
+  "breaches": "Infracciones y anomalías",
+  "category": {
+    "compliance": "cumplimiento",
+    "risk": "riesgo",
+    "technical": "técnicos"
+  },
+  "codes": {
+    "actions_overdue": "Acciones vencidas",
+    "blocked_ratio": "Proporción de llamadas bloqueadas",
+    "cost_eur": "Coste de llamadas (EUR)",
+    "error_ratio": "Proporción de errores",
+    "evidence_expired": "Evidencias vencidas",
+    "high_risk_without_validation": "Sistemas de alto riesgo sin validación",
+    "oversight_pending_age_h": "Caso de supervisión pendiente más antiguo (h)",
+    "pii_detections": "Detecciones de PII"
+  },
+  "cols": {
+    "breaches30": "Infracciones 30 días",
+    "name": "Indicador",
+    "scope": "Ámbito",
+    "status": "Estado",
+    "thresholds": "Umbrales (aviso/crít.)",
+    "trend": "Tendencia",
+    "value": "Valor"
+  },
+  "default": "predeterminado",
+  "delete": "Eliminar",
+  "direction": {
+    "above": "por encima del umbral",
+    "below": "por debajo del umbral"
+  },
+  "edit": "Editar",
+  "editing": "Edición: {name}",
+  "filters": {
+    "all": "Todos"
+  },
+  "form": {
+    "anomaly": "Detectar anomalías",
+    "autoIncident": "Infracción crítica → incidente",
+    "cancel": "Cancelar",
+    "create": "Crear",
+    "critical": "Umbral crítico",
+    "enabled": "Activo",
+    "name": "Nombre",
+    "pickSystem": "Elige un sistema…",
+    "save": "Guardar",
+    "warn": "Umbral de aviso"
+  },
+  "indicators": "Indicadores y umbrales",
+  "newKri": "Nuevo indicador",
+  "noBreaches": "Sin infracciones.",
+  "noneYet": "Los indicadores aparecen tras la primera ejecución en segundo plano (cada 5 minutos).",
+  "resolve": "Resolver",
+  "scope": {
+    "agent": "agente",
+    "system": "sistema de IA",
+    "tenant": "organización"
+  },
+  "status": {
+    "critical": "crítico",
+    "none": "sin datos",
+    "ok": "dentro de límites",
+    "warn": "aviso"
+  },
+  "subtitle": "{critical} críticos · {warn} avisos · {open} infracciones abiertas",
+  "threshold": "umbral {threshold}",
+  "title": "Indicadores de riesgo (KRI)",
+  "toIncident": "Incidente",
+  "window": {
+    "1h": "1 h",
+    "24h": "24 h",
+    "30d": "30 días",
+    "7d": "7 días"
+  }
+}

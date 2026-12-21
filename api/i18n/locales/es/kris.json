@@ -1,0 +1,26 @@
+{
+  "errors": {
+    "breach_not_found": "No existe esa infracción.",
+    "breach_not_open": "La infracción no está abierta.",
+    "breach_resolved": "La infracción ya está resuelta.",
+    "default_not_deletable": "Un indicador predeterminado no se puede eliminar — desactívalo.",
+    "incident_exists": "Ya hay un incidente {number} abierto por esta infracción.",
+    "invalid_code": "Código de indicador desconocido.",
+    "invalid_direction": "Dirección no válida (above / below).",
+    "invalid_scope": "Ámbito no válido (organización / sistema / agente).",
+    "invalid_window": "Ventana no válida (1h, 24h, 7d, 30d).",
+    "not_found": "No existe ese indicador.",
+    "scope_id_required": "El ámbito sistema/agente requiere un identificador.",
+    "threshold_required": "Indica al menos un umbral (aviso o crítico)."
+  },
+  "names": {
+    "actions_overdue": "Acciones vencidas",
+    "blocked_ratio": "Proporción de llamadas bloqueadas",
+    "cost_eur": "Coste de llamadas (EUR)",
+    "error_ratio": "Proporción de errores",
+    "evidence_expired": "Evidencias vencidas",
+    "high_risk_without_validation": "Sistemas de alto riesgo sin validación",
+    "oversight_pending_age_h": "Caso de supervisión pendiente más antiguo (h)",
+    "pii_detections": "Detecciones de PII"
+  }
+}

@@ -33,10 +33,12 @@
       "compliance": "Skladnost",
       "executive": "uprava",
       "owner": "lastnik sistema",
+      "risk": "tveganje",
+      "technical": "IT",
       "policy_tests": "pravilniki",
       "provider_health": "ponudniki",
-      "risk": "tveganje",
-      "technical": "IT"
+      "incident": "incident",
+      "kri": "KRI"
     },
     "emailed": "e-pošta poslana",
     "empty": "Ni obvestil.",
@@ -45,7 +47,10 @@
       "applied": "Regulativne spremembe uveljavljene — {jurisdiction}/{version}",
       "provider_recovered": "Ponudnik {name} spet zdrav",
       "provider_unhealthy": "Ponudnik {name} ni dosegljiv",
-      "tests_failed": "{failed} testnih primerov pravilnikov ne uspe"
+      "tests_failed": "{failed} testnih primerov pravilnikov ne uspe",
+      "escalated": "Incident {number} eskaliran: {title}",
+      "incident": "Incident {number}: {title}",
+      "kri": "Kršitve kazalnikov tveganja ({total})"
     },
     "markAll": "Označi vse kot prebrano",
     "markRead": "Označi kot prebrano",
@@ -55,10 +60,12 @@
       "compliance": "{title}: {total} sprememb v {systems} sistemih — nove obveznosti imajo ukrepe, spremenjene zahtevajo ponovno potrditev.",
       "executive": "{title}: {total} sprememb, {systems} prizadetih sistemov — potrebne odločitve.",
       "owner": "{title}: {total} postavk za izjavo ali ponovno potrditev v vaših sistemih.",
+      "risk": "{title}: nove kritične zahteve v produkciji ali predlogi za pregled razvrstitve ({total} sprememb).",
+      "technical": "{title}: spremembe tehničnih zahtev ({total}).",
       "policy_tests": "Po spremembi pravilnikov ali profila PII {failed} od {total} testnih primerov ne uspe več.",
       "provider_health": "{name}: stanje spremenjeno na podlagi: {source}; napaka: {error}. Prehod preskoči nezdravega ponudnika in preusmeri promet.",
-      "risk": "{title}: nove kritične zahteve v produkciji ali predlogi za pregled razvrstitve ({total} sprememb).",
-      "technical": "{title}: spremembe tehničnih zahtev ({total})."
+      "incident": "Resnost: {severity} · sistem: {system}",
+      "kri": "{total} novih kršitev, od tega {critical} kritičnih — triaža v Kazalnikih tveganja."
     },
     "title": "Obvestila"
   },

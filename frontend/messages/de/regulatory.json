@@ -33,10 +33,12 @@
       "compliance": "Compliance",
       "executive": "Vorstand",
       "owner": "Systemverantwortlicher",
+      "risk": "Risiko",
+      "technical": "IT",
       "policy_tests": "Richtlinien",
       "provider_health": "Anbieter",
-      "risk": "Risiko",
-      "technical": "IT"
+      "incident": "Vorfall",
+      "kri": "KRI"
     },
     "emailed": "E-Mail gesendet",
     "empty": "Keine Benachrichtigungen.",
@@ -45,7 +47,10 @@
       "applied": "Rechtsänderungen angewendet — {jurisdiction}/{version}",
       "provider_recovered": "Anbieter {name} wieder gesund",
       "provider_unhealthy": "Anbieter {name} nicht verfügbar",
-      "tests_failed": "{failed} Richtlinien-Testfälle schlagen fehl"
+      "tests_failed": "{failed} Richtlinien-Testfälle schlagen fehl",
+      "escalated": "Vorfall {number} eskaliert: {title}",
+      "incident": "Vorfall {number}: {title}",
+      "kri": "Verletzungen von Risikoindikatoren ({total})"
     },
     "markAll": "Alle als gelesen markieren",
     "markRead": "Als gelesen markieren",
@@ -55,10 +60,12 @@
       "compliance": "{title}: {total} Änderungen in {systems} Systemen — neue Pflichten haben Maßnahmen, geänderte brauchen erneute Validierung.",
       "executive": "{title}: {total} Änderungen, {systems} betroffene Systeme — Entscheidungen erforderlich.",
       "owner": "{title}: {total} Positionen in Ihren Systemen zu erklären oder erneut zu validieren.",
+      "risk": "{title}: neue kritische Anforderungen in Produktion oder Vorschläge zur Klassifizierungsprüfung ({total} Änderungen).",
+      "technical": "{title}: Änderungen technischer Anforderungen ({total}).",
       "policy_tests": "Nach einer Änderung der Richtlinien oder eines PII-Profils schlagen {failed} von {total} Testfällen fehl.",
       "provider_health": "{name}: Zustand geändert auf Basis von: {source}; Fehler: {error}. Das Gateway überspringt einen ungesunden Anbieter und schaltet den Verkehr um.",
-      "risk": "{title}: neue kritische Anforderungen in Produktion oder Vorschläge zur Klassifizierungsprüfung ({total} Änderungen).",
-      "technical": "{title}: Änderungen technischer Anforderungen ({total})."
+      "incident": "Schwere: {severity} · System: {system}",
+      "kri": "{total} neue Verletzungen, davon {critical} kritisch — Triage unter Risikoindikatoren."
     },
     "title": "Benachrichtigungen"
   },

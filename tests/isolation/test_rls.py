@@ -143,6 +143,12 @@ INSERT_FOREIGN = {
     "compliance_deltas": ("INSERT INTO compliance_deltas (tenant_id, system_id, to_release_id, kind, title) "
                           "VALUES ($1, (SELECT id FROM ai_systems LIMIT 1), (SELECT id FROM catalog_releases LIMIT 1), 'new_gap', 'rls-x')", ()),
     "notifications": ("INSERT INTO notifications (tenant_id, user_id, kind) VALUES ($1, (SELECT id FROM users LIMIT 1), 'rls-x')", ()),
+    # incydenty i KRI (044)
+    "incidents": ("INSERT INTO incidents (tenant_id, seq, title, severity) VALUES ($1, 9999, 'rls-x', 'minor')", ()),
+    "incident_events": ("INSERT INTO incident_events (tenant_id, incident_id, kind) VALUES ($1, (SELECT id FROM incidents LIMIT 1), 'note')", ()),
+    "kris": ("INSERT INTO kris (tenant_id, code, name, category) VALUES ($1, 'cost_eur', 'rls-x', 'technical')", ()),
+    "kri_values": ("INSERT INTO kri_values (tenant_id, kri_id, value, status) VALUES ($1, (SELECT id FROM kris LIMIT 1), 0, 'ok')", ()),
+    "kri_breaches": ("INSERT INTO kri_breaches (tenant_id, kri_id, level, peak_value) VALUES ($1, (SELECT id FROM kris LIMIT 1), 'warn', 1)", ()),
     # przemapowanie modelem (042)
     "compliance_remap_suggestions": ("INSERT INTO compliance_remap_suggestions (tenant_id, system_id, release_id, model) "
                                      "VALUES ($1, (SELECT id FROM ai_systems LIMIT 1), (SELECT id FROM catalog_releases LIMIT 1), 'x')", ()),

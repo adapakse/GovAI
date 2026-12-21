@@ -24,6 +24,11 @@
     "evidence_current": "Evidencias vigentes",
     "evidence_expiring": "Evidencias por vencer/vencidas",
     "evidence_review": "Evidencias por revisar",
+    "incidents_critical": "Incidentes críticos",
+    "incidents_material": "Incidentes relevantes (periodo)",
+    "incidents_open": "Incidentes abiertos",
+    "kri_breaches_open": "Infracciones KRI abiertas",
+    "kri_critical": "KRI en estado crítico",
     "obligations_declared": "Obligaciones declaradas",
     "obligations_gaps": "Brechas en obligaciones",
     "obligations_validated": "Obligaciones validadas",
@@ -52,6 +57,18 @@
       "production": "producción",
       "risk": "riesgo",
       "technical": "técnica"
+    },
+    "incident_status": {
+      "closed": "cerrado",
+      "contained": "contenido",
+      "investigating": "en análisis",
+      "open": "abierto",
+      "rejected": "rechazado"
+    },
+    "kri_status": {
+      "critical": "crítico",
+      "ok": "dentro de límites",
+      "warn": "aviso"
     },
     "review": {
       "accepted": "aceptada",
@@ -98,6 +115,7 @@
     "by_stage": "Por etapa",
     "cols": {
       "action": "Acción",
+      "critical": "Crítico",
       "current": "Ahora",
       "decided": "Fecha",
       "decision": "Decisión",
@@ -108,8 +126,10 @@
       "gaps": "Brechas",
       "gates": "Puertas pendientes",
       "gateway": "Pasarela",
+      "incident": "Incidente",
       "indicator": "Indicador",
       "last_seen": "Último contacto",
+      "number": "N.º",
       "owner": "Responsable",
       "previous": "Anterior",
       "risk": "Riesgo",
@@ -124,7 +144,8 @@
       "treatment": "Tratamiento",
       "valid_until": "Válida hasta",
       "validated": "Validadas",
-      "version": "Versión"
+      "version": "Versión",
+      "warn": "Aviso"
     },
     "compared": "Comparación con la instantánea anterior de esta vista.",
     "decisions_title": "Decisiones en el periodo",
@@ -132,7 +153,9 @@
     "first": "Primera instantánea de esta vista — sin comparación.",
     "footer": "Generado por GOVai a partir de la instantánea {id} (periodo de {period} días). El documento refleja el estado del día en que se guardó; las instantáneas no se pueden editar.",
     "gateways_title": "Pasarelas locales",
+    "incidents_title": "Incidentes",
     "kpi_title": "Indicadores",
+    "kris_title": "Indicadores de riesgo fuera de límites",
     "meta": "{org} · vista: {kind} · a {date} · preparado por: {by}",
     "none": "Sin elementos.",
     "obligations_title": "Obligaciones por sistema",

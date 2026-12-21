@@ -1,0 +1,26 @@
+{
+  "errors": {
+    "breach_not_found": "Violazione inesistente.",
+    "breach_not_open": "La violazione non è aperta.",
+    "breach_resolved": "La violazione è già risolta.",
+    "default_not_deletable": "Un indicatore predefinito non può essere eliminato — disattivalo.",
+    "incident_exists": "Da questa violazione è già aperto l’incidente {number}.",
+    "invalid_code": "Codice indicatore sconosciuto.",
+    "invalid_direction": "Direzione non valida (above / below).",
+    "invalid_scope": "Ambito non valido (organizzazione / sistema / agente).",
+    "invalid_window": "Finestra non valida (1h, 24h, 7d, 30d).",
+    "not_found": "Indicatore inesistente.",
+    "scope_id_required": "L’ambito sistema/agente richiede un identificativo.",
+    "threshold_required": "Indica almeno una soglia (avviso o critica)."
+  },
+  "names": {
+    "actions_overdue": "Azioni in ritardo",
+    "blocked_ratio": "Quota di chiamate bloccate",
+    "cost_eur": "Costo chiamate (EUR)",
+    "error_ratio": "Quota di errori",
+    "evidence_expired": "Evidenze scadute",
+    "high_risk_without_validation": "Sistemi ad alto rischio senza validazione",
+    "oversight_pending_age_h": "Caso di supervisione più vecchio (h)",
+    "pii_detections": "Rilevamenti PII"
+  }
+}

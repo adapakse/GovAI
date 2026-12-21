@@ -1,0 +1,18 @@
+{
+  "errors": {
+    "agent_not_found": "Agente inesistente.",
+    "agent_retired": "L’agente è ritirato.",
+    "closure_evidence_not_found": "Evidenza indicata non trovata (deve essere corrente e appartenere al sistema dell’incidente).",
+    "closure_evidence_required": "La chiusura di un incidente di questa gravità richiede un’evidenza dalla libreria.",
+    "incident_closed": "L’incidente è chiuso.",
+    "invalid_escalation": "Escalation possibile solo verso il CRO o la direzione.",
+    "invalid_kind": "Tipo di incidente non valido.",
+    "invalid_severity": "Gravità dell’incidente non valida.",
+    "invalid_status": "Stato non valido.",
+    "not_found": "Incidente inesistente.",
+    "nothing_to_release": "Nessun agente è stato sospeso da questo incidente.",
+    "self_closure_forbidden": "Un incidente critico è chiuso da una persona diversa dal responsabile e dal segnalante (maker–checker).",
+    "system_required_for_action": "Un’azione correttiva richiede un sistema di IA (l’incidente non ne ha — indicalo nella richiesta).",
+    "transition_not_allowed": "Il passaggio da {current} a {target} non è consentito."
+  }
+}

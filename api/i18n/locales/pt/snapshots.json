@@ -24,6 +24,11 @@
     "evidence_current": "Evidências em vigor",
     "evidence_expiring": "Evidências a expirar/expiradas",
     "evidence_review": "Evidências por rever",
+    "incidents_critical": "Incidentes críticos",
+    "incidents_material": "Incidentes relevantes (período)",
+    "incidents_open": "Incidentes abertos",
+    "kri_breaches_open": "Violações KRI abertas",
+    "kri_critical": "KRI em estado crítico",
     "obligations_declared": "Obrigações declaradas",
     "obligations_gaps": "Lacunas nas obrigações",
     "obligations_validated": "Obrigações validadas",
@@ -52,6 +57,18 @@
       "production": "produção",
       "risk": "risco",
       "technical": "técnica"
+    },
+    "incident_status": {
+      "closed": "fechado",
+      "contained": "contido",
+      "investigating": "em análise",
+      "open": "aberto",
+      "rejected": "rejeitado"
+    },
+    "kri_status": {
+      "critical": "crítico",
+      "ok": "dentro dos limites",
+      "warn": "aviso"
     },
     "review": {
       "accepted": "aceite",
@@ -98,6 +115,7 @@
     "by_stage": "Por fase",
     "cols": {
       "action": "Ação",
+      "critical": "Crítico",
       "current": "Agora",
       "decided": "Data",
       "decision": "Decisão",
@@ -108,8 +126,10 @@
       "gaps": "Lacunas",
       "gates": "Portas pendentes",
       "gateway": "Gateway",
+      "incident": "Incidente",
       "indicator": "Indicador",
       "last_seen": "Último contacto",
+      "number": "N.º",
       "owner": "Responsável",
       "previous": "Anterior",
       "risk": "Risco",
@@ -124,7 +144,8 @@
       "treatment": "Tratamento",
       "valid_until": "Válida até",
       "validated": "Validadas",
-      "version": "Versão"
+      "version": "Versão",
+      "warn": "Aviso"
     },
     "compared": "Comparação com o instantâneo anterior desta vista.",
     "decisions_title": "Decisões no período",
@@ -132,7 +153,9 @@
     "first": "Primeiro instantâneo desta vista — sem comparação.",
     "footer": "Gerado pelo GOVai a partir do instantâneo {id} (período de {period} dias). O documento reflete o estado no dia em que foi guardado; os instantâneos não podem ser editados.",
     "gateways_title": "Gateways locais",
+    "incidents_title": "Incidentes",
     "kpi_title": "Indicadores",
+    "kris_title": "Indicadores de risco fora dos limites",
     "meta": "{org} · vista: {kind} · em {date} · preparado por: {by}",
     "none": "Sem itens.",
     "obligations_title": "Obrigações por sistema",

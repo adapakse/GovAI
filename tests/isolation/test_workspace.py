@@ -69,7 +69,7 @@ def test_profile_change_reseeds_templates_and_bank_demo_seed_reset(api, org_a, s
     assert "items" not in bws["risks"] and "systems" not in bws["obligations"] and bws["approvals_pending"] == 1
     assert api.get("/workspace/cro", headers=auth(btok)).status_code == 403
     # dowody posiane (jeden do recenzji) i działanie po terminie
-    assert admin_val("SELECT COUNT(*) FROM evidence WHERE tenant_id = $1", uuid.UUID(tid)) == 3
+    assert admin_val("SELECT COUNT(*) FROM evidence WHERE tenant_id = $1", uuid.UUID(tid)) == 4   # 3 z oceny + raport po incydencie (044)
     assert admin_val("SELECT COUNT(*) FROM remediation_actions WHERE tenant_id = $1 AND due_date < CURRENT_DATE AND status IN ('open','in_progress')", uuid.UUID(tid)) == 1
     # reset: kaskada po systemach usuwa dowody mimo braku DELETE dla roli aplikacji
     r = api.delete(f"/platform/tenants/{tid}/demo/bank", headers=auth(su))

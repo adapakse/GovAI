@@ -1,0 +1,85 @@
+{
+  "ack": "Potwierdź",
+  "anomaly": "anomalia (mediana {baseline})",
+  "autoIncidentShort": "auto-incydent",
+  "breachStatus": {
+    "acknowledged": "potwierdzone",
+    "open": "otwarte",
+    "openAll": "Otwarte i potwierdzone",
+    "resolved": "rozwiązane"
+  },
+  "breaches": "Naruszenia i anomalie",
+  "category": {
+    "compliance": "zgodność",
+    "risk": "ryzyko",
+    "technical": "techniczne"
+  },
+  "codes": {
+    "actions_overdue": "Działania po terminie",
+    "blocked_ratio": "Odsetek zablokowanych wywołań",
+    "cost_eur": "Koszt wywołań (EUR)",
+    "error_ratio": "Odsetek błędów",
+    "evidence_expired": "Dowody wygasłe",
+    "high_risk_without_validation": "Systemy wysokiego ryzyka bez walidacji",
+    "oversight_pending_age_h": "Najstarsza sprawa nadzoru (h)",
+    "pii_detections": "Wykrycia danych osobowych"
+  },
+  "cols": {
+    "breaches30": "Naruszenia 30 dni",
+    "name": "Wskaźnik",
+    "scope": "Zakres",
+    "status": "Status",
+    "thresholds": "Progi (ostrz./kryt.)",
+    "trend": "Trend",
+    "value": "Wartość"
+  },
+  "default": "domyślny",
+  "delete": "Usuń",
+  "direction": {
+    "above": "powyżej progu",
+    "below": "poniżej progu"
+  },
+  "edit": "Edytuj",
+  "editing": "Edycja: {name}",
+  "filters": {
+    "all": "Wszystkie"
+  },
+  "form": {
+    "anomaly": "Wykrywaj anomalie",
+    "autoIncident": "Krytyczne naruszenie → incydent",
+    "cancel": "Anuluj",
+    "create": "Utwórz",
+    "critical": "Próg krytyczny",
+    "enabled": "Włączony",
+    "name": "Nazwa",
+    "pickSystem": "Wybierz system…",
+    "save": "Zapisz",
+    "warn": "Próg ostrzeżenia"
+  },
+  "indicators": "Wskaźniki i progi",
+  "newKri": "Nowy wskaźnik",
+  "noBreaches": "Brak naruszeń.",
+  "noneYet": "Wskaźniki pojawią się po pierwszym przebiegu zadania tła (co 5 minut).",
+  "resolve": "Rozwiąż",
+  "scope": {
+    "agent": "agent",
+    "system": "system AI",
+    "tenant": "organizacja"
+  },
+  "status": {
+    "critical": "krytyczny",
+    "none": "brak danych",
+    "ok": "w normie",
+    "warn": "ostrzeżenie"
+  },
+  "subtitle": "{critical} krytycznych · {warn} ostrzeżeń · {open} otwartych naruszeń",
+  "threshold": "próg {threshold}",
+  "title": "Wskaźniki ryzyka (KRI)",
+  "toIncident": "Incydent",
+  "window": {
+    "1h": "1 h",
+    "24h": "24 h",
+    "30d": "30 dni",
+    "7d": "7 dni"
+  }
+}

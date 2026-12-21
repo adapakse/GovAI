@@ -1,0 +1,85 @@
+{
+  "ack": "Acknowledge",
+  "anomaly": "anomaly (median {baseline})",
+  "autoIncidentShort": "auto-incident",
+  "breachStatus": {
+    "acknowledged": "acknowledged",
+    "open": "open",
+    "openAll": "Open and acknowledged",
+    "resolved": "resolved"
+  },
+  "breaches": "Breaches and anomalies",
+  "category": {
+    "compliance": "compliance",
+    "risk": "risk",
+    "technical": "technical"
+  },
+  "codes": {
+    "actions_overdue": "Overdue actions",
+    "blocked_ratio": "Blocked call ratio",
+    "cost_eur": "Call cost (EUR)",
+    "error_ratio": "Error ratio",
+    "evidence_expired": "Expired evidence",
+    "high_risk_without_validation": "High-risk systems without validation",
+    "oversight_pending_age_h": "Oldest pending oversight case (h)",
+    "pii_detections": "PII detections"
+  },
+  "cols": {
+    "breaches30": "Breaches 30 days",
+    "name": "Indicator",
+    "scope": "Scope",
+    "status": "Status",
+    "thresholds": "Thresholds (warn/crit.)",
+    "trend": "Trend",
+    "value": "Value"
+  },
+  "default": "default",
+  "delete": "Delete",
+  "direction": {
+    "above": "above threshold",
+    "below": "below threshold"
+  },
+  "edit": "Edit",
+  "editing": "Editing: {name}",
+  "filters": {
+    "all": "All"
+  },
+  "form": {
+    "anomaly": "Detect anomalies",
+    "autoIncident": "Critical breach → incident",
+    "cancel": "Cancel",
+    "create": "Create",
+    "critical": "Critical threshold",
+    "enabled": "Enabled",
+    "name": "Name",
+    "pickSystem": "Pick a system…",
+    "save": "Save",
+    "warn": "Warning threshold"
+  },
+  "indicators": "Indicators and thresholds",
+  "newKri": "New indicator",
+  "noBreaches": "No breaches.",
+  "noneYet": "Indicators appear after the first background run (every 5 minutes).",
+  "resolve": "Resolve",
+  "scope": {
+    "agent": "agent",
+    "system": "AI system",
+    "tenant": "organisation"
+  },
+  "status": {
+    "critical": "critical",
+    "none": "no data",
+    "ok": "within limits",
+    "warn": "warning"
+  },
+  "subtitle": "{critical} critical · {warn} warnings · {open} open breaches",
+  "threshold": "threshold {threshold}",
+  "title": "Key risk indicators (KRI)",
+  "toIncident": "Incident",
+  "window": {
+    "1h": "1 h",
+    "24h": "24 h",
+    "30d": "30 days",
+    "7d": "7 days"
+  }
+}

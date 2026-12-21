@@ -1,0 +1,85 @@
+{
+  "ack": "Bestätigen",
+  "anomaly": "Anomalie (Median {baseline})",
+  "autoIncidentShort": "Auto-Vorfall",
+  "breachStatus": {
+    "acknowledged": "bestätigt",
+    "open": "offen",
+    "openAll": "Offen und bestätigt",
+    "resolved": "behoben"
+  },
+  "breaches": "Verletzungen und Anomalien",
+  "category": {
+    "compliance": "Compliance",
+    "risk": "Risiko",
+    "technical": "technisch"
+  },
+  "codes": {
+    "actions_overdue": "Überfällige Maßnahmen",
+    "blocked_ratio": "Anteil blockierter Aufrufe",
+    "cost_eur": "Aufrufkosten (EUR)",
+    "error_ratio": "Fehlerquote",
+    "evidence_expired": "Abgelaufene Nachweise",
+    "high_risk_without_validation": "Hochrisiko-Systeme ohne Validierung",
+    "oversight_pending_age_h": "Ältester offener Aufsichtsfall (h)",
+    "pii_detections": "PII-Erkennungen"
+  },
+  "cols": {
+    "breaches30": "Verletzungen 30 Tage",
+    "name": "Indikator",
+    "scope": "Bereich",
+    "status": "Status",
+    "thresholds": "Schwellen (Warn./krit.)",
+    "trend": "Trend",
+    "value": "Wert"
+  },
+  "default": "Standard",
+  "delete": "Löschen",
+  "direction": {
+    "above": "über Schwelle",
+    "below": "unter Schwelle"
+  },
+  "edit": "Bearbeiten",
+  "editing": "Bearbeitung: {name}",
+  "filters": {
+    "all": "Alle"
+  },
+  "form": {
+    "anomaly": "Anomalien erkennen",
+    "autoIncident": "Kritische Verletzung → Vorfall",
+    "cancel": "Abbrechen",
+    "create": "Anlegen",
+    "critical": "Kritische Schwelle",
+    "enabled": "Aktiviert",
+    "name": "Name",
+    "pickSystem": "System wählen…",
+    "save": "Speichern",
+    "warn": "Warnschwelle"
+  },
+  "indicators": "Indikatoren und Schwellenwerte",
+  "newKri": "Neuer Indikator",
+  "noBreaches": "Keine Verletzungen.",
+  "noneYet": "Indikatoren erscheinen nach dem ersten Hintergrundlauf (alle 5 Minuten).",
+  "resolve": "Beheben",
+  "scope": {
+    "agent": "Agent",
+    "system": "KI-System",
+    "tenant": "Organisation"
+  },
+  "status": {
+    "critical": "kritisch",
+    "none": "keine Daten",
+    "ok": "im Rahmen",
+    "warn": "Warnung"
+  },
+  "subtitle": "{critical} kritisch · {warn} Warnungen · {open} offene Verletzungen",
+  "threshold": "Schwelle {threshold}",
+  "title": "Risikoindikatoren (KRI)",
+  "toIncident": "Vorfall",
+  "window": {
+    "1h": "1 h",
+    "24h": "24 h",
+    "30d": "30 Tage",
+    "7d": "7 Tage"
+  }
+}

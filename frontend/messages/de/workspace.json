@@ -15,8 +15,11 @@
   "gatewaysTitle": "Lokale Gateways",
   "goApprovals": "Alle Freigaben →",
   "goChanges": "Rechtsänderungen →",
+  "goIncidents": "Alle Vorfälle →",
+  "goKris": "Alle Indikatoren →",
   "heatmap": "Risikomatrix (Wahrscheinlichkeit × Auswirkung)",
   "impactShort": "A",
+  "incidentsTitle": "Offene Vorfälle",
   "kinds": {
     "board": {
       "subtitle": "Aggregate ohne operative Daten: Risiken, Pflichten, Nachweise, Entscheidungen des letzten Quartals.",
@@ -49,6 +52,10 @@
     "callsSub": "{blocked} blockiert · {pii} PII-Treffer · {cost} €",
     "evidence": "Nachweise",
     "evidenceSub": "{review} zu prüfen · {expiring} laufen ab/abgelaufen",
+    "incidents": "Offene Vorfälle",
+    "incidentsSub": "{critical} kritisch · {escalated} eskaliert",
+    "kris": "KRI-Verletzungen",
+    "krisSub": "{critical} kritisch · {warn} Warnungen",
     "regulatory": "Letzte Rechtsänderung",
     "regulatoryNone": "keine angewendeten Änderungen",
     "regulatorySub": "{systems} betroffene Systeme · {gaps} neue Lücken · {reval} erneut zu validieren",
@@ -59,6 +66,8 @@
     "validated": "Validierte Pflichten",
     "validatedSub": "{validated}/{declared} validiert · {gaps} Lücken"
   },
+  "krisOk": "Alle Indikatoren im Rahmen.",
+  "krisTitle": "Risikoindikatoren außerhalb der Grenzen",
   "likelihoodShort": "W",
   "loading": "Arbeitsbereich wird geladen…",
   "noGateways": "Keine lokalen Gateways registriert.",

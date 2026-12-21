@@ -15,8 +15,11 @@
   "gatewaysTitle": "Lokalni pristupnici",
   "goApprovals": "Sva odobrenja →",
   "goChanges": "Regulatorne promjene →",
+  "goIncidents": "Svi incidenti →",
+  "goKris": "Svi pokazatelji →",
   "heatmap": "Karta rizika (vjerojatnost × utjecaj)",
   "impactShort": "U",
+  "incidentsTitle": "Otvoreni incidenti",
   "kinds": {
     "board": {
       "subtitle": "Agregati bez operativnih podataka: rizici, obveze, dokazi, odluke zadnjeg kvartala.",
@@ -49,6 +52,10 @@
     "callsSub": "{blocked} blokiranih · {pii} detekcija PII · {cost} €",
     "evidence": "Dokazi",
     "evidenceSub": "{review} za pregled · {expiring} istječe/isteklo",
+    "incidents": "Otvoreni incidenti",
+    "incidentsSub": "{critical} kritičnih · {escalated} eskaliranih",
+    "kris": "Kršenja KRI",
+    "krisSub": "{critical} kritičnih · {warn} upozorenja",
     "regulatory": "Posljednja regulatorna promjena",
     "regulatoryNone": "nema primijenjenih promjena",
     "regulatorySub": "{systems} zahvaćenih sustava · {gaps} novih praznina · {reval} za ponovnu provjeru",
@@ -59,6 +66,8 @@
     "validated": "Validirane obveze",
     "validatedSub": "{validated}/{declared} validiranih · {gaps} praznina"
   },
+  "krisOk": "Svi pokazatelji u granicama.",
+  "krisTitle": "Pokazatelji rizika izvan granica",
   "likelihoodShort": "V",
   "loading": "Učitavanje radnog prostora…",
   "noGateways": "Nema registriranih lokalnih pristupnika.",

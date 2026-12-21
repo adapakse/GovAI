@@ -20,6 +20,8 @@
     "dashboard": "Tableau de bord",
     "demo": "Simulateur",
     "gateways": "Passerelles",
+    "incidents": "Incidents",
+    "kris": "Indicateurs de risque",
     "notifications": "Notifications",
     "oversight": "Contrôle",
     "platformAudit": "Journal de la plateforme",

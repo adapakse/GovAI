@@ -1,0 +1,119 @@
+{
+  "cols": {
+    "detected": "Erkannt",
+    "number": "Nr.",
+    "owner": "Verantwortlich",
+    "severity": "Schwere",
+    "status": "Status",
+    "system": "System",
+    "title": "Vorfall"
+  },
+  "detail": {
+    "actionTitle": "Neue Maßnahme…",
+    "actions": "Abhilfemaßnahmen",
+    "addAction": "Maßnahme hinzufügen",
+    "affected": "{n} betroffen",
+    "agent": "Agent",
+    "apply": "Anwenden",
+    "changeStatus": "Status ändern",
+    "closed": "Geschlossen",
+    "closure": "Abschluss",
+    "closureEvidence": "Abschlussnachweis",
+    "contained": "Eingedämmt",
+    "containment": "Eindämmung",
+    "containmentHint": "Die Sperrung des Agenten stoppt seinen Gateway-Verkehr sofort; die Freigabe erfolgt ebenfalls hier.",
+    "description": "Beschreibung",
+    "detected": "Erkannt",
+    "escalate": "Eskalation",
+    "escalateNow": "Eskalieren",
+    "evidenceHint": "Ein kritischer/wesentlicher Vorfall wird mit einem Nachweis aus der Systembibliothek geschlossen (Bericht, Testergebnis).",
+    "evidenceNoSystem": "Vorfall ohne KI-System: System zuordnen, um einen Abschlussnachweis anzugeben.",
+    "impact": "Auswirkung",
+    "makerChecker": "Einen kritischen Vorfall schließt eine andere Person als Verantwortlicher und Melder.",
+    "noActions": "Keine Abhilfemaßnahmen.",
+    "note": "Notiz (optional)",
+    "owner": "Verantwortlich",
+    "pickAgent": "Agent wählen…",
+    "pickEvidence": "Abschlussnachweis wählen…",
+    "pickStatus": "Status wählen…",
+    "release": "Agent freigeben",
+    "reportedBy": "Gemeldet von",
+    "rootCause": "Ursache",
+    "rootCausePlaceholder": "Festgestellte Ursache…",
+    "save": "Speichern",
+    "suspendAgent": "Agent sperren",
+    "suspendConfirm": "Agent „{agent}“ bedient keine Aufrufe mehr. Bestätigen?",
+    "suspendNow": "Ja, sperren",
+    "system": "KI-System",
+    "timeline": "Zeitleiste",
+    "toCeo": "an den Vorstand",
+    "toCro": "an den CRO"
+  },
+  "escalatedTo": "eskaliert an {to}",
+  "event": {
+    "action": "Abhilfemaßnahme hinzugefügt",
+    "contained": "Agent {agent} gesperrt",
+    "created": "Vorfall gemeldet",
+    "escalated": "Eskaliert an {to_role}",
+    "note": "Notiz",
+    "released": "Agent {agent} freigegeben",
+    "status": "Status: {from} → {to}",
+    "updated": "Daten aktualisiert"
+  },
+  "filters": {
+    "all": "Alle",
+    "anyKind": "Jede Art",
+    "anySeverity": "Jede Schwere",
+    "anySystem": "Jedes System",
+    "open": "Offen"
+  },
+  "form": {
+    "affected": "Betroffene Personen / Kunden",
+    "cancel": "Abbrechen",
+    "description": "Beschreibung — was ist passiert",
+    "impact": "Auswirkung (wen und wie)",
+    "noSystem": "Kein KI-System",
+    "saving": "Wird gespeichert…",
+    "submit": "Melden",
+    "title": "Titel des Vorfalls"
+  },
+  "kind": {
+    "availability": "Verfügbarkeit",
+    "compliance": "Compliance",
+    "cost": "Kosten",
+    "model_behaviour": "Modellverhalten",
+    "other": "Sonstiges",
+    "pii": "personenbezogene Daten",
+    "security": "Sicherheit"
+  },
+  "loading": "Wird geladen…",
+  "none": "Keine Vorfälle.",
+  "openActions": "{n} offene Maßnahmen",
+  "report": "Vorfall melden",
+  "severity": {
+    "critical": "kritisch",
+    "major": "wesentlich",
+    "minor": "gering"
+  },
+  "source": {
+    "gateway_event": "Gateway-Ereignis",
+    "kri_breach": "KRI-Verletzung",
+    "manual": "manuelle Meldung",
+    "oversight": "Aufsicht"
+  },
+  "status": {
+    "closed": "geschlossen",
+    "contained": "eingedämmt",
+    "investigating": "in Analyse",
+    "open": "offen",
+    "rejected": "abgelehnt"
+  },
+  "subtitle": "{critical} kritische offen · {escalated} eskaliert",
+  "systemPanel": {
+    "all": "Alle →",
+    "none": "Keine Vorfälle für dieses System.",
+    "report": "Melden",
+    "title": "Vorfälle"
+  },
+  "title": "Vorfälle"
+}

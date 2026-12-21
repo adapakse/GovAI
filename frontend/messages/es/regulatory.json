@@ -33,10 +33,12 @@
       "compliance": "Cumplimiento",
       "executive": "dirección",
       "owner": "responsable del sistema",
+      "risk": "riesgo",
+      "technical": "TI",
       "policy_tests": "políticas",
       "provider_health": "proveedores",
-      "risk": "riesgo",
-      "technical": "TI"
+      "incident": "incidente",
+      "kri": "KRI"
     },
     "emailed": "correo enviado",
     "empty": "Sin notificaciones.",
@@ -45,7 +47,10 @@
       "applied": "Cambios normativos aplicados — {jurisdiction}/{version}",
       "provider_recovered": "Proveedor {name} de nuevo sano",
       "provider_unhealthy": "Proveedor {name} no disponible",
-      "tests_failed": "{failed} casos de prueba de políticas fallan"
+      "tests_failed": "{failed} casos de prueba de políticas fallan",
+      "escalated": "Incidente {number} escalado: {title}",
+      "incident": "Incidente {number}: {title}",
+      "kri": "Infracciones de indicadores de riesgo ({total})"
     },
     "markAll": "Marcar todas como leídas",
     "markRead": "Marcar como leída",
@@ -55,10 +60,12 @@
       "compliance": "{title}: {total} cambios en {systems} sistemas — las nuevas obligaciones tienen acciones, las modificadas requieren revalidación.",
       "executive": "{title}: {total} cambios, {systems} sistemas afectados — se requieren decisiones.",
       "owner": "{title}: {total} elementos que declarar o revalidar en tus sistemas.",
+      "risk": "{title}: nuevos requisitos críticos en producción o propuestas de revisión de clasificación ({total} cambios).",
+      "technical": "{title}: cambios en requisitos técnicos ({total}).",
       "policy_tests": "Tras un cambio de políticas o de un perfil PII, {failed} de {total} casos de prueba dejaron de pasar.",
       "provider_health": "{name}: estado cambiado según: {source}; error: {error}. La pasarela omite un proveedor no sano y conmuta el tráfico.",
-      "risk": "{title}: nuevos requisitos críticos en producción o propuestas de revisión de clasificación ({total} cambios).",
-      "technical": "{title}: cambios en requisitos técnicos ({total})."
+      "incident": "Gravedad: {severity} · sistema: {system}",
+      "kri": "{total} nuevas infracciones, {critical} críticas — triaje en Indicadores de riesgo."
     },
     "title": "Notificaciones"
   },

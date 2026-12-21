@@ -24,6 +24,11 @@
     "evidence_current": "Veljavna dokazila",
     "evidence_expiring": "Dokazila, ki potečejo/potekla",
     "evidence_review": "Dokazila v pregledu",
+    "incidents_critical": "Kritični incidenti",
+    "incidents_material": "Pomembni incidenti (obdobje)",
+    "incidents_open": "Odprti incidenti",
+    "kri_breaches_open": "Odprte kršitve KRI",
+    "kri_critical": "KRI v kritičnem stanju",
     "obligations_declared": "Prijavljene obveznosti",
     "obligations_gaps": "Vrzeli v obveznostih",
     "obligations_validated": "Potrjene obveznosti",
@@ -52,6 +57,18 @@
       "production": "produkcija",
       "risk": "tveganje",
       "technical": "tehnična"
+    },
+    "incident_status": {
+      "closed": "zaprt",
+      "contained": "zajezen",
+      "investigating": "v analizi",
+      "open": "odprt",
+      "rejected": "zavrnjen"
+    },
+    "kri_status": {
+      "critical": "kritično",
+      "ok": "v mejah",
+      "warn": "opozorilo"
     },
     "review": {
       "accepted": "sprejeto",
@@ -98,6 +115,7 @@
     "by_stage": "Po fazi",
     "cols": {
       "action": "Ukrep",
+      "critical": "Kritično",
       "current": "Zdaj",
       "decided": "Datum",
       "decision": "Odločitev",
@@ -108,8 +126,10 @@
       "gaps": "Vrzeli",
       "gates": "Čakajoča vrata",
       "gateway": "Prehod",
+      "incident": "Incident",
       "indicator": "Kazalnik",
       "last_seen": "Zadnji stik",
+      "number": "Št.",
       "owner": "Lastnik",
       "previous": "Prej",
       "risk": "Tveganje",
@@ -124,7 +144,8 @@
       "treatment": "Obravnava",
       "valid_until": "Velja do",
       "validated": "Potrjeno",
-      "version": "Različica"
+      "version": "Različica",
+      "warn": "Opozorilo"
     },
     "compared": "Primerjava s prejšnjim posnetkom tega pogleda.",
     "decisions_title": "Odločitve v obdobju",
@@ -132,7 +153,9 @@
     "first": "Prvi posnetek tega pogleda — brez primerjave.",
     "footer": "Ustvarjeno z GOVai iz posnetka {id} (obdobje {period} dni). Dokument odraža stanje na dan shranjevanja; posnetkov ni mogoče urejati.",
     "gateways_title": "Lokalni prehodi",
+    "incidents_title": "Incidenti",
     "kpi_title": "Kazalniki",
+    "kris_title": "Kazalniki tveganja zunaj meja",
     "meta": "{org} · pogled: {kind} · stanje na {date} · pripravil(a): {by}",
     "none": "Ni postavk.",
     "obligations_title": "Obveznosti po sistemih",
