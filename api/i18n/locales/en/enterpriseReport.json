@@ -114,7 +114,6 @@
       "priority": "Priority",
       "recommendation": "Recommendation"
     },
-    "registryRetiredNote": "{n} retired agents omitted — they are not part of the registry state or the risk distribution; their calls in the period remain in the activity statistics.",
     "risk": {
       "agentCount": "Number of agents",
       "agents": "Agents",

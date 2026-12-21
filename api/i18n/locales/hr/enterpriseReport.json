@@ -114,7 +114,6 @@
       "priority": "Prioritet",
       "recommendation": "Preporuka"
     },
-    "registryRetiredNote": "Izostavljeno {n} povučenih agenata — nisu dio stanja registra ni raspodjele rizika; njihovi pozivi u razdoblju ostaju u statistici aktivnosti.",
     "risk": {
       "agentCount": "Broj agenata",
       "agents": "Agenti",
