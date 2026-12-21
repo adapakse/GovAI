@@ -1,6 +1,7 @@
 {
   "errors": {
     "call_not_found": "Call '{call_id}' not found in the audit log",
-    "invalid_period": "Invalid period — “to” must be later than “from”."
+    "invalid_period": "Invalid period — “to” must be later than “from”.",
+    "trace_not_found": "No events for this task id."
   }
 }

@@ -1,10 +1,16 @@
 {
   "errors": {
+    "agent_not_found": "Agente inexistente.",
     "agent_policy_requires_agent_id": "Uma política de agente requer agent_id",
+    "gateway_error": "O gateway devolveu um erro ({status}).",
+    "gateway_unavailable": "O gateway está indisponível — a simulação não foi executada.",
+    "invalid_expected": "Resultado esperado: allowed, blocked ou oversight_required.",
     "invalid_level": "O nível deve ser um de: org, team ou agent",
     "invalid_rule_type": "O tipo de regra deve ser um de: allow, deny ou require_oversight",
     "keywords_not_list": "O campo 'keywords' deve ser uma lista",
+    "messages_required": "Indique pelo menos uma mensagem da conversa.",
     "not_found": "A política '{policy_id}' não existe",
-    "team_policy_requires_team": "Uma política de equipa requer o campo team"
+    "team_policy_requires_team": "Uma política de equipa requer o campo team",
+    "test_case_not_found": "Caso de teste inexistente."
   }
 }

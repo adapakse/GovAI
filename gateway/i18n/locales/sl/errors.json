@@ -26,6 +26,7 @@
   "oversightUnavailable": "Človeški nadzor trenutno ni na voljo — prehod nima povezave s platformo GOVai, zato primera nihče ne bi mogel pregledati. Poskusite znova pozneje.",
   "piiBlocked": "Zahteva vsebuje osebne podatke ({categories}) — način PII agenta je »block«, klic zavrnjen.",
   "policiesUnavailable": "Pravilniki organizacije so začasno nedosegljivi — poskusite znova pozneje.",
+  "simulateRequiresPanel": "Simulator in načrt preklopa sta na voljo samo iz nadzorne plošče (uporabniški žeton), ne z API ključem agenta.",
   "streamNotSupported": "Pretakanje (stream=true) ni podprto v prehodu GOVai — zahtevo pošljite brez stream.",
   "unsupportedN": "Prehod GOVai podpira samo n=1."
 }

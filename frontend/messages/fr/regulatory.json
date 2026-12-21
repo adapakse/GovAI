@@ -33,6 +33,8 @@
       "compliance": "Conformité",
       "executive": "direction",
       "owner": "responsable du système",
+      "policy_tests": "politiques",
+      "provider_health": "fournisseurs",
       "risk": "risque",
       "technical": "IT"
     },
@@ -40,7 +42,10 @@
     "empty": "Aucune notification.",
     "kinds": {
       "announced": "Changements réglementaires à venir — {jurisdiction}/{version}",
-      "applied": "Changements réglementaires appliqués — {jurisdiction}/{version}"
+      "applied": "Changements réglementaires appliqués — {jurisdiction}/{version}",
+      "provider_recovered": "Fournisseur {name} de nouveau sain",
+      "provider_unhealthy": "Fournisseur {name} indisponible",
+      "tests_failed": "{failed} cas de test de politiques échouent"
     },
     "markAll": "Tout marquer comme lu",
     "markRead": "Marquer comme lu",
@@ -50,6 +55,8 @@
       "compliance": "{title} : {total} changements sur {systems} systèmes — les nouvelles obligations ont des actions, les modifiées nécessitent une revalidation.",
       "executive": "{title} : {total} changements, {systems} systèmes concernés — décisions requises.",
       "owner": "{title} : {total} éléments à déclarer ou revalider dans vos systèmes.",
+      "policy_tests": "Après une modification des politiques ou d’un profil PII, {failed} des {total} cas de test ne passent plus.",
+      "provider_health": "{name} : état modifié d’après : {source} ; erreur : {error}. La passerelle ignore un fournisseur défaillant et bascule le trafic.",
       "risk": "{title} : nouvelles exigences critiques en production ou propositions de revue de classification ({total} changements).",
       "technical": "{title} : changements d’exigences techniques ({total})."
     },

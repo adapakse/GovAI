@@ -26,6 +26,7 @@
   "oversightUnavailable": "Die menschliche Aufsicht ist vorübergehend nicht verfügbar — das Gateway hat keine Verbindung zur GOVai-Plattform, sodass niemand den Fall prüfen könnte. Bitte später erneut versuchen.",
   "piiBlocked": "Die Anfrage enthält personenbezogene Daten ({categories}) — der PII-Modus des Agenten ist „block“, Aufruf abgelehnt.",
   "policiesUnavailable": "Die Richtlinien der Organisation sind vorübergehend nicht verfügbar — bitte später erneut versuchen.",
+  "simulateRequiresPanel": "Simulator und Failover-Plan sind nur aus dem Panel (Benutzertoken) verfügbar, nicht mit einem Agenten-API-Schlüssel.",
   "streamNotSupported": "Streaming (stream=true) wird vom GOVai-Gateway nicht unterstützt — senden Sie die Anfrage ohne stream.",
   "unsupportedN": "Das GOVai-Gateway unterstützt nur n=1."
 }

@@ -56,6 +56,33 @@
     "type": "Vrsta *"
   },
   "groupCount": "{count, plural, one {# dobavitelj} two {# dobavitelja} few {# dobavitelji} other {# dobaviteljev}}",
+  "health": {
+    "auto": "samodejno upravljaj stanje",
+    "checkNow": "Preveri zdaj",
+    "coveredAgent": "{name} → {provider} / {model}",
+    "failoverSummary": "Če bi ta ponudnik odpovedal: {covered} agentov ima rezervnega ponudnika, {uncovered} ostane brez, {unaffected} ga ne uporablja.",
+    "failoverTest": "Preizkus preklopa",
+    "failures": "{n} zaporednih napak",
+    "hideHistory": "Skrij zgodovino",
+    "history": "Zgodovina",
+    "lastProbe": "zadnje preverjanje {date}",
+    "modeProbe": "sonda vsakih {s} s",
+    "modeTraffic": "ocena iz prometa (zadnjih 15 min)",
+    "noChecks": "Ni preverjanj.",
+    "noTraffic": "Premalo prometa za oceno — vklopite sondo ali počakajte na klice.",
+    "probe": "sonda",
+    "reasons": {
+      "failover_disabled": "preklop onemogočen",
+      "no_alternative": "ni alternativnega ponudnika"
+    },
+    "sources": {
+      "manual": "ročno",
+      "probe": "sonda",
+      "traffic": "promet"
+    },
+    "title": "Zdravje",
+    "uncoveredAgent": "{name} ({model}) — brez načrta preklopa"
+  },
   "loading": "Nalaganje dobaviteljev ...",
   "noResults": "Ni dobaviteljev, ki bi ustrezali »{query}«.",
   "routingInfo": "<title>Logika usmerjanja: </title>Vsak klic agenta se razvrsti glede na občutljivost podatkov (public → internal → confidential → privileged). Varnostni prehod izbere aktivnega, delujočega dobavitelja z najnižjo prioriteto, ki podpira zahtevano ali višjo raven. Privilegirani podatki (odvetniška tajnost) se usmerjajo izključno k dobaviteljem on-prem.",

@@ -79,10 +79,87 @@
     "major": "Majoră",
     "minor": "Minoră"
   },
+  "simulator": {
+    "agent": "Agent",
+    "caseNamePlaceholder": "Numele cazului de test",
+    "casesHint": "Rulate manual și automat după fiecare modificare a politicilor sau a profilului PII al unui agent; o regresie este notificată către IT.",
+    "casesTitle": "Cazuri de test",
+    "cols": {
+      "agent": "Agent",
+      "expected": "Așteptat",
+      "last": "Ultima rulare",
+      "name": "Nume"
+    },
+    "deleteCase": "Șterge",
+    "draftHint": "O simulare cu regulă în ciornă înlocuiește regulile active ale organizației cu ciorna — politicile salvate rămân neschimbate.",
+    "draftKeywords": "Regulă de blocare în ciornă — cuvinte-cheie (separate prin virgulă)",
+    "draftKeywordsPlaceholder": "e.g. secret, confidential",
+    "draftRuleName": "Regulă în ciornă",
+    "intro": "Verifică cum ar trata gateway-ul o conversație de exemplu — fără apelarea modelului și fără intrare în jurnalul de trafic. Poți adăuga o regulă de blocare în ciornă pentru a testa o modificare înainte de salvare.",
+    "model": "Model (câmpul „model”)",
+    "modelPlaceholder": "implicit al agentului",
+    "noCases": "Niciun caz de test — salvează primul dintr-un rezultat de simulare.",
+    "noResult": "Rulează o simulare pentru a vedea pașii.",
+    "outcomes": {
+      "allowed": "permis",
+      "blocked": "blocat",
+      "invalid": "cerere invalidă",
+      "no_provider": "fără furnizor",
+      "oversight_required": "supraveghere umană"
+    },
+    "reasons": {
+      "agent_inactive": "agent inactiv",
+      "agent_not_approved": "sistem IA neaprobat (ciclu de viață)",
+      "missing_messages": "fără mesaje",
+      "model_not_allowed": "modelul {model} nu este în lista permisă",
+      "no_eligible_provider": "niciun furnizor pentru modelul {model} la acest nivel de sensibilitate",
+      "unknown_agent": "agent necunoscut"
+    },
+    "resultTitle": "Decizia gateway-ului pas cu pas",
+    "results": {
+      "error": "eroare",
+      "fail": "eșuat",
+      "pass": "trecut"
+    },
+    "run": "Verifică",
+    "runAll": "Rulează toate",
+    "runSummary": "Trecute {passed}/{total} · eșuate {failed} · erori {errors}",
+    "running": "Se verifică…",
+    "saveCase": "Salvează ca test",
+    "sources": {
+      "active": "regulile active ale organizației",
+      "draft": "ciornă"
+    },
+    "steps": {
+      "agent": "Agent",
+      "agentDetail": "stare {status}, etapă {stage}",
+      "circuit": "întrerupător: {state}",
+      "cost": "Estimare cost",
+      "costDetail": "~{tokens} tokeni de intrare, până la {max} de ieșire ≈ {cost} €",
+      "failoverDisabled": "comutare dezactivată pentru agent",
+      "failoverTo": "comutare: {list}",
+      "model": "Model",
+      "noFailover": "fără furnizor de rezervă",
+      "pii": "Date personale (PII)",
+      "piiDetail": "{count} entități · profil {profile} · mod {mode}",
+      "policies": "Politici",
+      "policiesDetail": "{rules} reguli ({source}) → {decision}",
+      "request": "Cerere",
+      "routing": "Alegerea furnizorului",
+      "sensitivity": "Sensibilitatea datelor",
+      "wouldBlock": "ar bloca în modul umbră"
+    },
+    "system": "Mesaj de sistem (opțional)",
+    "systemPlaceholder": "e.g. You are a customer service assistant…",
+    "toolsDeclared": "Instrumente declarate în cerere: {list}",
+    "user": "Mesajul utilizatorului",
+    "userPlaceholder": "e.g. Customer Jan Kowalski (PESEL 90010112345) asks for a statement…"
+  },
   "subtitle": "Gestionați regulile de securitate și cerințele EU AI Act fără modificări de cod. Modificările regulilor devin active în Gateway în 60s.",
   "tabs": {
     "aiact": "Cerințe EU AI Act",
-    "rules": "Reguli de securitate"
+    "rules": "Reguli de securitate",
+    "simulator": "Simulator"
   },
   "title": "Politici și conformitate"
 }

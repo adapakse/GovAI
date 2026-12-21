@@ -6,6 +6,8 @@
     "body_compliance": "Izdaja {jurisdiction}/{version} „{title}“ je uveljavljena: {total} sprememb v {systems} sistemih UI. Nove obveznosti imajo popravne ukrepe; spremenjene zahtevajo ponovno potrditev izjav.",
     "body_executive": "Izdaja {jurisdiction}/{version}: {total} sprememb, prizadetih sistemov: {systems}. Odločitve se nanašajo na kritične vrzeli ali pregled razvrstitve — podrobnosti v pogledu Uprave.",
     "body_owner": "Izdaja {jurisdiction}/{version} zadeva sisteme, katerih lastnik ste: {total} postavk za izjavo ali ponovno potrditev.",
+    "body_policy_tests": "Po spremembi pravilnikov ali profila PII {failed} od {total} testnih primerov simulatorja ne uspe več. Preverite seznam v nadzorni plošči (Pravilniki → Simulator) in popravite pravilo ali pričakovani izid.",
+    "body_provider_health": "Stanje ponudnika modelov »{name}« se je spremenilo v: {status} (vir: sonda ali ocena prometa; napaka: {error}). Dokler je ponudnik nezdrav, ga prehod pri usmerjanju preskoči in promet preusmeri na naslednjega dovoljenega ponudnika agenta.",
     "body_risk": "Izdaja {jurisdiction}/{version} uvaja nove kritične zahteve za sisteme v produkciji ali predloge za pregled razvrstitve. Stopnje tveganja niso bile samodejno spremenjene.",
     "body_technical": "Izdaja {jurisdiction}/{version} spreminja tehnične zahteve (dnevniki, nadzor, robustnost, registracija). Preverite konfiguracijo prehodov in integracij.",
     "footer": "Samodejno sporočilo iz GOVai. Vsebuje le metapodatke izdaje in imena sistemov.",
@@ -14,6 +16,8 @@
     "subject_compliance": "GOVai: regulativne spremembe uveljavljene — {jurisdiction}/{version}",
     "subject_executive": "GOVai: povzetek regulativnih sprememb — {jurisdiction}/{version}",
     "subject_owner": "GOVai: nove obveznosti za vaše sisteme UI — {jurisdiction}/{version}",
+    "subject_policy_tests": "GOVai: {failed} testnih primerov pravilnikov ne uspe več",
+    "subject_provider_health": "GOVai: ponudnik {name} — {status}",
     "subject_risk": "GOVai: regulativne spremembe zahtevajo pozornost tveganja — {jurisdiction}/{version}",
     "subject_technical": "GOVai: spremembe tehničnih zahtev — {jurisdiction}/{version}"
   },

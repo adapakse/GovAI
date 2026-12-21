@@ -308,6 +308,8 @@
       "costAlertThresholdPlaceholder": "z. B. 160 = Warnung bei 80 %",
       "dataRetentionDays": "Datenaufbewahrung (Tage)",
       "dataRetentionDaysPlaceholder": "z. B. 365",
+      "failoverAllowed": "Bei Ausfall auf den nächsten Anbieter umschalten",
+      "failoverAllowedHint": "Fällt der gewählte Anbieter aus (429, 5xx, Zeitüberschreitung), sendet das Gateway den Aufruf nach Wiederholungen an den nächsten zulässigen Anbieter oder das nächste Modell des Agenten. Deaktivieren, wenn der Vertrag nur einen Anbieter erlaubt.",
       "gdprLegalBasis": "Rechtsgrundlage nach DSGVO",
       "geographicScope": "Geografischer Geltungsbereich",
       "geographicScopePlaceholder": "z. B. PL, EU",

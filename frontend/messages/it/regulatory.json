@@ -33,6 +33,8 @@
       "compliance": "Compliance",
       "executive": "direzione",
       "owner": "responsabile del sistema",
+      "policy_tests": "policy",
+      "provider_health": "fornitori",
       "risk": "rischio",
       "technical": "IT"
     },
@@ -40,7 +42,10 @@
     "empty": "Nessuna notifica.",
     "kinds": {
       "announced": "Modifiche normative in arrivo — {jurisdiction}/{version}",
-      "applied": "Modifiche normative applicate — {jurisdiction}/{version}"
+      "applied": "Modifiche normative applicate — {jurisdiction}/{version}",
+      "provider_recovered": "Fornitore {name} di nuovo sano",
+      "provider_unhealthy": "Fornitore {name} non disponibile",
+      "tests_failed": "{failed} casi di test delle policy falliscono"
     },
     "markAll": "Segna tutte come lette",
     "markRead": "Segna come letta",
@@ -50,6 +55,8 @@
       "compliance": "{title}: {total} modifiche in {systems} sistemi — i nuovi obblighi hanno azioni, quelli modificati richiedono rivalidazione.",
       "executive": "{title}: {total} modifiche, {systems} sistemi interessati — decisioni richieste.",
       "owner": "{title}: {total} voci da dichiarare o rivalidare nei tuoi sistemi.",
+      "policy_tests": "Dopo una modifica delle policy o di un profilo PII, {failed} di {total} casi di test non passano più.",
+      "provider_health": "{name}: stato cambiato in base a: {source}; errore: {error}. Il gateway salta un fornitore non sano e sposta il traffico.",
       "risk": "{title}: nuovi requisiti critici in produzione o proposte di revisione della classificazione ({total} modifiche).",
       "technical": "{title}: modifiche ai requisiti tecnici ({total})."
     },

@@ -308,6 +308,8 @@
       "costAlertThresholdPlaceholder": "p. ex. 160 = alerta a 80%",
       "dataRetentionDays": "Conservação de dados (dias)",
       "dataRetentionDaysPlaceholder": "p. ex. 365",
+      "failoverAllowed": "Comutar para o fornecedor seguinte em caso de falha",
+      "failoverAllowedHint": "Quando o fornecedor selecionado falha (429, 5xx, tempo esgotado), após as repetições o gateway envia a chamada ao fornecedor ou modelo seguinte permitido do agente. Desative se o contrato admitir apenas um fornecedor.",
       "gdprLegalBasis": "Fundamento jurídico RGPD",
       "geographicScope": "Âmbito geográfico",
       "geographicScopePlaceholder": "p. ex. PL, UE",

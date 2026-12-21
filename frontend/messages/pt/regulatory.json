@@ -33,6 +33,8 @@
       "compliance": "Conformidade",
       "executive": "direção",
       "owner": "responsável do sistema",
+      "policy_tests": "políticas",
+      "provider_health": "fornecedores",
       "risk": "risco",
       "technical": "TI"
     },
@@ -40,7 +42,10 @@
     "empty": "Sem notificações.",
     "kinds": {
       "announced": "Alterações regulamentares a chegar — {jurisdiction}/{version}",
-      "applied": "Alterações regulamentares aplicadas — {jurisdiction}/{version}"
+      "applied": "Alterações regulamentares aplicadas — {jurisdiction}/{version}",
+      "provider_recovered": "Fornecedor {name} novamente saudável",
+      "provider_unhealthy": "Fornecedor {name} indisponível",
+      "tests_failed": "{failed} casos de teste de políticas a falhar"
     },
     "markAll": "Marcar todas como lidas",
     "markRead": "Marcar como lida",
@@ -50,6 +55,8 @@
       "compliance": "{title}: {total} alterações em {systems} sistemas — as novas obrigações têm ações, as alteradas exigem revalidação.",
       "executive": "{title}: {total} alterações, {systems} sistemas afetados — decisões necessárias.",
       "owner": "{title}: {total} itens a declarar ou revalidar nos seus sistemas.",
+      "policy_tests": "Após uma alteração de políticas ou de um perfil PII, {failed} de {total} casos de teste deixaram de passar.",
+      "provider_health": "{name}: estado alterado com base em: {source}; erro: {error}. O gateway ignora um fornecedor doente e comuta o tráfego.",
       "risk": "{title}: novos requisitos críticos em produção ou propostas de revisão da classificação ({total} alterações).",
       "technical": "{title}: alterações de requisitos técnicos ({total})."
     },

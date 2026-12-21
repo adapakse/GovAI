@@ -1,10 +1,16 @@
 {
   "errors": {
+    "agent_not_found": "Kein solcher Agent.",
     "agent_policy_requires_agent_id": "Eine agentenbezogene Richtlinie erfordert agent_id",
+    "gateway_error": "Das Gateway hat einen Fehler zurückgegeben ({status}).",
+    "gateway_unavailable": "Das Gateway ist nicht erreichbar — die Simulation wurde nicht ausgeführt.",
+    "invalid_expected": "Erwartetes Ergebnis: allowed, blocked oder oversight_required.",
     "invalid_level": "Die Ebene muss org, team oder agent sein",
     "invalid_rule_type": "Der Regeltyp muss allow, deny oder require_oversight sein",
     "keywords_not_list": "Das Feld 'keywords' muss eine Liste sein",
+    "messages_required": "Geben Sie mindestens eine Nachricht an.",
     "not_found": "Richtlinie '{policy_id}' existiert nicht",
-    "team_policy_requires_team": "Eine Team-Richtlinie erfordert das Feld team"
+    "team_policy_requires_team": "Eine Team-Richtlinie erfordert das Feld team",
+    "test_case_not_found": "Kein solcher Testfall."
   }
 }

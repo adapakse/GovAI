@@ -56,6 +56,33 @@
     "type": "Tipo *"
   },
   "groupCount": "{count, plural, one {# proveedor} other {# proveedores}}",
+  "health": {
+    "auto": "gestionar el estado automáticamente",
+    "checkNow": "Comprobar ahora",
+    "coveredAgent": "{name} → {provider} / {model}",
+    "failoverSummary": "Si este proveedor cayera: {covered} agentes tienen proveedor de respaldo, {uncovered} se quedan sin él, {unaffected} no lo usan.",
+    "failoverTest": "Prueba de conmutación",
+    "failures": "{n} fallos consecutivos",
+    "hideHistory": "Ocultar historial",
+    "history": "Historial",
+    "lastProbe": "última comprobación {date}",
+    "modeProbe": "sonda cada {s} s",
+    "modeTraffic": "evaluación del tráfico (últimos 15 min)",
+    "noChecks": "Sin comprobaciones.",
+    "noTraffic": "Tráfico insuficiente para evaluar — activa la sonda o espera llamadas.",
+    "probe": "sonda",
+    "reasons": {
+      "failover_disabled": "conmutación desactivada",
+      "no_alternative": "sin proveedor alternativo"
+    },
+    "sources": {
+      "manual": "manual",
+      "probe": "sonda",
+      "traffic": "tráfico"
+    },
+    "title": "Salud",
+    "uncoveredAgent": "{name} ({model}) — sin plan de conmutación"
+  },
   "loading": "Cargando proveedores...",
   "noResults": "No hay proveedores que coincidan con «{query}».",
   "routingInfo": "<title>Lógica de enrutamiento: </title>Cada llamada de un agente se clasifica según la sensibilidad de los datos (public → internal → confidential → privileged). La pasarela elige el proveedor activo y operativo con la prioridad más baja que admita el nivel requerido o uno superior. Los datos privilegiados (secreto profesional del abogado) se dirigen exclusivamente a proveedores on-premise.",

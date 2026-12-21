@@ -308,6 +308,8 @@
       "costAlertThresholdPlaceholder": "p. ex. 160 = alerte à 80 %",
       "dataRetentionDays": "Conservation des données (jours)",
       "dataRetentionDaysPlaceholder": "p. ex. 365",
+      "failoverAllowed": "Basculer vers le fournisseur suivant en cas de panne",
+      "failoverAllowedHint": "Quand le fournisseur sélectionné échoue (429, 5xx, délai dépassé), après les nouvelles tentatives la passerelle envoie l’appel au fournisseur ou modèle autorisé suivant de l’agent. Désactivez si le contrat n’admet qu’un seul fournisseur.",
       "gdprLegalBasis": "Base juridique RGPD",
       "geographicScope": "Portée géographique",
       "geographicScopePlaceholder": "p. ex. PL, UE",

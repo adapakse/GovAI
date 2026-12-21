@@ -79,10 +79,87 @@
     "major": "Ozbiljna",
     "minor": "Manja"
   },
+  "simulator": {
+    "agent": "Agent",
+    "caseNamePlaceholder": "Naziv testnog slučaja",
+    "casesHint": "Pokreću se ručno i automatski nakon svake promjene politika ili PII profila agenta; regresija se šalje IT-u kao obavijest.",
+    "casesTitle": "Testni slučajevi",
+    "cols": {
+      "agent": "Agent",
+      "expected": "Očekivano",
+      "last": "Zadnje izvođenje",
+      "name": "Naziv"
+    },
+    "deleteCase": "Obriši",
+    "draftHint": "Simulacija s nacrtom zamjenjuje aktivna pravila organizacije nacrtom — spremljene politike ostaju nepromijenjene.",
+    "draftKeywords": "Nacrt pravila blokiranja — ključne riječi (odvojene zarezom)",
+    "draftKeywordsPlaceholder": "e.g. secret, confidential",
+    "draftRuleName": "Nacrt pravila",
+    "intro": "Provjerite kako bi pristupnik obradio primjer razgovora — bez poziva modela i bez zapisa u dnevniku prometa. Možete dodati nacrt pravila blokiranja da ispitate promjenu prije spremanja.",
+    "model": "Model (polje „model”)",
+    "modelPlaceholder": "zadano agenta",
+    "noCases": "Nema testnih slučajeva — spremite prvi iz rezultata simulacije.",
+    "noResult": "Pokrenite simulaciju da vidite korake.",
+    "outcomes": {
+      "allowed": "dopušteno",
+      "blocked": "blokirano",
+      "invalid": "nevažeći zahtjev",
+      "no_provider": "nema pružatelja",
+      "oversight_required": "ljudski nadzor"
+    },
+    "reasons": {
+      "agent_inactive": "agent neaktivan",
+      "agent_not_approved": "sustav UI nije odobren (životni ciklus)",
+      "missing_messages": "nema poruka",
+      "model_not_allowed": "model {model} nije na popisu dopuštenih",
+      "no_eligible_provider": "nema pružatelja za model {model} na ovoj razini osjetljivosti",
+      "unknown_agent": "nepoznat agent"
+    },
+    "resultTitle": "Odluka pristupnika korak po korak",
+    "results": {
+      "error": "pogreška",
+      "fail": "pao",
+      "pass": "prošao"
+    },
+    "run": "Provjeri",
+    "runAll": "Pokreni sve",
+    "runSummary": "Prošlo {passed}/{total} · palo {failed} · pogreške {errors}",
+    "running": "Provjera…",
+    "saveCase": "Spremi kao testni slučaj",
+    "sources": {
+      "active": "aktivna pravila organizacije",
+      "draft": "nacrt"
+    },
+    "steps": {
+      "agent": "Agent",
+      "agentDetail": "status {status}, faza {stage}",
+      "circuit": "prekidač: {state}",
+      "cost": "Procjena troška",
+      "costDetail": "~{tokens} ulaznih tokena, do {max} izlaznih ≈ {cost} €",
+      "failoverDisabled": "prebacivanje isključeno za agenta",
+      "failoverTo": "prebacivanje: {list}",
+      "model": "Model",
+      "noFailover": "nema pričuvnog pružatelja",
+      "pii": "Osobni podaci (PII)",
+      "piiDetail": "{count} entiteta · profil {profile} · način {mode}",
+      "policies": "Politike",
+      "policiesDetail": "{rules} pravila ({source}) → {decision}",
+      "request": "Zahtjev",
+      "routing": "Odabir pružatelja",
+      "sensitivity": "Osjetljivost podataka",
+      "wouldBlock": "u načinu sjene blokiralo bi"
+    },
+    "system": "Sistemska poruka (neobavezno)",
+    "systemPlaceholder": "e.g. You are a customer service assistant…",
+    "toolsDeclared": "Alati deklarirani u zahtjevu: {list}",
+    "user": "Korisnička poruka",
+    "userPlaceholder": "e.g. Customer Jan Kowalski (PESEL 90010112345) asks for a statement…"
+  },
   "subtitle": "Upravljajte sigurnosnim pravilima i zahtjevima EU AI Acta bez izmjena koda. Promjene pravila aktivne su u Gatewayu u roku od 60 s.",
   "tabs": {
     "aiact": "Zahtjevi EU AI Acta",
-    "rules": "Sigurnosna pravila"
+    "rules": "Sigurnosna pravila",
+    "simulator": "Simulator"
   },
   "title": "Pravila i usklađenost"
 }

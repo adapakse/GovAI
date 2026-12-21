@@ -56,6 +56,33 @@
     "type": "Typ *"
   },
   "groupCount": "{count, plural, one {# provider} few {# providerów} many {# providerów} other {# providera}}",
+  "health": {
+    "auto": "automatycznie steruj stanem",
+    "checkNow": "Sprawdź teraz",
+    "coveredAgent": "{name} → {provider} / {model}",
+    "failoverSummary": "Gdyby ten dostawca padł: {covered} agentów ma dostawcę zapasowego, {uncovered} zostaje bez, {unaffected} nie korzysta z niego.",
+    "failoverTest": "Test przełączenia",
+    "failures": "{n} porażek z rzędu",
+    "hideHistory": "Ukryj historię",
+    "history": "Historia",
+    "lastProbe": "ostatnie sprawdzenie {date}",
+    "modeProbe": "sonda co {s} s",
+    "modeTraffic": "ocena z ruchu (ostatnie 15 min)",
+    "noChecks": "Brak sprawdzeń.",
+    "noTraffic": "Za mało ruchu do oceny — włącz sondę albo poczekaj na wywołania.",
+    "probe": "sonda",
+    "reasons": {
+      "failover_disabled": "przełączenie wyłączone",
+      "no_alternative": "brak alternatywnego dostawcy"
+    },
+    "sources": {
+      "manual": "ręcznie",
+      "probe": "sonda",
+      "traffic": "ruch"
+    },
+    "title": "Zdrowie",
+    "uncoveredAgent": "{name} ({model}) — bez planu awaryjnego"
+  },
   "loading": "Ładowanie providerów...",
   "noResults": "Brak providerów pasujących do „{query}”.",
   "routingInfo": "<title>Logika routingu: </title>Każde wywołanie agenta jest klasyfikowane pod kątem wrażliwości danych (public → internal → confidential → privileged). Gateway wybiera aktywnego, zdrowego providera z najniższym priorytetem, który obsługuje wymagany poziom lub wyższy. Dane uprzywilejowane (tajemnica adwokacka) kierowane są wyłącznie do providerów on-prem.",

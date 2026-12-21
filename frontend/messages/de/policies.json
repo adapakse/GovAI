@@ -79,10 +79,87 @@
     "major": "Schwerwiegend",
     "minor": "Geringfügig"
   },
+  "simulator": {
+    "agent": "Agent",
+    "caseNamePlaceholder": "Name des Testfalls",
+    "casesHint": "Manuell und automatisch nach jeder Änderung der Richtlinien oder des PII-Profils eines Agenten ausgeführt; eine Regression geht als Benachrichtigung an die IT.",
+    "casesTitle": "Testfälle",
+    "cols": {
+      "agent": "Agent",
+      "expected": "Erwartet",
+      "last": "Letzter Lauf",
+      "name": "Name"
+    },
+    "deleteCase": "Löschen",
+    "draftHint": "Eine Simulation mit Entwurfsregel ersetzt die aktiven Regeln der Organisation durch den Entwurf — gespeicherte Richtlinien bleiben unverändert.",
+    "draftKeywords": "Entwurfsregel (blockierend) — Schlüsselwörter (kommagetrennt)",
+    "draftKeywordsPlaceholder": "e.g. secret, confidential",
+    "draftRuleName": "Entwurfsregel",
+    "intro": "Prüfen Sie, wie das Gateway ein Beispielgespräch behandeln würde — ohne Modellaufruf und ohne Eintrag im Verkehrsprotokoll. Eine Entwurfsregel erlaubt den Test einer Änderung vor dem Speichern.",
+    "model": "Modell (Feld „model“)",
+    "modelPlaceholder": "Standard des Agenten",
+    "noCases": "Keine Testfälle — den ersten aus einem Simulationsergebnis speichern.",
+    "noResult": "Simulation starten, um die Schritte zu sehen.",
+    "outcomes": {
+      "allowed": "erlaubt",
+      "blocked": "blockiert",
+      "invalid": "ungültige Anfrage",
+      "no_provider": "kein Anbieter",
+      "oversight_required": "menschliche Aufsicht"
+    },
+    "reasons": {
+      "agent_inactive": "Agent inaktiv",
+      "agent_not_approved": "KI-System nicht genehmigt (Lebenszyklus)",
+      "missing_messages": "keine Nachrichten",
+      "model_not_allowed": "Modell {model} nicht in der erlaubten Liste",
+      "no_eligible_provider": "kein Anbieter für Modell {model} auf dieser Sensitivitätsstufe",
+      "unknown_agent": "unbekannter Agent"
+    },
+    "resultTitle": "Gateway-Entscheidung Schritt für Schritt",
+    "results": {
+      "error": "Fehler",
+      "fail": "fehlgeschlagen",
+      "pass": "bestanden"
+    },
+    "run": "Prüfen",
+    "runAll": "Alle ausführen",
+    "runSummary": "Bestanden {passed}/{total} · fehlgeschlagen {failed} · Fehler {errors}",
+    "running": "Prüfung…",
+    "saveCase": "Als Testfall speichern",
+    "sources": {
+      "active": "aktive Regeln der Organisation",
+      "draft": "Entwurf"
+    },
+    "steps": {
+      "agent": "Agent",
+      "agentDetail": "Status {status}, Phase {stage}",
+      "circuit": "Schutzschalter: {state}",
+      "cost": "Kostenschätzung",
+      "costDetail": "~{tokens} Eingabetoken, bis {max} Ausgabe ≈ {cost} €",
+      "failoverDisabled": "Failover für den Agenten deaktiviert",
+      "failoverTo": "Failover: {list}",
+      "model": "Modell",
+      "noFailover": "kein Ersatzanbieter",
+      "pii": "Personenbezogene Daten (PII)",
+      "piiDetail": "{count} Entitäten · Profil {profile} · Modus {mode}",
+      "policies": "Richtlinien",
+      "policiesDetail": "{rules} Regeln ({source}) → {decision}",
+      "request": "Anfrage",
+      "routing": "Anbieterauswahl",
+      "sensitivity": "Datensensitivität",
+      "wouldBlock": "würde im Schattenmodus blockieren"
+    },
+    "system": "Systemnachricht (optional)",
+    "systemPlaceholder": "e.g. You are a customer service assistant…",
+    "toolsDeclared": "Im Request deklarierte Tools: {list}",
+    "user": "Benutzernachricht",
+    "userPlaceholder": "e.g. Customer Jan Kowalski (PESEL 90010112345) asks for a statement…"
+  },
   "subtitle": "Verwalten Sie Sicherheitsregeln und Anforderungen des EU AI Act ohne Codeänderungen. Regeländerungen sind im Gateway innerhalb von 60 s aktiv.",
   "tabs": {
     "aiact": "Anforderungen des EU AI Act",
-    "rules": "Sicherheitsregeln"
+    "rules": "Sicherheitsregeln",
+    "simulator": "Simulator"
   },
   "title": "Richtlinien und Compliance"
 }

@@ -79,10 +79,87 @@
     "major": "Poważna",
     "minor": "Drobna"
   },
+  "simulator": {
+    "agent": "Agent",
+    "caseNamePlaceholder": "Nazwa przypadku testowego",
+    "casesHint": "Uruchamiane ręcznie i automatycznie po każdej zmianie polityk lub profilu PII agenta; regresja trafia jako powiadomienie do IT.",
+    "casesTitle": "Przypadki testowe",
+    "cols": {
+      "agent": "Agent",
+      "expected": "Oczekiwany",
+      "last": "Ostatni przebieg",
+      "name": "Nazwa"
+    },
+    "deleteCase": "Usuń",
+    "draftHint": "Symulacja z roboczą regułą zastępuje aktywne reguły organizacji zestawem roboczym — zapisane polityki pozostają bez zmian.",
+    "draftKeywords": "Robocza reguła blokująca — słowa kluczowe (po przecinku)",
+    "draftKeywordsPlaceholder": "np. tajne, poufne",
+    "draftRuleName": "Reguła robocza",
+    "intro": "Sprawdź, jak bramka potraktuje przykładową rozmowę — bez wywołania modelu i bez wpisu w dzienniku ruchu. Możesz dopisać roboczą regułę blokującą, żeby przetestować zmianę przed zapisaniem.",
+    "model": "Model (pole „model” żądania)",
+    "modelPlaceholder": "domyślny modelu agenta",
+    "noCases": "Brak przypadków — zapisz pierwszy z wyniku symulacji.",
+    "noResult": "Uruchom symulację, żeby zobaczyć kroki.",
+    "outcomes": {
+      "allowed": "dozwolone",
+      "blocked": "zablokowane",
+      "invalid": "błędne żądanie",
+      "no_provider": "brak dostawcy",
+      "oversight_required": "nadzór człowieka"
+    },
+    "reasons": {
+      "agent_inactive": "agent nieaktywny",
+      "agent_not_approved": "system AI bez akceptacji (cykl życia)",
+      "missing_messages": "brak wiadomości",
+      "model_not_allowed": "model {model} spoza listy dozwolonych",
+      "no_eligible_provider": "brak dostawcy dla modelu {model} i tego poziomu wrażliwości",
+      "unknown_agent": "nieznany agent"
+    },
+    "resultTitle": "Decyzja bramki krok po kroku",
+    "results": {
+      "error": "błąd",
+      "fail": "nie przeszedł",
+      "pass": "przeszedł"
+    },
+    "run": "Sprawdź",
+    "runAll": "Uruchom wszystkie",
+    "runSummary": "Przeszło {passed}/{total} · nie przeszło {failed} · błędy {errors}",
+    "running": "Sprawdzanie…",
+    "saveCase": "Zapisz jako przypadek",
+    "sources": {
+      "active": "aktywne reguły organizacji",
+      "draft": "zestaw roboczy"
+    },
+    "steps": {
+      "agent": "Agent",
+      "agentDetail": "status {status}, etap {stage}",
+      "circuit": "wyłącznik: {state}",
+      "cost": "Szacunek kosztu",
+      "costDetail": "~{tokens} tokenów wejścia, do {max} wyjścia ≈ {cost} €",
+      "failoverDisabled": "przełączenie wyłączone dla agenta",
+      "failoverTo": "przełączenie: {list}",
+      "model": "Model",
+      "noFailover": "brak dostawcy zapasowego",
+      "pii": "Dane osobowe (PII)",
+      "piiDetail": "{count} encji · profil {profile} · tryb {mode}",
+      "policies": "Polityki",
+      "policiesDetail": "{rules} reguł ({source}) → {decision}",
+      "request": "Żądanie",
+      "routing": "Wybór dostawcy",
+      "sensitivity": "Wrażliwość danych",
+      "wouldBlock": "w trybie cienia zablokowałoby"
+    },
+    "system": "Komunikat systemowy (opcjonalnie)",
+    "systemPlaceholder": "np. Jesteś asystentem obsługi klienta…",
+    "toolsDeclared": "Narzędzia zadeklarowane w żądaniu: {list}",
+    "user": "Wiadomość użytkownika",
+    "userPlaceholder": "np. Klient Jan Kowalski (PESEL 90010112345) prosi o wyciąg…"
+  },
   "subtitle": "Zarządzaj regułami bezpieczeństwa i wymaganiami EU AI Act bez zmian w kodzie. Zmiany reguł aktywne w Gateway w ciągu 60s.",
   "tabs": {
     "aiact": "Wymagania EU AI Act",
-    "rules": "Reguły Bezpieczeństwa"
+    "rules": "Reguły Bezpieczeństwa",
+    "simulator": "Symulator"
   },
   "title": "Polityki i Compliance"
 }

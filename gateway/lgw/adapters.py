@@ -228,6 +228,7 @@ class BundleConfigSource:
                     allowed_models=list(a.get("allowed_models") or []), pii_mode=a.get("pii_mode") or "mask",
                     pii_profile=a.get("pii_profile"), feature_rules=list(a.get("feature_rules") or []),
                     budget_enforcement=a.get("budget_enforcement") or "alert",
+                    failover_allowed=bool(a.get("failover_allowed", True)),
                 )
         return None
 

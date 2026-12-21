@@ -308,6 +308,8 @@
       "costAlertThresholdPlaceholder": "npr. 160 = opozorilo pri 80 %",
       "dataRetentionDays": "Hramba podatkov (dni)",
       "dataRetentionDaysPlaceholder": "npr. 365",
+      "failoverAllowed": "Ob napaki preklopi na naslednjega ponudnika",
+      "failoverAllowedHint": "Ko izbrani ponudnik odpove (429, 5xx, časovna omejitev), prehod po ponovitvah pošlje klic naslednjemu dovoljenemu ponudniku ali modelu agenta. Izklopite, če pogodba dovoljuje le enega ponudnika.",
       "gdprLegalBasis": "Pravna podlaga po GDPR",
       "geographicScope": "Geografsko področje",
       "geographicScopePlaceholder": "npr. SI, EU",

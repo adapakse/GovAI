@@ -1,6 +1,7 @@
 {
   "errors": {
     "call_not_found": "Chiamata '{call_id}' non trovata nel log di audit",
-    "invalid_period": "Periodo non valido — «al» deve essere successivo a «dal»."
+    "invalid_period": "Periodo non valido — «al» deve essere successivo a «dal».",
+    "trace_not_found": "Nessun evento per questo id attività."
   }
 }

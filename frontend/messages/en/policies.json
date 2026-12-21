@@ -79,10 +79,87 @@
     "major": "Major",
     "minor": "Minor"
   },
+  "simulator": {
+    "agent": "Agent",
+    "caseNamePlaceholder": "Test case name",
+    "casesHint": "Run manually and automatically after every change of policies or an agent’s PII profile; a regression is sent to IT as a notification.",
+    "casesTitle": "Test cases",
+    "cols": {
+      "agent": "Agent",
+      "expected": "Expected",
+      "last": "Last run",
+      "name": "Name"
+    },
+    "deleteCase": "Delete",
+    "draftHint": "A simulation with a draft rule replaces the organisation’s active rules with the draft set — saved policies stay unchanged.",
+    "draftKeywords": "Draft blocking rule — keywords (comma-separated)",
+    "draftKeywordsPlaceholder": "e.g. secret, confidential",
+    "draftRuleName": "Draft rule",
+    "intro": "Check how the gateway would handle a sample conversation — without calling the model and without a traffic audit entry. You can add a draft blocking rule to test a change before saving it.",
+    "model": "Model (request “model” field)",
+    "modelPlaceholder": "agent default",
+    "noCases": "No test cases — save the first one from a simulation result.",
+    "noResult": "Run a simulation to see the steps.",
+    "outcomes": {
+      "allowed": "allowed",
+      "blocked": "blocked",
+      "invalid": "invalid request",
+      "no_provider": "no provider",
+      "oversight_required": "human oversight"
+    },
+    "reasons": {
+      "agent_inactive": "agent inactive",
+      "agent_not_approved": "AI system not approved (lifecycle)",
+      "missing_messages": "no messages",
+      "model_not_allowed": "model {model} not in the allowed list",
+      "no_eligible_provider": "no provider for model {model} at this sensitivity level",
+      "unknown_agent": "unknown agent"
+    },
+    "resultTitle": "Gateway decision step by step",
+    "results": {
+      "error": "error",
+      "fail": "failed",
+      "pass": "passed"
+    },
+    "run": "Check",
+    "runAll": "Run all",
+    "runSummary": "Passed {passed}/{total} · failed {failed} · errors {errors}",
+    "running": "Checking…",
+    "saveCase": "Save as test case",
+    "sources": {
+      "active": "active organisation rules",
+      "draft": "draft set"
+    },
+    "steps": {
+      "agent": "Agent",
+      "agentDetail": "status {status}, stage {stage}",
+      "circuit": "circuit: {state}",
+      "cost": "Cost estimate",
+      "costDetail": "~{tokens} input tokens, up to {max} output ≈ €{cost}",
+      "failoverDisabled": "failover disabled for the agent",
+      "failoverTo": "failover: {list}",
+      "model": "Model",
+      "noFailover": "no backup provider",
+      "pii": "Personal data (PII)",
+      "piiDetail": "{count} entities · profile {profile} · mode {mode}",
+      "policies": "Policies",
+      "policiesDetail": "{rules} rules ({source}) → {decision}",
+      "request": "Request",
+      "routing": "Provider selection",
+      "sensitivity": "Data sensitivity",
+      "wouldBlock": "would block in shadow mode"
+    },
+    "system": "System message (optional)",
+    "systemPlaceholder": "e.g. You are a customer service assistant…",
+    "toolsDeclared": "Tools declared in the request: {list}",
+    "user": "User message",
+    "userPlaceholder": "e.g. Customer Jan Kowalski (PESEL 90010112345) asks for a statement…"
+  },
   "subtitle": "Manage security rules and EU AI Act requirements without code changes. Rule changes take effect in the Gateway within 60s.",
   "tabs": {
     "aiact": "EU AI Act requirements",
-    "rules": "Security Rules"
+    "rules": "Security Rules",
+    "simulator": "Simulator"
   },
   "title": "Policies and Compliance"
 }

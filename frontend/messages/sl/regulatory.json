@@ -33,6 +33,8 @@
       "compliance": "Skladnost",
       "executive": "uprava",
       "owner": "lastnik sistema",
+      "policy_tests": "pravilniki",
+      "provider_health": "ponudniki",
       "risk": "tveganje",
       "technical": "IT"
     },
@@ -40,7 +42,10 @@
     "empty": "Ni obvestil.",
     "kinds": {
       "announced": "Prihajajoče regulativne spremembe — {jurisdiction}/{version}",
-      "applied": "Regulativne spremembe uveljavljene — {jurisdiction}/{version}"
+      "applied": "Regulativne spremembe uveljavljene — {jurisdiction}/{version}",
+      "provider_recovered": "Ponudnik {name} spet zdrav",
+      "provider_unhealthy": "Ponudnik {name} ni dosegljiv",
+      "tests_failed": "{failed} testnih primerov pravilnikov ne uspe"
     },
     "markAll": "Označi vse kot prebrano",
     "markRead": "Označi kot prebrano",
@@ -50,6 +55,8 @@
       "compliance": "{title}: {total} sprememb v {systems} sistemih — nove obveznosti imajo ukrepe, spremenjene zahtevajo ponovno potrditev.",
       "executive": "{title}: {total} sprememb, {systems} prizadetih sistemov — potrebne odločitve.",
       "owner": "{title}: {total} postavk za izjavo ali ponovno potrditev v vaših sistemih.",
+      "policy_tests": "Po spremembi pravilnikov ali profila PII {failed} od {total} testnih primerov ne uspe več.",
+      "provider_health": "{name}: stanje spremenjeno na podlagi: {source}; napaka: {error}. Prehod preskoči nezdravega ponudnika in preusmeri promet.",
       "risk": "{title}: nove kritične zahteve v produkciji ali predlogi za pregled razvrstitve ({total} sprememb).",
       "technical": "{title}: spremembe tehničnih zahtev ({total})."
     },

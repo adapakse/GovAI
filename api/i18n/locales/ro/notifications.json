@@ -6,6 +6,8 @@
     "body_compliance": "Ediția {jurisdiction}/{version} „{title}” a fost aplicată: {total} modificări în {systems} sisteme de IA. Obligațiile noi au acțiuni corective; cele modificate necesită revalidarea declarațiilor.",
     "body_executive": "Ediția {jurisdiction}/{version}: {total} modificări, sisteme afectate: {systems}. Deciziile privesc lacune critice sau revizuirea clasificării — detalii în vizualizarea Conducere.",
     "body_owner": "Ediția {jurisdiction}/{version} privește sisteme pe care le dețineți: {total} poziții de declarat sau revalidat.",
+    "body_policy_tests": "După o modificare a politicilor sau a unui profil PII, {failed} din {total} cazuri de test ale simulatorului nu mai trec. Verificați lista în panou (Politici → Simulator) și corectați regula sau rezultatul așteptat.",
+    "body_provider_health": "Starea furnizorului de modele „{name}” s-a schimbat în: {status} (sursă: sondă sau evaluare a traficului; eroare: {error}). Cât timp un furnizor este nesănătos, gateway-ul îl omite la rutare și mută traficul la următorul furnizor permis al agentului.",
     "body_risk": "Ediția {jurisdiction}/{version} introduce cerințe critice noi pentru sisteme în producție sau propuneri de revizuire a clasificării. Nivelurile de risc nu au fost modificate automat.",
     "body_technical": "Ediția {jurisdiction}/{version} modifică cerințe tehnice (jurnale, supraveghere, robustețe, înregistrare). Verificați configurația gateway-urilor și integrărilor.",
     "footer": "Mesaj automat din GOVai. Conține doar metadatele ediției și numele sistemelor.",
@@ -14,6 +16,8 @@
     "subject_compliance": "GOVai: modificări de reglementare aplicate — {jurisdiction}/{version}",
     "subject_executive": "GOVai: rezumatul modificărilor de reglementare — {jurisdiction}/{version}",
     "subject_owner": "GOVai: obligații noi pentru sistemele dvs. de IA — {jurisdiction}/{version}",
+    "subject_policy_tests": "GOVai: {failed} cazuri de test ale politicilor nu mai trec",
+    "subject_provider_health": "GOVai: furnizor {name} — {status}",
     "subject_risk": "GOVai: modificări de reglementare care necesită atenție privind riscul — {jurisdiction}/{version}",
     "subject_technical": "GOVai: modificări ale cerințelor tehnice — {jurisdiction}/{version}"
   },

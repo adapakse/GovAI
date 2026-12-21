@@ -33,6 +33,8 @@
       "compliance": "Compliance",
       "executive": "executive",
       "owner": "system owner",
+      "policy_tests": "policies",
+      "provider_health": "providers",
       "risk": "risk",
       "technical": "IT"
     },
@@ -40,7 +42,10 @@
     "empty": "No notifications.",
     "kinds": {
       "announced": "Upcoming regulatory changes — {jurisdiction}/{version}",
-      "applied": "Regulatory changes applied — {jurisdiction}/{version}"
+      "applied": "Regulatory changes applied — {jurisdiction}/{version}",
+      "provider_recovered": "Provider {name} healthy again",
+      "provider_unhealthy": "Provider {name} unavailable",
+      "tests_failed": "{failed} policy test cases failing"
     },
     "markAll": "Mark all as read",
     "markRead": "Mark as read",
@@ -50,6 +55,8 @@
       "compliance": "{title}: {total} changes across {systems} systems — new obligations have actions, changed ones need revalidation.",
       "executive": "{title}: {total} changes, {systems} systems affected — decisions required.",
       "owner": "{title}: {total} items to declare or revalidate in your systems.",
+      "policy_tests": "After a change of policies or a PII profile, {failed} of {total} test cases stopped passing.",
+      "provider_health": "{name}: state changed based on: {source}; error: {error}. The gateway skips an unhealthy provider and fails traffic over.",
       "risk": "{title}: new critical requirements in production or classification review proposals ({total} changes).",
       "technical": "{title}: technical requirement changes ({total})."
     },

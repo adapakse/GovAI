@@ -26,6 +26,7 @@
   "oversightUnavailable": "La supervision humaine est temporairement indisponible — la passerelle ne joint pas la plateforme GOVai, personne ne pourrait donc examiner le cas. Réessayez plus tard.",
   "piiBlocked": "La requête contient des données personnelles ({categories}) — le mode PII de l’agent est « block », appel rejeté.",
   "policiesUnavailable": "Les politiques de l'organisation sont temporairement indisponibles — veuillez réessayer plus tard.",
+  "simulateRequiresPanel": "Le simulateur et le plan de bascule ne sont disponibles que depuis le panneau (jeton utilisateur), pas avec une clé API d’agent.",
   "streamNotSupported": "Le streaming (stream=true) n’est pas pris en charge par la passerelle GOVai — envoyez la requête sans stream.",
   "unsupportedN": "La passerelle GOVai ne prend en charge que n=1."
 }

@@ -11,7 +11,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from config import settings
 from database import close_pool, init_pool
 from i18n import DEFAULT_LOCALE, match_locale, set_locale
-from services import evidence_storage
+from services import evidence_storage, provider_health
 from routers import (
     agents, audit, auth, compliance, dashboard, demo, edge, gateways, oversight, platform,
     policies, providers, public, reports, settings as settings_router, usage, ai_systems, legal_sources, lifecycle, assessment, workspace, snapshots, notifications, regulatory as regulatory_router, catalog,
@@ -51,10 +51,12 @@ async def lifespan(app: FastAPI):
     budget_task = asyncio.create_task(budget_alerts.alert_loop())
     # Wdrożenia opublikowanych wydań katalogu w organizacjach: migawki, różnice, zadania, powiadomienia (041).
     rollout_task = asyncio.create_task(regulatory.rollout_loop())
+    # Zdrowie dostawców (045): sondy / ocena z ruchu, histereza is_healthy, powiadomienia.
+    health_task = asyncio.create_task(provider_health.health_loop())
     logger.info("GovAI API gotowa")
     yield
 
-    for task in (refresh_task, ttl_task, budget_task, rollout_task):
+    for task in (refresh_task, ttl_task, budget_task, rollout_task, health_task):
         task.cancel()
         try:
             await task

@@ -25,6 +25,7 @@ from pii_scanner import PIIScanner
 from policy_engine import PolicyEngine
 from dialects import DIALECTS
 from proxy import handle_chat_completion, init_components
+import simulate as simulate_mod
 
 logging.basicConfig(
     level=getattr(logging, settings.log_level.upper(), logging.INFO),
@@ -213,6 +214,36 @@ async def gemini_stream_generate_content(model: str, request: Request):
 if os.environ.get("GOVAI_MODE", "hosted").lower() == "lgw":
     from lgw.content_page import router as _lgw_content_router
     app.include_router(_lgw_content_router)
+
+
+@app.post("/internal/simulate")
+async def internal_simulate(request: Request):
+    """Symulator polityk (2b): pełna decyzja bramki bez wywołania dostawcy i bez audytu. Tylko tokenem panelu
+    (JWT) — API woła z tożsamości użytkownika; klucz API agenta nie uruchamia symulacji."""
+    if getattr(request.state, "auth_via", None) != "jwt":
+        raise GatewayError(403, t("errors.simulateRequiresPanel"), code="simulate_requires_panel")
+    try:
+        body = await request.json()
+    except Exception:
+        body = None
+    if not isinstance(body, dict):
+        raise GatewayError(400, t("errors.invalidJson"), code="invalid_json")
+    return JSONResponse(await simulate_mod.simulate(request.state.tenant_id, body))
+
+
+@app.post("/internal/failover-plan")
+async def internal_failover_plan(request: Request):
+    """Plan przełączenia (CORE-12): co przejmie ruch agentów, gdy wskazany dostawca padnie — dry-run routingu."""
+    if getattr(request.state, "auth_via", None) != "jwt":
+        raise GatewayError(403, t("errors.simulateRequiresPanel"), code="simulate_requires_panel")
+    try:
+        body = await request.json()
+    except Exception:
+        body = None
+    if not isinstance(body, dict) or not isinstance(body.get("agents"), list) or not body.get("provider_id"):
+        raise GatewayError(400, t("errors.invalidJson"), code="invalid_json")
+    sensitivity = body.get("sensitivity") if body.get("sensitivity") in ("public", "internal", "confidential", "privileged") else "internal"
+    return JSONResponse(await simulate_mod.failover_plan(request.state.tenant_id, str(body["provider_id"]), body["agents"], sensitivity))
 
 
 @app.get("/health")

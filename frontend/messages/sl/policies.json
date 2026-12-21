@@ -79,10 +79,87 @@
     "major": "Resna",
     "minor": "Manjša"
   },
+  "simulator": {
+    "agent": "Agent",
+    "caseNamePlaceholder": "Ime testnega primera",
+    "casesHint": "Zaženejo se ročno in samodejno po vsaki spremembi pravilnikov ali profila PII agenta; regresija gre kot obvestilo IT-ju.",
+    "casesTitle": "Testni primeri",
+    "cols": {
+      "agent": "Agent",
+      "expected": "Pričakovano",
+      "last": "Zadnji zagon",
+      "name": "Ime"
+    },
+    "deleteCase": "Izbriši",
+    "draftHint": "Simulacija z osnutkom nadomesti aktivna pravila organizacije z osnutkom — shranjeni pravilniki ostanejo nespremenjeni.",
+    "draftKeywords": "Osnutek blokirnega pravila — ključne besede (ločene z vejico)",
+    "draftKeywordsPlaceholder": "e.g. secret, confidential",
+    "draftRuleName": "Osnutek pravila",
+    "intro": "Preverite, kako bi prehod obravnaval vzorčni pogovor — brez klica modela in brez vnosa v dnevnik prometa. Dodate lahko osnutek blokirnega pravila in preizkusite spremembo pred shranjevanjem.",
+    "model": "Model (polje »model«)",
+    "modelPlaceholder": "privzeto agenta",
+    "noCases": "Ni testnih primerov — shranite prvega iz rezultata simulacije.",
+    "noResult": "Zaženite simulacijo, da vidite korake.",
+    "outcomes": {
+      "allowed": "dovoljeno",
+      "blocked": "blokirano",
+      "invalid": "neveljavna zahteva",
+      "no_provider": "ni ponudnika",
+      "oversight_required": "človeški nadzor"
+    },
+    "reasons": {
+      "agent_inactive": "agent neaktiven",
+      "agent_not_approved": "sistem UI ni odobren (življenjski cikel)",
+      "missing_messages": "ni sporočil",
+      "model_not_allowed": "model {model} ni na seznamu dovoljenih",
+      "no_eligible_provider": "ni ponudnika za model {model} na tej stopnji občutljivosti",
+      "unknown_agent": "neznan agent"
+    },
+    "resultTitle": "Odločitev prehoda po korakih",
+    "results": {
+      "error": "napaka",
+      "fail": "neuspešno",
+      "pass": "uspešno"
+    },
+    "run": "Preveri",
+    "runAll": "Zaženi vse",
+    "runSummary": "Uspešnih {passed}/{total} · neuspešnih {failed} · napak {errors}",
+    "running": "Preverjanje…",
+    "saveCase": "Shrani kot testni primer",
+    "sources": {
+      "active": "aktivna pravila organizacije",
+      "draft": "osnutek"
+    },
+    "steps": {
+      "agent": "Agent",
+      "agentDetail": "stanje {status}, faza {stage}",
+      "circuit": "prekinjalo: {state}",
+      "cost": "Ocena stroškov",
+      "costDetail": "~{tokens} vhodnih žetonov, do {max} izhodnih ≈ {cost} €",
+      "failoverDisabled": "preklop za agenta onemogočen",
+      "failoverTo": "preklop: {list}",
+      "model": "Model",
+      "noFailover": "ni rezervnega ponudnika",
+      "pii": "Osebni podatki (PII)",
+      "piiDetail": "{count} entitet · profil {profile} · način {mode}",
+      "policies": "Pravilniki",
+      "policiesDetail": "{rules} pravil ({source}) → {decision}",
+      "request": "Zahteva",
+      "routing": "Izbira ponudnika",
+      "sensitivity": "Občutljivost podatkov",
+      "wouldBlock": "v senčnem načinu bi blokiralo"
+    },
+    "system": "Sistemsko sporočilo (neobvezno)",
+    "systemPlaceholder": "e.g. You are a customer service assistant…",
+    "toolsDeclared": "Orodja, navedena v zahtevi: {list}",
+    "user": "Uporabnikovo sporočilo",
+    "userPlaceholder": "e.g. Customer Jan Kowalski (PESEL 90010112345) asks for a statement…"
+  },
   "subtitle": "Upravljajte varnostna pravila in zahteve EU AI Act brez sprememb kode. Spremembe pravil so v varnostnem prehodu aktivne v 60 s.",
   "tabs": {
     "aiact": "Zahteve EU AI Act",
-    "rules": "Varnostna pravila"
+    "rules": "Varnostna pravila",
+    "simulator": "Simulator"
   },
   "title": "Pravilniki in skladnost"
 }

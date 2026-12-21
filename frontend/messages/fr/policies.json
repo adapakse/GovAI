@@ -79,10 +79,87 @@
     "major": "Majeure",
     "minor": "Mineure"
   },
+  "simulator": {
+    "agent": "Agent",
+    "caseNamePlaceholder": "Nom du cas de test",
+    "casesHint": "Exécutés manuellement et automatiquement après chaque modification des politiques ou du profil PII d’un agent ; une régression est notifiée à l’IT.",
+    "casesTitle": "Cas de test",
+    "cols": {
+      "agent": "Agent",
+      "expected": "Attendu",
+      "last": "Dernière exécution",
+      "name": "Nom"
+    },
+    "deleteCase": "Supprimer",
+    "draftHint": "Une simulation avec règle brouillon remplace les règles actives de l’organisation par le brouillon — les politiques enregistrées restent inchangées.",
+    "draftKeywords": "Règle de blocage brouillon — mots-clés (séparés par des virgules)",
+    "draftKeywordsPlaceholder": "e.g. secret, confidential",
+    "draftRuleName": "Règle brouillon",
+    "intro": "Vérifiez comment la passerelle traiterait une conversation d’exemple — sans appeler le modèle et sans entrée dans le journal du trafic. Vous pouvez ajouter une règle de blocage brouillon pour tester une modification avant de l’enregistrer.",
+    "model": "Modèle (champ « model »)",
+    "modelPlaceholder": "défaut de l’agent",
+    "noCases": "Aucun cas de test — enregistrez le premier à partir d’un résultat de simulation.",
+    "noResult": "Lancez une simulation pour voir les étapes.",
+    "outcomes": {
+      "allowed": "autorisé",
+      "blocked": "bloqué",
+      "invalid": "requête invalide",
+      "no_provider": "aucun fournisseur",
+      "oversight_required": "supervision humaine"
+    },
+    "reasons": {
+      "agent_inactive": "agent inactif",
+      "agent_not_approved": "système d’IA non approuvé (cycle de vie)",
+      "missing_messages": "aucun message",
+      "model_not_allowed": "modèle {model} hors de la liste autorisée",
+      "no_eligible_provider": "aucun fournisseur pour le modèle {model} à ce niveau de sensibilité",
+      "unknown_agent": "agent inconnu"
+    },
+    "resultTitle": "Décision de la passerelle étape par étape",
+    "results": {
+      "error": "erreur",
+      "fail": "échoué",
+      "pass": "réussi"
+    },
+    "run": "Vérifier",
+    "runAll": "Tout exécuter",
+    "runSummary": "Réussis {passed}/{total} · échoués {failed} · erreurs {errors}",
+    "running": "Vérification…",
+    "saveCase": "Enregistrer comme cas de test",
+    "sources": {
+      "active": "règles actives de l’organisation",
+      "draft": "brouillon"
+    },
+    "steps": {
+      "agent": "Agent",
+      "agentDetail": "statut {status}, étape {stage}",
+      "circuit": "disjoncteur : {state}",
+      "cost": "Estimation du coût",
+      "costDetail": "~{tokens} jetons d’entrée, jusqu’à {max} en sortie ≈ {cost} €",
+      "failoverDisabled": "bascule désactivée pour l’agent",
+      "failoverTo": "bascule : {list}",
+      "model": "Modèle",
+      "noFailover": "aucun fournisseur de secours",
+      "pii": "Données personnelles (PII)",
+      "piiDetail": "{count} entités · profil {profile} · mode {mode}",
+      "policies": "Politiques",
+      "policiesDetail": "{rules} règles ({source}) → {decision}",
+      "request": "Requête",
+      "routing": "Choix du fournisseur",
+      "sensitivity": "Sensibilité des données",
+      "wouldBlock": "bloquerait en mode ombre"
+    },
+    "system": "Message système (facultatif)",
+    "systemPlaceholder": "e.g. You are a customer service assistant…",
+    "toolsDeclared": "Outils déclarés dans la requête : {list}",
+    "user": "Message de l’utilisateur",
+    "userPlaceholder": "e.g. Customer Jan Kowalski (PESEL 90010112345) asks for a statement…"
+  },
   "subtitle": "Gérez les règles de sécurité et les exigences de l’EU AI Act sans modifier le code. Les modifications des règles sont actives dans la passerelle sous 60 s.",
   "tabs": {
     "aiact": "Exigences de l’EU AI Act",
-    "rules": "Règles de sécurité"
+    "rules": "Règles de sécurité",
+    "simulator": "Simulateur"
   },
   "title": "Politiques et conformité"
 }

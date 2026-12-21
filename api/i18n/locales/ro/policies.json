@@ -1,10 +1,16 @@
 {
   "errors": {
+    "agent_not_found": "Nu există un astfel de agent.",
     "agent_policy_requires_agent_id": "Politica la nivel de agent necesită agent_id",
+    "gateway_error": "Gateway-ul a returnat o eroare ({status}).",
+    "gateway_unavailable": "Gateway-ul nu este disponibil — simularea nu a fost executată.",
+    "invalid_expected": "Rezultat așteptat: allowed, blocked sau oversight_required.",
     "invalid_level": "Nivelul trebuie să fie: org, team sau agent",
     "invalid_rule_type": "Tipul regulii trebuie să fie: allow, deny sau require_oversight",
     "keywords_not_list": "Câmpul 'keywords' trebuie să fie o listă",
+    "messages_required": "Introduceți cel puțin un mesaj al conversației.",
     "not_found": "Politica '{policy_id}' nu există",
-    "team_policy_requires_team": "Politica la nivel de echipă necesită câmpul team"
+    "team_policy_requires_team": "Politica la nivel de echipă necesită câmpul team",
+    "test_case_not_found": "Nu există un astfel de caz de test."
   }
 }

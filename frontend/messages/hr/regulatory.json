@@ -33,6 +33,8 @@
       "compliance": "Usklađenost",
       "executive": "uprava",
       "owner": "vlasnik sustava",
+      "policy_tests": "politike",
+      "provider_health": "pružatelji",
       "risk": "rizik",
       "technical": "IT"
     },
@@ -40,7 +42,10 @@
     "empty": "Nema obavijesti.",
     "kinds": {
       "announced": "Nadolazeće regulatorne promjene — {jurisdiction}/{version}",
-      "applied": "Regulatorne promjene primijenjene — {jurisdiction}/{version}"
+      "applied": "Regulatorne promjene primijenjene — {jurisdiction}/{version}",
+      "provider_recovered": "Pružatelj {name} ponovno zdrav",
+      "provider_unhealthy": "Pružatelj {name} nedostupan",
+      "tests_failed": "{failed} testnih slučajeva politika ne prolazi"
     },
     "markAll": "Označi sve kao pročitano",
     "markRead": "Označi kao pročitano",
@@ -50,6 +55,8 @@
       "compliance": "{title}: {total} promjena u {systems} sustava — nove obveze imaju mjere, izmijenjene zahtijevaju ponovnu potvrdu.",
       "executive": "{title}: {total} promjena, {systems} zahvaćenih sustava — potrebne odluke.",
       "owner": "{title}: {total} stavki za izjavu ili ponovnu potvrdu u vašim sustavima.",
+      "policy_tests": "Nakon promjene politika ili PII profila {failed} od {total} testnih slučajeva više ne prolazi.",
+      "provider_health": "{name}: stanje promijenjeno na temelju: {source}; pogreška: {error}. Pristupnik preskače nezdravog pružatelja i prebacuje promet.",
       "risk": "{title}: novi kritični zahtjevi u produkciji ili prijedlozi preispitivanja klasifikacije ({total} promjena).",
       "technical": "{title}: promjene tehničkih zahtjeva ({total})."
     },

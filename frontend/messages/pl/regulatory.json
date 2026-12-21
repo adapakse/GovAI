@@ -33,6 +33,8 @@
       "compliance": "Compliance",
       "executive": "zarząd",
       "owner": "właściciel systemu",
+      "policy_tests": "polityki",
+      "provider_health": "dostawcy",
       "risk": "ryzyko",
       "technical": "IT"
     },
@@ -40,7 +42,10 @@
     "empty": "Brak powiadomień.",
     "kinds": {
       "announced": "Nadchodzące zmiany przepisów — {jurisdiction}/{version}",
-      "applied": "Zmiany przepisów wdrożone — {jurisdiction}/{version}"
+      "applied": "Zmiany przepisów wdrożone — {jurisdiction}/{version}",
+      "provider_recovered": "Dostawca {name} znów zdrowy",
+      "provider_unhealthy": "Dostawca {name} niedostępny",
+      "tests_failed": "{failed} przypadków testowych polityk nie przechodzi"
     },
     "markAll": "Oznacz wszystkie jako przeczytane",
     "markRead": "Oznacz jako przeczytane",
@@ -50,6 +55,8 @@
       "compliance": "{title}: {total} zmian w {systems} systemach — nowe obowiązki mają zadania, zmienione wymagają ponownej walidacji.",
       "executive": "{title}: {total} zmian, {systems} systemów dotkniętych — wymagane decyzje.",
       "owner": "{title}: {total} pozycji do zadeklarowania lub ponownej walidacji w Twoich systemach.",
+      "policy_tests": "Po zmianie polityk lub profilu PII {failed} z {total} przypadków testowych przestało przechodzić.",
+      "provider_health": "{name}: stan zmieniony na podstawie: {source}; błąd: {error}. Bramka omija chorego dostawcę i przełącza ruch.",
       "risk": "{title}: nowe wymagania krytyczne w produkcji lub propozycje przeglądu klasyfikacji ({total} zmian).",
       "technical": "{title}: zmiany wymagań technicznych ({total})."
     },

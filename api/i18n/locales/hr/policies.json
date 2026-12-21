@@ -1,10 +1,16 @@
 {
   "errors": {
+    "agent_not_found": "Takav agent ne postoji.",
     "agent_policy_requires_agent_id": "Pravilo na razini agenta zahtijeva agent_id",
+    "gateway_error": "Pristupnik je vratio pogrešku ({status}).",
+    "gateway_unavailable": "Pristupnik nije dostupan — simulacija nije izvedena.",
+    "invalid_expected": "Očekivani ishod: allowed, blocked ili oversight_required.",
     "invalid_level": "Razina mora biti: org, team ili agent",
     "invalid_rule_type": "Vrsta pravila mora biti: allow, deny ili require_oversight",
     "keywords_not_list": "Polje 'keywords' mora biti popis",
+    "messages_required": "Unesite barem jednu poruku razgovora.",
     "not_found": "Pravilo '{policy_id}' ne postoji",
-    "team_policy_requires_team": "Pravilo na razini tima zahtijeva polje team"
+    "team_policy_requires_team": "Pravilo na razini tima zahtijeva polje team",
+    "test_case_not_found": "Takav testni slučaj ne postoji."
   }
 }

@@ -117,3 +117,40 @@ async def filter_values(date_from: datetime, date_to: datetime) -> dict[str, lis
             WHERE time >= $1 AND time < $2 AND pii_count > 0""", date_from, date_to)
     return {"features": sorted({r["v"] for r in features if r["v"]}),
             "pii_categories": sorted({r["v"] for r in categories if r["v"]})}
+
+
+# ── Oś czasu wywołań (045, CTO-03) ───────────────────────────────────────────
+
+_TRACE_COLS = """time, id, agent_id, agent_name, task_id, call_id, event_type, policy_result, policy_id,
+                 pii_categories, pii_count, input_hash, output_hash, model_used, latency_ms, tokens_in, tokens_out,
+                 cost_eur, block_reason, metadata, data_sensitivity, provider_id"""
+
+
+async def trace_by_call(call_id: str):
+    return await get_pool().fetch(f"SELECT {_TRACE_COLS} FROM audit_log WHERE call_id = $1 ORDER BY time", call_id)
+
+
+async def trace_by_task(task_id: str, limit: int = 200):
+    return await get_pool().fetch(f"SELECT {_TRACE_COLS} FROM audit_log WHERE task_id = $1 ORDER BY time LIMIT $2", task_id, limit)
+
+
+async def oversight_for_task(task_id: str):
+    return await get_pool().fetch(
+        """SELECT id, agent_id, status, decision_type, created_at, decided_at, decided_by, decision_note
+             FROM oversight_queue WHERE task_id = $1 ORDER BY created_at""", task_id)
+
+
+async def provider_names(ids: list[str]) -> dict[str, str]:
+    if not ids:
+        return {}
+    rows = await get_pool().fetch("SELECT id, name FROM providers WHERE id = ANY($1::uuid[])", ids)
+    return {str(r["id"]): r["name"] for r in rows}
+
+
+async def incidents_for_call(call_id: str):
+    """Incydenty powiązane z wywołaniem (source_ref = call_id) — tylko gdy tabela incydentów istnieje (etap 2a)."""
+    pool = get_pool()
+    if await pool.fetchval("SELECT to_regclass('public.incidents')") is None:
+        return []
+    return await pool.fetch(
+        "SELECT id, number, title, severity, status FROM incidents WHERE source_ref = $1 ORDER BY created_at", call_id)

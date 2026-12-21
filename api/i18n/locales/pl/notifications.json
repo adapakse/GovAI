@@ -6,6 +6,8 @@
     "body_compliance": "Wydanie {jurisdiction}/{version} „{title}” zostało wdrożone: {total} zmian w {systems} systemach AI. Nowe obowiązki mają zadania naprawcze, zmienione wymagają ponownej walidacji deklaracji.",
     "body_executive": "Wydanie {jurisdiction}/{version}: {total} zmian, dotkniętych systemów: {systems}. Wymagane decyzje dotyczą luk krytycznych lub przeglądu klasyfikacji — szczegóły w widoku Zarządu.",
     "body_owner": "Wydanie {jurisdiction}/{version} dotyczy systemów, których jesteś właścicielem: {total} pozycji do zadeklarowania lub ponownej walidacji.",
+    "body_policy_tests": "Po zmianie polityk lub profilu PII {failed} z {total} przypadków testowych symulatora przestało przechodzić. Sprawdź listę w panelu (Polityki → Symulator) i popraw regułę albo oczekiwany wynik.",
+    "body_provider_health": "Stan dostawcy modeli „{name}” zmienił się na: {status} (źródło: sonda lub ocena z ruchu; błąd: {error}). Gdy dostawca jest chory, bramka omija go przy wyborze i przełącza ruch na kolejnego dozwolonego dostawcę agenta.",
     "body_risk": "Wydanie {jurisdiction}/{version} wprowadza nowe wymagania krytyczne dla systemów w produkcji lub propozycje przeglądu klasyfikacji. Poziom ryzyka nie został zmieniony automatycznie.",
     "body_technical": "Wydanie {jurisdiction}/{version} zmienia wymagania techniczne (logi, nadzór, odporność, rejestracja). Sprawdź konfigurację bramek i integracji.",
     "footer": "Wiadomość automatyczna z GOVai. Treść zawiera tylko metadane wydania i nazwy systemów.",
@@ -14,6 +16,8 @@
     "subject_compliance": "GOVai: zmiany przepisów wdrożone — {jurisdiction}/{version}",
     "subject_executive": "GOVai: podsumowanie zmian przepisów — {jurisdiction}/{version}",
     "subject_owner": "GOVai: nowe obowiązki dla Twoich systemów AI — {jurisdiction}/{version}",
+    "subject_policy_tests": "GOVai: {failed} przypadków testowych polityk przestało przechodzić",
+    "subject_provider_health": "GOVai: dostawca {name} — {status}",
     "subject_risk": "GOVai: zmiany przepisów wymagają uwagi ryzyka — {jurisdiction}/{version}",
     "subject_technical": "GOVai: zmiany wymagań technicznych — {jurisdiction}/{version}"
   },

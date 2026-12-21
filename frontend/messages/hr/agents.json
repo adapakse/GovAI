@@ -308,6 +308,8 @@
       "costAlertThresholdPlaceholder": "npr. 160 = upozorenje pri 80 %",
       "dataRetentionDays": "Zadržavanje podataka (dani)",
       "dataRetentionDaysPlaceholder": "npr. 365",
+      "failoverAllowed": "Prebaci na sljedećeg pružatelja pri kvaru",
+      "failoverAllowedHint": "Kad odabrani pružatelj zakaže (429, 5xx, istek vremena), nakon ponavljanja pristupnik šalje poziv sljedećem dopuštenom pružatelju ili modelu agenta. Isključite ako ugovor dopušta samo jednog pružatelja.",
       "gdprLegalBasis": "Pravna osnova prema OUZP-u",
       "geographicScope": "Zemljopisni opseg",
       "geographicScopePlaceholder": "npr. HR, EU",

@@ -86,6 +86,83 @@ async def get_summary(
     return {**dict(row), "period_days": days}
 
 
+def _trace_steps(rows, oversight, providers: dict[str, str]) -> list[dict]:
+    """Zdarzenia audytu → kroki osi czasu. Narzędzia: zadeklarowane w żądaniu i wywołane w odpowiedzi modelu są
+    „obserwowane” — bramka widzi je w treści, ale wykonanie dzieje się poza nią (niezweryfikowane)."""
+    steps: list[dict] = []
+    for r in rows:
+        md = r["metadata"] if isinstance(r["metadata"], dict) else {}
+        base = {"time": r["time"].isoformat(), "call_id": str(r["call_id"]), "agent_name": r["agent_name"]}
+        if r["pii_count"]:
+            steps.append({**base, "kind": "pii", "count": r["pii_count"], "categories": list(r["pii_categories"] or []),
+                          "actions": md.get("pii_actions") or {}, "profile": md.get("pii_profile"), "shadow": bool(md.get("pii_shadow"))})
+        if md.get("tools_declared"):
+            steps.append({**base, "kind": "tools_declared", "tools": md["tools_declared"], "verified": False})
+        if r["policy_id"] or r["policy_result"] in ("blocked", "oversight_required"):
+            steps.append({**base, "kind": "policy", "policy_id": r["policy_id"], "result": r["policy_result"],
+                          "reason": localize_block_reason(r["block_reason"], md) if r["block_reason"] else None})
+        res = md.get("resilience") or {}
+        for a in res.get("attempts") or []:
+            if a.get("result") != "ok" or a.get("kind") != "primary":
+                steps.append({**base, "kind": "attempt", "provider": a.get("provider"), "model": a.get("model"),
+                              "attempt_kind": a.get("kind"), "result": a.get("result"), "error": a.get("error"),
+                              "http_status": a.get("http_status")})
+        if r["event_type"] == "provider_failover":
+            steps.append({**base, "kind": "failover", "from_provider": md.get("from_provider"), "to_provider": md.get("to_provider"),
+                          "model": r["model_used"]})
+            continue
+        provider = providers.get(str(r["provider_id"])) if r["provider_id"] else None
+        steps.append({**base, "kind": "event", "event_type": r["event_type"], "result": r["policy_result"],
+                      "model": r["model_used"], "provider": provider, "latency_ms": r["latency_ms"],
+                      "tokens_in": r["tokens_in"], "tokens_out": r["tokens_out"],
+                      "cost_eur": float(r["cost_eur"]) if r["cost_eur"] is not None else None,
+                      "data_sensitivity": r["data_sensitivity"], "stream": bool(md.get("stream")),
+                      "api_dialect": md.get("api_dialect"), "block_reason": localize_block_reason(r["block_reason"], md) if r["block_reason"] else None,
+                      "output_pii": md.get("output_pii") or []})
+        if md.get("tool_calls"):
+            steps.append({**base, "kind": "tool_calls", "tools": md["tool_calls"], "verified": False})
+    for o in oversight:
+        steps.append({"time": o["created_at"].isoformat(), "kind": "oversight", "oversight_id": str(o["id"]), "status": o["status"],
+                      "decision_type": o["decision_type"], "decided_at": o["decided_at"].isoformat() if o["decided_at"] else None,
+                      "decided_by": str(o["decided_by"]) if o["decided_by"] else None, "verified": True})
+    steps.sort(key=lambda x: x["time"])
+    return steps
+
+
+async def _trace(rows) -> dict:
+    task_ids = sorted({r["task_id"] for r in rows if r["task_id"]})
+    oversight = []
+    for tid in task_ids[:5]:
+        oversight.extend(await audit_repo.oversight_for_task(tid))
+    providers = await audit_repo.provider_names(sorted({str(r["provider_id"]) for r in rows if r["provider_id"]}))
+    incidents = []
+    for cid in sorted({str(r["call_id"]) for r in rows})[:20]:
+        incidents.extend(await audit_repo.incidents_for_call(cid))
+    return {"calls": sorted({str(r["call_id"]) for r in rows}), "task_ids": task_ids,
+            "steps": _trace_steps(rows, oversight, providers),
+            "incidents": [{**dict(i), "id": str(i["id"])} for i in incidents],
+            "note": "tools_observed"}
+
+
+@router.get("/trace")
+async def trace_by_task(task_id: str = Query(..., min_length=1, max_length=200), user: CurrentUser = Depends(_AUDIT_ROLES)):
+    """Oś czasu zadania (nagłówek X-Task-ID): wszystkie wywołania i zdarzenia skorelowane po task_id."""
+    rows = await audit_repo.trace_by_task(task_id)
+    if not rows:
+        raise HTTPException(404, t("audit.errors.trace_not_found"))
+    return await _trace(rows)
+
+
+@router.get("/trace/{call_id}")
+async def trace_by_call(call_id: str, user: CurrentUser = Depends(_AUDIT_ROLES)):
+    """Oś czasu pojedynczego wywołania: PII → polityki → próby u dostawców / przełączenie → odpowiedź → narzędzia
+    (obserwowane) → nadzór → incydenty."""
+    rows = await audit_repo.trace_by_call(call_id)
+    if not rows:
+        raise HTTPException(404, t("audit.errors.call_not_found", call_id=call_id))
+    return await _trace(rows)
+
+
 @router.get("/{call_id}")
 async def get_call(call_id: str, user: CurrentUser = Depends(_AUDIT_ROLES)):
     """Szczegóły pojedynczego wywołania."""

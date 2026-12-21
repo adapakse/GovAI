@@ -93,5 +93,35 @@
     "piiHistory": "+{count} en el historial",
     "piiTotalHint": "En toda la solicitud (con el historial): {count}",
     "show": "Mostrar"
+  },
+  "trace": {
+    "attempt": "intento {kind}: {provider} / {model} → {result} {error}",
+    "callsCount": "{n} llamadas",
+    "failover": "conmutación {from} → {to} ({model})",
+    "incidents": "Incidentes",
+    "kinds": {
+      "attempt": "Intento en el proveedor",
+      "event": "Evento",
+      "failover": "Conmutación",
+      "oversight": "Supervisión humana",
+      "pii": "Datos personales",
+      "policy": "Política",
+      "tool_calls": "Herramientas en la respuesta",
+      "tools_declared": "Herramientas en la solicitud"
+    },
+    "loading": "Cargando cronología…",
+    "observed": "observado",
+    "observedNote": "La pasarela solo ve las herramientas en el contenido de la solicitud y la respuesta — su ejecución ocurre fuera y no se verifica.",
+    "open": "Mostrar cronología",
+    "oversight": "supervisión: {status} {type}",
+    "pii": "{count} entidades: {categories}",
+    "scope": "Ámbito",
+    "scopes": {
+      "call": "llamada",
+      "task": "tarea"
+    },
+    "shadow": "modo sombra",
+    "toolCalls": "llamadas por el modelo: {list}",
+    "toolsDeclared": "declaradas: {list}"
   }
 }

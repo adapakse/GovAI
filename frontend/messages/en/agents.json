@@ -308,6 +308,8 @@
       "costAlertThresholdPlaceholder": "e.g. 160 = alert at 80%",
       "dataRetentionDays": "Data retention (days)",
       "dataRetentionDaysPlaceholder": "e.g. 365",
+      "failoverAllowed": "Fail over to the next provider on failure",
+      "failoverAllowedHint": "When the selected provider fails (429, 5xx, timeout), after retries the gateway sends the call to the next allowed provider or model of the agent. Disable if the contract permits a single provider only.",
       "gdprLegalBasis": "GDPR legal basis",
       "geographicScope": "Geographic scope",
       "geographicScopePlaceholder": "e.g. PL, EU",

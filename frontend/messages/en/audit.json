@@ -93,5 +93,35 @@
     "piiHistory": "+{count} in conversation history",
     "piiTotalHint": "In the whole request (with conversation history): {count}",
     "show": "Show"
+  },
+  "trace": {
+    "attempt": "attempt {kind}: {provider} / {model} → {result} {error}",
+    "callsCount": "{n} calls",
+    "failover": "failover {from} → {to} ({model})",
+    "incidents": "Incidents",
+    "kinds": {
+      "attempt": "Provider attempt",
+      "event": "Event",
+      "failover": "Failover",
+      "oversight": "Human oversight",
+      "pii": "Personal data",
+      "policy": "Policy",
+      "tool_calls": "Tools in response",
+      "tools_declared": "Tools in request"
+    },
+    "loading": "Loading timeline…",
+    "observed": "observed",
+    "observedNote": "The gateway sees tools only in request and response content — their execution happens outside it and is not verified.",
+    "open": "Show timeline",
+    "oversight": "oversight: {status} {type}",
+    "pii": "{count} entities: {categories}",
+    "scope": "Scope",
+    "scopes": {
+      "call": "call",
+      "task": "task"
+    },
+    "shadow": "shadow mode",
+    "toolCalls": "called by the model: {list}",
+    "toolsDeclared": "declared: {list}"
   }
 }

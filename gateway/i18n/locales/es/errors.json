@@ -26,6 +26,7 @@
   "oversightUnavailable": "La supervisión humana no está disponible temporalmente — la pasarela no tiene conexión con la plataforma GOVai, por lo que nadie podría revisar el caso. Inténtalo de nuevo más tarde.",
   "piiBlocked": "La solicitud contiene datos personales ({categories}): el modo PII del agente es «block», llamada rechazada.",
   "policiesUnavailable": "Las políticas de la organización no están disponibles temporalmente — inténtelo de nuevo más tarde.",
+  "simulateRequiresPanel": "El simulador y el plan de conmutación solo están disponibles desde el panel (token de usuario), no con una clave API de agente.",
   "streamNotSupported": "El streaming (stream=true) no es compatible con la pasarela GOVai: envía la solicitud sin stream.",
   "unsupportedN": "La pasarela GOVai solo admite n=1."
 }

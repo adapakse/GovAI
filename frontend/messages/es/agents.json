@@ -308,6 +308,8 @@
       "costAlertThresholdPlaceholder": "p. ej., 160 = alerta al 80 %",
       "dataRetentionDays": "Conservación de datos (días)",
       "dataRetentionDaysPlaceholder": "p. ej., 365",
+      "failoverAllowed": "Conmutar al siguiente proveedor en caso de fallo",
+      "failoverAllowedHint": "Cuando el proveedor seleccionado falla (429, 5xx, tiempo de espera), tras los reintentos la pasarela envía la llamada al siguiente proveedor o modelo permitido del agente. Desactívalo si el contrato solo admite un proveedor.",
       "gdprLegalBasis": "Base jurídica según el RGPD",
       "geographicScope": "Ámbito geográfico",
       "geographicScopePlaceholder": "p. ej., PL, UE",

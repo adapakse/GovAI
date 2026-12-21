@@ -215,3 +215,13 @@ Co zmienia 0.2.0 (cykl życia systemów AI, `docs/ai-systems.md`):
 
 Kolejność: najpierw aktualizacja bramek, potem włączenie egzekwowania w organizacji (`PATCH /api/ai-systems/lifecycle/settings`).
 Schemat pakietu pozostaje `1` — bramka 0.2.0 przyjmuje pakiety z platformy sprzed cyklu życia (agent bez pól etapu = produkcja).
+
+## 13. Wydanie lgw-v0.3.0 — odporność (etap 2b)
+
+Bramka lokalna 0.3.0 dostaje ten sam kod odporności co hostowana: ponowienia u dostawcy, wyłącznik obwodu per
+dostawca i przełączenie na kolejnego dozwolonego dostawcę / model agenta (pakiet niesie `failover_allowed` agenta
+i parametry `gateway.retry_*` / `gateway.breaker_*` w migawce parametrów). Nowe zdarzenie `provider_failover`
+idzie do platformy przez `/edge/v1` jak pozostałe; platforma przyjmuje je od każdej wersji bramki. Panel Bramki
+oznacza wersje < 0.3.0 jako nieaktualne. Symulator polityk działa wyłącznie przez bramkę hostowaną (token panelu) —
+na tej samej konfiguracji organizacji, więc wynik dotyczy także bramki lokalnej. Aktualizacja: jak w §12
+(`docker compose pull && docker compose up -d`), bez zmian w konfiguracji klienta.

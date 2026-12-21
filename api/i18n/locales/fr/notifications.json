@@ -6,6 +6,8 @@
     "body_compliance": "L’édition {jurisdiction}/{version} « {title} » a été appliquée : {total} changements sur {systems} systèmes d’IA. Les nouvelles obligations ont des actions correctives ; les obligations modifiées nécessitent une revalidation des déclarations.",
     "body_executive": "Édition {jurisdiction}/{version} : {total} changements, systèmes concernés : {systems}. Les décisions portent sur les lacunes critiques ou la revue de classification — détails dans la vue Direction.",
     "body_owner": "L’édition {jurisdiction}/{version} concerne des systèmes dont vous êtes responsable : {total} éléments à déclarer ou revalider.",
+    "body_policy_tests": "Après une modification des politiques ou d’un profil PII, {failed} des {total} cas de test du simulateur ne passent plus. Consultez la liste dans le panneau (Politiques → Simulateur) et corrigez la règle ou le résultat attendu.",
+    "body_provider_health": "L’état du fournisseur de modèles « {name} » est passé à : {status} (source : sonde ou évaluation du trafic ; erreur : {error}). Tant qu’un fournisseur est défaillant, la passerelle l’ignore dans le routage et bascule le trafic vers le fournisseur autorisé suivant de l’agent.",
     "body_risk": "L’édition {jurisdiction}/{version} introduit de nouvelles exigences critiques pour des systèmes en production ou des propositions de revue de classification. Les niveaux de risque n’ont pas été modifiés automatiquement.",
     "body_technical": "L’édition {jurisdiction}/{version} modifie des exigences techniques (journaux, supervision, robustesse, enregistrement). Vérifiez la configuration des passerelles et intégrations.",
     "footer": "Message automatique de GOVai. Il ne contient que les métadonnées de l’édition et les noms des systèmes.",
@@ -14,6 +16,8 @@
     "subject_compliance": "GOVai : changements réglementaires appliqués — {jurisdiction}/{version}",
     "subject_executive": "GOVai : synthèse des changements réglementaires — {jurisdiction}/{version}",
     "subject_owner": "GOVai : nouvelles obligations pour vos systèmes d’IA — {jurisdiction}/{version}",
+    "subject_policy_tests": "GOVai : {failed} cas de test de politiques ne passent plus",
+    "subject_provider_health": "GOVai : fournisseur {name} — {status}",
     "subject_risk": "GOVai : changements réglementaires à examiner côté risque — {jurisdiction}/{version}",
     "subject_technical": "GOVai : changements d’exigences techniques — {jurisdiction}/{version}"
   },

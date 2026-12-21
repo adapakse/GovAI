@@ -6,6 +6,8 @@
     "body_compliance": "Release {jurisdiction}/{version} “{title}” has been applied: {total} changes across {systems} AI systems. New obligations have remediation actions; changed ones need declaration revalidation.",
     "body_executive": "Release {jurisdiction}/{version}: {total} changes, systems affected: {systems}. Decisions concern critical gaps or classification review — details in the Executive view.",
     "body_owner": "Release {jurisdiction}/{version} affects systems you own: {total} items to declare or revalidate.",
+    "body_policy_tests": "After a change of policies or a PII profile, {failed} of {total} simulator test cases stopped passing. Review the list in the panel (Policies → Simulator) and fix the rule or the expected outcome.",
+    "body_provider_health": "The state of model provider “{name}” changed to: {status} (source: probe or traffic evaluation; error: {error}). While a provider is unhealthy the gateway skips it in routing and fails traffic over to the next allowed provider of the agent.",
     "body_risk": "Release {jurisdiction}/{version} introduces new critical requirements for systems in production or classification review proposals. Risk levels were not changed automatically.",
     "body_technical": "Release {jurisdiction}/{version} changes technical requirements (logging, oversight, robustness, registration). Check gateway and integration configuration.",
     "footer": "Automatic message from GOVai. It contains only release metadata and system names.",
@@ -14,6 +16,8 @@
     "subject_compliance": "GOVai: regulatory changes applied — {jurisdiction}/{version}",
     "subject_executive": "GOVai: regulatory change summary — {jurisdiction}/{version}",
     "subject_owner": "GOVai: new obligations for your AI systems — {jurisdiction}/{version}",
+    "subject_policy_tests": "GOVai: {failed} policy test cases stopped passing",
+    "subject_provider_health": "GOVai: provider {name} — {status}",
     "subject_risk": "GOVai: regulatory changes need risk attention — {jurisdiction}/{version}",
     "subject_technical": "GOVai: technical requirement changes — {jurisdiction}/{version}"
   },

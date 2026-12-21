@@ -56,6 +56,33 @@
     "type": "Tipo *"
   },
   "groupCount": "{count, plural, one {# provider} other {# provider}}",
+  "health": {
+    "auto": "gestisci lo stato automaticamente",
+    "checkNow": "Controlla ora",
+    "coveredAgent": "{name} → {provider} / {model}",
+    "failoverSummary": "Se questo fornitore cadesse: {covered} agenti hanno un fornitore di riserva, {uncovered} ne restano privi, {unaffected} non lo usano.",
+    "failoverTest": "Test di failover",
+    "failures": "{n} errori consecutivi",
+    "hideHistory": "Nascondi cronologia",
+    "history": "Cronologia",
+    "lastProbe": "ultimo controllo {date}",
+    "modeProbe": "sonda ogni {s} s",
+    "modeTraffic": "valutazione del traffico (ultimi 15 min)",
+    "noChecks": "Nessun controllo.",
+    "noTraffic": "Traffico insufficiente per valutare — attiva la sonda o attendi le chiamate.",
+    "probe": "sonda",
+    "reasons": {
+      "failover_disabled": "failover disattivato",
+      "no_alternative": "nessun fornitore alternativo"
+    },
+    "sources": {
+      "manual": "manuale",
+      "probe": "sonda",
+      "traffic": "traffico"
+    },
+    "title": "Salute",
+    "uncoveredAgent": "{name} ({model}) — nessun piano di failover"
+  },
   "loading": "Caricamento dei provider...",
   "noResults": "Nessun provider corrispondente a «{query}».",
   "routingInfo": "<title>Logica di instradamento: </title>Ogni chiamata di un agente viene classificata in base alla sensibilità dei dati (public → internal → confidential → privileged). Il Gateway sceglie il provider attivo e operativo con la priorità più bassa che supporta il livello richiesto o superiore. I dati privilegiati (segreto professionale forense) vengono instradati esclusivamente verso provider on-prem.",

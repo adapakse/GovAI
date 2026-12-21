@@ -26,6 +26,7 @@
   "oversightUnavailable": "Supravegherea umană este temporar indisponibilă — gateway-ul nu are conexiune cu platforma GOVai, așa că nimeni nu ar putea analiza cazul. Încercați din nou mai târziu.",
   "piiBlocked": "Cererea conține date personale ({categories}) — modul PII al agentului este „block”, apel respins.",
   "policiesUnavailable": "Politicile organizației sunt temporar indisponibile — încercați din nou mai târziu.",
+  "simulateRequiresPanel": "Simulatorul și planul de comutare sunt disponibile doar din panou (token de utilizator), nu cu o cheie API de agent.",
   "streamNotSupported": "Streamingul (stream=true) nu este acceptat de gateway-ul GOVai — trimiteți cererea fără stream.",
   "unsupportedN": "Gateway-ul GOVai acceptă doar n=1."
 }
