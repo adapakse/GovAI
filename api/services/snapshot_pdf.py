@@ -24,7 +24,8 @@ _KPI_ORDER = ("systems_total", "systems_high", "systems_production", "risks_open
               "obligations_declared", "obligations_validated", "obligations_gaps", "evidence_current",
               "evidence_review", "evidence_expiring", "actions_open", "actions_overdue", "actions_critical",
               "approvals_pending", "calls_total", "calls_blocked", "calls_pii", "cost_eur", "decisions",
-              "regulatory_systems_affected", "regulatory_new_gaps", "regulatory_revalidate")
+              "regulatory_systems_affected", "regulatory_new_gaps", "regulatory_revalidate",
+              "incidents_open", "incidents_critical", "incidents_material", "kri_breaches_open", "kri_critical")
 
 
 def _s(name: str, **kw) -> ParagraphStyle:

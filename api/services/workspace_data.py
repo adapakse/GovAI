@@ -27,6 +27,8 @@ async def build(kind: str) -> dict:
         out["actions"] = await repo.actions_overview()
         out["reviews_overdue"] = await repo.reviews_overdue()
         out["regulatory"] = await llm_repo.regulatory_overview()      # zmiany przepisów (042): ostatnie wdrożone wydanie
+        out["incidents"] = await incidents_repo.overview(list(COMPLIANCE_KINDS))
+        out["kris"] = await kri_repo.overview(["compliance"])
     elif kind == "cto":
         out["gateway"] = await repo.gateway_overview(7)
         out["approvals"] = [a for a in await repo.pending_approvals_by_gate() if "technical" in (a["pending_gates"] or [])]
@@ -59,4 +61,7 @@ async def build(kind: str) -> dict:
         out["decisions"] = await repo.decisions_recent(90)
         out["approvals_pending"] = len(await repo.pending_approvals_by_gate())
         out["regulatory"] = await llm_repo.regulatory_overview()      # agregaty bez nazw systemów
+        # incydenty istotne (critical/major w kwartale) i naruszenia apetytu — tylko liczby
+        out["incidents"] = {k: v for k, v in (await incidents_repo.overview()).items() if k != "items"}
+        out["kris"] = {k: v for k, v in (await kri_repo.overview()).items() if k != "items"}
     return out
