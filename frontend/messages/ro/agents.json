@@ -1,6 +1,15 @@
 {
   "detail": {
     "breadcrumb": "Agenți",
+    "classification": {
+      "confidence": {
+        "high": "ridicată",
+        "low": "scăzută",
+        "medium": "medie"
+      },
+      "confidenceLabel": "Încrederea clasificării:",
+      "reviewHint": "Clasificare automată marcată pentru verificare umană — verificați descrierea sistemului și temeiul juridic."
+    },
     "compliance": {
       "automatic": "automat",
       "complianceOfficer": "Responsabil de conformitate",

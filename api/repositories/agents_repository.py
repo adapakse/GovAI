@@ -67,27 +67,32 @@ async def insert_agent(
     allowed_tools: list,
     allowed_models: Optional[list] = None,
     pii_mode: str = "mask",
+    classification_confidence: Optional[str] = None,
+    classification_note: Optional[str] = None,
 ) -> str:
     """Wstawia nowego agenta (status 'active'). Zwraca status z asyncpg.execute.
-    allowed_models domyślnie [model_id] (migracja 019)."""
+    allowed_models domyślnie [model_id] (migracja 019); pewność klasyfikacji — migracja 035."""
     pool = get_pool()
     return await pool.execute(
         """INSERT INTO agents (
                id, name, description, owner_name, owner_email, team,
                risk_level, annex_iii_cat, legal_basis, status,
                requires_oversight, model_id, monthly_budget_eur,
-               allowed_data_cats, allowed_tools, allowed_models, pii_mode
+               allowed_data_cats, allowed_tools, allowed_models, pii_mode,
+               classification_confidence, classification_note
            ) VALUES (
                $1, $2, $3, $4, $5, $6,
                $7::risk_level, $8, $9, 'active'::agent_status,
                $10, $11, $12,
-               $13, $14, $15, $16
+               $13, $14, $15, $16,
+               $17, $18
            )""",
         agent_id, name, description, owner_name, owner_email, team,
         risk_level, annex_iii_cat, legal_basis,
         requires_oversight, model_id, monthly_budget,
         allowed_data_cats, allowed_tools,
         allowed_models if allowed_models else [model_id], pii_mode,
+        classification_confidence, classification_note,
     )
 
 

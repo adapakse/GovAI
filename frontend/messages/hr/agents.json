@@ -1,6 +1,15 @@
 {
   "detail": {
     "breadcrumb": "Agenti",
+    "classification": {
+      "confidence": {
+        "high": "visoka",
+        "low": "niska",
+        "medium": "srednja"
+      },
+      "confidenceLabel": "Pouzdanost klasifikacije:",
+      "reviewHint": "Automatska klasifikacija označena za ljudsku provjeru — provjerite opis sustava i pravnu osnovu."
+    },
     "compliance": {
       "automatic": "automatski",
       "complianceOfficer": "Službenik za usklađenost",

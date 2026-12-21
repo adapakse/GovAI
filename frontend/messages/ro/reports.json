@@ -20,8 +20,8 @@
     "calls": "Apeluri",
     "cost": "Cost API",
     "costSub": "total",
-    "pii": "Incidente cu date personale",
-    "piiSub": "detectate"
+    "pii": "Incidente PII",
+    "piiSub": "{n} apeluri cu date personale"
   },
   "loading": "Se încarcă datele...",
   "oversight": {
