@@ -59,6 +59,13 @@ izolowane przez Row Level Security) + opcjonalnie instancje dedykowane.
   własne klucze organizacji tylko zaszyfrowane (`secret_box.py`, AES-GCM, `PROVIDER_KEYS_SECRET`) i nigdy w odpowiedziach API.
 - Hasło startowe admina z `002_auth.sql` jest publiczne — każde środowisko musi je zmienić po instalacji.
 
+### Motyw i kolory (frontend)
+- Kolory w panelu tylko przez tokeny Tailwind (`bg-navy`, `text-white`, `border-blue/30`, `text-teal`…) — to zmienne CSS
+  z `frontend/app/globals.css`, które dają jasny (domyślny) albo ciemny motyw (`<html data-theme="dark">`).
+  Żadnych kolorów szesnastkowych w komponentach; nowy odcień = nowy token w `tailwind.config.js` + obu motywach w `globals.css`.
+- Tekst na wypełnionym kolorowym tle (przyciski, plakietki) to `text-onaccent`, nie `text-white` (w jasnym motywie `white` jest granatem).
+- Wykresy Recharts biorą kolory z `chartTheme()` (`frontend/lib/theme.ts`). Wybór motywu: `users.theme` (035) + ciasteczko `govai_theme`.
+
 ### i18n (11 języków)
 - Teksty UI/API/gateway/landing tylko przez klucze tłumaczeń; nowy klucz we **wszystkich** językach
   (pl, en, de, it, es, fr, ro, ru, sl, hr, pt — portugalski europejski). `node scripts/i18n-check.mjs --fix` musi dać OK (jest w CI).

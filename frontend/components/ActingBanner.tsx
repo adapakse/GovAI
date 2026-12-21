@@ -23,7 +23,7 @@ export default function ActingBanner() {
   }
 
   return (
-    <div className="flex-shrink-0 flex items-center gap-3 px-6 py-2 bg-orange-600 text-white text-sm">
+    <div className="flex-shrink-0 flex items-center gap-3 px-6 py-2 bg-orange-600 text-onaccent text-sm">
       <span className="font-semibold">⚠</span>
       <span className="flex-1">
         {t.rich('message', {
@@ -33,7 +33,7 @@ export default function ActingBanner() {
       </span>
       <button
         onClick={goBack}
-        className="px-3 py-1 rounded bg-white/15 hover:bg-white/25 border border-white/30 font-semibold transition-colors"
+        className="px-3 py-1 rounded bg-onaccent/15 hover:bg-onaccent/25 border border-onaccent/30 font-semibold transition-colors"
       >
         {t('back')}
       </button>

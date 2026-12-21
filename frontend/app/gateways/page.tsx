@@ -279,7 +279,7 @@ export default function GatewaysPage() {
                 <input className={INPUT} value={contentUrl} placeholder="https://lgw.firma.local:8001"
                   onChange={e => setContentUrl(e.target.value)} />
                 <button onClick={saveContentUrl} disabled={busy === selected.id || (contentUrl.trim() || null) === (selected.content_url ?? null)}
-                  className="shrink-0 text-xs text-white border border-blue/40 px-3 py-1.5 rounded hover:bg-blue/20 disabled:opacity-40">
+                  className="shrink-0 text-xs text-white border border-blue/40 px-3 py-1.5 rounded hover:bg-blue hover:text-onaccent hover:text-onaccent/20 disabled:opacity-40">
                   {t('details.contentUrlSave')}
                 </button>
               </div>
@@ -293,14 +293,14 @@ export default function GatewaysPage() {
               <div className="flex flex-wrap gap-2 items-center">
                 {COMMANDS.filter(c => c !== 'set_log_level').map(c => (
                   <button key={c} onClick={() => send(c)} disabled={busy === selected.id}
-                    className="text-xs text-white border border-blue/40 px-3 py-1.5 rounded hover:bg-blue/20">{t(`commands.names.${c}`)}</button>
+                    className="text-xs text-white border border-blue/40 px-3 py-1.5 rounded hover:bg-blue hover:text-onaccent hover:text-onaccent/20">{t(`commands.names.${c}`)}</button>
                 ))}
                 <select className="bg-dark border border-blue/30 rounded px-2 py-1.5 text-xs text-white" value={logLevel}
                   onChange={e => setLogLevel(e.target.value)}>
                   {['DEBUG', 'INFO', 'WARNING', 'ERROR'].map(l => <option key={l}>{l}</option>)}
                 </select>
                 <button onClick={() => send('set_log_level')} disabled={busy === selected.id}
-                  className="text-xs text-white border border-blue/40 px-3 py-1.5 rounded hover:bg-blue/20">{t('commands.names.set_log_level')}</button>
+                  className="text-xs text-white border border-blue/40 px-3 py-1.5 rounded hover:bg-blue hover:text-onaccent hover:text-onaccent/20">{t('commands.names.set_log_level')}</button>
               </div>
               <p className="text-xs text-mgray/60">{t('commands.hint')}</p>
             </div>

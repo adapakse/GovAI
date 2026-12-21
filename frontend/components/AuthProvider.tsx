@@ -7,6 +7,7 @@ import {
   apiRefresh, apiMe, getRefreshToken, logoutTokens,
 } from '@/lib/auth';
 import { effectiveLocale, getActiveLocale, setLocaleCookie } from '@/lib/locale';
+import { applyTheme, getActiveTheme, isTheme, setThemeCookie } from '@/lib/theme';
 
 interface AuthCtx {
   user: AuthUser | null;
@@ -54,6 +55,12 @@ export default function AuthProvider({ children }: { children: React.ReactNode }
             window.location.reload();
             return;
           }
+        }
+        // Motyw z profilu (035) — bez przeładowania: wystarczy atrybut na <html> i ciasteczko na kolejne rendery.
+        // Brak wyboru w profilu (null) nie nadpisuje ciasteczka tej przeglądarki.
+        if (isTheme(stored.theme) && stored.theme !== getActiveTheme()) {
+          applyTheme(stored.theme);
+          setThemeCookie(stored.theme);
         }
         setUser(stored);
         setIsLoading(false);

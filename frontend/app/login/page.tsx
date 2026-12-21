@@ -65,16 +65,16 @@ export default function LoginPage() {
 
         {/* Logo */}
         <div className="mb-8 text-center flex flex-col items-center gap-4">
-          <svg width="56" height="56" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-label="GOVai">
-            <path d="M50 8 L86 22 V52 C86 72 70 86 50 94 C30 86 14 72 14 52 V22 Z" fill="none" stroke="#FFFFFF" strokeWidth="9" strokeLinejoin="round"/>
-            <rect x="34" y="34" width="14" height="14" rx="2" fill="#FFFFFF"/>
-            <rect x="52" y="34" width="14" height="14" rx="2" fill="#5BA4F0"/>
-            <rect x="34" y="52" width="14" height="14" rx="2" fill="#FFFFFF"/>
-            <rect x="52" y="52" width="14" height="14" rx="2" fill="#FFFFFF"/>
+          <svg width="56" height="56" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-label="GOVai" className="text-white">
+            <path d="M50 8 L86 22 V52 C86 72 70 86 50 94 C30 86 14 72 14 52 V22 Z" fill="none" stroke="currentColor" strokeWidth="9" strokeLinejoin="round"/>
+            <rect x="34" y="34" width="14" height="14" rx="2" fill="currentColor"/>
+            <rect x="52" y="34" width="14" height="14" rx="2" className="fill-accent"/>
+            <rect x="34" y="52" width="14" height="14" rx="2" fill="currentColor"/>
+            <rect x="52" y="52" width="14" height="14" rx="2" fill="currentColor"/>
           </svg>
           <div>
             <div className="text-3xl font-bold tracking-tight text-white leading-none">
-              GOV<span className="font-medium text-[#5BA4F0]">ai</span>
+              GOV<span className="font-medium text-accent">ai</span>
             </div>
             <div className="text-sm text-mgray mt-1">{t('tagline')}</div>
           </div>
@@ -130,7 +130,7 @@ export default function LoginPage() {
             disabled={loading}
             className="w-full py-2.5 rounded-lg bg-blue hover:bg-teal
                        disabled:opacity-50 disabled:cursor-not-allowed
-                       text-white font-semibold transition-colors mt-2"
+                       text-onaccent font-semibold transition-colors mt-2"
           >
             {loading ? t('submitting') : t('submit')}
           </button>

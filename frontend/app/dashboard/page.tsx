@@ -6,6 +6,7 @@ import { api, DashboardSummary } from '@/lib/api';
 import KpiCard from '@/components/KpiCard';
 import LiveFeed from '@/components/LiveFeed';
 import { useFormat } from '@/lib/format';
+import { chartTheme } from '@/lib/theme';
 import {
   BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer,
   LineChart, Line, CartesianGrid,
@@ -107,11 +108,11 @@ export default function DashboardPage() {
           ) : (
             <ResponsiveContainer width="100%" height={220}>
               <BarChart data={chartData} barGap={4}>
-                <XAxis dataKey="name" tick={{ fill: '#CBD5E1', fontSize: 11 }} axisLine={false} tickLine={false} />
-                <YAxis tick={{ fill: '#CBD5E1', fontSize: 11 }} axisLine={false} tickLine={false} />
+                <XAxis dataKey="name" tick={{ fill: chartTheme().tick, fontSize: 11 }} axisLine={false} tickLine={false} />
+                <YAxis tick={{ fill: chartTheme().tick, fontSize: 11 }} axisLine={false} tickLine={false} />
                 <Tooltip
-                  contentStyle={{ background: '#0D1B2A', border: '1px solid #1E6FBF', borderRadius: 8, fontSize: 12 }}
-                  labelStyle={{ color: '#CBD5E1' }}
+                  contentStyle={{ background: chartTheme().tooltipBg, border: `1px solid ${chartTheme().tooltipBorder}`, borderRadius: 8, fontSize: 12 }}
+                  labelStyle={{ color: chartTheme().label }}
                   formatter={(v: any, name: string): [any, string] => [v, name === 'ok' ? t('chart.allowed') : t('chart.blocked')]}
                   labelFormatter={(_, payload) => payload?.[0]?.payload?.full ?? ''}
                 />
@@ -143,20 +144,20 @@ export default function DashboardPage() {
         ) : (
           <ResponsiveContainer width="100%" height={160}>
             <LineChart data={timeline} margin={{ top: 4, right: 8, bottom: 0, left: -10 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#1E3A5F" vertical={false} />
+              <CartesianGrid strokeDasharray="3 3" stroke={chartTheme().grid} vertical={false} />
               <XAxis
                 dataKey="hour"
-                tick={{ fill: '#CBD5E1', fontSize: 10 }}
+                tick={{ fill: chartTheme().tick, fontSize: 10 }}
                 axisLine={false} tickLine={false}
                 interval={Math.floor(timeline.length / 6)}
               />
-              <YAxis tick={{ fill: '#CBD5E1', fontSize: 10 }} axisLine={false} tickLine={false} />
+              <YAxis tick={{ fill: chartTheme().tick, fontSize: 10 }} axisLine={false} tickLine={false} />
               <Tooltip
-                contentStyle={{ background: '#0D1B2A', border: '1px solid #1E6FBF', borderRadius: 8, fontSize: 11 }}
-                labelStyle={{ color: '#CBD5E1' }}
+                contentStyle={{ background: chartTheme().tooltipBg, border: `1px solid ${chartTheme().tooltipBorder}`, borderRadius: 8, fontSize: 11 }}
+                labelStyle={{ color: chartTheme().label }}
                 formatter={(v: number, name: string) => [v, name === 'total' ? t('chart.total') : t('chart.blocked')]}
               />
-              <Line type="monotone" dataKey="total" stroke="#00B4D8" strokeWidth={2} dot={false} name="total" />
+              <Line type="monotone" dataKey="total" stroke={chartTheme().total} strokeWidth={2} dot={false} name="total" />
               <Line type="monotone" dataKey="blocked" stroke="#C0392B" strokeWidth={2} dot={false} name="blocked" />
             </LineChart>
           </ResponsiveContainer>
