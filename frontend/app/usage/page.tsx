@@ -5,6 +5,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslations } from 'next-intl';
+import { chartTheme } from '@/lib/theme';
 import {
   ResponsiveContainer, ComposedChart, Bar, Line, XAxis, YAxis, Tooltip, CartesianGrid, Legend,
 } from 'recharts';
@@ -220,15 +221,15 @@ export default function UsagePage() {
             <div className="h-64">
               <ResponsiveContainer width="100%" height="100%">
                 <ComposedChart data={chartData}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#1e3a5f" />
-                  <XAxis dataKey="label" tick={{ fill: '#8aa0b8', fontSize: 11 }} />
-                  <YAxis yAxisId="cost" tick={{ fill: '#8aa0b8', fontSize: 11 }} />
-                  <YAxis yAxisId="calls" orientation="right" tick={{ fill: '#8aa0b8', fontSize: 11 }} />
-                  <Tooltip contentStyle={{ background: '#0b1b2e', border: '1px solid #1e3a5f', fontSize: 12 }}
+                  <CartesianGrid strokeDasharray="3 3" stroke={chartTheme().grid} />
+                  <XAxis dataKey="label" tick={{ fill: chartTheme().tick, fontSize: 11 }} />
+                  <YAxis yAxisId="cost" tick={{ fill: chartTheme().tick, fontSize: 11 }} />
+                  <YAxis yAxisId="calls" orientation="right" tick={{ fill: chartTheme().tick, fontSize: 11 }} />
+                  <Tooltip contentStyle={{ background: chartTheme().tooltipBg, border: `1px solid ${chartTheme().tooltipBorder}`, fontSize: 12 }}
                     formatter={(v: number, name: string) => name === t('chart.cost') ? smallEur(v) : num(v)} />
                   <Legend wrapperStyle={{ fontSize: 12 }} />
-                  <Bar yAxisId="cost" dataKey="cost" name={t('chart.cost')} fill="#14b8a6" radius={[3, 3, 0, 0]} />
-                  <Line yAxisId="calls" dataKey="calls" name={t('chart.calls')} stroke="#60a5fa" dot={false} strokeWidth={2} />
+                  <Bar yAxisId="cost" dataKey="cost" name={t('chart.cost')} fill={chartTheme().cost} radius={[3, 3, 0, 0]} />
+                  <Line yAxisId="calls" dataKey="calls" name={t('chart.calls')} stroke={chartTheme().calls} dot={false} strokeWidth={2} />
                 </ComposedChart>
               </ResponsiveContainer>
             </div>

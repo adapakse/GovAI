@@ -35,5 +35,10 @@
     "it_admin": "Administrador de TI",
     "partner": "Socio",
     "reviewer": "Revisor"
+  },
+  "theme": {
+    "dark": "Oscuro",
+    "label": "Tema",
+    "light": "Claro"
   }
 }

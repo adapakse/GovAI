@@ -198,7 +198,7 @@ function DeleteTenantModal({ tenant, onDeleted, onCancel }: {
           <button
             onClick={remove}
             disabled={busy || typed !== tenant.slug}
-            className="px-4 py-2 bg-govred text-white text-sm font-semibold rounded-lg hover:bg-govred/80 disabled:opacity-40"
+            className="px-4 py-2 bg-govred text-onaccent text-sm font-semibold rounded-lg hover:bg-govred/80 disabled:opacity-40"
           >
             {busy ? '...' : t('confirm')}
           </button>

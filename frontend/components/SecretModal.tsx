@@ -89,7 +89,7 @@ export function ConfirmModal({
             onClick={onConfirm}
             disabled={busy}
             className={`px-4 py-2 text-sm font-semibold rounded-lg disabled:opacity-40 ${
-              danger ? 'bg-govred text-white hover:bg-govred/80' : 'bg-teal text-dark hover:bg-teal/90'
+              danger ? 'bg-govred text-onaccent hover:bg-govred/80' : 'bg-teal text-dark hover:bg-teal/90'
             }`}
           >
             {busy ? '...' : confirmLabel}

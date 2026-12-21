@@ -35,5 +35,10 @@
     "it_admin": "IT administrator",
     "partner": "Partner",
     "reviewer": "Recenzent"
+  },
+  "theme": {
+    "dark": "Tamna",
+    "label": "Tema",
+    "light": "Svijetla"
   }
 }
