@@ -29,6 +29,8 @@
       "name": "Nome",
       "namePlaceholder": "es. Assistente contratti — produzione",
       "noExpiry": "senza scadenza",
+      "pilot": "Chiave pilota",
+      "pilotHint": "l’unico tipo di chiave accettato da un sistema di IA nella fase “pilota”",
       "save": "Crea chiave",
       "saving": "Creazione...",
       "title": "Nuova chiave API"
@@ -37,6 +39,7 @@
     "neverUsed": "mai usata",
     "noAccess": "La gestione delle chiavi API è disponibile per i ruoli Partner e Amministratore IT.",
     "noExpiry": "senza scadenza",
+    "pilotBadge": "pilota",
     "revoke": "Revoca",
     "revokeConfirm": {
       "confirm": "Revoca chiave",

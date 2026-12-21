@@ -353,6 +353,62 @@ export interface ComplianceReport {
 export type BudgetEnforcement = 'off' | 'alert' | 'block';
 export type BudgetState = 'no_budget' | 'ok' | 'at_risk' | 'threshold' | 'exceeded' | 'blocked';
 
+// System AI (migracja 032): jedno zastosowanie AI w procesie biznesowym; agenci w bramce są komponentami
+export type Coverage = 'unmanaged' | 'known' | 'monitored' | 'controlled';
+export type AiActRole = 'provider' | 'deployer' | 'both';
+export type HighRiskBasis = 'annex_i' | 'annex_iii' | 'none';
+export type Autonomy = 'assist' | 'recommend' | 'act';
+export interface AiSystemPassport {
+  name: string; description: string | null; business_process: string | null;
+  owner_name: string | null; owner_email: string | null; owner_user_id: string | null; org_unit_id: string | null;
+  jurisdictions: string[]; ai_act_role: AiActRole | null; high_risk_basis: HighRiskBasis | null;
+  interacts_with_persons: boolean | null; generates_content: boolean | null; autonomy: Autonomy | null;
+  placed_on_market_at: string | null; status: 'active' | 'retired';
+}
+export interface AiSystem extends AiSystemPassport {
+  id: string; passport_version: number; created_at: string; updated_at: string;
+  agents_total: number; agents_active: number; risk_level: RiskLevel | null; requires_oversight: boolean;
+  coverage: Coverage; effective_jurisdictions: string[]; tenant_jurisdictions: string[];
+  lifecycle_stage: LifecycleStage; lifecycle_note: string | null;
+}
+export interface AiSystemComponent {
+  id: string; name: string; status: AgentStatus; risk_level: RiskLevel; requires_oversight: boolean;
+  model_id: string; pii_mode: string | null; has_pii_profile: boolean; monthly_budget_eur: number;
+}
+export interface AiSystemVersion {
+  version: number; changed_fields: string[]; changed_by: string | null; changed_by_name: string | null;
+  note: string | null; created_at: string; snapshot: Record<string, unknown>;
+}
+export interface AiSystemDetail extends AiSystem { agents: AiSystemComponent[]; versions: AiSystemVersion[] }
+
+// Cykl życia z akceptacjami (migracja 034)
+export type LifecycleStage = 'proposed' | 'assessment' | 'pilot' | 'production' | 'rejected' | 'retired';
+export type LifecycleTarget = 'pilot' | 'production';
+export type GateDecision = 'approve' | 'reject' | 'return' | 'reservation';
+export interface ApprovalGate {
+  gate: string; permission: string; min_approvals: number; approvals: number;
+  status: 'pending' | 'approved' | 'rejected' | 'returned'; approved_by: string[];
+}
+export interface ApprovalDecision {
+  id: number; gate: string; user_id: string | null; user_email: string | null; user_name: string | null;
+  decision: GateDecision; comment: string | null; created_at: string;
+}
+export interface ApprovalRequest {
+  id: string; system_id: string; target_stage: LifecycleTarget;
+  status: 'pending' | 'approved' | 'rejected' | 'returned' | 'cancelled';
+  requested_by: string | null; requested_by_name?: string | null; passport_version: number; risk_level: RiskLevel;
+  gates: ApprovalGate[]; note: string | null; created_at: string; decided_at: string | null;
+  decisions?: ApprovalDecision[]; can_decide_gates?: string[]; self_approval_conflict?: boolean;
+}
+export interface LifecycleSettings { lifecycle_enforced: boolean; allow_self_approval: boolean }
+export interface SystemLifecycle {
+  stage: LifecycleStage; note: string | null; risk_level: RiskLevel; settings: LifecycleSettings;
+  can_request: Record<LifecycleTarget, boolean>;
+  templates: Record<LifecycleTarget, { gates: Omit<ApprovalGate, 'approvals' | 'status' | 'approved_by'>[]; blocked: boolean } | null>;
+  current: ApprovalRequest | null; history: ApprovalRequest[];
+}
+export interface PendingApproval extends ApprovalRequest { system_name: string; owner_user_id: string | null; can_decide_gates: string[] }
+
 export interface UsageRow {
   key: string; label: string; cost_eur: number; calls: number;
   tokens_in: number; tokens_out: number; blocked: number;
@@ -386,6 +442,24 @@ export interface BudgetAlert {
 }
 
 export const api = {
+  aiSystems: {
+    list: (params: Record<string, string> = {}) =>
+      get<AiSystem[]>(`/ai-systems${Object.keys(params).length ? `?${new URLSearchParams(params)}` : ''}`),
+    get: (id: string) => get<AiSystemDetail>(`/ai-systems/${id}`),
+    create: (body: Partial<AiSystemPassport> & { name: string }) => post<AiSystemDetail>('/ai-systems', body),
+    update: (id: string, body: Partial<AiSystemPassport>) => patch<AiSystemDetail>(`/ai-systems/${id}`, body),
+    moveAgent: (id: string, agentId: string) => post<AiSystemDetail>(`/ai-systems/${id}/agents`, { agent_id: agentId }),
+    delete: (id: string) => del(`/ai-systems/${id}`),
+    lifecycle: (id: string) => get<SystemLifecycle>(`/ai-systems/${id}/lifecycle`),
+    requestStage: (id: string, target: LifecycleTarget, note?: string) =>
+      post<SystemLifecycle>(`/ai-systems/${id}/lifecycle/requests`, { target_stage: target, note }),
+    decide: (id: string, requestId: string, gate: string, decision: GateDecision, comment?: string) =>
+      post<SystemLifecycle>(`/ai-systems/${id}/lifecycle/requests/${requestId}/decisions`, { gate, decision, comment }),
+    cancelRequest: (id: string) => post<SystemLifecycle>(`/ai-systems/${id}/lifecycle/cancel`),
+    pending: () => get<PendingApproval[]>('/ai-systems/lifecycle/pending'),
+    lifecycleSettings: () => get<LifecycleSettings>('/ai-systems/lifecycle/settings'),
+    updateLifecycleSettings: (body: Partial<LifecycleSettings>) => patch<LifecycleSettings>('/ai-systems/lifecycle/settings', body),
+  },
   usage: {
     report: (params: Record<string, string>) =>
       get<UsageReport>(`/usage?${new URLSearchParams(params).toString()}`),
@@ -522,7 +596,7 @@ export const api = {
   apiKeys: {
     list: () => get<ApiKey[]>('/auth/api-keys'),
     create: (body: { name: string; agent_id: string | null; expires_days: number | null;
-                     attribution?: { client?: string; feature?: string } | null }) =>
+                     attribution?: { client?: string; feature?: string } | null; pilot?: boolean }) =>
       post<ApiKeyCreated>('/auth/api-keys', body),
     revoke: (id: string) => del<{ message: string }>(`/auth/api-keys/${id}`),
   },
@@ -575,6 +649,8 @@ export interface ApiKey {
   created_at: string;
   // Etykiety klucza do audytu bez nagłówków X-GovAI-* (E8.2)
   attribution?: { client?: string; feature?: string };
+  // Klucz pilotażowy (034): przyjmowany przez system AI na etapie „pilot”
+  pilot?: boolean;
 }
 
 export interface ApiKeyCreated {

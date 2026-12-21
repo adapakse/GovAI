@@ -1,0 +1,28 @@
+{
+  "errors": {
+    "agent_not_found": "Agent existiert in dieser Organisation nicht.",
+    "invalid_jurisdiction": "Ungültiger Jurisdiktionscode: {code} (erwartet EU oder zweistelliger Ländercode).",
+    "name_required": "Systemname ist erforderlich.",
+    "not_found": "KI-System existiert nicht.",
+    "system_has_agents": "Dem System sind Agenten zugeordnet — verschieben Sie sie zuerst in ein anderes System."
+  },
+  "lifecycle": {
+    "errors": {
+      "comment_required": "Ablehnen oder Zurückgeben erfordert einen Kommentar.",
+      "gate_closed": "Dieses Gate wurde bereits entschieden.",
+      "gate_not_found": "Kein solches Gate im Antrag: {gate}.",
+      "invalid_gates": "Ungültige Gate-Definition.",
+      "invalid_transition": "Aus der Stufe „{from}“ kann keine Stufe „{to}“ beantragt werden.",
+      "no_permission_for_gate": "Keine Berechtigung für die Entscheidung am Gate „{gate}“ (erforderlich: {permission}).",
+      "pending_exists": "Für dieses System gibt es bereits einen offenen Antrag.",
+      "request_not_found": "Der Antrag existiert nicht.",
+      "request_not_pending": "Der Antrag ist nicht mehr offen.",
+      "self_approval_forbidden": "Antragsteller oder Systemeigentümer dürfen den eigenen Antrag nicht freigeben.",
+      "stage_blocked": "Die Stufe „{to}“ ist für ein System mit dieser Risikostufe nicht verfügbar."
+    }
+  },
+  "versions": {
+    "created_from_agent": "aus Agent erstellt",
+    "moved_agent": "Agent {agent} verschoben"
+  }
+}

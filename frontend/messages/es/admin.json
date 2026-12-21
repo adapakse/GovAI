@@ -29,6 +29,8 @@
       "name": "Nombre",
       "namePlaceholder": "p. ej. Asistente de contratos — producción",
       "noExpiry": "sin caducidad",
+      "pilot": "Clave piloto",
+      "pilotHint": "el único tipo de clave que acepta un sistema de IA en la fase «piloto»",
       "save": "Crear clave",
       "saving": "Creando...",
       "title": "Nueva clave API"
@@ -37,6 +39,7 @@
     "neverUsed": "sin usar",
     "noAccess": "La gestión de claves API está disponible para los roles Partner y Administrador de TI.",
     "noExpiry": "sin caducidad",
+    "pilotBadge": "piloto",
     "revoke": "Revocar",
     "revokeConfirm": {
       "confirm": "Revocar clave",

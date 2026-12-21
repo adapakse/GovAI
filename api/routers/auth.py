@@ -122,6 +122,8 @@ class ApiKeyCreate(BaseModel):
     expires_days: Optional[int] = None
     # Etykiety klucza do audytu bez nagłówków X-GovAI-* (E8.2): {"client": "crm-prod", "feature": "call-analysis"}
     attribution: Optional[dict] = None
+    # Klucz pilotażowy (034): jedyny, którym system AI na etapie „pilot” przyjmuje ruch
+    pilot: bool = False
 
     @field_validator("attribution")
     @classmethod
@@ -440,6 +442,7 @@ async def new_api_key(
         agent_id=body.agent_id,
         expires_days=body.expires_days,
         attribution=body.attribution,
+        pilot=body.pilot,
     )
     logger.info("Nowy klucz API '%s' — utworzył: %s", body.name, user.email)
     return result

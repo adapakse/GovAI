@@ -13,6 +13,7 @@
     "admin": "Admin",
     "agents": "Agents",
     "apiKeys": "Clés API",
+    "approvals": "Approbations",
     "audit": "Journal",
     "dashboard": "Tableau de bord",
     "demo": "Simulateur",
@@ -23,6 +24,7 @@
     "providers": "Fournisseurs de modèles",
     "reports": "Rapports",
     "settings": "Paramètres",
+    "systems": "Systèmes d’IA",
     "tenants": "Organisations",
     "usage": "Utilisation",
     "users": "Utilisateurs"

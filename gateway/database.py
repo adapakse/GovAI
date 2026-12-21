@@ -126,7 +126,7 @@ async def find_active_api_key(key_hash: str) -> Optional[dict]:
     znana); zwraca też organizację klucza. Aktualizuje last_used_at."""
     async with platform_conn() as conn:
         row = await conn.fetchrow(
-            """SELECT id, name, agent_id, tenant_id, attribution::text AS attribution FROM api_keys
+            """SELECT id, name, agent_id, tenant_id, attribution::text AS attribution, pilot FROM api_keys
                WHERE key_hash = $1
                  AND active = true
                  AND (expires_at IS NULL OR expires_at > NOW())""",
@@ -143,6 +143,8 @@ async def find_active_api_key(key_hash: str) -> Optional[dict]:
         "tenant_id": str(row["tenant_id"]),
         "name": row["name"],
         "attribution": attribution if isinstance(attribution, dict) else {},
+        # klucz pilotażowy (034): jedyny, którym system na etapie „pilot” przyjmuje ruch
+        "pilot": bool(row["pilot"]),
     }
 
 
@@ -287,8 +289,9 @@ async def get_agent(tenant_id: str, agent_id: str) -> Optional[AgentRecord]:
             SELECT id, name, status, risk_level, requires_oversight, model_id,
                    allowed_data_cats, owner_email, team, monthly_budget_eur, annex_iii_cat,
                    tenant_id, allowed_models, pii_mode, pii_profile::text AS pii_profile,
-                   feature_rules::text AS feature_rules, budget_enforcement
-            FROM agents
+                   feature_rules::text AS feature_rules, budget_enforcement,
+                   lg.lifecycle_stage, lg.lifecycle_enforced
+            FROM agents, LATERAL agent_lifecycle_gate(agents.id) lg
             WHERE id = $1 AND tenant_id = $2
             """,
             agent_id,
@@ -301,6 +304,8 @@ async def get_agent(tenant_id: str, agent_id: str) -> Optional[AgentRecord]:
     feature_rules = _json.loads(row["feature_rules"]) if row["feature_rules"] else []
     return AgentRecord(
         budget_enforcement=row["budget_enforcement"] or "alert",
+        lifecycle_stage=row["lifecycle_stage"] or "production",
+        lifecycle_enforced=bool(row["lifecycle_enforced"]),
         feature_rules=feature_rules if isinstance(feature_rules, list) else [],
         id=str(row["id"]),
         name=row["name"],

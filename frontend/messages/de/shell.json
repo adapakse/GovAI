@@ -13,6 +13,7 @@
     "admin": "Admin",
     "agents": "KI-Agenten",
     "apiKeys": "API-Schlüssel",
+    "approvals": "Freigaben",
     "audit": "Audit-Log",
     "dashboard": "Dashboard",
     "demo": "Simulator",
@@ -23,6 +24,7 @@
     "providers": "Modellanbieter",
     "reports": "Berichte",
     "settings": "Parameter",
+    "systems": "KI-Systeme",
     "tenants": "Organisationen",
     "usage": "Nutzung",
     "users": "Benutzer"

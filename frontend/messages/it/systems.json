@@ -1,0 +1,181 @@
+{
+  "approvals": {
+    "columns": {
+      "by": "Richiedente",
+      "gates": "Gate",
+      "requested": "Inviata",
+      "risk": "Rischio",
+      "system": "Sistema",
+      "target": "Fase obiettivo"
+    },
+    "empty": "Nessuna richiesta in sospeso.",
+    "mine": "per la tua decisione",
+    "others": "decide un altro ruolo",
+    "subtitle": "Richieste di pilota e produzione in attesa di decisione nella tua organizzazione.",
+    "title": "Approvazioni"
+  },
+  "autonomy": {
+    "act": "Agisce autonomamente",
+    "assist": "Assiste (decide l’uomo)",
+    "recommend": "Raccomanda",
+    "unknown": "non determinata"
+  },
+  "basis": {
+    "annex_i": "Allegato I (componente di sicurezza di un prodotto)",
+    "annex_iii": "Allegato III (settori ad alto rischio)",
+    "none": "Non applicabile",
+    "unknown": "non determinata"
+  },
+  "columns": {
+    "components": "Componenti",
+    "coverage": "Copertura",
+    "jurisdictions": "Giurisdizioni",
+    "name": "Sistema",
+    "owner": "Proprietario",
+    "risk": "Rischio",
+    "stage": "Fase",
+    "version": "Versione"
+  },
+  "components": "{active}/{total} attivi",
+  "count": "{count} sistemi",
+  "coverage": {
+    "all": "Tutti i livelli di copertura",
+    "controlled": "Controllato",
+    "known": "Noto",
+    "monitored": "Monitorato",
+    "unmanaged": "Non gestito"
+  },
+  "coverageHelp": {
+    "controlled": "un agente attivo con protezione dei dati personali",
+    "known": "agenti presenti, nessuno attivo",
+    "monitored": "un agente attivo passa dal gateway",
+    "unmanaged": "nessun agente — il gateway non vede traffico"
+  },
+  "create": {
+    "cancel": "Annulla",
+    "description": "Descrizione",
+    "hint": "Per un sistema di IA fuori dal gateway (es. un servizio acquistato come prodotto). Un agente registrato nel registro ottiene un sistema automaticamente.",
+    "name": "Nome del sistema",
+    "submit": "Crea",
+    "title": "Nuovo sistema di IA"
+  },
+  "detail": {
+    "back": "← Inventario dei sistemi di IA",
+    "byUnknown": "sistema",
+    "cancel": "Annulla",
+    "changed": "Campi modificati: {fields}",
+    "components": "Componenti (agenti del gateway)",
+    "created": "creato",
+    "delete": "Elimina sistema vuoto",
+    "deleteConfirm": "Eliminare il sistema “{name}”? Non ha componenti; la cronologia versioni sarà rimossa.",
+    "edit": "Modifica passaporto",
+    "material": "modifica sostanziale",
+    "move": "Sposta",
+    "moveSelect": "— scegli un agente di un altro sistema —",
+    "moveTitle": "Sposta un agente in questo sistema",
+    "noAgents": "Questo sistema non ha agenti nel gateway — copertura: non gestito.",
+    "passport": "Passaporto",
+    "save": "Salva passaporto",
+    "saved": "Passaporto salvato come versione {version}.",
+    "saving": "Salvataggio…",
+    "versionLabel": "Versione {version}",
+    "versions": "Cronologia versioni"
+  },
+  "empty": "Nessun sistema.",
+  "fields": {
+    "agents": "Agenti",
+    "ai_act_role": "Ruolo nell’AI Act",
+    "autonomy": "Autonomia",
+    "business_process": "Processo aziendale",
+    "description": "Descrizione",
+    "generates_content": "Genera contenuti",
+    "high_risk_basis": "Base dell’alto rischio",
+    "interacts_with_persons": "Interagisce con persone fisiche",
+    "jurisdictions": "Giurisdizioni",
+    "jurisdictionsHelp": "Codici: EU, PL, DE… Vuoto = giurisdizioni dell’organizzazione.",
+    "name": "Nome",
+    "owner_email": "E-mail del proprietario",
+    "owner_name": "Proprietario aziendale",
+    "placed_on_market_at": "Data di messa in servizio",
+    "status": "Stato"
+  },
+  "inherited": "(dall’organizzazione)",
+  "lifecycle": {
+    "approvals": "{n}/{min} approvazioni",
+    "blocked": "Questa fase non è disponibile per sistemi a rischio inaccettabile.",
+    "cancel": "Ritira richiesta",
+    "comment": "Commento (obbligatorio per rifiuto e rinvio)",
+    "decide": {
+      "approve": "Approva",
+      "reject": "Respingi",
+      "reservation": "Registra una riserva",
+      "return": "Rinvia per revisione"
+    },
+    "enforced": "L’organizzazione applica le fasi nel gateway",
+    "gate": {
+      "classification": "Classificazione (Compliance)",
+      "production": "Decisione di produzione (autorità delegata)",
+      "risk": "Valutazione del rischio (CRO)",
+      "technical": "Test tecnico (IT)"
+    },
+    "gateStatus": {
+      "approved": "approvato",
+      "pending": "in attesa",
+      "rejected": "respinto",
+      "returned": "restituito"
+    },
+    "gates": "Gate di approvazione",
+    "history": "Cronologia richieste",
+    "legacy": "Passato in produzione senza approvazione all’introduzione del ciclo di vita — da rivedere.",
+    "noRights": "Su questi gate decide un altro ruolo.",
+    "notEnforced": "Le fasi sono tracciate ma non applicate dal gateway (impostazione dell’organizzazione)",
+    "note": "Motivazione (facoltativa)",
+    "pending": "La richiesta per la fase “{stage}” attende approvazione",
+    "request": {
+      "pilot": "Richiedi il pilota",
+      "production": "Richiedi la produzione"
+    },
+    "requestStatus": {
+      "approved": "approvata",
+      "cancelled": "ritirata",
+      "pending": "in attesa",
+      "rejected": "respinta",
+      "returned": "restituita"
+    },
+    "requestedBy": "inviata da {name}",
+    "selfConflict": "Non puoi approvare questa richiesta: sei il richiedente o il proprietario del sistema (maker–checker).",
+    "stage": "Fase",
+    "stages": {
+      "assessment": "In valutazione",
+      "pilot": "Pilota",
+      "production": "Produzione",
+      "proposed": "Proposto",
+      "rejected": "Respinto",
+      "retired": "Ritirato"
+    },
+    "submit": "Invia richiesta",
+    "templatesHint": "I gate derivano dal modello dell’organizzazione per il livello di rischio {risk}.",
+    "title": "Ciclo di vita"
+  },
+  "loading": "Caricamento…",
+  "newButton": "+ Nuovo sistema",
+  "noRisk": "—",
+  "role": {
+    "both": "Fornitore e deployer",
+    "deployer": "Deployer",
+    "provider": "Fornitore",
+    "unknown": "non determinato"
+  },
+  "search": "Cerca — nome, proprietario, processo…",
+  "status": {
+    "active": "Attivo",
+    "retired": "Ritirato"
+  },
+  "subtitle": "Un uso dell’IA in un processo aziendale. Gli agenti del gateway sono componenti del sistema; un sistema senza agente è noto ma non monitorato.",
+  "title": "Inventario dei sistemi di IA",
+  "yesNo": {
+    "no": "no",
+    "unknown": "non determinato",
+    "yes": "sì"
+  }
+}

@@ -29,6 +29,8 @@
       "name": "Nazwa",
       "namePlaceholder": "np. Asystent umów — produkcja",
       "noExpiry": "bezterminowo",
+      "pilot": "Klucz pilotażowy",
+      "pilotHint": "jedyny rodzaj klucza przyjmowany przez system AI na etapie „pilot”",
       "save": "Utwórz klucz",
       "saving": "Tworzenie...",
       "title": "Nowy klucz API"
@@ -37,6 +39,7 @@
     "neverUsed": "nieużywany",
     "noAccess": "Zarządzanie kluczami API jest dostępne dla ról Partner i Administrator IT.",
     "noExpiry": "bezterminowo",
+    "pilotBadge": "pilot",
     "revoke": "Odwołaj",
     "revokeConfirm": {
       "confirm": "Odwołaj klucz",

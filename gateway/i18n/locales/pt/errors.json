@@ -1,5 +1,6 @@
 {
   "agentInactive": "O agente '{agent}' tem o estado '{status}' e não pode efetuar chamadas.",
+  "agentNotApproved": "O agente «{agent}» pertence a um sistema de IA na fase «{stage}» — a organização exige aprovação antes de aceitar tráfego ({reason}).",
   "agentNotRegistered": "O agente '{agent_id}' não está registado no GOVai. Registe o agente antes de utilizar o gateway.",
   "apiKeyAgentMismatch": "Esta chave de API não está atribuída ao agente '{agent_id}'.",
   "auth": {

@@ -13,6 +13,7 @@
     "admin": "Skrbništvo",
     "agents": "Agenti",
     "apiKeys": "Ključi API",
+    "approvals": "Odobritve",
     "audit": "Dnevnik",
     "dashboard": "Nadzorna plošča",
     "demo": "Simulator",
@@ -23,6 +24,7 @@
     "providers": "Dobavitelji",
     "reports": "Poročila",
     "settings": "Parametri",
+    "systems": "Sistemi UI",
     "tenants": "Organizacije",
     "usage": "Poraba",
     "users": "Uporabniki"

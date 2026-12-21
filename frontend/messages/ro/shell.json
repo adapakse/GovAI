@@ -13,6 +13,7 @@
     "admin": "Administrare",
     "agents": "Agenți",
     "apiKeys": "Chei API",
+    "approvals": "Aprobări",
     "audit": "Jurnal",
     "dashboard": "Tablou de bord",
     "demo": "Simulator",
@@ -23,6 +24,7 @@
     "providers": "Furnizori de modele",
     "reports": "Rapoarte",
     "settings": "Parametri",
+    "systems": "Sisteme AI",
     "tenants": "Organizații",
     "usage": "Utilizare",
     "users": "Utilizatori"

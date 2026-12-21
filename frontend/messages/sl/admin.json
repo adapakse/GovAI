@@ -29,6 +29,8 @@
       "name": "Ime",
       "namePlaceholder": "npr. Pomočnik za pogodbe — produkcija",
       "noExpiry": "brez roka veljavnosti",
+      "pilot": "Pilotni ključ",
+      "pilotHint": "edina vrsta ključa, ki jo sprejema sistem UI v fazi »pilot«",
       "save": "Ustvari ključ",
       "saving": "Ustvarjanje...",
       "title": "Nov ključ API"
@@ -37,6 +39,7 @@
     "neverUsed": "neuporabljen",
     "noAccess": "Upravljanje ključev API je na voljo vlogama Partner in Skrbnik IT.",
     "noExpiry": "brez roka veljavnosti",
+    "pilotBadge": "pilot",
     "revoke": "Prekliči",
     "revokeConfirm": {
       "confirm": "Prekliči ključ",

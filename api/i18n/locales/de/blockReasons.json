@@ -1,5 +1,6 @@
 {
   "agent_inactive": "KI-Agent hat den Status '{status}' — Aufruf vor der Verarbeitung abgelehnt",
+  "agent_not_approved": "Agent im Lebenszyklus nicht freigegeben (Stufe: {stage}, Grund: {reason})",
   "budget_exceeded": "Monatsbudget des Agenten überschritten ({budget} EUR) — Sperrmodus",
   "llm_error": "Fehler des Sprachmodells ({provider}): {error}",
   "model_not_allowed": "Modell '{model}' steht nicht auf der Liste zulässiger Modelle des Agenten",

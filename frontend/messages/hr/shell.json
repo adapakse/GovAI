@@ -13,6 +13,7 @@
     "admin": "Administracija",
     "agents": "Agenti",
     "apiKeys": "API ključevi",
+    "approvals": "Odobrenja",
     "audit": "Zapisnik",
     "dashboard": "Nadzorna ploča",
     "demo": "Simulator",
@@ -23,6 +24,7 @@
     "providers": "Pružatelji modela",
     "reports": "Izvješća",
     "settings": "Parametri",
+    "systems": "AI sustavi",
     "tenants": "Organizacije",
     "usage": "Potrošnja",
     "users": "Korisnici"

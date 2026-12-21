@@ -11,6 +11,8 @@ import { isActingAsTenant } from '@/lib/auth';
 // label = klucz shell.nav.<label> w messages/<locale>/shell.json
 const NAV = [
   { href: '/dashboard', label: 'dashboard', icon: <DashIcon /> },
+  { href: '/systems',   label: 'systems', icon: <AgentsIcon /> },
+  { href: '/approvals', label: 'approvals', icon: <OversightIcon /> },
   { href: '/agents',    label: 'agents', icon: <AgentsIcon /> },
   { href: '/oversight', label: 'oversight', icon: <OversightIcon /> },
   { href: '/audit',     label: 'audit', icon: <AuditIcon /> },

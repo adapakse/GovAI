@@ -1,0 +1,28 @@
+{
+  "errors": {
+    "agent_not_found": "Agent v tej organizaciji ne obstaja.",
+    "invalid_jurisdiction": "Neveljavna koda jurisdikcije: {code} (pričakovano EU ali dvočrkovna koda države).",
+    "name_required": "Ime sistema je obvezno.",
+    "not_found": "Sistem UI ne obstaja.",
+    "system_has_agents": "Sistem ima dodeljene agente — najprej jih premaknite v drug sistem."
+  },
+  "lifecycle": {
+    "errors": {
+      "comment_required": "Zavrnitev ali vrnitev zahteva komentar.",
+      "gate_closed": "O teh vratih je že odločeno.",
+      "gate_not_found": "V zahtevi ni takih vrat: {gate}.",
+      "invalid_gates": "Neveljavna opredelitev vrat.",
+      "invalid_transition": "Iz faze »{from}« ni mogoče zaprositi za fazo »{to}«.",
+      "no_permission_for_gate": "Ni dovoljenja za odločanje pri vratih »{gate}« (zahtevano: {permission}).",
+      "pending_exists": "Ta sistem že ima čakajočo zahtevo.",
+      "request_not_found": "Zahteva ne obstaja.",
+      "request_not_pending": "Zahteva ne čaka več na odločitev.",
+      "self_approval_forbidden": "Predlagatelj ali lastnik sistema ne more odobriti lastne zahteve.",
+      "stage_blocked": "Faza »{to}« ni na voljo za sistem s to stopnjo tveganja."
+    }
+  },
+  "versions": {
+    "created_from_agent": "ustvarjen iz agenta",
+    "moved_agent": "agent {agent} premaknjen"
+  }
+}

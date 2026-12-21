@@ -29,6 +29,8 @@
       "name": "Nome",
       "namePlaceholder": "p. ex. Assistente de contratos — produção",
       "noExpiry": "sem prazo de validade",
+      "pilot": "Chave piloto",
+      "pilotHint": "o único tipo de chave aceite por um sistema de IA na fase «piloto»",
       "save": "Criar chave",
       "saving": "A criar...",
       "title": "Nova chave de API"
@@ -37,6 +39,7 @@
     "neverUsed": "nunca utilizada",
     "noAccess": "A gestão de chaves de API está disponível para as funções Sócio e Administrador de TI.",
     "noExpiry": "sem prazo de validade",
+    "pilotBadge": "piloto",
     "revoke": "Revogar",
     "revokeConfirm": {
       "confirm": "Revogar chave",

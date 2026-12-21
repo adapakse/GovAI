@@ -1,5 +1,6 @@
 {
   "agent_inactive": "Agent ima status '{status}' — poziv je odbijen prije obrade",
+  "agent_not_approved": "Agent nije odobren u životnom ciklusu (faza: {stage}, razlog: {reason})",
   "budget_exceeded": "Prekoračen mjesečni proračun agenta ({budget} EUR) — način blokade",
   "llm_error": "Pogreška jezičnog modela ({provider}): {error}",
   "model_not_allowed": "Model '{model}' nije na popisu dopuštenih modela agenta",
