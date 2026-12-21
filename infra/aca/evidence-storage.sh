@@ -10,6 +10,8 @@
 # Uruchom (Git Bash):
 #   AZURE_CONFIG_DIR=C:/Users/apt/.azure-govai bash infra/aca/evidence-storage.sh int     # albo prod
 set -euo pipefail
+# Git Bash zamienia argumenty zaczynające się od / (np. --scope /subscriptions/...) na ścieżki Windows — wyłączamy.
+export MSYS_NO_PATHCONV=1
 
 ENV_ARG="${1:?int|prod}"
 SUB="${GOVAI_SUBSCRIPTION:-5e23c5f2-d269-41d3-b558-7d65dad68f1e}"
@@ -48,9 +50,13 @@ azs storage container create --account-name "$ACCOUNT" -n "$CONTAINER" --auth-mo
 echo "→ rola Storage Blob Data Contributor dla tożsamości $APP"
 PID=$(azs containerapp show -g "$RG" -n "$APP" --query identity.principalId -o tsv | tr -d '\r')
 SCOPE=$(azs storage account show -g "$RG" -n "$ACCOUNT" --query id -o tsv | tr -d '\r')
-azs role assignment create --assignee-object-id "$PID" --assignee-principal-type ServicePrincipal \
-  --role "Storage Blob Data Contributor" --scope "$SCOPE" --output none 2>/dev/null \
-  || echo "  (rola już przypisana)"
+if [ -n "$(azs role assignment list --assignee "$PID" --scope "$SCOPE" --role "Storage Blob Data Contributor" --query "[0].id" -o tsv | tr -d '\r')" ]; then
+  echo "  (rola już przypisana)"
+else
+  # bez 2>/dev/null i bez „|| echo”: nieudane nadanie roli ma zatrzymać skrypt (21.12 ukryło to błąd konwersji ścieżki)
+  azs role assignment create --assignee-object-id "$PID" --assignee-principal-type ServicePrincipal \
+    --role "Storage Blob Data Contributor" --scope "$SCOPE" --output none
+fi
 
 echo "→ $APP: EVIDENCE_STORAGE=blob"
 azs containerapp update -g "$RG" -n "$APP" --output none --set-env-vars \
