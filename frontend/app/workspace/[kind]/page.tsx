@@ -89,6 +89,8 @@ export default function WorkspacePage() {
         {data.actions && <KpiCard label={t('kpi.actionsOpen')} value={data.actions.open} sub={t('kpi.actionsSub', { overdue: data.actions.overdue, critical: data.actions.critical_open })} accent={data.actions.overdue > 0 ? 'red' : 'teal'} />}
         {data.approvals && <KpiCard label={t('kpi.approvals')} value={data.approvals.length} sub={t('kpi.approvalsSub')} accent={data.approvals.length > 0 ? 'orange' : 'green'} />}
         {typeof data.approvals_pending === 'number' && <KpiCard label={t('kpi.approvals')} value={data.approvals_pending} sub={t('kpi.approvalsAllSub')} />}
+        {data.incidents && <KpiCard label={t('kpi.incidents')} value={data.incidents.open} sub={t('kpi.incidentsSub', { critical: data.incidents.open_critical, escalated: data.incidents.escalated_open })} accent={data.incidents.open_critical > 0 ? 'red' : data.incidents.open > 0 ? 'orange' : 'green'} />}
+        {data.kris && <KpiCard label={t('kpi.kris')} value={data.kris.breaches_open} sub={t('kpi.krisSub', { critical: data.kris.critical, warn: data.kris.warn })} accent={data.kris.critical > 0 ? 'red' : data.kris.warn > 0 ? 'orange' : 'green'} />}
         {data.gateway && <KpiCard label={t('kpi.calls', { days: data.gateway.calls.days })} value={fmt.number ? fmt.number(data.gateway.calls.total) : data.gateway.calls.total} sub={t('kpi.callsSub', { blocked: data.gateway.calls.blocked, pii: data.gateway.calls.pii_detected, cost: data.gateway.calls.cost_eur.toFixed(2) })} />}
       </div>
 
@@ -249,6 +251,50 @@ export default function WorkspacePage() {
                   <span className="text-xs text-mgray font-mono">{g.gateway_version ?? '—'}</span>
                   <span className={`text-xs ${g.stale ? 'text-orange-300' : 'text-green-400'}`}>{g.stale ? t('stale') : g.status}</span>
                   {g.last_seen_at && <span className="text-xs text-mgray ml-auto">{fmt.dateTime(g.last_seen_at)}</span>}
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      )}
+
+      {/* Incydenty (044) */}
+      {data.incidents?.items && (
+        <div className={PANEL}>
+          <div className="p-4 border-b border-blue/20 flex items-center justify-between">
+            <h2 className="text-sm font-semibold text-white">{t('incidentsTitle')}</h2>
+            <Link href="/incidents" className="text-xs text-teal hover:underline">{t('goIncidents')}</Link>
+          </div>
+          {data.incidents.items.length === 0 ? <div className="p-4 text-sm text-mgray">{t('none')}</div> : (
+            <ul className="divide-y divide-blue/10">
+              {data.incidents.items.map(i => (
+                <li key={i.id} className="px-4 py-2.5 text-sm flex flex-wrap items-center gap-3">
+                  <span className={`text-xs font-mono ${i.severity === 'critical' ? 'text-red-300' : i.severity === 'major' ? 'text-orange-300' : 'text-mgray'}`}>INC-{String(i.seq).padStart(4, '0')}</span>
+                  <Link href={`/incidents/${i.id}`} className="text-white hover:text-teal">{i.title}</Link>
+                  <span className="text-xs text-mgray">{i.system_name ?? '—'}{i.owner_name ? ` · ${i.owner_name}` : ''}{i.escalated_to ? ` · ↑ ${i.escalated_to.toUpperCase()}` : ''}</span>
+                  <span className="text-xs text-mgray ml-auto">{fmt.dateTime(i.detected_at)}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      )}
+
+      {/* KRI poza normą (044) */}
+      {data.kris?.items && (
+        <div className={PANEL}>
+          <div className="p-4 border-b border-blue/20 flex items-center justify-between">
+            <h2 className="text-sm font-semibold text-white">{t('krisTitle')}</h2>
+            <Link href="/kris" className="text-xs text-teal hover:underline">{t('goKris')}</Link>
+          </div>
+          {data.kris.items.length === 0 ? <div className="p-4 text-sm text-mgray">{t('krisOk')}</div> : (
+            <ul className="divide-y divide-blue/10">
+              {data.kris.items.map(k => (
+                <li key={k.id} className="px-4 py-2.5 text-sm flex flex-wrap items-center gap-3">
+                  <span className={`px-2 py-0.5 rounded text-xs font-semibold ${k.last_status === 'critical' ? 'bg-red-900/60 text-red-300' : 'bg-orange-900/40 text-orange-300'}`}>{k.last_value ?? '—'}{k.unit}</span>
+                  <Link href="/kris" className="text-white hover:text-teal">{k.name}</Link>
+                  <span className="text-xs text-mgray">{k.scope_name ?? ''}</span>
+                  <span className="text-xs text-mgray ml-auto">{k.warn_threshold ?? '—'} / {k.critical_threshold ?? '—'}{k.unit}</span>
                 </li>
               ))}
             </ul>

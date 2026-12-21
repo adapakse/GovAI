@@ -1,0 +1,26 @@
+{
+  "errors": {
+    "breach_not_found": "Takvo kršenje ne postoji.",
+    "breach_not_open": "Kršenje nije otvoreno.",
+    "breach_resolved": "Kršenje je već riješeno.",
+    "default_not_deletable": "Zadani pokazatelj ne može se izbrisati — onemogućite ga.",
+    "incident_exists": "Iz ovog kršenja već je otvoren incident {number}.",
+    "invalid_code": "Nepoznat kod pokazatelja.",
+    "invalid_direction": "Nevažeći smjer (above / below).",
+    "invalid_scope": "Nevažeći opseg (organizacija / sustav / agent).",
+    "invalid_window": "Nevažeći prozor (1h, 24h, 7d, 30d).",
+    "not_found": "Takav pokazatelj ne postoji.",
+    "scope_id_required": "Opseg sustav/agent zahtijeva identifikator.",
+    "threshold_required": "Navedite barem jedan prag (upozorenje ili kritično)."
+  },
+  "names": {
+    "actions_overdue": "Zakašnjele mjere",
+    "blocked_ratio": "Udio blokiranih poziva",
+    "cost_eur": "Trošak poziva (EUR)",
+    "error_ratio": "Udio pogrešaka",
+    "evidence_expired": "Istekli dokazi",
+    "high_risk_without_validation": "Sustavi visokog rizika bez potvrde",
+    "oversight_pending_age_h": "Najstariji slučaj nadzora na čekanju (h)",
+    "pii_detections": "Detekcije PII"
+  }
+}

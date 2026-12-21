@@ -1,0 +1,26 @@
+{
+  "errors": {
+    "breach_not_found": "Dépassement introuvable.",
+    "breach_not_open": "Le dépassement n’est pas ouvert.",
+    "breach_resolved": "Le dépassement est déjà résolu.",
+    "default_not_deletable": "Un indicateur par défaut ne peut pas être supprimé — désactivez-le.",
+    "incident_exists": "L’incident {number} issu de ce dépassement est déjà ouvert.",
+    "invalid_code": "Code d’indicateur inconnu.",
+    "invalid_direction": "Direction invalide (above / below).",
+    "invalid_scope": "Périmètre invalide (organisation / système / agent).",
+    "invalid_window": "Fenêtre invalide (1h, 24h, 7d, 30d).",
+    "not_found": "Indicateur introuvable.",
+    "scope_id_required": "Le périmètre système/agent exige un identifiant.",
+    "threshold_required": "Indiquez au moins un seuil (alerte ou critique)."
+  },
+  "names": {
+    "actions_overdue": "Actions en retard",
+    "blocked_ratio": "Part d’appels bloqués",
+    "cost_eur": "Coût des appels (EUR)",
+    "error_ratio": "Taux d’erreurs",
+    "evidence_expired": "Preuves expirées",
+    "high_risk_without_validation": "Systèmes à haut risque sans validation",
+    "oversight_pending_age_h": "Plus ancien dossier de supervision en attente (h)",
+    "pii_detections": "Détections de PII"
+  }
+}

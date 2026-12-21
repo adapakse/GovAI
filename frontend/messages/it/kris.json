@@ -1,0 +1,85 @@
+{
+  "ack": "Conferma",
+  "anomaly": "anomalia (mediana {baseline})",
+  "autoIncidentShort": "auto-incidente",
+  "breachStatus": {
+    "acknowledged": "confermata",
+    "open": "aperta",
+    "openAll": "Aperte e confermate",
+    "resolved": "risolta"
+  },
+  "breaches": "Violazioni e anomalie",
+  "category": {
+    "compliance": "conformità",
+    "risk": "rischio",
+    "technical": "tecnici"
+  },
+  "codes": {
+    "actions_overdue": "Azioni in ritardo",
+    "blocked_ratio": "Quota di chiamate bloccate",
+    "cost_eur": "Costo chiamate (EUR)",
+    "error_ratio": "Quota di errori",
+    "evidence_expired": "Evidenze scadute",
+    "high_risk_without_validation": "Sistemi ad alto rischio senza validazione",
+    "oversight_pending_age_h": "Caso di supervisione più vecchio (h)",
+    "pii_detections": "Rilevamenti PII"
+  },
+  "cols": {
+    "breaches30": "Violazioni 30 giorni",
+    "name": "Indicatore",
+    "scope": "Ambito",
+    "status": "Stato",
+    "thresholds": "Soglie (avviso/crit.)",
+    "trend": "Trend",
+    "value": "Valore"
+  },
+  "default": "predefinito",
+  "delete": "Elimina",
+  "direction": {
+    "above": "sopra la soglia",
+    "below": "sotto la soglia"
+  },
+  "edit": "Modifica",
+  "editing": "Modifica: {name}",
+  "filters": {
+    "all": "Tutti"
+  },
+  "form": {
+    "anomaly": "Rileva anomalie",
+    "autoIncident": "Violazione critica → incidente",
+    "cancel": "Annulla",
+    "create": "Crea",
+    "critical": "Soglia critica",
+    "enabled": "Attivo",
+    "name": "Nome",
+    "pickSystem": "Scegli un sistema…",
+    "save": "Salva",
+    "warn": "Soglia di avviso"
+  },
+  "indicators": "Indicatori e soglie",
+  "newKri": "Nuovo indicatore",
+  "noBreaches": "Nessuna violazione.",
+  "noneYet": "Gli indicatori compaiono dopo la prima esecuzione in background (ogni 5 minuti).",
+  "resolve": "Risolvi",
+  "scope": {
+    "agent": "agente",
+    "system": "sistema di IA",
+    "tenant": "organizzazione"
+  },
+  "status": {
+    "critical": "critico",
+    "none": "nessun dato",
+    "ok": "nei limiti",
+    "warn": "avviso"
+  },
+  "subtitle": "{critical} critici · {warn} avvisi · {open} violazioni aperte",
+  "threshold": "soglia {threshold}",
+  "title": "Indicatori di rischio (KRI)",
+  "toIncident": "Incidente",
+  "window": {
+    "1h": "1 h",
+    "24h": "24 h",
+    "30d": "30 giorni",
+    "7d": "7 giorni"
+  }
+}

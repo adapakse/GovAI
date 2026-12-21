@@ -1,0 +1,118 @@
+{
+  "cols": {
+    "detected": "Rilevato",
+    "number": "N.",
+    "owner": "Responsabile",
+    "severity": "Gravità",
+    "status": "Stato",
+    "system": "Sistema",
+    "title": "Incidente"
+  },
+  "detail": {
+    "actionTitle": "Nuova azione…",
+    "actions": "Azioni correttive",
+    "addAction": "Aggiungi azione",
+    "affected": "{n} coinvolti",
+    "agent": "Agente",
+    "apply": "Applica",
+    "changeStatus": "Cambia stato",
+    "closed": "Chiuso",
+    "closure": "Chiusura",
+    "closureEvidence": "Evidenza di chiusura",
+    "contained": "Contenuto",
+    "containment": "Contenimento",
+    "containmentHint": "La sospensione dell’agente ferma subito il suo traffico nel gateway; anche la riattivazione avviene da qui.",
+    "description": "Descrizione",
+    "detected": "Rilevato",
+    "escalate": "Escalation",
+    "escalateNow": "Escala",
+    "evidenceHint": "Un incidente critico/rilevante si chiude con un’evidenza dalla libreria del sistema (rapporto, risultato di test).",
+    "evidenceNoSystem": "Incidente senza sistema di IA: assegna un sistema per indicare l’evidenza di chiusura.",
+    "impact": "Impatto",
+    "makerChecker": "Un incidente critico è chiuso da una persona diversa dal responsabile e dal segnalante.",
+    "note": "Nota (opzionale)",
+    "owner": "Responsabile",
+    "pickAgent": "Scegli un agente…",
+    "pickEvidence": "Scegli l’evidenza di chiusura…",
+    "pickStatus": "Scegli uno stato…",
+    "release": "Riattiva agente",
+    "reportedBy": "Segnalato da",
+    "rootCause": "Causa radice",
+    "rootCausePlaceholder": "Causa accertata…",
+    "save": "Salva",
+    "suspendAgent": "Sospendi agente",
+    "suspendConfirm": "L’agente «{agent}» smetterà di servire le chiamate. Confermi?",
+    "suspendNow": "Sì, sospendi",
+    "system": "Sistema di IA",
+    "timeline": "Cronologia",
+    "toCeo": "alla direzione",
+    "toCro": "al CRO"
+  },
+  "escalatedTo": "escalato a {to}",
+  "event": {
+    "action": "Azione correttiva aggiunta",
+    "contained": "Agente {agent} sospeso",
+    "created": "Incidente segnalato",
+    "escalated": "Escalato a {to_role}",
+    "note": "Nota",
+    "released": "Agente {agent} riattivato",
+    "status": "Stato: {from} → {to}",
+    "updated": "Dati aggiornati"
+  },
+  "filters": {
+    "all": "Tutti",
+    "anyKind": "Qualsiasi tipo",
+    "anySeverity": "Qualsiasi gravità",
+    "anySystem": "Qualsiasi sistema",
+    "open": "Aperti"
+  },
+  "form": {
+    "affected": "Persone / clienti coinvolti",
+    "cancel": "Annulla",
+    "description": "Descrizione — cosa è successo",
+    "impact": "Impatto (chi e come)",
+    "noSystem": "Nessun sistema di IA",
+    "saving": "Salvataggio…",
+    "submit": "Segnala",
+    "title": "Titolo dell’incidente"
+  },
+  "kind": {
+    "availability": "disponibilità",
+    "compliance": "conformità",
+    "cost": "costi",
+    "model_behaviour": "comportamento del modello",
+    "other": "altro",
+    "pii": "dati personali",
+    "security": "sicurezza"
+  },
+  "loading": "Caricamento…",
+  "none": "Nessun incidente.",
+  "openActions": "{n} azioni aperte",
+  "report": "Segnala incidente",
+  "severity": {
+    "critical": "critico",
+    "major": "rilevante",
+    "minor": "minore"
+  },
+  "source": {
+    "gateway_event": "evento gateway",
+    "kri_breach": "violazione KRI",
+    "manual": "segnalazione manuale",
+    "oversight": "supervisione"
+  },
+  "status": {
+    "closed": "chiuso",
+    "contained": "contenuto",
+    "investigating": "in analisi",
+    "open": "aperto",
+    "rejected": "respinto"
+  },
+  "subtitle": "{critical} critici aperti · {escalated} escalati",
+  "systemPanel": {
+    "all": "Tutti →",
+    "none": "Nessun incidente per questo sistema.",
+    "report": "Segnala",
+    "title": "Incidenti"
+  },
+  "title": "Incidenti"
+}

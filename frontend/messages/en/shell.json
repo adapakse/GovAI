@@ -20,6 +20,8 @@
     "dashboard": "Dashboard",
     "demo": "Simulator",
     "gateways": "Gateways",
+    "incidents": "Incidents",
+    "kris": "Risk indicators",
     "notifications": "Notifications",
     "oversight": "Oversight",
     "platformAudit": "Platform log",

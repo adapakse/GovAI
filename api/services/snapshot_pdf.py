@@ -23,7 +23,8 @@ _TEAL = colors.HexColor("#00B4D8")
 _KPI_ORDER = ("systems_total", "systems_high", "systems_production", "risks_open", "risks_high",
               "obligations_declared", "obligations_validated", "obligations_gaps", "evidence_current",
               "evidence_review", "evidence_expiring", "actions_open", "actions_overdue", "actions_critical",
-              "approvals_pending", "calls_total", "calls_blocked", "calls_pii", "cost_eur", "decisions")
+              "approvals_pending", "calls_total", "calls_blocked", "calls_pii", "cost_eur", "decisions",
+              "incidents_open", "incidents_critical", "incidents_material", "kri_breaches_open", "kri_critical")
 
 
 def _s(name: str, **kw) -> ParagraphStyle:
@@ -212,6 +213,29 @@ def render(snap: dict[str, Any], *, org_name: str) -> bytes:
                 rows.append([d_.get("system_name"), _label("stages", d_.get("target_stage")), _label("risk", d_.get("risk_level")),
                              _label("decision", d_.get("status")), _date(d_.get("decided_at") or "")[:10]])
             el.append(_table(rows, [W*0.34, W*0.16, W*0.16, W*0.16, W*0.18]))
+        else:
+            el.append(Paragraph(t("snapshots.pdf.none"), S["small"]))
+
+    # Incydenty i KRI (044) — listy tylko gdy widok je ma (rada: same liczby w tabeli wskaźników)
+    inc = p.get("incidents")
+    if isinstance(inc, dict) and isinstance(inc.get("items"), list):
+        el.append(Paragraph(t("snapshots.pdf.incidents_title"), S["h2"]))
+        if inc["items"]:
+            rows = [[t("snapshots.pdf.cols.number"), t("snapshots.pdf.cols.incident"), t("snapshots.pdf.cols.severity"), t("snapshots.pdf.cols.status"), t("snapshots.pdf.cols.system"), t("snapshots.pdf.cols.since")]]
+            for i in inc["items"]:
+                rows.append([f"INC-{int(i.get('seq') or 0):04d}", i.get("title"), _label("severity", i.get("severity")), _label("incident_status", i.get("status")),
+                             i.get("system_name"), _date(i.get("detected_at") or "")[:10]])
+            el.append(_table(rows, [W*0.12, W*0.34, W*0.12, W*0.14, W*0.16, W*0.12]))
+        else:
+            el.append(Paragraph(t("snapshots.pdf.none"), S["small"]))
+    kr = p.get("kris")
+    if isinstance(kr, dict) and isinstance(kr.get("items"), list):
+        el.append(Paragraph(t("snapshots.pdf.kris_title"), S["h2"]))
+        if kr["items"]:
+            rows = [[t("snapshots.pdf.cols.indicator"), t("snapshots.pdf.cols.current"), t("snapshots.pdf.cols.warn"), t("snapshots.pdf.cols.critical"), t("snapshots.pdf.cols.status")]]
+            for k_ in kr["items"]:
+                rows.append([k_.get("name"), _num(float(k_.get("last_value") or 0)), _num(float(k_.get("warn_threshold") or 0)), _num(float(k_.get("critical_threshold") or 0)), _label("kri_status", k_.get("last_status"))])
+            el.append(_table(rows, [W*0.40, W*0.15, W*0.15, W*0.15, W*0.15], align_right_from=1))
         else:
             el.append(Paragraph(t("snapshots.pdf.none"), S["small"]))
 

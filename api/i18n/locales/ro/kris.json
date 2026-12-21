@@ -1,0 +1,26 @@
+{
+  "errors": {
+    "breach_not_found": "Nu există o astfel de încălcare.",
+    "breach_not_open": "Încălcarea nu este deschisă.",
+    "breach_resolved": "Încălcarea este deja rezolvată.",
+    "default_not_deletable": "Un indicator implicit nu poate fi șters — dezactivați-l.",
+    "incident_exists": "Din această încălcare este deja deschis incidentul {number}.",
+    "invalid_code": "Cod de indicator necunoscut.",
+    "invalid_direction": "Direcție invalidă (above / below).",
+    "invalid_scope": "Domeniu invalid (organizație / sistem / agent).",
+    "invalid_window": "Fereastră invalidă (1h, 24h, 7d, 30d).",
+    "not_found": "Nu există un astfel de indicator.",
+    "scope_id_required": "Domeniul sistem/agent necesită un identificator.",
+    "threshold_required": "Indicați cel puțin un prag (avertizare sau critic)."
+  },
+  "names": {
+    "actions_overdue": "Acțiuni întârziate",
+    "blocked_ratio": "Ponderea apelurilor blocate",
+    "cost_eur": "Cost apeluri (EUR)",
+    "error_ratio": "Rata erorilor",
+    "evidence_expired": "Dovezi expirate",
+    "high_risk_without_validation": "Sisteme cu risc ridicat fără validare",
+    "oversight_pending_age_h": "Cel mai vechi caz de supraveghere în așteptare (h)",
+    "pii_detections": "Detectări PII"
+  }
+}

@@ -15,8 +15,11 @@
   "gatewaysTitle": "Gateway locali",
   "goApprovals": "Tutte le approvazioni →",
   "goChanges": "Modifiche normative →",
+  "goIncidents": "Tutti gli incidenti →",
+  "goKris": "Tutti gli indicatori →",
   "heatmap": "Mappa dei rischi (probabilità × impatto)",
   "impactShort": "I",
+  "incidentsTitle": "Incidenti aperti",
   "kinds": {
     "board": {
       "subtitle": "Aggregati senza dati operativi: rischi, obblighi, evidenze, decisioni dell’ultimo trimestre.",
@@ -49,6 +52,10 @@
     "callsSub": "{blocked} bloccate · {pii} rilevamenti PII · {cost} €",
     "evidence": "Evidenze",
     "evidenceSub": "{review} da revisionare · {expiring} in scadenza/scadute",
+    "incidents": "Incidenti aperti",
+    "incidentsSub": "{critical} critici · {escalated} escalati",
+    "kris": "Violazioni KRI",
+    "krisSub": "{critical} critici · {warn} avvisi",
     "risksOpen": "Rischi aperti",
     "risksSub": "{high} ≥ 15 · punteggio massimo {max}",
     "systems": "Sistemi di IA",
@@ -56,6 +63,8 @@
     "validated": "Obblighi convalidati",
     "validatedSub": "{validated}/{declared} convalidati · {gaps} lacune"
   },
+  "krisOk": "Tutti gli indicatori nei limiti.",
+  "krisTitle": "Indicatori di rischio fuori limite",
   "likelihoodShort": "P",
   "loading": "Caricamento area…",
   "noGateways": "Nessun gateway locale registrato.",

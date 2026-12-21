@@ -14,10 +14,10 @@ from i18n import DEFAULT_LOCALE, match_locale, set_locale
 from services import evidence_storage
 from routers import (
     agents, audit, auth, compliance, dashboard, demo, edge, gateways, oversight, platform,
-    policies, providers, public, reports, settings as settings_router, usage, ai_systems, legal_sources, lifecycle, assessment, workspace, snapshots, notifications, regulatory as regulatory_router, catalog,
+    policies, providers, public, reports, settings as settings_router, usage, ai_systems, legal_sources, lifecycle, assessment, workspace, snapshots, notifications, regulatory as regulatory_router, catalog, incidents, kris,
 )
 from routers.dashboard import set_redis
-from services import budget_alerts, oversight_ttl, regulatory, settings_service
+from services import budget_alerts, kri, oversight_ttl, regulatory, settings_service
 
 logging.basicConfig(
     level=logging.INFO,
@@ -51,10 +51,12 @@ async def lifespan(app: FastAPI):
     budget_task = asyncio.create_task(budget_alerts.alert_loop())
     # Wdrożenia opublikowanych wydań katalogu w organizacjach: migawki, różnice, zadania, powiadomienia (041).
     rollout_task = asyncio.create_task(regulatory.rollout_loop())
+    # Wskaźniki ryzyka KRI: wartości, naruszenia progów i anomalie, powiadomienia, auto-incydenty (044).
+    kri_task = asyncio.create_task(kri.kri_loop())
     logger.info("GovAI API gotowa")
     yield
 
-    for task in (refresh_task, ttl_task, budget_task, rollout_task):
+    for task in (refresh_task, ttl_task, budget_task, rollout_task, kri_task):
         task.cancel()
         try:
             await task
@@ -137,6 +139,9 @@ app.include_router(ai_systems.router)
 app.include_router(assessment.router)
 app.include_router(workspace.router)  # /ai-systems/{id}/obligations|evidence|actions|risks, /assessment/*
 app.include_router(snapshots.router)  # /workspace/{kind}/snapshots — migawki pakietów (039)
+app.include_router(incidents.router)  # /incidents — incydenty (044)
+app.include_router(kris.router)  # /kris — wskaźniki ryzyka (044)
+app.include_router(kris.platform_router)  # /platform/kris/run
 app.include_router(notifications.router)  # /notifications — skrzynka powiadomień (041)
 app.include_router(regulatory_router.router)  # /compliance/changes, /ai-systems/{id}/compliance/changes (041)
 app.include_router(catalog.router)  # /platform/catalog — wydania katalogu wymagań (040)

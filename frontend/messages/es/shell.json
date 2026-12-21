@@ -20,6 +20,8 @@
     "dashboard": "Panel",
     "demo": "Simulador",
     "gateways": "Pasarelas",
+    "incidents": "Incidentes",
+    "kris": "Indicadores de riesgo",
     "notifications": "Notificaciones",
     "oversight": "Supervisión",
     "platformAudit": "Registro de la plataforma",

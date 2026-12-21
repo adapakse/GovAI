@@ -32,6 +32,8 @@
     "audience": {
       "compliance": "Conformité",
       "executive": "direction",
+      "incident": "incident",
+      "kri": "KRI",
       "owner": "responsable du système",
       "risk": "risque",
       "technical": "IT"
@@ -40,7 +42,10 @@
     "empty": "Aucune notification.",
     "kinds": {
       "announced": "Changements réglementaires à venir — {jurisdiction}/{version}",
-      "applied": "Changements réglementaires appliqués — {jurisdiction}/{version}"
+      "applied": "Changements réglementaires appliqués — {jurisdiction}/{version}",
+      "escalated": "Incident {number} escaladé : {title}",
+      "incident": "Incident {number} : {title}",
+      "kri": "Dépassements d’indicateurs de risque ({total})"
     },
     "markAll": "Tout marquer comme lu",
     "markRead": "Marquer comme lu",
@@ -49,6 +54,8 @@
       "announced": "{title} — application après la fenêtre d’annonce ; examinez les changements à l’avance.",
       "compliance": "{title} : {total} changements sur {systems} systèmes — les nouvelles obligations ont des actions, les modifiées nécessitent une revalidation.",
       "executive": "{title} : {total} changements, {systems} systèmes concernés — décisions requises.",
+      "incident": "Gravité : {severity} · système : {system}",
+      "kri": "{total} nouveaux dépassements, dont {critical} critiques — triage dans Indicateurs de risque.",
       "owner": "{title} : {total} éléments à déclarer ou revalider dans vos systèmes.",
       "risk": "{title} : nouvelles exigences critiques en production ou propositions de revue de classification ({total} changements).",
       "technical": "{title} : changements d’exigences techniques ({total})."

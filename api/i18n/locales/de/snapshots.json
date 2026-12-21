@@ -24,6 +24,11 @@
     "evidence_current": "Aktuelle Nachweise",
     "evidence_expiring": "Nachweise ablaufend/abgelaufen",
     "evidence_review": "Nachweise zur Prüfung",
+    "incidents_critical": "Kritische Vorfälle",
+    "incidents_material": "Wesentliche Vorfälle (Zeitraum)",
+    "incidents_open": "Offene Vorfälle",
+    "kri_breaches_open": "Offene KRI-Verletzungen",
+    "kri_critical": "KRIs im kritischen Zustand",
     "obligations_declared": "Pflichten deklariert",
     "obligations_gaps": "Lücken bei Pflichten",
     "obligations_validated": "Pflichten validiert",
@@ -49,6 +54,18 @@
       "production": "Produktion",
       "risk": "Risiko",
       "technical": "technisch"
+    },
+    "incident_status": {
+      "closed": "geschlossen",
+      "contained": "eingedämmt",
+      "investigating": "in Analyse",
+      "open": "offen",
+      "rejected": "abgelehnt"
+    },
+    "kri_status": {
+      "critical": "kritisch",
+      "ok": "im Rahmen",
+      "warn": "Warnung"
     },
     "review": {
       "accepted": "angenommen",
@@ -95,6 +112,7 @@
     "by_stage": "Nach Phase",
     "cols": {
       "action": "Maßnahme",
+      "critical": "Kritisch",
       "current": "Jetzt",
       "decided": "Datum",
       "decision": "Entscheidung",
@@ -105,8 +123,10 @@
       "gaps": "Lücken",
       "gates": "Offene Gates",
       "gateway": "Gateway",
+      "incident": "Vorfall",
       "indicator": "Kennzahl",
       "last_seen": "Letzter Kontakt",
+      "number": "Nr.",
       "owner": "Verantwortlich",
       "previous": "Vorher",
       "risk": "Risiko",
@@ -121,7 +141,8 @@
       "treatment": "Behandlung",
       "valid_until": "Gültig bis",
       "validated": "Validiert",
-      "version": "Version"
+      "version": "Version",
+      "warn": "Warnung"
     },
     "compared": "Vergleich mit dem vorherigen Snapshot dieser Ansicht.",
     "decisions_title": "Entscheidungen im Zeitraum",
@@ -129,7 +150,9 @@
     "first": "Erster Snapshot dieser Ansicht — kein Vergleich.",
     "footer": "Erstellt mit GOVai aus Snapshot {id} (Zeitraum {period} Tage). Das Dokument gibt den Stand am Tag der Speicherung wieder; Snapshots können nicht bearbeitet werden.",
     "gateways_title": "Lokale Gateways",
+    "incidents_title": "Vorfälle",
     "kpi_title": "Kennzahlen",
+    "kris_title": "Risikoindikatoren außerhalb der Grenzen",
     "meta": "{org} · Ansicht: {kind} · Stand {date} · erstellt von: {by}",
     "none": "Keine Einträge.",
     "obligations_title": "Pflichten je System",

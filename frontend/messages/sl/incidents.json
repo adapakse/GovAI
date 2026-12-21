@@ -1,0 +1,118 @@
+{
+  "cols": {
+    "detected": "Zaznano",
+    "number": "Št.",
+    "owner": "Lastnik",
+    "severity": "Resnost",
+    "status": "Stanje",
+    "system": "Sistem",
+    "title": "Incident"
+  },
+  "detail": {
+    "actionTitle": "Nov ukrep…",
+    "actions": "Popravni ukrepi",
+    "addAction": "Dodaj ukrep",
+    "affected": "{n} prizadetih",
+    "agent": "Agent",
+    "apply": "Uporabi",
+    "changeStatus": "Spremeni stanje",
+    "closed": "Zaprto",
+    "closure": "Zaprtje",
+    "closureEvidence": "Dokazilo o zaprtju",
+    "contained": "Zajezeno",
+    "containment": "Zajezitev",
+    "containmentHint": "Zadržanje agenta takoj ustavi njegov promet v prehodu; sprostitev je prav tako tukaj.",
+    "description": "Opis",
+    "detected": "Zaznano",
+    "escalate": "Eskalacija",
+    "escalateNow": "Eskaliraj",
+    "evidenceHint": "Kritičen/pomemben incident se zapre z dokazilom iz knjižnice sistema (poročilo, rezultat testa).",
+    "evidenceNoSystem": "Incident brez sistema UI: dodelite sistem, da navedete dokazilo o zaprtju.",
+    "impact": "Vpliv",
+    "makerChecker": "Kritični incident zapre druga oseba kot lastnik in prijavitelj.",
+    "note": "Opomba (neobvezno)",
+    "owner": "Lastnik",
+    "pickAgent": "Izberite agenta…",
+    "pickEvidence": "Izberite dokazilo o zaprtju…",
+    "pickStatus": "Izberite stanje…",
+    "release": "Sprosti agenta",
+    "reportedBy": "Prijavil(a)",
+    "rootCause": "Temeljni vzrok",
+    "rootCausePlaceholder": "Ugotovljeni vzrok…",
+    "save": "Shrani",
+    "suspendAgent": "Zadrži agenta",
+    "suspendConfirm": "Agent »{agent}« ne bo več stregel klicev. Potrdite?",
+    "suspendNow": "Da, zadrži",
+    "system": "Sistem UI",
+    "timeline": "Časovnica",
+    "toCeo": "na upravo",
+    "toCro": "na CRO"
+  },
+  "escalatedTo": "eskalirano na {to}",
+  "event": {
+    "action": "Dodan popravni ukrep",
+    "contained": "Agent {agent} zadržan",
+    "created": "Incident prijavljen",
+    "escalated": "Eskalirano na {to_role}",
+    "note": "Opomba",
+    "released": "Agent {agent} sproščen",
+    "status": "Stanje: {from} → {to}",
+    "updated": "Podatki posodobljeni"
+  },
+  "filters": {
+    "all": "Vsi",
+    "anyKind": "Katera koli vrsta",
+    "anySeverity": "Katera koli resnost",
+    "anySystem": "Kateri koli sistem",
+    "open": "Odprti"
+  },
+  "form": {
+    "affected": "Prizadete osebe / stranke",
+    "cancel": "Prekliči",
+    "description": "Opis — kaj se je zgodilo",
+    "impact": "Vpliv (koga in kako)",
+    "noSystem": "Brez sistema UI",
+    "saving": "Shranjevanje…",
+    "submit": "Prijavi",
+    "title": "Naslov incidenta"
+  },
+  "kind": {
+    "availability": "razpoložljivost",
+    "compliance": "skladnost",
+    "cost": "stroški",
+    "model_behaviour": "vedenje modela",
+    "other": "drugo",
+    "pii": "osebni podatki",
+    "security": "varnost"
+  },
+  "loading": "Nalaganje…",
+  "none": "Ni incidentov.",
+  "openActions": "{n} odprtih ukrepov",
+  "report": "Prijavi incident",
+  "severity": {
+    "critical": "kritičen",
+    "major": "pomemben",
+    "minor": "manjši"
+  },
+  "source": {
+    "gateway_event": "dogodek prehoda",
+    "kri_breach": "kršitev KRI",
+    "manual": "ročna prijava",
+    "oversight": "nadzor"
+  },
+  "status": {
+    "closed": "zaprt",
+    "contained": "zajezen",
+    "investigating": "v analizi",
+    "open": "odprt",
+    "rejected": "zavrnjen"
+  },
+  "subtitle": "{critical} kritičnih odprtih · {escalated} eskaliranih",
+  "systemPanel": {
+    "all": "Vsi →",
+    "none": "Za ta sistem ni incidentov.",
+    "report": "Prijavi",
+    "title": "Incidenti"
+  },
+  "title": "Incidenti"
+}

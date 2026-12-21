@@ -20,6 +20,8 @@
     "dashboard": "Nadzorna ploča",
     "demo": "Simulator",
     "gateways": "Pristupnici",
+    "incidents": "Incidenti",
+    "kris": "Pokazatelji rizika",
     "notifications": "Obavijesti",
     "oversight": "Nadzor",
     "platformAudit": "Dnevnik platforme",

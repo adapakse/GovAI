@@ -20,6 +20,8 @@
     "dashboard": "Dashboard",
     "demo": "Simulator",
     "gateways": "Gateways",
+    "incidents": "Vorfälle",
+    "kris": "Risikoindikatoren",
     "notifications": "Benachrichtigungen",
     "oversight": "Aufsicht",
     "platformAudit": "Plattformprotokoll",

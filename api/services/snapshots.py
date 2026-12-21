@@ -54,6 +54,13 @@ def kpis_from_payload(p: dict[str, Any]) -> dict[str, float]:
         k["cost_eur"] = round(float(c.get("cost_eur") or 0), 2)
     if isinstance(p.get("decisions"), list):
         k["decisions"] = len(p["decisions"])
+    inc = p.get("incidents")
+    if inc:
+        k["incidents_open"], k["incidents_critical"] = inc.get("open", 0), inc.get("open_critical", 0)
+        k["incidents_material"] = inc.get("material_period", 0)
+    kr = p.get("kris")
+    if kr:
+        k["kri_breaches_open"], k["kri_critical"] = kr.get("breaches_open", 0), kr.get("critical", 0)
     return k
 
 

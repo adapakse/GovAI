@@ -32,6 +32,8 @@
     "audience": {
       "compliance": "Compliance",
       "executive": "zarząd",
+      "incident": "incydent",
+      "kri": "KRI",
       "owner": "właściciel systemu",
       "risk": "ryzyko",
       "technical": "IT"
@@ -40,7 +42,10 @@
     "empty": "Brak powiadomień.",
     "kinds": {
       "announced": "Nadchodzące zmiany przepisów — {jurisdiction}/{version}",
-      "applied": "Zmiany przepisów wdrożone — {jurisdiction}/{version}"
+      "applied": "Zmiany przepisów wdrożone — {jurisdiction}/{version}",
+      "escalated": "Eskalacja incydentu {number}: {title}",
+      "incident": "Incydent {number}: {title}",
+      "kri": "Naruszenia wskaźników ryzyka ({total})"
     },
     "markAll": "Oznacz wszystkie jako przeczytane",
     "markRead": "Oznacz jako przeczytane",
@@ -49,6 +54,8 @@
       "announced": "{title} — wdrożenie po oknie zapowiedzi; przejrzyj zmiany wcześniej.",
       "compliance": "{title}: {total} zmian w {systems} systemach — nowe obowiązki mają zadania, zmienione wymagają ponownej walidacji.",
       "executive": "{title}: {total} zmian, {systems} systemów dotkniętych — wymagane decyzje.",
+      "incident": "Waga: {severity} · system: {system}",
+      "kri": "{total} nowych naruszeń, w tym {critical} krytycznych — triaż w widoku Wskaźniki ryzyka.",
       "owner": "{title}: {total} pozycji do zadeklarowania lub ponownej walidacji w Twoich systemach.",
       "risk": "{title}: nowe wymagania krytyczne w produkcji lub propozycje przeglądu klasyfikacji ({total} zmian).",
       "technical": "{title}: zmiany wymagań technicznych ({total})."

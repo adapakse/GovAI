@@ -1,0 +1,118 @@
+{
+  "cols": {
+    "detected": "Otkriveno",
+    "number": "Br.",
+    "owner": "Vlasnik",
+    "severity": "Težina",
+    "status": "Status",
+    "system": "Sustav",
+    "title": "Incident"
+  },
+  "detail": {
+    "actionTitle": "Nova mjera…",
+    "actions": "Korektivne mjere",
+    "addAction": "Dodaj mjeru",
+    "affected": "{n} pogođenih",
+    "agent": "Agent",
+    "apply": "Primijeni",
+    "changeStatus": "Promijeni status",
+    "closed": "Zatvoreno",
+    "closure": "Zatvaranje",
+    "closureEvidence": "Dokaz zatvaranja",
+    "contained": "Obuzdano",
+    "containment": "Obuzdavanje",
+    "containmentHint": "Suspenzija agenta odmah zaustavlja njegov promet u pristupniku; vraćanje je također ovdje.",
+    "description": "Opis",
+    "detected": "Otkriveno",
+    "escalate": "Eskalacija",
+    "escalateNow": "Eskaliraj",
+    "evidenceHint": "Kritični/značajni incident zatvara se dokazom iz knjižnice sustava (izvješće, rezultat testa).",
+    "evidenceNoSystem": "Incident bez sustava UI: dodijelite sustav kako biste naveli dokaz zatvaranja.",
+    "impact": "Učinak",
+    "makerChecker": "Kritični incident zatvara osoba različita od vlasnika i prijavitelja.",
+    "note": "Bilješka (neobavezno)",
+    "owner": "Vlasnik",
+    "pickAgent": "Odaberite agenta…",
+    "pickEvidence": "Odaberite dokaz zatvaranja…",
+    "pickStatus": "Odaberite status…",
+    "release": "Vrati agenta",
+    "reportedBy": "Prijavio/la",
+    "rootCause": "Temeljni uzrok",
+    "rootCausePlaceholder": "Utvrđeni uzrok…",
+    "save": "Spremi",
+    "suspendAgent": "Suspendiraj agenta",
+    "suspendConfirm": "Agent „{agent}” prestat će posluživati pozive. Potvrđujete?",
+    "suspendNow": "Da, suspendiraj",
+    "system": "Sustav UI",
+    "timeline": "Vremenska crta",
+    "toCeo": "na upravu",
+    "toCro": "na CRO"
+  },
+  "escalatedTo": "eskalirano na {to}",
+  "event": {
+    "action": "Dodana korektivna mjera",
+    "contained": "Agent {agent} suspendiran",
+    "created": "Incident prijavljen",
+    "escalated": "Eskalirano na {to_role}",
+    "note": "Bilješka",
+    "released": "Agent {agent} vraćen",
+    "status": "Status: {from} → {to}",
+    "updated": "Podaci ažurirani"
+  },
+  "filters": {
+    "all": "Svi",
+    "anyKind": "Bilo koja vrsta",
+    "anySeverity": "Bilo koja težina",
+    "anySystem": "Bilo koji sustav",
+    "open": "Otvoreni"
+  },
+  "form": {
+    "affected": "Pogođene osobe / klijenti",
+    "cancel": "Odustani",
+    "description": "Opis — što se dogodilo",
+    "impact": "Učinak (na koga i kako)",
+    "noSystem": "Bez sustava UI",
+    "saving": "Spremanje…",
+    "submit": "Prijavi",
+    "title": "Naslov incidenta"
+  },
+  "kind": {
+    "availability": "dostupnost",
+    "compliance": "usklađenost",
+    "cost": "troškovi",
+    "model_behaviour": "ponašanje modela",
+    "other": "ostalo",
+    "pii": "osobni podaci",
+    "security": "sigurnost"
+  },
+  "loading": "Učitavanje…",
+  "none": "Nema incidenata.",
+  "openActions": "{n} otvorenih mjera",
+  "report": "Prijavi incident",
+  "severity": {
+    "critical": "kritičan",
+    "major": "značajan",
+    "minor": "manji"
+  },
+  "source": {
+    "gateway_event": "događaj pristupnika",
+    "kri_breach": "kršenje KRI",
+    "manual": "ručna prijava",
+    "oversight": "nadzor"
+  },
+  "status": {
+    "closed": "zatvoren",
+    "contained": "obuzdan",
+    "investigating": "u analizi",
+    "open": "otvoren",
+    "rejected": "odbijen"
+  },
+  "subtitle": "{critical} kritičnih otvorenih · {escalated} eskaliranih",
+  "systemPanel": {
+    "all": "Svi →",
+    "none": "Nema incidenata za ovaj sustav.",
+    "report": "Prijavi",
+    "title": "Incidenti"
+  },
+  "title": "Incidenti"
+}

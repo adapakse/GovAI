@@ -12,6 +12,8 @@ import { useFormat } from '@/lib/format';
 const PANEL = 'bg-navy rounded-lg border border-blue/30';
 
 function targetOf(n: Notification): string {
+  if (n.kind === 'incident.opened' || n.kind === 'incident.escalated') return n.object_id ? `/incidents/${n.object_id}` : '/incidents';
+  if (n.kind === 'kri.breach') return '/kris';
   if (n.object_type === 'catalog_release' && n.object_id) return `/compliance/changes?release=${n.object_id}`;
   return '/compliance/changes';
 }
@@ -33,6 +35,8 @@ export default function NotificationsPage() {
 
   const kindTitle = (n: Notification) => {
     const p = n.payload as Record<string, unknown>;
+    if (n.kind === 'incident.opened' || n.kind === 'incident.escalated') return t(`notifications.kinds.${n.kind === 'incident.opened' ? 'incident' : 'escalated'}`, { number: `INC-${String(p.seq ?? 0).padStart(4, '0')}`, title: String(p.title ?? '') });
+    if (n.kind === 'kri.breach') return t('notifications.kinds.kri', { total: Number(p.total ?? 0) });
     const key = n.kind === 'catalog.release_announced' ? 'announced' : 'applied';
     return t(`notifications.kinds.${key}`, { jurisdiction: String(p.jurisdiction ?? ''), version: String(p.version ?? '') });
   };
@@ -41,6 +45,8 @@ export default function NotificationsPage() {
     const audience = String(p.audience ?? 'compliance');
     const total = Number(p.total ?? 0);
     const systems = Array.isArray(p.systems) ? p.systems.length : Number(p.systems_affected ?? 0);
+    if (n.kind === 'incident.opened' || n.kind === 'incident.escalated') return t('notifications.summary.incident', { severity: String(p.severity ?? ''), system: String(p.system_name ?? '—') });
+    if (n.kind === 'kri.breach') return t('notifications.summary.kri', { total, critical: Number(p.critical ?? 0) });
     if (n.kind === 'catalog.release_announced') return t('notifications.summary.announced', { title: String(p.title ?? '') });
     return t(`notifications.summary.${audience}`, { total, systems, title: String(p.title ?? '') });
   };

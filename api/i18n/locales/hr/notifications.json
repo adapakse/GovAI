@@ -5,6 +5,8 @@
     "body_announced": "Objavljeno je izdanje kataloga zahtjeva {jurisdiction}/{version} „{title}”. Promjene će se primijeniti u vašoj organizaciji nakon razdoblja najave; detalji u panelu (Regulatorne promjene).",
     "body_compliance": "Izdanje {jurisdiction}/{version} „{title}” je primijenjeno: {total} promjena u {systems} sustava UI. Nove obveze imaju korektivne mjere; izmijenjene zahtijevaju ponovnu potvrdu izjava.",
     "body_executive": "Izdanje {jurisdiction}/{version}: {total} promjena, zahvaćenih sustava: {systems}. Odluke se odnose na kritične praznine ili preispitivanje klasifikacije — detalji u prikazu Uprave.",
+    "body_incident": "Incident „{title}” je zabilježen ili eskaliran. Pojedinosti, vremenska crta i mjere u panelu (Incidenti).",
+    "body_kri": "Zadnji izračun pokazatelja rizika otkrio je {total} novih kršenja pragova ili anomalija. Pojedinosti i trijaža u panelu (Pokazatelji rizika).",
     "body_owner": "Izdanje {jurisdiction}/{version} odnosi se na sustave čiji ste vlasnik: {total} stavki za izjavu ili ponovnu potvrdu.",
     "body_risk": "Izdanje {jurisdiction}/{version} uvodi nove kritične zahtjeve za sustave u produkciji ili prijedloge preispitivanja klasifikacije. Razine rizika nisu automatski promijenjene.",
     "body_technical": "Izdanje {jurisdiction}/{version} mijenja tehničke zahtjeve (zapisi, nadzor, otpornost, registracija). Provjerite konfiguraciju pristupnika i integracija.",
@@ -13,6 +15,8 @@
     "subject_announced": "GOVai: nadolazeće regulatorne promjene — {jurisdiction}/{version}",
     "subject_compliance": "GOVai: regulatorne promjene primijenjene — {jurisdiction}/{version}",
     "subject_executive": "GOVai: sažetak regulatornih promjena — {jurisdiction}/{version}",
+    "subject_incident": "GOVai: incident {title}",
+    "subject_kri": "GOVai: kršenja pokazatelja rizika ({total})",
     "subject_owner": "GOVai: nove obveze za vaše sustave UI — {jurisdiction}/{version}",
     "subject_risk": "GOVai: regulatorne promjene zahtijevaju pozornost rizika — {jurisdiction}/{version}",
     "subject_technical": "GOVai: promjene tehničkih zahtjeva — {jurisdiction}/{version}"

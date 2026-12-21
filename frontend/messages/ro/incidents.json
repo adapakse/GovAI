@@ -1,0 +1,118 @@
+{
+  "cols": {
+    "detected": "Detectat",
+    "number": "Nr.",
+    "owner": "Responsabil",
+    "severity": "Gravitate",
+    "status": "Stare",
+    "system": "Sistem",
+    "title": "Incident"
+  },
+  "detail": {
+    "actionTitle": "Acțiune nouă…",
+    "actions": "Acțiuni corective",
+    "addAction": "Adaugă acțiune",
+    "affected": "{n} afectați",
+    "agent": "Agent",
+    "apply": "Aplică",
+    "changeStatus": "Schimbă starea",
+    "closed": "Închis",
+    "closure": "Închidere",
+    "closureEvidence": "Dovada închiderii",
+    "contained": "Izolat",
+    "containment": "Izolare",
+    "containmentHint": "Suspendarea agentului oprește imediat traficul său în gateway; reactivarea se face tot de aici.",
+    "description": "Descriere",
+    "detected": "Detectat",
+    "escalate": "Escaladare",
+    "escalateNow": "Escaladează",
+    "evidenceHint": "Un incident critic/major se închide cu o dovadă din biblioteca sistemului (raport, rezultat de test).",
+    "evidenceNoSystem": "Incident fără sistem de IA: atribuiți un sistem pentru a indica dovada închiderii.",
+    "impact": "Impact",
+    "makerChecker": "Un incident critic este închis de altă persoană decât responsabilul și raportorul.",
+    "note": "Notă (opțional)",
+    "owner": "Responsabil",
+    "pickAgent": "Alege un agent…",
+    "pickEvidence": "Alege dovada închiderii…",
+    "pickStatus": "Alege o stare…",
+    "release": "Reactivează agentul",
+    "reportedBy": "Raportat de",
+    "rootCause": "Cauza principală",
+    "rootCausePlaceholder": "Cauza stabilită…",
+    "save": "Salvează",
+    "suspendAgent": "Suspendă agentul",
+    "suspendConfirm": "Agentul „{agent}” nu va mai deservi apeluri. Confirmați?",
+    "suspendNow": "Da, suspendă",
+    "system": "Sistem de IA",
+    "timeline": "Cronologie",
+    "toCeo": "către conducere",
+    "toCro": "către CRO"
+  },
+  "escalatedTo": "escaladat către {to}",
+  "event": {
+    "action": "Acțiune corectivă adăugată",
+    "contained": "Agentul {agent} suspendat",
+    "created": "Incident raportat",
+    "escalated": "Escaladat către {to_role}",
+    "note": "Notă",
+    "released": "Agentul {agent} reactivat",
+    "status": "Stare: {from} → {to}",
+    "updated": "Date actualizate"
+  },
+  "filters": {
+    "all": "Toate",
+    "anyKind": "Orice tip",
+    "anySeverity": "Orice gravitate",
+    "anySystem": "Orice sistem",
+    "open": "Deschise"
+  },
+  "form": {
+    "affected": "Persoane / clienți afectați",
+    "cancel": "Anulează",
+    "description": "Descriere — ce s-a întâmplat",
+    "impact": "Impact (cine și cum)",
+    "noSystem": "Fără sistem de IA",
+    "saving": "Se salvează…",
+    "submit": "Raportează",
+    "title": "Titlul incidentului"
+  },
+  "kind": {
+    "availability": "disponibilitate",
+    "compliance": "conformitate",
+    "cost": "costuri",
+    "model_behaviour": "comportamentul modelului",
+    "other": "altele",
+    "pii": "date personale",
+    "security": "securitate"
+  },
+  "loading": "Se încarcă…",
+  "none": "Niciun incident.",
+  "openActions": "{n} acțiuni deschise",
+  "report": "Raportează incident",
+  "severity": {
+    "critical": "critic",
+    "major": "major",
+    "minor": "minor"
+  },
+  "source": {
+    "gateway_event": "eveniment gateway",
+    "kri_breach": "încălcare KRI",
+    "manual": "raportare manuală",
+    "oversight": "supraveghere"
+  },
+  "status": {
+    "closed": "închis",
+    "contained": "izolat",
+    "investigating": "în analiză",
+    "open": "deschis",
+    "rejected": "respins"
+  },
+  "subtitle": "{critical} critice deschise · {escalated} escaladate",
+  "systemPanel": {
+    "all": "Toate →",
+    "none": "Niciun incident pentru acest sistem.",
+    "report": "Raportează",
+    "title": "Incidente"
+  },
+  "title": "Incidente"
+}

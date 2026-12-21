@@ -5,6 +5,8 @@
     "body_announced": "Se ha publicado la versión del catálogo de requisitos {jurisdiction}/{version} «{title}». Los cambios se aplicarán en tu organización tras la ventana de anuncio; detalles en el panel (Cambios normativos).",
     "body_compliance": "La versión {jurisdiction}/{version} «{title}» se ha aplicado: {total} cambios en {systems} sistemas de IA. Las nuevas obligaciones tienen acciones correctivas; las modificadas requieren revalidar las declaraciones.",
     "body_executive": "Versión {jurisdiction}/{version}: {total} cambios, sistemas afectados: {systems}. Las decisiones se refieren a brechas críticas o a la revisión de la clasificación — detalles en la vista de Dirección.",
+    "body_incident": "Se registró o escaló el incidente «{title}». Detalles, cronología y acciones en el panel (Incidentes).",
+    "body_kri": "La última ejecución de indicadores de riesgo detectó {total} nuevas infracciones de umbral o anomalías. Detalles y triaje en el panel (Indicadores de riesgo).",
     "body_owner": "La versión {jurisdiction}/{version} afecta a sistemas de los que eres responsable: {total} elementos que declarar o revalidar.",
     "body_risk": "La versión {jurisdiction}/{version} introduce nuevos requisitos críticos para sistemas en producción o propuestas de revisión de la clasificación. Los niveles de riesgo no se cambiaron automáticamente.",
     "body_technical": "La versión {jurisdiction}/{version} modifica requisitos técnicos (registros, supervisión, robustez, registro). Revisa la configuración de pasarelas e integraciones.",
@@ -13,6 +15,8 @@
     "subject_announced": "GOVai: próximos cambios normativos — {jurisdiction}/{version}",
     "subject_compliance": "GOVai: cambios normativos aplicados — {jurisdiction}/{version}",
     "subject_executive": "GOVai: resumen de cambios normativos — {jurisdiction}/{version}",
+    "subject_incident": "GOVai: incidente {title}",
+    "subject_kri": "GOVai: infracciones de indicadores de riesgo ({total})",
     "subject_owner": "GOVai: nuevas obligaciones para tus sistemas de IA — {jurisdiction}/{version}",
     "subject_risk": "GOVai: cambios normativos que requieren atención de riesgo — {jurisdiction}/{version}",
     "subject_technical": "GOVai: cambios en requisitos técnicos — {jurisdiction}/{version}"

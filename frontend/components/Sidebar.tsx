@@ -16,6 +16,8 @@ const NAV = [
   { href: '/approvals', label: 'approvals', icon: <OversightIcon /> },
   { href: '/agents',    label: 'agents', icon: <AgentsIcon /> },
   { href: '/oversight', label: 'oversight', icon: <OversightIcon /> },
+  { href: '/incidents', label: 'incidents', icon: <OversightIcon /> },
+  { href: '/kris',      label: 'kris', icon: <ReportsIcon /> },
   { href: '/audit',     label: 'audit', icon: <AuditIcon /> },
   { href: '/policies',  label: 'policies', icon: <PoliciesIcon /> },
   { href: '/compliance/changes', label: 'changes', icon: <PoliciesIcon /> },

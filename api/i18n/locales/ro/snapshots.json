@@ -24,6 +24,11 @@
     "evidence_current": "Dovezi curente",
     "evidence_expiring": "Dovezi care expiră/expirate",
     "evidence_review": "Dovezi de revizuit",
+    "incidents_critical": "Incidente critice",
+    "incidents_material": "Incidente semnificative (perioadă)",
+    "incidents_open": "Incidente deschise",
+    "kri_breaches_open": "Încălcări KRI deschise",
+    "kri_critical": "KRI în stare critică",
     "obligations_declared": "Obligații declarate",
     "obligations_gaps": "Lacune în obligații",
     "obligations_validated": "Obligații validate",
@@ -49,6 +54,18 @@
       "production": "producție",
       "risk": "risc",
       "technical": "tehnică"
+    },
+    "incident_status": {
+      "closed": "închis",
+      "contained": "izolat",
+      "investigating": "în analiză",
+      "open": "deschis",
+      "rejected": "respins"
+    },
+    "kri_status": {
+      "critical": "critic",
+      "ok": "în limite",
+      "warn": "avertizare"
     },
     "review": {
       "accepted": "acceptată",
@@ -95,6 +112,7 @@
     "by_stage": "După etapă",
     "cols": {
       "action": "Acțiune",
+      "critical": "Critic",
       "current": "Acum",
       "decided": "Data",
       "decision": "Decizie",
@@ -105,8 +123,10 @@
       "gaps": "Lacune",
       "gates": "Porți în așteptare",
       "gateway": "Gateway",
+      "incident": "Incident",
       "indicator": "Indicator",
       "last_seen": "Ultimul contact",
+      "number": "Nr.",
       "owner": "Responsabil",
       "previous": "Anterior",
       "risk": "Risc",
@@ -121,7 +141,8 @@
       "treatment": "Tratament",
       "valid_until": "Valabilă până la",
       "validated": "Validate",
-      "version": "Versiune"
+      "version": "Versiune",
+      "warn": "Avertizare"
     },
     "compared": "Comparație cu instantaneul anterior al acestei vizualizări.",
     "decisions_title": "Decizii în perioadă",
@@ -129,7 +150,9 @@
     "first": "Primul instantaneu al acestei vizualizări — fără comparație.",
     "footer": "Generat de GOVai din instantaneul {id} (perioadă de {period} zile). Documentul reflectă starea din ziua salvării; instantaneele nu pot fi editate.",
     "gateways_title": "Gateway-uri locale",
+    "incidents_title": "Incidente",
     "kpi_title": "Indicatori",
+    "kris_title": "Indicatori de risc în afara limitelor",
     "meta": "{org} · vizualizare: {kind} · la {date} · întocmit de: {by}",
     "none": "Nicio poziție.",
     "obligations_title": "Obligații per sistem",

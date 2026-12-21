@@ -4,7 +4,10 @@ Dane widoku roli (038) w jednym miejscu — używane przez GET /workspace/{kind}
 """
 from __future__ import annotations
 
+from repositories import incidents_repository as incidents_repo
+from repositories import kri_repository as kri_repo
 from repositories import workspace_repository as repo
+from services.incidents import COMPLIANCE_KINDS, TECHNICAL_KINDS
 
 
 async def build(kind: str) -> dict:
@@ -14,16 +17,22 @@ async def build(kind: str) -> dict:
         out["approvals"] = [a for a in await repo.pending_approvals_by_gate() if "risk" in (a["pending_gates"] or [])]
         out["actions"] = await repo.actions_overview()
         out["obligations"] = await repo.obligations_overview()
+        out["incidents"] = await incidents_repo.overview()
+        out["kris"] = await kri_repo.overview()
     elif kind == "compliance":
         out["obligations"] = await repo.obligations_overview()
         out["evidence"] = await repo.evidence_overview(60)
         out["approvals"] = [a for a in await repo.pending_approvals_by_gate() if "classification" in (a["pending_gates"] or [])]
         out["actions"] = await repo.actions_overview()
         out["reviews_overdue"] = await repo.reviews_overdue()
+        out["incidents"] = await incidents_repo.overview(list(COMPLIANCE_KINDS))
+        out["kris"] = await kri_repo.overview(["compliance"])
     elif kind == "cto":
         out["gateway"] = await repo.gateway_overview(7)
         out["approvals"] = [a for a in await repo.pending_approvals_by_gate() if "technical" in (a["pending_gates"] or [])]
         out["actions"] = await repo.actions_overview()
+        out["incidents"] = await incidents_repo.overview(list(TECHNICAL_KINDS))
+        out["kris"] = await kri_repo.overview(["technical"])
     elif kind == "ceo":
         out["approvals"] = [a for a in await repo.pending_approvals_by_gate() if "production" in (a["pending_gates"] or [])]
         out["risks"] = await repo.risks_overview()
@@ -31,6 +40,10 @@ async def build(kind: str) -> dict:
         out["obligations"] = await repo.obligations_overview()
         out["gateway"] = await repo.gateway_overview(30)
         out["decisions"] = await repo.decisions_recent(90)
+        inc = await incidents_repo.overview()
+        out["incidents"] = {**inc, "items": [i for i in inc["items"] if i["severity"] == "critical"]}
+        kr = await kri_repo.overview()
+        out["kris"] = {**kr, "items": [k for k in kr["items"] if k["last_status"] == "critical"]}
     elif kind == "board":
         risks = await repo.risks_overview()
         actions = await repo.actions_overview()
@@ -45,4 +58,7 @@ async def build(kind: str) -> dict:
         out["gateway"] = {"calls": gateway["calls"], "oversight_pending": gateway["oversight_pending"]}
         out["decisions"] = await repo.decisions_recent(90)
         out["approvals_pending"] = len(await repo.pending_approvals_by_gate())
+        # incydenty istotne (critical/major w kwartale) i naruszenia apetytu — tylko liczby
+        out["incidents"] = {k: v for k, v in (await incidents_repo.overview()).items() if k != "items"}
+        out["kris"] = {k: v for k, v in (await kri_repo.overview()).items() if k != "items"}
     return out

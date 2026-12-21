@@ -24,6 +24,11 @@
     "evidence_current": "Evidenze correnti",
     "evidence_expiring": "Evidenze in scadenza/scadute",
     "evidence_review": "Evidenze da revisionare",
+    "incidents_critical": "Incidenti critici",
+    "incidents_material": "Incidenti rilevanti (periodo)",
+    "incidents_open": "Incidenti aperti",
+    "kri_breaches_open": "Violazioni KRI aperte",
+    "kri_critical": "KRI in stato critico",
     "obligations_declared": "Obblighi dichiarati",
     "obligations_gaps": "Lacune negli obblighi",
     "obligations_validated": "Obblighi validati",
@@ -49,6 +54,18 @@
       "production": "produzione",
       "risk": "rischio",
       "technical": "tecnica"
+    },
+    "incident_status": {
+      "closed": "chiuso",
+      "contained": "contenuto",
+      "investigating": "in analisi",
+      "open": "aperto",
+      "rejected": "respinto"
+    },
+    "kri_status": {
+      "critical": "critico",
+      "ok": "nei limiti",
+      "warn": "avviso"
     },
     "review": {
       "accepted": "accettata",
@@ -95,6 +112,7 @@
     "by_stage": "Per fase",
     "cols": {
       "action": "Azione",
+      "critical": "Critico",
       "current": "Ora",
       "decided": "Data",
       "decision": "Decisione",
@@ -105,8 +123,10 @@
       "gaps": "Lacune",
       "gates": "Gate in attesa",
       "gateway": "Gateway",
+      "incident": "Incidente",
       "indicator": "Indicatore",
       "last_seen": "Ultimo contatto",
+      "number": "N.",
       "owner": "Responsabile",
       "previous": "Precedente",
       "risk": "Rischio",
@@ -121,7 +141,8 @@
       "treatment": "Trattamento",
       "valid_until": "Valida fino al",
       "validated": "Validati",
-      "version": "Versione"
+      "version": "Versione",
+      "warn": "Avviso"
     },
     "compared": "Confronto con lo snapshot precedente di questa vista.",
     "decisions_title": "Decisioni nel periodo",
@@ -129,7 +150,9 @@
     "first": "Primo snapshot di questa vista — nessun confronto.",
     "footer": "Generato da GOVai dallo snapshot {id} (periodo {period} giorni). Il documento riflette lo stato al giorno del salvataggio; gli snapshot non sono modificabili.",
     "gateways_title": "Gateway locali",
+    "incidents_title": "Incidenti",
     "kpi_title": "Indicatori",
+    "kris_title": "Indicatori di rischio fuori limite",
     "meta": "{org} · vista: {kind} · al {date} · preparato da: {by}",
     "none": "Nessun elemento.",
     "obligations_title": "Obblighi per sistema",

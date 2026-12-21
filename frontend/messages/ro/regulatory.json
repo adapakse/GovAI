@@ -32,6 +32,8 @@
     "audience": {
       "compliance": "Conformitate",
       "executive": "conducere",
+      "incident": "incident",
+      "kri": "KRI",
       "owner": "responsabil de sistem",
       "risk": "risc",
       "technical": "IT"
@@ -40,7 +42,10 @@
     "empty": "Nicio notificare.",
     "kinds": {
       "announced": "Modificări de reglementare viitoare — {jurisdiction}/{version}",
-      "applied": "Modificări de reglementare aplicate — {jurisdiction}/{version}"
+      "applied": "Modificări de reglementare aplicate — {jurisdiction}/{version}",
+      "escalated": "Incident {number} escaladat: {title}",
+      "incident": "Incident {number}: {title}",
+      "kri": "Încălcări ale indicatorilor de risc ({total})"
     },
     "markAll": "Marchează toate ca citite",
     "markRead": "Marchează ca citită",
@@ -49,6 +54,8 @@
       "announced": "{title} — aplicare după fereastra de anunț; analizați modificările din timp.",
       "compliance": "{title}: {total} modificări în {systems} sisteme — obligațiile noi au acțiuni, cele modificate necesită revalidare.",
       "executive": "{title}: {total} modificări, {systems} sisteme afectate — decizii necesare.",
+      "incident": "Gravitate: {severity} · sistem: {system}",
+      "kri": "{total} încălcări noi, dintre care {critical} critice — triaj în Indicatori de risc.",
       "owner": "{title}: {total} poziții de declarat sau revalidat în sistemele dvs.",
       "risk": "{title}: cerințe critice noi în producție sau propuneri de revizuire a clasificării ({total} modificări).",
       "technical": "{title}: modificări ale cerințelor tehnice ({total})."

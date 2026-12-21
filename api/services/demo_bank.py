@@ -169,6 +169,33 @@ async def seed(tenant_id: str, created_by: str) -> dict:
                                                 "risk_id": risk_ids["Fałszywe alarmy blokujące klientów"], "owner_user_id": cto,
                                                 "due_date": today + timedelta(days=20)}, cto)
 
+    # Incydenty (etap 2a): jeden zamknięty z dowodem, jeden w toku z zawieszonym agentem; otwarte naruszenie KRI
+    closed_evidence = doc("Raport po incydencie INC: przyczyna — brak maskowania numerów kart w promptach; wdrożono profil PII strict.\n")
+    ev_inc = await repo.insert_evidence(systems["assistant"], title="Raport po incydencie — numery kart w promptach", kind="test_result",
+                                        description="Analiza przyczyn i potwierdzenie wdrożenia maskowania.", file_name="raport_incydent_PII.txt",
+                                        mime="text/plain", content=closed_evidence, sha256=hashlib.sha256(closed_evidence).hexdigest(),
+                                        valid_until=None, uploaded_by=cto, review=("accepted", compliance), requirement_ids=[])
+    cto_name, cro_name = "Marek Zieliński", "Katarzyna Nowak"
+    await repo.insert_incident({
+        "title": "Numery kart w promptach asystenta klienta", "description": "Klient wkleił numer karty; asystent powtórzył go w odpowiedzi.",
+        "severity": "major", "kind": "pii", "status": "closed", "system_id": systems["assistant"], "impact": "2 rozmowy, dane zamaskowane w logach po 40 min",
+        "affected_count": 2, "root_cause": "Profil PII asystenta nie obejmował numerów kart płatniczych.", "owner_user_id": cto,
+        "detected_at": today - timedelta(days=21), "contained_at": today - timedelta(days=21), "closed_at": today - timedelta(days=14),
+        "closure_note": "Profil PII rozszerzony, test regresji zielony.", "closure_evidence_id": ev_inc, "closed_by": compliance,
+        "events": [{"kind": "created", "to_status": "open", "user_id": cto, "user_name": cto_name, "at": today - timedelta(days=21)},
+                   {"kind": "status", "from_status": "open", "to_status": "contained", "note": "Maskowanie włączone ręcznie", "user_id": cto, "user_name": cto_name, "at": today - timedelta(days=21)},
+                   {"kind": "status", "from_status": "contained", "to_status": "closed", "note": "Profil PII rozszerzony, test regresji zielony.", "user_id": compliance, "user_name": "Ewa Lis", "at": today - timedelta(days=14)}],
+    }, cto)
+    await repo.insert_incident({
+        "title": "Wzrost odmów kredytowych dla jednej grupy wiekowej", "description": "KRI sprawiedliwości modelu przekroczył próg po aktualizacji danych.",
+        "severity": "critical", "kind": "model_behaviour", "status": "investigating", "system_id": systems["credit"], "impact": "Ok. 120 decyzji do ponownej weryfikacji",
+        "affected_count": 120, "owner_user_id": cro, "detected_at": today - timedelta(days=2),
+        "events": [{"kind": "created", "to_status": "open", "user_id": cro, "user_name": cro_name, "at": today - timedelta(days=2)},
+                   {"kind": "status", "from_status": "open", "to_status": "investigating", "note": "Zespół walidacji analizuje cechy modelu", "user_id": cro, "user_name": cro_name, "at": today - timedelta(days=1)},
+                   {"kind": "escalated", "note": "Eskalacja do zarządu — możliwa zmiana klasyfikacji", "user_id": cro, "user_name": cro_name, "at": today - timedelta(days=1)}],
+    }, cro)
+    await repo.insert_kri_breach("blocked_ratio", "warn", 7.5, 5, 1)
+
     # Wniosek o pilota dla wykrywania nadużyć: bramki banku dla wysokiego ryzyka (klasyfikacja + technika + ryzyko)
     tpl = await systems_repo.get_template("high", "pilot")
     gates = lc.snapshot_gates(list(tpl["gates"] or [])) if tpl else []
