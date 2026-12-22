@@ -60,7 +60,7 @@ export default function ApprovalsPage() {
                 <td className="px-4 py-3 text-mgray">{r.requested_by_name ?? '—'}</td>
               </tr>,
               <tr key={`${r.id}-threads`}><td colSpan={cols.length} className="px-4 pb-3"><ThreadPanel objectType="lifecycle_request" objectId={r.id} compact /></td></tr>,
-            ])}
+            ]))}
           </tbody>
         </table>
       </div>
