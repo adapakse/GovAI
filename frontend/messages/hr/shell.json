@@ -31,6 +31,7 @@
     "providers": "Pružatelji modela",
     "reports": "Izvješća",
     "settings": "Parametri",
+    "sso": "Jedinstvena prijava",
     "systems": "AI sustavi",
     "tenants": "Organizacije",
     "threads": "Niti",
@@ -45,6 +46,7 @@
     "partner": "Partner",
     "reviewer": "Recenzent"
   },
+  "security": "Sigurnost računa",
   "theme": {
     "dark": "Tamna",
     "label": "Tema",

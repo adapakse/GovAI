@@ -68,6 +68,10 @@ def test_obligations_declare_validate_maker_checker(api, org_a):
 def test_evidence_upload_version_review_download_and_isolation(api, org_a, org_b):
     sid = _system_id(org_a.agent_id)
     req = api.get(f"/ai-systems/{sid}/obligations", headers=auth(org_a.token)).json()["items"][0]["requirement_id"]
+    # stan początkowy: inne testy (np. incydenty 2a) mogą wcześniej dodać dowody do tego samego systemu
+    before_ids = {e["id"] for e in api.get(f"/ai-systems/{sid}/evidence?history=true", headers=auth(org_a.token)).json()}
+    before_count = next(i for i in api.get(f"/ai-systems/{sid}/obligations", headers=auth(org_a.token)).json()["items"]
+                        if i["requirement_id"] == req)["evidence_count"]
     try:
         files = {"file": ("polityka.pdf", io.BytesIO(b"%PDF-1.4 test"), "application/pdf")}
         data = {"title": "Polityka nadzoru", "kind": "policy", "requirement_ids": req, "valid_until": "2027-06-30"}
@@ -88,12 +92,12 @@ def test_evidence_upload_version_review_download_and_isolation(api, org_a, org_b
             ev2 = r.json()
             assert ev2["version"] == 2 and ev2["requirement_ids"] == [req]
             current = api.get(f"/ai-systems/{sid}/evidence", headers=auth(org_a.token)).json()
-            assert [e["id"] for e in current] == [ev2["id"]]
+            assert [e["id"] for e in current if e["id"] not in before_ids] == [ev2["id"]]
             history = api.get(f"/ai-systems/{sid}/evidence?history=true", headers=auth(org_a.token)).json()
-            assert {e["status"] for e in history} == {"current", "superseded"}
+            assert {e["status"] for e in history if e["id"] not in before_ids} == {"current", "superseded"}
             # obowiązek widzi dowód
             ob = next(i for i in api.get(f"/ai-systems/{sid}/obligations", headers=auth(org_a.token)).json()["items"] if i["requirement_id"] == req)
-            assert ob["evidence_count"] == 1
+            assert ob["evidence_count"] == before_count + 1
             # recenzja: autor (it_admin) nie ma compliance.validate; partner akceptuje
             assert api.post(f"/ai-systems/{sid}/evidence/{ev2['id']}/review", headers=auth(org_a.admin_token), json={"status": "accepted"}).status_code == 403
             r = api.post(f"/ai-systems/{sid}/evidence/{ev2['id']}/review", headers=auth(org_a.token), json={"status": "accepted"})

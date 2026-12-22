@@ -249,6 +249,7 @@
     },
     "searchPlaceholder": "Buscar por nombre o slug...",
     "showDeleted": "Mostrar eliminadas ({count})",
+    "ssoBadge": "{provider}: {verified} de {domains} dominios verificados",
     "state": {
       "active": "Activa",
       "deleted": "Eliminada",
@@ -268,6 +269,7 @@
         "status": "Estado",
         "user": "Usuario"
       },
+      "domainVerified": "verificado",
       "empty": "No hay usuarios",
       "loading": "Cargando...",
       "never": "nunca",
@@ -276,13 +278,21 @@
         "message": "¿Asignar una nueva contraseña temporal a {name} ({email})? Sus sesiones actuales se cerrarán.",
         "title": "Restablecer contraseña"
       },
+      "resetMfa": "Restablecer MFA",
+      "resetMfaConfirm": {
+        "message": "La cuenta {email} perderá su aplicación de autenticación y sus códigos de recuperación, y se cerrarán todas sus sesiones. Si la MFA es obligatoria, habrá que configurarla de nuevo en el próximo inicio de sesión.",
+        "title": "¿Restablecer la MFA?"
+      },
       "resetPassword": "Restablecer contraseña",
       "secret": {
         "description": "Contraseña temporal para {email}. El usuario la cambiará en su primer inicio de sesión.",
         "label": "Contraseña temporal",
         "title": "Nueva contraseña temporal"
       },
-      "title": "Usuarios de la organización {name}"
+      "ssoDomains": "Dominios SSO",
+      "ssoExempt": "emergencia",
+      "title": "Usuarios de la organización {name}",
+      "verifyManually": "Verificar manualmente"
     }
   }
 }

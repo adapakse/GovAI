@@ -109,6 +109,13 @@ export default function AuthProvider({ children }: { children: React.ReactNode }
     }
   }, [user, pathname]);
 
+  // MFA wymagane, a nieskonfigurowane (048) — do czasu konfiguracji dostępna jest tylko strona bezpieczeństwa
+  useEffect(() => {
+    if (user?.mfa_setup_required && !user?.must_change_password && pathname !== '/security' && pathname !== LOGIN_PATH) {
+      router.replace('/security');
+    }
+  }, [user, pathname]);
+
   const refreshUser = async () => {
     const u = await apiMe();
     if (u) setUser(u);

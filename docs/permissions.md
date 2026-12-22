@@ -74,3 +74,10 @@ routery już z niego nie korzystają.
 - Ekran „Role i rozdział obowiązków” (CORE-08): role własne, konflikty par ról, przegląd przypisań.
 - Mapowanie grup IdP → role przy SSO (faza 2).
 - Usunięcie kolumny `users.role` po przejściu panelu na `permissions`.
+
+## Logowanie jednokrotne (048)
+
+`sso.manage` — konfiguracja dostawcy SSO organizacji, domen e-mail, kont awaryjnych i odczyt dziennika logowań
+(`/sso/*`). W szablonach: `partner`, `it_admin` (kancelaria), `cto`, `org_admin` (bank). MFA własnego konta
+(`/auth/mfa/*`) nie wymaga uprawnień; wymuszenie MFA dla organizacji to ustawienie `security.require_mfa`
+(zmiana: `settings.edit`). Szczegóły: `docs/sso-mfa.md`.

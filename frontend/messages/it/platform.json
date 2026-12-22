@@ -249,6 +249,7 @@
     },
     "searchPlaceholder": "Cerca per nome o slug...",
     "showDeleted": "Mostra eliminate ({count})",
+    "ssoBadge": "{provider}: {verified} domini verificati su {domains}",
     "state": {
       "active": "Attiva",
       "deleted": "Eliminata",
@@ -268,6 +269,7 @@
         "status": "Stato",
         "user": "Utente"
       },
+      "domainVerified": "verificato",
       "empty": "Nessun utente",
       "loading": "Caricamento...",
       "never": "mai",
@@ -276,13 +278,21 @@
         "message": "Assegnare una nuova password temporanea a {name} ({email})? Le sue sessioni attuali verranno chiuse.",
         "title": "Reimpostazione password"
       },
+      "resetMfa": "Reimposta MFA",
+      "resetMfaConfirm": {
+        "message": "L’account {email} perderà l’app di autenticazione e i codici di recupero e tutte le sue sessioni verranno chiuse. Se l’MFA è obbligatoria, andrà configurata di nuovo al prossimo accesso.",
+        "title": "Reimpostare l’MFA?"
+      },
       "resetPassword": "Reimposta password",
       "secret": {
         "description": "Password temporanea per {email}. L’utente la cambierà al primo accesso.",
         "label": "Password temporanea",
         "title": "Nuova password temporanea"
       },
-      "title": "Utenti dell’organizzazione {name}"
+      "ssoDomains": "Domini SSO",
+      "ssoExempt": "emergenza",
+      "title": "Utenti dell’organizzazione {name}",
+      "verifyManually": "Verifica manualmente"
     }
   }
 }

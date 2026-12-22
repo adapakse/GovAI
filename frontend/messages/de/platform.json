@@ -249,6 +249,7 @@
     },
     "searchPlaceholder": "Nach Name oder Slug suchen...",
     "showDeleted": "Gelöschte anzeigen ({count})",
+    "ssoBadge": "{provider}: {verified} von {domains} Domains verifiziert",
     "state": {
       "active": "Aktiv",
       "deleted": "Gelöscht",
@@ -268,6 +269,7 @@
         "status": "Status",
         "user": "Benutzer"
       },
+      "domainVerified": "verifiziert",
       "empty": "Keine Benutzer",
       "loading": "Wird geladen...",
       "never": "nie",
@@ -276,13 +278,21 @@
         "message": "Ein neues temporäres Passwort für {name} ({email}) vergeben? Die aktuellen Sitzungen werden beendet.",
         "title": "Passwort zurücksetzen"
       },
+      "resetMfa": "MFA zurücksetzen",
+      "resetMfaConfirm": {
+        "message": "Das Konto {email} verliert seine Authenticator-App und Wiederherstellungscodes, alle Sitzungen werden beendet. Ist MFA vorgeschrieben, muss es bei der nächsten Anmeldung neu eingerichtet werden.",
+        "title": "MFA zurücksetzen?"
+      },
       "resetPassword": "Passwort zurücksetzen",
       "secret": {
         "description": "Temporäres Passwort für {email}. Der Benutzer ändert es bei der ersten Anmeldung.",
         "label": "Temporäres Passwort",
         "title": "Neues temporäres Passwort"
       },
-      "title": "Benutzer der Organisation {name}"
+      "ssoDomains": "SSO-Domains",
+      "ssoExempt": "Notfall",
+      "title": "Benutzer der Organisation {name}",
+      "verifyManually": "Manuell verifizieren"
     }
   }
 }

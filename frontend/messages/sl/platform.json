@@ -249,6 +249,7 @@
     },
     "searchPlaceholder": "Iskanje po imenu ali slugu...",
     "showDeleted": "Prikaži izbrisane ({count})",
+    "ssoBadge": "{provider}: preverjenih domen {verified} od {domains}",
     "state": {
       "active": "Aktivna",
       "deleted": "Izbrisana",
@@ -268,6 +269,7 @@
         "status": "Stanje",
         "user": "Uporabnik"
       },
+      "domainVerified": "preverjena",
       "empty": "Ni uporabnikov",
       "loading": "Nalaganje...",
       "never": "nikoli",
@@ -276,13 +278,21 @@
         "message": "Dodeliti novo začasno geslo uporabniku {name} ({email})? Njegove trenutne seje bodo končane.",
         "title": "Ponastavitev gesla"
       },
+      "resetMfa": "Ponastavi MFA",
+      "resetMfaConfirm": {
+        "message": "Račun {email} bo izgubil aplikacijo za preverjanje pristnosti in rezervne kode, vse njegove seje pa bodo končane. Če je MFA obvezen, ga bo treba ob naslednji prijavi nastaviti znova.",
+        "title": "Ponastavim MFA?"
+      },
       "resetPassword": "Ponastavi geslo",
       "secret": {
         "description": "Začasno geslo za {email}. Uporabnik ga bo spremenil ob prvi prijavi.",
         "label": "Začasno geslo",
         "title": "Novo začasno geslo"
       },
-      "title": "Uporabniki organizacije {name}"
+      "ssoDomains": "Domene SSO",
+      "ssoExempt": "nujni primeri",
+      "title": "Uporabniki organizacije {name}",
+      "verifyManually": "Preveri ročno"
     }
   }
 }

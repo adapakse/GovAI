@@ -41,6 +41,17 @@ export function isPasswordChangeRequired(r: Response): boolean {
   return r.status === 403 && r.headers.get('X-GovAI-Error') === 'password_change_required';
 }
 
+// Konto musi mieć MFA, a go nie skonfigurowało (048): API przepuszcza tylko konfigurację MFA
+export function isMfaSetupRequired(r: Response): boolean {
+  return r.status === 403 && r.headers.get('X-GovAI-Error') === 'mfa_setup_required';
+}
+
+export function handleMfaSetupRequired() {
+  if (typeof window !== 'undefined' && window.location.pathname !== '/security') {
+    window.location.href = '/security';
+  }
+}
+
 export function handlePasswordChangeRequired() {
   if (typeof window !== 'undefined' && window.location.pathname !== '/change-password') {
     window.location.href = '/change-password';
@@ -56,6 +67,7 @@ async function request<T>(method: string, path: string, body?: unknown): Promise
   });
   if (r.status === 401) { handle401(); throw new Error('HTTP 401'); }
   if (isPasswordChangeRequired(r)) { handlePasswordChangeRequired(); }
+  if (isMfaSetupRequired(r)) { handleMfaSetupRequired(); }
   if (!r.ok) {
     const err = await r.json().catch(() => ({}));
     throw new Error(errorDetail(err) ?? `${method} ${path} → ${r.status}`);
@@ -1077,6 +1089,23 @@ export const api = {
       get: (kind: WorkspaceKind, id: string) => get<Snapshot>(`/workspace/${kind}/snapshots/${id}`),
     },
   },
+  sso: {
+    get: () => get<SsoSettings>('/sso'),
+    save: (body: SsoConfigInput) => put<SsoSettings>('/sso', body),
+    remove: () => del<{ deleted: boolean }>('/sso'),
+    test: () => post<{ ok: boolean; error?: string; issuer?: string; keys?: number }>('/sso/test'),
+    addDomain: (domain: string) => post<SsoDomain>('/sso/domains', { domain }),
+    removeDomain: (id: string) => del<{ deleted: boolean }>(`/sso/domains/${id}`),
+    verifyDomain: (id: string) => post<{ verified: boolean; txt_name?: string; txt_value?: string }>(`/sso/domains/${id}/verify`),
+    setExempt: (userId: string, exempt: boolean) => put<{ user_id: string; exempt: boolean }>(`/sso/exempt/${userId}`, { exempt }),
+    events: (limit = 100) => get<AuthEvent[]>(`/sso/events?limit=${limit}`),
+  },
+  mfa: {
+    enroll: () => post<{ secret: string; otpauth_uri: string }>('/auth/mfa/enroll'),
+    verify: (code: string) => post<{ mfa_enabled: boolean; recovery_codes: string[] }>('/auth/mfa/verify', { code }),
+    disable: (password: string, code: string) => post<{ mfa_enabled: boolean }>('/auth/mfa/disable', { password, code }),
+    recoveryCodes: (code: string) => post<{ recovery_codes: string[] }>('/auth/mfa/recovery-codes', { code }),
+  },
   platform: {
     tenants: () => get<PlatformTenant[]>('/platform/tenants'),
     createTenant: (body: {
@@ -1089,6 +1118,10 @@ export const api = {
     seedBankDemo: (id: string) => post<BankDemoSeeded>(`/platform/tenants/${id}/demo/bank`),
     resetBankDemo: (id: string) => del<{ agents: number; systems: number; users: number }>(`/platform/tenants/${id}/demo/bank`),
     tenantUsers: (id: string) => get<TenantUser[]>(`/platform/tenants/${id}/users`),
+    resetMfa: (id: string, userId: string) => post<{ mfa_enabled: boolean }>(`/platform/tenants/${id}/users/${userId}/mfa/reset`),
+    tenantSso: (id: string) => get<{ sso: PlatformSsoStatus | null; domains: SsoDomain[] }>(`/platform/tenants/${id}/sso`),
+    verifyTenantDomain: (id: string, domainId: string) =>
+      post<{ verified: boolean; domain: string }>(`/platform/tenants/${id}/sso/domains/${domainId}/verify`),
     resetPassword: (id: string, userId: string) =>
       post<{ temporary_password: string }>(`/platform/tenants/${id}/users/${userId}/reset-password`),
     enter: (id: string) => post<{ access_token: string }>(`/platform/tenants/${id}/enter`),
@@ -1183,6 +1216,7 @@ export interface PlatformTenant {
   deleted_at: string | null;
   users_count: number;
   agents_count: number;
+  sso?: PlatformSsoStatus | null;
 }
 
 export interface TenantCreated {
@@ -1198,6 +1232,39 @@ export interface TenantUser {
   role: UserRole;
   status: UserStatus;
   last_login_at: string | null;
+  mfa_enabled?: boolean;
+  sso_exempt?: boolean;
+  is_super_admin?: boolean;
+}
+
+// SSO i MFA (048)
+export interface PlatformSsoStatus { provider_kind: SsoProviderKind; display_name: string; enabled: boolean; enforce: boolean; domains: number; verified: number }
+export type SsoProviderKind = 'entra' | 'oidc';
+export interface SsoDomain {
+  id: string; domain: string; verified: boolean; verified_at: string | null; verified_by: string | null;
+  txt_name?: string; txt_value?: string;
+}
+export interface SsoConfig {
+  provider_kind: SsoProviderKind; display_name: string; entra_tenant_id: string | null; issuer: string; client_id: string;
+  scopes: string; email_claim: string; name_claim: string; groups_claim: string | null; group_role_map: Record<string, string>;
+  default_role: string; enabled: boolean; enforce: boolean; jit_provisioning: boolean; has_client_secret: boolean;
+  last_test_at: string | null; last_test_ok: boolean | null; last_test_error: string | null;
+}
+export interface SsoSettings {
+  config: SsoConfig | null;
+  domains: SsoDomain[];
+  exempt_users: { id: string; email: string; full_name: string; status: string }[];
+  redirect_uri: string | null;
+}
+export interface SsoConfigInput {
+  provider_kind: SsoProviderKind; display_name: string; entra_tenant_id?: string | null; issuer?: string | null;
+  client_id: string; client_secret?: string | null; scopes?: string; email_claim?: string; name_claim?: string;
+  groups_claim?: string | null; group_role_map?: Record<string, string>; default_role: string;
+  enabled: boolean; enforce: boolean; jit_provisioning: boolean;
+}
+export interface AuthEvent {
+  id: string; user_id: string | null; email: string | null; method: string; result: 'ok' | 'failed';
+  reason: string | null; ip_address: string | null; created_at: string;
 }
 
 export interface PlatformAuditEntry {

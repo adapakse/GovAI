@@ -23,7 +23,7 @@ import pytest
 
 from conftest import (
     API_URL, SLUG_PREFIX, Org, _create_org, _purge_tenants, _token, admin_fetch, admin_val,
-    app_dsn, auth, leaked, login, wait_for,
+    app_dsn, auth, enroll_mfa, leaked, login, mfa_token, wait_for,
 )
 
 DEMO_TENANT_ID = "d0000000-0000-0000-0000-000000000001"
@@ -41,7 +41,10 @@ def super_org() -> Org:
         ("pagination.dashboard_top_agents", 9)))
     try:
         admin_fetch("UPDATE users SET is_super_admin = true WHERE id = $1 RETURNING id", uuid.UUID(org.partner_id))
-        org.token = _token(org.email, org.password)
+        # Super-admin musi mieć MFA (048): sesja hasłowa bez MFA pozwala tylko na konfigurację MFA
+        restricted = _token(org.email, org.password)
+        org.mfa_secret, org.recovery_codes = enroll_mfa(restricted)
+        org.token = mfa_token(org.email, org.password, org.mfa_secret)
         org.admin_token = _token(org.admin_email, org.admin_password)
         yield org
     finally:

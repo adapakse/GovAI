@@ -249,6 +249,7 @@
     },
     "searchPlaceholder": "Rechercher par nom ou slug...",
     "showDeleted": "Afficher les organisations supprimées ({count})",
+    "ssoBadge": "{provider} : {verified} domaines vérifiés sur {domains}",
     "state": {
       "active": "Active",
       "deleted": "Supprimée",
@@ -268,6 +269,7 @@
         "status": "Statut",
         "user": "Utilisateur"
       },
+      "domainVerified": "vérifié",
       "empty": "Aucun utilisateur",
       "loading": "Chargement...",
       "never": "jamais",
@@ -276,13 +278,21 @@
         "message": "Attribuer un nouveau mot de passe temporaire à {name} ({email}) ? Ses sessions en cours seront fermées.",
         "title": "Réinitialiser le mot de passe"
       },
+      "resetMfa": "Réinitialiser la MFA",
+      "resetMfaConfirm": {
+        "message": "Le compte {email} perdra son application d’authentification et ses codes de secours, et toutes ses sessions seront fermées. Si la MFA est obligatoire, elle devra être reconfigurée à la prochaine connexion.",
+        "title": "Réinitialiser la MFA ?"
+      },
       "resetPassword": "Réinitialiser le mot de passe",
       "secret": {
         "description": "Mot de passe temporaire pour {email}. L’utilisateur le modifiera lors de sa première connexion.",
         "label": "Mot de passe temporaire",
         "title": "Nouveau mot de passe temporaire"
       },
-      "title": "Utilisateurs de l’organisation {name}"
+      "ssoDomains": "Domaines SSO",
+      "ssoExempt": "secours",
+      "title": "Utilisateurs de l’organisation {name}",
+      "verifyManually": "Vérifier manuellement"
     }
   }
 }

@@ -31,6 +31,7 @@
     "providers": "Furnizori de modele",
     "reports": "Rapoarte",
     "settings": "Parametri",
+    "sso": "Autentificare unică",
     "systems": "Sisteme AI",
     "tenants": "Organizații",
     "threads": "Fire",
@@ -45,6 +46,7 @@
     "partner": "Partener",
     "reviewer": "Evaluator"
   },
+  "security": "Securitatea contului",
   "theme": {
     "dark": "Întunecată",
     "label": "Temă",

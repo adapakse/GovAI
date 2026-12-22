@@ -44,6 +44,17 @@ PASSWORD_CHANGE_ALLOWED = frozenset({
     ("PUT", "/auth/me/locale"),
 })
 
+# Konto, które musi mieć MFA (super-admin; organizacja z security.require_mfa), a go nie skonfigurowało, po
+# zalogowaniu hasłem ma dostęp tylko do konfiguracji MFA (048) — 403 z X-GovAI-Error: mfa_setup_required.
+MFA_SETUP_ALLOWED = frozenset({
+    ("GET", "/auth/me"),
+    ("POST", "/auth/mfa/enroll"),
+    ("POST", "/auth/mfa/verify"),
+    ("POST", "/auth/logout"),
+    ("PUT", "/auth/me/locale"),
+    ("PUT", "/auth/me/theme"),
+})
+
 ROLE_HIERARCHY = {
     "partner":            5,
     "it_admin":           4,
@@ -72,6 +83,11 @@ class CurrentUser:
     home_tenant_id: str = ""
     # Suma uprawnień aktywnych ról użytkownika (migracja 031; kody w services.permissions)
     permissions: frozenset = frozenset()
+    # Sposób uwierzytelnienia sesji (048): pwd | mfa | sso; tokeny sprzed 048 bez claimu = pwd
+    amr: str = "pwd"
+    mfa_enabled: bool = False
+    # Ustalane w get_current_user (ustawienie organizacji): sesja ograniczona do konfiguracji MFA
+    mfa_setup_required: bool = False
 
     def has_role(self, *roles: str) -> bool:
         return self.role in roles
@@ -133,6 +149,8 @@ async def authenticate_token(token: str, host: Optional[str] = None) -> CurrentU
         must_change_password=bool(user.get("must_change_password")),
         home_tenant_id=str(user["tenant_id"]),
         permissions=permissions,
+        amr=str(payload.get("amr") or "pwd"),
+        mfa_enabled=bool(user.get("mfa_enabled")),
     )
 
     if act_tenant_id:
@@ -184,6 +202,19 @@ async def get_current_user(
             )
 
     async with tenant_db(user.tenant_id):
+        # MFA wymagane, a niekonfigurowane — tylko w sesji hasłowej (sesja SSO ma MFA u dostawcy tożsamości).
+        # Wymóg organizacji czytany w kontekście organizacji macierzystej konta; super-admin — zawsze.
+        if user.amr != "sso" and not user.mfa_enabled and not user.must_change_password:
+            from services import mfa as mfa_service
+            if user.is_super_admin or (not user.acting_as and mfa_service.required(False)):
+                user.mfa_setup_required = True
+                route = request.scope.get("route")
+                if (request.method, getattr(route, "path", None)) not in MFA_SETUP_ALLOWED:
+                    raise HTTPException(
+                        status_code=status.HTTP_403_FORBIDDEN,
+                        detail=t("auth.errors.mfa_setup_required"),
+                        headers={"X-GovAI-Error": "mfa_setup_required"},
+                    )
         # Bez obsługiwanego Accept-Language — domyślny język organizacji
         # (LocaleMiddleware zna tylko domyślny język platformy).
         if not match_locale(request.headers.get("accept-language")):

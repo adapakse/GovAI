@@ -118,7 +118,7 @@ async def copy_template_policies(tenant_id: str, created_by: str) -> int:
 
 async def list_tenant_users(tenant_id: str) -> list:
     return await get_pool().fetch(
-        """SELECT id, email, full_name, role, status, last_login_at
+        """SELECT id, email, full_name, role, status, last_login_at, mfa_enabled, sso_exempt, is_super_admin
            FROM users WHERE tenant_id = $1 ORDER BY full_name""",
         tenant_id,
     )

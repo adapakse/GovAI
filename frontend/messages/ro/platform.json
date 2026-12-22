@@ -249,6 +249,7 @@
     },
     "searchPlaceholder": "Căutați după nume sau slug...",
     "showDeleted": "Afișează șterse ({count})",
+    "ssoBadge": "{provider}: {verified} din {domains} domenii verificate",
     "state": {
       "active": "Activă",
       "deleted": "Ștearsă",
@@ -268,6 +269,7 @@
         "status": "Stare",
         "user": "Utilizator"
       },
+      "domainVerified": "verificat",
       "empty": "Niciun utilizator",
       "loading": "Se încarcă...",
       "never": "niciodată",
@@ -276,13 +278,21 @@
         "message": "Emiteți o parolă temporară nouă pentru {name} ({email})? Sesiunile sale curente vor fi încheiate.",
         "title": "Resetarea parolei"
       },
+      "resetMfa": "Resetează MFA",
+      "resetMfaConfirm": {
+        "message": "Contul {email} va pierde aplicația de autentificare și codurile de recuperare, iar toate sesiunile lui vor fi închise. Dacă MFA este obligatorie, va trebui configurată din nou la următoarea autentificare.",
+        "title": "Resetezi MFA?"
+      },
       "resetPassword": "Resetează parola",
       "secret": {
         "description": "Parolă temporară pentru {email}. Utilizatorul o va schimba la prima autentificare.",
         "label": "Parolă temporară",
         "title": "Parolă temporară nouă"
       },
-      "title": "Utilizatorii organizației {name}"
+      "ssoDomains": "Domenii SSO",
+      "ssoExempt": "urgență",
+      "title": "Utilizatorii organizației {name}",
+      "verifyManually": "Verifică manual"
     }
   }
 }

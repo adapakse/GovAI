@@ -8,9 +8,11 @@
     "start": "next start -p 3000 --hostname 0.0.0.0"
   },
   "dependencies": {
+    "@types/qrcode": "1.5.5",
     "date-fns": "^3.6.0",
     "next": "14.2.15",
     "next-intl": "^3.26.5",
+    "qrcode": "1.5.4",
     "react": "^18",
     "react-dom": "^18",
     "recharts": "^2.12.7"

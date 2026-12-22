@@ -39,6 +39,7 @@ const ADMIN_NAV: { href: string; label: string; icon: React.ReactNode; access: N
   { href: '/demo',             label: 'demo', icon: <DemoIcon />, access: 'all' },
   { href: '/settings',         label: 'settings', icon: <SettingsIcon />, access: 'all' },
   { href: '/users',            label: 'users', icon: <UsersIcon />, access: 'orgAdmin' },
+  { href: '/sso',              label: 'sso', icon: <KeyIcon />, access: 'all' },
   { href: '/api-keys',         label: 'apiKeys', icon: <KeyIcon />, access: 'orgAdmin' },
   { href: '/gateways',         label: 'gateways', icon: <ProvidersIcon />, access: 'orgAdmin' },
   { href: '/platform/tenants', label: 'tenants', icon: <TenantsIcon />, access: 'superAdmin' },
@@ -62,6 +63,8 @@ export default function Sidebar() {
   const adminNav = ADMIN_NAV.filter(({ href, access }) => {
     // Symulator (/demo) tylko w organizacji demo — API i tak zwraca 403 dla pozostałych
     if (href === '/demo') return user?.tenant?.is_demo === true;
+    // Logowanie jednokrotne (048) — tylko z uprawnieniem sso.manage
+    if (href === '/sso') return (user?.permissions ?? []).includes('sso.manage');
     if (access === 'orgAdmin') return isOrgAdmin;
     if (access === 'superAdmin') return isPlatformAdmin;
     return true;
@@ -224,7 +227,12 @@ export default function Sidebar() {
             <ThemePicker />
           </div>
         )}
-        {/* Wszystkie konta mają lokalne hasło (brak SSO/LDAP) — link dla każdego zalogowanego */}
+        {/* Bezpieczeństwo konta (MFA) i zmiana hasła — konta SSO też mają hasło lokalne (konto awaryjne) */}
+        {user && (
+          <Link href="/security" className="block mb-1.5 text-mgray/50 hover:text-white transition-colors">
+            {t('security')}
+          </Link>
+        )}
         {user && (
           <Link
             href="/change-password"
