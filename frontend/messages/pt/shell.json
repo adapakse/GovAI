@@ -9,6 +9,20 @@
     "description": "Conformidade com o EU AI Act | Gateway de segurança | Supervisão humana",
     "title": "GOVai — Plataforma de governação de agentes de IA"
   },
+  "mySettings": {
+    "account": "Conta",
+    "email": "E-mail",
+    "name": "Nome completo",
+    "openSecurity": "Gerir a autenticação de dois fatores",
+    "organization": "Organização",
+    "passwordHint": "A sua palavra-passe de acesso ao GOVai. Com início de sessão por SSO, só é usada na conta de emergência.",
+    "preferences": "Preferências",
+    "preferencesHint": "O idioma e o tema ficam guardados no seu perfil e aplicam-se em qualquer dispositivo.",
+    "role": "Função",
+    "securityHint": "Autenticação de dois fatores (aplicação de autenticação) e códigos de recuperação.",
+    "subtitle": "A sua conta, as preferências e a segurança do início de sessão.",
+    "title": "As minhas definições"
+  },
   "nav": {
     "admin": "Administração",
     "agents": "Agentes",
@@ -24,6 +38,7 @@
     "gateways": "Gateways",
     "incidents": "Incidentes",
     "kris": "Indicadores de risco",
+    "mySettings": "As minhas definições",
     "notifications": "Notificações",
     "oversight": "Supervisão",
     "platformAudit": "Registo da plataforma",

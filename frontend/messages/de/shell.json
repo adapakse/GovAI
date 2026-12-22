@@ -9,6 +9,20 @@
     "description": "Konformität mit dem EU AI Act | Sicherheits-Gateway | Menschliche Aufsicht",
     "title": "GOVai — Plattform für das Management von KI-Agenten"
   },
+  "mySettings": {
+    "account": "Konto",
+    "email": "E-Mail",
+    "name": "Vollständiger Name",
+    "openSecurity": "Zwei-Faktor-Authentifizierung verwalten",
+    "organization": "Organisation",
+    "passwordHint": "Ihr Anmeldepasswort für GOVai. Bei SSO-Anmeldung wird das Passwort nur für das Notfallkonto verwendet.",
+    "preferences": "Einstellungen",
+    "preferencesHint": "Sprache und Design werden in Ihrem Profil gespeichert und gelten auf jedem Gerät.",
+    "role": "Rolle",
+    "securityHint": "Zwei-Faktor-Authentifizierung (Authenticator-App) und Wiederherstellungscodes.",
+    "subtitle": "Ihr Konto, Ihre Einstellungen und die Anmeldesicherheit.",
+    "title": "Meine Einstellungen"
+  },
   "nav": {
     "admin": "Admin",
     "agents": "KI-Agenten",
@@ -24,6 +38,7 @@
     "gateways": "Gateways",
     "incidents": "Vorfälle",
     "kris": "Risikoindikatoren",
+    "mySettings": "Meine Einstellungen",
     "notifications": "Benachrichtigungen",
     "oversight": "Aufsicht",
     "platformAudit": "Plattformprotokoll",

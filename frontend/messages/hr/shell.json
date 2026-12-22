@@ -9,6 +9,20 @@
     "description": "Usklađenost s EU AI Actom | Sigurnosni pristupnik | Ljudski nadzor",
     "title": "GOVai — Platforma za upravljanje AI agentima"
   },
+  "mySettings": {
+    "account": "Račun",
+    "email": "E-pošta",
+    "name": "Ime i prezime",
+    "openSecurity": "Upravljanje dvofaktorskom autentifikacijom",
+    "organization": "Organizacija",
+    "passwordHint": "Lozinka za prijavu u GOVai. Pri prijavi putem SSO-a lozinka se koristi samo za račun za hitne slučajeve.",
+    "preferences": "Postavke",
+    "preferencesHint": "Jezik i tema spremaju se u vaš profil i vrijede na svim uređajima.",
+    "role": "Uloga",
+    "securityHint": "Dvofaktorska autentifikacija (aplikacija za autentifikaciju) i kodovi za oporavak.",
+    "subtitle": "Vaš račun, postavke i sigurnost prijave.",
+    "title": "Moje postavke"
+  },
   "nav": {
     "admin": "Administracija",
     "agents": "Agenti",
@@ -24,6 +38,7 @@
     "gateways": "Pristupnici",
     "incidents": "Incidenti",
     "kris": "Pokazatelji rizika",
+    "mySettings": "Moje postavke",
     "notifications": "Obavijesti",
     "oversight": "Nadzor",
     "platformAudit": "Dnevnik platforme",

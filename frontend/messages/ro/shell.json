@@ -9,6 +9,20 @@
     "description": "Conformitate cu EU AI Act | Gateway de securitate | Supraveghere umană",
     "title": "GOVai — Platformă de guvernanță a agenților AI"
   },
+  "mySettings": {
+    "account": "Cont",
+    "email": "E-mail",
+    "name": "Nume complet",
+    "openSecurity": "Gestionează autentificarea în doi pași",
+    "organization": "Organizație",
+    "passwordHint": "Parola de autentificare în GOVai. La autentificarea prin SSO, parola se folosește doar pentru contul de urgență.",
+    "preferences": "Preferințe",
+    "preferencesHint": "Limba și tema se salvează în profilul tău și se aplică pe orice dispozitiv.",
+    "role": "Rol",
+    "securityHint": "Autentificare în doi pași (aplicație de autentificare) și coduri de recuperare.",
+    "subtitle": "Contul tău, preferințele și securitatea autentificării.",
+    "title": "Setările mele"
+  },
   "nav": {
     "admin": "Administrare",
     "agents": "Agenți",
@@ -24,6 +38,7 @@
     "gateways": "Gateway-uri",
     "incidents": "Incidente",
     "kris": "Indicatori de risc",
+    "mySettings": "Setările mele",
     "notifications": "Notificări",
     "oversight": "Supraveghere",
     "platformAudit": "Jurnalul platformei",

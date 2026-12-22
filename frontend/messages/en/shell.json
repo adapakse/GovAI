@@ -9,6 +9,20 @@
     "description": "EU AI Act Compliance | Security Gateway | Human Oversight",
     "title": "GOVai — AI Agent Governance Platform"
   },
+  "mySettings": {
+    "account": "Account",
+    "email": "Email",
+    "name": "Full name",
+    "openSecurity": "Manage two-factor authentication",
+    "organization": "Organisation",
+    "passwordHint": "Your GOVai sign-in password. With SSO sign-in, the password is used only for the break-glass account.",
+    "preferences": "Preferences",
+    "preferencesHint": "Language and theme are saved in your profile and apply on every device.",
+    "role": "Role",
+    "securityHint": "Two-factor authentication (authenticator app) and recovery codes.",
+    "subtitle": "Your account, preferences and sign-in security.",
+    "title": "My settings"
+  },
   "nav": {
     "admin": "Admin",
     "agents": "Agents",
@@ -24,6 +38,7 @@
     "gateways": "Gateways",
     "incidents": "Incidents",
     "kris": "Risk indicators",
+    "mySettings": "My settings",
     "notifications": "Notifications",
     "oversight": "Oversight",
     "platformAudit": "Platform log",

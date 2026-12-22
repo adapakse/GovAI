@@ -9,6 +9,20 @@
     "description": "Conformità all'EU AI Act | Gateway di sicurezza | Sorveglianza umana",
     "title": "GOVai — Piattaforma di governance degli agenti AI"
   },
+  "mySettings": {
+    "account": "Account",
+    "email": "E-mail",
+    "name": "Nome e cognome",
+    "openSecurity": "Gestisci l’autenticazione a due fattori",
+    "organization": "Organizzazione",
+    "passwordHint": "La password di accesso a GOVai. Con l’accesso SSO la password si usa solo per l’account di emergenza.",
+    "preferences": "Preferenze",
+    "preferencesHint": "Lingua e tema vengono salvati nel tuo profilo e valgono su ogni dispositivo.",
+    "role": "Ruolo",
+    "securityHint": "Autenticazione a due fattori (app di autenticazione) e codici di recupero.",
+    "subtitle": "Il tuo account, le preferenze e la sicurezza di accesso.",
+    "title": "Le mie impostazioni"
+  },
   "nav": {
     "admin": "Admin",
     "agents": "Agenti",
@@ -24,6 +38,7 @@
     "gateways": "Gateway",
     "incidents": "Incidenti",
     "kris": "Indicatori di rischio",
+    "mySettings": "Le mie impostazioni",
     "notifications": "Notifiche",
     "oversight": "Sorveglianza",
     "platformAudit": "Registro piattaforma",

@@ -9,6 +9,20 @@
     "description": "Zgodność z EU AI Act | Bramka Bezpieczeństwa | Nadzór Człowieka",
     "title": "GOVai — Platforma Zarządzania Agentami AI"
   },
+  "mySettings": {
+    "account": "Konto",
+    "email": "E-mail",
+    "name": "Imię i nazwisko",
+    "openSecurity": "Zarządzaj uwierzytelnianiem dwuskładnikowym",
+    "organization": "Organizacja",
+    "passwordHint": "Hasło do logowania w GOVai. Przy logowaniu przez SSO hasło jest używane tylko na koncie awaryjnym.",
+    "preferences": "Preferencje",
+    "preferencesHint": "Język i motyw zapisują się w Twoim profilu i obowiązują na każdym urządzeniu.",
+    "role": "Rola",
+    "securityHint": "Uwierzytelnianie dwuskładnikowe (aplikacja uwierzytelniająca) i kody zapasowe.",
+    "subtitle": "Twoje konto, preferencje i bezpieczeństwo logowania.",
+    "title": "Moje ustawienia"
+  },
   "nav": {
     "admin": "Admin",
     "agents": "Agenci",
@@ -24,6 +38,7 @@
     "gateways": "Bramki",
     "incidents": "Incydenty",
     "kris": "Wskaźniki ryzyka",
+    "mySettings": "Moje ustawienia",
     "notifications": "Powiadomienia",
     "oversight": "Nadzór",
     "platformAudit": "Dziennik platformy",

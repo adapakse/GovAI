@@ -9,6 +9,20 @@
     "description": "Skladnost z EU AI Act | Varnostni prehod | Človeški nadzor",
     "title": "GOVai — Platforma za upravljanje agentov UI"
   },
+  "mySettings": {
+    "account": "Račun",
+    "email": "E-pošta",
+    "name": "Ime in priimek",
+    "openSecurity": "Upravljanje dvostopenjskega preverjanja pristnosti",
+    "organization": "Organizacija",
+    "passwordHint": "Geslo za prijavo v GOVai. Pri prijavi prek SSO se geslo uporablja samo za račun za nujne primere.",
+    "preferences": "Nastavitve",
+    "preferencesHint": "Jezik in tema se shranita v vaš profil in veljata na vseh napravah.",
+    "role": "Vloga",
+    "securityHint": "Dvostopenjsko preverjanje pristnosti (aplikacija za preverjanje) in obnovitvene kode.",
+    "subtitle": "Vaš račun, nastavitve in varnost prijave.",
+    "title": "Moje nastavitve"
+  },
   "nav": {
     "admin": "Skrbništvo",
     "agents": "Agenti",
@@ -24,6 +38,7 @@
     "gateways": "Prehodi",
     "incidents": "Incidenti",
     "kris": "Kazalniki tveganja",
+    "mySettings": "Moje nastavitve",
     "notifications": "Obvestila",
     "oversight": "Nadzor",
     "platformAudit": "Dnevnik platforme",
