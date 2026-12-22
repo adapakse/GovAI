@@ -249,6 +249,7 @@
     },
     "searchPlaceholder": "Pretraži po nazivu ili slugu...",
     "showDeleted": "Prikaži izbrisane ({count})",
+    "ssoBadge": "{provider}: potvrđeno {verified} od {domains} domena",
     "state": {
       "active": "Aktivna",
       "deleted": "Izbrisana",
@@ -268,6 +269,7 @@
         "status": "Status",
         "user": "Korisnik"
       },
+      "domainVerified": "potvrđena",
       "empty": "Nema korisnika",
       "loading": "Učitavanje...",
       "never": "nikad",
@@ -276,13 +278,21 @@
         "message": "Dodijeliti novu privremenu lozinku korisniku {name} ({email})? Njegove trenutne sesije bit će prekinute.",
         "title": "Resetiranje lozinke"
       },
+      "resetMfa": "Poništi MFA",
+      "resetMfaConfirm": {
+        "message": "Račun {email} izgubit će aplikaciju za autentifikaciju i pričuvne kodove, a sve njegove sesije bit će završene. Ako je MFA obavezan, trebat će ga ponovno postaviti pri sljedećoj prijavi.",
+        "title": "Poništiti MFA?"
+      },
       "resetPassword": "Resetiraj lozinku",
       "secret": {
         "description": "Privremena lozinka za {email}. Korisnik će je promijeniti pri prvoj prijavi.",
         "label": "Privremena lozinka",
         "title": "Nova privremena lozinka"
       },
-      "title": "Korisnici organizacije {name}"
+      "ssoDomains": "Domene SSO",
+      "ssoExempt": "hitni slučajevi",
+      "title": "Korisnici organizacije {name}",
+      "verifyManually": "Potvrdi ručno"
     }
   }
 }

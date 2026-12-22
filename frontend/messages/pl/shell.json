@@ -31,6 +31,7 @@
     "providers": "Providerzy",
     "reports": "Raporty",
     "settings": "Parametry",
+    "sso": "Logowanie SSO",
     "systems": "Systemy AI",
     "tenants": "Organizacje",
     "threads": "Wątki",
@@ -45,6 +46,7 @@
     "partner": "Partner",
     "reviewer": "Recenzent"
   },
+  "security": "Bezpieczeństwo konta",
   "theme": {
     "dark": "Ciemny",
     "label": "Motyw",

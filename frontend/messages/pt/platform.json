@@ -249,6 +249,7 @@
     },
     "searchPlaceholder": "Pesquisar por nome ou slug...",
     "showDeleted": "Mostrar eliminadas ({count})",
+    "ssoBadge": "{provider}: {verified} de {domains} domínios verificados",
     "state": {
       "active": "Ativa",
       "deleted": "Eliminada",
@@ -268,6 +269,7 @@
         "status": "Estado",
         "user": "Utilizador"
       },
+      "domainVerified": "verificado",
       "empty": "Sem utilizadores",
       "loading": "A carregar...",
       "never": "nunca",
@@ -276,13 +278,21 @@
         "message": "Emitir uma nova palavra-passe temporária para {name} ({email})? As sessões atuais serão terminadas.",
         "title": "Repor palavra-passe"
       },
+      "resetMfa": "Repor MFA",
+      "resetMfaConfirm": {
+        "message": "A conta {email} perderá a aplicação autenticadora e os códigos de recuperação, e todas as suas sessões serão terminadas. Se a MFA for obrigatória, terá de ser configurada de novo no próximo início de sessão.",
+        "title": "Repor a MFA?"
+      },
       "resetPassword": "Repor palavra-passe",
       "secret": {
         "description": "Palavra-passe temporária para {email}. O utilizador irá alterá-la no primeiro início de sessão.",
         "label": "Palavra-passe temporária",
         "title": "Nova palavra-passe temporária"
       },
-      "title": "Utilizadores da organização {name}"
+      "ssoDomains": "Domínios SSO",
+      "ssoExempt": "emergência",
+      "title": "Utilizadores da organização {name}",
+      "verifyManually": "Verificar manualmente"
     }
   }
 }

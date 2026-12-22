@@ -158,6 +158,13 @@ INSERT_FOREIGN = {
     "decisions": ("INSERT INTO decisions (tenant_id, seq, title, body, outcome) VALUES ($1, 999999, 'rls-x', 'management', 'approved')", ()),
     "commitments": ("INSERT INTO commitments (tenant_id, title) VALUES ($1, 'rls-x')", ()),
     "committees": ("INSERT INTO committees (tenant_id, name, mandate) VALUES ($1, 'rls-x', 'custom')", ()),
+    # SSO i MFA (048)
+    "tenant_sso": ("INSERT INTO tenant_sso (tenant_id, provider_kind, display_name, issuer, client_id) "
+                   "VALUES ($1, 'oidc', 'rls-x', 'https://idp.rls.test', 'x')", ()),
+    "tenant_sso_domains": ("INSERT INTO tenant_sso_domains (tenant_id, domain) VALUES ($1, 'rls-x.invalid')", ()),
+    "user_recovery_codes": ("INSERT INTO user_recovery_codes (tenant_id, user_id, code_hash) "
+                            "VALUES ($1, (SELECT id FROM users LIMIT 1), 'x')", ()),
+    "auth_events": ("INSERT INTO auth_events (tenant_id, method, result) VALUES ($1, 'password', 'failed')", ()),
 }
 
 

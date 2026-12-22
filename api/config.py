@@ -62,6 +62,11 @@ class Settings(BaseSettings):
     llm_fake: bool = False
     # Adres panelu w treści powiadomień, gdy brak TENANT_BASE_DOMAINS (instancja dedykowana), np. https://govai.firma.pl
     panel_base_url: str = ""
+    # SSO (048): adres, pod którym przeglądarka wraca od dostawcy tożsamości ({base}/api/auth/sso/callback —
+    # ten adres rejestruje się w Entra / Okta / Google); pusty = panel_base_url.
+    sso_redirect_base: str = ""
+    # SSO: zgoda na wystawcę OIDC po http (wyłącznie testy z podstawionym dostawcą w sieci docker; produkcja = https)
+    sso_allow_http: bool = False
 
     @property
     def tenant_base_domains(self) -> list[str]:

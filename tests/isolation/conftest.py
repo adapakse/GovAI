@@ -308,6 +308,40 @@ def _token(email: str, password: str) -> str:
     return r.json()["access_token"]
 
 
+# ── MFA TOTP (048): kod jak w aplikacji uwierzytelniającej (RFC 6238, SHA1, 6 cyfr, 30 s) ──────────────
+
+def totp_code(secret: str, offset_steps: int = 0) -> str:
+    import base64, hmac as _hmac, struct
+    key = base64.b32decode(secret.upper() + "=" * (-len(secret) % 8))
+    step = int(time.time() // 30) + offset_steps
+    digest = _hmac.new(key, struct.pack(">Q", step), hashlib.sha1).digest()
+    o = digest[-1] & 0x0F
+    return str((struct.unpack(">I", digest[o:o + 4])[0] & 0x7FFFFFFF) % 1_000_000).zfill(6)
+
+
+def enroll_mfa(token: str) -> tuple[str, list[str]]:
+    """Konfiguracja MFA na zalogowanym koncie: sekret + kody zapasowe. Potwierdza kodem z poprzedniego kroku,
+    żeby kolejne logowanie mogło użyć kodu bieżącego (ochrona przed ponownym użyciem kroku)."""
+    with httpx.Client(base_url=API_URL, timeout=30) as c:
+        r = c.post("/auth/mfa/enroll", headers={"Authorization": f"Bearer {token}"})
+        assert r.status_code == 200, f"enroll: {r.status_code} {r.text}"
+        secret = r.json()["secret"]
+        r = c.post("/auth/mfa/verify", headers={"Authorization": f"Bearer {token}"},
+                   json={"code": totp_code(secret, -1)})
+        assert r.status_code == 200, f"verify: {r.status_code} {r.text}"
+        return secret, r.json()["recovery_codes"]
+
+
+def mfa_token(email: str, password: str, secret: str, offset_steps: int = 0) -> str:
+    """Logowanie dwuetapowe: hasło → mfa_token → kod TOTP → access token."""
+    r = login(email, password)
+    assert r.status_code == 200 and r.json().get("mfa_required"), f"login: {r.status_code} {r.text}"
+    with httpx.Client(base_url=API_URL, timeout=30) as c:
+        r2 = c.post("/auth/login/mfa", json={"mfa_token": r.json()["mfa_token"], "code": totp_code(secret, offset_steps)})
+    assert r2.status_code == 200, f"login/mfa: {r2.status_code} {r2.text}"
+    return r2.json()["access_token"]
+
+
 @pytest.fixture(scope="session")
 def orgs():
     run_id = secrets.token_hex(4)

@@ -27,6 +27,13 @@ export interface AuthUser extends LocalePreference {
   // Kody ról (user_roles) i dostępne widoki ról (z uprawnień) — menu „Widoki ról” (1g)
   roles?: string[];
   workspaces?: WorkspaceKind[];
+  // MFA i SSO (048): sposób logowania sesji, stan MFA, sesja ograniczona do konfiguracji MFA
+  auth_method?: 'pwd' | 'mfa' | 'sso';
+  mfa_enabled?: boolean;
+  mfa_required?: boolean;
+  mfa_setup_required?: boolean;
+  recovery_codes_left?: number;
+  sso_exempt?: boolean;
 }
 
 export interface AuthTenant {
@@ -34,6 +41,13 @@ export interface AuthTenant {
   slug: string;
   name: string;
   is_demo: boolean;
+}
+
+// Logowanie hasłem przy włączonym MFA: drugi krok przez apiLoginMfa (token pośredni ważny 5 min)
+export interface MfaChallenge {
+  mfa_required: true;
+  mfa_token: string;
+  expires_in: number;
 }
 
 export interface LoginResponse {
@@ -139,7 +153,58 @@ export function logoutTokens(): { access: string | null; refresh: string | null 
 
 // ── API calls ─────────────────────────────────────────────────────────────────
 
-export async function apiLogin(email: string, password: string): Promise<LoginResponse> {
+export function isMfaChallenge(r: LoginResponse | MfaChallenge): r is MfaChallenge {
+  return (r as MfaChallenge).mfa_required === true;
+}
+
+async function postJson<T>(path: string, body: unknown): Promise<T> {
+  const r = await fetch(`${API}${path}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Accept-Language': getActiveLocale() },
+    body: JSON.stringify(body),
+  });
+  if (!r.ok) {
+    const err = await r.json().catch(() => ({}));
+    const e = new Error(errorDetail(err) ?? `POST ${path} → ${r.status}`) as Error & { code?: string | null; status?: number };
+    e.code = r.headers.get('X-GovAI-Error');
+    e.status = r.status;
+    throw e;
+  }
+  return r.json();
+}
+
+export function apiLoginMfa(mfaToken: string, code: { code?: string; recovery_code?: string }): Promise<LoginResponse> {
+  return postJson<LoginResponse>('/auth/login/mfa', { mfa_token: mfaToken, ...code });
+}
+
+export interface SsoDiscovery { sso: boolean; provider?: string; tenant_slug?: string }
+
+export function apiSsoDiscover(email: string): Promise<SsoDiscovery> {
+  return postJson<SsoDiscovery>('/auth/sso/discover', { email });
+}
+
+const SSO_BIND = 'gai_sso_bind';
+
+/** Start logowania SSO: sekret wiązania w sessionStorage (karta), hash idzie do API, powrót na bieżący origin. */
+export async function ssoStart(tenantSlug: string, loginHint?: string): Promise<void> {
+  const raw = new Uint8Array(32);
+  crypto.getRandomValues(raw);
+  const secret = Array.from(raw, b => b.toString(16).padStart(2, '0')).join('');
+  sessionStorage.setItem(SSO_BIND, secret);
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(secret));
+  const bind = Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, '0')).join('');
+  const params = new URLSearchParams({ bind, return: window.location.origin });
+  if (loginHint) params.set('login_hint', loginHint);
+  window.location.href = `${API}/auth/sso/${encodeURIComponent(tenantSlug)}/start?${params}`;
+}
+
+export async function apiSsoExchange(code: string): Promise<LoginResponse> {
+  const secret = sessionStorage.getItem(SSO_BIND) ?? '';
+  sessionStorage.removeItem(SSO_BIND);
+  return postJson<LoginResponse>('/auth/sso/exchange', { code, bind_secret: secret });
+}
+
+export async function apiLogin(email: string, password: string): Promise<LoginResponse | MfaChallenge> {
   const r = await fetch(`${API}/auth/login`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'Accept-Language': getActiveLocale() },
@@ -147,7 +212,9 @@ export async function apiLogin(email: string, password: string): Promise<LoginRe
   });
   if (!r.ok) {
     const err = await r.json().catch(() => ({}));
-    throw new Error(err?.detail ?? `POST /auth/login → ${r.status}`);
+    const e = new Error(err?.detail ?? `POST /auth/login → ${r.status}`) as Error & { code?: string | null };
+    e.code = r.headers.get('X-GovAI-Error');
+    throw e;
   }
   return r.json();
 }

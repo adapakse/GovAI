@@ -31,6 +31,7 @@
     "providers": "Fournisseurs de modèles",
     "reports": "Rapports",
     "settings": "Paramètres",
+    "sso": "Authentification unique",
     "systems": "Systèmes d’IA",
     "tenants": "Organisations",
     "threads": "Fils",
@@ -45,6 +46,7 @@
     "partner": "Associé",
     "reviewer": "Examinateur"
   },
+  "security": "Sécurité du compte",
   "theme": {
     "dark": "Sombre",
     "label": "Thème",

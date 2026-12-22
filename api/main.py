@@ -12,12 +12,13 @@ from config import settings
 from database import close_pool, init_pool
 from i18n import DEFAULT_LOCALE, match_locale, set_locale
 from services import evidence_storage, provider_health
+from routers import sso as sso_router
 from routers import (
     agents, audit, auth, compliance, dashboard, demo, edge, gateways, oversight, platform,
     policies, providers, public, reports, settings as settings_router, usage, ai_systems, legal_sources, lifecycle, assessment, workspace, snapshots, threads, governance, notifications, regulatory as regulatory_router, catalog, incidents, kris,
 )
 from routers.dashboard import set_redis
-from services import budget_alerts, kri, oversight_ttl, regulatory, settings_service
+from services import budget_alerts, kri, kv, oversight_ttl, regulatory, settings_service
 
 logging.basicConfig(
     level=logging.INFO,
@@ -43,6 +44,7 @@ async def lifespan(app: FastAPI):
 
     redis = await aioredis.from_url(settings.redis_url, decode_responses=True)
     set_redis(redis)
+    kv.set_client(redis)
 
     refresh_task = asyncio.create_task(_settings_refresh_loop())
     # Eskalacja przeterminowanych spraw nadzoru — w API, nie w bramce (E2.4; LGW nie ma bazy).
@@ -121,6 +123,8 @@ app.add_middleware(
 )
 
 app.include_router(auth.router)
+app.include_router(sso_router.public)   # /auth/sso/* — logowanie jednokrotne (048)
+app.include_router(sso_router.router)   # /sso — konfiguracja SSO organizacji (048)
 app.include_router(agents.router)
 app.include_router(policies.router)
 app.include_router(compliance.router)

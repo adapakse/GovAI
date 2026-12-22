@@ -31,6 +31,7 @@
     "providers": "Provider",
     "reports": "Report",
     "settings": "Parametri",
+    "sso": "Accesso unico",
     "systems": "Sistemi di IA",
     "tenants": "Organizzazioni",
     "threads": "Discussioni",
@@ -45,6 +46,7 @@
     "partner": "Partner",
     "reviewer": "Revisore"
   },
+  "security": "Sicurezza dell’account",
   "theme": {
     "dark": "Scuro",
     "label": "Tema",

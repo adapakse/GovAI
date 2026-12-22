@@ -249,6 +249,7 @@
     },
     "searchPlaceholder": "Search by name or slug...",
     "showDeleted": "Show deleted ({count})",
+    "ssoBadge": "{provider}: {verified} of {domains} domains verified",
     "state": {
       "active": "Active",
       "deleted": "Deleted",
@@ -268,6 +269,7 @@
         "status": "Status",
         "user": "User"
       },
+      "domainVerified": "verified",
       "empty": "No users",
       "loading": "Loading...",
       "never": "never",
@@ -276,13 +278,21 @@
         "message": "Issue a new temporary password to {name} ({email})? Their current sessions will be ended.",
         "title": "Reset password"
       },
+      "resetMfa": "Reset MFA",
+      "resetMfaConfirm": {
+        "message": "The account {email} will lose its authenticator app and recovery codes, and all its sessions will end. If MFA is required, it has to be set up again at the next sign-in.",
+        "title": "Reset MFA?"
+      },
       "resetPassword": "Reset password",
       "secret": {
         "description": "Temporary password for {email}. The user will change it at first sign-in.",
         "label": "Temporary password",
         "title": "New temporary password"
       },
-      "title": "Users of organisation {name}"
+      "ssoDomains": "SSO domains",
+      "ssoExempt": "break-glass",
+      "title": "Users of organisation {name}",
+      "verifyManually": "Verify manually"
     }
   }
 }

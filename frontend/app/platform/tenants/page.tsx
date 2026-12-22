@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { api, BankDemoSeeded, PlatformTenant, TenantCreated, TenantProfile, TenantUser } from '@/lib/api';
+import { api, BankDemoSeeded, PlatformTenant, SsoDomain, TenantCreated, TenantProfile, TenantUser } from '@/lib/api';
 import { apiMe, enterTenantSession } from '@/lib/auth';
 import { LOCALES, LOCALE_NAMES } from '@/i18n/locales';
 import { useAuth } from '@/components/AuthProvider';
@@ -227,6 +227,39 @@ function TenantUsersModal({ tenant, onClose }: { tenant: PlatformTenant; onClose
       .catch(e => { setUsers([]); setError(e instanceof Error ? e.message : String(e)); });
   }, [tenant.id]);
 
+  const [mfaTarget, setMfaTarget] = useState<TenantUser | null>(null);
+  const [ssoDomains, setSsoDomains] = useState<SsoDomain[]>([]);
+
+  useEffect(() => {
+    api.platform.tenantSso(tenant.id).then(r => setSsoDomains(r.domains)).catch(() => setSsoDomains([]));
+  }, [tenant.id]);
+
+  async function verifyDomain(d: SsoDomain) {
+    setBusy(true);
+    try {
+      await api.platform.verifyTenantDomain(tenant.id, d.id);
+      setSsoDomains(prev => prev.map(x => (x.id === d.id ? { ...x, verified: true } : x)));
+    } catch (e) {
+      setError(e instanceof Error ? e.message : String(e));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function resetMfa(u: TenantUser) {
+    setBusy(true);
+    try {
+      await api.platform.resetMfa(tenant.id, u.id);
+      setMfaTarget(null);
+      setUsers(prev => (prev ?? []).map(x => (x.id === u.id ? { ...x, mfa_enabled: false } : x)));
+    } catch (e) {
+      setMfaTarget(null);
+      setError(e instanceof Error ? e.message : String(e));
+    } finally {
+      setBusy(false);
+    }
+  }
+
   async function reset(u: TenantUser) {
     setBusy(true);
     try {
@@ -245,6 +278,22 @@ function TenantUsersModal({ tenant, onClose }: { tenant: PlatformTenant; onClose
     <>
       <Modal title={t('title', { name: tenant.name })} onClose={onClose} wide>
         {error && <div className="mb-3 text-sm text-red-300">{error}</div>}
+        {ssoDomains.length > 0 && (
+          <div className="mb-4 p-3 rounded border border-blue/20 text-sm">
+            <div className="text-xs text-mgray uppercase tracking-wider mb-2">{t('ssoDomains')}</div>
+            {ssoDomains.map(d => (
+              <div key={d.id} className="flex items-center justify-between py-1">
+                <span className="text-white">{d.domain}</span>
+                {d.verified ? (
+                  <span className="text-xs text-green-300">{t('domainVerified')}</span>
+                ) : (
+                  <button onClick={() => verifyDomain(d)} disabled={busy}
+                    className={`${BTN_SM} text-mgray hover:text-white border-blue/20`}>{t('verifyManually')}</button>
+                )}
+              </div>
+            ))}
+          </div>
+        )}
         {users === null ? (
           <div className="text-mgray animate-pulse py-6">{t('loading')}</div>
         ) : users.length === 0 ? (
@@ -268,11 +317,20 @@ function TenantUsersModal({ tenant, onClose }: { tenant: PlatformTenant; onClose
                     <div className="text-xs text-mgray/60">{u.email}</div>
                   </td>
                   <td className="py-2 pr-3 text-xs">{tr.has(u.role) ? tr(u.role) : u.role}</td>
-                  <td className="py-2 pr-3 text-xs">{ts.has(u.status) ? ts(u.status) : u.status}</td>
+                  <td className="py-2 pr-3 text-xs">
+                    {ts.has(u.status) ? ts(u.status) : u.status}
+                    {u.mfa_enabled && <span className="ml-2 px-1.5 py-0.5 rounded bg-green-900/40 text-green-300">MFA</span>}
+                    {u.sso_exempt && <span className="ml-1 px-1.5 py-0.5 rounded bg-orange-900/40 text-orange-300">{t('ssoExempt')}</span>}
+                  </td>
                   <td className="py-2 pr-3 text-xs text-mgray/70">
                     {u.last_login_at ? fmt.dateTime(u.last_login_at) : t('never')}
                   </td>
-                  <td className="py-2 text-right">
+                  <td className="py-2 text-right whitespace-nowrap">
+                    {u.mfa_enabled && (
+                      <button onClick={() => setMfaTarget(u)} className={`${BTN_SM} text-mgray hover:text-white border-blue/20 mr-1.5`}>
+                        {t('resetMfa')}
+                      </button>
+                    )}
                     <button onClick={() => setResetTarget(u)}
                       className={`${BTN_SM} text-mgray hover:text-white border-blue/20`}>
                       {t('resetPassword')}
@@ -284,6 +342,17 @@ function TenantUsersModal({ tenant, onClose }: { tenant: PlatformTenant; onClose
           </table>
         )}
       </Modal>
+
+      {mfaTarget && (
+        <ConfirmModal
+          title={t('resetMfaConfirm.title')}
+          message={t('resetMfaConfirm.message', { email: mfaTarget.email })}
+          confirmLabel={t('resetMfa')}
+          busy={busy}
+          onConfirm={() => resetMfa(mfaTarget)}
+          onCancel={() => setMfaTarget(null)}
+        />
+      )}
 
       {resetTarget && (
         <ConfirmModal
@@ -496,6 +565,12 @@ export default function PlatformTenantsPage() {
                         {x.is_demo && (
                           <span className="text-[10px] font-bold px-1.5 py-0.5 rounded border border-purple-800 text-purple-300 bg-purple-900/20 uppercase">
                             {t('demo')}
+                          </span>
+                        )}
+                        {x.sso && (
+                          <span title={t('ssoBadge', { provider: x.sso.display_name, verified: x.sso.verified, domains: x.sso.domains })}
+                            className={`text-[10px] font-bold px-1.5 py-0.5 rounded border uppercase ${x.sso.enabled ? 'border-teal/60 text-teal' : 'border-blue/30 text-mgray/60'}`}>
+                            SSO{x.sso.enforce ? ' ✓' : ''}
                           </span>
                         )}
                         {own && <span className="text-mgray/50 text-xs font-normal">{t('own')}</span>}

@@ -31,6 +31,7 @@
     "providers": "Model providers",
     "reports": "Reports",
     "settings": "Settings",
+    "sso": "Single sign-on",
     "systems": "AI systems",
     "tenants": "Organisations",
     "threads": "Threads",
@@ -45,6 +46,7 @@
     "partner": "Partner",
     "reviewer": "Reviewer"
   },
+  "security": "Account security",
   "theme": {
     "dark": "Dark",
     "label": "Theme",

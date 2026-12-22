@@ -144,6 +144,10 @@ services:
       SMTP_SECURITY: ${SMTP_SECURITY:-starttls}
       BUDGET_ALERT_INTERVAL_SECONDS: ${BUDGET_ALERT_INTERVAL_SECONDS:-300}
       PANEL_BASE_URL: ${PANEL_BASE_URL:-}
+      # SSO (048): adres powrotu od dostawcy tożsamości ({base}/api/auth/sso/callback); pusty = PANEL_BASE_URL
+      SSO_REDIRECT_BASE: ${SSO_REDIRECT_BASE:-}
+      # Wystawca OIDC po http — wyłącznie testy z podstawionym dostawcą (CI); produkcja: 0
+      SSO_ALLOW_HTTP: ${SSO_ALLOW_HTTP:-0}
     depends_on:
       postgres:
         condition: service_healthy

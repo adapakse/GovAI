@@ -13,6 +13,9 @@ Każda zmiana (create/patch/delete/reset/enter) trafia do platform_audit_log.
   POST   /platform/tenants/{id}/users/{user_id}/reset-password
   POST   /platform/tenants/{id}/enter
   GET    /platform/audit?limit=
+  GET    /platform/tenants/{id}/sso                       status SSO i domeny organizacji (048)
+  POST   /platform/tenants/{id}/sso/domains/{d}/verify    ręczna weryfikacja domeny (048)
+  POST   /platform/tenants/{id}/users/{user_id}/mfa/reset reset MFA konta (048)
 """
 from __future__ import annotations
 
@@ -28,6 +31,7 @@ from database import platform_db, tenant_db
 from dependencies.auth import CurrentUser, require_super_admin
 from i18n import LOCALES, is_locale, t
 from repositories import platform_repository as platform_repo
+from repositories import sso_repository as sso_repo
 from services import demo_bank, settings_service
 from services.auth_service import (
     ACT_TOKEN_MINUTES, change_password, create_access_token, create_user,
@@ -144,7 +148,13 @@ async def _existing_tenant(tenant_id: str):
 async def list_tenants(user: CurrentUser = Depends(require_super_admin)):
     async with platform_db():
         rows = await platform_repo.list_tenants()
-    return [_tenant_dict(r) for r in rows]
+        sso_status = await sso_repo.sso_status_platform()
+    out = []
+    for r in rows:
+        d = _tenant_dict(r)
+        d["sso"] = _sso_status(sso_status.get(d["id"]))
+        out.append(d)
+    return out
 
 
 @router.post("/tenants", status_code=201)
@@ -350,3 +360,58 @@ async def reset_bank_demo(tenant_id: str, user: CurrentUser = Depends(require_su
         await platform_repo.set_demo_dataset(str(existing["id"]), None)
         await _audit(user, "tenant.demo_bank_reset", str(existing["id"]), {"slug": existing["slug"], **result})
     return result
+
+
+# ── SSO i MFA organizacji (048) ────────────────────────────────────────────────
+
+def _sso_status(st) -> Optional[dict]:
+    if not st:
+        return None
+    return {k: (int(v) if k in ("domains", "verified") else v) for k, v in st.items()}
+
+
+@router.get("/tenants/{tenant_id}/sso")
+async def tenant_sso(tenant_id: str, user: CurrentUser = Depends(require_super_admin)):
+    async with platform_db():
+        existing = await _existing_tenant(tenant_id)
+        status_map = await sso_repo.sso_status_platform()
+        domains = await sso_repo.tenant_domains_platform(str(existing["id"]))
+    return {
+        "sso": _sso_status(status_map.get(str(existing["id"]))),
+        "domains": [{"id": str(d["id"]), "domain": d["domain"], "verified": d["verified"],
+                     "verified_at": d["verified_at"].isoformat() if d["verified_at"] else None,
+                     "verified_by": d["verified_by"]} for d in domains],
+    }
+
+
+@router.post("/tenants/{tenant_id}/sso/domains/{domain_id}/verify")
+async def verify_tenant_domain(tenant_id: str, domain_id: str, user: CurrentUser = Depends(require_super_admin)):
+    """Ręczne potwierdzenie domeny przez super-admina (np. gdy klient nie może dodać rekordu TXT)."""
+    async with platform_db():
+        existing = await _existing_tenant(tenant_id)
+        domain = await sso_repo.verify_domain_platform(str(existing["id"]), _valid_uuid(domain_id), user.email)
+        if not domain:
+            raise HTTPException(404, t("sso.errors.domain_not_found"))
+        await _audit(user, "tenant.sso_domain_verify", str(existing["id"]), {"slug": existing["slug"], "domain": domain})
+    return {"verified": True, "domain": domain}
+
+
+@router.post("/tenants/{tenant_id}/users/{user_id}/mfa/reset")
+async def reset_tenant_user_mfa(tenant_id: str, user_id: str, user: CurrentUser = Depends(require_super_admin)):
+    """Reset MFA (zgubiony telefon i kody zapasowe): sekret i kody usunięte, sesje unieważnione. Konto, które musi
+    mieć MFA, przy następnym logowaniu przechodzi konfigurację od nowa."""
+    from services.auth_service import revoke_all_user_tokens
+    async with platform_db():
+        existing = await _existing_tenant(tenant_id)
+        target = await platform_repo.tenant_user(str(existing["id"]), _valid_uuid(user_id))
+        if not target:
+            raise HTTPException(404, t("auth.errors.user_not_found"))
+        await sso_repo.clear_mfa(str(target["id"]))
+        await revoke_all_user_tokens(str(target["id"]))
+        await sso_repo.log_event(str(existing["id"]), str(target["id"]), target["email"], "mfa_reset", "ok",
+                                 f"by {user.email}", None)
+        await _audit(user, "user.mfa_reset", str(existing["id"]), {
+            "slug": existing["slug"], "user_id": str(target["id"]), "email": target["email"],
+        })
+    logger.info("Reset MFA %s (%s) przez %s", target["email"], existing["slug"], user.email)
+    return {"mfa_enabled": False}

@@ -52,6 +52,9 @@ jobs:
             echo "BUDGET_ALERT_INTERVAL_SECONDS=5"
             # Prompty A/B aktualizacji przepisów z modelem zastępczym (odpowiedź z wejścia promptu)
             echo "LLM_FAKE=1"
+            # SSO (048): podstawiony dostawca OIDC w kontenerze testów (http) i adres powrotu
+            echo "SSO_ALLOW_HTTP=1"
+            echo "SSO_REDIRECT_BASE=https://app.govai.test"
           } > .env
 
       - name: Build api + gateway

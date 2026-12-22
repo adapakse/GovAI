@@ -249,6 +249,7 @@
     },
     "searchPlaceholder": "Szukaj po nazwie lub slugu...",
     "showDeleted": "Pokaż usunięte ({count})",
+    "ssoBadge": "{provider}: zweryfikowane domeny {verified} z {domains}",
     "state": {
       "active": "Aktywna",
       "deleted": "Usunięta",
@@ -268,6 +269,7 @@
         "status": "Status",
         "user": "Użytkownik"
       },
+      "domainVerified": "zweryfikowana",
       "empty": "Brak użytkowników",
       "loading": "Ładowanie...",
       "never": "nigdy",
@@ -276,13 +278,21 @@
         "message": "Nadać nowe hasło tymczasowe użytkownikowi {name} ({email})? Jego bieżące sesje zostaną zakończone.",
         "title": "Reset hasła"
       },
+      "resetMfa": "Zresetuj MFA",
+      "resetMfaConfirm": {
+        "message": "Konto {email} straci skonfigurowaną aplikację uwierzytelniającą i kody zapasowe, a wszystkie jego sesje zostaną zakończone. Jeśli MFA jest wymagane, przy następnym logowaniu trzeba je skonfigurować od nowa.",
+        "title": "Zresetować MFA?"
+      },
       "resetPassword": "Resetuj hasło",
       "secret": {
         "description": "Hasło tymczasowe dla {email}. Użytkownik zmieni je przy pierwszym logowaniu.",
         "label": "Hasło tymczasowe",
         "title": "Nowe hasło tymczasowe"
       },
-      "title": "Użytkownicy organizacji {name}"
+      "ssoDomains": "Domeny SSO",
+      "ssoExempt": "awaryjne",
+      "title": "Użytkownicy organizacji {name}",
+      "verifyManually": "Zweryfikuj ręcznie"
     }
   }
 }
