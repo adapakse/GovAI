@@ -1,10 +1,16 @@
 {
   "errors": {
+    "agent_not_found": "Agent introuvable.",
     "agent_policy_requires_agent_id": "Une politique d’agent requiert agent_id",
+    "gateway_error": "La passerelle a renvoyé une erreur ({status}).",
+    "gateway_unavailable": "La passerelle est indisponible — la simulation n’a pas été exécutée.",
+    "invalid_expected": "Résultat attendu : allowed, blocked ou oversight_required.",
     "invalid_level": "Le niveau doit être : org, team ou agent",
     "invalid_rule_type": "Le type de règle doit être : allow, deny ou require_oversight",
     "keywords_not_list": "Le champ 'keywords' doit être une liste",
+    "messages_required": "Indiquez au moins un message de conversation.",
     "not_found": "La politique '{policy_id}' n’existe pas",
-    "team_policy_requires_team": "Une politique d’équipe requiert le champ team"
+    "team_policy_requires_team": "Une politique d’équipe requiert le champ team",
+    "test_case_not_found": "Cas de test introuvable."
   }
 }

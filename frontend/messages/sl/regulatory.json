@@ -35,6 +35,8 @@
       "incident": "incident",
       "kri": "KRI",
       "owner": "lastnik sistema",
+      "policy_tests": "pravilniki",
+      "provider_health": "ponudniki",
       "risk": "tveganje",
       "technical": "IT"
     },
@@ -45,7 +47,10 @@
       "applied": "Regulativne spremembe uveljavljene — {jurisdiction}/{version}",
       "escalated": "Incident {number} eskaliran: {title}",
       "incident": "Incident {number}: {title}",
-      "kri": "Kršitve kazalnikov tveganja ({total})"
+      "kri": "Kršitve kazalnikov tveganja ({total})",
+      "provider_recovered": "Ponudnik {name} spet zdrav",
+      "provider_unhealthy": "Ponudnik {name} ni dosegljiv",
+      "tests_failed": "{failed} testnih primerov pravilnikov ne uspe"
     },
     "markAll": "Označi vse kot prebrano",
     "markRead": "Označi kot prebrano",
@@ -57,6 +62,8 @@
       "incident": "Resnost: {severity} · sistem: {system}",
       "kri": "{total} novih kršitev, od tega {critical} kritičnih — triaža v Kazalnikih tveganja.",
       "owner": "{title}: {total} postavk za izjavo ali ponovno potrditev v vaših sistemih.",
+      "policy_tests": "Po spremembi pravilnikov ali profila PII {failed} od {total} testnih primerov ne uspe več.",
+      "provider_health": "{name}: stanje spremenjeno na podlagi: {source}; napaka: {error}. Prehod preskoči nezdravega ponudnika in preusmeri promet.",
       "risk": "{title}: nove kritične zahteve v produkciji ali predlogi za pregled razvrstitve ({total} sprememb).",
       "technical": "{title}: spremembe tehničnih zahtev ({total})."
     },

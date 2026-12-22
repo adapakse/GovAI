@@ -22,7 +22,8 @@
     "evidence_expired": "Evidências expiradas",
     "high_risk_without_validation": "Sistemas de risco elevado sem validação",
     "oversight_pending_age_h": "Caso de supervisão pendente mais antigo (h)",
-    "pii_detections": "Deteções de PII"
+    "pii_detections": "Deteções de PII",
+    "providers_without_failover": "Agentes sem plano de comutação (fornecedores)"
   },
   "cols": {
     "breaches30": "Violações 30 dias",

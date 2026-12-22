@@ -8,6 +8,8 @@
     "body_incident": "O incidente «{title}» foi registado ou escalado. Detalhes, cronologia e ações no painel (Incidentes).",
     "body_kri": "A última execução dos indicadores de risco detetou {total} novas violações de limiar ou anomalias. Detalhes e triagem no painel (Indicadores de risco).",
     "body_owner": "A edição {jurisdiction}/{version} abrange sistemas de que é responsável: {total} itens a declarar ou revalidar.",
+    "body_policy_tests": "Após uma alteração de políticas ou de um perfil PII, {failed} de {total} casos de teste do simulador deixaram de passar. Reveja a lista no painel (Políticas → Simulador) e corrija a regra ou o resultado esperado.",
+    "body_provider_health": "O estado do fornecedor de modelos «{name}» mudou para: {status} (origem: sonda ou avaliação do tráfego; erro: {error}). Enquanto um fornecedor estiver doente, o gateway ignora-o no encaminhamento e transfere o tráfego para o fornecedor seguinte permitido do agente.",
     "body_risk": "A edição {jurisdiction}/{version} introduz novos requisitos críticos para sistemas em produção ou propostas de revisão da classificação. Os níveis de risco não foram alterados automaticamente.",
     "body_technical": "A edição {jurisdiction}/{version} altera requisitos técnicos (registos, supervisão, robustez, registo). Verifique a configuração de gateways e integrações.",
     "footer": "Mensagem automática do GOVai. Contém apenas metadados da edição e nomes de sistemas.",
@@ -18,6 +20,8 @@
     "subject_incident": "GOVai: incidente {title}",
     "subject_kri": "GOVai: violações de indicadores de risco ({total})",
     "subject_owner": "GOVai: novas obrigações para os seus sistemas de IA — {jurisdiction}/{version}",
+    "subject_policy_tests": "GOVai: {failed} casos de teste de políticas deixaram de passar",
+    "subject_provider_health": "GOVai: fornecedor {name} — {status}",
     "subject_risk": "GOVai: alterações regulamentares exigem atenção ao risco — {jurisdiction}/{version}",
     "subject_technical": "GOVai: alterações de requisitos técnicos — {jurisdiction}/{version}"
   },

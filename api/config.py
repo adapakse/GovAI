@@ -54,6 +54,8 @@ class Settings(BaseSettings):
     budget_alert_interval_seconds: int = 300
     # Pętla wdrożeń wydań katalogu wymagań w organizacjach (s); 0 = wyłączona.
     catalog_rollout_interval_seconds: int = 300
+    # Zdrowie dostawców (045): co ile sekund pętla sprawdza dostawców (sonda / ocena z ruchu)
+    provider_health_interval_seconds: int = 300
     # Pętla wskaźników ryzyka KRI (wartości, naruszenia, anomalie, powiadomienia) (s); 0 = wyłączona.
     kri_interval_seconds: int = 300
     # Tryb zastępczy modelu dla promptów A/B (testy izolacji, CI): odpowiedź czytana z wejścia promptu

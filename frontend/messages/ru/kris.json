@@ -22,7 +22,8 @@
     "evidence_expired": "Истёкшие доказательства",
     "high_risk_without_validation": "Системы высокого риска без валидации",
     "oversight_pending_age_h": "Самое старое ожидающее дело надзора (ч)",
-    "pii_detections": "Обнаружения PII"
+    "pii_detections": "Обнаружения PII",
+    "providers_without_failover": "Агенты без плана переключения (провайдеры)"
   },
   "cols": {
     "breaches30": "Нарушения за 30 дней",

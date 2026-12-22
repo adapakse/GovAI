@@ -419,3 +419,16 @@ Ponawiaj tylko 429/502/503/504 (z backoffem; 429 `budget_exceeded` — nie ponaw
 Analiza PII (Presidio/spaCy, CPU) działa w osobnej puli wątków — długi skan nie blokuje
 innych żądań ani `/health`. Bramka działa w jednym procesie uvicorn (więcej workerów
 powielałoby modele spaCy w pamięci i zadania tła); skalowanie — repliki kontenera.
+
+## Odporność i symulator (bramka ≥ 0.3.0, etap 2b)
+
+- **Ponowienia i przełączenie**: przy błędzie przejściowym dostawcy (429, 5xx, przekroczenie czasu) bramka ponawia
+  wywołanie (`gateway.retry_max`, domyślnie 2) i — gdy agent ma `failover_allowed` — przełącza je na kolejnego
+  dozwolonego dostawcę / model agenta. Odpowiedź niesie nagłówek **`X-GovAI-Provider`** z nazwą dostawcy, który
+  faktycznie odpowiedział; w audycie `metadata.resilience` i osobne zdarzenie `provider_failover`. Błędy trwałe
+  (400/401/403/404/422) nie są ponawiane ani przełączane. Szczegóły: `docs/policy-simulator-resilience.md`.
+- **`X-Task-ID`**: identyfikator zadania od klienta jest zapisywany w audycie i pozwala obejrzeć oś czasu wszystkich
+  wywołań zadania (`GET /audit/trace?task_id=` w API panelu). Narzędzia (`tools` w żądaniu, `tool_calls` w odpowiedzi)
+  są logowane wyłącznie z nazwy.
+- **`POST /internal/simulate`**, **`POST /internal/failover-plan`** — endpointy wewnętrzne dla API panelu (token
+  użytkownika; klucz API agenta → 403 `simulate_requires_panel`). Symulacja nie wywołuje dostawcy i nie zapisuje audytu.

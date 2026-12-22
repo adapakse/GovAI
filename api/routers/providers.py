@@ -21,7 +21,9 @@ from dependencies.auth import CurrentUser, get_current_user, require_permission
 from services import permissions
 from i18n import t
 from repositories import providers_repository as providers_repo
-from services import secret_box
+from repositories import provider_health_repository as health_repo
+from dependencies.auth import require_super_admin
+from services import gateway_client, provider_health, secret_box
 
 logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/providers", tags=["providers"])
@@ -278,6 +280,84 @@ async def delete_provider(
         raise HTTPException(404, t("providers.errors.not_found"))
     logger.info("Provider '%s' usunięty przez %s", row["name"], user.email)
     return {"deleted": str(row["id"]), "name": row["name"]}
+
+
+class ProbeSettings(BaseModel):
+    health_probe_enabled: Optional[bool] = None
+    health_probe_interval_s: Optional[int] = None
+    auto_health: Optional[bool] = None
+
+
+@router.patch("/{provider_id}/probe")
+async def update_probe_settings(provider_id: str, body: ProbeSettings, user: CurrentUser = Depends(_WRITE_ROLES)):
+    """Próbkowanie zdrowia (045): włączenie sondy, interwał, automatyczne sterowanie is_healthy."""
+    existing = await _get_writable(provider_id, user)
+    if body.health_probe_interval_s is not None and not (30 <= body.health_probe_interval_s <= 86400):
+        raise HTTPException(422, t("providers.errors.invalid_probe_interval"))
+    async with _write_scope(existing["is_platform"]):
+        await health_repo.set_probe_settings(provider_id, enabled=body.health_probe_enabled,
+                                             interval_s=body.health_probe_interval_s, auto_health=body.auto_health)
+        row = await providers_repo.get_provider(provider_id)
+    return _row_to_dict(row)
+
+
+@router.post("/{provider_id}/probe")
+async def run_probe_now(provider_id: str, user: CurrentUser = Depends(_WRITE_ROLES)):
+    """Natychmiastowe sprawdzenie dostawcy (sonda, gdy włączona; inaczej ocena z ruchu) — bez czekania na pętlę."""
+    existing = await _get_writable(provider_id, user)
+    async with _write_scope(existing["is_platform"]):
+        p = await health_repo.provider_for_probe(provider_id)
+        if p is None:
+            raise HTTPException(404, t("providers.errors.not_found"))
+        if p["health_probe_enabled"]:
+            result = await provider_health.apply(p, await provider_health.probe(p), "probe")
+            out = {"source": "probe"}
+        else:
+            traffic = await provider_health.evaluate_traffic(p)
+            if traffic is None:
+                return {"source": "traffic", "skipped": True, "reason": "no_traffic"}
+            result = await provider_health.apply(p, traffic, "traffic")
+            out = {"source": "traffic"}
+        if result is not None and not p["is_platform"]:
+            await provider_health.notify_change(p, result, out["source"], None)
+        row = await providers_repo.get_provider(provider_id)
+    return {**out, "changed": result, "provider": _row_to_dict(row)}
+
+
+@router.get("/{provider_id}/health-history")
+async def health_history(provider_id: str, limit: int = 50, user: CurrentUser = Depends(get_current_user, scope="function")):
+    existing = await providers_repo.get_provider(provider_id)
+    if not existing:
+        raise HTTPException(404, t("providers.errors.not_found"))
+    async with _write_scope(existing["is_platform"]):
+        rows = await health_repo.history(provider_id, max(1, min(limit, 500)))
+        last = await health_repo.last_failover_test(provider_id) if not existing["is_platform"] else None
+    return {"checks": [{**dict(r), "id": str(r["id"]), "checked_at": r["checked_at"].isoformat()} for r in rows],
+            "last_failover_test": ({**dict(last), "id": str(last["id"]), "run_at": last["run_at"].isoformat()} if last else None)}
+
+
+@router.post("/{provider_id}/failover-test")
+async def failover_test(provider_id: str, sensitivity: str = "internal", user: CurrentUser = Depends(_WRITE_ROLES)):
+    """Test przełączenia (CORE-12): co przejmie ruch agentów organizacji, gdy ten dostawca będzie niedostępny
+    (dry-run routingu w bramce, bez ruchu). Wynik zapisywany; agenci bez planu awaryjnego → do naprawy."""
+    existing = await providers_repo.get_provider(provider_id)
+    if not existing:
+        raise HTTPException(404, t("providers.errors.not_found"))
+    if sensitivity not in VALID_SENSITIVITY:
+        raise HTTPException(422, t("providers.errors.invalid_sensitivity"))
+    agents = [{"id": str(a["id"]), "name": a["name"], "model_id": a["model_id"], "allowed_models": list(a["allowed_models"] or []),
+               "failover_allowed": bool(a["failover_allowed"])} for a in await health_repo.agents_for_failover()]
+    plan = await gateway_client.post(user, "/internal/failover-plan",
+                                     {"provider_id": provider_id, "agents": agents, "sensitivity": sensitivity})
+    test_id = await health_repo.insert_failover_test(provider_id, user.id, sensitivity, plan.get("summary") or {}, plan)
+    logger.info("Test przełączenia dostawcy %s przez %s: %s", existing["name"], user.email, plan.get("summary"))
+    return {"id": test_id, **plan}
+
+
+@router.post("/platform/health/run", include_in_schema=False)
+async def run_health_checks(force: bool = True, user: CurrentUser = Depends(require_super_admin)):
+    """Natychmiastowy przebieg pętli zdrowia dostawców we wszystkich organizacjach (panel platformy, testy)."""
+    return await provider_health.run_once(force=force)
 
 
 @router.patch("/{provider_id}/health")

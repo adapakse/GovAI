@@ -308,6 +308,8 @@
       "costAlertThresholdPlaceholder": "ex. 160 = alertă la 80%",
       "dataRetentionDays": "Păstrarea datelor (zile)",
       "dataRetentionDaysPlaceholder": "ex. 365",
+      "failoverAllowed": "Comută la următorul furnizor în caz de eșec",
+      "failoverAllowedHint": "Când furnizorul selectat eșuează (429, 5xx, expirare), după reîncercări gateway-ul trimite apelul la următorul furnizor sau model permis al agentului. Dezactivează dacă contractul permite un singur furnizor.",
       "gdprLegalBasis": "Temeiul juridic conform RGPD",
       "geographicScope": "Aria geografică",
       "geographicScopePlaceholder": "ex. PL, UE",

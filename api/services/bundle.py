@@ -177,6 +177,8 @@ def build_payload(*, tenant: dict, agents: list, policies: list, api_keys: list,
             "monthly_budget_eur": float(a["monthly_budget_eur"] or 0), "budget_enforcement": a.get("budget_enforcement") or "alert",
             "annex_iii_cat": a.get("annex_iii_cat"),
             "owner_email": a.get("owner_email"), "team": a.get("team"),
+            # odporność (2b): przełączenie na kolejnego dostawcę przy awarii
+            "failover_allowed": bool(a.get("failover_allowed", True)),
         } for a in agents), key=lambda x: x["id"]),
         "policies": sorted(({
             "policy_code": p["policy_code"], "name": p["name"], "rule_type": p["rule_type"],

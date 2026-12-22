@@ -35,6 +35,8 @@
       "incident": "incidente",
       "kri": "KRI",
       "owner": "responsabile del sistema",
+      "policy_tests": "policy",
+      "provider_health": "fornitori",
       "risk": "rischio",
       "technical": "IT"
     },
@@ -45,7 +47,10 @@
       "applied": "Modifiche normative applicate — {jurisdiction}/{version}",
       "escalated": "Incidente {number} escalato: {title}",
       "incident": "Incidente {number}: {title}",
-      "kri": "Violazioni degli indicatori di rischio ({total})"
+      "kri": "Violazioni degli indicatori di rischio ({total})",
+      "provider_recovered": "Fornitore {name} di nuovo sano",
+      "provider_unhealthy": "Fornitore {name} non disponibile",
+      "tests_failed": "{failed} casi di test delle policy falliscono"
     },
     "markAll": "Segna tutte come lette",
     "markRead": "Segna come letta",
@@ -57,6 +62,8 @@
       "incident": "Gravità: {severity} · sistema: {system}",
       "kri": "{total} nuove violazioni, di cui {critical} critiche — triage in Indicatori di rischio.",
       "owner": "{title}: {total} voci da dichiarare o rivalidare nei tuoi sistemi.",
+      "policy_tests": "Dopo una modifica delle policy o di un profilo PII, {failed} di {total} casi di test non passano più.",
+      "provider_health": "{name}: stato cambiato in base a: {source}; errore: {error}. Il gateway salta un fornitore non sano e sposta il traffico.",
       "risk": "{title}: nuovi requisiti critici in produzione o proposte di revisione della classificazione ({total} modifiche).",
       "technical": "{title}: modifiche ai requisiti tecnici ({total})."
     },

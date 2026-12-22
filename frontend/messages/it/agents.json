@@ -308,6 +308,8 @@
       "costAlertThresholdPlaceholder": "es. 160 = avviso all'80%",
       "dataRetentionDays": "Conservazione dei dati (giorni)",
       "dataRetentionDaysPlaceholder": "es. 365",
+      "failoverAllowed": "Passa al fornitore successivo in caso di guasto",
+      "failoverAllowedHint": "Quando il fornitore selezionato fallisce (429, 5xx, timeout), dopo i tentativi il gateway invia la chiamata al fornitore o modello successivo consentito dell’agente. Disattiva se il contratto ammette un solo fornitore.",
       "gdprLegalBasis": "Base giuridica GDPR",
       "geographicScope": "Ambito geografico",
       "geographicScopePlaceholder": "es. PL, UE",

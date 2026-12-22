@@ -308,6 +308,8 @@
       "costAlertThresholdPlaceholder": "np. 160 = alert przy 80%",
       "dataRetentionDays": "Retencja danych (dni)",
       "dataRetentionDaysPlaceholder": "np. 365",
+      "failoverAllowed": "Przełączenie na kolejnego dostawcę przy awarii",
+      "failoverAllowedHint": "Gdy wybrany dostawca zawodzi (429, 5xx, przekroczenie czasu), bramka po ponowieniach wysyła wywołanie do kolejnego dozwolonego dostawcy lub modelu agenta. Wyłącz, jeśli umowa dopuszcza tylko jednego dostawcę.",
       "gdprLegalBasis": "Podstawa prawna RODO",
       "geographicScope": "Zakres geograficzny",
       "geographicScopePlaceholder": "np. PL, UE",

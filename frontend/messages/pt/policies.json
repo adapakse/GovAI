@@ -79,10 +79,87 @@
     "major": "Grave",
     "minor": "Menor"
   },
+  "simulator": {
+    "agent": "Agent",
+    "caseNamePlaceholder": "Nome do caso de teste",
+    "casesHint": "Executados manualmente e automaticamente após cada alteração de políticas ou do perfil PII de um agente; uma regressão é notificada à TI.",
+    "casesTitle": "Casos de teste",
+    "cols": {
+      "agent": "Agente",
+      "expected": "Esperado",
+      "last": "Última execução",
+      "name": "Nome"
+    },
+    "deleteCase": "Eliminar",
+    "draftHint": "Uma simulação com regra em rascunho substitui as regras ativas da organização pelo rascunho — as políticas guardadas não mudam.",
+    "draftKeywords": "Regra de bloqueio em rascunho — palavras-chave (separadas por vírgulas)",
+    "draftKeywordsPlaceholder": "e.g. secret, confidential",
+    "draftRuleName": "Regra em rascunho",
+    "intro": "Verifique como o gateway trataria uma conversa de exemplo — sem chamar o modelo e sem registo no diário de tráfego. Pode adicionar uma regra de bloqueio em rascunho para testar uma alteração antes de a guardar.",
+    "model": "Modelo (campo «model»)",
+    "modelPlaceholder": "predefinido do agente",
+    "noCases": "Sem casos de teste — guarde o primeiro a partir de um resultado de simulação.",
+    "noResult": "Execute uma simulação para ver os passos.",
+    "outcomes": {
+      "allowed": "permitido",
+      "blocked": "bloqueado",
+      "invalid": "pedido inválido",
+      "no_provider": "sem fornecedor",
+      "oversight_required": "supervisão humana"
+    },
+    "reasons": {
+      "agent_inactive": "agente inativo",
+      "agent_not_approved": "sistema de IA não aprovado (ciclo de vida)",
+      "missing_messages": "sem mensagens",
+      "model_not_allowed": "modelo {model} fora da lista permitida",
+      "no_eligible_provider": "sem fornecedor para o modelo {model} neste nível de sensibilidade",
+      "unknown_agent": "agente desconhecido"
+    },
+    "resultTitle": "Decisão do gateway passo a passo",
+    "results": {
+      "error": "erro",
+      "fail": "falhado",
+      "pass": "aprovado"
+    },
+    "run": "Verificar",
+    "runAll": "Executar todos",
+    "runSummary": "Aprovados {passed}/{total} · falhados {failed} · erros {errors}",
+    "running": "A verificar…",
+    "saveCase": "Guardar como caso de teste",
+    "sources": {
+      "active": "regras ativas da organização",
+      "draft": "rascunho"
+    },
+    "steps": {
+      "agent": "Agente",
+      "agentDetail": "estado {status}, fase {stage}",
+      "circuit": "disjuntor: {state}",
+      "cost": "Estimativa de custo",
+      "costDetail": "~{tokens} tokens de entrada, até {max} de saída ≈ {cost} €",
+      "failoverDisabled": "comutação desativada para o agente",
+      "failoverTo": "comutação: {list}",
+      "model": "Modelo",
+      "noFailover": "sem fornecedor de reserva",
+      "pii": "Dados pessoais (PII)",
+      "piiDetail": "{count} entidades · perfil {profile} · modo {mode}",
+      "policies": "Políticas",
+      "policiesDetail": "{rules} regras ({source}) → {decision}",
+      "request": "Pedido",
+      "routing": "Escolha do fornecedor",
+      "sensitivity": "Sensibilidade dos dados",
+      "wouldBlock": "bloquearia em modo sombra"
+    },
+    "system": "Mensagem de sistema (opcional)",
+    "systemPlaceholder": "e.g. You are a customer service assistant…",
+    "toolsDeclared": "Ferramentas declaradas no pedido: {list}",
+    "user": "Mensagem do utilizador",
+    "userPlaceholder": "e.g. Customer Jan Kowalski (PESEL 90010112345) asks for a statement…"
+  },
   "subtitle": "Gerir regras de segurança e requisitos do EU AI Act sem alterações ao código. As alterações às regras produzem efeito no gateway dentro de 60 s.",
   "tabs": {
     "aiact": "Requisitos do EU AI Act",
-    "rules": "Regras de segurança"
+    "rules": "Regras de segurança",
+    "simulator": "Simulador"
   },
   "title": "Políticas e conformidade"
 }

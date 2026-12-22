@@ -49,6 +49,7 @@ from pii_scanner import PIIScanner
 from policy_engine import PolicyEngine
 from services.data_sensitivity import DataSensitivityClassifier
 from services.provider_selector import select_provider
+from resilience import attempt_plan, call_with_resilience
 
 logger = logging.getLogger(__name__)
 
@@ -382,6 +383,9 @@ async def handle_chat_completion(request: Request, deployment: Optional[str] = N
         common_metadata["api_dialect"] = dialect.api_dialect
     if stream_requested:
         common_metadata["stream"] = True
+    tools_declared = _tool_names(body.get("tools"))
+    if tools_declared:
+        common_metadata["tools_declared"] = tools_declared
 
     def audit(**fields: Any) -> None:
         metadata = {**common_metadata, **(fields.pop("metadata", None) or {})}
@@ -685,6 +689,13 @@ async def handle_chat_completion(request: Request, deployment: Optional[str] = N
             "Wybrany provider: %s (max_sensitivity=%s, priority=%d)",
             selected_provider.name, selected_provider.max_data_sensitivity, selected_provider.priority,
         )
+        # Odporność (2b): kolejność prób — wybrany dostawca, potem (gdy agent pozwala) kolejni z listy dla tego
+        # poziomu wrażliwości; selektor już odfiltrował poziom i aktywność.
+        try:
+            candidates = await runtime.config.providers(tenant_id, sensitivity.level)
+        except Exception:
+            candidates = [selected_provider]
+        plan = attempt_plan(agent, selected_provider, model_id, candidates)
 
     # Pole OpenAI "user" trafia do dostawcy tylko bez danych osobowych (inaczej
     # stabilny pseudonim) — w trybie audit bez zmian, jak reszta żądania.
@@ -766,55 +777,79 @@ async def handle_chat_completion(request: Request, deployment: Optional[str] = N
             },
         }), headers=response_headers)
 
-    # Zbuduj kwargs dla LiteLLM na podstawie wybranego providera
-    model_to_call = _build_litellm_model(selected_provider, model_id)
-    extra_kwargs = _provider_call_kwargs(selected_provider)
-
-    # Parametry "miękkie" (seed, user, parallel_tool_calls), których dostawca nie
-    # obsługuje, pomijamy — LiteLLM odrzuciłby całe wywołanie. Pozostałe
-    # (response_format, tools, ...) idą zawsze; odrzucenie przez dostawcę → 400.
-    supported = _supported_params(
-        _provider_model_name(selected_provider, model_id), _litellm_provider(selected_provider),
-    )
-    if supported is not None:
-        for name in [p for p in llm_params if p in SOFT_PARAMS and p not in supported]:
-            logger.info("Parametr '%s' pominięty — nieobsługiwany przez %s", name, selected_provider.name)
-            llm_params.pop(name)
-
-    if selected_provider.provider_type == "anthropic":
-        clean_messages = _anthropic_json_object_as_instruction(llm_params, clean_messages)
-
-    try:
-        response = await litellm.acompletion(
-            model=model_to_call,
-            messages=clean_messages,
+    async def call_provider(provider: ProviderRecord, model_for_call: str) -> Any:
+        """Jedno wywołanie LiteLLM u konkretnego dostawcy (plan prób z resilience)."""
+        model_to_call_ = _build_litellm_model(provider, model_for_call)
+        extra_kwargs = _provider_call_kwargs(provider)
+        params = dict(llm_params)
+        # Parametry "miękkie" (seed, user, parallel_tool_calls), których dostawca nie
+        # obsługuje, pomijamy — LiteLLM odrzuciłby całe wywołanie. Pozostałe
+        # (response_format, tools, ...) idą zawsze; odrzucenie przez dostawcę → 400.
+        supported = _supported_params(_provider_model_name(provider, model_for_call), _litellm_provider(provider))
+        if supported is not None:
+            for name in [p for p in params if p in SOFT_PARAMS and p not in supported]:
+                logger.info("Parametr '%s' pominięty — nieobsługiwany przez %s", name, provider.name)
+                params.pop(name)
+        msgs = clean_messages
+        if provider.provider_type == "anthropic":
+            msgs = _anthropic_json_object_as_instruction(params, msgs)
+        return await litellm.acompletion(
+            model=model_to_call_,
+            messages=msgs,
             temperature=temperature,
             max_tokens=max_tokens,
             timeout=settings.llm_timeout_seconds,
-            **llm_params,
+            **params,
             **extra_kwargs,
             **({"stream": True, "stream_options": {"include_usage": True}} if stream_requested else {}),
         )
+
+    try:
+        outcome = await call_with_resilience(plan, call_provider)
     except Exception as exc:
         status, code = _llm_error_status(exc)
-        logger.exception("Błąd wywołania LLM dla agenta %s (provider: %s)", agent.name, selected_provider.name)
+        attempts = getattr(exc, "attempts", None) or []
+        logger.exception("Błąd wywołania LLM dla agenta %s (provider: %s, prób: %d)", agent.name, selected_provider.name, len(attempts))
         audit(
             agent_id=agent.id,
             agent_name=agent.name,
             event_type="llm_error",
             policy_result="error",
             **pii_fields,
-            model_used=model_to_call[:100],
+            model_used=_build_litellm_model(selected_provider, model_id)[:100],
             **_block_reason("llm_error", provider=selected_provider.name, error=_safe_error(exc, status)),
             data_sensitivity=sensitivity.level,
             provider_id=selected_provider.id,
-            metadata={"http_status": status},
+            metadata={"http_status": status, "resilience": {"attempts": attempts}},
         )
         if status == 504:
             message = t("errors.llmTimeout", seconds=int(settings.llm_timeout_seconds))
         else:
             message = t("errors.llmError", error=exc)
         raise GatewayError(status, message, code=code, extra={"call_id": call_id}) from exc
+
+    response = outcome.response
+    # Dostawca/model, który faktycznie odpowiedział (po ponowieniach i przełączeniu)
+    if outcome.provider.id != selected_provider.id or outcome.model != model_id:
+        logger.warning("Przełączenie: agent %s, %s/%s → %s/%s", agent.name, selected_provider.name, model_id,
+                       outcome.provider.name, outcome.model)
+    failover_from = selected_provider if outcome.provider.id != selected_provider.id else None
+    selected_provider = outcome.provider
+    model_to_call = _build_litellm_model(selected_provider, outcome.model)
+    response_headers["X-GovAI-Provider"] = selected_provider.name[:100]
+    if outcome.retries or failover_from is not None:
+        common_metadata["resilience"] = {"retries": outcome.retries, "attempts": outcome.attempts,
+                                         "failover_from": failover_from.id if failover_from else None,
+                                         "failover_from_name": failover_from.name if failover_from else None,
+                                         "model_used": outcome.model}
+        if failover_from is not None:
+            # osobne zdarzenie — do KRI, osi czasu i zdarzeń z LGW (/edge/v1: provider_failover)
+            audit(agent_id=agent.id, agent_name=agent.name, event_type="provider_failover", policy_result="allowed",
+                  model_used=outcome.model, data_sensitivity=sensitivity.level, provider_id=selected_provider.id,
+                  metadata={"from_provider_id": failover_from.id, "from_provider": failover_from.name,
+                            "to_provider": selected_provider.name, "attempts": outcome.attempts})
+    if outcome.model != model_id:
+        common_metadata["model_requested"] = model_id
 
     if stream_requested:
         # ── 4a. Strumień (E8.3): fragmenty do klienta w kształcie dialektu; PII wyjścia, hash, audyt i dziennik
@@ -894,7 +929,8 @@ async def handle_chat_completion(request: Request, deployment: Optional[str] = N
                 **pii_fields, output_hash=_hash("\n".join(texts), tenant_id), model_used=model_id,
                 latency_ms=int((time.monotonic() - t0) * 1000), tokens_in=tokens_in, tokens_out=tokens_out,
                 cost_eur=_estimate_cost(model_id, tokens_in or 0, tokens_out or 0),
-                data_sensitivity=sensitivity.level, provider_id=provider_id_, metadata={"output_pii": output_pii},
+                data_sensitivity=sensitivity.level, provider_id=provider_id_,
+                metadata={"output_pii": output_pii, **_tool_calls_meta([tc for _, tc in state.ordered_tool_calls()])},
             )
             journal("call", "call_completed", clean_messages, texts, model=model_id)
             finish = state.finish_reason or ("tool_calls" if state.tool_calls else "stop")
@@ -937,7 +973,7 @@ async def handle_chat_completion(request: Request, deployment: Optional[str] = N
         cost_eur=cost_eur,
         data_sensitivity=sensitivity.level,
         provider_id=selected_provider.id,
-        metadata={"output_pii": output_pii},
+        metadata={"output_pii": output_pii, **_tool_calls_meta(getattr(choices[0].message, "tool_calls", None) if choices else None)},
     )
     journal("call", "call_completed", clean_messages, texts, model=model_id)
 
@@ -960,3 +996,26 @@ def _restore_pseudonyms(payload: Any, pseudonymizer: Any) -> Any:
     if isinstance(payload, dict):
         return {k: _restore_pseudonyms(v, pseudonymizer) for k, v in payload.items()}
     return payload
+
+
+def _tool_names(body_tools: Any) -> list[str]:
+    """Nazwy narzędzi zadeklarowanych w żądaniu (bez definicji i parametrów) — do audytu i osi czasu."""
+    names: list[str] = []
+    for tool in body_tools if isinstance(body_tools, list) else []:
+        fn = tool.get("function") if isinstance(tool, dict) else None
+        name = fn.get("name") if isinstance(fn, dict) else None
+        if isinstance(name, str) and name and name not in names:
+            names.append(name[:100])
+    return names[:50]
+
+
+def _tool_calls_meta(tool_calls: Any) -> dict[str, Any]:
+    """Nazwy narzędzi wywołanych przez model w odpowiedzi (bez argumentów — mogą zawierać dane). Wykonanie
+    narzędzia dzieje się poza bramką, więc oś czasu oznacza je jako „obserwowane”."""
+    names: list[str] = []
+    for tc in tool_calls or []:
+        fn = tc.get("function") if isinstance(tc, dict) else getattr(tc, "function", None)
+        name = (fn.get("name") if isinstance(fn, dict) else getattr(fn, "name", None)) if fn is not None else (tc.get("name") if isinstance(tc, dict) else None)
+        if isinstance(name, str) and name:
+            names.append(name[:100])
+    return {"tool_calls": names[:50]} if names else {}

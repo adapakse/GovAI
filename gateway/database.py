@@ -289,7 +289,7 @@ async def get_agent(tenant_id: str, agent_id: str) -> Optional[AgentRecord]:
             SELECT id, name, status, risk_level, requires_oversight, model_id,
                    allowed_data_cats, owner_email, team, monthly_budget_eur, annex_iii_cat,
                    tenant_id, allowed_models, pii_mode, pii_profile::text AS pii_profile,
-                   feature_rules::text AS feature_rules, budget_enforcement,
+                   feature_rules::text AS feature_rules, budget_enforcement, failover_allowed,
                    lg.lifecycle_stage, lg.lifecycle_enforced
             FROM agents, LATERAL agent_lifecycle_gate(agents.id) lg
             WHERE id = $1 AND tenant_id = $2
@@ -304,6 +304,7 @@ async def get_agent(tenant_id: str, agent_id: str) -> Optional[AgentRecord]:
     feature_rules = _json.loads(row["feature_rules"]) if row["feature_rules"] else []
     return AgentRecord(
         budget_enforcement=row["budget_enforcement"] or "alert",
+        failover_allowed=bool(row["failover_allowed"]) if row["failover_allowed"] is not None else True,
         lifecycle_stage=row["lifecycle_stage"] or "production",
         lifecycle_enforced=bool(row["lifecycle_enforced"]),
         feature_rules=feature_rules if isinstance(feature_rules, list) else [],

@@ -29,6 +29,8 @@ def _columns() -> str:
     return f"""id, name, provider_type, model_ids, base_url, api_key_env, api_version,
                max_data_sensitivity, active, priority, is_healthy,
                last_health_check_at, {_notes_col()}, created_by, created_at, updated_at,
+               health_probe_enabled, health_probe_interval_s, auto_health, consecutive_failures,
+               last_probe_at, last_probe_latency_ms, last_probe_error,
                (tenant_id IS NULL) AS is_platform,
                (api_key_encrypted IS NOT NULL) AS has_api_key"""
 

@@ -124,6 +124,14 @@ INSERT_FOREIGN = {
               "VALUES ($1, (SELECT id FROM ai_systems LIMIT 1), 'rls-x', 1, 1)", ()),
     "remediation_actions": ("INSERT INTO remediation_actions (tenant_id, system_id, title) "
                             "VALUES ($1, (SELECT id FROM ai_systems LIMIT 1), 'rls-x')", ()),
+    # symulator i zdrowie dostawców (045)
+    "policy_test_cases": ("INSERT INTO policy_test_cases (tenant_id, agent_id, name, messages, expected) "
+                          "VALUES ($1, (SELECT id FROM agents LIMIT 1), 'rls-x', '[]'::jsonb, 'allowed')", ()),
+    "policy_simulations": ("INSERT INTO policy_simulations (tenant_id, kind) VALUES ($1, 'manual')", ()),
+    "provider_health_checks": ("INSERT INTO provider_health_checks (tenant_id, provider_id, source, ok) "
+                               "VALUES ($1, (SELECT id FROM providers WHERE tenant_id IS NOT NULL LIMIT 1), 'probe', true)", ()),
+    "provider_failover_tests": ("INSERT INTO provider_failover_tests (tenant_id, provider_id, result) "
+                                "VALUES ($1, (SELECT id FROM providers WHERE tenant_id IS NOT NULL LIMIT 1), '{}'::jsonb)", ()),
     # migawki pakietów (039)
     "snapshots": ("INSERT INTO snapshots (tenant_id, kind, title, payload, kpis) "
                   "VALUES ($1, 'cro', 'rls-x', '{}'::jsonb, '{}'::jsonb)", ()),

@@ -79,10 +79,87 @@
     "major": "Grave",
     "minor": "Lieve"
   },
+  "simulator": {
+    "agent": "Agent",
+    "caseNamePlaceholder": "Nome del caso di test",
+    "casesHint": "Eseguiti manualmente e automaticamente dopo ogni modifica delle policy o del profilo PII di un agente; una regressione viene notificata all’IT.",
+    "casesTitle": "Casi di test",
+    "cols": {
+      "agent": "Agente",
+      "expected": "Atteso",
+      "last": "Ultima esecuzione",
+      "name": "Nome"
+    },
+    "deleteCase": "Elimina",
+    "draftHint": "Una simulazione con regola in bozza sostituisce le regole attive dell’organizzazione con la bozza — le policy salvate restano invariate.",
+    "draftKeywords": "Regola bloccante in bozza — parole chiave (separate da virgola)",
+    "draftKeywordsPlaceholder": "e.g. secret, confidential",
+    "draftRuleName": "Regola in bozza",
+    "intro": "Verifica come il gateway tratterebbe una conversazione di esempio — senza chiamare il modello e senza voce nel registro del traffico. Puoi aggiungere una regola bloccante in bozza per testare una modifica prima di salvarla.",
+    "model": "Modello (campo “model”)",
+    "modelPlaceholder": "predefinito dell’agente",
+    "noCases": "Nessun caso di test — salva il primo da un risultato di simulazione.",
+    "noResult": "Esegui una simulazione per vedere i passi.",
+    "outcomes": {
+      "allowed": "consentito",
+      "blocked": "bloccato",
+      "invalid": "richiesta non valida",
+      "no_provider": "nessun fornitore",
+      "oversight_required": "supervisione umana"
+    },
+    "reasons": {
+      "agent_inactive": "agente inattivo",
+      "agent_not_approved": "sistema di IA non approvato (ciclo di vita)",
+      "missing_messages": "nessun messaggio",
+      "model_not_allowed": "modello {model} non nell’elenco consentito",
+      "no_eligible_provider": "nessun fornitore per il modello {model} a questo livello di sensibilità",
+      "unknown_agent": "agente sconosciuto"
+    },
+    "resultTitle": "Decisione del gateway passo per passo",
+    "results": {
+      "error": "errore",
+      "fail": "fallito",
+      "pass": "superato"
+    },
+    "run": "Verifica",
+    "runAll": "Esegui tutti",
+    "runSummary": "Superati {passed}/{total} · falliti {failed} · errori {errors}",
+    "running": "Verifica…",
+    "saveCase": "Salva come caso di test",
+    "sources": {
+      "active": "regole attive dell’organizzazione",
+      "draft": "bozza"
+    },
+    "steps": {
+      "agent": "Agente",
+      "agentDetail": "stato {status}, fase {stage}",
+      "circuit": "interruttore: {state}",
+      "cost": "Stima del costo",
+      "costDetail": "~{tokens} token in ingresso, fino a {max} in uscita ≈ {cost} €",
+      "failoverDisabled": "failover disattivato per l’agente",
+      "failoverTo": "failover: {list}",
+      "model": "Modello",
+      "noFailover": "nessun fornitore di riserva",
+      "pii": "Dati personali (PII)",
+      "piiDetail": "{count} entità · profilo {profile} · modalità {mode}",
+      "policies": "Policy",
+      "policiesDetail": "{rules} regole ({source}) → {decision}",
+      "request": "Richiesta",
+      "routing": "Scelta del fornitore",
+      "sensitivity": "Sensibilità dei dati",
+      "wouldBlock": "bloccherebbe in modalità ombra"
+    },
+    "system": "Messaggio di sistema (facoltativo)",
+    "systemPlaceholder": "e.g. You are a customer service assistant…",
+    "toolsDeclared": "Strumenti dichiarati nella richiesta: {list}",
+    "user": "Messaggio dell’utente",
+    "userPlaceholder": "e.g. Customer Jan Kowalski (PESEL 90010112345) asks for a statement…"
+  },
   "subtitle": "Gestisca le regole di sicurezza e i requisiti dell'EU AI Act senza modifiche al codice. Le modifiche alle regole sono attive nel Gateway entro 60 s.",
   "tabs": {
     "aiact": "Requisiti EU AI Act",
-    "rules": "Regole di sicurezza"
+    "rules": "Regole di sicurezza",
+    "simulator": "Simulatore"
   },
   "title": "Policy e compliance"
 }

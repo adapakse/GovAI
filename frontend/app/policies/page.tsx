@@ -7,8 +7,9 @@ import SearchBox from '@/components/SearchBox';
 import { matchesQuery } from '@/lib/search';
 import { useAuth } from '@/components/AuthProvider';
 import PlatformBadge from '@/components/PlatformBadge';
+import PolicySimulator from '@/components/PolicySimulator';
 
-type Tab = 'rules' | 'aiact';
+type Tab = 'rules' | 'aiact' | 'simulator';
 
 const RISK_ORDER: RiskLevel[] = ['unacceptable', 'high', 'limited', 'minimal'];
 
@@ -665,7 +666,7 @@ export default function PoliciesPage() {
 
       {/* Zakładki */}
       <div className="flex gap-1 border-b border-blue/20">
-        {([['rules', t('tabs.rules')], ['aiact', t('tabs.aiact')]] as const).map(([id, label]) => (
+        {([['rules', t('tabs.rules')], ['aiact', t('tabs.aiact')], ['simulator', t('tabs.simulator')]] as const).map(([id, label]) => (
           <button
             key={id}
             onClick={() => setTab(id)}
@@ -682,6 +683,8 @@ export default function PoliciesPage() {
 
       {loading ? (
         <div className="text-mgray animate-pulse py-8">{t('loading')}</div>
+      ) : tab === 'simulator' ? (
+        <PolicySimulator />
       ) : tab === 'rules' ? (
 
         /* ── TAB: Reguły ── */

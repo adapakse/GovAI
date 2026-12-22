@@ -26,6 +26,7 @@
   "oversightUnavailable": "Ljudski nadzor privremeno nije dostupan — pristupnik nema vezu s platformom GOVai pa nitko ne bi mogao pregledati slučaj. Pokušajte ponovno kasnije.",
   "piiBlocked": "Zahtjev sadrži osobne podatke ({categories}) — PII način agenta je „block”, poziv odbijen.",
   "policiesUnavailable": "Pravila organizacije privremeno su nedostupna — pokušajte ponovno kasnije.",
+  "simulateRequiresPanel": "Simulator i plan prebacivanja dostupni su samo iz panela (korisnički token), a ne API ključem agenta.",
   "streamNotSupported": "Strujanje (stream=true) nije podržano u GOVai pristupniku — pošaljite zahtjev bez stream.",
   "unsupportedN": "GOVai pristupnik podržava samo n=1."
 }

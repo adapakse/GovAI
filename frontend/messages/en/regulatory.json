@@ -35,6 +35,8 @@
       "incident": "incident",
       "kri": "KRI",
       "owner": "system owner",
+      "policy_tests": "policies",
+      "provider_health": "providers",
       "risk": "risk",
       "technical": "IT"
     },
@@ -45,7 +47,10 @@
       "applied": "Regulatory changes applied — {jurisdiction}/{version}",
       "escalated": "Incident {number} escalated: {title}",
       "incident": "Incident {number}: {title}",
-      "kri": "Risk indicator breaches ({total})"
+      "kri": "Risk indicator breaches ({total})",
+      "provider_recovered": "Provider {name} healthy again",
+      "provider_unhealthy": "Provider {name} unavailable",
+      "tests_failed": "{failed} policy test cases failing"
     },
     "markAll": "Mark all as read",
     "markRead": "Mark as read",
@@ -57,6 +62,8 @@
       "incident": "Severity: {severity} · system: {system}",
       "kri": "{total} new breaches, {critical} critical — triage in Risk indicators.",
       "owner": "{title}: {total} items to declare or revalidate in your systems.",
+      "policy_tests": "After a change of policies or a PII profile, {failed} of {total} test cases stopped passing.",
+      "provider_health": "{name}: state changed based on: {source}; error: {error}. The gateway skips an unhealthy provider and fails traffic over.",
       "risk": "{title}: new critical requirements in production or classification review proposals ({total} changes).",
       "technical": "{title}: technical requirement changes ({total})."
     },

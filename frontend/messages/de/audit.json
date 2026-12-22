@@ -93,5 +93,35 @@
     "piiHistory": "+{count} im Gesprächsverlauf",
     "piiTotalHint": "In der gesamten Anfrage (mit Gesprächsverlauf): {count}",
     "show": "Anzeigen"
+  },
+  "trace": {
+    "attempt": "Versuch {kind}: {provider} / {model} → {result} {error}",
+    "callsCount": "{n} Aufrufe",
+    "failover": "Failover {from} → {to} ({model})",
+    "incidents": "Vorfälle",
+    "kinds": {
+      "attempt": "Anbieterversuch",
+      "event": "Ereignis",
+      "failover": "Failover",
+      "oversight": "Menschliche Aufsicht",
+      "pii": "Personenbezogene Daten",
+      "policy": "Richtlinie",
+      "tool_calls": "Tools in der Antwort",
+      "tools_declared": "Tools in der Anfrage"
+    },
+    "loading": "Zeitachse wird geladen…",
+    "observed": "beobachtet",
+    "observedNote": "Tools sieht das Gateway nur im Inhalt von Anfrage und Antwort — ihre Ausführung geschieht außerhalb und wird nicht verifiziert.",
+    "open": "Zeitachse anzeigen",
+    "oversight": "Aufsicht: {status} {type}",
+    "pii": "{count} Entitäten: {categories}",
+    "scope": "Bereich",
+    "scopes": {
+      "call": "Aufruf",
+      "task": "Aufgabe"
+    },
+    "shadow": "Schattenmodus",
+    "toolCalls": "vom Modell aufgerufen: {list}",
+    "toolsDeclared": "deklariert: {list}"
   }
 }

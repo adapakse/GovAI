@@ -127,6 +127,8 @@ export interface Agent {
   technical_contact_email: string | null;
   compliance_officer_email: string | null;
   cost_alert_threshold_eur: number | null;
+  // odporność (045): przełączenie na kolejnego dostawcę przy awarii
+  failover_allowed?: boolean;
 }
 
 export interface OversightTask {
@@ -353,6 +355,14 @@ export interface Provider {
   priority: number;
   is_healthy: boolean;
   last_health_check_at: string | null;
+  // zdrowie dostawców (045): sonda / ocena z ruchu, histereza
+  health_probe_enabled?: boolean;
+  health_probe_interval_s?: number;
+  auto_health?: boolean;
+  consecutive_failures?: number;
+  last_probe_at?: string | null;
+  last_probe_latency_ms?: number | null;
+  last_probe_error?: string | null;
   notes: string | null;
   created_by: string | null;
   created_at: string;
@@ -544,7 +554,7 @@ export interface Incident {
   contained_agent_id: string | null; created_by: string | null; created_by_name: string | null; created_at: string; updated_at: string;
   actions_total: number; actions_open: number; events?: IncidentEvent[]; actions?: IncidentAction[];
 }
-export type KriCode = 'blocked_ratio' | 'pii_detections' | 'cost_eur' | 'error_ratio' | 'oversight_pending_age_h' | 'actions_overdue' | 'evidence_expired' | 'high_risk_without_validation';
+export type KriCode = 'blocked_ratio' | 'pii_detections' | 'cost_eur' | 'error_ratio' | 'oversight_pending_age_h' | 'actions_overdue' | 'evidence_expired' | 'high_risk_without_validation' | 'providers_without_failover';
 export type KriStatus = 'ok' | 'warn' | 'critical';
 export interface Kri {
   id: string; code: KriCode; name: string; category: 'technical' | 'compliance' | 'risk'; scope: 'tenant' | 'system' | 'agent'; scope_id: string | null; scope_name: string | null;
@@ -560,6 +570,29 @@ export interface KriBreach {
 }
 export interface WorkspaceIncidents { open: number; open_critical: number; open_major: number; critical_unowned: number; closed_period: number; material_period: number; avg_close_days: number; escalated_open: number; days: number; items?: { id: string; seq: number; title: string; severity: IncidentSeverity; kind: IncidentKind; status: IncidentStatus; detected_at: string; system_id: string | null; system_name: string | null; owner_name: string | null; escalated_to: string | null }[] }
 export interface WorkspaceKris { enabled: number; critical: number; warn: number; breaches_open: number; breaches_30d: number; items?: Kri[] }
+// Symulator polityk, zdrowie dostawców, oś czasu (045, etap 2b)
+export type SimulationOutcome = 'allowed' | 'blocked' | 'oversight_required' | 'no_provider' | 'invalid';
+export interface SimulationStep { step: string; status: 'ok' | 'blocked' | 'warn' | 'skipped'; [k: string]: unknown }
+export interface SimulationResult {
+  steps: SimulationStep[];
+  result: { outcome: SimulationOutcome; http_status: number; code?: string | null; policy_id?: string | null };
+  tools_declared: string[];
+}
+export interface PolicyTestCase {
+  id: string; agent_id: string; agent_name: string; name: string; messages: { role: string; content: string }[]; model: string | null;
+  expected: 'allowed' | 'blocked' | 'oversight_required'; expected_pii: string[];
+  last_result: 'pass' | 'fail' | 'error' | null; last_outcome: string | null; last_run_at: string | null; created_at: string;
+}
+export interface TestRunResult {
+  total: number; passed: number; failed: number; errors: number;
+  cases: { id: string; agent_name: string; name: string; expected: string; result: string; outcome: string | null; previous: string | null }[];
+  regressions: { id: string; name: string }[];
+}
+export interface ProviderHealthCheck { id: string; checked_at: string; source: 'probe' | 'traffic' | 'manual'; ok: boolean; latency_ms: number | null; status_code: number | null; error: string | null; detail: Record<string, unknown> }
+export interface FailoverAgent { agent_id: string; name: string; model: string; status: 'covered' | 'uncovered' | 'unaffected' | 'no_provider'; primary: { name: string } | null; fallback: { provider: { name: string }; model: string } | null; reason?: string }
+export interface FailoverPlan { id?: string; provider_id: string; sensitivity: string; agents: FailoverAgent[]; summary: Record<string, number> }
+export interface TraceStep { time: string; kind: string; [k: string]: unknown }
+export interface CallTrace { calls: string[]; task_ids: string[]; steps: TraceStep[]; incidents: { id: string; number: string; title: string; severity: string; status: string }[] }
 
 export interface Notification {
   id: string; kind: string; object_type: string | null; object_id: string | null; payload: Record<string, unknown>;
@@ -688,6 +721,8 @@ export interface AgentBudget {
   agent_id: string; agent_name: string; agent_status: string; risk_level: string;
   monthly_budget_eur: number; cost_alert_threshold_eur: number; effective_threshold_eur: number;
   budget_enforcement: BudgetEnforcement; budget_notify_emails: string[];
+  // odporność (045): przełączenie na kolejnego dostawcę przy awarii
+  failover_allowed?: boolean;
   owner_email: string; technical_contact_email: string | null;
   month_spend_eur: number; month_calls: number; month_budget_blocked: number;
   percent_used: number | null; forecast_eur: number; state: BudgetState;
@@ -837,6 +872,8 @@ export const api = {
       return get<AuditEntry[]>(`/audit${q}`);
     },
     summary: (days = 7) => get(`/audit/summary?days=${days}`),
+    trace: (callId: string) => get<CallTrace>(`/audit/trace/${callId}`),
+    traceTask: (taskId: string) => get<CallTrace>(`/audit/trace?task_id=${encodeURIComponent(taskId)}`),
     filters: (params: Record<string, string>) =>
       get<{ features: string[]; pii_categories: string[] }>(`/audit/filters?${new URLSearchParams(params).toString()}`),
   },
@@ -844,6 +881,15 @@ export const api = {
     agentPdfUrl: (id: string) => `${API}/agents/${id}/report/pdf`,
   },
   policies: {
+    simulate: (body: { agent_id: string; messages: { role: string; content: string }[]; model?: string; overrides?: Record<string, unknown> }) =>
+      post<SimulationResult>('/policies/simulate', body),
+    testCases: {
+      list: (agentId?: string) => get<PolicyTestCase[]>(`/policies/test-cases${agentId ? `?agent_id=${agentId}` : ''}`),
+      create: (body: { agent_id: string; name: string; messages: { role: string; content: string }[]; model?: string | null; expected: string; expected_pii?: string[] }) =>
+        post<PolicyTestCase>('/policies/test-cases', body),
+      delete: (id: string) => del<{ deleted: string }>(`/policies/test-cases/${id}`),
+      run: (agentId?: string) => post<TestRunResult>(`/policies/test-cases/run${agentId ? `?agent_id=${agentId}` : ''}`, {}),
+    },
     list: () => get<Policy[]>('/policies?active_only=false'),
     toggle: (id: string) => patch<Policy>(`/policies/${id}/toggle`, {}),
     updateKeywords: (id: string, keywords: string[]) =>
@@ -870,6 +916,11 @@ export const api = {
     delete: (id: string) => del<{ deleted: string; name: string }>(`/providers/${id}`),
     setHealth: (id: string, healthy: boolean) =>
       patch<Provider>(`/providers/${id}/health?healthy=${healthy}`, {}),
+    probeSettings: (id: string, body: { health_probe_enabled?: boolean; health_probe_interval_s?: number; auto_health?: boolean }) =>
+      patch<Provider>(`/providers/${id}/probe`, body),
+    probeNow: (id: string) => post<{ source: string; skipped?: boolean; changed: boolean | null; provider?: Provider }>(`/providers/${id}/probe`, {}),
+    healthHistory: (id: string) => get<{ checks: ProviderHealthCheck[]; last_failover_test: (FailoverPlan & { run_at: string; covered: number; uncovered: number; result: FailoverPlan }) | null }>(`/providers/${id}/health-history`),
+    failoverTest: (id: string) => post<FailoverPlan>(`/providers/${id}/failover-test`, {}),
   },
   demo: {
     scenarios: () =>

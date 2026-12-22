@@ -25,9 +25,10 @@ function isStale(g: Gateway): boolean {
   return Date.now() - new Date(g.last_seen_at).getTime() > STALE_MINUTES * 60_000;
 }
 
-// Bramki starsze niż 0.2.0 nie znają etapów cyklu życia (034): system niezatwierdzony widzą jako zawieszonego,
+// Bramki starsze niż 0.3.0 nie mają odporności (2b: ponowienia, wyłącznik, przełączenie, zdarzenie provider_failover);
+// starsze niż 0.2.0 nie znają też etapów cyklu życia (034): system niezatwierdzony widzą jako zawieszonego,
 // ale etap „pilot” przepuszczają każdym kluczem — panel oznacza je do aktualizacji.
-const LGW_MIN_LIFECYCLE_VERSION = [0, 2, 0];
+const LGW_MIN_LIFECYCLE_VERSION = [0, 3, 0];
 function isOutdated(version: string | null | undefined): boolean {
   const m = /(\d+)\.(\d+)\.(\d+)/.exec(version ?? '');
   if (!m) return false;

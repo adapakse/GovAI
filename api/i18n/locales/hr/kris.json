@@ -21,6 +21,7 @@
     "evidence_expired": "Istekli dokazi",
     "high_risk_without_validation": "Sustavi visokog rizika bez potvrde",
     "oversight_pending_age_h": "Najstariji slučaj nadzora na čekanju (h)",
-    "pii_detections": "Detekcije PII"
+    "pii_detections": "Detekcije PII",
+    "providers_without_failover": "Agenti bez plana prebacivanja (pružatelji)"
   }
 }

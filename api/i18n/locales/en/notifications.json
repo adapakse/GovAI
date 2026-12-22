@@ -8,6 +8,8 @@
     "body_incident": "The incident “{title}” was registered or escalated. Details, timeline and actions in the panel (Incidents).",
     "body_kri": "The latest risk indicator run detected {total} new threshold breaches or anomalies. Details and triage in the panel (Risk indicators).",
     "body_owner": "Release {jurisdiction}/{version} affects systems you own: {total} items to declare or revalidate.",
+    "body_policy_tests": "After a change of policies or a PII profile, {failed} of {total} simulator test cases stopped passing. Review the list in the panel (Policies → Simulator) and fix the rule or the expected outcome.",
+    "body_provider_health": "The state of model provider “{name}” changed to: {status} (source: probe or traffic evaluation; error: {error}). While a provider is unhealthy the gateway skips it in routing and fails traffic over to the next allowed provider of the agent.",
     "body_risk": "Release {jurisdiction}/{version} introduces new critical requirements for systems in production or classification review proposals. Risk levels were not changed automatically.",
     "body_technical": "Release {jurisdiction}/{version} changes technical requirements (logging, oversight, robustness, registration). Check gateway and integration configuration.",
     "footer": "Automatic message from GOVai. It contains only release metadata and system names.",
@@ -18,6 +20,8 @@
     "subject_incident": "GOVai: incident {title}",
     "subject_kri": "GOVai: risk indicator breaches ({total})",
     "subject_owner": "GOVai: new obligations for your AI systems — {jurisdiction}/{version}",
+    "subject_policy_tests": "GOVai: {failed} policy test cases stopped passing",
+    "subject_provider_health": "GOVai: provider {name} — {status}",
     "subject_risk": "GOVai: regulatory changes need risk attention — {jurisdiction}/{version}",
     "subject_technical": "GOVai: technical requirement changes — {jurisdiction}/{version}"
   },

@@ -126,6 +126,8 @@ class AgentRegistryUpdate(BaseModel):
     cost_alert_threshold_eur: Optional[float] = Field(None, ge=0, le=10_000_000)
     # Budżet (030): off | alert (tylko powiadomienia) | block (bramka odrzuca wywołania po przekroczeniu)
     budget_enforcement:       Optional[str]   = None
+    # odporność (045): przełączenie na kolejnego dostawcę przy awarii
+    failover_allowed:         Optional[bool]  = None
     # Dodatkowi odbiorcy powiadomień o budżecie (obok administratorów, właściciela i kontaktu technicznego)
     budget_notify_emails:     Optional[list[str]] = None
 
@@ -420,13 +422,14 @@ async def update_registry(
         "intended_purpose", "intended_users", "geographic_scope",
         "model_version", "technical_contact_email", "compliance_officer_email",
         "monthly_budget_eur", "cost_alert_threshold_eur", "pii_mode", "model_id", "budget_enforcement",
+        "failover_allowed",
     ]
     array_fields = ["input_modalities", "output_modalities", "integration_points", "allowed_models",
                     "budget_notify_emails"]
 
     if (data.pii_mode is not None or data.allowed_models is not None or data.model_id is not None
             or data.pii_profile is not None or data.feature_rules is not None
-            or data.budget_enforcement is not None):
+            or data.budget_enforcement is not None or data.failover_allowed is not None):
         # tryb budżetu `block` zatrzymuje ruch agenta — ta sama rola co ustawienia bramki
         _require_gateway_settings_role(user)
 
@@ -474,7 +477,12 @@ async def update_registry(
         feature_rules=data.feature_rules,
     )
     row = await agents_repo.get_agent_by_id(agent_id)
-    return _row_to_dict(row)
+    out = _row_to_dict(row)
+    if data.pii_profile is not None or data.pii_mode is not None or data.allowed_models is not None or data.model_id is not None:
+        # symulator (045): zmiana profilu PII / modeli → automatyczny przebieg przypadków testowych agenta
+        from services import policy_tests
+        out["test_run"] = await policy_tests.after_change(user, agent_id)
+    return out
 
 
 @router.get("/{agent_id}/compliance")

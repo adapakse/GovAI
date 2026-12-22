@@ -8,6 +8,8 @@
     "body_incident": "Incident »{title}« je bil zabeležen ali eskaliran. Podrobnosti, časovnica in ukrepi v panelu (Incidenti).",
     "body_kri": "Zadnji izračun kazalnikov tveganja je zaznal {total} novih kršitev pragov ali anomalij. Podrobnosti in triaža v panelu (Kazalniki tveganja).",
     "body_owner": "Izdaja {jurisdiction}/{version} zadeva sisteme, katerih lastnik ste: {total} postavk za izjavo ali ponovno potrditev.",
+    "body_policy_tests": "Po spremembi pravilnikov ali profila PII {failed} od {total} testnih primerov simulatorja ne uspe več. Preverite seznam v nadzorni plošči (Pravilniki → Simulator) in popravite pravilo ali pričakovani izid.",
+    "body_provider_health": "Stanje ponudnika modelov »{name}« se je spremenilo v: {status} (vir: sonda ali ocena prometa; napaka: {error}). Dokler je ponudnik nezdrav, ga prehod pri usmerjanju preskoči in promet preusmeri na naslednjega dovoljenega ponudnika agenta.",
     "body_risk": "Izdaja {jurisdiction}/{version} uvaja nove kritične zahteve za sisteme v produkciji ali predloge za pregled razvrstitve. Stopnje tveganja niso bile samodejno spremenjene.",
     "body_technical": "Izdaja {jurisdiction}/{version} spreminja tehnične zahteve (dnevniki, nadzor, robustnost, registracija). Preverite konfiguracijo prehodov in integracij.",
     "footer": "Samodejno sporočilo iz GOVai. Vsebuje le metapodatke izdaje in imena sistemov.",
@@ -18,6 +20,8 @@
     "subject_incident": "GOVai: incident {title}",
     "subject_kri": "GOVai: kršitve kazalnikov tveganja ({total})",
     "subject_owner": "GOVai: nove obveznosti za vaše sisteme UI — {jurisdiction}/{version}",
+    "subject_policy_tests": "GOVai: {failed} testnih primerov pravilnikov ne uspe več",
+    "subject_provider_health": "GOVai: ponudnik {name} — {status}",
     "subject_risk": "GOVai: regulativne spremembe zahtevajo pozornost tveganja — {jurisdiction}/{version}",
     "subject_technical": "GOVai: spremembe tehničnih zahtev — {jurisdiction}/{version}"
   },

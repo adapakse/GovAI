@@ -22,7 +22,8 @@
     "evidence_expired": "Expired evidence",
     "high_risk_without_validation": "High-risk systems without validation",
     "oversight_pending_age_h": "Oldest pending oversight case (h)",
-    "pii_detections": "PII detections"
+    "pii_detections": "PII detections",
+    "providers_without_failover": "Agents without a failover plan (providers)"
   },
   "cols": {
     "breaches30": "Breaches 30 days",

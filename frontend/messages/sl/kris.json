@@ -22,7 +22,8 @@
     "evidence_expired": "Potekla dokazila",
     "high_risk_without_validation": "Sistemi visokega tveganja brez potrditve",
     "oversight_pending_age_h": "Najstarejši čakajoči primer nadzora (h)",
-    "pii_detections": "Zaznave PII"
+    "pii_detections": "Zaznave PII",
+    "providers_without_failover": "Agenti brez načrta preklopa (ponudniki)"
   },
   "cols": {
     "breaches30": "Kršitve 30 dni",

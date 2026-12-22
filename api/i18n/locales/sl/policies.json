@@ -1,10 +1,16 @@
 {
   "errors": {
+    "agent_not_found": "Takega agenta ni.",
     "agent_policy_requires_agent_id": "Pravilnik na ravni agenta zahteva agent_id",
+    "gateway_error": "Prehod je vrnil napako ({status}).",
+    "gateway_unavailable": "Prehod ni na voljo — simulacija ni bila izvedena.",
+    "invalid_expected": "Pričakovani izid: allowed, blocked ali oversight_required.",
     "invalid_level": "Raven mora biti: org, team ali agent",
     "invalid_rule_type": "Vrsta pravila mora biti: allow, deny ali require_oversight",
     "keywords_not_list": "Polje 'keywords' mora biti seznam",
+    "messages_required": "Vnesite vsaj eno sporočilo pogovora.",
     "not_found": "Pravilnik '{policy_id}' ne obstaja",
-    "team_policy_requires_team": "Pravilnik na ravni ekipe zahteva polje team"
+    "team_policy_requires_team": "Pravilnik na ravni ekipe zahteva polje team",
+    "test_case_not_found": "Takega testnega primera ni."
   }
 }

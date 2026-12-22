@@ -35,6 +35,8 @@
       "incident": "incident",
       "kri": "KRI",
       "owner": "vlasnik sustava",
+      "policy_tests": "politike",
+      "provider_health": "pružatelji",
       "risk": "rizik",
       "technical": "IT"
     },
@@ -45,7 +47,10 @@
       "applied": "Regulatorne promjene primijenjene — {jurisdiction}/{version}",
       "escalated": "Incident {number} eskaliran: {title}",
       "incident": "Incident {number}: {title}",
-      "kri": "Kršenja pokazatelja rizika ({total})"
+      "kri": "Kršenja pokazatelja rizika ({total})",
+      "provider_recovered": "Pružatelj {name} ponovno zdrav",
+      "provider_unhealthy": "Pružatelj {name} nedostupan",
+      "tests_failed": "{failed} testnih slučajeva politika ne prolazi"
     },
     "markAll": "Označi sve kao pročitano",
     "markRead": "Označi kao pročitano",
@@ -57,6 +62,8 @@
       "incident": "Težina: {severity} · sustav: {system}",
       "kri": "{total} novih kršenja, od toga {critical} kritičnih — trijaža u Pokazateljima rizika.",
       "owner": "{title}: {total} stavki za izjavu ili ponovnu potvrdu u vašim sustavima.",
+      "policy_tests": "Nakon promjene politika ili PII profila {failed} od {total} testnih slučajeva više ne prolazi.",
+      "provider_health": "{name}: stanje promijenjeno na temelju: {source}; pogreška: {error}. Pristupnik preskače nezdravog pružatelja i prebacuje promet.",
       "risk": "{title}: novi kritični zahtjevi u produkciji ili prijedlozi preispitivanja klasifikacije ({total} promjena).",
       "technical": "{title}: promjene tehničkih zahtjeva ({total})."
     },

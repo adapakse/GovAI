@@ -35,6 +35,8 @@
       "incident": "incydent",
       "kri": "KRI",
       "owner": "właściciel systemu",
+      "policy_tests": "polityki",
+      "provider_health": "dostawcy",
       "risk": "ryzyko",
       "technical": "IT"
     },
@@ -45,7 +47,10 @@
       "applied": "Zmiany przepisów wdrożone — {jurisdiction}/{version}",
       "escalated": "Eskalacja incydentu {number}: {title}",
       "incident": "Incydent {number}: {title}",
-      "kri": "Naruszenia wskaźników ryzyka ({total})"
+      "kri": "Naruszenia wskaźników ryzyka ({total})",
+      "provider_recovered": "Dostawca {name} znów zdrowy",
+      "provider_unhealthy": "Dostawca {name} niedostępny",
+      "tests_failed": "{failed} przypadków testowych polityk nie przechodzi"
     },
     "markAll": "Oznacz wszystkie jako przeczytane",
     "markRead": "Oznacz jako przeczytane",
@@ -57,6 +62,8 @@
       "incident": "Waga: {severity} · system: {system}",
       "kri": "{total} nowych naruszeń, w tym {critical} krytycznych — triaż w widoku Wskaźniki ryzyka.",
       "owner": "{title}: {total} pozycji do zadeklarowania lub ponownej walidacji w Twoich systemach.",
+      "policy_tests": "Po zmianie polityk lub profilu PII {failed} z {total} przypadków testowych przestało przechodzić.",
+      "provider_health": "{name}: stan zmieniony na podstawie: {source}; błąd: {error}. Bramka omija chorego dostawcę i przełącza ruch.",
       "risk": "{title}: nowe wymagania krytyczne w produkcji lub propozycje przeglądu klasyfikacji ({total} zmian).",
       "technical": "{title}: zmiany wymagań technicznych ({total})."
     },

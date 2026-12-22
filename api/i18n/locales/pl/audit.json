@@ -1,6 +1,7 @@
 {
   "errors": {
     "call_not_found": "Wywołanie '{call_id}' nie znalezione w dzienniku",
-    "invalid_period": "Nieprawidłowy okres — data „do” musi być późniejsza niż „od”."
+    "invalid_period": "Nieprawidłowy okres — data „do” musi być późniejsza niż „od”.",
+    "trace_not_found": "Brak zdarzeń dla tego identyfikatora zadania."
   }
 }

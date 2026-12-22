@@ -8,6 +8,8 @@
     "body_incident": "Incidentul „{title}” a fost înregistrat sau escaladat. Detalii, cronologie și acțiuni în panou (Incidente).",
     "body_kri": "Ultima rulare a indicatorilor de risc a detectat {total} încălcări noi de prag sau anomalii. Detalii și triaj în panou (Indicatori de risc).",
     "body_owner": "Ediția {jurisdiction}/{version} privește sisteme pe care le dețineți: {total} poziții de declarat sau revalidat.",
+    "body_policy_tests": "După o modificare a politicilor sau a unui profil PII, {failed} din {total} cazuri de test ale simulatorului nu mai trec. Verificați lista în panou (Politici → Simulator) și corectați regula sau rezultatul așteptat.",
+    "body_provider_health": "Starea furnizorului de modele „{name}” s-a schimbat în: {status} (sursă: sondă sau evaluare a traficului; eroare: {error}). Cât timp un furnizor este nesănătos, gateway-ul îl omite la rutare și mută traficul la următorul furnizor permis al agentului.",
     "body_risk": "Ediția {jurisdiction}/{version} introduce cerințe critice noi pentru sisteme în producție sau propuneri de revizuire a clasificării. Nivelurile de risc nu au fost modificate automat.",
     "body_technical": "Ediția {jurisdiction}/{version} modifică cerințe tehnice (jurnale, supraveghere, robustețe, înregistrare). Verificați configurația gateway-urilor și integrărilor.",
     "footer": "Mesaj automat din GOVai. Conține doar metadatele ediției și numele sistemelor.",
@@ -18,6 +20,8 @@
     "subject_incident": "GOVai: incident {title}",
     "subject_kri": "GOVai: încălcări ale indicatorilor de risc ({total})",
     "subject_owner": "GOVai: obligații noi pentru sistemele dvs. de IA — {jurisdiction}/{version}",
+    "subject_policy_tests": "GOVai: {failed} cazuri de test ale politicilor nu mai trec",
+    "subject_provider_health": "GOVai: furnizor {name} — {status}",
     "subject_risk": "GOVai: modificări de reglementare care necesită atenție privind riscul — {jurisdiction}/{version}",
     "subject_technical": "GOVai: modificări ale cerințelor tehnice — {jurisdiction}/{version}"
   },

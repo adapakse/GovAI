@@ -79,10 +79,87 @@
     "major": "Grave",
     "minor": "Leve"
   },
+  "simulator": {
+    "agent": "Agent",
+    "caseNamePlaceholder": "Nombre del caso de prueba",
+    "casesHint": "Se ejecutan manualmente y automáticamente tras cada cambio de políticas o del perfil PII de un agente; una regresión se notifica a TI.",
+    "casesTitle": "Casos de prueba",
+    "cols": {
+      "agent": "Agente",
+      "expected": "Esperado",
+      "last": "Última ejecución",
+      "name": "Nombre"
+    },
+    "deleteCase": "Eliminar",
+    "draftHint": "Una simulación con regla en borrador sustituye las reglas activas de la organización por el borrador — las políticas guardadas no cambian.",
+    "draftKeywords": "Regla de bloqueo en borrador — palabras clave (separadas por comas)",
+    "draftKeywordsPlaceholder": "e.g. secret, confidential",
+    "draftRuleName": "Regla en borrador",
+    "intro": "Comprueba cómo trataría la pasarela una conversación de ejemplo — sin llamar al modelo y sin entrada en el registro de tráfico. Puedes añadir una regla de bloqueo en borrador para probar un cambio antes de guardarlo.",
+    "model": "Modelo (campo «model»)",
+    "modelPlaceholder": "predeterminado del agente",
+    "noCases": "Sin casos de prueba — guarda el primero desde un resultado de simulación.",
+    "noResult": "Ejecuta una simulación para ver los pasos.",
+    "outcomes": {
+      "allowed": "permitido",
+      "blocked": "bloqueado",
+      "invalid": "solicitud no válida",
+      "no_provider": "sin proveedor",
+      "oversight_required": "supervisión humana"
+    },
+    "reasons": {
+      "agent_inactive": "agente inactivo",
+      "agent_not_approved": "sistema de IA no aprobado (ciclo de vida)",
+      "missing_messages": "sin mensajes",
+      "model_not_allowed": "modelo {model} fuera de la lista permitida",
+      "no_eligible_provider": "sin proveedor para el modelo {model} en este nivel de sensibilidad",
+      "unknown_agent": "agente desconocido"
+    },
+    "resultTitle": "Decisión de la pasarela paso a paso",
+    "results": {
+      "error": "error",
+      "fail": "fallido",
+      "pass": "superado"
+    },
+    "run": "Comprobar",
+    "runAll": "Ejecutar todos",
+    "runSummary": "Superados {passed}/{total} · fallidos {failed} · errores {errors}",
+    "running": "Comprobando…",
+    "saveCase": "Guardar como caso de prueba",
+    "sources": {
+      "active": "reglas activas de la organización",
+      "draft": "borrador"
+    },
+    "steps": {
+      "agent": "Agente",
+      "agentDetail": "estado {status}, etapa {stage}",
+      "circuit": "interruptor: {state}",
+      "cost": "Estimación de coste",
+      "costDetail": "~{tokens} tokens de entrada, hasta {max} de salida ≈ {cost} €",
+      "failoverDisabled": "conmutación desactivada para el agente",
+      "failoverTo": "conmutación: {list}",
+      "model": "Modelo",
+      "noFailover": "sin proveedor de respaldo",
+      "pii": "Datos personales (PII)",
+      "piiDetail": "{count} entidades · perfil {profile} · modo {mode}",
+      "policies": "Políticas",
+      "policiesDetail": "{rules} reglas ({source}) → {decision}",
+      "request": "Solicitud",
+      "routing": "Selección de proveedor",
+      "sensitivity": "Sensibilidad de los datos",
+      "wouldBlock": "bloquearía en modo sombra"
+    },
+    "system": "Mensaje de sistema (opcional)",
+    "systemPlaceholder": "e.g. You are a customer service assistant…",
+    "toolsDeclared": "Herramientas declaradas en la solicitud: {list}",
+    "user": "Mensaje del usuario",
+    "userPlaceholder": "e.g. Customer Jan Kowalski (PESEL 90010112345) asks for a statement…"
+  },
   "subtitle": "Gestione las reglas de seguridad y los requisitos del EU AI Act sin modificar el código. Los cambios en las reglas se aplican en la pasarela en un plazo de 60 s.",
   "tabs": {
     "aiact": "Requisitos del EU AI Act",
-    "rules": "Reglas de seguridad"
+    "rules": "Reglas de seguridad",
+    "simulator": "Simulador"
   },
   "title": "Políticas y cumplimiento"
 }

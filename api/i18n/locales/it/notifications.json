@@ -8,6 +8,8 @@
     "body_incident": "L’incidente «{title}» è stato registrato o escalato. Dettagli, cronologia e azioni nel pannello (Incidenti).",
     "body_kri": "L’ultima esecuzione degli indicatori di rischio ha rilevato {total} nuove violazioni di soglia o anomalie. Dettagli e triage nel pannello (Indicatori di rischio).",
     "body_owner": "La release {jurisdiction}/{version} riguarda sistemi di cui sei responsabile: {total} voci da dichiarare o rivalidare.",
+    "body_policy_tests": "Dopo una modifica delle policy o di un profilo PII, {failed} di {total} casi di test del simulatore non passano più. Controlla l’elenco nel pannello (Policy → Simulatore) e correggi la regola o l’esito atteso.",
+    "body_provider_health": "Lo stato del fornitore di modelli “{name}” è cambiato in: {status} (fonte: sonda o valutazione del traffico; errore: {error}). Finché un fornitore non è sano, il gateway lo salta nel routing e sposta il traffico sul fornitore successivo consentito dell’agente.",
     "body_risk": "La release {jurisdiction}/{version} introduce nuovi requisiti critici per sistemi in produzione o proposte di revisione della classificazione. I livelli di rischio non sono stati modificati automaticamente.",
     "body_technical": "La release {jurisdiction}/{version} modifica requisiti tecnici (log, supervisione, robustezza, registrazione). Verificare la configurazione di gateway e integrazioni.",
     "footer": "Messaggio automatico di GOVai. Contiene solo metadati della release e nomi dei sistemi.",
@@ -18,6 +20,8 @@
     "subject_incident": "GOVai: incidente {title}",
     "subject_kri": "GOVai: violazioni degli indicatori di rischio ({total})",
     "subject_owner": "GOVai: nuovi obblighi per i tuoi sistemi di IA — {jurisdiction}/{version}",
+    "subject_policy_tests": "GOVai: {failed} casi di test delle policy non passano più",
+    "subject_provider_health": "GOVai: fornitore {name} — {status}",
     "subject_risk": "GOVai: modifiche normative da valutare per il rischio — {jurisdiction}/{version}",
     "subject_technical": "GOVai: modifiche ai requisiti tecnici — {jurisdiction}/{version}"
   },

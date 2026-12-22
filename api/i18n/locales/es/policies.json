@@ -1,10 +1,16 @@
 {
   "errors": {
+    "agent_not_found": "No existe ese agente.",
     "agent_policy_requires_agent_id": "Una política de agente requiere agent_id",
+    "gateway_error": "La pasarela devolvió un error ({status}).",
+    "gateway_unavailable": "La pasarela no está disponible — la simulación no se ejecutó.",
+    "invalid_expected": "Resultado esperado: allowed, blocked u oversight_required.",
     "invalid_level": "El nivel debe ser: org, team o agent",
     "invalid_rule_type": "El tipo de regla debe ser: allow, deny o require_oversight",
     "keywords_not_list": "El campo 'keywords' debe ser una lista",
+    "messages_required": "Indica al menos un mensaje de la conversación.",
     "not_found": "La política '{policy_id}' no existe",
-    "team_policy_requires_team": "Una política de equipo requiere el campo team"
+    "team_policy_requires_team": "Una política de equipo requiere el campo team",
+    "test_case_not_found": "No existe ese caso de prueba."
   }
 }

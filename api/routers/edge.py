@@ -52,7 +52,9 @@ EVENT_TYPES = {"call_completed", "blocked", "llm_error", "model_not_allowed", "n
                "unknown_agent", "agent_inactive", "oversight_pending", "oversight_required", "content_viewed",
                "budget_exceeded",
                # LGW ≥ 0.2.0: system AI poza etapem pilot/production przy egzekwowaniu cyklu życia (034)
-               "agent_not_approved"}
+               "agent_not_approved",
+               # bramka ≥ 0.3.0 (2b): przełączenie na kolejnego dostawcę po awarii (odporność)
+               "provider_failover"}
 POLICY_RESULTS = {"allowed", "blocked", "oversight_required", "error"}
 
 

@@ -24,7 +24,7 @@ logger = logging.getLogger(__name__)
 
 # Wersja wydania wpisywana przy budowie obrazu (release-lgw.yml → ARG LGW_VERSION); lokalnie/dev „0.2.0”.
 # 0.2.0: etap cyklu życia systemu AI w pakiecie, odmowa agent_not_approved, klucze pilotażowe (krok 1e).
-GATEWAY_VERSION = os.environ.get("GOVAI_LGW_VERSION", "0.2.0")
+GATEWAY_VERSION = os.environ.get("GOVAI_LGW_VERSION", "0.3.0")
 
 
 class Connector:

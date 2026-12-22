@@ -93,5 +93,35 @@
     "piiHistory": "+{count} w historii rozmowy",
     "piiTotalHint": "W całym żądaniu (z historią rozmowy): {count}",
     "show": "Pokaż"
+  },
+  "trace": {
+    "attempt": "próba {kind}: {provider} / {model} → {result} {error}",
+    "callsCount": "{n} wywołań",
+    "failover": "przełączenie {from} → {to} ({model})",
+    "incidents": "Incydenty",
+    "kinds": {
+      "attempt": "Próba u dostawcy",
+      "event": "Zdarzenie",
+      "failover": "Przełączenie",
+      "oversight": "Nadzór człowieka",
+      "pii": "Dane osobowe",
+      "policy": "Polityka",
+      "tool_calls": "Narzędzia w odpowiedzi",
+      "tools_declared": "Narzędzia w żądaniu"
+    },
+    "loading": "Ładowanie osi czasu…",
+    "observed": "obserwowane",
+    "observedNote": "Narzędzia bramka widzi tylko w treści żądania i odpowiedzi — ich wykonanie dzieje się poza nią i nie jest weryfikowane.",
+    "open": "Pokaż oś czasu",
+    "oversight": "nadzór: {status} {type}",
+    "pii": "{count} encji: {categories}",
+    "scope": "Zakres",
+    "scopes": {
+      "call": "wywołanie",
+      "task": "zadanie"
+    },
+    "shadow": "tryb cienia",
+    "toolCalls": "wywołane przez model: {list}",
+    "toolsDeclared": "zadeklarowane: {list}"
   }
 }

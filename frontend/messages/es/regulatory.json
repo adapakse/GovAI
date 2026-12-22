@@ -35,6 +35,8 @@
       "incident": "incidente",
       "kri": "KRI",
       "owner": "responsable del sistema",
+      "policy_tests": "políticas",
+      "provider_health": "proveedores",
       "risk": "riesgo",
       "technical": "TI"
     },
@@ -45,7 +47,10 @@
       "applied": "Cambios normativos aplicados — {jurisdiction}/{version}",
       "escalated": "Incidente {number} escalado: {title}",
       "incident": "Incidente {number}: {title}",
-      "kri": "Infracciones de indicadores de riesgo ({total})"
+      "kri": "Infracciones de indicadores de riesgo ({total})",
+      "provider_recovered": "Proveedor {name} de nuevo sano",
+      "provider_unhealthy": "Proveedor {name} no disponible",
+      "tests_failed": "{failed} casos de prueba de políticas fallan"
     },
     "markAll": "Marcar todas como leídas",
     "markRead": "Marcar como leída",
@@ -57,6 +62,8 @@
       "incident": "Gravedad: {severity} · sistema: {system}",
       "kri": "{total} nuevas infracciones, {critical} críticas — triaje en Indicadores de riesgo.",
       "owner": "{title}: {total} elementos que declarar o revalidar en tus sistemas.",
+      "policy_tests": "Tras un cambio de políticas o de un perfil PII, {failed} de {total} casos de prueba dejaron de pasar.",
+      "provider_health": "{name}: estado cambiado según: {source}; error: {error}. La pasarela omite un proveedor no sano y conmuta el tráfico.",
       "risk": "{title}: nuevos requisitos críticos en producción o propuestas de revisión de clasificación ({total} cambios).",
       "technical": "{title}: cambios en requisitos técnicos ({total})."
     },

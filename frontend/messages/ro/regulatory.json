@@ -35,6 +35,8 @@
       "incident": "incident",
       "kri": "KRI",
       "owner": "responsabil de sistem",
+      "policy_tests": "politici",
+      "provider_health": "furnizori",
       "risk": "risc",
       "technical": "IT"
     },
@@ -45,7 +47,10 @@
       "applied": "Modificări de reglementare aplicate — {jurisdiction}/{version}",
       "escalated": "Incident {number} escaladat: {title}",
       "incident": "Incident {number}: {title}",
-      "kri": "Încălcări ale indicatorilor de risc ({total})"
+      "kri": "Încălcări ale indicatorilor de risc ({total})",
+      "provider_recovered": "Furnizorul {name} din nou sănătos",
+      "provider_unhealthy": "Furnizorul {name} indisponibil",
+      "tests_failed": "{failed} cazuri de test ale politicilor eșuează"
     },
     "markAll": "Marchează toate ca citite",
     "markRead": "Marchează ca citită",
@@ -57,6 +62,8 @@
       "incident": "Gravitate: {severity} · sistem: {system}",
       "kri": "{total} încălcări noi, dintre care {critical} critice — triaj în Indicatori de risc.",
       "owner": "{title}: {total} poziții de declarat sau revalidat în sistemele dvs.",
+      "policy_tests": "După o modificare a politicilor sau a unui profil PII, {failed} din {total} cazuri de test nu mai trec.",
+      "provider_health": "{name}: stare schimbată pe baza: {source}; eroare: {error}. Gateway-ul ocolește un furnizor nesănătos și comută traficul.",
       "risk": "{title}: cerințe critice noi în producție sau propuneri de revizuire a clasificării ({total} modificări).",
       "technical": "{title}: modificări ale cerințelor tehnice ({total})."
     },

@@ -56,6 +56,33 @@
     "type": "Tipo *"
   },
   "groupCount": "{count, plural, one {# fornecedor} other {# fornecedores}}",
+  "health": {
+    "auto": "gerir o estado automaticamente",
+    "checkNow": "Verificar agora",
+    "coveredAgent": "{name} → {provider} / {model}",
+    "failoverSummary": "Se este fornecedor caísse: {covered} agentes têm fornecedor de reserva, {uncovered} ficam sem ele, {unaffected} não o utilizam.",
+    "failoverTest": "Teste de comutação",
+    "failures": "{n} falhas consecutivas",
+    "hideHistory": "Ocultar histórico",
+    "history": "Histórico",
+    "lastProbe": "última verificação {date}",
+    "modeProbe": "sonda a cada {s} s",
+    "modeTraffic": "avaliação do tráfego (últimos 15 min)",
+    "noChecks": "Sem verificações.",
+    "noTraffic": "Tráfego insuficiente para avaliar — ative a sonda ou aguarde chamadas.",
+    "probe": "sonda",
+    "reasons": {
+      "failover_disabled": "comutação desativada",
+      "no_alternative": "sem fornecedor alternativo"
+    },
+    "sources": {
+      "manual": "manual",
+      "probe": "sonda",
+      "traffic": "tráfego"
+    },
+    "title": "Saúde",
+    "uncoveredAgent": "{name} ({model}) — sem plano de comutação"
+  },
   "loading": "A carregar fornecedores de modelos...",
   "noResults": "Nenhum fornecedor corresponde a “{query}”.",
   "routingInfo": "<title>Lógica de encaminhamento: </title>Cada chamada de um agente é classificada segundo a sensibilidade dos dados (público → interno → confidencial → sigiloso). O gateway seleciona o fornecedor ativo e operacional com a prioridade mais baixa que suporte o nível exigido ou superior. Os dados sigilosos (sigilo profissional) são encaminhados exclusivamente para fornecedores on-prem.",

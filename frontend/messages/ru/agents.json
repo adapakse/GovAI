@@ -308,6 +308,8 @@
       "costAlertThresholdPlaceholder": "напр. 160 = оповещение при 80%",
       "dataRetentionDays": "Срок хранения данных (дни)",
       "dataRetentionDaysPlaceholder": "напр. 365",
+      "failoverAllowed": "Переключаться на следующего провайдера при сбое",
+      "failoverAllowedHint": "Когда выбранный провайдер отказывает (429, 5xx, тайм-аут), после повторов шлюз отправляет вызов следующему разрешённому провайдеру или модели агента. Отключите, если договор допускает только одного провайдера.",
       "gdprLegalBasis": "Правовое основание по GDPR",
       "geographicScope": "Географический охват",
       "geographicScopePlaceholder": "напр. PL, ЕС",

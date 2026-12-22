@@ -273,7 +273,9 @@ def render_email(locale: str, n: Any, url: str) -> tuple[str, str, str]:
     p = n["payload"] or {}
     params = dict(jurisdiction=p.get("jurisdiction", ""), version=p.get("version", ""), title=p.get("title", ""),
                   total=p.get("total", 0), systems=len(p.get("systems", [])) or p.get("systems_affected", 0),
-                  effective=p.get("effective_from") or "—")
+                  effective=p.get("effective_from") or "—",
+                  # zdrowie dostawców / przypadki testowe (045)
+                  name=p.get("name", ""), status=p.get("status", ""), failed=p.get("failed", 0), error=p.get("error") or "—")
     audience = p.get("audience", "compliance")
     suffix = "announced" if n["kind"] == KIND_ANNOUNCED else audience
     subject = t(f"notifications.email.subject_{suffix}", locale=locale, **params)

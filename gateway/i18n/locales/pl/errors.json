@@ -26,6 +26,7 @@
   "oversightUnavailable": "Nadzór człowieka jest chwilowo niedostępny — bramka nie ma łączności z platformą GOVai, więc nikt nie mógłby rozpatrzyć sprawy. Spróbuj ponownie później.",
   "piiBlocked": "Żądanie zawiera dane osobowe ({categories}) — agent ma tryb PII „block”, wywołanie odrzucone.",
   "policiesUnavailable": "Polityki organizacji są chwilowo niedostępne — spróbuj ponownie później.",
+  "simulateRequiresPanel": "Symulator i plan przełączenia są dostępne tylko z panelu (token użytkownika), nie kluczem API agenta.",
   "streamNotSupported": "Strumieniowanie (stream=true) nie jest obsługiwane przez bramkę GOVai — wyślij żądanie bez stream.",
   "unsupportedN": "Bramka GOVai obsługuje tylko n=1."
 }
