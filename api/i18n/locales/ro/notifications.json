@@ -3,6 +3,7 @@
   "action_title": "{article}: {title}",
   "email": {
     "body_announced": "A fost publicată ediția catalogului de cerințe {jurisdiction}/{version} „{title}”. Modificările vor fi aplicate în organizația dvs. după fereastra de anunț; detalii în panou (Modificări de reglementare).",
+    "body_commitment_overdue": "Angajamentul „{title}” (responsabil: {name}) este întârziat.",
     "body_compliance": "Ediția {jurisdiction}/{version} „{title}” a fost aplicată: {total} modificări în {systems} sisteme de IA. Obligațiile noi au acțiuni corective; cele modificate necesită revalidarea declarațiilor.",
     "body_executive": "Ediția {jurisdiction}/{version}: {total} modificări, sisteme afectate: {systems}. Deciziile privesc lacune critice sau revizuirea clasificării — detalii în vizualizarea Conducere.",
     "body_incident": "Incidentul „{title}” a fost înregistrat sau escaladat. Detalii, cronologie și acțiuni în panou (Incidente).",
@@ -12,9 +13,13 @@
     "body_provider_health": "Starea furnizorului de modele „{name}” s-a schimbat în: {status} (sursă: sondă sau evaluare a traficului; eroare: {error}). Cât timp un furnizor este nesănătos, gateway-ul îl omite la rutare și mută traficul la următorul furnizor permis al agentului.",
     "body_risk": "Ediția {jurisdiction}/{version} introduce cerințe critice noi pentru sisteme în producție sau propuneri de revizuire a clasificării. Nivelurile de risc nu au fost modificate automat.",
     "body_technical": "Ediția {jurisdiction}/{version} modifică cerințe tehnice (jurnale, supraveghere, robustețe, înregistrare). Verificați configurația gateway-urilor și integrărilor.",
+    "body_thread_due": "Firul „{title}” a depășit termenul și așteaptă un răspuns.",
+    "body_thread_new": "Firul „{title}” ({name}) vă este adresat. Răspundeți în panou.",
+    "body_thread_reply": "În firul „{title}” a apărut un răspuns nou.",
     "footer": "Mesaj automat din GOVai. Conține doar metadatele ediției și numele sistemelor.",
     "link": "Panou: {url}",
     "subject_announced": "GOVai: modificări de reglementare viitoare — {jurisdiction}/{version}",
+    "subject_commitment_overdue": "GOVai: angajament întârziat — {title}",
     "subject_compliance": "GOVai: modificări de reglementare aplicate — {jurisdiction}/{version}",
     "subject_executive": "GOVai: rezumatul modificărilor de reglementare — {jurisdiction}/{version}",
     "subject_incident": "GOVai: incident {title}",
@@ -23,7 +28,10 @@
     "subject_policy_tests": "GOVai: {failed} cazuri de test ale politicilor nu mai trec",
     "subject_provider_health": "GOVai: furnizor {name} — {status}",
     "subject_risk": "GOVai: modificări de reglementare care necesită atenție privind riscul — {jurisdiction}/{version}",
-    "subject_technical": "GOVai: modificări ale cerințelor tehnice — {jurisdiction}/{version}"
+    "subject_technical": "GOVai: modificări ale cerințelor tehnice — {jurisdiction}/{version}",
+    "subject_thread_due": "GOVai: termenul firului „{title}” a expirat",
+    "subject_thread_new": "GOVai: fir nou „{title}”",
+    "subject_thread_reply": "GOVai: răspuns în „{title}”"
   },
   "errors": {
     "not_found": "Nu există o astfel de notificare."

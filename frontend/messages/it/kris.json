@@ -17,6 +17,7 @@
   "codes": {
     "actions_overdue": "Azioni in ritardo",
     "blocked_ratio": "Quota di chiamate bloccate",
+    "commitments_overdue": "Impegni della direzione scaduti",
     "cost_eur": "Costo chiamate (EUR)",
     "error_ratio": "Quota di errori",
     "evidence_expired": "Evidenze scadute",

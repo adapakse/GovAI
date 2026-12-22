@@ -16,6 +16,7 @@
   "names": {
     "actions_overdue": "Działania po terminie",
     "blocked_ratio": "Odsetek zablokowanych wywołań",
+    "commitments_overdue": "Zaległe zobowiązania zarządu",
     "cost_eur": "Koszt wywołań (EUR)",
     "error_ratio": "Odsetek błędów",
     "evidence_expired": "Dowody wygasłe",

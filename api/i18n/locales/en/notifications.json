@@ -3,6 +3,7 @@
   "action_title": "{article}: {title}",
   "email": {
     "body_announced": "Requirements catalog release {jurisdiction}/{version} “{title}” has been published. Changes will be applied in your organisation after the announcement window; details in the panel (Regulatory changes).",
+    "body_commitment_overdue": "The commitment “{title}” (owner: {name}) is overdue.",
     "body_compliance": "Release {jurisdiction}/{version} “{title}” has been applied: {total} changes across {systems} AI systems. New obligations have remediation actions; changed ones need declaration revalidation.",
     "body_executive": "Release {jurisdiction}/{version}: {total} changes, systems affected: {systems}. Decisions concern critical gaps or classification review — details in the Executive view.",
     "body_incident": "The incident “{title}” was registered or escalated. Details, timeline and actions in the panel (Incidents).",
@@ -12,9 +13,13 @@
     "body_provider_health": "The state of model provider “{name}” changed to: {status} (source: probe or traffic evaluation; error: {error}). While a provider is unhealthy the gateway skips it in routing and fails traffic over to the next allowed provider of the agent.",
     "body_risk": "Release {jurisdiction}/{version} introduces new critical requirements for systems in production or classification review proposals. Risk levels were not changed automatically.",
     "body_technical": "Release {jurisdiction}/{version} changes technical requirements (logging, oversight, robustness, registration). Check gateway and integration configuration.",
+    "body_thread_due": "The thread “{title}” is past its due date and awaits a reply.",
+    "body_thread_new": "A thread “{title}” ({name}) is addressed to you. Reply in the panel.",
+    "body_thread_reply": "There is a new reply in the thread “{title}”.",
     "footer": "Automatic message from GOVai. It contains only release metadata and system names.",
     "link": "Panel: {url}",
     "subject_announced": "GOVai: upcoming regulatory changes — {jurisdiction}/{version}",
+    "subject_commitment_overdue": "GOVai: commitment overdue — {title}",
     "subject_compliance": "GOVai: regulatory changes applied — {jurisdiction}/{version}",
     "subject_executive": "GOVai: regulatory change summary — {jurisdiction}/{version}",
     "subject_incident": "GOVai: incident {title}",
@@ -23,7 +28,10 @@
     "subject_policy_tests": "GOVai: {failed} policy test cases stopped passing",
     "subject_provider_health": "GOVai: provider {name} — {status}",
     "subject_risk": "GOVai: regulatory changes need risk attention — {jurisdiction}/{version}",
-    "subject_technical": "GOVai: technical requirement changes — {jurisdiction}/{version}"
+    "subject_technical": "GOVai: technical requirement changes — {jurisdiction}/{version}",
+    "subject_thread_due": "GOVai: thread “{title}” is overdue",
+    "subject_thread_new": "GOVai: new thread “{title}”",
+    "subject_thread_reply": "GOVai: reply in “{title}”"
   },
   "errors": {
     "not_found": "No such notification."

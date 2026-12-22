@@ -17,6 +17,7 @@
   "codes": {
     "actions_overdue": "Overdue actions",
     "blocked_ratio": "Blocked call ratio",
+    "commitments_overdue": "Overdue management commitments",
     "cost_eur": "Call cost (EUR)",
     "error_ratio": "Error ratio",
     "evidence_expired": "Expired evidence",

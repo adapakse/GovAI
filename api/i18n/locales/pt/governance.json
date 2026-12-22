@@ -1,0 +1,27 @@
+{
+  "errors": {
+    "already_superseded": "Esta decisão já foi substituída.",
+    "board_close_only": "Só o conselho pode fechar uma pergunta do conselho.",
+    "close_forbidden": "O tópico é fechado pelo autor ou pelo destinatário.",
+    "commitment_source_required": "Um compromisso tem de decorrer de uma decisão ou de um tópico.",
+    "committee_not_found": "Comité inexistente.",
+    "forbidden": "Não tem permissão para esta ação.",
+    "invalid_addressee": "Destinatário inválido.",
+    "invalid_body": "Órgão desconhecido.",
+    "invalid_filter": "Filtro de sistemas desconhecido.",
+    "invalid_kind": "Tipo de tópico desconhecido.",
+    "invalid_mandate": "Mandato do comité desconhecido.",
+    "invalid_member": "Membro do comité inválido.",
+    "invalid_object": "Tipo de objeto desconhecido.",
+    "invalid_outcome": "Resultado da decisão desconhecido.",
+    "invalid_reference": "Ligação inválida.",
+    "invalid_status": "Estado inválido.",
+    "name_mandate_required": "Indique o nome e o mandato do comité.",
+    "not_answered": "Uma pergunta do conselho só se fecha após a resposta.",
+    "not_found": "Tópico inexistente.",
+    "object_not_found": "Objeto inexistente na organização.",
+    "stance_only_for_opinion": "A posição aplica-se apenas ao parecer independente.",
+    "stance_required": "Um parecer independente exige uma posição (concordância, reservas, discordância).",
+    "thread_closed": "O tópico está fechado."
+  }
+}

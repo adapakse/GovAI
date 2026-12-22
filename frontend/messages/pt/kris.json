@@ -17,6 +17,7 @@
   "codes": {
     "actions_overdue": "Ações em atraso",
     "blocked_ratio": "Percentagem de chamadas bloqueadas",
+    "commitments_overdue": "Compromissos da direção em atraso",
     "cost_eur": "Custo das chamadas (EUR)",
     "error_ratio": "Percentagem de erros",
     "evidence_expired": "Evidências expiradas",

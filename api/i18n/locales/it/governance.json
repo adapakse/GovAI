@@ -1,0 +1,27 @@
+{
+  "errors": {
+    "already_superseded": "Questa decisione è già stata sostituita.",
+    "board_close_only": "Solo il consiglio può chiudere una domanda del consiglio.",
+    "close_forbidden": "La discussione è chiusa dall’autore o dal destinatario.",
+    "commitment_source_required": "Un impegno deve derivare da una decisione o da una discussione.",
+    "committee_not_found": "Comitato inesistente.",
+    "forbidden": "Non sei autorizzato a questa operazione.",
+    "invalid_addressee": "Destinatario non valido.",
+    "invalid_body": "Organo sconosciuto.",
+    "invalid_filter": "Filtro dei sistemi sconosciuto.",
+    "invalid_kind": "Tipo di discussione sconosciuto.",
+    "invalid_mandate": "Mandato del comitato sconosciuto.",
+    "invalid_member": "Membro del comitato non valido.",
+    "invalid_object": "Tipo di oggetto sconosciuto.",
+    "invalid_outcome": "Esito della decisione sconosciuto.",
+    "invalid_reference": "Collegamento non valido.",
+    "invalid_status": "Stato non valido.",
+    "name_mandate_required": "Indica nome e mandato del comitato.",
+    "not_answered": "Una domanda del consiglio si chiude solo dopo la risposta.",
+    "not_found": "Discussione inesistente.",
+    "object_not_found": "Oggetto inesistente nell’organizzazione.",
+    "stance_only_for_opinion": "La posizione vale solo per un parere indipendente.",
+    "stance_required": "Un parere indipendente richiede una posizione (concorde, con riserve, contrario).",
+    "thread_closed": "La discussione è chiusa."
+  }
+}

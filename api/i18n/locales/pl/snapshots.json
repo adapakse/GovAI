@@ -1,5 +1,6 @@
 {
   "default_title": "Pakiet {kind}",
+  "default_title_committee": "Pakiet: {name}",
   "errors": {
     "forbidden_create": "Brak uprawnień do sporządzenia migawki tego widoku.",
     "not_found": "Nie ma takiej migawki."
@@ -7,6 +8,7 @@
   "kinds": {
     "board": "Rada",
     "ceo": "Zarząd",
+    "committee": "Komitet",
     "compliance": "Compliance",
     "cro": "CRO",
     "cto": "CTO / IT"
@@ -16,14 +18,18 @@
     "actions_open": "Otwarte działania",
     "actions_overdue": "Działania po terminie",
     "approvals_pending": "Wnioski oczekujące",
+    "board_questions_open": "Otwarte pytania rady",
     "calls_blocked": "Wywołania zablokowane",
     "calls_pii": "Wykrycia PII",
     "calls_total": "Wywołania przez bramkę",
+    "commitments_open": "Otwarte zobowiązania",
+    "commitments_overdue": "Zobowiązania po terminie",
     "cost_eur": "Koszt (EUR)",
     "decisions": "Decyzje w okresie",
     "evidence_current": "Dowody aktualne",
     "evidence_expiring": "Dowody wygasające/wygasłe",
     "evidence_review": "Dowody do recenzji",
+    "governance_decisions": "Decyzje w rejestrze",
     "incidents_critical": "Incydenty krytyczne",
     "incidents_material": "Incydenty istotne (okres)",
     "incidents_open": "Otwarte incydenty",
@@ -32,6 +38,7 @@
     "obligations_declared": "Obowiązki zadeklarowane",
     "obligations_gaps": "Luki w obowiązkach",
     "obligations_validated": "Obowiązki zwalidowane",
+    "opinions_dissent": "Opinie ze sprzeciwem",
     "regulatory_new_gaps": "Nowe luki po zmianie przepisów",
     "regulatory_revalidate": "Deklaracje do ponownej walidacji",
     "regulatory_systems_affected": "Systemy dotknięte ostatnią zmianą przepisów",
@@ -45,6 +52,18 @@
     "action_status": {
       "cancelled": "anulowane",
       "done": "zakończone",
+      "in_progress": "w toku",
+      "open": "otwarte"
+    },
+    "body": {
+      "audit_committee": "komitet audytu",
+      "board": "rada",
+      "management": "zarząd",
+      "risk_committee": "komitet ryzyka"
+    },
+    "commitment_status": {
+      "cancelled": "anulowane",
+      "done": "wykonane",
       "in_progress": "w toku",
       "open": "otwarte"
     },
@@ -69,6 +88,11 @@
       "critical": "krytyczny",
       "ok": "w normie",
       "warn": "ostrzeżenie"
+    },
+    "outcome": {
+      "approved": "zatwierdzono",
+      "deferred": "odroczono",
+      "rejected": "odrzucono"
     },
     "review": {
       "accepted": "przyjęty",
@@ -101,6 +125,16 @@
       "rejected": "odrzucony",
       "retired": "wycofany"
     },
+    "stance": {
+      "concur": "zgoda",
+      "dissent": "sprzeciw",
+      "qualified": "z zastrzeżeniami"
+    },
+    "thread_status": {
+      "answered": "z odpowiedzią",
+      "closed": "zamknięte",
+      "open": "otwarte"
+    },
     "treatments": {
       "accept": "akceptacja",
       "avoid": "unikanie",
@@ -115,10 +149,15 @@
     "by_stage": "Wg etapu",
     "cols": {
       "action": "Działanie",
+      "answer": "Odpowiedź",
+      "asked_by": "Zadał(a)",
+      "body": "Organ",
+      "commitment": "Zobowiązanie",
       "critical": "Krytyczny",
       "current": "Teraz",
       "decided": "Data",
       "decision": "Decyzja",
+      "decision_title": "Decyzja",
       "declared": "Zadeklarowane",
       "delta": "Zmiana",
       "due": "Termin",
@@ -130,14 +169,17 @@
       "indicator": "Wskaźnik",
       "last_seen": "Ostatni kontakt",
       "number": "Nr",
+      "opinion": "Opinia",
       "owner": "Właściciel",
       "previous": "Poprzednio",
+      "question": "Pytanie",
       "risk": "Ryzyko",
       "risk_title": "Ryzyko",
       "score": "Wynik",
       "severity": "Waga",
       "since": "Od",
       "stage": "Etap",
+      "stance": "Stanowisko",
       "status": "Status",
       "system": "System",
       "target": "Etap docelowy",
@@ -147,21 +189,27 @@
       "version": "Wersja",
       "warn": "Ostrzeżenie"
     },
+    "commitments_title": "Zobowiązania",
     "compared": "Porównanie z poprzednią migawką tego widoku.",
     "decisions_title": "Decyzje w okresie",
     "evidence_title": "Dowody wygasające lub wygasłe",
     "first": "Pierwsza migawka tego widoku — brak porównania.",
     "footer": "Wygenerowano z GOVai na podstawie migawki {id} (okres {period} dni). Dokument odzwierciedla stan z dnia zapisu; migawki nie podlegają edycji.",
     "gateways_title": "Bramki lokalne",
+    "governance_title": "Ład: pytania, opinie, decyzje",
     "incidents_title": "Incydenty",
     "kpi_title": "Wskaźniki",
     "kris_title": "Wskaźniki ryzyka poza normą",
     "meta": "{org} · widok: {kind} · stan na {date} · sporządził(a): {by}",
     "none": "Brak pozycji.",
     "obligations_title": "Obowiązki per system",
+    "opinions_title": "Opinie niezależne",
+    "questions_title": "Pytania i odpowiedzi",
+    "register_title": "Rejestr decyzji",
     "regulatory_latest": "Ostatnie wdrożone wydanie: {jurisdiction}/{version} ({date}) — systemów dotkniętych: {systems}, nowych luk: {gaps}, do ponownej walidacji: {reval}, propozycji przeglądu klasyfikacji: {reviews}.",
     "regulatory_none": "W okresie nie wdrożono wydania katalogu ze zmianami.",
     "regulatory_title": "Zmiany przepisów",
+    "resolutions_note": "Rejestr decyzji w GOVai nie zastępuje uchwał organów; formalne uchwały pozostają w dokumentacji spółki.",
     "risks_title": "Najwyższe ryzyka",
     "stale": "brak kontaktu",
     "systems_title": "Systemy AI"

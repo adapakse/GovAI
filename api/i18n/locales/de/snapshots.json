@@ -1,5 +1,6 @@
 {
   "default_title": "Paket {kind}",
+  "default_title_committee": "Paket: {name}",
   "errors": {
     "forbidden_create": "Keine Berechtigung, einen Snapshot dieser Ansicht zu erstellen.",
     "not_found": "Kein solcher Snapshot."
@@ -7,6 +8,7 @@
   "kinds": {
     "board": "Aufsichtsrat",
     "ceo": "Vorstand",
+    "committee": "Ausschuss",
     "compliance": "Compliance",
     "cro": "CRO",
     "cto": "CTO / IT"
@@ -16,14 +18,18 @@
     "actions_open": "Offene Maßnahmen",
     "actions_overdue": "Überfällige Maßnahmen",
     "approvals_pending": "Offene Anträge",
+    "board_questions_open": "Offene Fragen des Aufsichtsrats",
     "calls_blocked": "Blockierte Aufrufe",
     "calls_pii": "PII-Erkennungen",
     "calls_total": "Gateway-Aufrufe",
+    "commitments_open": "Offene Zusagen",
+    "commitments_overdue": "Überfällige Zusagen",
     "cost_eur": "Kosten (EUR)",
     "decisions": "Entscheidungen im Zeitraum",
     "evidence_current": "Aktuelle Nachweise",
     "evidence_expiring": "Nachweise ablaufend/abgelaufen",
     "evidence_review": "Nachweise zur Prüfung",
+    "governance_decisions": "Entscheidungen im Register",
     "incidents_critical": "Kritische Vorfälle",
     "incidents_material": "Wesentliche Vorfälle (Zeitraum)",
     "incidents_open": "Offene Vorfälle",
@@ -32,6 +38,7 @@
     "obligations_declared": "Pflichten deklariert",
     "obligations_gaps": "Lücken bei Pflichten",
     "obligations_validated": "Pflichten validiert",
+    "opinions_dissent": "Stellungnahmen mit Widerspruch",
     "regulatory_new_gaps": "Neue Lücken nach Rechtsänderung",
     "regulatory_revalidate": "Erneut zu validierende Erklärungen",
     "regulatory_systems_affected": "Von der letzten Rechtsänderung betroffene Systeme",
@@ -43,6 +50,18 @@
   },
   "labels": {
     "action_status": {
+      "cancelled": "abgebrochen",
+      "done": "erledigt",
+      "in_progress": "in Arbeit",
+      "open": "offen"
+    },
+    "body": {
+      "audit_committee": "Prüfungsausschuss",
+      "board": "Aufsichtsrat",
+      "management": "Vorstand",
+      "risk_committee": "Risikoausschuss"
+    },
+    "commitment_status": {
       "cancelled": "abgebrochen",
       "done": "erledigt",
       "in_progress": "in Arbeit",
@@ -69,6 +88,11 @@
       "critical": "kritisch",
       "ok": "im Rahmen",
       "warn": "Warnung"
+    },
+    "outcome": {
+      "approved": "genehmigt",
+      "deferred": "vertagt",
+      "rejected": "abgelehnt"
     },
     "review": {
       "accepted": "angenommen",
@@ -101,6 +125,16 @@
       "rejected": "abgelehnt",
       "retired": "stillgelegt"
     },
+    "stance": {
+      "concur": "Zustimmung",
+      "dissent": "Widerspruch",
+      "qualified": "mit Vorbehalt"
+    },
+    "thread_status": {
+      "answered": "beantwortet",
+      "closed": "geschlossen",
+      "open": "offen"
+    },
     "treatments": {
       "accept": "akzeptieren",
       "avoid": "vermeiden",
@@ -115,10 +149,15 @@
     "by_stage": "Nach Phase",
     "cols": {
       "action": "Maßnahme",
+      "answer": "Antwort",
+      "asked_by": "Gestellt von",
+      "body": "Organ",
+      "commitment": "Zusage",
       "critical": "Kritisch",
       "current": "Jetzt",
       "decided": "Datum",
       "decision": "Entscheidung",
+      "decision_title": "Entscheidung",
       "declared": "Deklariert",
       "delta": "Änderung",
       "due": "Termin",
@@ -130,14 +169,17 @@
       "indicator": "Kennzahl",
       "last_seen": "Letzter Kontakt",
       "number": "Nr.",
+      "opinion": "Stellungnahme",
       "owner": "Verantwortlich",
       "previous": "Vorher",
+      "question": "Frage",
       "risk": "Risiko",
       "risk_title": "Risiko",
       "score": "Wert",
       "severity": "Schwere",
       "since": "Seit",
       "stage": "Phase",
+      "stance": "Position",
       "status": "Status",
       "system": "System",
       "target": "Zielphase",
@@ -147,21 +189,27 @@
       "version": "Version",
       "warn": "Warnung"
     },
+    "commitments_title": "Zusagen",
     "compared": "Vergleich mit dem vorherigen Snapshot dieser Ansicht.",
     "decisions_title": "Entscheidungen im Zeitraum",
     "evidence_title": "Ablaufende oder abgelaufene Nachweise",
     "first": "Erster Snapshot dieser Ansicht — kein Vergleich.",
     "footer": "Erstellt mit GOVai aus Snapshot {id} (Zeitraum {period} Tage). Das Dokument gibt den Stand am Tag der Speicherung wieder; Snapshots können nicht bearbeitet werden.",
     "gateways_title": "Lokale Gateways",
+    "governance_title": "Governance: Fragen, Stellungnahmen, Entscheidungen",
     "incidents_title": "Vorfälle",
     "kpi_title": "Kennzahlen",
     "kris_title": "Risikoindikatoren außerhalb der Grenzen",
     "meta": "{org} · Ansicht: {kind} · Stand {date} · erstellt von: {by}",
     "none": "Keine Einträge.",
     "obligations_title": "Pflichten je System",
+    "opinions_title": "Unabhängige Stellungnahmen",
+    "questions_title": "Fragen und Antworten",
+    "register_title": "Entscheidungsregister",
     "regulatory_latest": "Zuletzt angewendete Ausgabe: {jurisdiction}/{version} ({date}) — betroffene Systeme: {systems}, neue Lücken: {gaps}, erneut zu validieren: {reval}, Vorschläge zur Klassifizierungsprüfung: {reviews}.",
     "regulatory_none": "Im Zeitraum wurde keine Katalogausgabe mit Änderungen angewendet.",
     "regulatory_title": "Rechtsänderungen",
+    "resolutions_note": "Das Entscheidungsregister in GOVai ersetzt keine Beschlüsse der Organe; formelle Beschlüsse bleiben in den Unterlagen der Gesellschaft.",
     "risks_title": "Höchste Risiken",
     "stale": "kein Kontakt",
     "systems_title": "KI-Systeme"

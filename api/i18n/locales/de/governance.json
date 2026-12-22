@@ -1,0 +1,27 @@
+{
+  "errors": {
+    "already_superseded": "Diese Entscheidung wurde bereits ersetzt.",
+    "board_close_only": "Nur der Aufsichtsrat kann eine Frage des Aufsichtsrats schließen.",
+    "close_forbidden": "Autor oder Adressat schließt den Thread.",
+    "commitment_source_required": "Eine Zusage muss aus einer Entscheidung oder einem Thread stammen.",
+    "committee_not_found": "Kein solcher Ausschuss.",
+    "forbidden": "Keine Berechtigung für diese Aktion.",
+    "invalid_addressee": "Ungültiger Adressat.",
+    "invalid_body": "Unbekanntes Organ.",
+    "invalid_filter": "Unbekannter Systemfilter.",
+    "invalid_kind": "Unbekannter Thread-Typ.",
+    "invalid_mandate": "Unbekanntes Mandat des Ausschusses.",
+    "invalid_member": "Ungültiges Ausschussmitglied.",
+    "invalid_object": "Unbekannter Objekttyp.",
+    "invalid_outcome": "Unbekanntes Entscheidungsergebnis.",
+    "invalid_reference": "Ungültige Verknüpfung.",
+    "invalid_status": "Ungültiger Status.",
+    "name_mandate_required": "Name und Mandat des Ausschusses angeben.",
+    "not_answered": "Eine Frage des Aufsichtsrats kann erst nach der Antwort geschlossen werden.",
+    "not_found": "Kein solcher Thread.",
+    "object_not_found": "Kein solches Objekt in der Organisation.",
+    "stance_only_for_opinion": "Eine Position gilt nur für unabhängige Stellungnahmen.",
+    "stance_required": "Eine unabhängige Stellungnahme braucht eine Position (Zustimmung, Vorbehalt, Widerspruch).",
+    "thread_closed": "Der Thread ist geschlossen."
+  }
+}

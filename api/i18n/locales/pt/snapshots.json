@@ -1,5 +1,6 @@
 {
   "default_title": "Pacote {kind}",
+  "default_title_committee": "Pacote: {name}",
   "errors": {
     "forbidden_create": "Não tem permissão para criar um instantâneo desta vista.",
     "not_found": "Instantâneo inexistente."
@@ -7,6 +8,7 @@
   "kinds": {
     "board": "Conselho",
     "ceo": "Direção",
+    "committee": "Comité",
     "compliance": "Conformidade",
     "cro": "CRO",
     "cto": "CTO / TI"
@@ -16,14 +18,18 @@
     "actions_open": "Ações em aberto",
     "actions_overdue": "Ações em atraso",
     "approvals_pending": "Pedidos pendentes",
+    "board_questions_open": "Perguntas do conselho em aberto",
     "calls_blocked": "Chamadas bloqueadas",
     "calls_pii": "Deteções de PII",
     "calls_total": "Chamadas pelo gateway",
+    "commitments_open": "Compromissos em aberto",
+    "commitments_overdue": "Compromissos em atraso",
     "cost_eur": "Custo (EUR)",
     "decisions": "Decisões no período",
     "evidence_current": "Evidências em vigor",
     "evidence_expiring": "Evidências a expirar/expiradas",
     "evidence_review": "Evidências por rever",
+    "governance_decisions": "Decisões no registo",
     "incidents_critical": "Incidentes críticos",
     "incidents_material": "Incidentes relevantes (período)",
     "incidents_open": "Incidentes abertos",
@@ -32,6 +38,7 @@
     "obligations_declared": "Obrigações declaradas",
     "obligations_gaps": "Lacunas nas obrigações",
     "obligations_validated": "Obrigações validadas",
+    "opinions_dissent": "Pareceres discordantes",
     "regulatory_new_gaps": "Novas lacunas após alteração regulatória",
     "regulatory_revalidate": "Declarações a revalidar",
     "regulatory_systems_affected": "Sistemas afetados pela última alteração regulatória",
@@ -47,6 +54,18 @@
       "done": "concluída",
       "in_progress": "em curso",
       "open": "aberta"
+    },
+    "body": {
+      "audit_committee": "comité de auditoria",
+      "board": "conselho",
+      "management": "direção",
+      "risk_committee": "comité de risco"
+    },
+    "commitment_status": {
+      "cancelled": "cancelado",
+      "done": "cumprido",
+      "in_progress": "em curso",
+      "open": "aberto"
     },
     "decision": {
       "approved": "aprovado",
@@ -69,6 +88,11 @@
       "critical": "crítico",
       "ok": "dentro dos limites",
       "warn": "aviso"
+    },
+    "outcome": {
+      "approved": "aprovada",
+      "deferred": "adiada",
+      "rejected": "rejeitada"
     },
     "review": {
       "accepted": "aceite",
@@ -101,6 +125,16 @@
       "rejected": "rejeitado",
       "retired": "retirado"
     },
+    "stance": {
+      "concur": "concordância",
+      "dissent": "discordância",
+      "qualified": "com reservas"
+    },
+    "thread_status": {
+      "answered": "respondida",
+      "closed": "fechada",
+      "open": "aberta"
+    },
     "treatments": {
       "accept": "aceitar",
       "avoid": "evitar",
@@ -115,10 +149,15 @@
     "by_stage": "Por fase",
     "cols": {
       "action": "Ação",
+      "answer": "Resposta",
+      "asked_by": "Feita por",
+      "body": "Órgão",
+      "commitment": "Compromisso",
       "critical": "Crítico",
       "current": "Agora",
       "decided": "Data",
       "decision": "Decisão",
+      "decision_title": "Decisão",
       "declared": "Declaradas",
       "delta": "Variação",
       "due": "Prazo",
@@ -130,14 +169,17 @@
       "indicator": "Indicador",
       "last_seen": "Último contacto",
       "number": "N.º",
+      "opinion": "Parecer",
       "owner": "Responsável",
       "previous": "Anterior",
+      "question": "Pergunta",
       "risk": "Risco",
       "risk_title": "Risco",
       "score": "Pontuação",
       "severity": "Gravidade",
       "since": "Desde",
       "stage": "Fase",
+      "stance": "Posição",
       "status": "Estado",
       "system": "Sistema",
       "target": "Fase-alvo",
@@ -147,21 +189,27 @@
       "version": "Versão",
       "warn": "Aviso"
     },
+    "commitments_title": "Compromissos",
     "compared": "Comparação com o instantâneo anterior desta vista.",
     "decisions_title": "Decisões no período",
     "evidence_title": "Evidências a expirar ou expiradas",
     "first": "Primeiro instantâneo desta vista — sem comparação.",
     "footer": "Gerado pelo GOVai a partir do instantâneo {id} (período de {period} dias). O documento reflete o estado no dia em que foi guardado; os instantâneos não podem ser editados.",
     "gateways_title": "Gateways locais",
+    "governance_title": "Governação: perguntas, pareceres, decisões",
     "incidents_title": "Incidentes",
     "kpi_title": "Indicadores",
     "kris_title": "Indicadores de risco fora dos limites",
     "meta": "{org} · vista: {kind} · em {date} · preparado por: {by}",
     "none": "Sem itens.",
     "obligations_title": "Obrigações por sistema",
+    "opinions_title": "Pareceres independentes",
+    "questions_title": "Perguntas e respostas",
+    "register_title": "Registo de decisões",
     "regulatory_latest": "Última edição aplicada: {jurisdiction}/{version} ({date}) — sistemas afetados: {systems}, novas lacunas: {gaps}, a revalidar: {reval}, propostas de revisão da classificação: {reviews}.",
     "regulatory_none": "No período não foi aplicada nenhuma edição do catálogo com alterações.",
     "regulatory_title": "Alterações regulatórias",
+    "resolutions_note": "O registo de decisões no GOVai não substitui as deliberações dos órgãos; as deliberações formais permanecem na documentação da sociedade.",
     "risks_title": "Principais riscos",
     "stale": "sem contacto",
     "systems_title": "Sistemas de IA"

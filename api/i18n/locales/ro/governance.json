@@ -1,0 +1,27 @@
+{
+  "errors": {
+    "already_superseded": "Această decizie a fost deja înlocuită.",
+    "board_close_only": "Doar consiliul poate închide o întrebare a consiliului.",
+    "close_forbidden": "Firul îl închide autorul sau destinatarul.",
+    "commitment_source_required": "Un angajament trebuie să provină dintr-o decizie sau dintr-un fir.",
+    "committee_not_found": "Nu există un astfel de comitet.",
+    "forbidden": "Nu aveți permisiunea pentru această acțiune.",
+    "invalid_addressee": "Destinatar nevalid.",
+    "invalid_body": "Organ necunoscut.",
+    "invalid_filter": "Filtru de sisteme necunoscut.",
+    "invalid_kind": "Tip de fir necunoscut.",
+    "invalid_mandate": "Mandat al comitetului necunoscut.",
+    "invalid_member": "Membru al comitetului nevalid.",
+    "invalid_object": "Tip de obiect necunoscut.",
+    "invalid_outcome": "Rezultat al deciziei necunoscut.",
+    "invalid_reference": "Legătură nevalidă.",
+    "invalid_status": "Stare nevalidă.",
+    "name_mandate_required": "Indicați numele și mandatul comitetului.",
+    "not_answered": "O întrebare a consiliului se închide doar după răspuns.",
+    "not_found": "Nu există un astfel de fir.",
+    "object_not_found": "Nu există un astfel de obiect în organizație.",
+    "stance_only_for_opinion": "Poziția se aplică doar opiniei independente.",
+    "stance_required": "O opinie independentă necesită o poziție (acord, rezerve, dezacord).",
+    "thread_closed": "Firul este închis."
+  }
+}

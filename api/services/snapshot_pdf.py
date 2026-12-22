@@ -25,7 +25,8 @@ _KPI_ORDER = ("systems_total", "systems_high", "systems_production", "risks_open
               "evidence_review", "evidence_expiring", "actions_open", "actions_overdue", "actions_critical",
               "approvals_pending", "calls_total", "calls_blocked", "calls_pii", "cost_eur", "decisions",
               "regulatory_systems_affected", "regulatory_new_gaps", "regulatory_revalidate",
-              "incidents_open", "incidents_critical", "incidents_material", "kri_breaches_open", "kri_critical")
+              "incidents_open", "incidents_critical", "incidents_material", "kri_breaches_open", "kri_critical",
+              "board_questions_open", "opinions_dissent", "governance_decisions", "commitments_open", "commitments_overdue")
 
 
 def _s(name: str, **kw) -> ParagraphStyle:
@@ -99,7 +100,7 @@ def render(snap: dict[str, Any], *, org_name: str) -> bytes:
     el: list[Any] = [
         Paragraph("GOVai", S["brand"]),
         Paragraph(_esc(snap["title"]), S["title"]),
-        Paragraph(_esc(t("snapshots.pdf.meta", org=org_name, kind=t(f"snapshots.kinds.{kind}"),
+        Paragraph(_esc(t("snapshots.pdf.meta", org=org_name, kind=(snap.get("payload") or {}).get("committee", {}).get("name") if kind == "committee" else t(f"snapshots.kinds.{kind}"),
                          date=_date(snap["created_at"]), by=snap.get("created_by_name") or "—")), S["meta"]),
         HRFlowable(width="100%", thickness=0.8, color=_TEAL), Spacer(1, 6),
     ]
@@ -252,6 +253,45 @@ def render(snap: dict[str, Any], *, org_name: str) -> bytes:
             el.append(_table(rows, [W*0.40, W*0.15, W*0.15, W*0.15, W*0.15], align_right_from=1))
         else:
             el.append(Paragraph(t("snapshots.pdf.none"), S["small"]))
+
+    # Ład (047): pytania i odpowiedzi, opinie niezależne, decyzje i zobowiązania; dopisek o uchwałach
+    gov = p.get("governance")
+    if isinstance(gov, dict):
+        el.append(Paragraph(t("snapshots.pdf.governance_title"), S["h2"]))
+        qs = gov.get("questions") or []
+        el.append(Paragraph(t("snapshots.pdf.questions_title"), S["h3"] if "h3" in S else S["body"]))
+        if qs:
+            rows = [[t("snapshots.pdf.cols.question"), t("snapshots.pdf.cols.asked_by"), t("snapshots.pdf.cols.answer"), t("snapshots.pdf.cols.status")]]
+            for q in qs:
+                rows.append([q.get("title"), q.get("created_by_name"), (q.get("last_answer") or "—")[:300], _label("thread_status", q.get("status"))])
+            el.append(_table(rows, [W*0.28, W*0.17, W*0.40, W*0.15]))
+        else:
+            el.append(Paragraph(t("snapshots.pdf.none"), S["small"]))
+        ops = gov.get("opinions") or []
+        if ops:
+            el.append(Paragraph(t("snapshots.pdf.opinions_title"), S["body"]))
+            rows = [[t("snapshots.pdf.cols.opinion"), t("snapshots.pdf.cols.stance"), t("snapshots.pdf.cols.system"), t("snapshots.pdf.cols.asked_by")]]
+            for o in ops:
+                rows.append([o.get("title"), _label("stance", o.get("stance")), o.get("system_name"), o.get("created_by_name")])
+            el.append(_table(rows, [W*0.40, W*0.15, W*0.25, W*0.20]))
+        decs = gov.get("decisions") or []
+        el.append(Paragraph(t("snapshots.pdf.register_title"), S["body"]))
+        if decs:
+            rows = [[t("snapshots.pdf.cols.number"), t("snapshots.pdf.cols.decision_title"), t("snapshots.pdf.cols.body"), t("snapshots.pdf.cols.decision"), t("snapshots.pdf.cols.decided")]]
+            for d_ in decs:
+                rows.append([d_.get("number"), d_.get("title"), _label("body", d_.get("body")), _label("outcome", d_.get("outcome")), (d_.get("decided_at") or "")[:10]])
+            el.append(_table(rows, [W*0.12, W*0.38, W*0.20, W*0.15, W*0.15]))
+        else:
+            el.append(Paragraph(t("snapshots.pdf.none"), S["small"]))
+        coms = gov.get("commitments") or []
+        if coms:
+            el.append(Paragraph(t("snapshots.pdf.commitments_title"), S["body"]))
+            rows = [[t("snapshots.pdf.cols.commitment"), t("snapshots.pdf.cols.owner"), t("snapshots.pdf.cols.due"), t("snapshots.pdf.cols.status")]]
+            for c in coms:
+                due = (c.get("due_date") or "—")[:10] + (" !" if c.get("overdue") else "")
+                rows.append([c.get("title"), c.get("owner_name"), due, _label("commitment_status", c.get("status"))])
+            el.append(_table(rows, [W*0.46, W*0.22, W*0.16, W*0.16]))
+        el.append(Paragraph(_esc(t("snapshots.pdf.resolutions_note")), S["small"]))
 
     el += [Spacer(1, 14), HRFlowable(width="100%", thickness=0.5, color=colors.lightgrey),
            Paragraph(_esc(t("snapshots.pdf.footer", id=snap["id"], period=snap.get("period_days", 90))), S["small"])]

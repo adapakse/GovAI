@@ -3,6 +3,7 @@
   "action_title": "{article}: {title}",
   "email": {
     "body_announced": "È stata pubblicata la release del catalogo requisiti {jurisdiction}/{version} “{title}”. Le modifiche saranno applicate nella tua organizzazione dopo la finestra di annuncio; dettagli nel pannello (Modifiche normative).",
+    "body_commitment_overdue": "L’impegno «{title}» (responsabile: {name}) è scaduto.",
     "body_compliance": "La release {jurisdiction}/{version} “{title}” è stata applicata: {total} modifiche in {systems} sistemi di IA. I nuovi obblighi hanno azioni correttive; quelli modificati richiedono la rivalidazione delle dichiarazioni.",
     "body_executive": "Release {jurisdiction}/{version}: {total} modifiche, sistemi interessati: {systems}. Le decisioni riguardano lacune critiche o la revisione della classificazione — dettagli nella vista Direzione.",
     "body_incident": "L’incidente «{title}» è stato registrato o escalato. Dettagli, cronologia e azioni nel pannello (Incidenti).",
@@ -12,9 +13,13 @@
     "body_provider_health": "Lo stato del fornitore di modelli “{name}” è cambiato in: {status} (fonte: sonda o valutazione del traffico; errore: {error}). Finché un fornitore non è sano, il gateway lo salta nel routing e sposta il traffico sul fornitore successivo consentito dell’agente.",
     "body_risk": "La release {jurisdiction}/{version} introduce nuovi requisiti critici per sistemi in produzione o proposte di revisione della classificazione. I livelli di rischio non sono stati modificati automaticamente.",
     "body_technical": "La release {jurisdiction}/{version} modifica requisiti tecnici (log, supervisione, robustezza, registrazione). Verificare la configurazione di gateway e integrazioni.",
+    "body_thread_due": "La discussione «{title}» è scaduta e attende una risposta.",
+    "body_thread_new": "La discussione «{title}» ({name}) è indirizzata a te. Rispondi nel pannello.",
+    "body_thread_reply": "Nella discussione «{title}» c’è una nuova risposta.",
     "footer": "Messaggio automatico di GOVai. Contiene solo metadati della release e nomi dei sistemi.",
     "link": "Pannello: {url}",
     "subject_announced": "GOVai: modifiche normative in arrivo — {jurisdiction}/{version}",
+    "subject_commitment_overdue": "GOVai: impegno scaduto — {title}",
     "subject_compliance": "GOVai: modifiche normative applicate — {jurisdiction}/{version}",
     "subject_executive": "GOVai: sintesi delle modifiche normative — {jurisdiction}/{version}",
     "subject_incident": "GOVai: incidente {title}",
@@ -23,7 +28,10 @@
     "subject_policy_tests": "GOVai: {failed} casi di test delle policy non passano più",
     "subject_provider_health": "GOVai: fornitore {name} — {status}",
     "subject_risk": "GOVai: modifiche normative da valutare per il rischio — {jurisdiction}/{version}",
-    "subject_technical": "GOVai: modifiche ai requisiti tecnici — {jurisdiction}/{version}"
+    "subject_technical": "GOVai: modifiche ai requisiti tecnici — {jurisdiction}/{version}",
+    "subject_thread_due": "GOVai: discussione «{title}» scaduta",
+    "subject_thread_new": "GOVai: nuova discussione «{title}»",
+    "subject_thread_reply": "GOVai: risposta in «{title}»"
   },
   "errors": {
     "not_found": "Notifica inesistente."

@@ -14,7 +14,7 @@ from i18n import DEFAULT_LOCALE, match_locale, set_locale
 from services import evidence_storage, provider_health
 from routers import (
     agents, audit, auth, compliance, dashboard, demo, edge, gateways, oversight, platform,
-    policies, providers, public, reports, settings as settings_router, usage, ai_systems, legal_sources, lifecycle, assessment, workspace, snapshots, notifications, regulatory as regulatory_router, catalog, incidents, kris,
+    policies, providers, public, reports, settings as settings_router, usage, ai_systems, legal_sources, lifecycle, assessment, workspace, snapshots, threads, governance, notifications, regulatory as regulatory_router, catalog, incidents, kris,
 )
 from routers.dashboard import set_redis
 from services import budget_alerts, kri, oversight_ttl, regulatory, settings_service
@@ -141,6 +141,8 @@ app.include_router(ai_systems.router)
 app.include_router(assessment.router)
 app.include_router(workspace.router)  # /ai-systems/{id}/obligations|evidence|actions|risks, /assessment/*
 app.include_router(snapshots.router)  # /workspace/{kind}/snapshots — migawki pakietów (039)
+app.include_router(threads.router)  # /threads — wątki opinii i pytań (047)
+app.include_router(governance.router)  # /decisions, /commitments, /committees (047)
 app.include_router(incidents.router)  # /incidents — incydenty (044)
 app.include_router(kris.router)  # /kris — wskaźniki ryzyka (044)
 app.include_router(kris.platform_router)  # /platform/kris/run

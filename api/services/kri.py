@@ -25,7 +25,7 @@ from database import platform_db, tenant_db
 from repositories import kri_repository as repo
 from repositories import regulatory_repository as notif_repo
 from services import incidents as incidents_service
-from services import regulatory
+from services import governance, regulatory
 
 logger = logging.getLogger(__name__)
 
@@ -53,6 +53,9 @@ DEFINITIONS: dict[str, dict[str, Any]] = {
     # odporność (045): agenci bez planu awaryjnego wg ostatniego testu przełączenia każdego dostawcy
     "providers_without_failover": {"category": "technical", "unit": "", "window": "24h", "direction": "above", "warn": 1, "critical": 3,
                                    "auto_incident": False, "incident_kind": "availability"},
+    # ład (047): zobowiązania zarządu po terminie (z decyzji i odpowiedzi na pytania rady)
+    "commitments_overdue": {"category": "risk", "unit": "", "window": "24h", "direction": "above", "warn": 1, "critical": 3,
+                            "auto_incident": False, "incident_kind": "compliance"},
 }
 
 
@@ -221,6 +224,11 @@ async def run_tenant(tenant_id: str) -> dict[str, int]:
             except Exception:
                 logger.exception("Incydent z naruszenia %s nie utworzony", b["id"])
         out["notifications"] = await notify(new_breaches, run_id)
+        # ład (047): przypomnienia o wątkach po terminie i zaległych zobowiązaniach — raz na obiekt
+        try:
+            out["notifications"] += await governance.remind_due()
+        except Exception:
+            logger.exception("Przypomnienia ładu nie wysłane")
     return out
 
 
@@ -236,8 +244,8 @@ async def run_once() -> dict[str, int]:
             totals["tenants"] += 1
             for key in ("kris", "breaches", "incidents", "notifications"):
                 totals[key] += r[key]
-            if r["notifications"] or r["incidents"]:
-                totals["emails"] += await regulatory.send_pending_emails(tid, slug)
+            # zawsze: wysyła też zaległe powiadomienia z żądań HTTP (incydenty, wątki) — zapytanie tylko o niewysłane
+            totals["emails"] += await regulatory.send_pending_emails(tid, slug)
         except Exception:
             totals["failed"] += 1
             logger.exception("Przebieg KRI dla organizacji %s nie powiódł się", slug)
