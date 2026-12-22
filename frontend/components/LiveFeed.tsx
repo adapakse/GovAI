@@ -41,19 +41,20 @@ export default function LiveFeed() {
 
     async function connect() {
       if (cancelled) return;
-      // Kanał wymaga access tokenu w query string (przeglądarkowy WebSocket nie
-      // wysyła nagłówka Authorization); przy każdym ponownym połączeniu świeży token.
+      // Token idzie pierwszą wiadomością po otwarciu, nie w adresie (adres trafia do logów dostępu);
+      // przy każdym ponownym połączeniu świeży token.
       const token = await ensureFreshToken();
       if (cancelled) return;
       if (!token) { retry = setTimeout(connect, 3000); return; }
-      ws = new WebSocket(wsUrl(`/ws/live-feed?token=${encodeURIComponent(token)}`));
-      ws.onopen  = () => { if (!cancelled) setConnected(true); };
+      ws = new WebSocket(wsUrl('/ws/live-feed'));
+      ws.onopen  = () => { ws.send(JSON.stringify({ type: 'auth', token })); };
       ws.onclose = () => { if (!cancelled) { setConnected(false); retry = setTimeout(connect, 3000); } };
       ws.onerror = () => ws.close();
       ws.onmessage = (e) => {
         if (cancelled) return;
         try {
           const evt = JSON.parse(e.data) as Omit<FeedEvent, 'receivedAt'>;
+          if ((evt as { type?: string }).type === 'ready') { setConnected(true); return; }
           setEvents(prev => {
             // Deduplikacja po (type, call_id) — druga warstwa obok `cancelled`, na
             // wypadek gdyby przeglądarka nie zamknęła "martwego" WS wystarczająco

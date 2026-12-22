@@ -27,6 +27,25 @@ logging.basicConfig(
 logger = logging.getLogger(__name__)
 
 
+class _RedactTokenFilter(logging.Filter):
+    """Maskuje wartości token= / access_token= w liniach logów uvicorn (adresy żądań i WebSocket), żeby żaden
+    klient przekazujący token w adresie nie zostawił go w logach dostępu."""
+    _re = re.compile(r"((?:access_)?token=)[^&\s\"']+")
+
+    def filter(self, record: logging.LogRecord) -> bool:
+        try:
+            msg = record.getMessage()
+        except Exception:
+            return True
+        if "token=" in msg:
+            record.msg, record.args = self._re.sub(r"\1***", msg), None
+        return True
+
+
+for _name in ("uvicorn.access", "uvicorn.error", "uvicorn"):
+    logging.getLogger(_name).addFilter(_RedactTokenFilter())
+
+
 async def _settings_refresh_loop(interval: int = 60) -> None:
     """Odświeża cache parametrów z DB co N sekund — bez restartu."""
     while True:
