@@ -500,7 +500,7 @@ export type RiskCategory = 'legal' | 'operational' | 'model' | 'data' | 'securit
 export type RiskTreatment = 'accept' | 'mitigate' | 'transfer' | 'avoid';
 export type RiskStatus = 'open' | 'mitigating' | 'accepted' | 'closed';
 export interface Obligation {
-  requirement_id: string; article_ref: string; title: string; text: string; severity: Severity; deadline_days: number;
+  requirement_id: string; obligation_id?: string | null; article_ref: string; title: string; text: string; severity: Severity; deadline_days: number;
   decl_key: string | null; is_platform: boolean;
   declared_status: DeclaredStatus | null; declared_note: string | null; declared_by_name: string | null; declared_by?: string | null;
   declared_at: string | null; declared_source: 'system' | 'agent' | null;

@@ -19,7 +19,7 @@ async def obligations_for_system(system_id: str):
     """Deklaracje i walidacje systemu z nazwiskami autorów (jedno zapytanie, klucz = requirement_id)."""
     pool = get_pool()
     return await pool.fetch(
-        f"""SELECT o.requirement_id, o.declared_status, o.declared_note, o.declared_at, o.declared_by, o.needs_revalidation,
+        f"""SELECT o.id, o.requirement_id, o.declared_status, o.declared_note, o.declared_at, o.declared_by, o.needs_revalidation,
                    {_USER.replace('u.', 'd.')} AS declared_by_name,
                    o.validation_status, o.validation_note, o.validated_at, o.validated_by,
                    {_USER.replace('u.', 'v.')} AS validated_by_name

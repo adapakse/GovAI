@@ -1,4 +1,12 @@
 {
+  "committee_defaults": {
+    "audit": "Revizijski odbor",
+    "board_bank": "Nadzorni odbor",
+    "board_law_firm": "Uprava ureda",
+    "monthly": "mjesečno",
+    "quarterly": "tromjesečno",
+    "risk": "Odbor za rizike"
+  },
   "errors": {
     "already_superseded": "Ova je odluka već zamijenjena.",
     "board_close_only": "Pitanje nadzornog odbora može zatvoriti samo nadzorni odbor.",

@@ -1,4 +1,12 @@
 {
+  "committee_defaults": {
+    "audit": "Revizijski odbor",
+    "board_bank": "Nadzorni svet",
+    "board_law_firm": "Uprava pisarne",
+    "monthly": "mesečno",
+    "quarterly": "četrtletno",
+    "risk": "Odbor za tveganja"
+  },
   "errors": {
     "already_superseded": "Ta odločitev je že nadomeščena.",
     "board_close_only": "Vprašanje nadzornega sveta lahko zapre le nadzorni svet.",

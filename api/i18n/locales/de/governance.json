@@ -1,4 +1,12 @@
 {
+  "committee_defaults": {
+    "audit": "Prüfungsausschuss",
+    "board_bank": "Aufsichtsrat",
+    "board_law_firm": "Kanzleileitung",
+    "monthly": "monatlich",
+    "quarterly": "vierteljährlich",
+    "risk": "Risikoausschuss"
+  },
   "errors": {
     "already_superseded": "Diese Entscheidung wurde bereits ersetzt.",
     "board_close_only": "Nur der Aufsichtsrat kann eine Frage des Aufsichtsrats schließen.",

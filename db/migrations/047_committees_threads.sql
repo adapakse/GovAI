@@ -121,21 +121,60 @@ DO $$ BEGIN
 END $$;
 
 -- Domyślne komitety wg profilu (posiew jak szablony bramek: przy utworzeniu organizacji i zmianie profilu).
+-- Nazwy i częstotliwość w języku domyślnym organizacji (app_settings_values → app_settings → pl); słownik generowany
+-- z api/i18n/locales/<locale>/governance.json (committee_defaults) — przy zmianie tłumaczeń zaktualizuj obie strony.
+CREATE OR REPLACE FUNCTION tenant_default_locale(p_tenant uuid) RETURNS text
+LANGUAGE sql STABLE SECURITY DEFINER AS $$
+    SELECT CASE WHEN loc IN ('pl', 'en', 'de', 'it', 'es', 'fr', 'ro', 'ru', 'sl', 'hr', 'pt') THEN loc ELSE 'pl' END
+      FROM (SELECT COALESCE(
+                (SELECT v.value #>> '{}' FROM app_settings_values v WHERE v.tenant_id = p_tenant AND v.key = 'i18n.default_locale'),
+                (SELECT s.value #>> '{}' FROM app_settings s WHERE s.key = 'i18n.default_locale'),
+                'pl') AS loc) x
+$$;
+REVOKE ALL ON FUNCTION tenant_default_locale(uuid) FROM PUBLIC;
+
+CREATE OR REPLACE FUNCTION default_committee_names(p_locale text) RETURNS jsonb
+LANGUAGE sql IMMUTABLE AS $$
+    SELECT COALESCE(m -> p_locale, m -> 'pl') FROM (SELECT '{"pl":{"risk":"Komitet Ryzyka","audit":"Komitet Audytu","board_bank":"Rada Nadzorcza","board_law_firm":"Zarząd kancelarii","monthly":"miesięcznie","quarterly":"kwartalnie"},"en":{"risk":"Risk Committee","audit":"Audit Committee","board_bank":"Supervisory Board","board_law_firm":"Firm management board","monthly":"monthly","quarterly":"quarterly"},"de":{"risk":"Risikoausschuss","audit":"Prüfungsausschuss","board_bank":"Aufsichtsrat","board_law_firm":"Kanzleileitung","monthly":"monatlich","quarterly":"vierteljährlich"},"it":{"risk":"Comitato Rischi","audit":"Comitato per il Controllo","board_bank":"Consiglio di Sorveglianza","board_law_firm":"Direzione dello studio","monthly":"mensile","quarterly":"trimestrale"},"es":{"risk":"Comité de Riesgos","audit":"Comité de Auditoría","board_bank":"Consejo de Supervisión","board_law_firm":"Dirección del despacho","monthly":"mensual","quarterly":"trimestral"},"fr":{"risk":"Comité des risques","audit":"Comité d’audit","board_bank":"Conseil de surveillance","board_law_firm":"Direction du cabinet","monthly":"mensuel","quarterly":"trimestriel"},"ro":{"risk":"Comitetul de Risc","audit":"Comitetul de Audit","board_bank":"Consiliul de Supraveghere","board_law_firm":"Conducerea firmei","monthly":"lunar","quarterly":"trimestrial"},"ru":{"risk":"Комитет по рискам","audit":"Комитет по аудиту","board_bank":"Наблюдательный совет","board_law_firm":"Правление фирмы","monthly":"ежемесячно","quarterly":"ежеквартально"},"sl":{"risk":"Odbor za tveganja","audit":"Revizijski odbor","board_bank":"Nadzorni svet","board_law_firm":"Uprava pisarne","monthly":"mesečno","quarterly":"četrtletno"},"hr":{"risk":"Odbor za rizike","audit":"Revizijski odbor","board_bank":"Nadzorni odbor","board_law_firm":"Uprava ureda","monthly":"mjesečno","quarterly":"tromjesečno"},"pt":{"risk":"Comité de Risco","audit":"Comité de Auditoria","board_bank":"Conselho Geral e de Supervisão","board_law_firm":"Direção da sociedade","monthly":"mensal","quarterly":"trimestral"}}'::jsonb AS m) x
+$$;
+
 CREATE OR REPLACE FUNCTION seed_default_committees(p_tenant uuid, p_profile text) RETURNS void
 LANGUAGE plpgsql SECURITY DEFINER AS $$
+DECLARE
+    n jsonb := default_committee_names(tenant_default_locale(p_tenant));
+    all_names text[];
+    all_cadences text[];
+    board_key text := CASE WHEN p_profile IN ('bank', 'enterprise') THEN 'board_bank' ELSE 'board_law_firm' END;
+    board_cadence text := CASE WHEN p_profile IN ('bank', 'enterprise') THEN 'quarterly' ELSE 'monthly' END;
 BEGIN
+    -- komitety domyślne z niezmienioną nazwą domyślną (w dowolnym języku) dostają nazwę nowego profilu i języka
+    SELECT array_agg(DISTINCT v) INTO all_names
+      FROM (SELECT '{"pl":{"risk":"Komitet Ryzyka","audit":"Komitet Audytu","board_bank":"Rada Nadzorcza","board_law_firm":"Zarząd kancelarii","monthly":"miesięcznie","quarterly":"kwartalnie"},"en":{"risk":"Risk Committee","audit":"Audit Committee","board_bank":"Supervisory Board","board_law_firm":"Firm management board","monthly":"monthly","quarterly":"quarterly"},"de":{"risk":"Risikoausschuss","audit":"Prüfungsausschuss","board_bank":"Aufsichtsrat","board_law_firm":"Kanzleileitung","monthly":"monatlich","quarterly":"vierteljährlich"},"it":{"risk":"Comitato Rischi","audit":"Comitato per il Controllo","board_bank":"Consiglio di Sorveglianza","board_law_firm":"Direzione dello studio","monthly":"mensile","quarterly":"trimestrale"},"es":{"risk":"Comité de Riesgos","audit":"Comité de Auditoría","board_bank":"Consejo de Supervisión","board_law_firm":"Dirección del despacho","monthly":"mensual","quarterly":"trimestral"},"fr":{"risk":"Comité des risques","audit":"Comité d’audit","board_bank":"Conseil de surveillance","board_law_firm":"Direction du cabinet","monthly":"mensuel","quarterly":"trimestriel"},"ro":{"risk":"Comitetul de Risc","audit":"Comitetul de Audit","board_bank":"Consiliul de Supraveghere","board_law_firm":"Conducerea firmei","monthly":"lunar","quarterly":"trimestrial"},"ru":{"risk":"Комитет по рискам","audit":"Комитет по аудиту","board_bank":"Наблюдательный совет","board_law_firm":"Правление фирмы","monthly":"ежемесячно","quarterly":"ежеквартально"},"sl":{"risk":"Odbor za tveganja","audit":"Revizijski odbor","board_bank":"Nadzorni svet","board_law_firm":"Uprava pisarne","monthly":"mesečno","quarterly":"četrtletno"},"hr":{"risk":"Odbor za rizike","audit":"Revizijski odbor","board_bank":"Nadzorni odbor","board_law_firm":"Uprava ureda","monthly":"mjesečno","quarterly":"tromjesečno"},"pt":{"risk":"Comité de Risco","audit":"Comité de Auditoria","board_bank":"Conselho Geral e de Supervisão","board_law_firm":"Direção da sociedade","monthly":"mensal","quarterly":"trimestral"}}'::jsonb AS m) x, jsonb_each(x.m) l, jsonb_each_text(l.value) e(k, v)
+     WHERE e.k IN ('risk', 'audit', 'board_bank', 'board_law_firm');
+    SELECT array_agg(DISTINCT v) INTO all_cadences
+      FROM (SELECT '{"pl":{"risk":"Komitet Ryzyka","audit":"Komitet Audytu","board_bank":"Rada Nadzorcza","board_law_firm":"Zarząd kancelarii","monthly":"miesięcznie","quarterly":"kwartalnie"},"en":{"risk":"Risk Committee","audit":"Audit Committee","board_bank":"Supervisory Board","board_law_firm":"Firm management board","monthly":"monthly","quarterly":"quarterly"},"de":{"risk":"Risikoausschuss","audit":"Prüfungsausschuss","board_bank":"Aufsichtsrat","board_law_firm":"Kanzleileitung","monthly":"monatlich","quarterly":"vierteljährlich"},"it":{"risk":"Comitato Rischi","audit":"Comitato per il Controllo","board_bank":"Consiglio di Sorveglianza","board_law_firm":"Direzione dello studio","monthly":"mensile","quarterly":"trimestrale"},"es":{"risk":"Comité de Riesgos","audit":"Comité de Auditoría","board_bank":"Consejo de Supervisión","board_law_firm":"Dirección del despacho","monthly":"mensual","quarterly":"trimestral"},"fr":{"risk":"Comité des risques","audit":"Comité d’audit","board_bank":"Conseil de surveillance","board_law_firm":"Direction du cabinet","monthly":"mensuel","quarterly":"trimestriel"},"ro":{"risk":"Comitetul de Risc","audit":"Comitetul de Audit","board_bank":"Consiliul de Supraveghere","board_law_firm":"Conducerea firmei","monthly":"lunar","quarterly":"trimestrial"},"ru":{"risk":"Комитет по рискам","audit":"Комитет по аудиту","board_bank":"Наблюдательный совет","board_law_firm":"Правление фирмы","monthly":"ежемесячно","quarterly":"ежеквартально"},"sl":{"risk":"Odbor za tveganja","audit":"Revizijski odbor","board_bank":"Nadzorni svet","board_law_firm":"Uprava pisarne","monthly":"mesečno","quarterly":"četrtletno"},"hr":{"risk":"Odbor za rizike","audit":"Revizijski odbor","board_bank":"Nadzorni odbor","board_law_firm":"Uprava ureda","monthly":"mjesečno","quarterly":"tromjesečno"},"pt":{"risk":"Comité de Risco","audit":"Comité de Auditoria","board_bank":"Conselho Geral e de Supervisão","board_law_firm":"Direção da sociedade","monthly":"mensal","quarterly":"trimestral"}}'::jsonb AS m) x, jsonb_each(x.m) l, jsonb_each_text(l.value) e(k, v)
+     WHERE e.k IN ('monthly', 'quarterly');
+    UPDATE committees c
+       SET name = CASE WHEN c.name = ANY(all_names) THEN n ->> CASE c.mandate WHEN 'risk' THEN 'risk' WHEN 'audit' THEN 'audit' ELSE board_key END ELSE c.name END,
+           cadence = CASE WHEN c.cadence = ANY(all_cadences) THEN n ->> CASE c.mandate WHEN 'risk' THEN 'monthly' WHEN 'audit' THEN 'quarterly' ELSE board_cadence END ELSE c.cadence END,
+           updated_at = NOW()
+     WHERE c.tenant_id = p_tenant AND c.is_default AND c.mandate IN ('risk', 'audit', 'board')
+       AND (c.name = ANY(all_names) OR c.cadence = ANY(all_cadences))
+       AND (c.name, c.cadence) IS DISTINCT FROM (
+           CASE WHEN c.name = ANY(all_names) THEN n ->> CASE c.mandate WHEN 'risk' THEN 'risk' WHEN 'audit' THEN 'audit' ELSE board_key END ELSE c.name END,
+           CASE WHEN c.cadence = ANY(all_cadences) THEN n ->> CASE c.mandate WHEN 'risk' THEN 'monthly' WHEN 'audit' THEN 'quarterly' ELSE board_cadence END ELSE c.cadence END);
     IF p_profile IN ('bank', 'enterprise') THEN
         INSERT INTO committees (tenant_id, name, mandate, cadence, blocks, system_filter, is_default) VALUES
-            (p_tenant, 'Komitet Ryzyka', 'risk', 'miesięcznie',
+            (p_tenant, n ->> 'risk', 'risk', n ->> 'monthly',
              ARRAY['risks','incidents','kris','actions','decisions'], 'all', true),
-            (p_tenant, 'Komitet Audytu', 'audit', 'kwartalnie',
+            (p_tenant, n ->> 'audit', 'audit', n ->> 'quarterly',
              ARRAY['obligations','evidence','actions','incidents','regulatory','opinions'], 'all', true),
-            (p_tenant, 'Rada Nadzorcza', 'board', 'kwartalnie',
+            (p_tenant, n ->> 'board_bank', 'board', n ->> 'quarterly',
              ARRAY['risks','incidents','kris','obligations','regulatory','decisions','opinions'], 'high_risk', true)
         ON CONFLICT DO NOTHING;
     ELSE
         INSERT INTO committees (tenant_id, name, mandate, cadence, blocks, system_filter, is_default) VALUES
-            (p_tenant, 'Zarząd kancelarii', 'board', 'miesięcznie',
+            (p_tenant, n ->> 'board_law_firm', 'board', n ->> 'monthly',
              ARRAY['risks','incidents','kris','obligations','actions','regulatory','decisions','opinions'], 'all', true)
         ON CONFLICT DO NOTHING;
     END IF;
@@ -333,7 +372,7 @@ DO $$ BEGIN
 END $$;
 CREATE INDEX IF NOT EXISTS snapshots_committee_idx ON snapshots (tenant_id, committee_id, created_at DESC) WHERE committee_id IS NOT NULL;
 
--- ── KRI: zaległe zobowiązania ──────────────────────────────────────────────────────────────────────────────
+-- ── KRI: zaległe zobowiązania (+ uzupełnienie z 045) ──────────────────────────────────────────────────────────────────────────────
 
 DO $$ BEGIN
     IF to_regclass('public.kris') IS NOT NULL THEN
@@ -341,13 +380,18 @@ DO $$ BEGIN
         ALTER TABLE kris ADD CONSTRAINT kris_code_check CHECK (code IN (
             'blocked_ratio', 'pii_detections', 'cost_eur', 'error_ratio', 'oversight_pending_age_h', 'actions_overdue',
             'evidence_expired', 'high_risk_without_validation', 'providers_without_failover', 'commitments_overdue'));
-        -- organizacje z już posianym zestawem domyślnym (posiew w pętli działa tylko przy pustej liście) dostają nowy KRI
+        -- organizacje z już posianym zestawem domyślnym (posiew w pętli działa tylko przy pustej liście) dostają KRI
+        -- dodane później: providers_without_failover (045 — tam uzupełnienia zabrakło) i commitments_overdue (047);
+        -- nazwa w języku domyślnym organizacji (słownik z api/i18n/locales/<locale>/kris.json)
         INSERT INTO kris (tenant_id, code, name, category, time_window, direction, warn_threshold, critical_threshold,
                           anomaly_enabled, auto_incident, is_default)
-        SELECT DISTINCT k.tenant_id, 'commitments_overdue', 'Zaległe zobowiązania zarządu', 'risk', '24h', 'above', 1, 3, false, false, true
-          FROM kris k
-         WHERE k.is_default
-           AND NOT EXISTS (SELECT 1 FROM kris x WHERE x.tenant_id = k.tenant_id AND x.code = 'commitments_overdue' AND x.is_default);
+        SELECT t.tenant_id, d.code,
+               COALESCE('{"pl":{"providers_without_failover":"Agenci bez planu awaryjnego (dostawcy)","commitments_overdue":"Zaległe zobowiązania zarządu"},"en":{"providers_without_failover":"Agents without a failover plan (providers)","commitments_overdue":"Overdue management commitments"},"de":{"providers_without_failover":"Agenten ohne Failover-Plan (Anbieter)","commitments_overdue":"Überfällige Zusagen der Geschäftsleitung"},"it":{"providers_without_failover":"Agenti senza piano di failover (fornitori)","commitments_overdue":"Impegni della direzione scaduti"},"es":{"providers_without_failover":"Agentes sin plan de conmutación (proveedores)","commitments_overdue":"Compromisos de la dirección vencidos"},"fr":{"providers_without_failover":"Agents sans plan de bascule (fournisseurs)","commitments_overdue":"Engagements de la direction en retard"},"ro":{"providers_without_failover":"Agenți fără plan de comutare (furnizori)","commitments_overdue":"Angajamente ale conducerii întârziate"},"ru":{"providers_without_failover":"Агенты без плана переключения (провайдеры)","commitments_overdue":"Просроченные обязательства руководства"},"sl":{"providers_without_failover":"Agenti brez načrta preklopa (ponudniki)","commitments_overdue":"Zapadle zaveze uprave"},"hr":{"providers_without_failover":"Agenti bez plana prebacivanja (pružatelji)","commitments_overdue":"Zakašnjele obveze uprave"},"pt":{"providers_without_failover":"Agentes sem plano de comutação (fornecedores)","commitments_overdue":"Compromissos da direção em atraso"}}'::jsonb -> tenant_default_locale(t.tenant_id) ->> d.code,
+                        '{"pl":{"providers_without_failover":"Agenci bez planu awaryjnego (dostawcy)","commitments_overdue":"Zaległe zobowiązania zarządu"},"en":{"providers_without_failover":"Agents without a failover plan (providers)","commitments_overdue":"Overdue management commitments"},"de":{"providers_without_failover":"Agenten ohne Failover-Plan (Anbieter)","commitments_overdue":"Überfällige Zusagen der Geschäftsleitung"},"it":{"providers_without_failover":"Agenti senza piano di failover (fornitori)","commitments_overdue":"Impegni della direzione scaduti"},"es":{"providers_without_failover":"Agentes sin plan de conmutación (proveedores)","commitments_overdue":"Compromisos de la dirección vencidos"},"fr":{"providers_without_failover":"Agents sans plan de bascule (fournisseurs)","commitments_overdue":"Engagements de la direction en retard"},"ro":{"providers_without_failover":"Agenți fără plan de comutare (furnizori)","commitments_overdue":"Angajamente ale conducerii întârziate"},"ru":{"providers_without_failover":"Агенты без плана переключения (провайдеры)","commitments_overdue":"Просроченные обязательства руководства"},"sl":{"providers_without_failover":"Agenti brez načrta preklopa (ponudniki)","commitments_overdue":"Zapadle zaveze uprave"},"hr":{"providers_without_failover":"Agenti bez plana prebacivanja (pružatelji)","commitments_overdue":"Zakašnjele obveze uprave"},"pt":{"providers_without_failover":"Agentes sem plano de comutação (fornecedores)","commitments_overdue":"Compromissos da direção em atraso"}}'::jsonb -> 'pl' ->> d.code),
+               d.category, '24h', 'above', 1, 3, false, false, true
+          FROM (SELECT DISTINCT tenant_id FROM kris WHERE is_default) t
+         CROSS JOIN (VALUES ('providers_without_failover', 'technical'), ('commitments_overdue', 'risk')) d(code, category)
+         WHERE NOT EXISTS (SELECT 1 FROM kris x WHERE x.tenant_id = t.tenant_id AND x.code = d.code AND x.is_default);
     END IF;
 END $$;
 

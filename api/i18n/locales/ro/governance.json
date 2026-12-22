@@ -1,4 +1,12 @@
 {
+  "committee_defaults": {
+    "audit": "Comitetul de Audit",
+    "board_bank": "Consiliul de Supraveghere",
+    "board_law_firm": "Conducerea firmei",
+    "monthly": "lunar",
+    "quarterly": "trimestrial",
+    "risk": "Comitetul de Risc"
+  },
   "errors": {
     "already_superseded": "Această decizie a fost deja înlocuită.",
     "board_close_only": "Doar consiliul poate închide o întrebare a consiliului.",

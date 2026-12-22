@@ -7,7 +7,8 @@ zostają poza GOVai.
 ## Wątki przy obiektach
 
 Wątek (`threads`) wisi przy dowolnym obiekcie organizacji: `ai_system`, `risk`, `incident`, `obligation`, `evidence`,
-`lifecycle_request`, `snapshot`, `kri_breach`, `remediation_action`, `decision`, `committee`. API sprawdza, że obiekt
+`lifecycle_request`, `snapshot`, `kri_breach`, `remediation_action`, `decision`, `committee`. Obowiązek ma identyfikator
+(`obligation_id` w `GET /ai-systems/{id}/obligations`) dopiero po deklaracji — wcześniej panel nie pokazuje przy nim wątków. API sprawdza, że obiekt
 istnieje w organizacji użytkownika (RLS), i zapisuje system, którego dotyczy (filtr mandatu komitetu).
 
 | Rodzaj | Kto zakłada | Uwagi |
@@ -44,7 +45,9 @@ obok decyzje z cyklu życia (`approval_requests`) — z tej samej bazy, bez kopi
 `commitments` — zobowiązania z decyzji albo z wątku (np. odpowiedź zarządu na pytanie rady): właściciel, termin,
 status `open` / `in_progress` / `done` / `cancelled`, dowód i notatka przy zamknięciu, powiązane działanie naprawcze.
 Tworzy `decisions.record` albo `remediation.manage`; status zmienia właściciel albo `decisions.record`.
-Zaległe zobowiązania liczy KRI `commitments_overdue` (katalog domyślny, próg 1 / 3).
+Zaległe zobowiązania liczy KRI `commitments_overdue` (katalog domyślny, próg 1 / 3). Migracja 047 uzupełnia go — razem
+z `providers_without_failover` z 045, któremu tego zabrakło — organizacjom z już posianym zestawem; nazwy domyślnych KRI
+zapisują się w języku domyślnym organizacji (wcześniej zawsze po polsku).
 
 ## Komitety
 
@@ -53,6 +56,9 @@ częstotliwość, bloki widoku (`risks`, `incidents`, `kris`, `obligations`, `ev
 `gateway`, `decisions`, `opinions`) i filtr systemów (`all` / `high_risk`). Domyślne komitety posiewa baza przy
 utworzeniu organizacji i zmianie profilu: bank — Komitet Ryzyka, Komitet Audytu, Rada Nadzorcza; kancelaria —
 Zarząd kancelarii. Konfiguracja: `committees.manage` (partner, CEO, administrator organizacji banku).
+Nazwy i częstotliwość domyślnych komitetów zapisuje się w języku domyślnym organizacji (`tenant_default_locale`:
+ustawienie organizacji → ustawienie platformy → pl; słownik w migracji odpowiada `committee_defaults` w API i18n ×11).
+Zmiana profilu przemianowuje komitety domyślne, których nazwy nikt nie zmienił (np. „Zarząd kancelarii” → „Rada Nadzorcza”).
 
 Komitet widzi członek, przewodniczący albo osoba z `board.read`, `decisions.record` lub `committees.manage`.
 Członek bez innych uprawnień widzi tylko swoje komitety (bez widoków ról).

@@ -1,4 +1,12 @@
 {
+  "committee_defaults": {
+    "audit": "Комитет по аудиту",
+    "board_bank": "Наблюдательный совет",
+    "board_law_firm": "Правление фирмы",
+    "monthly": "ежемесячно",
+    "quarterly": "ежеквартально",
+    "risk": "Комитет по рискам"
+  },
   "errors": {
     "already_superseded": "Это решение уже заменено.",
     "board_close_only": "Вопрос совета может закрыть только совет.",

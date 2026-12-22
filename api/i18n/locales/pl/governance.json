@@ -1,4 +1,12 @@
 {
+  "committee_defaults": {
+    "audit": "Komitet Audytu",
+    "board_bank": "Rada Nadzorcza",
+    "board_law_firm": "Zarząd kancelarii",
+    "monthly": "miesięcznie",
+    "quarterly": "kwartalnie",
+    "risk": "Komitet Ryzyka"
+  },
   "errors": {
     "already_superseded": "Ta decyzja została już zastąpiona.",
     "board_close_only": "Pytanie rady może zamknąć tylko rada.",

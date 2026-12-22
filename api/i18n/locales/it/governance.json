@@ -1,4 +1,12 @@
 {
+  "committee_defaults": {
+    "audit": "Comitato per il Controllo",
+    "board_bank": "Consiglio di Sorveglianza",
+    "board_law_firm": "Direzione dello studio",
+    "monthly": "mensile",
+    "quarterly": "trimestrale",
+    "risk": "Comitato Rischi"
+  },
   "errors": {
     "already_superseded": "Questa decisione è già stata sostituita.",
     "board_close_only": "Solo il consiglio può chiudere una domanda del consiglio.",

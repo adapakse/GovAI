@@ -90,13 +90,16 @@ def anomaly(value: float, previous: list[float], factor: float, windows: int) ->
 
 async def seed_defaults(created_by: Optional[str] = None) -> int:
     """Domyślny zestaw KRI organizacji (idempotentnie — po jednym na kod)."""
-    from i18n import t
+    from i18n import LOCALES, t
+    from services import settings_service
+    locale = settings_service.get_str("i18n.default_locale", "pl")
+    locale = locale if locale in LOCALES else "pl"          # język domyślny organizacji (jak e-maile), nie zawsze pl
     existing = {k["code"] for k in await repo.list_kris() if k["is_default"]}
     n = 0
     for code in DEFINITIONS:
         if code in existing:
             continue
-        await repo.insert_kri(default_values(code, t(f"kris.names.{code}", locale="pl")), created_by, is_default=True)
+        await repo.insert_kri(default_values(code, t(f"kris.names.{code}", locale=locale)), created_by, is_default=True)
         n += 1
     return n
 

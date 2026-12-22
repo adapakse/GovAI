@@ -1,4 +1,12 @@
 {
+  "committee_defaults": {
+    "audit": "Comité de Auditoría",
+    "board_bank": "Consejo de Supervisión",
+    "board_law_firm": "Dirección del despacho",
+    "monthly": "mensual",
+    "quarterly": "trimestral",
+    "risk": "Comité de Riesgos"
+  },
   "errors": {
     "already_superseded": "Esta decisión ya ha sido sustituida.",
     "board_close_only": "Solo el consejo puede cerrar una pregunta del consejo.",

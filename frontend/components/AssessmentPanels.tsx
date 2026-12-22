@@ -194,6 +194,7 @@ function ObligationRow({ o, open, onToggle, evidence, canDeclare, canValidate, n
                 </div>
               </div>
             )}
+            {o.obligation_id && <ThreadPanel objectType="obligation" objectId={o.obligation_id} compact />}
           </td>
         </tr>
       )}

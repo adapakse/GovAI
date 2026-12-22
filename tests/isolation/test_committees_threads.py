@@ -228,3 +228,42 @@ def test_board_question_decisions_commitments_and_committees(api, org_a, super_o
     for table in ("threads", "decisions", "commitments"):
         assert admin_val(f"SELECT COUNT(*) FROM {table} WHERE tenant_id = $1", uuid.UUID(tid)) == 0, table
     assert admin_val("SELECT COUNT(*) FROM committees WHERE tenant_id = $1", uuid.UUID(tid)) == 3
+
+
+def test_default_committee_names_follow_org_locale_and_obligation_threads(api, org_a, super_org, make_tenant):
+    """Domyślne komitety w języku domyślnym organizacji (zmiana profilu przemianowuje niezmienione nazwy domyślne);
+    wątek przy zadeklarowanym obowiązku przez obligation_id z API obowiązków."""
+    su = auth(super_org.token)
+    tid = make_tenant()["tenant"]["id"]
+    admin_val("""INSERT INTO app_settings_values (tenant_id, key, value) VALUES ($1, 'i18n.default_locale', '"en"')
+                 ON CONFLICT (tenant_id, key) DO UPDATE SET value = EXCLUDED.value RETURNING key""", uuid.UUID(tid))
+    assert api.patch(f"/platform/tenants/{tid}", headers=su, json={"profile": "bank"}).status_code == 200
+    names = {r: admin_val("SELECT name FROM committees WHERE tenant_id = $1 AND mandate = $2 AND is_default", uuid.UUID(tid), r)
+             for r in ("risk", "audit", "board")}
+    assert names == {"risk": "Risk Committee", "audit": "Audit Committee", "board": "Supervisory Board"}, names
+    assert admin_val("SELECT cadence FROM committees WHERE tenant_id = $1 AND mandate = 'risk'", uuid.UUID(tid)) == "monthly"
+
+    # obowiązek: po deklaracji API zwraca obligation_id, wątek przy nim działa; bez deklaracji — brak identyfikatora
+    h = auth(org_a.token)
+    sid = _system_id(api, org_a.token)
+    items = api.get(f"/ai-systems/{sid}/obligations", headers=h).json()["items"]
+    target = items[0]
+    assert "obligation_id" in target
+    assert api.put(f"/ai-systems/{sid}/obligations/{target['requirement_id']}", headers=h,
+                   json={"status": "partial", "note": "w toku"}).status_code == 200
+    ob = next(i for i in api.get(f"/ai-systems/{sid}/obligations", headers=h).json()["items"]
+              if i["requirement_id"] == target["requirement_id"])
+    assert ob["obligation_id"]
+    r = api.post("/threads", headers=h, json={"object_type": "obligation", "object_id": ob["obligation_id"], "kind": "challenge",
+                                              "title": "Deklaracja bez dowodu", "body": "Proszę o dowód."})
+    assert r.status_code == 201 and r.json()["system_id"] == sid, r.text
+
+
+def test_backfilled_default_kris_for_existing_orgs(api, org_a):
+    """Organizacje z posianym zestawem domyślnym mają też KRI dodane później (045, 047) — bez duplikatów."""
+    for code in ("providers_without_failover", "commitments_overdue"):
+        n = admin_val("SELECT COUNT(*) FROM kris WHERE tenant_id = $1 AND code = $2 AND is_default", uuid.UUID(org_a.id), code)
+        assert n <= 1, code
+    missing = admin_val("""SELECT COUNT(*) FROM (SELECT DISTINCT tenant_id FROM kris WHERE is_default) t
+                           WHERE NOT EXISTS (SELECT 1 FROM kris k WHERE k.tenant_id = t.tenant_id AND k.code = 'providers_without_failover')""")
+    assert missing == 0

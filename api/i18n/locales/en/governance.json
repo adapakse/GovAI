@@ -1,4 +1,12 @@
 {
+  "committee_defaults": {
+    "audit": "Audit Committee",
+    "board_bank": "Supervisory Board",
+    "board_law_firm": "Firm management board",
+    "monthly": "monthly",
+    "quarterly": "quarterly",
+    "risk": "Risk Committee"
+  },
   "errors": {
     "already_superseded": "This decision has already been superseded.",
     "board_close_only": "Only the board can close a board question.",

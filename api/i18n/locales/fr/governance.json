@@ -1,4 +1,12 @@
 {
+  "committee_defaults": {
+    "audit": "Comité d’audit",
+    "board_bank": "Conseil de surveillance",
+    "board_law_firm": "Direction du cabinet",
+    "monthly": "mensuel",
+    "quarterly": "trimestriel",
+    "risk": "Comité des risques"
+  },
   "errors": {
     "already_superseded": "Cette décision a déjà été remplacée.",
     "board_close_only": "Seul le conseil peut clore une question du conseil.",
