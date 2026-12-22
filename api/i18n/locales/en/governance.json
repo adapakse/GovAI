@@ -1,0 +1,35 @@
+{
+  "committee_defaults": {
+    "audit": "Audit Committee",
+    "board_bank": "Supervisory Board",
+    "board_law_firm": "Firm management board",
+    "monthly": "monthly",
+    "quarterly": "quarterly",
+    "risk": "Risk Committee"
+  },
+  "errors": {
+    "already_superseded": "This decision has already been superseded.",
+    "board_close_only": "Only the board can close a board question.",
+    "close_forbidden": "The author or the addressee closes the thread.",
+    "commitment_source_required": "A commitment must come from a decision or a thread.",
+    "committee_not_found": "No such committee.",
+    "forbidden": "You are not allowed to do this.",
+    "invalid_addressee": "Invalid addressee.",
+    "invalid_body": "Unknown body.",
+    "invalid_filter": "Unknown system filter.",
+    "invalid_kind": "Unknown thread type.",
+    "invalid_mandate": "Unknown committee mandate.",
+    "invalid_member": "Invalid committee member.",
+    "invalid_object": "Unknown object type.",
+    "invalid_outcome": "Unknown decision outcome.",
+    "invalid_reference": "Invalid reference.",
+    "invalid_status": "Invalid status.",
+    "name_mandate_required": "Provide the committee name and mandate.",
+    "not_answered": "A board question can be closed only after it is answered.",
+    "not_found": "No such thread.",
+    "object_not_found": "No such object in the organisation.",
+    "stance_only_for_opinion": "A stance applies only to an independent opinion.",
+    "stance_required": "An independent opinion needs a stance (concur, qualified, dissent).",
+    "thread_closed": "The thread is closed."
+  }
+}

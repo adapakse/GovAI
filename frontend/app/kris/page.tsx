@@ -8,6 +8,7 @@ import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { useAuth } from '@/components/AuthProvider';
+import ThreadPanel from '@/components/ThreadPanel';
 import { api, AiSystem, Kri, KriBreach, KriCode, KriStatus } from '@/lib/api';
 import { useFormat } from '@/lib/format';
 
@@ -198,6 +199,7 @@ export default function KrisPage() {
                     <button type="button" disabled={busy} onClick={() => run(() => api.kris.resolve(b.id))} className={BTN}>{t('resolve')}</button>
                   </span>
                 )}
+                <div className="basis-full"><ThreadPanel objectType="kri_breach" objectId={b.id} compact /></div>
               </li>
             ))}
           </ul>

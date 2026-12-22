@@ -30,6 +30,7 @@
   },
   "notifications": {
     "audience": {
+      "commitment_overdue": "obveza",
       "compliance": "Usklađenost",
       "executive": "uprava",
       "incident": "incident",
@@ -38,25 +39,33 @@
       "policy_tests": "politike",
       "provider_health": "pružatelji",
       "risk": "rizik",
-      "technical": "IT"
+      "technical": "IT",
+      "thread_due": "rok",
+      "thread_new": "nit",
+      "thread_reply": "odgovor"
     },
     "emailed": "e-pošta poslana",
     "empty": "Nema obavijesti.",
     "kinds": {
       "announced": "Nadolazeće regulatorne promjene — {jurisdiction}/{version}",
       "applied": "Regulatorne promjene primijenjene — {jurisdiction}/{version}",
+      "commitment_overdue": "Zakašnjela obveza: {title}",
       "escalated": "Incident {number} eskaliran: {title}",
       "incident": "Incident {number}: {title}",
       "kri": "Kršenja pokazatelja rizika ({total})",
       "provider_recovered": "Pružatelj {name} ponovno zdrav",
       "provider_unhealthy": "Pružatelj {name} nedostupan",
-      "tests_failed": "{failed} testnih slučajeva politika ne prolazi"
+      "tests_failed": "{failed} testnih slučajeva politika ne prolazi",
+      "thread_due": "Nit nakon roka: {title}",
+      "thread_new": "Nova nit: {title}",
+      "thread_reply": "Odgovor u niti: {title}"
     },
     "markAll": "Označi sve kao pročitano",
     "markRead": "Označi kao pročitano",
     "subtitle": "{unread} nepročitanih",
     "summary": {
       "announced": "{title} — primjena nakon razdoblja najave; pregledajte promjene unaprijed.",
+      "commitment": "Vlasnik: {name} · rok {due}",
       "compliance": "{title}: {total} promjena u {systems} sustava — nove obveze imaju mjere, izmijenjene zahtijevaju ponovnu potvrdu.",
       "executive": "{title}: {total} promjena, {systems} zahvaćenih sustava — potrebne odluke.",
       "incident": "Težina: {severity} · sustav: {system}",
@@ -65,8 +74,10 @@
       "policy_tests": "Nakon promjene politika ili PII profila {failed} od {total} testnih slučajeva više ne prolazi.",
       "provider_health": "{name}: stanje promijenjeno na temelju: {source}; pogreška: {error}. Pristupnik preskače nezdravog pružatelja i prebacuje promet.",
       "risk": "{title}: novi kritični zahtjevi u produkciji ili prijedlozi preispitivanja klasifikacije ({total} promjena).",
-      "technical": "{title}: promjene tehničkih zahtjeva ({total})."
+      "technical": "{title}: promjene tehničkih zahtjeva ({total}).",
+      "thread": "Odnosi se na: {name} · rok {due}"
     },
+    "threads": "Niti za mene",
     "title": "Obavijesti"
   },
   "remap": {

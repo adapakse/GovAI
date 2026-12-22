@@ -106,6 +106,7 @@ async def obligations(system_id: str, user: CurrentUser = Depends(get_current_us
             "addressee": r["addressee"], "informative": r["informative"], "upcoming": r["upcoming"],
             "effective_from": r["effective_from"].isoformat() if r["effective_from"] else None,
             "needs_revalidation": False,
+            "obligation_id": None,          # 047: wątki przy obowiązku (jest tylko po deklaracji)
             "declared_status": None, "declared_note": None, "declared_by_name": None, "declared_at": None, "declared_source": None,
             "validation_status": "pending", "validation_note": None, "validated_by_name": None, "validated_at": None,
             "evidence_count": int(evid[rid]["n"]) if rid in evid else 0,
@@ -121,6 +122,7 @@ async def obligations(system_id: str, user: CurrentUser = Depends(get_current_us
                 "validated_by_name": o["validated_by_name"],
                 "validated_at": o["validated_at"].isoformat() if o["validated_at"] else None,
                 "needs_revalidation": bool(o["needs_revalidation"]),
+                "obligation_id": str(o["id"]),
             })
         elif r["decl_key"] and r["decl_key"] in agent_decl:
             e = agent_decl[r["decl_key"]]

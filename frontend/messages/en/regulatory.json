@@ -30,6 +30,7 @@
   },
   "notifications": {
     "audience": {
+      "commitment_overdue": "commitment",
       "compliance": "Compliance",
       "executive": "executive",
       "incident": "incident",
@@ -38,25 +39,33 @@
       "policy_tests": "policies",
       "provider_health": "providers",
       "risk": "risk",
-      "technical": "IT"
+      "technical": "IT",
+      "thread_due": "due date",
+      "thread_new": "thread",
+      "thread_reply": "reply"
     },
     "emailed": "e-mail sent",
     "empty": "No notifications.",
     "kinds": {
       "announced": "Upcoming regulatory changes — {jurisdiction}/{version}",
       "applied": "Regulatory changes applied — {jurisdiction}/{version}",
+      "commitment_overdue": "Commitment overdue: {title}",
       "escalated": "Incident {number} escalated: {title}",
       "incident": "Incident {number}: {title}",
       "kri": "Risk indicator breaches ({total})",
       "provider_recovered": "Provider {name} healthy again",
       "provider_unhealthy": "Provider {name} unavailable",
-      "tests_failed": "{failed} policy test cases failing"
+      "tests_failed": "{failed} policy test cases failing",
+      "thread_due": "Thread overdue: {title}",
+      "thread_new": "New thread: {title}",
+      "thread_reply": "Reply in thread: {title}"
     },
     "markAll": "Mark all as read",
     "markRead": "Mark as read",
     "subtitle": "{unread} unread",
     "summary": {
       "announced": "{title} — applied after the announcement window; review the changes early.",
+      "commitment": "Owner: {name} · due {due}",
       "compliance": "{title}: {total} changes across {systems} systems — new obligations have actions, changed ones need revalidation.",
       "executive": "{title}: {total} changes, {systems} systems affected — decisions required.",
       "incident": "Severity: {severity} · system: {system}",
@@ -65,8 +74,10 @@
       "policy_tests": "After a change of policies or a PII profile, {failed} of {total} test cases stopped passing.",
       "provider_health": "{name}: state changed based on: {source}; error: {error}. The gateway skips an unhealthy provider and fails traffic over.",
       "risk": "{title}: new critical requirements in production or classification review proposals ({total} changes).",
-      "technical": "{title}: technical requirement changes ({total})."
+      "technical": "{title}: technical requirement changes ({total}).",
+      "thread": "About: {name} · due {due}"
     },
+    "threads": "Threads for me",
     "title": "Notifications"
   },
   "remap": {

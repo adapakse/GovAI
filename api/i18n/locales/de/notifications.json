@@ -3,6 +3,7 @@
   "action_title": "{article}: {title}",
   "email": {
     "body_announced": "Die Katalogausgabe {jurisdiction}/{version} „{title}“ wurde veröffentlicht. Die Änderungen werden nach dem Ankündigungsfenster in Ihrer Organisation angewendet; Details im Panel (Rechtsänderungen).",
+    "body_commitment_overdue": "Die Zusage „{title}“ (verantwortlich: {name}) ist überfällig.",
     "body_compliance": "Ausgabe {jurisdiction}/{version} „{title}“ wurde angewendet: {total} Änderungen in {systems} KI-Systemen. Neue Pflichten haben Abhilfemaßnahmen; geänderte erfordern eine erneute Validierung der Erklärungen.",
     "body_executive": "Ausgabe {jurisdiction}/{version}: {total} Änderungen, betroffene Systeme: {systems}. Entscheidungen betreffen kritische Lücken oder die Klassifizierungsprüfung — Details in der Vorstandsansicht.",
     "body_incident": "Der Vorfall „{title}“ wurde erfasst oder eskaliert. Details, Zeitleiste und Maßnahmen im Panel (Vorfälle).",
@@ -12,9 +13,13 @@
     "body_provider_health": "Der Zustand des Modellanbieters „{name}“ hat sich geändert auf: {status} (Quelle: Prüfung oder Verkehrsbewertung; Fehler: {error}). Solange ein Anbieter ungesund ist, überspringt das Gateway ihn beim Routing und leitet den Verkehr auf den nächsten zulässigen Anbieter des Agenten um.",
     "body_risk": "Ausgabe {jurisdiction}/{version} führt neue kritische Anforderungen für Produktivsysteme oder Vorschläge zur Klassifizierungsprüfung ein. Risikostufen wurden nicht automatisch geändert.",
     "body_technical": "Ausgabe {jurisdiction}/{version} ändert technische Anforderungen (Protokollierung, Aufsicht, Robustheit, Registrierung). Prüfen Sie Gateway- und Integrationskonfiguration.",
+    "body_thread_due": "Der Thread „{title}“ ist überfällig und wartet auf Antwort.",
+    "body_thread_new": "Der Thread „{title}“ ({name}) ist an Sie gerichtet. Antworten Sie im Panel.",
+    "body_thread_reply": "Im Thread „{title}“ gibt es eine neue Antwort.",
     "footer": "Automatische Nachricht von GOVai. Sie enthält nur Ausgabemetadaten und Systemnamen.",
     "link": "Panel: {url}",
     "subject_announced": "GOVai: bevorstehende Rechtsänderungen — {jurisdiction}/{version}",
+    "subject_commitment_overdue": "GOVai: Zusage überfällig — {title}",
     "subject_compliance": "GOVai: Rechtsänderungen angewendet — {jurisdiction}/{version}",
     "subject_executive": "GOVai: Zusammenfassung der Rechtsänderungen — {jurisdiction}/{version}",
     "subject_incident": "GOVai: Vorfall {title}",
@@ -23,7 +28,10 @@
     "subject_policy_tests": "GOVai: {failed} Richtlinien-Testfälle schlagen fehl",
     "subject_provider_health": "GOVai: Anbieter {name} — {status}",
     "subject_risk": "GOVai: Rechtsänderungen erfordern Risikoaufmerksamkeit — {jurisdiction}/{version}",
-    "subject_technical": "GOVai: Änderungen technischer Anforderungen — {jurisdiction}/{version}"
+    "subject_technical": "GOVai: Änderungen technischer Anforderungen — {jurisdiction}/{version}",
+    "subject_thread_due": "GOVai: Thread „{title}“ überfällig",
+    "subject_thread_new": "GOVai: neuer Thread „{title}“",
+    "subject_thread_reply": "GOVai: Antwort in „{title}“"
   },
   "errors": {
     "not_found": "Keine solche Benachrichtigung."

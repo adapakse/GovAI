@@ -3,6 +3,7 @@
   "action_title": "{article}: {title}",
   "email": {
     "body_announced": "L’édition du catalogue d’exigences {jurisdiction}/{version} « {title} » a été publiée. Les changements seront appliqués dans votre organisation après la fenêtre d’annonce ; détails dans le panneau (Changements réglementaires).",
+    "body_commitment_overdue": "L’engagement « {title} » (responsable : {name}) est en retard.",
     "body_compliance": "L’édition {jurisdiction}/{version} « {title} » a été appliquée : {total} changements sur {systems} systèmes d’IA. Les nouvelles obligations ont des actions correctives ; les obligations modifiées nécessitent une revalidation des déclarations.",
     "body_executive": "Édition {jurisdiction}/{version} : {total} changements, systèmes concernés : {systems}. Les décisions portent sur les lacunes critiques ou la revue de classification — détails dans la vue Direction.",
     "body_incident": "L’incident « {title} » a été enregistré ou escaladé. Détails, chronologie et actions dans le panneau (Incidents).",
@@ -12,9 +13,13 @@
     "body_provider_health": "L’état du fournisseur de modèles « {name} » est passé à : {status} (source : sonde ou évaluation du trafic ; erreur : {error}). Tant qu’un fournisseur est défaillant, la passerelle l’ignore dans le routage et bascule le trafic vers le fournisseur autorisé suivant de l’agent.",
     "body_risk": "L’édition {jurisdiction}/{version} introduit de nouvelles exigences critiques pour des systèmes en production ou des propositions de revue de classification. Les niveaux de risque n’ont pas été modifiés automatiquement.",
     "body_technical": "L’édition {jurisdiction}/{version} modifie des exigences techniques (journaux, supervision, robustesse, enregistrement). Vérifiez la configuration des passerelles et intégrations.",
+    "body_thread_due": "Le fil « {title} » a dépassé son échéance et attend une réponse.",
+    "body_thread_new": "Le fil « {title} » ({name}) vous est adressé. Répondez dans le panneau.",
+    "body_thread_reply": "Une nouvelle réponse a été publiée dans le fil « {title} ».",
     "footer": "Message automatique de GOVai. Il ne contient que les métadonnées de l’édition et les noms des systèmes.",
     "link": "Panneau : {url}",
     "subject_announced": "GOVai : changements réglementaires à venir — {jurisdiction}/{version}",
+    "subject_commitment_overdue": "GOVai : engagement en retard — {title}",
     "subject_compliance": "GOVai : changements réglementaires appliqués — {jurisdiction}/{version}",
     "subject_executive": "GOVai : synthèse des changements réglementaires — {jurisdiction}/{version}",
     "subject_incident": "GOVai : incident {title}",
@@ -23,7 +28,10 @@
     "subject_policy_tests": "GOVai : {failed} cas de test de politiques ne passent plus",
     "subject_provider_health": "GOVai : fournisseur {name} — {status}",
     "subject_risk": "GOVai : changements réglementaires à examiner côté risque — {jurisdiction}/{version}",
-    "subject_technical": "GOVai : changements d’exigences techniques — {jurisdiction}/{version}"
+    "subject_technical": "GOVai : changements d’exigences techniques — {jurisdiction}/{version}",
+    "subject_thread_due": "GOVai : fil « {title} » en retard",
+    "subject_thread_new": "GOVai : nouveau fil « {title} »",
+    "subject_thread_reply": "GOVai : réponse dans « {title} »"
   },
   "errors": {
     "not_found": "Notification introuvable."

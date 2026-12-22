@@ -30,6 +30,7 @@
   },
   "notifications": {
     "audience": {
+      "commitment_overdue": "обязательство",
       "compliance": "Комплаенс",
       "executive": "правление",
       "incident": "инцидент",
@@ -38,25 +39,33 @@
       "policy_tests": "политики",
       "provider_health": "провайдеры",
       "risk": "риски",
-      "technical": "ИТ"
+      "technical": "ИТ",
+      "thread_due": "срок",
+      "thread_new": "ветка",
+      "thread_reply": "ответ"
     },
     "emailed": "письмо отправлено",
     "empty": "Уведомлений нет.",
     "kinds": {
       "announced": "Предстоящие изменения регулирования — {jurisdiction}/{version}",
       "applied": "Изменения регулирования применены — {jurisdiction}/{version}",
+      "commitment_overdue": "Обязательство просрочено: {title}",
       "escalated": "Эскалация инцидента {number}: {title}",
       "incident": "Инцидент {number}: {title}",
       "kri": "Нарушения показателей риска ({total})",
       "provider_recovered": "Провайдер {name} снова здоров",
       "provider_unhealthy": "Провайдер {name} недоступен",
-      "tests_failed": "{failed} тестовых случаев политик не проходят"
+      "tests_failed": "{failed} тестовых случаев политик не проходят",
+      "thread_due": "Ветка просрочена: {title}",
+      "thread_new": "Новая ветка: {title}",
+      "thread_reply": "Ответ в ветке: {title}"
     },
     "markAll": "Отметить все как прочитанные",
     "markRead": "Отметить как прочитанное",
     "subtitle": "непрочитанных: {unread}",
     "summary": {
       "announced": "{title} — применение после окна уведомления; изучите изменения заранее.",
+      "commitment": "Владелец: {name} · срок {due}",
       "compliance": "{title}: изменений {total} в системах: {systems} — новые обязанности получили действия, изменённые требуют повторной валидации.",
       "executive": "{title}: изменений {total}, затронутых систем {systems} — требуются решения.",
       "incident": "Серьёзность: {severity} · система: {system}",
@@ -65,8 +74,10 @@
       "policy_tests": "После изменения политик или профиля PII {failed} из {total} тестовых случаев перестали проходить.",
       "provider_health": "{name}: состояние изменено на основании: {source}; ошибка: {error}. Шлюз пропускает нездорового провайдера и переключает трафик.",
       "risk": "{title}: новые критические требования в продуктиве или предложения о пересмотре классификации (изменений: {total}).",
-      "technical": "{title}: изменения технических требований ({total})."
+      "technical": "{title}: изменения технических требований ({total}).",
+      "thread": "Касается: {name} · срок {due}"
     },
+    "threads": "Ветки для меня",
     "title": "Уведомления"
   },
   "remap": {

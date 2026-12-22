@@ -17,7 +17,9 @@
     "audit": "Zapisnik",
     "catalog": "Katalog zahtjeva",
     "changes": "Regulatorne promjene",
+    "committees": "Odbori",
     "dashboard": "Nadzorna ploča",
+    "decisions": "Odluke",
     "demo": "Simulator",
     "gateways": "Pristupnici",
     "incidents": "Incidenti",
@@ -31,6 +33,7 @@
     "settings": "Parametri",
     "systems": "AI sustavi",
     "tenants": "Organizacije",
+    "threads": "Niti",
     "usage": "Potrošnja",
     "users": "Korisnici",
     "workspaces": "Radni prostori uloga"

@@ -3,6 +3,7 @@
   "action_title": "{article}: {title}",
   "email": {
     "body_announced": "Se ha publicado la versión del catálogo de requisitos {jurisdiction}/{version} «{title}». Los cambios se aplicarán en tu organización tras la ventana de anuncio; detalles en el panel (Cambios normativos).",
+    "body_commitment_overdue": "El compromiso «{title}» (responsable: {name}) ha vencido.",
     "body_compliance": "La versión {jurisdiction}/{version} «{title}» se ha aplicado: {total} cambios en {systems} sistemas de IA. Las nuevas obligaciones tienen acciones correctivas; las modificadas requieren revalidar las declaraciones.",
     "body_executive": "Versión {jurisdiction}/{version}: {total} cambios, sistemas afectados: {systems}. Las decisiones se refieren a brechas críticas o a la revisión de la clasificación — detalles en la vista de Dirección.",
     "body_incident": "Se registró o escaló el incidente «{title}». Detalles, cronología y acciones en el panel (Incidentes).",
@@ -12,9 +13,13 @@
     "body_provider_health": "El estado del proveedor de modelos «{name}» cambió a: {status} (origen: sonda o evaluación del tráfico; error: {error}). Mientras un proveedor no esté sano, la pasarela lo omite en el enrutamiento y pasa el tráfico al siguiente proveedor permitido del agente.",
     "body_risk": "La versión {jurisdiction}/{version} introduce nuevos requisitos críticos para sistemas en producción o propuestas de revisión de la clasificación. Los niveles de riesgo no se cambiaron automáticamente.",
     "body_technical": "La versión {jurisdiction}/{version} modifica requisitos técnicos (registros, supervisión, robustez, registro). Revisa la configuración de pasarelas e integraciones.",
+    "body_thread_due": "El hilo «{title}» ha vencido y espera respuesta.",
+    "body_thread_new": "El hilo «{title}» ({name}) está dirigido a ti. Responde en el panel.",
+    "body_thread_reply": "Hay una nueva respuesta en el hilo «{title}».",
     "footer": "Mensaje automático de GOVai. Solo contiene metadatos de la versión y nombres de sistemas.",
     "link": "Panel: {url}",
     "subject_announced": "GOVai: próximos cambios normativos — {jurisdiction}/{version}",
+    "subject_commitment_overdue": "GOVai: compromiso vencido — {title}",
     "subject_compliance": "GOVai: cambios normativos aplicados — {jurisdiction}/{version}",
     "subject_executive": "GOVai: resumen de cambios normativos — {jurisdiction}/{version}",
     "subject_incident": "GOVai: incidente {title}",
@@ -23,7 +28,10 @@
     "subject_policy_tests": "GOVai: {failed} casos de prueba de políticas dejaron de pasar",
     "subject_provider_health": "GOVai: proveedor {name} — {status}",
     "subject_risk": "GOVai: cambios normativos que requieren atención de riesgo — {jurisdiction}/{version}",
-    "subject_technical": "GOVai: cambios en requisitos técnicos — {jurisdiction}/{version}"
+    "subject_technical": "GOVai: cambios en requisitos técnicos — {jurisdiction}/{version}",
+    "subject_thread_due": "GOVai: el hilo «{title}» ha vencido",
+    "subject_thread_new": "GOVai: nuevo hilo «{title}»",
+    "subject_thread_reply": "GOVai: respuesta en «{title}»"
   },
   "errors": {
     "not_found": "No existe esa notificación."

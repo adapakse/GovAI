@@ -1,0 +1,35 @@
+{
+  "committee_defaults": {
+    "audit": "Revizijski odbor",
+    "board_bank": "Nadzorni odbor",
+    "board_law_firm": "Uprava ureda",
+    "monthly": "mjesečno",
+    "quarterly": "tromjesečno",
+    "risk": "Odbor za rizike"
+  },
+  "errors": {
+    "already_superseded": "Ova je odluka već zamijenjena.",
+    "board_close_only": "Pitanje nadzornog odbora može zatvoriti samo nadzorni odbor.",
+    "close_forbidden": "Nit zatvara autor ili primatelj.",
+    "commitment_source_required": "Obveza mora proizlaziti iz odluke ili niti.",
+    "committee_not_found": "Takav odbor ne postoji.",
+    "forbidden": "Nemate ovlasti za ovu radnju.",
+    "invalid_addressee": "Neispravan primatelj.",
+    "invalid_body": "Nepoznato tijelo.",
+    "invalid_filter": "Nepoznat filtar sustava.",
+    "invalid_kind": "Nepoznata vrsta niti.",
+    "invalid_mandate": "Nepoznat mandat odbora.",
+    "invalid_member": "Neispravan član odbora.",
+    "invalid_object": "Nepoznata vrsta objekta.",
+    "invalid_outcome": "Nepoznat ishod odluke.",
+    "invalid_reference": "Neispravna poveznica.",
+    "invalid_status": "Neispravan status.",
+    "name_mandate_required": "Navedite naziv i mandat odbora.",
+    "not_answered": "Pitanje nadzornog odbora zatvara se tek nakon odgovora.",
+    "not_found": "Takva nit ne postoji.",
+    "object_not_found": "Takav objekt ne postoji u organizaciji.",
+    "stance_only_for_opinion": "Stav se odnosi samo na neovisno mišljenje.",
+    "stance_required": "Neovisno mišljenje zahtijeva stav (suglasnost, rezerve, neslaganje).",
+    "thread_closed": "Nit je zatvorena."
+  }
+}

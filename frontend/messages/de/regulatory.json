@@ -30,6 +30,7 @@
   },
   "notifications": {
     "audience": {
+      "commitment_overdue": "Zusage",
       "compliance": "Compliance",
       "executive": "Vorstand",
       "incident": "Vorfall",
@@ -38,25 +39,33 @@
       "policy_tests": "Richtlinien",
       "provider_health": "Anbieter",
       "risk": "Risiko",
-      "technical": "IT"
+      "technical": "IT",
+      "thread_due": "Frist",
+      "thread_new": "Thread",
+      "thread_reply": "Antwort"
     },
     "emailed": "E-Mail gesendet",
     "empty": "Keine Benachrichtigungen.",
     "kinds": {
       "announced": "Bevorstehende Rechtsänderungen — {jurisdiction}/{version}",
       "applied": "Rechtsänderungen angewendet — {jurisdiction}/{version}",
+      "commitment_overdue": "Zusage überfällig: {title}",
       "escalated": "Vorfall {number} eskaliert: {title}",
       "incident": "Vorfall {number}: {title}",
       "kri": "Verletzungen von Risikoindikatoren ({total})",
       "provider_recovered": "Anbieter {name} wieder gesund",
       "provider_unhealthy": "Anbieter {name} nicht verfügbar",
-      "tests_failed": "{failed} Richtlinien-Testfälle schlagen fehl"
+      "tests_failed": "{failed} Richtlinien-Testfälle schlagen fehl",
+      "thread_due": "Thread überfällig: {title}",
+      "thread_new": "Neuer Thread: {title}",
+      "thread_reply": "Antwort im Thread: {title}"
     },
     "markAll": "Alle als gelesen markieren",
     "markRead": "Als gelesen markieren",
     "subtitle": "{unread} ungelesen",
     "summary": {
       "announced": "{title} — Anwendung nach dem Ankündigungsfenster; prüfen Sie die Änderungen vorab.",
+      "commitment": "Verantwortlich: {name} · fällig {due}",
       "compliance": "{title}: {total} Änderungen in {systems} Systemen — neue Pflichten haben Maßnahmen, geänderte brauchen erneute Validierung.",
       "executive": "{title}: {total} Änderungen, {systems} betroffene Systeme — Entscheidungen erforderlich.",
       "incident": "Schwere: {severity} · System: {system}",
@@ -65,8 +74,10 @@
       "policy_tests": "Nach einer Änderung der Richtlinien oder eines PII-Profils schlagen {failed} von {total} Testfällen fehl.",
       "provider_health": "{name}: Zustand geändert auf Basis von: {source}; Fehler: {error}. Das Gateway überspringt einen ungesunden Anbieter und schaltet den Verkehr um.",
       "risk": "{title}: neue kritische Anforderungen in Produktion oder Vorschläge zur Klassifizierungsprüfung ({total} Änderungen).",
-      "technical": "{title}: Änderungen technischer Anforderungen ({total})."
+      "technical": "{title}: Änderungen technischer Anforderungen ({total}).",
+      "thread": "Betrifft: {name} · fällig {due}"
     },
+    "threads": "Threads für mich",
     "title": "Benachrichtigungen"
   },
   "remap": {

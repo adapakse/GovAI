@@ -49,6 +49,12 @@ INCIDENTS_MANAGE = "incidents.manage"
 INCIDENTS_CLOSE = "incidents.close"
 KRI_MANAGE = "kri.manage"
 DECISIONS_RECORD = "decisions.record"
+# ład: wątki, rada, komitety (047)
+BOARD_QUESTION = "board.question"
+INTERNAL_AUDIT_READ = "internal_audit.read"
+THREADS_POST = "threads.post"
+THREADS_INDEPENDENT_OPINION = "threads.independent_opinion"
+COMMITTEES_MANAGE = "committees.manage"
 
 
 async def load_user_permissions(user_id: str) -> frozenset[str]:

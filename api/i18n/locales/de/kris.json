@@ -16,6 +16,7 @@
   "names": {
     "actions_overdue": "Überfällige Maßnahmen",
     "blocked_ratio": "Anteil blockierter Aufrufe",
+    "commitments_overdue": "Überfällige Zusagen der Geschäftsleitung",
     "cost_eur": "Aufrufkosten (EUR)",
     "error_ratio": "Fehlerquote",
     "evidence_expired": "Abgelaufene Nachweise",

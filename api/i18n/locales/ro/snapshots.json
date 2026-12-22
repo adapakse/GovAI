@@ -1,5 +1,6 @@
 {
   "default_title": "Pachet {kind}",
+  "default_title_committee": "Pachet: {name}",
   "errors": {
     "forbidden_create": "Nu aveți permisiunea de a crea un instantaneu al acestei vizualizări.",
     "not_found": "Nu există un astfel de instantaneu."
@@ -7,6 +8,7 @@
   "kinds": {
     "board": "Consiliu",
     "ceo": "Conducere",
+    "committee": "Comitet",
     "compliance": "Conformitate",
     "cro": "CRO",
     "cto": "CTO / IT"
@@ -16,14 +18,18 @@
     "actions_open": "Acțiuni deschise",
     "actions_overdue": "Acțiuni întârziate",
     "approvals_pending": "Cereri în așteptare",
+    "board_questions_open": "Întrebări deschise ale consiliului",
     "calls_blocked": "Apeluri blocate",
     "calls_pii": "Detectări PII",
     "calls_total": "Apeluri prin gateway",
+    "commitments_open": "Angajamente deschise",
+    "commitments_overdue": "Angajamente întârziate",
     "cost_eur": "Cost (EUR)",
     "decisions": "Decizii în perioadă",
     "evidence_current": "Dovezi curente",
     "evidence_expiring": "Dovezi care expiră/expirate",
     "evidence_review": "Dovezi de revizuit",
+    "governance_decisions": "Decizii în registru",
     "incidents_critical": "Incidente critice",
     "incidents_material": "Incidente semnificative (perioadă)",
     "incidents_open": "Incidente deschise",
@@ -32,6 +38,7 @@
     "obligations_declared": "Obligații declarate",
     "obligations_gaps": "Lacune în obligații",
     "obligations_validated": "Obligații validate",
+    "opinions_dissent": "Opinii în dezacord",
     "regulatory_new_gaps": "Lacune noi după modificarea legislativă",
     "regulatory_revalidate": "Declarații de revalidat",
     "regulatory_systems_affected": "Sisteme afectate de ultima modificare legislativă",
@@ -47,6 +54,18 @@
       "done": "finalizată",
       "in_progress": "în curs",
       "open": "deschisă"
+    },
+    "body": {
+      "audit_committee": "comitet de audit",
+      "board": "consiliu",
+      "management": "conducere",
+      "risk_committee": "comitet de risc"
+    },
+    "commitment_status": {
+      "cancelled": "anulat",
+      "done": "îndeplinit",
+      "in_progress": "în curs",
+      "open": "deschis"
     },
     "decision": {
       "approved": "aprobat",
@@ -69,6 +88,11 @@
       "critical": "critic",
       "ok": "în limite",
       "warn": "avertizare"
+    },
+    "outcome": {
+      "approved": "aprobată",
+      "deferred": "amânată",
+      "rejected": "respinsă"
     },
     "review": {
       "accepted": "acceptată",
@@ -101,6 +125,16 @@
       "rejected": "respins",
       "retired": "retras"
     },
+    "stance": {
+      "concur": "acord",
+      "dissent": "dezacord",
+      "qualified": "cu rezerve"
+    },
+    "thread_status": {
+      "answered": "cu răspuns",
+      "closed": "închisă",
+      "open": "deschisă"
+    },
     "treatments": {
       "accept": "acceptare",
       "avoid": "evitare",
@@ -115,10 +149,15 @@
     "by_stage": "După etapă",
     "cols": {
       "action": "Acțiune",
+      "answer": "Răspuns",
+      "asked_by": "Adresată de",
+      "body": "Organ",
+      "commitment": "Angajament",
       "critical": "Critic",
       "current": "Acum",
       "decided": "Data",
       "decision": "Decizie",
+      "decision_title": "Decizie",
       "declared": "Declarate",
       "delta": "Schimbare",
       "due": "Termen",
@@ -130,14 +169,17 @@
       "indicator": "Indicator",
       "last_seen": "Ultimul contact",
       "number": "Nr.",
+      "opinion": "Opinie",
       "owner": "Responsabil",
       "previous": "Anterior",
+      "question": "Întrebare",
       "risk": "Risc",
       "risk_title": "Risc",
       "score": "Scor",
       "severity": "Gravitate",
       "since": "Din",
       "stage": "Etapă",
+      "stance": "Poziție",
       "status": "Stare",
       "system": "Sistem",
       "target": "Etapă țintă",
@@ -147,21 +189,27 @@
       "version": "Versiune",
       "warn": "Avertizare"
     },
+    "commitments_title": "Angajamente",
     "compared": "Comparație cu instantaneul anterior al acestei vizualizări.",
     "decisions_title": "Decizii în perioadă",
     "evidence_title": "Dovezi care expiră sau au expirat",
     "first": "Primul instantaneu al acestei vizualizări — fără comparație.",
     "footer": "Generat de GOVai din instantaneul {id} (perioadă de {period} zile). Documentul reflectă starea din ziua salvării; instantaneele nu pot fi editate.",
     "gateways_title": "Gateway-uri locale",
+    "governance_title": "Guvernanță: întrebări, opinii, decizii",
     "incidents_title": "Incidente",
     "kpi_title": "Indicatori",
     "kris_title": "Indicatori de risc în afara limitelor",
     "meta": "{org} · vizualizare: {kind} · la {date} · întocmit de: {by}",
     "none": "Nicio poziție.",
     "obligations_title": "Obligații per sistem",
+    "opinions_title": "Opinii independente",
+    "questions_title": "Întrebări și răspunsuri",
+    "register_title": "Registrul deciziilor",
     "regulatory_latest": "Ultima ediție aplicată: {jurisdiction}/{version} ({date}) — sisteme afectate: {systems}, lacune noi: {gaps}, de revalidat: {reval}, propuneri de revizuire a clasificării: {reviews}.",
     "regulatory_none": "În perioadă nu a fost aplicată nicio ediție a catalogului cu modificări.",
     "regulatory_title": "Modificări legislative",
+    "resolutions_note": "Registrul deciziilor din GOVai nu înlocuiește hotărârile organelor; hotărârile formale rămân în documentația societății.",
     "risks_title": "Riscuri principale",
     "stale": "fără contact",
     "systems_title": "Sisteme de IA"

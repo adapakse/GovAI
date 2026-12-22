@@ -30,6 +30,7 @@
   },
   "notifications": {
     "audience": {
+      "commitment_overdue": "impegno",
       "compliance": "Compliance",
       "executive": "direzione",
       "incident": "incidente",
@@ -38,25 +39,33 @@
       "policy_tests": "policy",
       "provider_health": "fornitori",
       "risk": "rischio",
-      "technical": "IT"
+      "technical": "IT",
+      "thread_due": "scadenza",
+      "thread_new": "discussione",
+      "thread_reply": "risposta"
     },
     "emailed": "e-mail inviata",
     "empty": "Nessuna notifica.",
     "kinds": {
       "announced": "Modifiche normative in arrivo — {jurisdiction}/{version}",
       "applied": "Modifiche normative applicate — {jurisdiction}/{version}",
+      "commitment_overdue": "Impegno scaduto: {title}",
       "escalated": "Incidente {number} escalato: {title}",
       "incident": "Incidente {number}: {title}",
       "kri": "Violazioni degli indicatori di rischio ({total})",
       "provider_recovered": "Fornitore {name} di nuovo sano",
       "provider_unhealthy": "Fornitore {name} non disponibile",
-      "tests_failed": "{failed} casi di test delle policy falliscono"
+      "tests_failed": "{failed} casi di test delle policy falliscono",
+      "thread_due": "Discussione scaduta: {title}",
+      "thread_new": "Nuova discussione: {title}",
+      "thread_reply": "Risposta nella discussione: {title}"
     },
     "markAll": "Segna tutte come lette",
     "markRead": "Segna come letta",
     "subtitle": "{unread} non lette",
     "summary": {
       "announced": "{title} — applicazione dopo la finestra di annuncio; rivedi le modifiche in anticipo.",
+      "commitment": "Responsabile: {name} · scadenza {due}",
       "compliance": "{title}: {total} modifiche in {systems} sistemi — i nuovi obblighi hanno azioni, quelli modificati richiedono rivalidazione.",
       "executive": "{title}: {total} modifiche, {systems} sistemi interessati — decisioni richieste.",
       "incident": "Gravità: {severity} · sistema: {system}",
@@ -65,8 +74,10 @@
       "policy_tests": "Dopo una modifica delle policy o di un profilo PII, {failed} di {total} casi di test non passano più.",
       "provider_health": "{name}: stato cambiato in base a: {source}; errore: {error}. Il gateway salta un fornitore non sano e sposta il traffico.",
       "risk": "{title}: nuovi requisiti critici in produzione o proposte di revisione della classificazione ({total} modifiche).",
-      "technical": "{title}: modifiche ai requisiti tecnici ({total})."
+      "technical": "{title}: modifiche ai requisiti tecnici ({total}).",
+      "thread": "Riguarda: {name} · scadenza {due}"
     },
+    "threads": "Discussioni per me",
     "title": "Notifiche"
   },
   "remap": {

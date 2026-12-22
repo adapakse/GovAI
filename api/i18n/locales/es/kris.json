@@ -16,6 +16,7 @@
   "names": {
     "actions_overdue": "Acciones vencidas",
     "blocked_ratio": "Proporción de llamadas bloqueadas",
+    "commitments_overdue": "Compromisos de la dirección vencidos",
     "cost_eur": "Coste de llamadas (EUR)",
     "error_ratio": "Proporción de errores",
     "evidence_expired": "Evidencias vencidas",

@@ -17,7 +17,9 @@
     "audit": "Dnevnik",
     "catalog": "Katalog zahtev",
     "changes": "Regulativne spremembe",
+    "committees": "Odbori",
     "dashboard": "Nadzorna plošča",
+    "decisions": "Odločitve",
     "demo": "Simulator",
     "gateways": "Prehodi",
     "incidents": "Incidenti",
@@ -31,6 +33,7 @@
     "settings": "Parametri",
     "systems": "Sistemi UI",
     "tenants": "Organizacije",
+    "threads": "Niti",
     "usage": "Poraba",
     "users": "Uporabniki",
     "workspaces": "Delovni prostori vlog"

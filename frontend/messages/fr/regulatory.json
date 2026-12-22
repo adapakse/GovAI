@@ -30,6 +30,7 @@
   },
   "notifications": {
     "audience": {
+      "commitment_overdue": "engagement",
       "compliance": "Conformité",
       "executive": "direction",
       "incident": "incident",
@@ -38,25 +39,33 @@
       "policy_tests": "politiques",
       "provider_health": "fournisseurs",
       "risk": "risque",
-      "technical": "IT"
+      "technical": "IT",
+      "thread_due": "échéance",
+      "thread_new": "fil",
+      "thread_reply": "réponse"
     },
     "emailed": "e-mail envoyé",
     "empty": "Aucune notification.",
     "kinds": {
       "announced": "Changements réglementaires à venir — {jurisdiction}/{version}",
       "applied": "Changements réglementaires appliqués — {jurisdiction}/{version}",
+      "commitment_overdue": "Engagement en retard : {title}",
       "escalated": "Incident {number} escaladé : {title}",
       "incident": "Incident {number} : {title}",
       "kri": "Dépassements d’indicateurs de risque ({total})",
       "provider_recovered": "Fournisseur {name} de nouveau sain",
       "provider_unhealthy": "Fournisseur {name} indisponible",
-      "tests_failed": "{failed} cas de test de politiques échouent"
+      "tests_failed": "{failed} cas de test de politiques échouent",
+      "thread_due": "Fil en retard : {title}",
+      "thread_new": "Nouveau fil : {title}",
+      "thread_reply": "Réponse dans le fil : {title}"
     },
     "markAll": "Tout marquer comme lu",
     "markRead": "Marquer comme lu",
     "subtitle": "{unread} non lues",
     "summary": {
       "announced": "{title} — application après la fenêtre d’annonce ; examinez les changements à l’avance.",
+      "commitment": "Responsable : {name} · échéance {due}",
       "compliance": "{title} : {total} changements sur {systems} systèmes — les nouvelles obligations ont des actions, les modifiées nécessitent une revalidation.",
       "executive": "{title} : {total} changements, {systems} systèmes concernés — décisions requises.",
       "incident": "Gravité : {severity} · système : {system}",
@@ -65,8 +74,10 @@
       "policy_tests": "Après une modification des politiques ou d’un profil PII, {failed} des {total} cas de test ne passent plus.",
       "provider_health": "{name} : état modifié d’après : {source} ; erreur : {error}. La passerelle ignore un fournisseur défaillant et bascule le trafic.",
       "risk": "{title} : nouvelles exigences critiques en production ou propositions de revue de classification ({total} changements).",
-      "technical": "{title} : changements d’exigences techniques ({total})."
+      "technical": "{title} : changements d’exigences techniques ({total}).",
+      "thread": "Concerne : {name} · échéance {due}"
     },
+    "threads": "Fils pour moi",
     "title": "Notifications"
   },
   "remap": {

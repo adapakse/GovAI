@@ -3,6 +3,7 @@
   "action_title": "{article}: {title}",
   "email": {
     "body_announced": "Objavljeno je izdanje kataloga zahtjeva {jurisdiction}/{version} „{title}”. Promjene će se primijeniti u vašoj organizaciji nakon razdoblja najave; detalji u panelu (Regulatorne promjene).",
+    "body_commitment_overdue": "Obveza „{title}” (vlasnik: {name}) je zakašnjela.",
     "body_compliance": "Izdanje {jurisdiction}/{version} „{title}” je primijenjeno: {total} promjena u {systems} sustava UI. Nove obveze imaju korektivne mjere; izmijenjene zahtijevaju ponovnu potvrdu izjava.",
     "body_executive": "Izdanje {jurisdiction}/{version}: {total} promjena, zahvaćenih sustava: {systems}. Odluke se odnose na kritične praznine ili preispitivanje klasifikacije — detalji u prikazu Uprave.",
     "body_incident": "Incident „{title}” je zabilježen ili eskaliran. Pojedinosti, vremenska crta i mjere u panelu (Incidenti).",
@@ -12,9 +13,13 @@
     "body_provider_health": "Stanje pružatelja modela „{name}” promijenilo se u: {status} (izvor: sonda ili procjena prometa; pogreška: {error}). Dok je pružatelj nezdrav, pristupnik ga preskače pri usmjeravanju i prebacuje promet na sljedećeg dopuštenog pružatelja agenta.",
     "body_risk": "Izdanje {jurisdiction}/{version} uvodi nove kritične zahtjeve za sustave u produkciji ili prijedloge preispitivanja klasifikacije. Razine rizika nisu automatski promijenjene.",
     "body_technical": "Izdanje {jurisdiction}/{version} mijenja tehničke zahtjeve (zapisi, nadzor, otpornost, registracija). Provjerite konfiguraciju pristupnika i integracija.",
+    "body_thread_due": "Nit „{title}” je nakon roka i čeka odgovor.",
+    "body_thread_new": "Nit „{title}” ({name}) upućena je vama. Odgovorite u panelu.",
+    "body_thread_reply": "U niti „{title}” pojavio se novi odgovor.",
     "footer": "Automatska poruka iz GOVai. Sadrži samo metapodatke izdanja i nazive sustava.",
     "link": "Panel: {url}",
     "subject_announced": "GOVai: nadolazeće regulatorne promjene — {jurisdiction}/{version}",
+    "subject_commitment_overdue": "GOVai: zakašnjela obveza — {title}",
     "subject_compliance": "GOVai: regulatorne promjene primijenjene — {jurisdiction}/{version}",
     "subject_executive": "GOVai: sažetak regulatornih promjena — {jurisdiction}/{version}",
     "subject_incident": "GOVai: incident {title}",
@@ -23,7 +28,10 @@
     "subject_policy_tests": "GOVai: {failed} testnih slučajeva politika više ne prolazi",
     "subject_provider_health": "GOVai: pružatelj {name} — {status}",
     "subject_risk": "GOVai: regulatorne promjene zahtijevaju pozornost rizika — {jurisdiction}/{version}",
-    "subject_technical": "GOVai: promjene tehničkih zahtjeva — {jurisdiction}/{version}"
+    "subject_technical": "GOVai: promjene tehničkih zahtjeva — {jurisdiction}/{version}",
+    "subject_thread_due": "GOVai: rok niti „{title}” je istekao",
+    "subject_thread_new": "GOVai: nova nit „{title}”",
+    "subject_thread_reply": "GOVai: odgovor u „{title}”"
   },
   "errors": {
     "not_found": "Takva obavijest ne postoji."

@@ -1,0 +1,35 @@
+{
+  "committee_defaults": {
+    "audit": "Komitet Audytu",
+    "board_bank": "Rada Nadzorcza",
+    "board_law_firm": "Zarząd kancelarii",
+    "monthly": "miesięcznie",
+    "quarterly": "kwartalnie",
+    "risk": "Komitet Ryzyka"
+  },
+  "errors": {
+    "already_superseded": "Ta decyzja została już zastąpiona.",
+    "board_close_only": "Pytanie rady może zamknąć tylko rada.",
+    "close_forbidden": "Wątek zamyka autor albo adresat.",
+    "commitment_source_required": "Zobowiązanie musi wynikać z decyzji albo z wątku.",
+    "committee_not_found": "Nie ma takiego komitetu.",
+    "forbidden": "Brak uprawnień do tej czynności.",
+    "invalid_addressee": "Nieprawidłowy adresat.",
+    "invalid_body": "Nieznany organ.",
+    "invalid_filter": "Nieznany filtr systemów.",
+    "invalid_kind": "Nieznany rodzaj wątku.",
+    "invalid_mandate": "Nieznany mandat komitetu.",
+    "invalid_member": "Nieprawidłowy członek komitetu.",
+    "invalid_object": "Nieznany rodzaj obiektu.",
+    "invalid_outcome": "Nieznany wynik decyzji.",
+    "invalid_reference": "Nieprawidłowe powiązanie.",
+    "invalid_status": "Nieprawidłowy status.",
+    "name_mandate_required": "Podaj nazwę i mandat komitetu.",
+    "not_answered": "Pytanie rady można zamknąć dopiero po odpowiedzi.",
+    "not_found": "Nie ma takiego wątku.",
+    "object_not_found": "Nie ma takiego obiektu w organizacji.",
+    "stance_only_for_opinion": "Stanowisko dotyczy tylko opinii niezależnej.",
+    "stance_required": "Opinia niezależna wymaga stanowiska (zgoda, zastrzeżenia, sprzeciw).",
+    "thread_closed": "Wątek jest zamknięty."
+  }
+}

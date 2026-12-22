@@ -240,6 +240,10 @@ async def compute(code: str, scope: str, scope_id: Optional[str], time_window: s
         v = await pool.fetchval(
             f"SELECT COUNT(*) FROM remediation_actions WHERE status IN ('open', 'in_progress') AND due_date < CURRENT_DATE {scope_sql}", *params)
         return float(v or 0)
+    if code == "commitments_overdue":
+        v = await pool.fetchval(
+            "SELECT COUNT(*) FROM commitments WHERE status IN ('open', 'in_progress') AND due_date < CURRENT_DATE")
+        return float(v or 0)
     if code == "evidence_expired":
         scope_sql, params = ("AND system_id = $1::uuid", [scope_id]) if scope == "system" else ("", [])
         v = await pool.fetchval(

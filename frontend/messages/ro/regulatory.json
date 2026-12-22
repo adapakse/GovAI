@@ -30,6 +30,7 @@
   },
   "notifications": {
     "audience": {
+      "commitment_overdue": "angajament",
       "compliance": "Conformitate",
       "executive": "conducere",
       "incident": "incident",
@@ -38,25 +39,33 @@
       "policy_tests": "politici",
       "provider_health": "furnizori",
       "risk": "risc",
-      "technical": "IT"
+      "technical": "IT",
+      "thread_due": "termen",
+      "thread_new": "fir",
+      "thread_reply": "răspuns"
     },
     "emailed": "e-mail trimis",
     "empty": "Nicio notificare.",
     "kinds": {
       "announced": "Modificări de reglementare viitoare — {jurisdiction}/{version}",
       "applied": "Modificări de reglementare aplicate — {jurisdiction}/{version}",
+      "commitment_overdue": "Angajament întârziat: {title}",
       "escalated": "Incident {number} escaladat: {title}",
       "incident": "Incident {number}: {title}",
       "kri": "Încălcări ale indicatorilor de risc ({total})",
       "provider_recovered": "Furnizorul {name} din nou sănătos",
       "provider_unhealthy": "Furnizorul {name} indisponibil",
-      "tests_failed": "{failed} cazuri de test ale politicilor eșuează"
+      "tests_failed": "{failed} cazuri de test ale politicilor eșuează",
+      "thread_due": "Termen depășit: {title}",
+      "thread_new": "Fir nou: {title}",
+      "thread_reply": "Răspuns în fir: {title}"
     },
     "markAll": "Marchează toate ca citite",
     "markRead": "Marchează ca citită",
     "subtitle": "{unread} necitite",
     "summary": {
       "announced": "{title} — aplicare după fereastra de anunț; analizați modificările din timp.",
+      "commitment": "Responsabil: {name} · termen {due}",
       "compliance": "{title}: {total} modificări în {systems} sisteme — obligațiile noi au acțiuni, cele modificate necesită revalidare.",
       "executive": "{title}: {total} modificări, {systems} sisteme afectate — decizii necesare.",
       "incident": "Gravitate: {severity} · sistem: {system}",
@@ -65,8 +74,10 @@
       "policy_tests": "După o modificare a politicilor sau a unui profil PII, {failed} din {total} cazuri de test nu mai trec.",
       "provider_health": "{name}: stare schimbată pe baza: {source}; eroare: {error}. Gateway-ul ocolește un furnizor nesănătos și comută traficul.",
       "risk": "{title}: cerințe critice noi în producție sau propuneri de revizuire a clasificării ({total} modificări).",
-      "technical": "{title}: modificări ale cerințelor tehnice ({total})."
+      "technical": "{title}: modificări ale cerințelor tehnice ({total}).",
+      "thread": "Privind: {name} · termen {due}"
     },
+    "threads": "Fire pentru mine",
     "title": "Notificări"
   },
   "remap": {

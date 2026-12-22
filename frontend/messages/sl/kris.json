@@ -17,6 +17,7 @@
   "codes": {
     "actions_overdue": "Zamujeni ukrepi",
     "blocked_ratio": "Delež blokiranih klicev",
+    "commitments_overdue": "Zapadle zaveze uprave",
     "cost_eur": "Strošek klicev (EUR)",
     "error_ratio": "Delež napak",
     "evidence_expired": "Potekla dokazila",

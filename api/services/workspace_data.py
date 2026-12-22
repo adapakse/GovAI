@@ -11,6 +11,11 @@ from repositories import workspace_repository as repo
 from services.incidents import COMPLIANCE_KINDS, TECHNICAL_KINDS
 
 
+async def _governance(**kw) -> dict:
+    from services.governance import governance_block       # import leniwy: governance importuje repozytoria widoków
+    return await governance_block(**kw)
+
+
 async def build(kind: str) -> dict:
     out: dict = {"kind": kind, "systems": await repo.systems_by_stage_and_risk()}
     if kind == "cro":
@@ -46,6 +51,8 @@ async def build(kind: str) -> dict:
         out["incidents"] = {**inc, "items": [i for i in inc["items"] if i["severity"] == "critical"]}
         kr = await kri_repo.overview()
         out["kris"] = {**kr, "items": [k for k in kr["items"] if k["last_status"] == "critical"]}
+        # ład (047): pytania rady do zarządu, decyzje zarządu, zobowiązania, opinie niezależne
+        out["governance"] = await _governance()
     elif kind == "board":
         risks = await repo.risks_overview()
         actions = await repo.actions_overview()
@@ -64,4 +71,6 @@ async def build(kind: str) -> dict:
         # incydenty istotne (critical/major w kwartale) i naruszenia apetytu — tylko liczby
         out["incidents"] = {k: v for k, v in (await incidents_repo.overview()).items() if k != "items"}
         out["kris"] = {k: v for k, v in (await kri_repo.overview()).items() if k != "items"}
+        # BOARD-01..07 (047): pytania rady z odpowiedziami, opinie niezależne, decyzje i zobowiązania, komitety z pakietami
+        out["governance"] = await _governance(aggregates_only=True)
     return out

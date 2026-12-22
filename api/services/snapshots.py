@@ -67,6 +67,13 @@ def kpis_from_payload(p: dict[str, Any]) -> dict[str, float]:
         k["regulatory_systems_affected"] = latest.get("systems_affected", 0)
         k["regulatory_new_gaps"] = latest.get("new_gaps", 0)
         k["regulatory_revalidate"] = reg.get("needs_revalidation", 0)
+    gov = p.get("governance")
+    if isinstance(gov, dict):
+        cs = gov.get("commitments_summary") or {}
+        k["board_questions_open"] = gov.get("questions_open", 0)
+        k["opinions_dissent"] = gov.get("opinions_dissent", 0)
+        k["commitments_open"], k["commitments_overdue"] = cs.get("open", 0), cs.get("overdue", 0)
+        k["governance_decisions"] = len(gov.get("decisions") or [])
     return k
 
 

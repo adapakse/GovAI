@@ -3,6 +3,7 @@
   "action_title": "{article}: {title}",
   "email": {
     "body_announced": "Foi publicada a edição do catálogo de requisitos {jurisdiction}/{version} «{title}». As alterações serão aplicadas na sua organização após a janela de anúncio; detalhes no painel (Alterações regulamentares).",
+    "body_commitment_overdue": "O compromisso «{title}» (responsável: {name}) está em atraso.",
     "body_compliance": "A edição {jurisdiction}/{version} «{title}» foi aplicada: {total} alterações em {systems} sistemas de IA. As novas obrigações têm ações corretivas; as alteradas exigem revalidação das declarações.",
     "body_executive": "Edição {jurisdiction}/{version}: {total} alterações, sistemas afetados: {systems}. As decisões dizem respeito a lacunas críticas ou à revisão da classificação — detalhes na vista da Direção.",
     "body_incident": "O incidente «{title}» foi registado ou escalado. Detalhes, cronologia e ações no painel (Incidentes).",
@@ -12,9 +13,13 @@
     "body_provider_health": "O estado do fornecedor de modelos «{name}» mudou para: {status} (origem: sonda ou avaliação do tráfego; erro: {error}). Enquanto um fornecedor estiver doente, o gateway ignora-o no encaminhamento e transfere o tráfego para o fornecedor seguinte permitido do agente.",
     "body_risk": "A edição {jurisdiction}/{version} introduz novos requisitos críticos para sistemas em produção ou propostas de revisão da classificação. Os níveis de risco não foram alterados automaticamente.",
     "body_technical": "A edição {jurisdiction}/{version} altera requisitos técnicos (registos, supervisão, robustez, registo). Verifique a configuração de gateways e integrações.",
+    "body_thread_due": "O tópico «{title}» passou o prazo e aguarda resposta.",
+    "body_thread_new": "O tópico «{title}» ({name}) é-lhe dirigido. Responda no painel.",
+    "body_thread_reply": "Há uma nova resposta no tópico «{title}».",
     "footer": "Mensagem automática do GOVai. Contém apenas metadados da edição e nomes de sistemas.",
     "link": "Painel: {url}",
     "subject_announced": "GOVai: alterações regulamentares a chegar — {jurisdiction}/{version}",
+    "subject_commitment_overdue": "GOVai: compromisso em atraso — {title}",
     "subject_compliance": "GOVai: alterações regulamentares aplicadas — {jurisdiction}/{version}",
     "subject_executive": "GOVai: resumo das alterações regulamentares — {jurisdiction}/{version}",
     "subject_incident": "GOVai: incidente {title}",
@@ -23,7 +28,10 @@
     "subject_policy_tests": "GOVai: {failed} casos de teste de políticas deixaram de passar",
     "subject_provider_health": "GOVai: fornecedor {name} — {status}",
     "subject_risk": "GOVai: alterações regulamentares exigem atenção ao risco — {jurisdiction}/{version}",
-    "subject_technical": "GOVai: alterações de requisitos técnicos — {jurisdiction}/{version}"
+    "subject_technical": "GOVai: alterações de requisitos técnicos — {jurisdiction}/{version}",
+    "subject_thread_due": "GOVai: o tópico «{title}» está em atraso",
+    "subject_thread_new": "GOVai: novo tópico «{title}»",
+    "subject_thread_reply": "GOVai: resposta em «{title}»"
   },
   "errors": {
     "not_found": "Notificação inexistente."

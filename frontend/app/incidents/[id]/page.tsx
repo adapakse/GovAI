@@ -8,6 +8,7 @@ import { useParams } from 'next/navigation';
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { useAuth } from '@/components/AuthProvider';
+import ThreadPanel from '@/components/ThreadPanel';
 import { api, Agent, Evidence, Incident, IncidentStatus, Severity } from '@/lib/api';
 import { useFormat } from '@/lib/format';
 import { SEVERITY_STYLE, STATUS_STYLE } from '@/lib/incidents-ui';
@@ -224,6 +225,7 @@ export default function IncidentPage() {
           )}
         </div>
       </div>
+      {inc && <ThreadPanel objectType="incident" objectId={inc.id} />}
     </div>
   );
 }

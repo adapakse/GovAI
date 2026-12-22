@@ -3,6 +3,7 @@
   "action_title": "{article}: {title}",
   "email": {
     "body_announced": "Opublikowano wydanie katalogu wymagań {jurisdiction}/{version} „{title}”. Zmiany zostaną wdrożone w Twojej organizacji po oknie zapowiedzi; szczegóły w panelu (Zmiany przepisów).",
+    "body_commitment_overdue": "Zobowiązanie „{title}” (właściciel: {name}) jest po terminie.",
     "body_compliance": "Wydanie {jurisdiction}/{version} „{title}” zostało wdrożone: {total} zmian w {systems} systemach AI. Nowe obowiązki mają zadania naprawcze, zmienione wymagają ponownej walidacji deklaracji.",
     "body_executive": "Wydanie {jurisdiction}/{version}: {total} zmian, dotkniętych systemów: {systems}. Wymagane decyzje dotyczą luk krytycznych lub przeglądu klasyfikacji — szczegóły w widoku Zarządu.",
     "body_incident": "Zarejestrowano lub eskalowano incydent „{title}”. Szczegóły, oś zdarzeń i działania w panelu (Incydenty).",
@@ -12,9 +13,13 @@
     "body_provider_health": "Stan dostawcy modeli „{name}” zmienił się na: {status} (źródło: sonda lub ocena z ruchu; błąd: {error}). Gdy dostawca jest chory, bramka omija go przy wyborze i przełącza ruch na kolejnego dozwolonego dostawcę agenta.",
     "body_risk": "Wydanie {jurisdiction}/{version} wprowadza nowe wymagania krytyczne dla systemów w produkcji lub propozycje przeglądu klasyfikacji. Poziom ryzyka nie został zmieniony automatycznie.",
     "body_technical": "Wydanie {jurisdiction}/{version} zmienia wymagania techniczne (logi, nadzór, odporność, rejestracja). Sprawdź konfigurację bramek i integracji.",
+    "body_thread_due": "Wątek „{title}” czeka na odpowiedź po terminie.",
+    "body_thread_new": "Skierowano do Ciebie wątek „{title}” ({name}). Odpowiedz w panelu.",
+    "body_thread_reply": "W wątku „{title}” pojawiła się nowa odpowiedź.",
     "footer": "Wiadomość automatyczna z GOVai. Treść zawiera tylko metadane wydania i nazwy systemów.",
     "link": "Panel: {url}",
     "subject_announced": "GOVai: nadchodzące zmiany przepisów — {jurisdiction}/{version}",
+    "subject_commitment_overdue": "GOVai: zobowiązanie po terminie — {title}",
     "subject_compliance": "GOVai: zmiany przepisów wdrożone — {jurisdiction}/{version}",
     "subject_executive": "GOVai: podsumowanie zmian przepisów — {jurisdiction}/{version}",
     "subject_incident": "GOVai: incydent {title}",
@@ -23,7 +28,10 @@
     "subject_policy_tests": "GOVai: {failed} przypadków testowych polityk przestało przechodzić",
     "subject_provider_health": "GOVai: dostawca {name} — {status}",
     "subject_risk": "GOVai: zmiany przepisów wymagają uwagi ryzyka — {jurisdiction}/{version}",
-    "subject_technical": "GOVai: zmiany wymagań technicznych — {jurisdiction}/{version}"
+    "subject_technical": "GOVai: zmiany wymagań technicznych — {jurisdiction}/{version}",
+    "subject_thread_due": "GOVai: termin wątku „{title}” minął",
+    "subject_thread_new": "GOVai: nowy wątek „{title}”",
+    "subject_thread_reply": "GOVai: odpowiedź w wątku „{title}”"
   },
   "errors": {
     "not_found": "Nie ma takiego powiadomienia."

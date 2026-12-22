@@ -25,7 +25,7 @@ from database import platform_db, tenant_db
 from repositories import kri_repository as repo
 from repositories import regulatory_repository as notif_repo
 from services import incidents as incidents_service
-from services import regulatory
+from services import governance, regulatory
 
 logger = logging.getLogger(__name__)
 
@@ -53,6 +53,9 @@ DEFINITIONS: dict[str, dict[str, Any]] = {
     # odporność (045): agenci bez planu awaryjnego wg ostatniego testu przełączenia każdego dostawcy
     "providers_without_failover": {"category": "technical", "unit": "", "window": "24h", "direction": "above", "warn": 1, "critical": 3,
                                    "auto_incident": False, "incident_kind": "availability"},
+    # ład (047): zobowiązania zarządu po terminie (z decyzji i odpowiedzi na pytania rady)
+    "commitments_overdue": {"category": "risk", "unit": "", "window": "24h", "direction": "above", "warn": 1, "critical": 3,
+                            "auto_incident": False, "incident_kind": "compliance"},
 }
 
 
@@ -87,13 +90,16 @@ def anomaly(value: float, previous: list[float], factor: float, windows: int) ->
 
 async def seed_defaults(created_by: Optional[str] = None) -> int:
     """Domyślny zestaw KRI organizacji (idempotentnie — po jednym na kod)."""
-    from i18n import t
+    from i18n import LOCALES, t
+    from services import settings_service
+    locale = settings_service.get_str("i18n.default_locale", "pl")
+    locale = locale if locale in LOCALES else "pl"          # język domyślny organizacji (jak e-maile), nie zawsze pl
     existing = {k["code"] for k in await repo.list_kris() if k["is_default"]}
     n = 0
     for code in DEFINITIONS:
         if code in existing:
             continue
-        await repo.insert_kri(default_values(code, t(f"kris.names.{code}", locale="pl")), created_by, is_default=True)
+        await repo.insert_kri(default_values(code, t(f"kris.names.{code}", locale=locale)), created_by, is_default=True)
         n += 1
     return n
 
@@ -221,6 +227,11 @@ async def run_tenant(tenant_id: str) -> dict[str, int]:
             except Exception:
                 logger.exception("Incydent z naruszenia %s nie utworzony", b["id"])
         out["notifications"] = await notify(new_breaches, run_id)
+        # ład (047): przypomnienia o wątkach po terminie i zaległych zobowiązaniach — raz na obiekt
+        try:
+            out["notifications"] += await governance.remind_due()
+        except Exception:
+            logger.exception("Przypomnienia ładu nie wysłane")
     return out
 
 
@@ -236,8 +247,8 @@ async def run_once() -> dict[str, int]:
             totals["tenants"] += 1
             for key in ("kris", "breaches", "incidents", "notifications"):
                 totals[key] += r[key]
-            if r["notifications"] or r["incidents"]:
-                totals["emails"] += await regulatory.send_pending_emails(tid, slug)
+            # zawsze: wysyła też zaległe powiadomienia z żądań HTTP (incydenty, wątki) — zapytanie tylko o niewysłane
+            totals["emails"] += await regulatory.send_pending_emails(tid, slug)
         except Exception:
             totals["failed"] += 1
             logger.exception("Przebieg KRI dla organizacji %s nie powiódł się", slug)

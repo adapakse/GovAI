@@ -3,6 +3,7 @@
   "action_title": "{article}: {title}",
   "email": {
     "body_announced": "Опубликован выпуск каталога требований {jurisdiction}/{version} «{title}». Изменения будут применены в вашей организации после окна уведомления; подробности в панели (Изменения регулирования).",
+    "body_commitment_overdue": "Обязательство «{title}» (владелец: {name}) просрочено.",
     "body_compliance": "Выпуск {jurisdiction}/{version} «{title}» применён: {total} изменений в {systems} системах ИИ. Новые обязанности получили корректирующие действия; изменённые требуют повторной валидации деклараций.",
     "body_executive": "Выпуск {jurisdiction}/{version}: изменений — {total}, затронутых систем — {systems}. Решения касаются критических пробелов или пересмотра классификации — подробности в представлении Правления.",
     "body_incident": "Инцидент «{title}» зарегистрирован или эскалирован. Подробности, хронология и действия в панели (Инциденты).",
@@ -12,9 +13,13 @@
     "body_provider_health": "Состояние провайдера моделей «{name}» изменилось на: {status} (источник: проверка или оценка трафика; ошибка: {error}). Пока провайдер нездоров, шлюз пропускает его при маршрутизации и переключает трафик на следующего разрешённого провайдера агента.",
     "body_risk": "Выпуск {jurisdiction}/{version} вводит новые критические требования для систем в продуктиве или предложения о пересмотре классификации. Уровни риска автоматически не менялись.",
     "body_technical": "Выпуск {jurisdiction}/{version} меняет технические требования (журналы, надзор, устойчивость, регистрация). Проверьте конфигурацию шлюзов и интеграций.",
+    "body_thread_due": "Ветка «{title}» просрочена и ждёт ответа.",
+    "body_thread_new": "Ветка «{title}» ({name}) адресована вам. Ответьте в панели.",
+    "body_thread_reply": "В ветке «{title}» появился новый ответ.",
     "footer": "Автоматическое сообщение GOVai. Содержит только метаданные выпуска и названия систем.",
     "link": "Панель: {url}",
     "subject_announced": "GOVai: предстоящие изменения регулирования — {jurisdiction}/{version}",
+    "subject_commitment_overdue": "GOVai: просроченное обязательство — {title}",
     "subject_compliance": "GOVai: изменения регулирования применены — {jurisdiction}/{version}",
     "subject_executive": "GOVai: сводка изменений регулирования — {jurisdiction}/{version}",
     "subject_incident": "GOVai: инцидент {title}",
@@ -23,7 +28,10 @@
     "subject_policy_tests": "GOVai: {failed} тестовых случаев политик перестали проходить",
     "subject_provider_health": "GOVai: провайдер {name} — {status}",
     "subject_risk": "GOVai: изменения регулирования требуют внимания по рискам — {jurisdiction}/{version}",
-    "subject_technical": "GOVai: изменения технических требований — {jurisdiction}/{version}"
+    "subject_technical": "GOVai: изменения технических требований — {jurisdiction}/{version}",
+    "subject_thread_due": "GOVai: срок ветки «{title}» истёк",
+    "subject_thread_new": "GOVai: новая ветка «{title}»",
+    "subject_thread_reply": "GOVai: ответ в «{title}»"
   },
   "errors": {
     "not_found": "Такого уведомления нет."

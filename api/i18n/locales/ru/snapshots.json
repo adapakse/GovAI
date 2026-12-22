@@ -1,5 +1,6 @@
 {
   "default_title": "Пакет {kind}",
+  "default_title_committee": "Пакет: {name}",
   "errors": {
     "forbidden_create": "Нет прав на создание снимка этого представления.",
     "not_found": "Такого снимка нет."
@@ -7,6 +8,7 @@
   "kinds": {
     "board": "Совет",
     "ceo": "Правление",
+    "committee": "Комитет",
     "compliance": "Комплаенс",
     "cro": "CRO",
     "cto": "CTO / ИТ"
@@ -16,14 +18,18 @@
     "actions_open": "Открытые действия",
     "actions_overdue": "Просроченные действия",
     "approvals_pending": "Ожидающие запросы",
+    "board_questions_open": "Открытые вопросы совета",
     "calls_blocked": "Заблокированные вызовы",
     "calls_pii": "Обнаружения PII",
     "calls_total": "Вызовы через шлюз",
+    "commitments_open": "Открытые обязательства",
+    "commitments_overdue": "Просроченные обязательства",
     "cost_eur": "Стоимость (EUR)",
     "decisions": "Решения за период",
     "evidence_current": "Актуальные доказательства",
     "evidence_expiring": "Доказательства истекающие/истёкшие",
     "evidence_review": "Доказательства на проверке",
+    "governance_decisions": "Решения в реестре",
     "incidents_critical": "Критические инциденты",
     "incidents_material": "Существенные инциденты (период)",
     "incidents_open": "Открытые инциденты",
@@ -32,6 +38,7 @@
     "obligations_declared": "Обязанности заявлены",
     "obligations_gaps": "Пробелы в обязанностях",
     "obligations_validated": "Обязанности подтверждены",
+    "opinions_dissent": "Мнения с несогласием",
     "regulatory_new_gaps": "Новые пробелы после изменения регулирования",
     "regulatory_revalidate": "Заявления на повторную проверку",
     "regulatory_systems_affected": "Системы, затронутые последним изменением регулирования",
@@ -43,6 +50,18 @@
   },
   "labels": {
     "action_status": {
+      "cancelled": "отменено",
+      "done": "выполнено",
+      "in_progress": "в работе",
+      "open": "открыто"
+    },
+    "body": {
+      "audit_committee": "комитет по аудиту",
+      "board": "совет",
+      "management": "правление",
+      "risk_committee": "комитет по рискам"
+    },
+    "commitment_status": {
       "cancelled": "отменено",
       "done": "выполнено",
       "in_progress": "в работе",
@@ -69,6 +88,11 @@
       "critical": "критический",
       "ok": "в норме",
       "warn": "предупреждение"
+    },
+    "outcome": {
+      "approved": "утверждено",
+      "deferred": "отложено",
+      "rejected": "отклонено"
     },
     "review": {
       "accepted": "принято",
@@ -101,6 +125,16 @@
       "rejected": "отклонён",
       "retired": "выведен"
     },
+    "stance": {
+      "concur": "согласие",
+      "dissent": "несогласие",
+      "qualified": "с оговорками"
+    },
+    "thread_status": {
+      "answered": "с ответом",
+      "closed": "закрыт",
+      "open": "открыт"
+    },
     "treatments": {
       "accept": "принять",
       "avoid": "избежать",
@@ -115,10 +149,15 @@
     "by_stage": "По этапу",
     "cols": {
       "action": "Действие",
+      "answer": "Ответ",
+      "asked_by": "Задал(а)",
+      "body": "Орган",
+      "commitment": "Обязательство",
       "critical": "Критический",
       "current": "Сейчас",
       "decided": "Дата",
       "decision": "Решение",
+      "decision_title": "Решение",
       "declared": "Заявлено",
       "delta": "Изменение",
       "due": "Срок",
@@ -130,14 +169,17 @@
       "indicator": "Показатель",
       "last_seen": "Последняя связь",
       "number": "№",
+      "opinion": "Мнение",
       "owner": "Владелец",
       "previous": "Ранее",
+      "question": "Вопрос",
       "risk": "Риск",
       "risk_title": "Риск",
       "score": "Балл",
       "severity": "Серьёзность",
       "since": "С",
       "stage": "Этап",
+      "stance": "Позиция",
       "status": "Статус",
       "system": "Система",
       "target": "Целевой этап",
@@ -147,21 +189,27 @@
       "version": "Версия",
       "warn": "Предупреждение"
     },
+    "commitments_title": "Обязательства",
     "compared": "Сравнение с предыдущим снимком этого представления.",
     "decisions_title": "Решения за период",
     "evidence_title": "Истекающие или истёкшие доказательства",
     "first": "Первый снимок этого представления — сравнения нет.",
     "footer": "Сформировано GOVai на основе снимка {id} (период {period} дней). Документ отражает состояние на день сохранения; снимки не редактируются.",
     "gateways_title": "Локальные шлюзы",
+    "governance_title": "Управление: вопросы, мнения, решения",
     "incidents_title": "Инциденты",
     "kpi_title": "Показатели",
     "kris_title": "Показатели риска вне нормы",
     "meta": "{org} · представление: {kind} · по состоянию на {date} · подготовил(а): {by}",
     "none": "Нет позиций.",
     "obligations_title": "Обязанности по системам",
+    "opinions_title": "Независимые мнения",
+    "questions_title": "Вопросы и ответы",
+    "register_title": "Реестр решений",
     "regulatory_latest": "Последний применённый выпуск: {jurisdiction}/{version} ({date}) — затронуто систем: {systems}, новых пробелов: {gaps}, на повторную проверку: {reval}, предложений пересмотра классификации: {reviews}.",
     "regulatory_none": "За период не применялся выпуск каталога с изменениями.",
     "regulatory_title": "Изменения регулирования",
+    "resolutions_note": "Реестр решений в GOVai не заменяет решений органов; формальные решения остаются в документации компании.",
     "risks_title": "Главные риски",
     "stale": "нет связи",
     "systems_title": "Системы ИИ"

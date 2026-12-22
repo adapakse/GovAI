@@ -68,3 +68,14 @@ payloadu, nie ze stanu bieżącego.
 W panelu: nagłówek widoku ma pole tytułu i przycisk „Zapisz migawkę”; na dole widoku panel „Migawki pakietu”
 z datą, autorem, liczbą zmienionych wskaźników i przyciskiem PDF. Pakiet rady zawiera wyłącznie agregaty
 (bez nazwisk i treści działań), tak jak sam widok rady.
+
+## Ład w widokach rady i zarządu (047)
+
+Widoki `board` i `ceo` mają blok `governance`: pytania rady z odpowiedziami i statusem, opinie niezależne ze
+stanowiskiem (zgoda / z zastrzeżeniami / sprzeciw), rejestr decyzji, otwarte zobowiązania z terminami, a w widoku
+rady także komitety z datą ostatniego pakietu. W widoku rady pod wskaźnikami jest „Zadaj pytanie” z tematem karty
+(pytanie trafia do zarządu). Migawki obu widoków niosą ten blok, a PDF ma sekcję „Ład” z dopiskiem, że rejestr
+decyzji nie zastępuje uchwał organów.
+
+Pakiety komitetów to migawki `kind = committee` z `committee_id` — porównanie z poprzednim pakietem tego samego
+komitetu. Szczegóły: `docs/committees-threads.md`.

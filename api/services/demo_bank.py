@@ -14,6 +14,7 @@ from datetime import date, timedelta
 
 from repositories import ai_systems_repository as systems_repo
 from repositories import demo_bank_repository as repo
+from repositories import governance_repository as gov_repo
 from services import lifecycle as lc
 from services.auth_service import hash_password
 
@@ -204,6 +205,47 @@ async def seed(tenant_id: str, created_by: str) -> dict:
     fraud_system = await systems_repo.get_system(systems["fraud"])
     await systems_repo.insert_request(systems["fraud"], "pilot", owner, int(fraud_system["passport_version"]), "high",
                                       gates, "pending", "Pilot na 5% ruchu kartowego, zespół antyfraudowy w trybie shadow.")
+
+    # Ład (etap 2c): komitety z członkami, pytanie rady z odpowiedzią zarządu i zobowiązaniem w toku,
+    # opinia niezależna audytu wewnętrznego (z zastrzeżeniami) przy ocenie kredytowej, decyzja zarządu o pilocie fraudów
+    board, audit, committee = users["board"], users["internal_audit"], users["risk_committee"]
+    for c in await gov_repo.list_committees():
+        members = {"risk": [cro, ceo, committee], "audit": [audit, compliance], "board": [board]}.get(c["mandate"])
+        if members is not None:
+            await gov_repo.update_committee(str(c["id"]), {"member_ids": members, "chair_user_id": members[0]})
+    names = {uid: name for (login, name, role, _l, _d) in USERS for r2, uid in users.items() if r2 == role}
+    q = await gov_repo.insert_thread({
+        "object_type": "ai_system", "object_id": systems["credit"], "system_id": systems["credit"], "kind": "question",
+        "is_board_question": True, "title": "Czy model kredytowy może dyskryminować klientów?", "addressed_to": "decisions.record",
+        "due_date": today + timedelta(days=14), "created_by": board, "created_by_name": names[board]})
+    await gov_repo.insert_post(q, board, names[board], "board.question",
+                               "Proszę o informację, jak zarząd nadzoruje ryzyko dyskryminacji w ocenie zdolności kredytowej "
+                               "i kiedy zostanie zakończona ocena wpływu na prawa podstawowe.")
+    await gov_repo.insert_post(q, ceo, names[ceo], "decisions.record",
+                               "Komitet Ryzyka monitoruje test sprawiedliwości co miesiąc. FRIA zostanie zakończona do końca I kwartału; "
+                               "do tego czasu decyzje odmowne wymagają potwierdzenia analityka.")
+    await gov_repo.set_thread_status(q, "answered")
+    await gov_repo.insert_commitment({"title": "Zakończyć FRIA dla oceny zdolności kredytowej i przedstawić radzie",
+                                      "thread_id": q, "owner_user_id": compliance, "due_date": today + timedelta(days=75),
+                                      "created_by": ceo})
+    op = await gov_repo.insert_thread({
+        "object_type": "ai_system", "object_id": systems["credit"], "system_id": systems["credit"], "kind": "independent_opinion",
+        "stance": "qualified", "title": "Opinia audytu wewnętrznego: nadzór człowieka nad oceną kredytową",
+        "addressed_to": "risk.assess", "created_by": audit, "created_by_name": names[audit]})
+    await gov_repo.insert_post(op, audit, names[audit], "internal_audit.read",
+                               "Procedura KRED-07 jest adekwatna, ale próba 40 decyzji wykazała 3 przypadki potwierdzenia odmowy "
+                               "bez uzasadnienia. Zalecamy obowiązkowe pole uzasadnienia przed wdrożeniem kolejnej wersji modelu.")
+    dec = await gov_repo.insert_decision({
+        "title": "Pilot systemu wykrywania nadużyć na 5% ruchu kartowego", "body": "management", "outcome": "approved",
+        "context": "Zespół antyfraudowy wnioskuje o pilotaż modelu w trybie shadow przed decyzją o produkcji.",
+        "recommendation": "Zatwierdzić pilot na 60 dni z raportem dla Komitetu Ryzyka.",
+        "alternatives": [{"title": "Odroczyć do zakończenia kalibracji progu", "note": "Opóźnienie o kwartał"},
+                         {"title": "Pilot na 20% ruchu", "note": "Wyższe ryzyko blokad klientów"}],
+        "rationale": "Tryb shadow nie wpływa na klientów; kalibracja progu wymaga danych z ruchu.",
+        "related": [{"object_type": "ai_system", "object_id": systems["fraud"]}], "system_id": systems["fraud"],
+        "recorded_by": ceo, "recorded_by_name": names[ceo]})
+    await gov_repo.insert_commitment({"title": "Raport z pilotu fraudów dla Komitetu Ryzyka", "decision_id": dec,
+                                      "owner_user_id": cto, "due_date": today + timedelta(days=60), "created_by": ceo})
 
     # flagi cyklu życia przez funkcję SECURITY DEFINER (RLS na tenants nie pozwala roli aplikacji na UPDATE)
     await systems_repo.set_lifecycle_settings(tenant_id, True, True)

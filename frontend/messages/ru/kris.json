@@ -17,6 +17,7 @@
   "codes": {
     "actions_overdue": "Просроченные действия",
     "blocked_ratio": "Доля заблокированных вызовов",
+    "commitments_overdue": "Просроченные обязательства руководства",
     "cost_eur": "Стоимость вызовов (EUR)",
     "error_ratio": "Доля ошибок",
     "evidence_expired": "Истёкшие доказательства",

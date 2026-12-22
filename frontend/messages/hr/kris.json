@@ -17,6 +17,7 @@
   "codes": {
     "actions_overdue": "Zakašnjele mjere",
     "blocked_ratio": "Udio blokiranih poziva",
+    "commitments_overdue": "Zakašnjele obveze uprave",
     "cost_eur": "Trošak poziva (EUR)",
     "error_ratio": "Udio pogrešaka",
     "evidence_expired": "Istekli dokazi",

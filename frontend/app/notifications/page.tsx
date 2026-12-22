@@ -12,6 +12,8 @@ import { useFormat } from '@/lib/format';
 const PANEL = 'bg-navy rounded-lg border border-blue/30';
 
 function targetOf(n: Notification): string {
+  if (n.kind.startsWith('thread.')) return `/threads?id=${String((n.payload as Record<string, unknown>).thread_id ?? n.object_id ?? '')}`;
+  if (n.kind === 'commitment.overdue') return '/decisions';
   if (n.kind === 'incident.opened' || n.kind === 'incident.escalated') return n.object_id ? `/incidents/${n.object_id}` : '/incidents';
   if (n.kind === 'kri.breach') return '/kris';
   if (n.kind === 'provider.health') return '/providers';
@@ -37,6 +39,7 @@ export default function NotificationsPage() {
 
   const kindTitle = (n: Notification) => {
     const p = n.payload as Record<string, unknown>;
+    if (n.kind.startsWith('thread.') || n.kind === 'commitment.overdue') return t(`notifications.kinds.${n.kind.replace('.', '_')}`, { title: String(p.title ?? '') });
     if (n.kind === 'incident.opened' || n.kind === 'incident.escalated') return t(`notifications.kinds.${n.kind === 'incident.opened' ? 'incident' : 'escalated'}`, { number: `INC-${String(p.seq ?? 0).padStart(4, '0')}`, title: String(p.title ?? '') });
     if (n.kind === 'kri.breach') return t('notifications.kinds.kri', { total: Number(p.total ?? 0) });
     if (n.kind === 'provider.health') return t(`notifications.kinds.${p.healthy ? 'provider_recovered' : 'provider_unhealthy'}`, { name: String(p.name ?? '') });
@@ -48,6 +51,8 @@ export default function NotificationsPage() {
     const p = n.payload as Record<string, unknown>;
     const audience = String(p.audience ?? 'compliance');
     const total = Number(p.total ?? 0);
+    if (n.kind.startsWith('thread.')) return t('notifications.summary.thread', { name: String(p.name || '—'), due: String(p.due_date ?? '—') });
+    if (n.kind === 'commitment.overdue') return t('notifications.summary.commitment', { name: String(p.name || '—'), due: String(p.due_date ?? '—') });
     const systems = Array.isArray(p.systems) ? p.systems.length : Number(p.systems_affected ?? 0);
     if (n.kind === 'incident.opened' || n.kind === 'incident.escalated') return t('notifications.summary.incident', { severity: String(p.severity ?? ''), system: String(p.system_name ?? '—') });
     if (n.kind === 'kri.breach') return t('notifications.summary.kri', { total, critical: Number(p.critical ?? 0) });
@@ -64,6 +69,7 @@ export default function NotificationsPage() {
           <h1 className="text-2xl font-bold text-white">{t('notifications.title')}</h1>
           <p className="text-mgray text-sm mt-0.5">{t('notifications.subtitle', { unread })}</p>
         </div>
+        <Link href="/threads" className="px-3 py-1.5 rounded border border-blue/30 text-sm text-teal hover:bg-blue/10">{t('notifications.threads')}</Link>
         {unread > 0 && <button onClick={markAll} className="px-3 py-1.5 rounded border border-blue/30 text-sm text-teal hover:bg-blue/10">{t('notifications.markAll')}</button>}
       </div>
       {error && <div className="text-red-400 text-sm">{error}</div>}

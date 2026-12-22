@@ -6,6 +6,7 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
+import ThreadPanel from '@/components/ThreadPanel';
 import { api, PendingApproval } from '@/lib/api';
 import { useFormat } from '@/lib/format';
 import RiskBadge from '@/components/RiskBadge';
@@ -42,7 +43,7 @@ export default function ApprovalsPage() {
           <tbody className="divide-y divide-blue/20">
             {loading && <tr><td colSpan={cols.length} className="px-4 py-8 text-center text-mgray animate-pulse">…</td></tr>}
             {!loading && items.length === 0 && <tr><td colSpan={cols.length} className="px-4 py-8 text-center text-mgray">{t('empty')}</td></tr>}
-            {items.map(r => (
+            {items.map(r => ([
               <tr key={r.id} className="hover:bg-dark/40">
                 <td className="px-4 py-3"><Link href={`/systems/${r.system_id}`} className="text-white font-medium hover:text-teal">{r.system_name}</Link></td>
                 <td className="px-4 py-3 text-mgray">{tl(`stages.${r.target_stage}`)}</td>
@@ -57,8 +58,9 @@ export default function ApprovalsPage() {
                 </td>
                 <td className="px-4 py-3 text-mgray text-xs">{fmt.dateTime(r.created_at)}</td>
                 <td className="px-4 py-3 text-mgray">{r.requested_by_name ?? '—'}</td>
-              </tr>
-            ))}
+              </tr>,
+              <tr key={`${r.id}-threads`}><td colSpan={cols.length} className="px-4 pb-3"><ThreadPanel objectType="lifecycle_request" objectId={r.id} compact /></td></tr>,
+            ]))}
           </tbody>
         </table>
       </div>
