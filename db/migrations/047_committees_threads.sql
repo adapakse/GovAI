@@ -341,6 +341,13 @@ DO $$ BEGIN
         ALTER TABLE kris ADD CONSTRAINT kris_code_check CHECK (code IN (
             'blocked_ratio', 'pii_detections', 'cost_eur', 'error_ratio', 'oversight_pending_age_h', 'actions_overdue',
             'evidence_expired', 'high_risk_without_validation', 'providers_without_failover', 'commitments_overdue'));
+        -- organizacje z już posianym zestawem domyślnym (posiew w pętli działa tylko przy pustej liście) dostają nowy KRI
+        INSERT INTO kris (tenant_id, code, name, category, time_window, direction, warn_threshold, critical_threshold,
+                          anomaly_enabled, auto_incident, is_default)
+        SELECT DISTINCT k.tenant_id, 'commitments_overdue', 'Zaległe zobowiązania zarządu', 'risk', '24h', 'above', 1, 3, false, false, true
+          FROM kris k
+         WHERE k.is_default
+           AND NOT EXISTS (SELECT 1 FROM kris x WHERE x.tenant_id = k.tenant_id AND x.code = 'commitments_overdue' AND x.is_default);
     END IF;
 END $$;
 

@@ -152,6 +152,12 @@ INSERT_FOREIGN = {
     # przemapowanie modelem (042)
     "compliance_remap_suggestions": ("INSERT INTO compliance_remap_suggestions (tenant_id, system_id, release_id, model) "
                                      "VALUES ($1, (SELECT id FROM ai_systems LIMIT 1), (SELECT id FROM catalog_releases LIMIT 1), 'x')", ()),
+    # ład (047): wątki, decyzje, zobowiązania, komitety
+    "threads": ("INSERT INTO threads (tenant_id, object_type, object_id, kind, title) "
+                "VALUES ($1, 'ai_system', gen_random_uuid(), 'comment', 'rls-x')", ()),
+    "decisions": ("INSERT INTO decisions (tenant_id, seq, title, body, outcome) VALUES ($1, 999999, 'rls-x', 'management', 'approved')", ()),
+    "commitments": ("INSERT INTO commitments (tenant_id, title) VALUES ($1, 'rls-x')", ()),
+    "committees": ("INSERT INTO committees (tenant_id, name, mandate) VALUES ($1, 'rls-x', 'custom')", ()),
 }
 
 

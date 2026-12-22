@@ -174,6 +174,14 @@ async def reset() -> dict[str, int]:
     pool = get_pool()
     async with pool.acquire() as conn:
         async with conn.transaction():
+            # ład (047): wątki i decyzje są niezmienne — usuwa je tylko jawny reset demo (app.audit_purge, jak audit_log)
+            await conn.execute("SELECT set_config('app.audit_purge', 'on', true)")
+            demo_users = f"SELECT id FROM users WHERE email LIKE '%@{USER_DOMAIN}'"
+            await conn.execute(f"DELETE FROM commitments WHERE created_by IN ({demo_users}) OR owner_user_id IN ({demo_users})")
+            await conn.execute(f"DELETE FROM threads WHERE created_by IN ({demo_users})")
+            await conn.execute(f"DELETE FROM decisions WHERE recorded_by IN ({demo_users})")
+            await conn.execute("SELECT set_config('app.audit_purge', 'off', true)")
+            await conn.execute(f"UPDATE committees SET member_ids = '{{}}', chair_user_id = NULL WHERE is_default")
             await conn.execute(f"DELETE FROM kri_breaches WHERE note = '{INCIDENT_MARKER}'")
             await conn.execute(f"DELETE FROM incidents WHERE description LIKE '{INCIDENT_MARKER}%'")
             systems = await conn.fetch(
