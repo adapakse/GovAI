@@ -309,7 +309,8 @@ async def run_probe_now(provider_id: str, user: CurrentUser = Depends(_WRITE_ROL
         p = await health_repo.provider_for_probe(provider_id)
         if p is None:
             raise HTTPException(404, t("providers.errors.not_found"))
-        if p["health_probe_enabled"]:
+        # bez celu sondy (brak adresu / typu) — ocena z ruchu, jak w pętli; brak sondy to nie awaria dostawcy
+        if p["health_probe_enabled"] and provider_health.probe_request(p) is not None:
             result = await provider_health.apply(p, await provider_health.probe(p), "probe")
             out = {"source": "probe"}
         else:
