@@ -52,7 +52,9 @@ TENANT_TABLES_DELETE_ORDER = [
 SNAPSHOT_TABLES = {
     "agents": "",
     "policies": "",
-    "providers": " - 'is_healthy' - 'last_health_check_at'",
+    # stan zdrowia i sondy utrzymuje pętla w tle (045/046, sonda domyślnie włączona) — nie jest zmianą danych przez żądanie
+    "providers": (" - 'is_healthy' - 'last_health_check_at' - 'consecutive_failures' - 'consecutive_successes'"
+                  " - 'last_probe_at' - 'last_probe_latency_ms' - 'last_probe_error' - 'updated_at'"),
     "ai_act_requirements": "",
     "users": "",
     "api_keys": " - 'last_used_at'",
