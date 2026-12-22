@@ -385,3 +385,9 @@ async def insert_committee_snapshot(committee_id: str, title: str, period_days: 
         """INSERT INTO snapshots (kind, committee_id, title, period_days, payload, kpis, diff, previous_id, created_by)
            VALUES ('committee', $1::uuid, $2, $3, $4, $5, $6, $7::uuid, $8::uuid) RETURNING id""",
         committee_id, title, period_days, payload, kpis, diff, previous_id, created_by))
+
+
+async def active_users():
+    """Użytkownicy organizacji do wyboru członków komitetu (tylko dla committees.manage — bez e-maili w liście)."""
+    return await get_pool().fetch(
+        "SELECT id, COALESCE(NULLIF(full_name, ''), email) AS name FROM users WHERE status = 'active' ORDER BY 2")

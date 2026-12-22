@@ -30,6 +30,7 @@
   },
   "notifications": {
     "audience": {
+      "commitment_overdue": "zaveza",
       "compliance": "Skladnost",
       "executive": "uprava",
       "incident": "incident",
@@ -38,25 +39,33 @@
       "policy_tests": "pravilniki",
       "provider_health": "ponudniki",
       "risk": "tveganje",
-      "technical": "IT"
+      "technical": "IT",
+      "thread_due": "rok",
+      "thread_new": "nit",
+      "thread_reply": "odgovor"
     },
     "emailed": "e-pošta poslana",
     "empty": "Ni obvestil.",
     "kinds": {
       "announced": "Prihajajoče regulativne spremembe — {jurisdiction}/{version}",
       "applied": "Regulativne spremembe uveljavljene — {jurisdiction}/{version}",
+      "commitment_overdue": "Zapadla zaveza: {title}",
       "escalated": "Incident {number} eskaliran: {title}",
       "incident": "Incident {number}: {title}",
       "kri": "Kršitve kazalnikov tveganja ({total})",
       "provider_recovered": "Ponudnik {name} spet zdrav",
       "provider_unhealthy": "Ponudnik {name} ni dosegljiv",
-      "tests_failed": "{failed} testnih primerov pravilnikov ne uspe"
+      "tests_failed": "{failed} testnih primerov pravilnikov ne uspe",
+      "thread_due": "Nit po roku: {title}",
+      "thread_new": "Nova nit: {title}",
+      "thread_reply": "Odgovor v niti: {title}"
     },
     "markAll": "Označi vse kot prebrano",
     "markRead": "Označi kot prebrano",
     "subtitle": "{unread} neprebranih",
     "summary": {
       "announced": "{title} — uveljavitev po napovednem oknu; spremembe preglejte vnaprej.",
+      "commitment": "Lastnik: {name} · rok {due}",
       "compliance": "{title}: {total} sprememb v {systems} sistemih — nove obveznosti imajo ukrepe, spremenjene zahtevajo ponovno potrditev.",
       "executive": "{title}: {total} sprememb, {systems} prizadetih sistemov — potrebne odločitve.",
       "incident": "Resnost: {severity} · sistem: {system}",
@@ -65,8 +74,10 @@
       "policy_tests": "Po spremembi pravilnikov ali profila PII {failed} od {total} testnih primerov ne uspe več.",
       "provider_health": "{name}: stanje spremenjeno na podlagi: {source}; napaka: {error}. Prehod preskoči nezdravega ponudnika in preusmeri promet.",
       "risk": "{title}: nove kritične zahteve v produkciji ali predlogi za pregled razvrstitve ({total} sprememb).",
-      "technical": "{title}: spremembe tehničnih zahtev ({total})."
+      "technical": "{title}: spremembe tehničnih zahtev ({total}).",
+      "thread": "Zadeva: {name} · rok {due}"
     },
+    "threads": "Niti zame",
     "title": "Obvestila"
   },
   "remap": {

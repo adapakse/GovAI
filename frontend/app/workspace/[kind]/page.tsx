@@ -10,6 +10,8 @@ import { useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { api, downloadSnapshotPdf, Snapshot, Workspace, WorkspaceKind } from '@/lib/api';
 import KpiCard from '@/components/KpiCard';
+import GovernanceBlock from '@/components/GovernanceBlock';
+import { AskBoardQuestion } from '@/components/ThreadPanel';
 import RiskBadge from '@/components/RiskBadge';
 import { StageBadge } from '@/components/LifecyclePanel';
 import { useFormat } from '@/lib/format';
@@ -28,6 +30,7 @@ function heatColor(l: number, i: number): string {
 export default function WorkspacePage() {
   const { kind } = useParams<{ kind: string }>();
   const t = useTranslations('workspace');
+  const tg = useTranslations('governance');
   const ts = useTranslations('systems');
   const tk = useTranslations('kris');
   const fmt = useFormat();
@@ -95,6 +98,15 @@ export default function WorkspacePage() {
         {data.kris && <KpiCard label={t('kpi.kris')} value={data.kris.breaches_open} sub={t('kpi.krisSub', { critical: data.kris.critical, warn: data.kris.warn })} accent={data.kris.critical > 0 ? 'red' : data.kris.warn > 0 ? 'orange' : 'green'} />}
         {data.gateway && <KpiCard label={t('kpi.calls', { days: data.gateway.calls.days })} value={fmt.number ? fmt.number(data.gateway.calls.total) : data.gateway.calls.total} sub={t('kpi.callsSub', { blocked: data.gateway.calls.blocked, pii: data.gateway.calls.pii_detected, cost: data.gateway.calls.cost_eur.toFixed(2) })} />}
       </div>
+
+      {/* Rada (BOARD-01): pytanie do zarządu z tematem karty */}
+      {kind === 'board' && data.governance && (
+        <AskBoardQuestion topics={(['risks', 'incidents', 'kris', 'obligations', 'regulatory', 'decisions'] as const)
+          .filter(k => k === 'decisions' || data[k] !== undefined).map(k => ({ key: k, label: tg(`blocks.${k}`) }))} />
+      )}
+
+      {/* Ład (047): pytania rady, opinie niezależne, decyzje i zobowiązania */}
+      {data.governance && <GovernanceBlock gov={data.governance} />}
 
       {/* Systemy wg etapu i ryzyka */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">

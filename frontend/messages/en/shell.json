@@ -17,7 +17,9 @@
     "audit": "Audit log",
     "catalog": "Requirements catalog",
     "changes": "Regulatory changes",
+    "committees": "Committees",
     "dashboard": "Dashboard",
+    "decisions": "Decisions",
     "demo": "Simulator",
     "gateways": "Gateways",
     "incidents": "Incidents",
@@ -31,6 +33,7 @@
     "settings": "Settings",
     "systems": "AI systems",
     "tenants": "Organisations",
+    "threads": "Threads",
     "usage": "Usage",
     "users": "Users",
     "workspaces": "Role workspaces"

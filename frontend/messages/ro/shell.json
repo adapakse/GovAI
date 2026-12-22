@@ -17,7 +17,9 @@
     "audit": "Jurnal",
     "catalog": "Catalogul cerințelor",
     "changes": "Modificări de reglementare",
+    "committees": "Comitete",
     "dashboard": "Tablou de bord",
+    "decisions": "Decizii",
     "demo": "Simulator",
     "gateways": "Gateway-uri",
     "incidents": "Incidente",
@@ -31,6 +33,7 @@
     "settings": "Parametri",
     "systems": "Sisteme AI",
     "tenants": "Organizații",
+    "threads": "Fire",
     "usage": "Utilizare",
     "users": "Utilizatori",
     "workspaces": "Spații de rol"

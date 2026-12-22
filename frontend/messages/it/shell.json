@@ -17,7 +17,9 @@
     "audit": "Log di audit",
     "catalog": "Catalogo dei requisiti",
     "changes": "Modifiche normative",
+    "committees": "Comitati",
     "dashboard": "Dashboard",
+    "decisions": "Decisioni",
     "demo": "Simulatore",
     "gateways": "Gateway",
     "incidents": "Incidenti",
@@ -31,6 +33,7 @@
     "settings": "Parametri",
     "systems": "Sistemi di IA",
     "tenants": "Organizzazioni",
+    "threads": "Discussioni",
     "usage": "Utilizzo",
     "users": "Utenti",
     "workspaces": "Aree di ruolo"

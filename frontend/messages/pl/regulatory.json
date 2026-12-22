@@ -30,6 +30,7 @@
   },
   "notifications": {
     "audience": {
+      "commitment_overdue": "zobowiązanie",
       "compliance": "Compliance",
       "executive": "zarząd",
       "incident": "incydent",
@@ -38,25 +39,33 @@
       "policy_tests": "polityki",
       "provider_health": "dostawcy",
       "risk": "ryzyko",
-      "technical": "IT"
+      "technical": "IT",
+      "thread_due": "termin",
+      "thread_new": "wątek",
+      "thread_reply": "odpowiedź"
     },
     "emailed": "wysłano e-mail",
     "empty": "Brak powiadomień.",
     "kinds": {
       "announced": "Nadchodzące zmiany przepisów — {jurisdiction}/{version}",
       "applied": "Zmiany przepisów wdrożone — {jurisdiction}/{version}",
+      "commitment_overdue": "Zobowiązanie po terminie: {title}",
       "escalated": "Eskalacja incydentu {number}: {title}",
       "incident": "Incydent {number}: {title}",
       "kri": "Naruszenia wskaźników ryzyka ({total})",
       "provider_recovered": "Dostawca {name} znów zdrowy",
       "provider_unhealthy": "Dostawca {name} niedostępny",
-      "tests_failed": "{failed} przypadków testowych polityk nie przechodzi"
+      "tests_failed": "{failed} przypadków testowych polityk nie przechodzi",
+      "thread_due": "Termin wątku minął: {title}",
+      "thread_new": "Nowy wątek: {title}",
+      "thread_reply": "Odpowiedź w wątku: {title}"
     },
     "markAll": "Oznacz wszystkie jako przeczytane",
     "markRead": "Oznacz jako przeczytane",
     "subtitle": "{unread} nieprzeczytanych",
     "summary": {
       "announced": "{title} — wdrożenie po oknie zapowiedzi; przejrzyj zmiany wcześniej.",
+      "commitment": "Właściciel: {name} · termin {due}",
       "compliance": "{title}: {total} zmian w {systems} systemach — nowe obowiązki mają zadania, zmienione wymagają ponownej walidacji.",
       "executive": "{title}: {total} zmian, {systems} systemów dotkniętych — wymagane decyzje.",
       "incident": "Waga: {severity} · system: {system}",
@@ -65,8 +74,10 @@
       "policy_tests": "Po zmianie polityk lub profilu PII {failed} z {total} przypadków testowych przestało przechodzić.",
       "provider_health": "{name}: stan zmieniony na podstawie: {source}; błąd: {error}. Bramka omija chorego dostawcę i przełącza ruch.",
       "risk": "{title}: nowe wymagania krytyczne w produkcji lub propozycje przeglądu klasyfikacji ({total} zmian).",
-      "technical": "{title}: zmiany wymagań technicznych ({total})."
+      "technical": "{title}: zmiany wymagań technicznych ({total}).",
+      "thread": "Dotyczy: {name} · termin {due}"
     },
+    "threads": "Wątki do mnie",
     "title": "Powiadomienia"
   },
   "remap": {

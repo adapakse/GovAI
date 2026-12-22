@@ -17,7 +17,9 @@
     "audit": "Dziennik",
     "catalog": "Katalog wymagań",
     "changes": "Zmiany przepisów",
+    "committees": "Komitety",
     "dashboard": "Pulpit",
+    "decisions": "Decyzje",
     "demo": "Symulator",
     "gateways": "Bramki",
     "incidents": "Incydenty",
@@ -31,6 +33,7 @@
     "settings": "Parametry",
     "systems": "Systemy AI",
     "tenants": "Organizacje",
+    "threads": "Wątki",
     "usage": "Wykorzystanie",
     "users": "Użytkownicy",
     "workspaces": "Widoki ról"

@@ -17,7 +17,9 @@
     "audit": "Audit-Log",
     "catalog": "Anforderungskatalog",
     "changes": "Rechtsänderungen",
+    "committees": "Ausschüsse",
     "dashboard": "Dashboard",
+    "decisions": "Entscheidungen",
     "demo": "Simulator",
     "gateways": "Gateways",
     "incidents": "Vorfälle",
@@ -31,6 +33,7 @@
     "settings": "Parameter",
     "systems": "KI-Systeme",
     "tenants": "Organisationen",
+    "threads": "Threads",
     "usage": "Nutzung",
     "users": "Benutzer",
     "workspaces": "Rollen-Arbeitsbereiche"

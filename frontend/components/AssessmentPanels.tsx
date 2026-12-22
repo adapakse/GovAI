@@ -12,6 +12,7 @@ import {
 } from '@/lib/api';
 import Link from 'next/link';
 import { useFormat } from '@/lib/format';
+import ThreadPanel from '@/components/ThreadPanel';
 import type { Incident } from '@/lib/api';
 
 const INPUT = 'w-full bg-dark border border-blue/30 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-teal';
@@ -491,6 +492,7 @@ function RisksPanel({ systemId, items, canAssess, canAccept, onChanged }: {
                   <button disabled={busy || !acceptNote.trim()} onClick={() => run(() => api.aiSystems.updateRisk(systemId, r.id, { status: 'accepted', treatment: 'accept', acceptance_note: acceptNote }))} className={BTN_PRIMARY}>{t('risks.confirmAccept')}</button>
                 </div>
               )}
+              <ThreadPanel objectType="risk" objectId={r.id} compact />
             </li>
           ))}
         </ul>

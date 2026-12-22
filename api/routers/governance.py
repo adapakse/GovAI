@@ -234,8 +234,10 @@ async def _committee_for(committee_id: str, user: CurrentUser):
 @router.get("/committees")
 async def list_committees(user: CurrentUser = Depends(get_current_user, scope="function")):
     rows = [r for r in await repo.list_committees() if svc.can_view_committee(r, user.id, user.permissions)]
-    return {"items": [repo.json_row(r) for r in rows],
-            "can_manage": user.has_permission(permissions.COMMITTEES_MANAGE),
+    can_manage = user.has_permission(permissions.COMMITTEES_MANAGE)
+    users = [repo.json_row(u) for u in await repo.active_users()] if can_manage else []
+    return {"items": [repo.json_row(r) for r in rows], "users": users,
+            "can_manage": can_manage,
             "mandates": list(svc.MANDATES), "blocks": list(svc.BLOCKS)}
 
 

@@ -468,6 +468,7 @@ export interface WorkspaceEvidenceItem { id: string; title: string; valid_until:
 export interface WorkspaceEvidence { current: number; awaiting_review: number; expired: number; expiring: number; expiring_items?: WorkspaceEvidenceItem[] }
 export interface WorkspaceGateway { calls: { total: number; blocked: number; budget_blocked: number; lifecycle_blocked: number; errors: number; cost_eur: number; pii_detected: number; days: number }; gateways?: { id: string; name: string; status: string; gateway_version: string | null; last_seen_at: string | null; outbox_pending: number | null; stale: boolean }[]; agents?: { active: number; suspended: number; quarantined: number; budget_block: number }; oversight_pending: number }
 export interface Workspace {
+  governance?: Governance;
   kind: WorkspaceKind;
   systems: { total: number; by_stage: Record<string, number>; by_risk: Record<string, number> };
   approvals?: WorkspaceApproval[]; approvals_pending?: number;
@@ -693,6 +694,15 @@ export async function uploadEvidence(systemId: string, u: EvidenceUpload): Promi
 }
 
 /** Pobranie pliku dowodu z tokenem (adres API nie przyjmuje tokenu w URL). */
+export async function downloadCommitteePackPdf(committeeId: string, s: CommitteeSnapshot): Promise<void> {
+  const headers = await authHeaders(); delete headers['Content-Type'];
+  const r = await fetch(`${API}/committees/${committeeId}/snapshots/${s.id}/pdf`, { headers, cache: 'no-store' });
+  if (!r.ok) throw new Error(`pdf → ${r.status}`);
+  const blob = await r.blob(); const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href = url; a.download = `govai-committee-pack-${s.created_at.slice(0, 10)}.pdf`;
+  document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+}
+
 export async function downloadSnapshotPdf(kind: WorkspaceKind, s: Snapshot): Promise<void> {
   const headers = await authHeaders(); delete headers['Content-Type'];
   const r = await fetch(`${API}/workspace/${kind}/snapshots/${s.id}/pdf`, { headers, cache: 'no-store' });
@@ -748,7 +758,82 @@ export interface BudgetAlert {
   created_at: string;
 }
 
+// Ład (047): wątki opinii i pytań, rejestr decyzji, zobowiązania, komitety
+export type ThreadObject = 'ai_system' | 'risk' | 'incident' | 'obligation' | 'evidence' | 'lifecycle_request' | 'snapshot'
+  | 'kri_breach' | 'remediation_action' | 'decision' | 'committee';
+export type ThreadKind = 'question' | 'challenge' | 'independent_opinion' | 'comment';
+export type Stance = 'concur' | 'qualified' | 'dissent';
+export interface ThreadPost { id: string; author_id: string | null; author_name: string | null; author_role_snapshot: string | null; body: string; created_at: string }
+export interface Thread {
+  id: string; object_type: ThreadObject; object_id: string; system_id: string | null; system_name: string | null; kind: ThreadKind;
+  is_board_question: boolean; stance: Stance | null; title: string; status: 'open' | 'answered' | 'closed';
+  addressed_to: string | null; addressed_user_id: string | null; addressed_user_name: string | null;
+  addressed_committee_id: string | null; addressed_committee_name: string | null; due_date: string | null; overdue: boolean;
+  created_by: string | null; created_by_name: string | null; created_at: string; closed_at: string | null; updated_at: string;
+  posts_count: number; first_body: string | null; last_answer: string | null; last_answer_by: string | null;
+  posts?: ThreadPost[]; can_post?: boolean; can_close?: boolean; mine?: boolean;
+}
+export type DecisionBody = 'management' | 'risk_committee' | 'board' | 'audit_committee';
+export interface Decision {
+  id: string; seq: number; number: string; title: string; context: string | null; recommendation: string | null;
+  alternatives: { title: string; note?: string | null }[]; body: DecisionBody; committee_id: string | null; committee_name: string | null;
+  decided_at: string; outcome: 'approved' | 'rejected' | 'deferred'; rationale: string | null;
+  related: { object_type: string; object_id: string }[]; system_id: string | null; system_name: string | null;
+  supersedes_id: string | null; superseded_by: string | null; recorded_by_name: string | null; created_at: string;
+  commitments_total: number; commitments_open: number; commitments?: Commitment[];
+}
+export interface LifecycleDecision { id: string; system_id: string; system_name: string; target_stage: string; outcome: 'approved' | 'rejected'; decided_at: string; risk_level: RiskLevel }
+export type CommitmentStatus = 'open' | 'in_progress' | 'done' | 'cancelled';
+export interface Commitment {
+  id: string; title: string; description: string | null; decision_id: string | null; decision_seq: number | null; decision_title: string | null;
+  thread_id: string | null; thread_title: string | null; owner_user_id: string | null; owner_name: string | null; due_date: string | null;
+  status: CommitmentStatus; evidence_id: string | null; evidence_title: string | null; closure_note: string | null; overdue: boolean;
+  created_at: string; closed_at: string | null;
+}
+export type CommitteeMandate = 'risk' | 'audit' | 'ai_ethics' | 'board' | 'custom';
+export interface Committee {
+  id: string; name: string; mandate: CommitteeMandate; description: string | null; member_ids: string[]; chair_user_id: string | null;
+  chair_name: string | null; cadence: string | null; blocks: string[]; system_filter: 'all' | 'high_risk'; is_default: boolean;
+  last_pack_at: string | null; open_threads: number;
+}
+export interface Governance {
+  questions: Thread[]; questions_open: number; opinions: Thread[]; opinions_dissent: number; decisions: Decision[];
+  commitments: Commitment[]; commitments_summary: { open: number; overdue: number; done_90d: number }; committees?: Committee[];
+}
+export interface CommitteeSnapshot extends Omit<Snapshot, 'kind'> { kind: 'committee'; committee_id: string | null }
+
 export const api = {
+  threads: {
+    list: (params: { object_type?: ThreadObject; object_id?: string; kind?: ThreadKind; board?: boolean } = {}) => {
+      const q = new URLSearchParams(Object.entries(params).filter(([, v]) => v !== undefined && v !== '' && v !== false).map(([k, v]) => [k, String(v)])).toString();
+      return get<{ items: Thread[]; can_post: boolean; can_board_question: boolean; can_opinion: boolean }>(`/threads${q ? `?${q}` : ''}`);
+    },
+    mine: () => get<{ items: Thread[] }>('/threads/mine'),
+    get: (id: string) => get<Thread>(`/threads/${id}`),
+    create: (body: { object_type: ThreadObject; object_id: string; kind: ThreadKind; title: string; body: string; stance?: Stance;
+      addressed_to?: string; addressed_user_id?: string; addressed_committee_id?: string; due_date?: string }) => post<Thread>('/threads', body),
+    post: (id: string, body: string) => post<Thread>(`/threads/${id}/posts`, { body }),
+    close: (id: string) => post<Thread>(`/threads/${id}/close`),
+  },
+  decisions: {
+    list: () => get<{ items: Decision[]; lifecycle: LifecycleDecision[]; can_record: boolean }>('/decisions'),
+    get: (id: string) => get<Decision>(`/decisions/${id}`),
+    create: (body: Partial<Decision> & { title: string; body: DecisionBody; outcome: Decision['outcome'] }) => post<Decision>('/decisions', body),
+  },
+  commitments: {
+    list: (open = false) => get<{ items: Commitment[]; summary: Governance['commitments_summary']; can_create: boolean }>(`/commitments${open ? '?open=true' : ''}`),
+    create: (body: { title: string; description?: string; decision_id?: string; thread_id?: string; owner_user_id?: string; due_date?: string }) => post<Commitment>('/commitments', body),
+    update: (id: string, body: { status: CommitmentStatus; evidence_id?: string; closure_note?: string }) => patch<Commitment>(`/commitments/${id}`, body),
+  },
+  committees: {
+    list: () => get<{ items: Committee[]; users: { id: string; name: string }[]; can_manage: boolean; mandates: CommitteeMandate[]; blocks: string[] }>('/committees'),
+    create: (body: Partial<Committee>) => post<Committee>('/committees', body),
+    update: (id: string, body: Partial<Committee>) => patch<Committee>(`/committees/${id}`, body),
+    remove: (id: string) => del<{ deleted: boolean }>(`/committees/${id}`),
+    view: (id: string) => get<Workspace & { committee: Committee; governance: Governance }>(`/committees/${id}/view`),
+    packs: (id: string) => get<{ items: CommitteeSnapshot[]; can_create: boolean }>(`/committees/${id}/snapshots`),
+    createPack: (id: string, body: { title?: string }) => post<CommitteeSnapshot>(`/committees/${id}/snapshots`, body),
+  },
   incidents: {
     list: (params: { status?: string; severity?: string; kind?: string; system_id?: string; open?: boolean } = {}) => {
       const q = new URLSearchParams(Object.entries(params).filter(([, v]) => v !== undefined && v !== '' && v !== false).map(([k, v]) => [k, String(v)])).toString();

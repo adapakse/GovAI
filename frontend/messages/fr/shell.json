@@ -17,7 +17,9 @@
     "audit": "Journal",
     "catalog": "Catalogue des exigences",
     "changes": "Changements réglementaires",
+    "committees": "Comités",
     "dashboard": "Tableau de bord",
+    "decisions": "Décisions",
     "demo": "Simulateur",
     "gateways": "Passerelles",
     "incidents": "Incidents",
@@ -31,6 +33,7 @@
     "settings": "Paramètres",
     "systems": "Systèmes d’IA",
     "tenants": "Organisations",
+    "threads": "Fils",
     "usage": "Utilisation",
     "users": "Utilisateurs",
     "workspaces": "Espaces de rôle"

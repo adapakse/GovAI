@@ -30,6 +30,7 @@
   },
   "notifications": {
     "audience": {
+      "commitment_overdue": "compromisso",
       "compliance": "Conformidade",
       "executive": "direção",
       "incident": "incidente",
@@ -38,25 +39,33 @@
       "policy_tests": "políticas",
       "provider_health": "fornecedores",
       "risk": "risco",
-      "technical": "TI"
+      "technical": "TI",
+      "thread_due": "prazo",
+      "thread_new": "tópico",
+      "thread_reply": "resposta"
     },
     "emailed": "e-mail enviado",
     "empty": "Sem notificações.",
     "kinds": {
       "announced": "Alterações regulamentares a chegar — {jurisdiction}/{version}",
       "applied": "Alterações regulamentares aplicadas — {jurisdiction}/{version}",
+      "commitment_overdue": "Compromisso em atraso: {title}",
       "escalated": "Incidente {number} escalado: {title}",
       "incident": "Incidente {number}: {title}",
       "kri": "Violações de indicadores de risco ({total})",
       "provider_recovered": "Fornecedor {name} novamente saudável",
       "provider_unhealthy": "Fornecedor {name} indisponível",
-      "tests_failed": "{failed} casos de teste de políticas a falhar"
+      "tests_failed": "{failed} casos de teste de políticas a falhar",
+      "thread_due": "Tópico em atraso: {title}",
+      "thread_new": "Novo tópico: {title}",
+      "thread_reply": "Resposta no tópico: {title}"
     },
     "markAll": "Marcar todas como lidas",
     "markRead": "Marcar como lida",
     "subtitle": "{unread} por ler",
     "summary": {
       "announced": "{title} — aplicação após a janela de anúncio; reveja as alterações antecipadamente.",
+      "commitment": "Responsável: {name} · prazo {due}",
       "compliance": "{title}: {total} alterações em {systems} sistemas — as novas obrigações têm ações, as alteradas exigem revalidação.",
       "executive": "{title}: {total} alterações, {systems} sistemas afetados — decisões necessárias.",
       "incident": "Gravidade: {severity} · sistema: {system}",
@@ -65,8 +74,10 @@
       "policy_tests": "Após uma alteração de políticas ou de um perfil PII, {failed} de {total} casos de teste deixaram de passar.",
       "provider_health": "{name}: estado alterado com base em: {source}; erro: {error}. O gateway ignora um fornecedor doente e comuta o tráfego.",
       "risk": "{title}: novos requisitos críticos em produção ou propostas de revisão da classificação ({total} alterações).",
-      "technical": "{title}: alterações de requisitos técnicos ({total})."
+      "technical": "{title}: alterações de requisitos técnicos ({total}).",
+      "thread": "Sobre: {name} · prazo {due}"
     },
+    "threads": "Tópicos para mim",
     "title": "Notificações"
   },
   "remap": {
