@@ -5,8 +5,6 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { useAuth } from '@/components/AuthProvider';
-import LanguagePicker from '@/components/LanguagePicker';
-import ThemePicker from '@/components/ThemePicker';
 import { isActingAsTenant } from '@/lib/auth';
 
 // label = klucz shell.nav.<label> w messages/<locale>/shell.json
@@ -106,7 +104,7 @@ export default function Sidebar() {
   if (NO_SIDEBAR.includes(path)) return null;
 
   return (
-    <aside className="w-52 bg-navy flex flex-col flex-shrink-0 border-r border-blue/30">
+    <aside className="w-52 h-screen bg-navy flex flex-col flex-shrink-0 border-r border-blue/30 overflow-hidden">
       {/* Logo */}
       <div className="px-5 py-5 border-b border-blue/30 flex items-center gap-3">
         {/* Znak GOVai (branding/logo-mark-dark-bg.svg) inline */}
@@ -126,7 +124,7 @@ export default function Sidebar() {
       </div>
 
       {/* Nav */}
-      <nav className="flex-1 py-3">
+      <nav className="flex-1 min-h-0 overflow-y-auto py-3">
         {/* Widoki ról (1g): strona startowa roli; użytkownik z kilkoma rolami przełącza się między nimi */}
         {(user?.workspaces ?? []).length > 0 && (
           <div className="mb-1">
@@ -218,27 +216,15 @@ export default function Sidebar() {
           </div>
         )}
         {user && (
-          <div className="mb-2.5">
-            <LanguagePicker mode="user" />
-          </div>
-        )}
-        {user && (
-          <div className="mb-2.5">
-            <ThemePicker />
-          </div>
-        )}
-        {/* Bezpieczeństwo konta (MFA) i zmiana hasła — konta SSO też mają hasło lokalne (konto awaryjne) */}
-        {user && (
-          <Link href="/security" className="block mb-1.5 text-mgray/50 hover:text-white transition-colors">
-            {t('security')}
-          </Link>
-        )}
-        {user && (
           <Link
-            href="/change-password"
-            className="block mb-1.5 text-mgray/50 hover:text-white transition-colors"
+            href="/my-settings"
+            className={`flex items-center gap-2 mb-1.5 transition-colors ${path === '/my-settings' ? 'text-white' : 'text-mgray/60 hover:text-white'}`}
           >
-            {t('changePassword')}
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z" />
+            </svg>
+            {t('nav.mySettings')}
           </Link>
         )}
         <button
