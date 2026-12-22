@@ -72,6 +72,9 @@ async def dashboard_timeline(
     ]
 
 
+AUTH_TIMEOUT_S = 5.0
+
+
 @router.websocket("/ws/live-feed")
 async def live_feed(websocket: WebSocket):
     """
@@ -79,22 +82,31 @@ async def live_feed(websocket: WebSocket):
     Subskrybuje kanały Redis: audit:new_call, audit:blocked, audit:error,
     oversight:pending, oversight:escalated.
 
-    Wymaga access tokenu w query string (?token=...) — przeglądarkowy WebSocket
-    nie pozwala ustawić nagłówka Authorization. Bez ważnego tokenu połączenie
-    jest odrzucane przed accept (HTTP 403 przy handshake).
+    Uwierzytelnienie pierwszą wiadomością po otwarciu: {"type": "auth", "token": "<access token>"} w ciągu
+    AUTH_TIMEOUT_S sekund. Token NIE jest przyjmowany w adresie (?token=...) — adres trafia do logów dostępu
+    (uvicorn, proxy, Log Analytics), więc token w URL wyciekał do logów (kontrola INT 22.12.2026). Przeglądarkowy
+    WebSocket nie pozwala ustawić nagłówka Authorization, stąd wiadomość. Brak/zły token → zamknięcie 1008.
     """
-    token = websocket.query_params.get("token")
+    await websocket.accept()
+    if websocket.query_params.get("token"):
+        # stary klient z tokenem w adresie — odrzucamy, żeby nie utrwalać wzorca (adres i tak maskuje filtr logów)
+        await websocket.close(code=status.WS_1008_POLICY_VIOLATION)
+        return
     try:
+        first = await asyncio.wait_for(websocket.receive_json(), timeout=AUTH_TIMEOUT_S)
+        token = first.get("token") if isinstance(first, dict) and first.get("type") == "auth" else None
         if not token:
             raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED)
         user = await authenticate_token(token, request_host(websocket.headers))
         if user.must_change_password:   # najpierw zmiana hasła tymczasowego
             raise HTTPException(status_code=status.HTTP_403_FORBIDDEN)
-    except HTTPException:
-        await websocket.close(code=status.WS_1008_POLICY_VIOLATION)
+    except (HTTPException, asyncio.TimeoutError, ValueError, KeyError, WebSocketDisconnect):
+        try:
+            await websocket.close(code=status.WS_1008_POLICY_VIOLATION)
+        except RuntimeError:
+            pass   # klient już rozłączony
         return
-
-    await websocket.accept()
+    await websocket.send_json({"type": "ready"})
 
     if _redis is None:
         await websocket.send_json({"type": "error", "message": t("dashboard.errors.redis_unavailable")})

@@ -97,7 +97,7 @@ Status: plan zatwierdzony 2026-11-01, realizacja etapami (każdy etap = PR do
 ## Etapy
 
 ### Etap 0 — poprawki bezpieczeństwa (zrobione)
-- `/ws/live-feed` wymaga access tokenu (`?token=`).
+- `/ws/live-feed` wymaga access tokenu w pierwszej wiadomości po otwarciu (`{"type":"auth","token":…}`, odpowiedź `{"type":"ready"}`); token w adresie (`?token=`) jest odrzucany, bo adres trafia do logów dostępu (22.12.2026).
 - Gateway: klucz API przypisany do agenta działa tylko dla tego agenta.
 - Providerzy: `api_key_env` tylko z białej listy kluczy platformy, nigdy razem z własnym `base_url`.
 - Rejestr migracji (`schema_migrations`, `infra/scripts/migrate.sh`), `ON_ERROR_STOP`, migracja w transakcji.

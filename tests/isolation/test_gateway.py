@@ -150,6 +150,15 @@ def test_own_tenant_provider_selected(gateway, orgs, label):
 
 # ── WebSocket live-feed ──────────────────────────────────────────────────────
 
+async def _open_feed(token: str):
+    """Kanał na żywo: token pierwszą wiadomością (nie w adresie) → {"type": "ready"}."""
+    ws = await websockets.connect(f"{WS_URL}/ws/live-feed")
+    await ws.send(json.dumps({"type": "auth", "token": token}))
+    first = json.loads(await asyncio.wait_for(ws.recv(), timeout=5))
+    assert first == {"type": "ready"}, first
+    return ws
+
+
 async def _collect(ws, sink: list, stop: asyncio.Event):
     while not stop.is_set():
         try:
@@ -165,8 +174,8 @@ def test_live_feed_isolated(gateway, org_a, org_b):
     async def scenario():
         received = {"A": [], "B": []}
         stop = asyncio.Event()
-        async with websockets.connect(f"{WS_URL}/ws/live-feed?token={org_a.token}") as ws_a, \
-                websockets.connect(f"{WS_URL}/ws/live-feed?token={org_b.token}") as ws_b:
+        ws_a, ws_b = await _open_feed(org_a.token), await _open_feed(org_b.token)
+        async with ws_a, ws_b:
             tasks = [asyncio.create_task(_collect(ws_a, received["A"], stop)),
                      asyncio.create_task(_collect(ws_b, received["B"], stop))]
             await asyncio.sleep(1.0)  # subskrypcja Redis po accept()
@@ -191,12 +200,28 @@ def test_live_feed_isolated(gateway, org_a, org_b):
 def test_live_feed_rejects_invalid_token():
     async def scenario():
         try:
-            async with websockets.connect(f"{WS_URL}/ws/live-feed?token=invalid") as ws:
+            async with websockets.connect(f"{WS_URL}/ws/live-feed") as ws:
+                await ws.send(json.dumps({"type": "auth", "token": "invalid"}))
                 await asyncio.wait_for(ws.recv(), timeout=3)
         except (websockets.ConnectionClosed, websockets.InvalidStatus, websockets.InvalidHandshake):
             return True
         return False
     assert asyncio.run(scenario()), "WebSocket przyjął nieprawidłowy token"
+
+
+def test_live_feed_rejects_token_in_url_and_missing_auth(org_a):
+    """Token w adresie (trafiałby do logów dostępu) jest odrzucany nawet gdy ważny; brak wiadomości auth → zamknięcie."""
+    async def closed(url: str, send_auth: bool) -> bool:
+        try:
+            async with websockets.connect(url) as ws:
+                if send_auth:
+                    await ws.send(json.dumps({"type": "auth", "token": org_a.token}))
+                await asyncio.wait_for(ws.recv(), timeout=8)
+        except (websockets.ConnectionClosed, websockets.InvalidStatus, websockets.InvalidHandshake):
+            return True
+        return False
+    assert asyncio.run(closed(f"{WS_URL}/ws/live-feed?token={org_a.token}", True)), "przyjęto token w adresie"
+    assert asyncio.run(closed(f"{WS_URL}/ws/live-feed", False)), "kanał otwarty bez uwierzytelnienia"
 
 
 # ── Providerzy platformy tylko dla organizacji demo ──────────────────────────
