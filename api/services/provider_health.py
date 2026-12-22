@@ -124,8 +124,11 @@ async def evaluate_traffic(p: Any) -> Optional[dict[str, Any]]:
 
 async def apply(p: Any, result: dict[str, Any], source: str) -> Optional[bool]:
     """Zapis sprawdzenia + histereza. Zwraca nowy stan is_healthy, gdy się zmienił; inaczej None."""
-    await repo.insert_check(str(p["id"]), source, bool(result["ok"]), result.get("latency_ms"), result.get("status_code"),
-                            result.get("error"), result.get("detail") or {})
+    # Historia (provider_health_checks) jest tabelą organizacji z RLS — dostawca platformy (tenant_id NULL) nie ma
+    # organizacji, więc jego sprawdzeń nie zapisujemy: stan i liczniki histerezy są w wierszu providers.
+    if not p["is_platform"]:
+        await repo.insert_check(str(p["id"]), source, bool(result["ok"]), result.get("latency_ms"),
+                                result.get("status_code"), result.get("error"), result.get("detail") or {})
     state = await repo.apply_probe(str(p["id"]), bool(result["ok"]), result.get("latency_ms"), result.get("error"))
     if state is None or not state["auto_health"]:
         return None
@@ -161,7 +164,9 @@ async def check_provider(p: Any, force: bool = False) -> dict[str, Any]:
     now = time.time()
     if not force and not _due(p, now):
         return {"skipped": True}
-    if p["health_probe_enabled"]:
+    # Sonda tylko, gdy da się ją zbudować: dostawca bez adresu (np. Azure bez endpointu) albo typu bez metody sondy
+    # przechodzi na ocenę z ruchu — brak sondy to nie awaria dostawcy (inaczej po 3 przebiegach bramka by go omijała).
+    if p["health_probe_enabled"] and probe_request(p) is not None:
         result, source = await probe(p), "probe"
     else:
         traffic = await evaluate_traffic(p)

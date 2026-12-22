@@ -8,6 +8,7 @@ from __future__ import annotations
 import uuid
 
 from conftest import admin_val, auth, leaked
+from test_platform import super_org  # noqa: F401 — fixture super-admina (z MFA)
 
 MSG = [{"role": "user", "content": "Dzień dobry, klient Jan Kowalski (jan.kowalski@example.com) prosi o ofertę."}]
 
@@ -163,3 +164,31 @@ def test_call_trace_by_call_and_task(api, gateway, org_a, org_b):
         assert tc.status_code == 200 and tc.json()["calls"] == [call_id]
         assert api.get(f"/audit/trace/{call_id}", headers=auth(org_b.token)).status_code == 404
     assert api.get(f"/audit/trace?task_id={task_id}", headers=auth(org_b.token)).status_code == 404
+
+
+def test_platform_providers_health_run_without_rls_error(api, super_org):
+    """Przebieg pętli zdrowia obejmuje dostawców platformy (tenant_id NULL): bez zapisu historii organizacji,
+    bez błędu RLS (INT 22.12: „new row violates row-level security policy for table provider_health_checks”)."""
+    admin_val("UPDATE providers SET health_probe_enabled = true, last_probe_at = NULL WHERE tenant_id IS NULL AND active")
+    r = api.post("/providers/platform/health/run", headers=auth(super_org.token))
+    assert r.status_code == 200, r.text
+    assert r.json()["failed"] == 0, r.json()
+    probed = admin_val("SELECT count(*) FROM providers WHERE tenant_id IS NULL AND active AND last_probe_at IS NOT NULL")
+    assert int(probed) >= 1
+
+
+def test_provider_without_probe_target_is_not_marked_unhealthy(api, org_a):
+    """Dostawca z włączoną sondą, dla którego nie da się jej zbudować (Azure bez endpointu), nie jest liczony jako
+    porażka — przechodzi na ocenę z ruchu (bez ruchu: pominięty) i nie zostaje oznaczony jako chory."""
+    h = auth(org_a.token)
+    # API nie pozwala utworzyć takiego dostawcy organizacji (walidacja base_url) — w praktyce dotyczy to dostawców
+    # platformy z adresem z env; tu podstawiamy wiersz bezpośrednio w bazie.
+    pid = str(admin_val(
+        """INSERT INTO providers (tenant_id, name, provider_type, model_ids, max_data_sensitivity, active,
+                                  health_probe_enabled, is_healthy)
+           VALUES ($1, $2, 'custom', ARRAY['m'], 'internal', true, true, true) RETURNING id""",
+        uuid.UUID(org_a.id), f"{org_a.marker} custom bez adresu"))
+    for _ in range(4):
+        api.post(f"/providers/{pid}/probe", headers=h)
+    row = admin_val("SELECT (is_healthy, consecutive_failures)::text FROM providers WHERE id = $1", uuid.UUID(pid))
+    assert row == "(t,0)", row
