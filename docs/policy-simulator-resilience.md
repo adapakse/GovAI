@@ -42,11 +42,15 @@ przypadek, lista przypadków z ostatnim wynikiem).
 
 Dwa źródła oceny (`provider_health_checks.source`):
 
-- **Sonda** (`providers.health_probe_enabled`, co `health_probe_interval_s`, domyślnie 300 s) — najtańsze
+- **Sonda** (`providers.health_probe_enabled`, **domyślnie włączona** od migracji 046, co `health_probe_interval_s`, domyślnie 300 s) — najtańsze
   wiarygodne wywołanie z poświadczeniem dostawcy, bez tokenów generacji: `GET …/models` (OpenAI-compatible, Azure,
   DeepSeek, vLLM/custom), `GET /v1/models` (Anthropic), `GET /v1beta/models` (Google), `GET /api/tags` (Ollama/Bielik).
   2xx = ok; 401/403 = `unauthorized` (osiągalny, ale bezużyteczny → porażka); timeout / 5xx / brak połączenia = porażka.
   Treść odpowiedzi nie jest zapisywana; klucze nie trafiają do logów.
+  Koszt: sonda nie generuje tokenów, więc nie pojawia się na fakturze dostawcy; to ok. 288 zapytań na dobę na dostawcę
+  (interwał 300 s), u części dostawców liczonych do limitu zapytań na minutę. Lista modeli odpowiada także przy
+  niedziałającym generowaniu (np. wyczerpany limit wdrożenia Azure), dlatego ocena z ruchu zostaje uzupełnieniem.
+  Wyłączenie per dostawca: `PATCH /providers/{id}/probe` albo przełącznik w panelu.
 - **Ruch** (bez sondy) — odsetek `llm_error` wśród wywołań dostawcy z ostatnich 15 min ≥ `providers.traffic_error_ratio`
   (domyślnie 0,5) przy ≥ 5 wywołaniach = porażka; mniej ruchu = brak oceny.
 
