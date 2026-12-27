@@ -43,6 +43,8 @@
     }
   },
   "kpi": {
+    "access": "Accesul agenților",
+    "accessSub": "{rotation} chei de rotit · {shared} partajate · {pending} cereri",
     "actionsOpen": "Acțiuni deschise",
     "actionsSub": "{overdue} depășite · {critical} critice",
     "approvals": "Cereri de decis",

@@ -5,6 +5,8 @@
   "apiKeyAgentMismatch": "Questa chiave API non è assegnata all'agente '{agent_id}'.",
   "auth": {
     "actingNotAllowed": "Operare nel contesto di un'altra organizzazione richiede i diritti di super-amministratore.",
+    "credentialPendingApproval": "La chiave API attende l’approvazione di una seconda persona e non è ancora attiva",
+    "credentialRotated": "La chiave API è stata sostituita da una nuova (rotazione) e il periodo di sovrapposizione è terminato — usa la nuova chiave",
     "invalidApiKey": "Chiave API non valida o scaduta",
     "invalidToken": "Token non valido o scaduto",
     "missing": "Autorizzazione mancante",

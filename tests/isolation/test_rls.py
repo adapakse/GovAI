@@ -170,6 +170,12 @@ INSERT_FOREIGN = {
                             "VALUES ($1, (SELECT id FROM agents LIMIT 1), 'rls-x', 'read', 'allow')", ()),
     "tool_policy_changes": ("INSERT INTO tool_policy_changes (tenant_id, agent_id, change) "
                             "VALUES ($1, (SELECT id FROM agents LIMIT 1), '{}'::jsonb)", ()),
+    # tożsamości agentów (051)
+    "agent_credentials": ("INSERT INTO agent_credentials (tenant_id, agent_id, kind, name, issuer, subject) "
+                          "VALUES ($1, (SELECT id FROM agents LIMIT 1), 'workload_identity', 'rls-x', 'i', 's')", ()),
+    "access_change_requests": ("INSERT INTO access_change_requests (tenant_id, agent_id, kind, change) "
+                               "VALUES ($1, (SELECT id FROM agents LIMIT 1), 'models', '{}'::jsonb)", ()),
+    "access_events": ("INSERT INTO access_events (tenant_id, kind) VALUES ($1, 'key_issued')", ()),
 }
 
 

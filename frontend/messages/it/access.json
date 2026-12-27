@@ -1,0 +1,159 @@
+{
+  "actions": {
+    "addCredential": "Aggiungi credenziale",
+    "approve": "Approva",
+    "hide": "Nascondi",
+    "reactivate": "Riattiva",
+    "reject": "Rifiuta",
+    "revoke": "Revoca",
+    "rotate": "Ruota",
+    "suspend": "Sospendi"
+  },
+  "activityTitle": "Attività per credenziale (30 giorni)",
+  "cols": {
+    "blocked": "Bloccate",
+    "calls": "Chiamate",
+    "credential": "Credenziale",
+    "gateway": "Gateway",
+    "last": "Ultima"
+  },
+  "credentialsHint": "Le chiavi API sono applicate dal gateway. Certificati e identità di workload sono un registro: il gateway inizierà a verificarli nella prossima fase.",
+  "credentialsTitle": "Credenziali",
+  "effective": {
+    "approvalNotRequired": "Estensione dell’accesso senza approvazione di una seconda persona (secondo le impostazioni dell’organizzazione e il ciclo di vita)",
+    "approvalRequired": "L’estensione dell’accesso richiede l’approvazione di una seconda persona",
+    "budget": "Budget",
+    "default": "predefinito",
+    "featureRules": "Regole di funzione",
+    "maxSensitivity": "Sensibilità massima dei dati",
+    "models": "Modelli consentiti",
+    "oversight": "supervisione umana",
+    "owner": "Responsabile tecnico",
+    "pii": "Protezione dei dati personali",
+    "piiProfile": "profilo PII",
+    "providers": "Fornitori",
+    "stage": "Fase",
+    "title": "Autorizzazioni effettive",
+    "tools": "Strumenti",
+    "toolsValue": "modalità {mode} · {total} nella policy · {we} scrittura/esecuzione"
+  },
+  "events": {
+    "credential_added": "Credenziale aggiunta",
+    "credential_revoked": "Credenziale revocata",
+    "key_issued": "Chiave API emessa",
+    "key_pending": "Chiave API in attesa di approvazione",
+    "key_reactivated": "Chiave API riattivata",
+    "key_revoked": "Chiave API revocata",
+    "key_rotated": "Rotazione della chiave API",
+    "key_suspended": "Chiave API sospesa",
+    "lifecycle_approved": "Cambio fase approvato",
+    "lifecycle_cancelled": "Richiesta di fase ritirata",
+    "lifecycle_pending": "Richiesta di cambio fase",
+    "lifecycle_rejected": "Cambio fase rifiutato",
+    "models_changed": "Modelli modificati",
+    "pii_changed": "Modalità di protezione dei dati modificata",
+    "request_approved": "Richiesta di accesso approvata",
+    "request_cancelled": "Richiesta di accesso ritirata",
+    "request_rejected": "Richiesta di accesso rifiutata",
+    "request_submitted": "Richiesta di estensione dell’accesso",
+    "tools_approved": "Policy degli strumenti approvata",
+    "tools_cancelled": "Richiesta sugli strumenti ritirata",
+    "tools_pending": "Richiesta sulla policy degli strumenti",
+    "tools_rejected": "Policy degli strumenti rifiutata"
+  },
+  "findings": {
+    "agent_no_owner": "L’agente non ha un responsabile tecnico",
+    "key_no_expiry": "La chiave {key}… non ha data di scadenza",
+    "key_no_owner": "La chiave {key}… non ha un responsabile tecnico",
+    "key_overdue_rotation": "Chiave {key}… più vecchia di {days} giorni senza rotazione",
+    "key_shared_all_agents": "La chiave {key}… non è associata a un agente: può chiamare qualsiasi agente dell’organizzazione",
+    "key_unused": "Chiave {key}… inutilizzata da oltre 30 giorni",
+    "model_unused": "Il modello {model} è consentito ma inutilizzato da 30 giorni",
+    "privileged_without_oversight": "Un agente in produzione accede a dati privilegiati senza supervisione umana",
+    "tools_write_execute_monitor": "{count} strumenti di scrittura/esecuzione mentre la policy degli strumenti è solo monitorata"
+  },
+  "findingsTitle": "Privilegio minimo — rilievi",
+  "form": {
+    "name": "Nome",
+    "thumbprint": "Impronta SHA-256 del certificato"
+  },
+  "historyTitle": "Cronologia degli accessi",
+  "hosted": "gateway ospitato",
+  "jwt": "sessione del pannello (JWT)",
+  "lastUsed": "ultimo uso",
+  "loading": "Caricamento…",
+  "newKeyHint": "Copiala ora: non la vedrai più. La vecchia chiave funziona ancora durante il periodo di sovrapposizione.",
+  "newKeyTitle": "Nuova chiave dopo la rotazione ({prefix}…)",
+  "noFindings": "Nessun rilievo: l’accesso rispetta il principio del privilegio minimo.",
+  "none": "Nessuno.",
+  "notVerified": "non verificata dal gateway",
+  "overview": {
+    "agentsTitle": "Agenti per rilievi",
+    "critical": "Rilievi critici",
+    "findingsCount": "rilievi: {n}",
+    "keys": "chiavi: {n}",
+    "major": "Rilievi rilevanti",
+    "pending": "Richieste da decidere",
+    "rotation": "Chiavi da ruotare",
+    "rotationSub": "più vecchie di {days} giorni",
+    "rotationTitle": "Chiavi da ruotare",
+    "sharedTitle": "Chiavi condivise da tutti gli agenti",
+    "subtitle": "Identità e credenziali degli agenti: rilievi sul privilegio minimo, chiavi da ruotare, chiavi condivise e richieste di estensione dell’accesso.",
+    "title": "Accesso degli agenti"
+  },
+  "pendingTitle": "Richieste di estensione dell’accesso",
+  "requestKinds": {
+    "key_activation": "Attivazione di una chiave API",
+    "models": "Nuovi modelli",
+    "pii_mode": "Modalità di protezione dei dati meno rigida"
+  },
+  "sensitivity": {
+    "confidential": "riservati",
+    "internal": "interni",
+    "privileged": "privilegiati",
+    "public": "pubblici"
+  },
+  "severity": {
+    "critical": "critico",
+    "major": "rilevante",
+    "minor": "minore"
+  },
+  "sources": {
+    "access": "accesso",
+    "lifecycle": "ciclo di vita",
+    "tools": "strumenti"
+  },
+  "stages": {
+    "assessment": "valutazione",
+    "pilot": "pilota",
+    "production": "produzione",
+    "proposed": "proposto",
+    "rejected": "respinto",
+    "retired": "ritirato"
+  },
+  "status": {
+    "active": "attiva",
+    "expired": "scaduta",
+    "pending": "in attesa di approvazione",
+    "rejected": "rifiutata",
+    "revoked": "revocata",
+    "rotated": "sostituita",
+    "rotating": "in sovrapposizione",
+    "suspended": "sospesa"
+  },
+  "suggest": {
+    "assign_owner": "Assegna un responsabile",
+    "bind_agent": "Associa la chiave a un agente",
+    "enforce_tools": "Applica la policy degli strumenti",
+    "remove_model": "Rimuovi il modello dai consentiti",
+    "require_oversight": "Attiva la supervisione umana",
+    "revoke": "Revoca",
+    "rotate": "Ruota la chiave"
+  },
+  "types": {
+    "api_key": "Chiave API",
+    "client_certificate": "Certificato client",
+    "workload_identity": "Identità di workload"
+  },
+  "viaRule": "tramite regola di funzione dell’agente {agent}"
+}

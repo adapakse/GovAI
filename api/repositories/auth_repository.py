@@ -16,9 +16,12 @@ async def list_api_keys() -> list:
     pool = get_pool()
     return await pool.fetch(
         """SELECT k.id, k.name, k.key_prefix, k.agent_id, a.name AS agent_name,
-                  k.expires_at, k.last_used_at, k.active, k.created_at, k.attribution, k.pilot
+                  k.expires_at, k.last_used_at, k.active, k.created_at, k.attribution, k.pilot,
+                  k.owner_user_id, COALESCE(ou.full_name, ou.email) AS owner_name, k.environment, k.rotated_at,
+                  k.rotated_from_id, k.revoked_at, k.suspended_at, k.approval_status
            FROM api_keys k
            LEFT JOIN agents a ON a.id = k.agent_id
+           LEFT JOIN users ou ON ou.id = k.owner_user_id
            ORDER BY k.created_at DESC""",
     )
 

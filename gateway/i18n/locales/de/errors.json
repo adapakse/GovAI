@@ -5,6 +5,8 @@
   "apiKeyAgentMismatch": "Dieser API-Schlüssel ist nicht dem Agenten '{agent_id}' zugeordnet.",
   "auth": {
     "actingNotAllowed": "Das Handeln im Kontext einer anderen Organisation erfordert Super-Administrator-Rechte.",
+    "credentialPendingApproval": "Der API-Schlüssel wartet auf die Freigabe durch eine zweite Person und ist noch nicht aktiv",
+    "credentialRotated": "Der API-Schlüssel wurde durch einen neuen ersetzt (Rotation) und die Übergangszeit ist abgelaufen — verwenden Sie den neuen Schlüssel",
     "invalidApiKey": "API-Schlüssel ungültig oder abgelaufen",
     "invalidToken": "Token ungültig oder abgelaufen",
     "missing": "Keine Autorisierung",

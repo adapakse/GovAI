@@ -14,6 +14,12 @@
     "cto": "CTO / IT"
   },
   "kpi": {
+    "access_keys_overdue": "Chei API de rotit",
+    "access_keys_unused": "Chei nefolosite de 30 de zile",
+    "access_keys_without_owner": "Chei fără responsabil tehnic",
+    "access_other_credentials": "Alte acreditări (certificate, identități de sarcină de lucru)",
+    "access_requests_pending": "Cereri de extindere a accesului",
+    "access_shared_keys": "Chei partajate de toți agenții",
     "actions_critical": "Acțiuni critice",
     "actions_open": "Acțiuni deschise",
     "actions_overdue": "Acțiuni întârziate",
@@ -143,6 +149,7 @@
     }
   },
   "pdf": {
+    "access_title": "Accesul agenților (identități și acreditări)",
     "actions_title": "Acțiuni corective",
     "approvals_title": "Cereri în așteptarea deciziei",
     "by_risk": "După risc",

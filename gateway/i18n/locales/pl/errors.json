@@ -5,6 +5,8 @@
   "apiKeyAgentMismatch": "Klucz API nie jest przypisany do agenta '{agent_id}'.",
   "auth": {
     "actingNotAllowed": "Działanie w kontekście innej organizacji wymaga uprawnień super-administratora.",
+    "credentialPendingApproval": "Klucz API czeka na akceptację drugiej osoby i jeszcze nie działa",
+    "credentialRotated": "Klucz API został zastąpiony nowym (rotacja), a okres nakładania minął — użyj nowego klucza",
     "invalidApiKey": "Klucz API nieprawidłowy lub wygasły",
     "invalidToken": "Token nieprawidłowy lub wygasły",
     "missing": "Brak autoryzacji",

@@ -1,0 +1,15 @@
+{
+  "errors": {
+    "agent_not_found": "Agente inexistente.",
+    "cancel_forbidden": "Só o autor pode retirar o pedido.",
+    "credential_not_found": "Credencial inexistente.",
+    "forbidden": "Não tem permissão para ver o acesso dos agentes.",
+    "invalid_thumbprint": "A impressão digital do certificado tem de ser um hash SHA-256 (64 caracteres hexadecimais).",
+    "key_not_active": "A chave não está ativa.",
+    "key_not_suspended": "A chave não está suspensa.",
+    "request_not_found": "Pedido inexistente.",
+    "request_not_pending": "O pedido já não aguarda decisão.",
+    "self_approval": "Não pode aprovar o seu próprio pedido de acesso.",
+    "workload_fields": "Uma identidade de carga de trabalho requer emissor (issuer) e sujeito (subject)."
+  }
+}

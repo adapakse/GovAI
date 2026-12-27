@@ -1,0 +1,159 @@
+{
+  "actions": {
+    "addCredential": "Nachweis hinzufügen",
+    "approve": "Genehmigen",
+    "hide": "Ausblenden",
+    "reactivate": "Reaktivieren",
+    "reject": "Ablehnen",
+    "revoke": "Widerrufen",
+    "rotate": "Rotieren",
+    "suspend": "Sperren"
+  },
+  "activityTitle": "Aktivität je Berechtigungsnachweis (30 Tage)",
+  "cols": {
+    "blocked": "Blockiert",
+    "calls": "Aufrufe",
+    "credential": "Nachweis",
+    "gateway": "Gateway",
+    "last": "Zuletzt"
+  },
+  "credentialsHint": "API-Schlüssel werden vom Gateway durchgesetzt. Zertifikate und Workload-Identitäten sind ein Register — das Gateway prüft sie ab der nächsten Stufe.",
+  "credentialsTitle": "Berechtigungsnachweise",
+  "effective": {
+    "approvalNotRequired": "Zugriffserweiterung ohne Freigabe durch eine zweite Person (gemäß Organisationseinstellungen und Lebenszyklus)",
+    "approvalRequired": "Eine Zugriffserweiterung erfordert die Freigabe durch eine zweite Person",
+    "budget": "Budget",
+    "default": "Standard",
+    "featureRules": "Funktionsregeln",
+    "maxSensitivity": "Max. Datensensibilität",
+    "models": "Zulässige Modelle",
+    "oversight": "menschliche Aufsicht",
+    "owner": "Technisch verantwortlich",
+    "pii": "Schutz personenbezogener Daten",
+    "piiProfile": "PII-Profil",
+    "providers": "Anbieter",
+    "stage": "Phase",
+    "title": "Wirksame Berechtigungen",
+    "tools": "Werkzeuge",
+    "toolsValue": "Modus {mode} · {total} in der Richtlinie · {we} Schreiben/Ausführen"
+  },
+  "events": {
+    "credential_added": "Nachweis hinzugefügt",
+    "credential_revoked": "Nachweis widerrufen",
+    "key_issued": "API-Schlüssel ausgegeben",
+    "key_pending": "API-Schlüssel wartet auf Freigabe",
+    "key_reactivated": "API-Schlüssel reaktiviert",
+    "key_revoked": "API-Schlüssel widerrufen",
+    "key_rotated": "API-Schlüssel rotiert",
+    "key_suspended": "API-Schlüssel gesperrt",
+    "lifecycle_approved": "Phasenwechsel genehmigt",
+    "lifecycle_cancelled": "Phasenantrag zurückgezogen",
+    "lifecycle_pending": "Antrag auf Phasenwechsel",
+    "lifecycle_rejected": "Phasenwechsel abgelehnt",
+    "models_changed": "Modelle geändert",
+    "pii_changed": "Datenschutzmodus geändert",
+    "request_approved": "Zugriffsantrag genehmigt",
+    "request_cancelled": "Zugriffsantrag zurückgezogen",
+    "request_rejected": "Zugriffsantrag abgelehnt",
+    "request_submitted": "Zugriffserweiterung beantragt",
+    "tools_approved": "Werkzeugrichtlinie genehmigt",
+    "tools_cancelled": "Werkzeugantrag zurückgezogen",
+    "tools_pending": "Antrag zur Werkzeugrichtlinie",
+    "tools_rejected": "Werkzeugrichtlinie abgelehnt"
+  },
+  "findings": {
+    "agent_no_owner": "Der Agent hat keinen technisch Verantwortlichen",
+    "key_no_expiry": "Schlüssel {key}… hat kein Ablaufdatum",
+    "key_no_owner": "Schlüssel {key}… hat keinen technisch Verantwortlichen",
+    "key_overdue_rotation": "Schlüssel {key}… älter als {days} Tage ohne Rotation",
+    "key_shared_all_agents": "Schlüssel {key}… ist keinem Agenten zugeordnet — er kann jeden Agenten der Organisation aufrufen",
+    "key_unused": "Schlüssel {key}… seit über 30 Tagen ungenutzt",
+    "model_unused": "Modell {model} ist zulässig, aber seit 30 Tagen ungenutzt",
+    "privileged_without_oversight": "Ein Produktionsagent hat ohne menschliche Aufsicht Zugriff auf privilegierte Daten",
+    "tools_write_execute_monitor": "{count} Schreib-/Ausführungswerkzeuge, während die Werkzeugrichtlinie nur beobachtet wird"
+  },
+  "findingsTitle": "Minimale Rechte — Befunde",
+  "form": {
+    "name": "Name",
+    "thumbprint": "SHA-256-Fingerabdruck des Zertifikats"
+  },
+  "historyTitle": "Zugriffsverlauf",
+  "hosted": "gehostetes Gateway",
+  "jwt": "Panel-Sitzung (JWT)",
+  "lastUsed": "zuletzt verwendet",
+  "loading": "Wird geladen…",
+  "newKeyHint": "Kopieren Sie ihn jetzt — er wird nicht erneut angezeigt. Der alte Schlüssel funktioniert während der Übergangszeit weiter.",
+  "newKeyTitle": "Neuer Schlüssel nach Rotation ({prefix}…)",
+  "noFindings": "Keine Befunde — der Zugriff folgt dem Prinzip der minimalen Rechte.",
+  "none": "Keine.",
+  "notVerified": "vom Gateway nicht geprüft",
+  "overview": {
+    "agentsTitle": "Agenten nach Befunden",
+    "critical": "Kritische Befunde",
+    "findingsCount": "Befunde: {n}",
+    "keys": "Schlüssel: {n}",
+    "major": "Wesentliche Befunde",
+    "pending": "Anträge zur Entscheidung",
+    "rotation": "Schlüssel zur Rotation",
+    "rotationSub": "älter als {days} Tage",
+    "rotationTitle": "Schlüssel zur Rotation fällig",
+    "sharedTitle": "Von allen Agenten geteilte Schlüssel",
+    "subtitle": "Identitäten und Berechtigungsnachweise der Agenten: Befunde zu minimalen Rechten, Schlüssel zur Rotation, geteilte Schlüssel und Anträge auf Zugriffserweiterung.",
+    "title": "Zugriff der Agenten"
+  },
+  "pendingTitle": "Anträge auf Zugriffserweiterung",
+  "requestKinds": {
+    "key_activation": "Aktivierung eines API-Schlüssels",
+    "models": "Neue Modelle",
+    "pii_mode": "Weniger strenger Datenschutzmodus"
+  },
+  "sensitivity": {
+    "confidential": "vertraulich",
+    "internal": "intern",
+    "privileged": "privilegiert",
+    "public": "öffentlich"
+  },
+  "severity": {
+    "critical": "kritisch",
+    "major": "wesentlich",
+    "minor": "gering"
+  },
+  "sources": {
+    "access": "Zugriff",
+    "lifecycle": "Lebenszyklus",
+    "tools": "Werkzeuge"
+  },
+  "stages": {
+    "assessment": "Bewertung",
+    "pilot": "Pilot",
+    "production": "Produktion",
+    "proposed": "vorgeschlagen",
+    "rejected": "abgelehnt",
+    "retired": "stillgelegt"
+  },
+  "status": {
+    "active": "aktiv",
+    "expired": "abgelaufen",
+    "pending": "wartet auf Freigabe",
+    "rejected": "abgelehnt",
+    "revoked": "widerrufen",
+    "rotated": "ersetzt",
+    "rotating": "in Übergangszeit",
+    "suspended": "gesperrt"
+  },
+  "suggest": {
+    "assign_owner": "Verantwortlichen zuweisen",
+    "bind_agent": "Schlüssel einem Agenten zuordnen",
+    "enforce_tools": "Werkzeugrichtlinie durchsetzen",
+    "remove_model": "Modell aus den zulässigen entfernen",
+    "require_oversight": "Menschliche Aufsicht aktivieren",
+    "revoke": "Widerrufen",
+    "rotate": "Schlüssel rotieren"
+  },
+  "types": {
+    "api_key": "API-Schlüssel",
+    "client_certificate": "Client-Zertifikat",
+    "workload_identity": "Workload-Identität"
+  },
+  "viaRule": "über Funktionsregel des Agenten {agent}"
+}

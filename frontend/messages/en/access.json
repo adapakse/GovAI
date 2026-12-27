@@ -1,0 +1,159 @@
+{
+  "actions": {
+    "addCredential": "Add credential",
+    "approve": "Approve",
+    "hide": "Hide",
+    "reactivate": "Reactivate",
+    "reject": "Reject",
+    "revoke": "Revoke",
+    "rotate": "Rotate",
+    "suspend": "Suspend"
+  },
+  "activityTitle": "Activity by credential (30 days)",
+  "cols": {
+    "blocked": "Blocked",
+    "calls": "Calls",
+    "credential": "Credential",
+    "gateway": "Gateway",
+    "last": "Last"
+  },
+  "credentialsHint": "API keys are enforced by the gateway. Certificates and workload identities are a register — the gateway will start verifying them in the next stage.",
+  "credentialsTitle": "Credentials",
+  "effective": {
+    "approvalNotRequired": "Extending access needs no second-person approval (per organisation settings and lifecycle)",
+    "approvalRequired": "Extending access requires approval by a second person",
+    "budget": "Budget",
+    "default": "default",
+    "featureRules": "Feature rules",
+    "maxSensitivity": "Max data sensitivity",
+    "models": "Allowed models",
+    "oversight": "human oversight",
+    "owner": "Technical owner",
+    "pii": "Personal data protection",
+    "piiProfile": "PII profile",
+    "providers": "Providers",
+    "stage": "Stage",
+    "title": "Effective permissions",
+    "tools": "Tools",
+    "toolsValue": "{mode} mode · {total} in policy · {we} write/execute"
+  },
+  "events": {
+    "credential_added": "Credential added",
+    "credential_revoked": "Credential revoked",
+    "key_issued": "API key issued",
+    "key_pending": "API key awaiting approval",
+    "key_reactivated": "API key reactivated",
+    "key_revoked": "API key revoked",
+    "key_rotated": "API key rotated",
+    "key_suspended": "API key suspended",
+    "lifecycle_approved": "Stage change approved",
+    "lifecycle_cancelled": "Stage request withdrawn",
+    "lifecycle_pending": "Stage change request",
+    "lifecycle_rejected": "Stage change rejected",
+    "models_changed": "Models changed",
+    "pii_changed": "Data protection mode changed",
+    "request_approved": "Access request approved",
+    "request_cancelled": "Access request withdrawn",
+    "request_rejected": "Access request rejected",
+    "request_submitted": "Access extension requested",
+    "tools_approved": "Tool policy approved",
+    "tools_cancelled": "Tool request withdrawn",
+    "tools_pending": "Tool policy request",
+    "tools_rejected": "Tool policy rejected"
+  },
+  "findings": {
+    "agent_no_owner": "The agent has no technical owner",
+    "key_no_expiry": "Key {key}… has no expiry date",
+    "key_no_owner": "Key {key}… has no technical owner",
+    "key_overdue_rotation": "Key {key}… older than {days} days without rotation",
+    "key_shared_all_agents": "Key {key}… is not bound to an agent — it can call any agent in the organisation",
+    "key_unused": "Key {key}… unused for over 30 days",
+    "model_unused": "Model {model} is allowed but unused for 30 days",
+    "privileged_without_oversight": "A production agent can access privileged data without human oversight",
+    "tools_write_execute_monitor": "{count} write/execute tools while the tool policy is only monitored"
+  },
+  "findingsTitle": "Least privilege — findings",
+  "form": {
+    "name": "Name",
+    "thumbprint": "Certificate SHA-256 thumbprint"
+  },
+  "historyTitle": "Access history",
+  "hosted": "hosted gateway",
+  "jwt": "panel session (JWT)",
+  "lastUsed": "last used",
+  "loading": "Loading…",
+  "newKeyHint": "Copy it now — you will not see it again. The old key keeps working during the overlap period.",
+  "newKeyTitle": "New key after rotation ({prefix}…)",
+  "noFindings": "No issues — access follows the least-privilege principle.",
+  "none": "None.",
+  "notVerified": "not verified by the gateway",
+  "overview": {
+    "agentsTitle": "Agents by findings",
+    "critical": "Critical findings",
+    "findingsCount": "findings: {n}",
+    "keys": "keys: {n}",
+    "major": "Major findings",
+    "pending": "Requests to decide",
+    "rotation": "Keys to rotate",
+    "rotationSub": "older than {days} days",
+    "rotationTitle": "Keys due for rotation",
+    "sharedTitle": "Keys shared by all agents",
+    "subtitle": "Agent identities and credentials: least-privilege findings, keys due for rotation, shared keys and access extension requests.",
+    "title": "Agent access"
+  },
+  "pendingTitle": "Access extension requests",
+  "requestKinds": {
+    "key_activation": "API key activation",
+    "models": "New models",
+    "pii_mode": "Less strict data protection mode"
+  },
+  "sensitivity": {
+    "confidential": "confidential",
+    "internal": "internal",
+    "privileged": "privileged",
+    "public": "public"
+  },
+  "severity": {
+    "critical": "critical",
+    "major": "major",
+    "minor": "minor"
+  },
+  "sources": {
+    "access": "access",
+    "lifecycle": "lifecycle",
+    "tools": "tools"
+  },
+  "stages": {
+    "assessment": "assessment",
+    "pilot": "pilot",
+    "production": "production",
+    "proposed": "proposed",
+    "rejected": "rejected",
+    "retired": "retired"
+  },
+  "status": {
+    "active": "active",
+    "expired": "expired",
+    "pending": "awaiting approval",
+    "rejected": "rejected",
+    "revoked": "revoked",
+    "rotated": "replaced",
+    "rotating": "in overlap period",
+    "suspended": "suspended"
+  },
+  "suggest": {
+    "assign_owner": "Assign an owner",
+    "bind_agent": "Bind the key to an agent",
+    "enforce_tools": "Enforce the tool policy",
+    "remove_model": "Remove the model from allowed",
+    "require_oversight": "Enable human oversight",
+    "revoke": "Revoke",
+    "rotate": "Rotate the key"
+  },
+  "types": {
+    "api_key": "API key",
+    "client_certificate": "Client certificate",
+    "workload_identity": "Workload identity"
+  },
+  "viaRule": "via feature rule of agent {agent}"
+}

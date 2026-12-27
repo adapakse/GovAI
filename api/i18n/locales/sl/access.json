@@ -1,0 +1,15 @@
+{
+  "errors": {
+    "agent_not_found": "Takega agenta ni.",
+    "cancel_forbidden": "Zahtevo lahko umakne samo njen avtor.",
+    "credential_not_found": "Takih poverilnic ni.",
+    "forbidden": "Nimate dovoljenja za ogled dostopa agentov.",
+    "invalid_thumbprint": "Prstni odtis potrdila mora biti zgoščena vrednost SHA-256 (64 šestnajstiških znakov).",
+    "key_not_active": "Ključ ni aktiven.",
+    "key_not_suspended": "Ključ ni začasno ustavljen.",
+    "request_not_found": "Take zahteve ni.",
+    "request_not_pending": "Zahteva ne čaka več na odločitev.",
+    "self_approval": "Lastne zahteve za dostop ne morete odobriti.",
+    "workload_fields": "Identiteta delovne obremenitve zahteva izdajatelja (issuer) in subjekt (subject)."
+  }
+}

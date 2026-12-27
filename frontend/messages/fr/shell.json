@@ -24,6 +24,7 @@
     "title": "Mes paramètres"
   },
   "nav": {
+    "access": "Accès des agents",
     "admin": "Admin",
     "agents": "Agents",
     "apiKeys": "Clés API",

@@ -14,6 +14,12 @@
     "cto": "CTO / TI"
   },
   "kpi": {
+    "access_keys_overdue": "Chaves API a rodar",
+    "access_keys_unused": "Chaves sem uso há 30 dias",
+    "access_keys_without_owner": "Chaves sem responsável técnico",
+    "access_other_credentials": "Outras credenciais (certificados, identidades de carga de trabalho)",
+    "access_requests_pending": "Pedidos de alargamento de acesso",
+    "access_shared_keys": "Chaves partilhadas por todos os agentes",
     "actions_critical": "Ações críticas",
     "actions_open": "Ações em aberto",
     "actions_overdue": "Ações em atraso",
@@ -143,6 +149,7 @@
     }
   },
   "pdf": {
+    "access_title": "Acesso dos agentes (identidades e credenciais)",
     "actions_title": "Ações corretivas",
     "approvals_title": "Pedidos a aguardar decisão",
     "by_risk": "Por risco",

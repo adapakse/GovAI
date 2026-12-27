@@ -24,6 +24,7 @@
     "title": "As minhas definições"
   },
   "nav": {
+    "access": "Acesso dos agentes",
     "admin": "Administração",
     "agents": "Agentes",
     "apiKeys": "Chaves de API",

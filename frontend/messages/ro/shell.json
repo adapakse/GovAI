@@ -24,6 +24,7 @@
     "title": "Setările mele"
   },
   "nav": {
+    "access": "Accesul agenților",
     "admin": "Administrare",
     "agents": "Agenți",
     "apiKeys": "Chei API",

@@ -1,0 +1,15 @@
+{
+  "errors": {
+    "agent_not_found": "Agent introuvable.",
+    "cancel_forbidden": "Seul le demandeur peut retirer la demande.",
+    "credential_not_found": "Identifiant introuvable.",
+    "forbidden": "Vous n’êtes pas autorisé à consulter l’accès des agents.",
+    "invalid_thumbprint": "L’empreinte du certificat doit être un hachage SHA-256 (64 caractères hexadécimaux).",
+    "key_not_active": "La clé n’est pas active.",
+    "key_not_suspended": "La clé n’est pas suspendue.",
+    "request_not_found": "Demande introuvable.",
+    "request_not_pending": "La demande n’attend plus de décision.",
+    "self_approval": "Vous ne pouvez pas approuver votre propre demande d’accès.",
+    "workload_fields": "Une identité de charge de travail requiert un émetteur (issuer) et un sujet (subject)."
+  }
+}

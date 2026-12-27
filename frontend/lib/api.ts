@@ -491,6 +491,7 @@ export interface Workspace {
   reviews_overdue?: { id: string; name: string; risk_level: RiskLevel; next_review_date: string; system_id: string | null }[];
   incidents?: WorkspaceIncidents; kris?: WorkspaceKris;
   regulatory?: RegulatoryOverview;
+  access?: { keys_overdue_rotation: number; shared_keys: number; keys_unused: number; keys_without_owner: number; requests_pending: number; other_credentials: number };
 }
 // Migawki pakietów (039): zamrożony stan widoku roli z datą, różnica do poprzedniej, PDF
 export interface SnapshotDiffEntry { previous: number; current: number; delta: number }
@@ -844,7 +845,56 @@ export interface ToolsOverview {
   lgw_min_version: string;
 }
 
+// Tożsamości agentów (051): efektywne uprawnienia, poświadczenia, ustalenia najmniejszych uprawnień, wnioski, historia
+export type CredentialStatus = 'active' | 'rotating' | 'pending' | 'suspended' | 'rotated' | 'expired' | 'revoked' | 'rejected';
+export interface AccessCredential {
+  id: string; type: 'api_key' | 'client_certificate' | 'workload_identity'; name: string; status: CredentialStatus;
+  prefix?: string; agent_id?: string | null; agent_name?: string | null; direct?: boolean; pilot?: boolean;
+  environment: string | null; owner_user_id: string | null; owner_name: string | null; expires_at: string | null;
+  last_used_at?: string | null; created_at: string | null; rotated_at?: string | null;
+  issuer?: string | null; subject?: string | null; audience?: string | null; cert_thumbprint?: string | null; verified_by_gateway?: boolean;
+}
+export interface AccessFinding { code: string; severity: 'critical' | 'major' | 'minor'; action: string; params: Record<string, string | number> }
+export interface AccessRequest {
+  id: string; agent_id: string; agent_name: string; kind: 'key_activation' | 'models' | 'pii_mode'; change: Record<string, unknown>;
+  previous: Record<string, unknown>; api_key_id: string | null; note: string | null; status: string; requested_by: string | null;
+  requested_by_name: string | null; decided_by_name: string | null; decided_at: string | null; decision_note: string | null; created_at: string;
+}
+export interface AgentAccess {
+  agent: { id: string; name: string; status: string; risk_level: string; lifecycle_stage: string | null; system_name: string | null;
+           owner_user_id: string | null; owner_name: string | null; technical_contact_email: string | null };
+  models: { default: string | null; allowed: string[]; used: { model: string; calls: number; last_at: string | null }[]; unused: string[] };
+  providers: { id: string; name: string; type: string; models: string[]; max_data_sensitivity: string; healthy: boolean; platform: boolean }[];
+  data: { max_sensitivity: string | null; pii_mode: string | null; pii_profile: boolean; requires_oversight: boolean };
+  tools: { mode: string; default: string; total: number; write_execute: number; denied: number };
+  budget: { monthly_eur: number | null; enforcement: string | null };
+  credentials: AccessCredential[]; shared_keys: AccessCredential[]; feature_rules: number; requires_approval: boolean;
+  findings: AccessFinding[]; pending_requests: AccessRequest[];
+}
+export interface AccessHistoryItem { at: string; source: 'access' | 'tools' | 'lifecycle'; kind: string; detail: Record<string, unknown>; ref: string | null; actor_name: string | null }
+export interface AccessActivity { api_key_id: string | null; prefix: string | null; key_name: string | null; gateway: string | null; calls: number; blocked: number; last_at: string | null }
+export interface AccessOverview {
+  totals: { critical: number; major: number; minor: number };
+  agents: { id: string; name: string; status: string; lifecycle_stage: string | null; keys: number; findings: AccessFinding[]; worst: 'critical' | 'major' | 'minor' | null }[];
+  keys_overdue_rotation: AccessCredential[]; shared_keys: AccessCredential[]; pending: AccessRequest[]; key_max_age_days: number;
+}
+
 export const api = {
+  access: {
+    get: (agentId: string) => get<AgentAccess>(`/agents/${agentId}/access`),
+    history: (agentId: string) => get<AccessHistoryItem[]>(`/agents/${agentId}/access/history`),
+    activity: (agentId: string) => get<AccessActivity[]>(`/agents/${agentId}/access/activity`),
+    overview: () => get<AccessOverview>('/access/overview'),
+    addCredential: (agentId: string, body: { kind: 'client_certificate' | 'workload_identity'; name: string; cert_thumbprint?: string; issuer?: string; subject?: string; audience?: string }) =>
+      post<{ id: string }>(`/agents/${agentId}/credentials`, body),
+    revokeCredential: (agentId: string, id: string) => post<{ status: string }>(`/agents/${agentId}/credentials/${id}/revoke`),
+    rotate: (keyId: string) => post<{ key: string; id: string; key_prefix: string; old_key_id: string; overlap_hours: number }>(`/auth/api-keys/${keyId}/rotate`),
+    suspend: (keyId: string) => post<AccessCredential>(`/auth/api-keys/${keyId}/suspend`),
+    reactivate: (keyId: string) => post<AccessCredential | { status: string; request_id: string }>(`/auth/api-keys/${keyId}/reactivate`),
+    revokeKey: (keyId: string) => del<{ message: string }>(`/auth/api-keys/${keyId}`),
+    approve: (id: string, note?: string) => post<AccessRequest>(`/access/requests/${id}/approve`, { note }),
+    reject: (id: string, note?: string) => post<AccessRequest>(`/access/requests/${id}/reject`, { note }),
+  },
   tools: {
     get: (agentId: string) => get<ToolsState>(`/agents/${agentId}/tools`),
     observed: (agentId: string) => get<ToolsObserved>(`/agents/${agentId}/tools/observed`),

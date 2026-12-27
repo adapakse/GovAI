@@ -1,0 +1,15 @@
+{
+  "errors": {
+    "agent_not_found": "Nie ma takiego agenta.",
+    "cancel_forbidden": "Wniosek może wycofać tylko jego autor.",
+    "credential_not_found": "Nie ma takiego poświadczenia.",
+    "forbidden": "Brak uprawnień do podglądu dostępu agentów.",
+    "invalid_thumbprint": "Odcisk certyfikatu musi być skrótem SHA-256 (64 znaki szesnastkowe).",
+    "key_not_active": "Klucz nie jest aktywny.",
+    "key_not_suspended": "Klucz nie jest zawieszony.",
+    "request_not_found": "Nie ma takiego wniosku.",
+    "request_not_pending": "Wniosek nie czeka już na decyzję.",
+    "self_approval": "Nie możesz zatwierdzić własnego wniosku o rozszerzenie dostępu.",
+    "workload_fields": "Tożsamość obciążenia wymaga wystawcy (issuer) i podmiotu (subject)."
+  }
+}

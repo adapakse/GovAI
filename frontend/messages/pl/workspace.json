@@ -43,6 +43,8 @@
     }
   },
   "kpi": {
+    "access": "Dostęp agentów",
+    "accessSub": "{rotation} kluczy do rotacji · {shared} wspólnych · {pending} wniosków",
     "actionsOpen": "Otwarte działania",
     "actionsSub": "{overdue} po terminie · {critical} krytycznych",
     "approvals": "Wnioski do decyzji",

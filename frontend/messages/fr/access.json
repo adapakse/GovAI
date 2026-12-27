@@ -1,0 +1,159 @@
+{
+  "actions": {
+    "addCredential": "Ajouter un identifiant",
+    "approve": "Approuver",
+    "hide": "Masquer",
+    "reactivate": "Réactiver",
+    "reject": "Refuser",
+    "revoke": "Révoquer",
+    "rotate": "Renouveler",
+    "suspend": "Suspendre"
+  },
+  "activityTitle": "Activité par identifiant (30 jours)",
+  "cols": {
+    "blocked": "Bloqués",
+    "calls": "Appels",
+    "credential": "Identifiant",
+    "gateway": "Passerelle",
+    "last": "Dernier"
+  },
+  "credentialsHint": "La passerelle applique les clés API. Les certificats et identités de charge de travail sont un registre — la passerelle les vérifiera à l’étape suivante.",
+  "credentialsTitle": "Identifiants",
+  "effective": {
+    "approvalNotRequired": "Extension d’accès sans approbation d’une seconde personne (selon les paramètres de l’organisation et le cycle de vie)",
+    "approvalRequired": "Étendre l’accès nécessite l’approbation d’une seconde personne",
+    "budget": "Budget",
+    "default": "par défaut",
+    "featureRules": "Règles de fonction",
+    "maxSensitivity": "Sensibilité maximale des données",
+    "models": "Modèles autorisés",
+    "oversight": "supervision humaine",
+    "owner": "Responsable technique",
+    "pii": "Protection des données personnelles",
+    "piiProfile": "profil PII",
+    "providers": "Fournisseurs",
+    "stage": "Étape",
+    "title": "Autorisations effectives",
+    "tools": "Outils",
+    "toolsValue": "mode {mode} · {total} dans la politique · {we} écriture/exécution"
+  },
+  "events": {
+    "credential_added": "Identifiant ajouté",
+    "credential_revoked": "Identifiant révoqué",
+    "key_issued": "Clé API émise",
+    "key_pending": "Clé API en attente d’approbation",
+    "key_reactivated": "Clé API réactivée",
+    "key_revoked": "Clé API révoquée",
+    "key_rotated": "Renouvellement de clé API",
+    "key_suspended": "Clé API suspendue",
+    "lifecycle_approved": "Changement d’étape approuvé",
+    "lifecycle_cancelled": "Demande d’étape retirée",
+    "lifecycle_pending": "Demande de changement d’étape",
+    "lifecycle_rejected": "Changement d’étape refusé",
+    "models_changed": "Modèles modifiés",
+    "pii_changed": "Mode de protection des données modifié",
+    "request_approved": "Demande d’accès approuvée",
+    "request_cancelled": "Demande d’accès retirée",
+    "request_rejected": "Demande d’accès refusée",
+    "request_submitted": "Demande d’extension d’accès",
+    "tools_approved": "Politique des outils approuvée",
+    "tools_cancelled": "Demande sur les outils retirée",
+    "tools_pending": "Demande de politique des outils",
+    "tools_rejected": "Politique des outils refusée"
+  },
+  "findings": {
+    "agent_no_owner": "L’agent n’a pas de responsable technique",
+    "key_no_expiry": "La clé {key}… n’a pas de date d’expiration",
+    "key_no_owner": "La clé {key}… n’a pas de responsable technique",
+    "key_overdue_rotation": "Clé {key}… de plus de {days} jours sans renouvellement",
+    "key_shared_all_agents": "La clé {key}… n’est liée à aucun agent — elle peut appeler n’importe quel agent de l’organisation",
+    "key_unused": "Clé {key}… inutilisée depuis plus de 30 jours",
+    "model_unused": "Le modèle {model} est autorisé mais inutilisé depuis 30 jours",
+    "privileged_without_oversight": "Un agent en production accède à des données privilégiées sans supervision humaine",
+    "tools_write_execute_monitor": "{count} outils d’écriture/exécution alors que la politique des outils est seulement observée"
+  },
+  "findingsTitle": "Moindre privilège — constats",
+  "form": {
+    "name": "Nom",
+    "thumbprint": "Empreinte SHA-256 du certificat"
+  },
+  "historyTitle": "Historique des accès",
+  "hosted": "passerelle hébergée",
+  "jwt": "session du panneau (JWT)",
+  "lastUsed": "dernière utilisation",
+  "loading": "Chargement…",
+  "newKeyHint": "Copiez-la maintenant — elle ne sera plus affichée. L’ancienne clé fonctionne encore pendant la période de chevauchement.",
+  "newKeyTitle": "Nouvelle clé après renouvellement ({prefix}…)",
+  "noFindings": "Aucun constat — l’accès respecte le principe du moindre privilège.",
+  "none": "Aucun.",
+  "notVerified": "non vérifié par la passerelle",
+  "overview": {
+    "agentsTitle": "Agents par constats",
+    "critical": "Constats critiques",
+    "findingsCount": "constats : {n}",
+    "keys": "clés : {n}",
+    "major": "Constats majeurs",
+    "pending": "Demandes à trancher",
+    "rotation": "Clés à renouveler",
+    "rotationSub": "de plus de {days} jours",
+    "rotationTitle": "Clés à renouveler",
+    "sharedTitle": "Clés partagées par tous les agents",
+    "subtitle": "Identités et identifiants des agents : constats de moindre privilège, clés à renouveler, clés partagées et demandes d’extension d’accès.",
+    "title": "Accès des agents"
+  },
+  "pendingTitle": "Demandes d’extension d’accès",
+  "requestKinds": {
+    "key_activation": "Activation d’une clé API",
+    "models": "Nouveaux modèles",
+    "pii_mode": "Mode de protection des données moins strict"
+  },
+  "sensitivity": {
+    "confidential": "confidentielles",
+    "internal": "internes",
+    "privileged": "privilégiées",
+    "public": "publiques"
+  },
+  "severity": {
+    "critical": "critique",
+    "major": "majeur",
+    "minor": "mineur"
+  },
+  "sources": {
+    "access": "accès",
+    "lifecycle": "cycle de vie",
+    "tools": "outils"
+  },
+  "stages": {
+    "assessment": "évaluation",
+    "pilot": "pilote",
+    "production": "production",
+    "proposed": "proposé",
+    "rejected": "rejeté",
+    "retired": "retiré"
+  },
+  "status": {
+    "active": "active",
+    "expired": "expirée",
+    "pending": "en attente d’approbation",
+    "rejected": "refusée",
+    "revoked": "révoquée",
+    "rotated": "remplacée",
+    "rotating": "en chevauchement",
+    "suspended": "suspendue"
+  },
+  "suggest": {
+    "assign_owner": "Désigner un responsable",
+    "bind_agent": "Lier la clé à un agent",
+    "enforce_tools": "Appliquer la politique des outils",
+    "remove_model": "Retirer le modèle des autorisés",
+    "require_oversight": "Activer la supervision humaine",
+    "revoke": "Révoquer",
+    "rotate": "Renouveler la clé"
+  },
+  "types": {
+    "api_key": "Clé API",
+    "client_certificate": "Certificat client",
+    "workload_identity": "Identité de charge de travail"
+  },
+  "viaRule": "via la règle de fonction de l’agent {agent}"
+}

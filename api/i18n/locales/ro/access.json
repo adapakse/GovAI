@@ -1,0 +1,15 @@
+{
+  "errors": {
+    "agent_not_found": "Nu există un astfel de agent.",
+    "cancel_forbidden": "Doar solicitantul poate retrage cererea.",
+    "credential_not_found": "Nu există o astfel de acreditare.",
+    "forbidden": "Nu aveți permisiunea de a vedea accesul agenților.",
+    "invalid_thumbprint": "Amprenta certificatului trebuie să fie un hash SHA-256 (64 de caractere hexazecimale).",
+    "key_not_active": "Cheia nu este activă.",
+    "key_not_suspended": "Cheia nu este suspendată.",
+    "request_not_found": "Nu există o astfel de cerere.",
+    "request_not_pending": "Cererea nu mai așteaptă o decizie.",
+    "self_approval": "Nu vă puteți aproba propria cerere de acces.",
+    "workload_fields": "O identitate de sarcină de lucru necesită emitent (issuer) și subiect (subject)."
+  }
+}

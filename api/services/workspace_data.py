@@ -40,6 +40,10 @@ async def build(kind: str) -> dict:
         out["actions"] = await repo.actions_overview()
         out["incidents"] = await incidents_repo.overview(list(TECHNICAL_KINDS))
         out["kris"] = await kri_repo.overview(["technical"])
+        # tożsamości agentów (051): klucze do rotacji, wspólne, nieużywane, bez właściciela, wnioski o rozszerzenie
+        from repositories import access_repository as access_repo
+        from services import settings_service as _settings
+        out["access"] = await access_repo.summary(_settings.get_int("access.key_max_age_days", 180))
     elif kind == "ceo":
         out["approvals"] = [a for a in await repo.pending_approvals_by_gate() if "production" in (a["pending_gates"] or [])]
         out["risks"] = await repo.risks_overview()

@@ -30,6 +30,7 @@ async def list_audit(
     date_to: Optional[datetime] = Query(None, alias="to"),
     feature: Optional[str] = Query(None, max_length=64),
     pii_category: Optional[str] = Query(None, max_length=40),
+    credential_id: Optional[str] = Query(None, max_length=64),
     user: CurrentUser = Depends(_AUDIT_ROLES),
 ):
     """Dziennik audytowy z filtrowaniem: okres (from/to ISO z godziną albo days), agent, zdarzenie, wynik,
@@ -52,6 +53,7 @@ async def list_audit(
         date_to=date_to,
         feature=feature or None,
         pii_category=pii_category or None,
+        credential_id=credential_id or None,
     )
     return [_row_to_dict(r, keep_metadata=False) for r in rows]
 
@@ -138,7 +140,20 @@ async def _trace(rows) -> dict:
     incidents = []
     for cid in sorted({str(r["call_id"]) for r in rows})[:20]:
         incidents.extend(await audit_repo.incidents_for_call(cid))
-    return {"calls": sorted({str(r["call_id"]) for r in rows}), "task_ids": task_ids,
+    # tożsamość (051): poświadczenia, które wykonały wywołania — id klucza z atrybucji bramki (E8.2), prefiks, nazwa
+    key_ids = sorted({str(((r["metadata"] or {}).get("attribution") or {}).get("api_key_id") or "") for r in rows} - {""})
+    credentials = []
+    if key_ids:
+        from repositories import access_repository as access_repo
+        for kid in key_ids[:10]:
+            try:
+                k = await access_repo.get_key(kid)
+            except Exception:
+                k = None
+            if k is not None:
+                credentials.append({"id": kid, "type": "api_key", "prefix": k["key_prefix"], "name": k["name"],
+                                    "agent_name": k["agent_name"]})
+    return {"calls": sorted({str(r["call_id"]) for r in rows}), "task_ids": task_ids, "credentials": credentials,
             "steps": _trace_steps(rows, oversight, providers),
             "incidents": [{**dict(i), "id": str(i["id"]), "number": f"INC-{int(i['seq']):04d}"} for i in incidents],
             "note": "tools_observed"}

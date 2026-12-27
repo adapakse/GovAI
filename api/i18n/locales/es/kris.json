@@ -21,6 +21,7 @@
     "error_ratio": "Proporción de errores",
     "evidence_expired": "Evidencias vencidas",
     "high_risk_without_validation": "Sistemas de alto riesgo sin validación",
+    "keys_overdue_rotation": "Claves API pendientes de rotación",
     "oversight_pending_age_h": "Caso de supervisión pendiente más antiguo (h)",
     "pii_detections": "Detecciones de PII",
     "providers_without_failover": "Agentes sin plan de conmutación (proveedores)",
