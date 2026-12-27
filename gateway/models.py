@@ -52,6 +52,11 @@ class AgentRecord:
     # Odporność (2b): czy przy awarii dostawcy bramka może przełączyć wywołanie na kolejnego dozwolonego
     # dostawcę / model agenta (resilience.attempt_plan). False = tylko ponowienia u wybranego dostawcy.
     failover_allowed: bool = True
+    # Uprawnienia narzędzi (050): off | monitor (domyślnie — tylko oznaczanie) | enforce; decyzja dla narzędzia spoza
+    # polityki (allow | deny); migawka polityki {nazwa: {access, decision}}. Ocena w tool_policy.py.
+    tool_policy_mode: str = "monitor"
+    tool_default: str = "allow"
+    tool_rules: dict = field(default_factory=dict)
 
     def lifecycle_blocks(self, pilot_key: bool) -> Optional[str]:
         """Powód odrzucenia przez cykl życia albo None, gdy agent może przyjmować ruch."""

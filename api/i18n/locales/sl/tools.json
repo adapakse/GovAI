@@ -1,0 +1,12 @@
+{
+  "errors": {
+    "agent_not_found": "Takega agenta ni.",
+    "cancel_forbidden": "Zahtevek lahko umakne samo avtor.",
+    "change_not_found": "Takega zahtevka ni.",
+    "change_not_pending": "O zahtevku je že odločeno.",
+    "duplicate_tool": "Orodje se v zahtevku pojavi večkrat.",
+    "empty_change": "Zahtevek ničesar ne spremeni.",
+    "forbidden": "Nimate dovoljenja za upravljanje dovoljenj orodij.",
+    "self_approval": "Svojega zahtevka ne morete odobriti — potrebna je druga oseba."
+  }
+}

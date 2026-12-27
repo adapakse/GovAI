@@ -1,0 +1,103 @@
+{
+  "access": {
+    "execute": "exécution",
+    "read": "lecture",
+    "write": "écriture"
+  },
+  "addTool": "Ajouter un outil",
+  "agentsTitle": "Agents IA",
+  "approve": "Approuver",
+  "cancel": "Retirer la demande",
+  "change": {
+    "default": "hors politique : {to}",
+    "mode": "mode : {from} → {to}",
+    "remove": "retrait : {list}"
+  },
+  "changesTitle": "Demandes et historique des approbations",
+  "cols": {
+    "access": "Accès",
+    "agent": "Agent",
+    "approved": "Approuvé",
+    "called": "Appels",
+    "decision": "Décision",
+    "declared": "Déclarations",
+    "inPolicy": "Dans la politique",
+    "lastSeen": "Dernier usage",
+    "note": "Note",
+    "pending": "Demandes",
+    "policies": "Entrées",
+    "tool": "Outil",
+    "wouldBlock": "Serait bloqué"
+  },
+  "decidedBy": "décidée par {name}",
+  "decisions": {
+    "allow": "autorisé",
+    "approval_required": "soumis à approbation",
+    "deny": "interdit"
+  },
+  "defaultLabel": "Outil hors politique",
+  "defaults": {
+    "allow": "autorisé",
+    "deny": "bloqué"
+  },
+  "edit": "Modifier",
+  "enforceOldGateways": "Les passerelles locales plus anciennes (< {version}) n’appliqueront pas le blocage.",
+  "enforceWarning": "Avec l’application active, {count} utilisations d’outils des {days} derniers jours auraient été bloquées.",
+  "fromObservation": "du trafic observé",
+  "justification": "Justification",
+  "loading": "Chargement…",
+  "mode": "Mode",
+  "modeHint": {
+    "enforce": "La passerelle retire les outils non autorisés de la requête avant qu’elle n’atteigne le modèle et bloque les réponses où le modèle appelle un outil non autorisé.",
+    "monitor": "La passerelle ne bloque rien : elle journalise les outils qui seraient retirés ou bloqués. Vous construisez ainsi la politique avant de l’appliquer.",
+    "off": "La passerelle n’évalue pas les outils de cet agent."
+  },
+  "modeHintShort": {
+    "enforce": "blocage",
+    "monitor": "signalement seul",
+    "off": "pas d’évaluation"
+  },
+  "modes": {
+    "enforce": "Application",
+    "monitor": "Surveillance",
+    "off": "Désactivé"
+  },
+  "no": "non",
+  "noChange": "sans changement",
+  "noChanges": "Aucune demande.",
+  "noObserved": "L’agent n’a déclaré aucun outil sur cette période.",
+  "noPolicy": "Aucune entrée : en surveillance, tous les outils sont autorisés.",
+  "noUnreviewed": "Tous les outils ont été revus.",
+  "notApproved": "sans approbation",
+  "observedHint": "La colonne « Serait bloqué » couvre les {days} derniers jours.",
+  "observedLabel": "observé",
+  "observedNote": "La passerelle voit les déclarations d’outils et les appels du modèle, mais pas l’action exécutée dans l’application : les outils sont marqués « observés ».",
+  "observedTitle": "Outils dans le trafic ({days} derniers jours)",
+  "outdatedGateways": "Les passerelles locales antérieures à {version} ignorent la politique d’outils : {list}.",
+  "overviewSubtitle": "Modes des agents, demandes en attente et outils non revus dans toute l’organisation.",
+  "overviewTitle": "Autorisations des outils",
+  "pendingTitle": "Demandes en attente",
+  "policy": "Politique d’outils",
+  "policyFromObserved": "Créer la politique à partir des observations",
+  "reasons": {
+    "not_in_policy": "hors politique",
+    "write_execute_unapproved": "écriture/exécution sans approbation"
+  },
+  "reject": "Rejeter",
+  "remove": "Retirer",
+  "requestHint": "La modification prend effet après approbation par une autre personne habilitée.",
+  "requestTitle": "Demande de modification",
+  "requestedBy": "demandée par {name}",
+  "status": {
+    "approved": "approuvée",
+    "cancelled": "retirée",
+    "pending": "en attente",
+    "rejected": "rejetée"
+  },
+  "submit": "Soumettre la demande",
+  "toolsCount": "{n} outils",
+  "unreviewedCount": "{n} outils non revus",
+  "unreviewedHint": "Appelés par des modèles sans entrée dans la politique (accès inconnu) ou avec écriture/exécution autorisée sans approbation.",
+  "unreviewedTitle": "Outils non revus",
+  "yes": "oui"
+}

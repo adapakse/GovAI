@@ -113,6 +113,7 @@
       "missing_messages": "sin mensajes",
       "model_not_allowed": "modelo {model} fuera de la lista permitida",
       "no_eligible_provider": "sin proveedor para el modelo {model} en este nivel de sensibilidad",
+      "tool_not_allowed": "herramienta “{tool}” forzada pero no permitida",
       "unknown_agent": "agente desconocido"
     },
     "resultTitle": "Decisión de la pasarela paso a paso",
@@ -147,6 +148,10 @@
       "request": "Solicitud",
       "routing": "Selección de proveedor",
       "sensitivity": "Sensibilidad de los datos",
+      "tools": "Herramientas",
+      "toolsApproval": "requieren aprobación: {list}",
+      "toolsDetail": "modo {mode} · declaradas: {count}",
+      "toolsRemoved": "eliminadas al aplicar: {list}",
       "wouldBlock": "bloquearía en modo sombra"
     },
     "system": "Mensaje de sistema (opcional)",

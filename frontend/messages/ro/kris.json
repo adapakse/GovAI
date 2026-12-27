@@ -24,7 +24,8 @@
     "high_risk_without_validation": "Sisteme cu risc ridicat fără validare",
     "oversight_pending_age_h": "Cel mai vechi caz de supraveghere în așteptare (h)",
     "pii_detections": "Detectări PII",
-    "providers_without_failover": "Agenți fără plan de comutare (furnizori)"
+    "providers_without_failover": "Agenți fără plan de comutare (furnizori)",
+    "tools_unreviewed_write_execute": "Instrumente ale agenților fără revizuire"
   },
   "cols": {
     "breaches30": "Încălcări 30 de zile",

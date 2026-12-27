@@ -1,0 +1,12 @@
+{
+  "errors": {
+    "agent_not_found": "No existe ese agente.",
+    "cancel_forbidden": "Solo el autor puede retirar la solicitud.",
+    "change_not_found": "No existe esa solicitud.",
+    "change_not_pending": "La solicitud ya fue resuelta.",
+    "duplicate_tool": "Una herramienta aparece más de una vez en la solicitud.",
+    "empty_change": "La solicitud no cambia nada.",
+    "forbidden": "No tienes permiso para gestionar los permisos de herramientas.",
+    "self_approval": "No puedes aprobar tu propia solicitud: se necesita una segunda persona."
+  }
+}

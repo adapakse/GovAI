@@ -20,6 +20,7 @@ from config import settings
 import runtime
 from i18n import t
 from message_content import has_images, message_text, response_texts
+from tool_policy import ToolPolicy, evaluate_request, evaluate_response
 from models import (
     AZURE_PLATFORM_ENDPOINT_ENV,
     AZURE_PLATFORM_KEY_ENV,
@@ -527,6 +528,29 @@ async def handle_chat_completion(request: Request, deployment: Optional[str] = N
             extra={"allowed_models": allowed_models},
         )
 
+    # ── 1.6. Uprawnienia narzędzi (050) ────────────────────────────────────────
+    # monitor (domyślnie): bez zmian w żądaniu, decyzje w metadanych; enforce: narzędzia deny usunięte przed modelem.
+    tool_policy = ToolPolicy.from_agent(agent)
+    tool_eval = evaluate_request(tool_policy, llm_params.get("tools"), llm_params.get("tool_choice"))
+    tools_removed: list[str] = []
+    if tool_policy.mode != "off" and tools_declared:
+        common_metadata["tool_policy"] = tool_eval.metadata(tool_policy.mode)
+    if tool_eval.error_code:
+        audit(
+            agent_id=agent.id, agent_name=agent.name, event_type="tool_not_allowed", policy_result="blocked",
+            model_used=model_id, **_block_reason("tool_not_allowed", tool=tool_eval.forced),
+        )
+        raise GatewayError(403, t("errors.toolNotAllowed", tool=tool_eval.forced, agent=agent.name),
+                           code="tool_not_allowed", param="tool_choice", extra={"tools_removed": tool_eval.removed})
+    if tool_eval.removed:
+        tools_removed = tool_eval.removed
+        if tool_eval.tools:
+            llm_params["tools"] = tool_eval.tools
+        else:
+            # żadne narzędzie nie zostało — bez tools nie wolno wysłać tool_choice ani parallel_tool_calls
+            for name in ("tools", "tool_choice", "parallel_tool_calls"):
+                llm_params.pop(name, None)
+
     # ── 2. Skan PII ────────────────────────────────────────────────────────────
     profile_scan = await _run_pii(_pii_scanner.scan_with_profile, messages, pii_profile)
     pii_result: PIIScanResult = profile_scan.as_scan_result()
@@ -711,6 +735,8 @@ async def handle_chat_completion(request: Request, deployment: Optional[str] = N
     # ── 4. Wywołanie modelu LLM ─────────────────────────────────────────────────
     t0 = time.monotonic()
     response_headers = {"X-GovAI-Call-ID": call_id}
+    if tools_removed:
+        response_headers["X-GovAI-Tools-Removed"] = ",".join(tools_removed)[:500]
 
     if settings.demo_mode:
         response_text = _demo_response(agent.id, clean_messages)
@@ -930,7 +956,8 @@ async def handle_chat_completion(request: Request, deployment: Optional[str] = N
                 latency_ms=int((time.monotonic() - t0) * 1000), tokens_in=tokens_in, tokens_out=tokens_out,
                 cost_eur=_estimate_cost(model_id, tokens_in or 0, tokens_out or 0),
                 data_sensitivity=sensitivity.level, provider_id=provider_id_,
-                metadata={"output_pii": output_pii, **_tool_calls_meta([tc for _, tc in state.ordered_tool_calls()])},
+                metadata={"output_pii": output_pii, **_tool_calls_meta([tc for _, tc in state.ordered_tool_calls()]),
+                          **_tool_response_meta(tool_policy, [tc for _, tc in state.ordered_tool_calls()], stream=True)},
             )
             journal("call", "call_completed", clean_messages, texts, model=model_id)
             finish = state.finish_reason or ("tool_calls" if state.tool_calls else "stop")
@@ -958,6 +985,26 @@ async def handle_chat_completion(request: Request, deployment: Optional[str] = N
     tokens_out = getattr(usage, "completion_tokens", None)
     cost_eur   = _estimate_cost(model_id, tokens_in or 0, tokens_out or 0)
 
+    # ── 5.5. Wywołania narzędzi w odpowiedzi (050) — w enforce niedozwolone nie wracają do aplikacji ──────────
+    resp_tool_calls = getattr(choices[0].message, "tool_calls", None) if choices else None
+    tool_resp = evaluate_response(tool_policy, resp_tool_calls)
+    if tool_resp.error_code:
+        tool = (tool_resp.not_allowed or tool_resp.requires_approval)[0]
+        audit(
+            agent_id=agent.id, agent_name=agent.name, event_type="tool_call_not_allowed", policy_result="blocked",
+            **pii_fields, model_used=model_id, latency_ms=latency_ms, tokens_in=tokens_in, tokens_out=tokens_out,
+            cost_eur=cost_eur, data_sensitivity=sensitivity.level, provider_id=selected_provider.id,
+            **_block_reason(tool_resp.error_code, tool=tool),
+            metadata={**_tool_calls_meta(resp_tool_calls), **tool_resp.metadata()},
+        )
+        if tool_resp.error_code == "tool_call_requires_approval":
+            raise GatewayError(403, t("errors.toolCallRequiresApproval", tool=tool, agent=agent.name),
+                               code="tool_call_requires_approval", extra={"call_id": call_id})
+        # 502: odpowiedź dostawcy (model) jest dla bramki nieprawidłowa — wywołuje narzędzie, którego agentowi
+        # nie wolno używać; żądanie klienta było poprawne (to nie 4xx).
+        raise GatewayError(502, t("errors.toolCallNotAllowed", tool=tool, agent=agent.name),
+                           code="tool_call_not_allowed", extra={"call_id": call_id})
+
     # ── 6. Dziennik audytowy ────────────────────────────────────────────────────
     audit(
         agent_id=agent.id,
@@ -973,7 +1020,7 @@ async def handle_chat_completion(request: Request, deployment: Optional[str] = N
         cost_eur=cost_eur,
         data_sensitivity=sensitivity.level,
         provider_id=selected_provider.id,
-        metadata={"output_pii": output_pii, **_tool_calls_meta(getattr(choices[0].message, "tool_calls", None) if choices else None)},
+        metadata={"output_pii": output_pii, **_tool_calls_meta(resp_tool_calls), **tool_resp.metadata()},
     )
     journal("call", "call_completed", clean_messages, texts, model=model_id)
 
@@ -1007,6 +1054,14 @@ def _tool_names(body_tools: Any) -> list[str]:
         if isinstance(name, str) and name and name not in names:
             names.append(name[:100])
     return names[:50]
+
+
+def _tool_response_meta(policy: ToolPolicy, tool_calls: Any, stream: bool = False) -> dict[str, Any]:
+    """Oznaczenie wywołań narzędzi w strumieniu: nagłówki 200 już poszły, więc tylko metadane (bez blokady)."""
+    out = evaluate_response(policy, tool_calls, enforce_blocking=not stream).metadata()
+    if out and stream:
+        out["tool_calls_unenforced_stream"] = True
+    return out
 
 
 def _tool_calls_meta(tool_calls: Any) -> dict[str, Any]:

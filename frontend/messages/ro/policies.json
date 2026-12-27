@@ -113,6 +113,7 @@
       "missing_messages": "fără mesaje",
       "model_not_allowed": "modelul {model} nu este în lista permisă",
       "no_eligible_provider": "niciun furnizor pentru modelul {model} la acest nivel de sensibilitate",
+      "tool_not_allowed": "instrumentul „{tool}” impus, dar nepermis",
       "unknown_agent": "agent necunoscut"
     },
     "resultTitle": "Decizia gateway-ului pas cu pas",
@@ -147,6 +148,10 @@
       "request": "Cerere",
       "routing": "Alegerea furnizorului",
       "sensitivity": "Sensibilitatea datelor",
+      "tools": "Instrumente",
+      "toolsApproval": "necesită aprobare: {list}",
+      "toolsDetail": "mod {mode} · declarate: {count}",
+      "toolsRemoved": "eliminate la aplicare: {list}",
       "wouldBlock": "ar bloca în modul umbră"
     },
     "system": "Mesaj de sistem (opțional)",

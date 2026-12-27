@@ -28,5 +28,8 @@
   "policiesUnavailable": "Die Richtlinien der Organisation sind vorübergehend nicht verfügbar — bitte später erneut versuchen.",
   "simulateRequiresPanel": "Simulator und Failover-Plan sind nur aus dem Panel (Benutzertoken) verfügbar, nicht mit einem Agenten-API-Schlüssel.",
   "streamNotSupported": "Streaming (stream=true) wird vom GOVai-Gateway nicht unterstützt — senden Sie die Anfrage ohne stream.",
+  "toolCallNotAllowed": "Das Modell hat das Tool „{tool}“ aufgerufen, das die Tool-Richtlinie des Agenten „{agent}“ nicht erlaubt — Antwort blockiert.",
+  "toolCallRequiresApproval": "Der Aufruf des Tools „{tool}“ durch den Agenten „{agent}“ erfordert eine menschliche Genehmigung — die Antwort wurde nicht weitergegeben.",
+  "toolNotAllowed": "Die Anfrage erzwingt das Tool „{tool}“, das die Tool-Richtlinie des Agenten „{agent}“ nicht erlaubt. Entfernen Sie tool_choice oder beantragen Sie eine Änderung.",
   "unsupportedN": "Das GOVai-Gateway unterstützt nur n=1."
 }

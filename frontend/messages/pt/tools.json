@@ -1,0 +1,103 @@
+{
+  "access": {
+    "execute": "execução",
+    "read": "leitura",
+    "write": "escrita"
+  },
+  "addTool": "Adicionar ferramenta",
+  "agentsTitle": "Agentes",
+  "approve": "Aprovar",
+  "cancel": "Retirar",
+  "change": {
+    "default": "fora da política: {to}",
+    "mode": "modo: {from} → {to}",
+    "remove": "remoção: {list}"
+  },
+  "changesTitle": "Pedidos e histórico de aprovações",
+  "cols": {
+    "access": "Acesso",
+    "agent": "Agente",
+    "approved": "Aprovada",
+    "called": "Chamadas",
+    "decision": "Decisão",
+    "declared": "Declarações",
+    "inPolicy": "Na política",
+    "lastSeen": "Última utilização",
+    "note": "Nota",
+    "pending": "Pedidos",
+    "policies": "Entradas",
+    "tool": "Ferramenta",
+    "wouldBlock": "Seria bloqueada"
+  },
+  "decidedBy": "decidido por {name}",
+  "decisions": {
+    "allow": "permitida",
+    "approval_required": "requer aprovação",
+    "deny": "proibida"
+  },
+  "defaultLabel": "Ferramenta fora da política",
+  "defaults": {
+    "allow": "permitida",
+    "deny": "bloqueada"
+  },
+  "edit": "Alterar",
+  "enforceOldGateways": "Os gateways locais mais antigos (< {version}) não aplicarão o bloqueio.",
+  "enforceWarning": "Com a aplicação ativa, nos últimos {days} dias teriam sido bloqueadas {count} utilizações de ferramentas.",
+  "fromObservation": "do tráfego observado",
+  "justification": "Justificação",
+  "loading": "A carregar…",
+  "mode": "Modo",
+  "modeHint": {
+    "enforce": "O gateway remove as ferramentas não permitidas do pedido antes de chegar ao modelo e bloqueia respostas em que o modelo chama uma ferramenta não permitida.",
+    "monitor": "O gateway não bloqueia nada — regista que ferramentas seriam removidas ou bloqueadas. Assim constrói a política antes de a aplicar.",
+    "off": "O gateway não avalia as ferramentas deste agente."
+  },
+  "modeHintShort": {
+    "enforce": "bloqueio",
+    "monitor": "só sinalização",
+    "off": "sem avaliação"
+  },
+  "modes": {
+    "enforce": "Aplicação",
+    "monitor": "Monitorização",
+    "off": "Desligado"
+  },
+  "no": "não",
+  "noChange": "sem alteração",
+  "noChanges": "Sem pedidos.",
+  "noObserved": "O agente não declarou ferramentas neste período.",
+  "noPolicy": "Sem entradas — em monitorização todas as ferramentas são permitidas.",
+  "noUnreviewed": "Todas as ferramentas foram revistas.",
+  "notApproved": "sem aprovação",
+  "observedHint": "A coluna “Seria bloqueada” abrange os últimos {days} dias.",
+  "observedLabel": "observada",
+  "observedNote": "O gateway vê as declarações de ferramentas e as chamadas do modelo, mas não a ação executada na aplicação — as ferramentas são marcadas como “observadas”.",
+  "observedTitle": "Ferramentas no tráfego (últimos {days} dias)",
+  "outdatedGateways": "Os gateways locais anteriores à {version} ignoram a política de ferramentas: {list}.",
+  "overviewSubtitle": "Modos dos agentes, pedidos pendentes e ferramentas por rever em toda a organização.",
+  "overviewTitle": "Permissões de ferramentas",
+  "pendingTitle": "Pedidos pendentes",
+  "policy": "Política de ferramentas",
+  "policyFromObserved": "Criar política a partir do observado",
+  "reasons": {
+    "not_in_policy": "fora da política",
+    "write_execute_unapproved": "escrita/execução sem aprovação"
+  },
+  "reject": "Rejeitar",
+  "remove": "Remover",
+  "requestHint": "A alteração entra em vigor após aprovação por outra pessoa com direito de aprovação.",
+  "requestTitle": "Pedido de alteração",
+  "requestedBy": "pedido por {name}",
+  "status": {
+    "approved": "aprovado",
+    "cancelled": "retirado",
+    "pending": "pendente",
+    "rejected": "rejeitado"
+  },
+  "submit": "Submeter pedido",
+  "toolsCount": "{n} ferramentas",
+  "unreviewedCount": "{n} ferramentas por rever",
+  "unreviewedHint": "Chamadas por modelos sem entrada na política (acesso desconhecido) ou com escrita/execução permitida sem aprovação.",
+  "unreviewedTitle": "Ferramentas por rever",
+  "yes": "sim"
+}

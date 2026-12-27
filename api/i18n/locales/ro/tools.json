@@ -1,0 +1,12 @@
+{
+  "errors": {
+    "agent_not_found": "Nu există un astfel de agent.",
+    "cancel_forbidden": "Doar autorul poate retrage cererea.",
+    "change_not_found": "Nu există o astfel de cerere.",
+    "change_not_pending": "Cererea a fost deja soluționată.",
+    "duplicate_tool": "Un instrument apare de mai multe ori în cerere.",
+    "empty_change": "Cererea nu schimbă nimic.",
+    "forbidden": "Nu ai permisiunea de a gestiona permisiunile instrumentelor.",
+    "self_approval": "Nu îți poți aproba propria cerere — este necesară o a doua persoană."
+  }
+}

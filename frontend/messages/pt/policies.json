@@ -113,6 +113,7 @@
       "missing_messages": "sem mensagens",
       "model_not_allowed": "modelo {model} fora da lista permitida",
       "no_eligible_provider": "sem fornecedor para o modelo {model} neste nível de sensibilidade",
+      "tool_not_allowed": "ferramenta “{tool}” forçada mas não permitida",
       "unknown_agent": "agente desconhecido"
     },
     "resultTitle": "Decisão do gateway passo a passo",
@@ -147,6 +148,10 @@
       "request": "Pedido",
       "routing": "Escolha do fornecedor",
       "sensitivity": "Sensibilidade dos dados",
+      "tools": "Ferramentas",
+      "toolsApproval": "requerem aprovação: {list}",
+      "toolsDetail": "modo {mode} · declaradas: {count}",
+      "toolsRemoved": "removidas ao aplicar: {list}",
       "wouldBlock": "bloquearia em modo sombra"
     },
     "system": "Mensagem de sistema (opcional)",

@@ -56,6 +56,9 @@ DEFINITIONS: dict[str, dict[str, Any]] = {
     # ład (047): zobowiązania zarządu po terminie (z decyzji i odpowiedzi na pytania rady)
     "commitments_overdue": {"category": "risk", "unit": "", "window": "24h", "direction": "above", "warn": 1, "critical": 3,
                             "auto_incident": False, "incident_kind": "compliance"},
+    # uprawnienia narzędzi (050): narzędzia wywoływane przez modele bez wpisu w polityce + write/execute bez akceptacji
+    "tools_unreviewed_write_execute": {"category": "technical", "unit": "", "window": "7d", "direction": "above", "warn": 1,
+                                       "critical": 5, "auto_incident": False, "incident_kind": "security"},
 }
 
 

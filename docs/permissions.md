@@ -81,3 +81,10 @@ routery już z niego nie korzystają.
 (`/sso/*`). W szablonach: `partner`, `it_admin` (kancelaria), `cto`, `org_admin` (bank). MFA własnego konta
 (`/auth/mfa/*`) nie wymaga uprawnień; wymuszenie MFA dla organizacji to ustawienie `security.require_mfa`
 (zmiana: `settings.edit`). Szczegóły: `docs/sso-mfa.md`.
+
+## Uprawnienia narzędzi (050)
+
+`tools.manage` — składanie wniosków o zmianę polityki narzędzi agenta i trybu (off / monitor / enforce);
+`tools.approve` — akceptacja i odrzucanie wniosków (zawsze przez osobę inną niż autor, poza organizacją demo
+z dopuszczoną samoakceptacją). Szablony: partner kancelarii i administrator IT — oba; compliance officer — `tools.approve`;
+bank: CTO — oba, CRO — `tools.approve`. Szczegóły: `docs/tool-permissions.md`.

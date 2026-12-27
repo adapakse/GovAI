@@ -1,0 +1,103 @@
+{
+  "access": {
+    "execute": "izvajanje",
+    "read": "branje",
+    "write": "pisanje"
+  },
+  "addTool": "Dodaj orodje",
+  "agentsTitle": "Agenti UI",
+  "approve": "Odobri",
+  "cancel": "Umakni",
+  "change": {
+    "default": "zunaj politike: {to}",
+    "mode": "način: {from} → {to}",
+    "remove": "odstranitev: {list}"
+  },
+  "changesTitle": "Zahtevki in zgodovina odobritev",
+  "cols": {
+    "access": "Dostop",
+    "agent": "Agent",
+    "approved": "Odobreno",
+    "called": "Klici",
+    "decision": "Odločitev",
+    "declared": "Deklaracije",
+    "inPolicy": "V politiki",
+    "lastSeen": "Nazadnje",
+    "note": "Opomba",
+    "pending": "Zahtevki",
+    "policies": "Vnosi",
+    "tool": "Orodje",
+    "wouldBlock": "Bi bilo blokirano"
+  },
+  "decidedBy": "odločil(a): {name}",
+  "decisions": {
+    "allow": "dovoljeno",
+    "approval_required": "zahteva odobritev",
+    "deny": "prepovedano"
+  },
+  "defaultLabel": "Orodje zunaj politike",
+  "defaults": {
+    "allow": "dovoljeno",
+    "deny": "blokirano"
+  },
+  "edit": "Spremeni",
+  "enforceOldGateways": "Starejši lokalni prehodi (< {version}) blokade ne bodo uporabili.",
+  "enforceWarning": "Ob vklopljenem uveljavljanju bi bilo v zadnjih {days} dneh blokiranih {count} uporab orodij.",
+  "fromObservation": "iz opaženega prometa",
+  "justification": "Utemeljitev",
+  "loading": "Nalaganje…",
+  "mode": "Način",
+  "modeHint": {
+    "enforce": "Prehod odstrani nedovoljena orodja iz zahteve, preden pride do modela, in blokira odgovore, v katerih model kliče nedovoljeno orodje.",
+    "monitor": "Prehod ničesar ne blokira — beleži, katera orodja bi bila odstranjena ali blokirana. Tako zgradite politiko, preden jo uveljavite.",
+    "off": "Prehod ne ocenjuje orodij tega agenta."
+  },
+  "modeHintShort": {
+    "enforce": "blokiranje",
+    "monitor": "samo označevanje",
+    "off": "brez ocene"
+  },
+  "modes": {
+    "enforce": "Uveljavljanje",
+    "monitor": "Spremljanje",
+    "off": "Izklopljeno"
+  },
+  "no": "ne",
+  "noChange": "brez spremembe",
+  "noChanges": "Ni zahtevkov.",
+  "noObserved": "Agent v tem obdobju ni deklariral orodij.",
+  "noPolicy": "Ni vnosov — pri spremljanju so dovoljena vsa orodja.",
+  "noUnreviewed": "Vsa orodja so pregledana.",
+  "notApproved": "brez odobritve",
+  "observedHint": "Stolpec „Bi bilo blokirano“ zajema zadnjih {days} dni.",
+  "observedLabel": "opaženo",
+  "observedNote": "Prehod vidi deklaracije orodij in klice modela, ne pa dejanja, izvedenega v aplikaciji — orodja so označena kot „opažena“.",
+  "observedTitle": "Orodja v prometu (zadnjih {days} dni)",
+  "outdatedGateways": "Lokalni prehodi, starejši od {version}, prezrejo politiko orodij: {list}.",
+  "overviewSubtitle": "Načini agentov, čakajoči zahtevki in nepregledana orodja v celotni organizaciji.",
+  "overviewTitle": "Dovoljenja orodij",
+  "pendingTitle": "Čakajoči zahtevki",
+  "policy": "Politika orodij",
+  "policyFromObserved": "Ustvari politiko iz opažanj",
+  "reasons": {
+    "not_in_policy": "ni v politiki",
+    "write_execute_unapproved": "pisanje/izvajanje brez odobritve"
+  },
+  "reject": "Zavrni",
+  "remove": "Odstrani",
+  "requestHint": "Sprememba začne veljati po odobritvi druge osebe s pravico odobritve.",
+  "requestTitle": "Zahtevek za spremembo",
+  "requestedBy": "oddal(a): {name}",
+  "status": {
+    "approved": "odobren",
+    "cancelled": "umaknjen",
+    "pending": "v čakanju",
+    "rejected": "zavrnjen"
+  },
+  "submit": "Oddaj zahtevek",
+  "toolsCount": "orodij: {n}",
+  "unreviewedCount": "nepregledanih orodij: {n}",
+  "unreviewedHint": "Kličejo jih modeli brez vnosa v politiki (dostop neznan) ali s pisanjem/izvajanjem, dovoljenim brez odobritve.",
+  "unreviewedTitle": "Nepregledana orodja",
+  "yes": "da"
+}

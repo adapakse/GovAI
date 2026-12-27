@@ -165,6 +165,11 @@ INSERT_FOREIGN = {
     "user_recovery_codes": ("INSERT INTO user_recovery_codes (tenant_id, user_id, code_hash) "
                             "VALUES ($1, (SELECT id FROM users LIMIT 1), 'x')", ()),
     "auth_events": ("INSERT INTO auth_events (tenant_id, method, result) VALUES ($1, 'password', 'failed')", ()),
+    # uprawnienia narzędzi (050) — FK złożony do agenta innej organizacji też musi paść na RLS
+    "agent_tool_policies": ("INSERT INTO agent_tool_policies (tenant_id, agent_id, tool_name, access, decision) "
+                            "VALUES ($1, (SELECT id FROM agents LIMIT 1), 'rls-x', 'read', 'allow')", ()),
+    "tool_policy_changes": ("INSERT INTO tool_policy_changes (tenant_id, agent_id, change) "
+                            "VALUES ($1, (SELECT id FROM agents LIMIT 1), '{}'::jsonb)", ()),
 }
 
 

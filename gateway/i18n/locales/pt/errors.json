@@ -28,5 +28,8 @@
   "policiesUnavailable": "As políticas da organização estão temporariamente indisponíveis — tente novamente mais tarde.",
   "simulateRequiresPanel": "O simulador e o plano de comutação só estão disponíveis a partir do painel (token de utilizador), não com uma chave API de agente.",
   "streamNotSupported": "O streaming (stream=true) não é suportado pelo gateway GOVai — envie o pedido sem stream.",
+  "toolCallNotAllowed": "O modelo chamou a ferramenta “{tool}”, que a política do agente “{agent}” não permite — resposta bloqueada.",
+  "toolCallRequiresApproval": "A chamada da ferramenta “{tool}” pelo agente “{agent}” requer aprovação humana — a resposta não foi entregue.",
+  "toolNotAllowed": "O pedido força a ferramenta “{tool}”, que a política do agente “{agent}” não permite. Remova tool_choice ou peça uma alteração da política.",
   "unsupportedN": "O gateway GOVai suporta apenas n=1."
 }

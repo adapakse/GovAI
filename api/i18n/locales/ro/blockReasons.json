@@ -8,5 +8,8 @@
   "pii_blocked": "Date personale în cerere ({categories}) — modul PII al agentului: block",
   "policy_custom": "{reason}",
   "policy_default": "Blocat de politica de securitate",
+  "tool_call_not_allowed": "Modelul a apelat instrumentul nepermis „{tool}” — răspuns blocat",
+  "tool_call_requires_approval": "Apelarea instrumentului „{tool}” necesită aprobare (politica instrumentelor) — răspuns reținut",
+  "tool_not_allowed": "Instrumentul „{tool}” nu este permis de politica agentului (aplicare)",
   "unknown_agent": "agent_id necunoscut: {agent_id} — nu există în registrul GOVai"
 }

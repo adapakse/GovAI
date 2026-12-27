@@ -28,5 +28,8 @@
   "policiesUnavailable": "Polityki organizacji są chwilowo niedostępne — spróbuj ponownie później.",
   "simulateRequiresPanel": "Symulator i plan przełączenia są dostępne tylko z panelu (token użytkownika), nie kluczem API agenta.",
   "streamNotSupported": "Strumieniowanie (stream=true) nie jest obsługiwane przez bramkę GOVai — wyślij żądanie bez stream.",
+  "toolCallNotAllowed": "Model wywołał narzędzie „{tool}”, którego polityka narzędzi agenta „{agent}” nie dopuszcza — odpowiedź zablokowana.",
+  "toolCallRequiresApproval": "Wywołanie narzędzia „{tool}” przez agenta „{agent}” wymaga akceptacji człowieka — odpowiedź nie została przekazana.",
+  "toolNotAllowed": "Żądanie wymusza narzędzie „{tool}”, którego polityka narzędzi agenta „{agent}” nie dopuszcza. Usuń tool_choice albo złóż wniosek o zmianę polityki.",
   "unsupportedN": "Bramka GOVai obsługuje tylko n=1."
 }

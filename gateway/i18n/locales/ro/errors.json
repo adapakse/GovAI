@@ -28,5 +28,8 @@
   "policiesUnavailable": "Politicile organizației sunt temporar indisponibile — încercați din nou mai târziu.",
   "simulateRequiresPanel": "Simulatorul și planul de comutare sunt disponibile doar din panou (token de utilizator), nu cu o cheie API de agent.",
   "streamNotSupported": "Streamingul (stream=true) nu este acceptat de gateway-ul GOVai — trimiteți cererea fără stream.",
+  "toolCallNotAllowed": "Modelul a apelat instrumentul „{tool}”, nepermis de politica agentului „{agent}” — răspuns blocat.",
+  "toolCallRequiresApproval": "Apelarea instrumentului „{tool}” de către agentul „{agent}” necesită aprobare umană — răspunsul nu a fost transmis.",
+  "toolNotAllowed": "Cererea impune instrumentul „{tool}”, nepermis de politica agentului „{agent}”. Elimină tool_choice sau cere modificarea politicii.",
   "unsupportedN": "Gateway-ul GOVai acceptă doar n=1."
 }

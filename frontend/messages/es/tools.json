@@ -1,0 +1,103 @@
+{
+  "access": {
+    "execute": "ejecución",
+    "read": "lectura",
+    "write": "escritura"
+  },
+  "addTool": "Añadir herramienta",
+  "agentsTitle": "Agentes",
+  "approve": "Aprobar",
+  "cancel": "Retirar",
+  "change": {
+    "default": "fuera de la política: {to}",
+    "mode": "modo: {from} → {to}",
+    "remove": "eliminación: {list}"
+  },
+  "changesTitle": "Solicitudes e historial de aprobaciones",
+  "cols": {
+    "access": "Acceso",
+    "agent": "Agente",
+    "approved": "Aprobada",
+    "called": "Llamadas",
+    "decision": "Decisión",
+    "declared": "Declaraciones",
+    "inPolicy": "En la política",
+    "lastSeen": "Último uso",
+    "note": "Nota",
+    "pending": "Solicitudes",
+    "policies": "Entradas",
+    "tool": "Herramienta",
+    "wouldBlock": "Se bloquearía"
+  },
+  "decidedBy": "decidida por {name}",
+  "decisions": {
+    "allow": "permitida",
+    "approval_required": "requiere aprobación",
+    "deny": "prohibida"
+  },
+  "defaultLabel": "Herramienta fuera de la política",
+  "defaults": {
+    "allow": "permitida",
+    "deny": "bloqueada"
+  },
+  "edit": "Cambiar",
+  "enforceOldGateways": "Las pasarelas locales antiguas (< {version}) no aplicarán el bloqueo.",
+  "enforceWarning": "Con la aplicación activa, en los últimos {days} días se habrían bloqueado {count} usos de herramientas.",
+  "fromObservation": "del tráfico observado",
+  "justification": "Justificación",
+  "loading": "Cargando…",
+  "mode": "Modo",
+  "modeHint": {
+    "enforce": "La pasarela elimina las herramientas no permitidas de la solicitud antes de que llegue al modelo y bloquea las respuestas en las que el modelo llama a una herramienta no permitida.",
+    "monitor": "La pasarela no bloquea nada: registra qué herramientas se eliminarían o bloquearían. Así construyes la política antes de aplicarla.",
+    "off": "La pasarela no evalúa las herramientas de este agente."
+  },
+  "modeHintShort": {
+    "enforce": "bloqueo",
+    "monitor": "solo marcado",
+    "off": "sin evaluación"
+  },
+  "modes": {
+    "enforce": "Aplicación",
+    "monitor": "Supervisión",
+    "off": "Desactivado"
+  },
+  "no": "no",
+  "noChange": "sin cambios",
+  "noChanges": "Sin solicitudes.",
+  "noObserved": "El agente no declaró herramientas en este periodo.",
+  "noPolicy": "Sin entradas: en supervisión todas las herramientas están permitidas.",
+  "noUnreviewed": "Todas las herramientas están revisadas.",
+  "notApproved": "sin aprobación",
+  "observedHint": "La columna “Se bloquearía” abarca los últimos {days} días.",
+  "observedLabel": "observada",
+  "observedNote": "La pasarela ve las declaraciones de herramientas y las llamadas del modelo, pero no la acción ejecutada en la aplicación: las herramientas se marcan como “observadas”.",
+  "observedTitle": "Herramientas en el tráfico (últimos {days} días)",
+  "outdatedGateways": "Las pasarelas locales anteriores a {version} ignoran la política de herramientas: {list}.",
+  "overviewSubtitle": "Modos de los agentes, solicitudes pendientes y herramientas sin revisar en toda la organización.",
+  "overviewTitle": "Permisos de herramientas",
+  "pendingTitle": "Solicitudes pendientes",
+  "policy": "Política de herramientas",
+  "policyFromObserved": "Crear política a partir de lo observado",
+  "reasons": {
+    "not_in_policy": "fuera de la política",
+    "write_execute_unapproved": "escritura/ejecución sin aprobación"
+  },
+  "reject": "Rechazar",
+  "remove": "Eliminar",
+  "requestHint": "El cambio entra en vigor tras la aprobación de otra persona con derecho de aprobación.",
+  "requestTitle": "Solicitud de cambio",
+  "requestedBy": "solicitada por {name}",
+  "status": {
+    "approved": "aprobada",
+    "cancelled": "retirada",
+    "pending": "pendiente",
+    "rejected": "rechazada"
+  },
+  "submit": "Enviar solicitud",
+  "toolsCount": "{n} herramientas",
+  "unreviewedCount": "{n} herramientas sin revisar",
+  "unreviewedHint": "Llamadas por modelos sin entrada en la política (acceso desconocido) o con escritura/ejecución permitida sin aprobación.",
+  "unreviewedTitle": "Herramientas sin revisar",
+  "yes": "sí"
+}

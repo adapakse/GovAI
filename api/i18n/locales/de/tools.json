@@ -1,0 +1,12 @@
+{
+  "errors": {
+    "agent_not_found": "Kein solcher Agent.",
+    "cancel_forbidden": "Nur der Antragsteller kann den Antrag zurückziehen.",
+    "change_not_found": "Kein solcher Antrag.",
+    "change_not_pending": "Über den Antrag wurde bereits entschieden.",
+    "duplicate_tool": "Ein Tool kommt im Antrag mehrfach vor.",
+    "empty_change": "Der Antrag ändert nichts.",
+    "forbidden": "Keine Berechtigung für Tool-Berechtigungen.",
+    "self_approval": "Sie können Ihren eigenen Antrag nicht genehmigen — eine zweite Person ist erforderlich."
+  }
+}

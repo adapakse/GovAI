@@ -1,0 +1,12 @@
+{
+  "errors": {
+    "agent_not_found": "Nie ma takiego agenta.",
+    "cancel_forbidden": "Wniosek może wycofać tylko jego autor.",
+    "change_not_found": "Nie ma takiego wniosku.",
+    "change_not_pending": "Wniosek został już rozpatrzony.",
+    "duplicate_tool": "Narzędzie występuje we wniosku więcej niż raz.",
+    "empty_change": "Wniosek niczego nie zmienia.",
+    "forbidden": "Brak uprawnień do uprawnień narzędzi.",
+    "self_approval": "Nie możesz zatwierdzić własnego wniosku — potrzebna jest druga osoba."
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "errors": {
+    "agent_not_found": "Agente inesistente.",
+    "cancel_forbidden": "Solo l’autore può ritirare la richiesta.",
+    "change_not_found": "Richiesta inesistente.",
+    "change_not_pending": "La richiesta è già stata decisa.",
+    "duplicate_tool": "Uno strumento compare più volte nella richiesta.",
+    "empty_change": "La richiesta non modifica nulla.",
+    "forbidden": "Non sei autorizzato a gestire i permessi degli strumenti.",
+    "self_approval": "Non puoi approvare la tua richiesta: serve una seconda persona."
+  }
+}

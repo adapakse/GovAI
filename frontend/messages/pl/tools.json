@@ -1,0 +1,103 @@
+{
+  "access": {
+    "execute": "wykonanie",
+    "read": "odczyt",
+    "write": "zapis"
+  },
+  "addTool": "Dodaj narzędzie",
+  "agentsTitle": "Agenci",
+  "approve": "Zatwierdź",
+  "cancel": "Wycofaj",
+  "change": {
+    "default": "spoza polityki: {to}",
+    "mode": "tryb: {from} → {to}",
+    "remove": "usunięcie: {list}"
+  },
+  "changesTitle": "Wnioski i historia akceptacji",
+  "cols": {
+    "access": "Dostęp",
+    "agent": "Agent",
+    "approved": "Zatwierdzone",
+    "called": "Wywołania",
+    "decision": "Decyzja",
+    "declared": "Deklaracje",
+    "inPolicy": "W polityce",
+    "lastSeen": "Ostatnio",
+    "note": "Notatka",
+    "pending": "Wnioski",
+    "policies": "Wpisy",
+    "tool": "Narzędzie",
+    "wouldBlock": "Byłoby zablokowane"
+  },
+  "decidedBy": "zdecydował(a): {name}",
+  "decisions": {
+    "allow": "dozwolone",
+    "approval_required": "wymaga akceptacji",
+    "deny": "zabronione"
+  },
+  "defaultLabel": "Narzędzie spoza polityki",
+  "defaults": {
+    "allow": "dopuszczone",
+    "deny": "zablokowane"
+  },
+  "edit": "Zmień",
+  "enforceOldGateways": "Starsze bramki lokalne (< {version}) nie zastosują blokady.",
+  "enforceWarning": "Po włączeniu egzekwowania w ostatnich {days} dniach zablokowanych zostałoby {count} użyć narzędzi.",
+  "fromObservation": "z obserwacji ruchu",
+  "justification": "Uzasadnienie wniosku",
+  "loading": "Ładowanie…",
+  "mode": "Tryb",
+  "modeHint": {
+    "enforce": "Bramka usuwa niedozwolone narzędzia z żądania przed wysłaniem do modelu i blokuje odpowiedzi, w których model wywołuje narzędzie niedozwolone.",
+    "monitor": "Bramka niczego nie blokuje — zapisuje w dzienniku, które narzędzia zostałyby usunięte lub zablokowane. Tak zbudujesz politykę przed włączeniem egzekwowania.",
+    "off": "Bramka nie ocenia narzędzi tego agenta."
+  },
+  "modeHintShort": {
+    "enforce": "blokowanie",
+    "monitor": "tylko oznaczanie",
+    "off": "bez oceny narzędzi"
+  },
+  "modes": {
+    "enforce": "Egzekwowanie",
+    "monitor": "Monitorowanie",
+    "off": "Wyłączony"
+  },
+  "no": "nie",
+  "noChange": "bez zmian",
+  "noChanges": "Brak wniosków.",
+  "noObserved": "Agent nie deklarował żadnych narzędzi w tym okresie.",
+  "noPolicy": "Brak wpisów — w trybie monitorowania wszystkie narzędzia są dopuszczone.",
+  "noUnreviewed": "Wszystkie narzędzia mają przegląd.",
+  "notApproved": "bez akceptacji",
+  "observedHint": "Kolumna „Byłoby zablokowane” liczy ostatnie {days} dni.",
+  "observedLabel": "obserwowane",
+  "observedNote": "Bramka widzi deklaracje narzędzi i ich wywołania przez model, ale nie samo wykonanie akcji w aplikacji — narzędzia są oznaczone jako „obserwowane”.",
+  "observedTitle": "Narzędzia w ruchu (ostatnie {days} dni)",
+  "outdatedGateways": "Bramki lokalne starsze niż {version} ignorują politykę narzędzi: {list}.",
+  "overviewSubtitle": "Tryby agentów, oczekujące wnioski i narzędzia bez przeglądu w całej organizacji.",
+  "overviewTitle": "Uprawnienia narzędzi",
+  "pendingTitle": "Oczekujące wnioski",
+  "policy": "Polityka narzędzi",
+  "policyFromObserved": "Utwórz politykę z obserwacji",
+  "reasons": {
+    "not_in_policy": "brak w polityce",
+    "write_execute_unapproved": "zapis/wykonanie bez akceptacji"
+  },
+  "reject": "Odrzuć",
+  "remove": "Usuń",
+  "requestHint": "Zmiana wejdzie w życie po akceptacji przez inną osobę z uprawnieniem do zatwierdzania.",
+  "requestTitle": "Wniosek o zmianę",
+  "requestedBy": "złożył(a): {name}",
+  "status": {
+    "approved": "zatwierdzony",
+    "cancelled": "wycofany",
+    "pending": "oczekuje",
+    "rejected": "odrzucony"
+  },
+  "submit": "Złóż wniosek",
+  "toolsCount": "{n} narzędzi",
+  "unreviewedCount": "{n} narzędzi bez przeglądu",
+  "unreviewedHint": "Wywoływane przez modele bez wpisu w polityce (dostęp nieznany) albo z zapisem/wykonaniem dopuszczonym bez akceptacji.",
+  "unreviewedTitle": "Narzędzia bez przeglądu",
+  "yes": "tak"
+}

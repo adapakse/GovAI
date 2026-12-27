@@ -1,0 +1,103 @@
+{
+  "access": {
+    "execute": "execuție",
+    "read": "citire",
+    "write": "scriere"
+  },
+  "addTool": "Adaugă instrument",
+  "agentsTitle": "Agenți",
+  "approve": "Aprobă",
+  "cancel": "Retrage",
+  "change": {
+    "default": "în afara politicii: {to}",
+    "mode": "mod: {from} → {to}",
+    "remove": "eliminare: {list}"
+  },
+  "changesTitle": "Cereri și istoricul aprobărilor",
+  "cols": {
+    "access": "Acces",
+    "agent": "Agent",
+    "approved": "Aprobat",
+    "called": "Apeluri",
+    "decision": "Decizie",
+    "declared": "Declarații",
+    "inPolicy": "În politică",
+    "lastSeen": "Ultima utilizare",
+    "note": "Notă",
+    "pending": "Cereri",
+    "policies": "Intrări",
+    "tool": "Instrument",
+    "wouldBlock": "Ar fi blocat"
+  },
+  "decidedBy": "decisă de {name}",
+  "decisions": {
+    "allow": "permis",
+    "approval_required": "necesită aprobare",
+    "deny": "interzis"
+  },
+  "defaultLabel": "Instrument în afara politicii",
+  "defaults": {
+    "allow": "permis",
+    "deny": "blocat"
+  },
+  "edit": "Modifică",
+  "enforceOldGateways": "Gateway-urile locale mai vechi (< {version}) nu vor aplica blocarea.",
+  "enforceWarning": "Cu aplicarea activă, în ultimele {days} zile ar fi fost blocate {count} utilizări de instrumente.",
+  "fromObservation": "din traficul observat",
+  "justification": "Justificare",
+  "loading": "Se încarcă…",
+  "mode": "Mod",
+  "modeHint": {
+    "enforce": "Gateway-ul elimină instrumentele nepermise din cerere înainte să ajungă la model și blochează răspunsurile în care modelul apelează un instrument nepermis.",
+    "monitor": "Gateway-ul nu blochează nimic — înregistrează ce instrumente ar fi eliminate sau blocate. Astfel construiești politica înainte de a o aplica.",
+    "off": "Gateway-ul nu evaluează instrumentele acestui agent."
+  },
+  "modeHintShort": {
+    "enforce": "blocare",
+    "monitor": "doar marcare",
+    "off": "fără evaluare"
+  },
+  "modes": {
+    "enforce": "Aplicare",
+    "monitor": "Monitorizare",
+    "off": "Dezactivat"
+  },
+  "no": "nu",
+  "noChange": "fără modificări",
+  "noChanges": "Nicio cerere.",
+  "noObserved": "Agentul nu a declarat instrumente în această perioadă.",
+  "noPolicy": "Nicio intrare — în monitorizare toate instrumentele sunt permise.",
+  "noUnreviewed": "Toate instrumentele au fost revizuite.",
+  "notApproved": "fără aprobare",
+  "observedHint": "Coloana „Ar fi blocat” acoperă ultimele {days} zile.",
+  "observedLabel": "observat",
+  "observedNote": "Gateway-ul vede declarațiile instrumentelor și apelurile modelului, dar nu acțiunea executată în aplicație — instrumentele sunt marcate „observate”.",
+  "observedTitle": "Instrumente în trafic (ultimele {days} zile)",
+  "outdatedGateways": "Gateway-urile locale mai vechi de {version} ignoră politica instrumentelor: {list}.",
+  "overviewSubtitle": "Modurile agenților, cererile în așteptare și instrumentele nerevizuite din întreaga organizație.",
+  "overviewTitle": "Permisiunile instrumentelor",
+  "pendingTitle": "Cereri în așteptare",
+  "policy": "Politica instrumentelor",
+  "policyFromObserved": "Creează politica din observații",
+  "reasons": {
+    "not_in_policy": "lipsă din politică",
+    "write_execute_unapproved": "scriere/execuție fără aprobare"
+  },
+  "reject": "Respinge",
+  "remove": "Elimină",
+  "requestHint": "Modificarea intră în vigoare după aprobarea de către o altă persoană cu drept de aprobare.",
+  "requestTitle": "Cerere de modificare",
+  "requestedBy": "solicitată de {name}",
+  "status": {
+    "approved": "aprobată",
+    "cancelled": "retrasă",
+    "pending": "în așteptare",
+    "rejected": "respinsă"
+  },
+  "submit": "Trimite cererea",
+  "toolsCount": "{n} instrumente",
+  "unreviewedCount": "{n} instrumente nerevizuite",
+  "unreviewedHint": "Apelate de modele fără intrare în politică (acces necunoscut) sau cu scriere/execuție permisă fără aprobare.",
+  "unreviewedTitle": "Instrumente nerevizuite",
+  "yes": "da"
+}
