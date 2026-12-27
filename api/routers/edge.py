@@ -461,8 +461,8 @@ class DiscoveryPart(BaseModel):
 @router.post("/discovery")
 async def post_discovery(body: DiscoveryPart, gw: GatewayContext = Depends(signed_gateway)):
     """Część wyniku skanu (bramka ≥ 0.5.0). Organizacja wynika z bramki — zasoby trafiają tylko do niej (RLS)."""
-    part = body.model_dump(mode="json")
-    part["errors"] = [e for e in part["errors"]]
+    part = body.model_dump()   # daty jako datetime (asyncpg), zasoby i błędy jako dict (JSONB bez json.dumps)
+    part["run_id"] = str(part["run_id"])
     async with tenant_db(gw.tenant_id):
         try:
             result = await discovery_service.ingest_part(gw.gateway_id, part)

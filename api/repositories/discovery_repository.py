@@ -6,6 +6,8 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
+import asyncpg
+
 from database import get_pool
 
 _RES_COLS = """r.id, r.source, r.resource_id, r.resource_type, r.kind, r.name, r.location, r.subscription_id,
@@ -30,6 +32,14 @@ async def get_run(run_id: str):
 async def upsert_run(run_id: str, gateway_id: str, part: dict[str, Any]) -> Any:
     """Pierwsza część zakłada przebieg, kolejne zwiększają licznik części (idempotentnie po numerze części
     nie śledzimy — bramka wysyła części raz; ponowienie całości nadpisuje liczniki tym samym wynikiem)."""
+    try:
+        return await _upsert_run(run_id, gateway_id, part)
+    except asyncpg.exceptions.InsufficientPrivilegeError:
+        # ten sam run_id istnieje w innej organizacji (RLS odrzuca aktualizację cudzego wiersza)
+        raise PermissionError("run belongs to another organization")
+
+
+async def _upsert_run(run_id: str, gateway_id: str, part: dict[str, Any]) -> Any:
     return await get_pool().fetchrow(
         """INSERT INTO discovery_runs (id, gateway_id, scopes, scanned_scopes, errors, started_at, finished_at,
                                        parts_expected, parts_received, resources_total)
