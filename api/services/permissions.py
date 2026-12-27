@@ -59,6 +59,8 @@ SSO_MANAGE = "sso.manage"
 # uprawnienia narzędzi agenta (050): wnioski o zmianę polityki / ich akceptacja (maker–checker)
 TOOLS_MANAGE = "tools.manage"
 TOOLS_APPROVE = "tools.approve"
+# integracje (053): webhooki zdarzeń i konektory SIEM
+INTEGRATIONS_MANAGE = "integrations.manage"
 
 
 async def load_user_permissions(user_id: str) -> frozenset[str]:
