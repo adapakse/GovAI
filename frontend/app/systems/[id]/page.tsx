@@ -15,6 +15,7 @@ import RiskBadge from '@/components/RiskBadge';
 import CoverageBadge from '@/components/CoverageBadge';
 import LifecyclePanel, { StageBadge } from '@/components/LifecyclePanel';
 import AssessmentPanels from '@/components/AssessmentPanels';
+import DiscoveredResourcesPanel from '@/components/DiscoveredResourcesPanel';
 import ThreadPanel from '@/components/ThreadPanel';
 
 const INPUT = 'w-full bg-dark border border-blue/30 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-teal';
@@ -273,6 +274,7 @@ export default function SystemDetailPage() {
         </ul>
       </div>
       <AssessmentPanels systemId={id} permissions={user?.permissions ?? []} />
+      <DiscoveredResourcesPanel systemId={id} />
       <ThreadPanel objectType="ai_system" objectId={id} />
       <LifecyclePanel systemId={id} canSubmit={!!user?.permissions?.includes('lifecycle.submit')} onChanged={load} />
     </div>

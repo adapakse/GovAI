@@ -52,6 +52,8 @@
     "approvalsSub": "portas desta função",
     "calls": "Chamadas ({days} dias)",
     "callsSub": "{blocked} bloqueadas · {pii} deteções PII · {cost} €",
+    "discovery": "Recursos de IA não geridos",
+    "discoverySub": "{total} descobertos · {monitored} monitorizados · {security} com acesso público e chave",
     "evidence": "Evidências",
     "evidenceSub": "{review} a rever · {expiring} a expirar/expiradas",
     "incidents": "Incidentes abertos",

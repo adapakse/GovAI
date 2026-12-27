@@ -25,6 +25,7 @@
     "oversight_pending_age_h": "Oldest pending oversight case (h)",
     "pii_detections": "PII detections",
     "providers_without_failover": "Agents without a failover plan (providers)",
-    "tools_unreviewed_write_execute": "Agent tools without review"
+    "tools_unreviewed_write_execute": "Agent tools without review",
+    "unmanaged_ai_resources": "Unmanaged AI resources"
   }
 }

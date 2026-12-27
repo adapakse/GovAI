@@ -1,0 +1,13 @@
+{
+  "errors": {
+    "invalid_sensitivity": "Nevažeća razina osjetljivosti podataka.",
+    "no_capable_gateway": "Nema lokalnog pristupnika 0.5.0+ s uključenim otkrivanjem.",
+    "no_endpoint": "Resurs nema adresu krajnje točke.",
+    "not_a_model_endpoint": "Pružatelj se može stvoriti samo iz računa Azure OpenAI ili Azure AI Services.",
+    "not_found": "Takav resurs ne postoji.",
+    "run_conflict": "Pokretanje otkrivanja pripada drugom pristupniku.",
+    "system_not_found": "Takav sustav UI ne postoji."
+  },
+  "provider_note": "Stvoreno iz otkrivenog resursa Azure. Ključ ili upravljani identitet ostaje kod klijenta u lokalnom pristupniku.",
+  "system_description": "Stvoreno iz otkrivenog resursa Azure ({type}, regija {location}); modeli: {models}."
+}

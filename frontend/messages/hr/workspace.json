@@ -52,6 +52,8 @@
     "approvalsSub": "vrata ove uloge",
     "calls": "Pozivi ({days} dana)",
     "callsSub": "{blocked} blokiranih · {pii} detekcija PII · {cost} €",
+    "discovery": "Neupravljani resursi UI",
+    "discoverySub": "{total} otkrivenih · {monitored} nadziranih · {security} s javnim pristupom i ključem",
     "evidence": "Dokazi",
     "evidenceSub": "{review} za pregled · {expiring} istječe/isteklo",
     "incidents": "Otvoreni incidenti",

@@ -52,6 +52,8 @@
     "approvalsSub": "étapes de ce rôle",
     "calls": "Appels ({days} jours)",
     "callsSub": "{blocked} bloqués · {pii} détections PII · {cost} €",
+    "discovery": "Ressources d’IA non gérées",
+    "discoverySub": "{total} découvertes · {monitored} surveillées · {security} avec accès public et clé",
     "evidence": "Preuves",
     "evidenceSub": "{review} à revoir · {expiring} à échéance/expirées",
     "incidents": "Incidents ouverts",

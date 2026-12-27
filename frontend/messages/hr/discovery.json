@@ -1,0 +1,95 @@
+{
+  "actions": {
+    "createProvider": "Stvori pružatelja (bez ključa)",
+    "createSystem": "Stvori sustav UI (prijava)",
+    "ignore": "Zanemari",
+    "ignoreReason": "Obrazloženje zanemarivanja",
+    "link": "Poveži",
+    "pickSystem": "Odaberite sustav UI…",
+    "providerCreated": "Pružatelj stvoren — vjerodajnicu postavite u lokalnom pristupniku.",
+    "providerHint": "Pružatelj stvoren iz resursa nema ključ u GOVai: lokalni pristupnik koristi ključ ili upravljani identitet klijenta.",
+    "systemCreated": "Sustav UI stvoren u fazi „predložen”."
+  },
+  "coverage": {
+    "controlled": "Kontrolirani",
+    "known": "Poznati",
+    "monitored": "Nadzirani",
+    "unmanaged": "Neupravljani"
+  },
+  "detail": {
+    "deployments": "Implementacije modela",
+    "endpoint": "Krajnja točka",
+    "localAuth": "Autentifikacija ključem",
+    "matched": "Pružatelj GOVai",
+    "network": "Mreža",
+    "networkValue": "javni pristup: {access}; privatne krajnje točke: {private}",
+    "no": "isključena",
+    "note": "Odluka",
+    "resourceId": "ID resursa",
+    "seen": "Viđen",
+    "subscription": "Pretplata / grupa",
+    "tags": "Oznake",
+    "traffic": "promet kroz pristupnik u 30 dana",
+    "yes": "uključena"
+  },
+  "disclaimer": "Otkrivanje obuhvaća samo pretplate koje skenira lokalni pristupnik i ne dokazuje potpunost inventara — sustave izvan njih (npr. usluge SaaS) ručno dodajte u registar.",
+  "errorCodes": {
+    "credential_unavailable": "nema identiteta Azure u pristupniku",
+    "forbidden": "nedostaje uloga Reader"
+  },
+  "filters": {
+    "allCoverage": "Bilo koja pokrivenost",
+    "allStatus": "Bilo koji status",
+    "allTypes": "Bilo koja vrsta"
+  },
+  "gatewaysTitle": "Lokalni pristupnici",
+  "gw": {
+    "disabled": "otkrivanje isključeno",
+    "enabled": "otkrivanje uključeno ({scopes} opsega)",
+    "lastRun": "zadnje skeniranje {at}",
+    "outdated": "verzija < 0.5.0 — ažurirajte pristupnik"
+  },
+  "kpi": {
+    "resources": "Otkriveni resursi UI",
+    "systemsWithout": "{n} sustava UI bez otkrivenog resursa"
+  },
+  "loading": "Učitavanje…",
+  "noGateways": "Nema aktivnih lokalnih pristupnika.",
+  "noResources": "Nema resursa za odabrane filtre.",
+  "noRuns": "Još nema pokretanja.",
+  "resourcesTitle": "Resursi UI",
+  "runStatus": {
+    "completed": "završeno",
+    "failed": "neuspješno",
+    "partial": "djelomično",
+    "receiving": "u tijeku"
+  },
+  "runSummary": "{total} resursa, novih {added}, nestalo {gone}; opsezi {scopes}/{of}",
+  "runsTitle": "Pokretanja skeniranja",
+  "scanNow": "Skeniraj sada",
+  "scanRequested": "Skeniranje zatraženo — rezultat se pojavljuje kad pristupnik završi.",
+  "scanUnavailable": "Nema lokalnog pristupnika 0.5.0+ s uključenim otkrivanjem.",
+  "securityFinding": "javni pristup + ključ",
+  "setup": {
+    "body": "U lokalnom pristupniku 0.5.0+ dodijelite njegovu upravljanom identitetu (npr. Workload Identity AKS) ulogu Reader na pretplatama s resursima UI, u Helmu postavite discovery.enabled i discovery.scopes te provjerite rezultat naredbom govai-lgw discover --dry-run. Upute: docs/local-gateway-install.md.",
+    "title": "Kako uključiti otkrivanje"
+  },
+  "status": {
+    "gone": "nestao",
+    "ignored": "zanemaren",
+    "linked": "povezan",
+    "new": "novi"
+  },
+  "subtitle": "Resursi UI u pretplatama Azure, koje skenira vaš lokalni pristupnik vašim identitetom — u GOVai stižu samo metapodaci, nikad ključevi.",
+  "systemPanel": {
+    "open": "Otkrivanje →",
+    "title": "Otkriveni resursi Azure"
+  },
+  "title": "Otkrivanje sustava UI",
+  "types": {
+    "microsoft_botservice_botservices": "Azure Bot Service",
+    "microsoft_cognitiveservices_accounts": "Račun Azure OpenAI / AI Services",
+    "microsoft_machinelearningservices_workspaces": "Radni prostor Azure ML / AI Foundry",
+    "microsoft_search_searchservices": "Azure AI Search"
+  }
+}

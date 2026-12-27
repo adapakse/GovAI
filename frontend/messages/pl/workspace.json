@@ -52,6 +52,8 @@
     "approvalsSub": "bramki tej roli",
     "calls": "Wywołania ({days} dni)",
     "callsSub": "{blocked} zablokowanych · {pii} wykryć PII · {cost} €",
+    "discovery": "Niezarządzane zasoby AI",
+    "discoverySub": "{total} odkrytych · {monitored} monitorowanych · {security} z publicznym dostępem i kluczem",
     "evidence": "Dowody",
     "evidenceSub": "{review} do recenzji · {expiring} wygasa/wygasło",
     "incidents": "Otwarte incydenty",

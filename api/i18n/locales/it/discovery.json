@@ -1,0 +1,13 @@
+{
+  "errors": {
+    "invalid_sensitivity": "Livello di sensibilità dei dati non valido.",
+    "no_capable_gateway": "Nessun gateway locale 0.5.0+ con individuazione attiva.",
+    "no_endpoint": "La risorsa non ha un indirizzo endpoint.",
+    "not_a_model_endpoint": "Un fornitore può essere creato solo da un account Azure OpenAI o Azure AI Services.",
+    "not_found": "Risorsa inesistente.",
+    "run_conflict": "L’esecuzione di individuazione appartiene a un altro gateway.",
+    "system_not_found": "Sistema di IA inesistente."
+  },
+  "provider_note": "Creato da una risorsa Azure individuata. La chiave o l’identità gestita resta al cliente nel gateway locale.",
+  "system_description": "Creato da una risorsa Azure individuata ({type}, regione {location}); modelli: {models}."
+}

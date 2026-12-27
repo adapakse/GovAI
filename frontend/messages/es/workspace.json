@@ -52,6 +52,8 @@
     "approvalsSub": "puertas de este rol",
     "calls": "Llamadas ({days} días)",
     "callsSub": "{blocked} bloqueadas · {pii} detecciones PII · {cost} €",
+    "discovery": "Recursos de IA no gestionados",
+    "discoverySub": "{total} descubiertos · {monitored} supervisados · {security} con acceso público y clave",
     "evidence": "Evidencias",
     "evidenceSub": "{review} por revisar · {expiring} por vencer/vencidas",
     "incidents": "Incidentes abiertos",

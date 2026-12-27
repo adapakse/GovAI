@@ -1,0 +1,95 @@
+{
+  "actions": {
+    "createProvider": "Создать поставщика (без ключа)",
+    "createSystem": "Создать систему ИИ (заявка)",
+    "ignore": "Игнорировать",
+    "ignoreReason": "Причина игнорирования",
+    "link": "Связать",
+    "pickSystem": "Выберите систему ИИ…",
+    "providerCreated": "Поставщик создан — укажите учётные данные в локальном шлюзе.",
+    "providerHint": "У поставщика, созданного из ресурса, нет ключа в GOVai: локальный шлюз использует ключ или управляемое удостоверение клиента.",
+    "systemCreated": "Система ИИ создана на этапе «предложен»."
+  },
+  "coverage": {
+    "controlled": "Контролируемые",
+    "known": "Известные",
+    "monitored": "Наблюдаемые",
+    "unmanaged": "Неуправляемые"
+  },
+  "detail": {
+    "deployments": "Развёртывания моделей",
+    "endpoint": "Конечная точка",
+    "localAuth": "Аутентификация по ключу",
+    "matched": "Поставщик GOVai",
+    "network": "Сеть",
+    "networkValue": "публичный доступ: {access}; частные конечные точки: {private}",
+    "no": "выключена",
+    "note": "Решение",
+    "resourceId": "Идентификатор ресурса",
+    "seen": "Замечен",
+    "subscription": "Подписка / группа",
+    "tags": "Теги",
+    "traffic": "трафик через шлюз за 30 дней",
+    "yes": "включена"
+  },
+  "disclaimer": "Обнаружение охватывает только подписки, просканированные локальным шлюзом, и не доказывает полноту инвентаря — системы вне их (например, SaaS-сервисы) добавляйте в реестр вручную.",
+  "errorCodes": {
+    "credential_unavailable": "нет удостоверения Azure в шлюзе",
+    "forbidden": "нет роли Reader"
+  },
+  "filters": {
+    "allCoverage": "Любой охват",
+    "allStatus": "Любой статус",
+    "allTypes": "Любой тип"
+  },
+  "gatewaysTitle": "Локальные шлюзы",
+  "gw": {
+    "disabled": "обнаружение выключено",
+    "enabled": "обнаружение включено (областей: {scopes})",
+    "lastRun": "последнее сканирование {at}",
+    "outdated": "версия < 0.5.0 — обновите шлюз"
+  },
+  "kpi": {
+    "resources": "Обнаруженные ресурсы ИИ",
+    "systemsWithout": "Систем ИИ без обнаруженного ресурса: {n}"
+  },
+  "loading": "Загрузка…",
+  "noGateways": "Нет активных локальных шлюзов.",
+  "noResources": "Нет ресурсов для выбранных фильтров.",
+  "noRuns": "Запусков пока нет.",
+  "resourcesTitle": "Ресурсы ИИ",
+  "runStatus": {
+    "completed": "завершён",
+    "failed": "неудачный",
+    "partial": "частичный",
+    "receiving": "выполняется"
+  },
+  "runSummary": "ресурсов {total}, новых {added}, исчезло {gone}; области {scopes}/{of}",
+  "runsTitle": "Запуски сканирования",
+  "scanNow": "Сканировать сейчас",
+  "scanRequested": "Сканирование запрошено — результат появится, когда шлюз завершит работу.",
+  "scanUnavailable": "Нет локального шлюза 0.5.0+ с включённым обнаружением.",
+  "securityFinding": "публичный доступ + ключ",
+  "setup": {
+    "body": "В локальном шлюзе 0.5.0+ назначьте его управляемому удостоверению (например, Workload Identity AKS) роль Reader на подписках с ресурсами ИИ, задайте discovery.enabled и discovery.scopes в Helm и проверьте результат командой govai-lgw discover --dry-run. Инструкция: docs/local-gateway-install.md.",
+    "title": "Как включить обнаружение"
+  },
+  "status": {
+    "gone": "исчез",
+    "ignored": "игнорируется",
+    "linked": "связан",
+    "new": "новый"
+  },
+  "subtitle": "Ресурсы ИИ в подписках Azure, просканированные вашим локальным шлюзом под вашей учётной записью — в GOVai попадают только метаданные, никогда ключи.",
+  "systemPanel": {
+    "open": "Обнаружение →",
+    "title": "Обнаруженные ресурсы Azure"
+  },
+  "title": "Обнаружение систем ИИ",
+  "types": {
+    "microsoft_botservice_botservices": "Azure Bot Service",
+    "microsoft_cognitiveservices_accounts": "Учётная запись Azure OpenAI / AI Services",
+    "microsoft_machinelearningservices_workspaces": "Рабочая область Azure ML / AI Foundry",
+    "microsoft_search_searchservices": "Azure AI Search"
+  }
+}
