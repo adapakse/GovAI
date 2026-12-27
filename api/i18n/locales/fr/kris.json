@@ -25,6 +25,7 @@
     "oversight_pending_age_h": "Plus ancien dossier de supervision en attente (h)",
     "pii_detections": "Détections de PII",
     "providers_without_failover": "Agents sans plan de bascule (fournisseurs)",
-    "tools_unreviewed_write_execute": "Outils d’agents sans revue"
+    "tools_unreviewed_write_execute": "Outils d’agents sans revue",
+    "unmanaged_ai_resources": "Ressources d’IA non gérées"
   }
 }

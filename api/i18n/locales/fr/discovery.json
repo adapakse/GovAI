@@ -1,0 +1,13 @@
+{
+  "errors": {
+    "invalid_sensitivity": "Niveau de sensibilité des données non valide.",
+    "no_capable_gateway": "Aucune passerelle locale 0.5.0+ avec la découverte activée.",
+    "no_endpoint": "La ressource n’a pas d’adresse de point de terminaison.",
+    "not_a_model_endpoint": "Un fournisseur ne peut être créé qu’à partir d’un compte Azure OpenAI ou Azure AI Services.",
+    "not_found": "Ressource introuvable.",
+    "run_conflict": "L’exécution de découverte appartient à une autre passerelle.",
+    "system_not_found": "Système d’IA introuvable."
+  },
+  "provider_note": "Créé à partir d’une ressource Azure découverte. La clé ou l’identité managée reste chez le client, dans la passerelle locale.",
+  "system_description": "Créé à partir d’une ressource Azure découverte ({type}, région {location}) ; modèles : {models}."
+}

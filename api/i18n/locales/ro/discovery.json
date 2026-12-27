@@ -1,0 +1,13 @@
+{
+  "errors": {
+    "invalid_sensitivity": "Nivel de sensibilitate a datelor nevalid.",
+    "no_capable_gateway": "Nu există gateway local 0.5.0+ cu descoperirea activată.",
+    "no_endpoint": "Resursa nu are adresă de endpoint.",
+    "not_a_model_endpoint": "Un furnizor poate fi creat doar dintr-un cont Azure OpenAI sau Azure AI Services.",
+    "not_found": "Nu există o astfel de resursă.",
+    "run_conflict": "Rularea de descoperire aparține altui gateway.",
+    "system_not_found": "Nu există un astfel de sistem de IA."
+  },
+  "provider_note": "Creat dintr-o resursă Azure descoperită. Cheia sau identitatea gestionată rămâne la client, în gateway-ul local.",
+  "system_description": "Creat dintr-o resursă Azure descoperită ({type}, regiunea {location}); modele: {models}."
+}

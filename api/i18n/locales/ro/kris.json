@@ -25,6 +25,7 @@
     "oversight_pending_age_h": "Cel mai vechi caz de supraveghere în așteptare (h)",
     "pii_detections": "Detectări PII",
     "providers_without_failover": "Agenți fără plan de comutare (furnizori)",
-    "tools_unreviewed_write_execute": "Instrumente ale agenților fără revizuire"
+    "tools_unreviewed_write_execute": "Instrumente ale agenților fără revizuire",
+    "unmanaged_ai_resources": "Resurse de IA negestionate"
   }
 }

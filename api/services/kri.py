@@ -62,6 +62,9 @@ DEFINITIONS: dict[str, dict[str, Any]] = {
     # tożsamości (051): aktywne klucze API starsze niż access.key_max_age_days bez rotacji
     "keys_overdue_rotation": {"category": "technical", "unit": "", "window": "24h", "direction": "above", "warn": 1,
                               "critical": 5, "auto_incident": False, "incident_kind": "security"},
+    # odkrywanie (052): zasoby AI z subskrypcji klienta bez powiązania z systemem/dostawcą i bez decyzji
+    "unmanaged_ai_resources": {"category": "technical", "unit": "", "window": "24h", "direction": "above", "warn": 1,
+                               "critical": 5, "auto_incident": False, "incident_kind": "security"},
 }
 
 

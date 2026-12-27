@@ -44,6 +44,9 @@ async def build(kind: str) -> dict:
         from repositories import access_repository as access_repo
         from services import settings_service as _settings
         out["access"] = await access_repo.summary(_settings.get_int("access.key_max_age_days", 180))
+        # odkrywanie (052): pokrycie odkrytych zasobów AI — tylko liczby
+        from services import discovery as _discovery
+        out["discovery"] = await _discovery.summary()
     elif kind == "ceo":
         out["approvals"] = [a for a in await repo.pending_approvals_by_gate() if "production" in (a["pending_gates"] or [])]
         out["risks"] = await repo.risks_overview()

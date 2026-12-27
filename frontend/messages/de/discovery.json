@@ -1,0 +1,95 @@
+{
+  "actions": {
+    "createProvider": "Anbieter anlegen (ohne Schlüssel)",
+    "createSystem": "KI-System anlegen (Meldung)",
+    "ignore": "Ignorieren",
+    "ignoreReason": "Begründung für das Ignorieren",
+    "link": "Verknüpfen",
+    "pickSystem": "KI-System wählen…",
+    "providerCreated": "Anbieter angelegt — Anmeldedaten im lokalen Gateway hinterlegen.",
+    "providerHint": "Ein aus einer Ressource angelegter Anbieter hat in GOVai keinen Schlüssel: Das lokale Gateway nutzt Schlüssel oder verwaltete Identität des Kunden.",
+    "systemCreated": "KI-System in der Phase „vorgeschlagen“ angelegt."
+  },
+  "coverage": {
+    "controlled": "Kontrolliert",
+    "known": "Bekannt",
+    "monitored": "Überwacht",
+    "unmanaged": "Nicht verwaltet"
+  },
+  "detail": {
+    "deployments": "Modellbereitstellungen",
+    "endpoint": "Endpunkt",
+    "localAuth": "Schlüsselauthentifizierung",
+    "matched": "GOVai-Anbieter",
+    "network": "Netzwerk",
+    "networkValue": "öffentlicher Zugriff: {access}; private Endpunkte: {private}",
+    "no": "deaktiviert",
+    "note": "Entscheidung",
+    "resourceId": "Ressourcen-ID",
+    "seen": "Gesehen",
+    "subscription": "Abonnement / Gruppe",
+    "tags": "Tags",
+    "traffic": "Gateway-Verkehr in 30 Tagen",
+    "yes": "aktiviert"
+  },
+  "disclaimer": "Die Erkennung umfasst nur die vom lokalen Gateway gescannten Abonnements und belegt nicht die Vollständigkeit des Inventars — Systeme außerhalb davon (z. B. SaaS-Dienste) tragen Sie manuell ins Register ein.",
+  "errorCodes": {
+    "credential_unavailable": "keine Azure-Identität im Gateway",
+    "forbidden": "Rolle Reader fehlt"
+  },
+  "filters": {
+    "allCoverage": "Jede Abdeckung",
+    "allStatus": "Jeder Status",
+    "allTypes": "Jeder Typ"
+  },
+  "gatewaysTitle": "Lokale Gateways",
+  "gw": {
+    "disabled": "Erkennung deaktiviert",
+    "enabled": "Erkennung aktiviert ({scopes} Bereiche)",
+    "lastRun": "letzter Scan {at}",
+    "outdated": "Version < 0.5.0 — Gateway aktualisieren"
+  },
+  "kpi": {
+    "resources": "Erkannte KI-Ressourcen",
+    "systemsWithout": "{n} KI-Systeme ohne erkannte Ressource"
+  },
+  "loading": "Wird geladen…",
+  "noGateways": "Keine aktiven lokalen Gateways.",
+  "noResources": "Keine Ressourcen für die gewählten Filter.",
+  "noRuns": "Noch kein Lauf.",
+  "resourcesTitle": "KI-Ressourcen",
+  "runStatus": {
+    "completed": "abgeschlossen",
+    "failed": "fehlgeschlagen",
+    "partial": "teilweise",
+    "receiving": "läuft"
+  },
+  "runSummary": "{total} Ressourcen, neu {added}, verschwunden {gone}; Bereiche {scopes}/{of}",
+  "runsTitle": "Scanläufe",
+  "scanNow": "Jetzt scannen",
+  "scanRequested": "Scan angefordert — das Ergebnis erscheint, sobald das Gateway fertig ist.",
+  "scanUnavailable": "Kein lokales Gateway 0.5.0+ mit aktivierter Erkennung.",
+  "securityFinding": "öffentlicher Zugriff + Schlüssel",
+  "setup": {
+    "body": "Weisen Sie im lokalen Gateway 0.5.0+ seiner verwalteten Identität (z. B. AKS Workload Identity) die Rolle Reader für die Abonnements mit KI-Ressourcen zu, setzen Sie discovery.enabled und discovery.scopes in Helm und prüfen Sie das Ergebnis mit govai-lgw discover --dry-run. Anleitung: docs/local-gateway-install.md.",
+    "title": "So aktivieren Sie die Erkennung"
+  },
+  "status": {
+    "gone": "verschwunden",
+    "ignored": "ignoriert",
+    "linked": "verknüpft",
+    "new": "neu"
+  },
+  "subtitle": "KI-Ressourcen in Azure-Abonnements, gescannt von Ihrem lokalen Gateway mit Ihrer Identität — an GOVai gehen nur Metadaten, niemals Schlüssel.",
+  "systemPanel": {
+    "open": "Erkennung →",
+    "title": "Erkannte Azure-Ressourcen"
+  },
+  "title": "Erkennung von KI-Systemen",
+  "types": {
+    "microsoft_botservice_botservices": "Azure Bot Service",
+    "microsoft_cognitiveservices_accounts": "Azure-OpenAI-/AI-Services-Konto",
+    "microsoft_machinelearningservices_workspaces": "Azure-ML-/AI-Foundry-Arbeitsbereich",
+    "microsoft_search_searchservices": "Azure AI Search"
+  }
+}

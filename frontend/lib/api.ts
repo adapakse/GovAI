@@ -491,6 +491,7 @@ export interface Workspace {
   reviews_overdue?: { id: string; name: string; risk_level: RiskLevel; next_review_date: string; system_id: string | null }[];
   incidents?: WorkspaceIncidents; kris?: WorkspaceKris;
   regulatory?: RegulatoryOverview;
+  discovery?: DiscoverySummary;
   access?: { keys_overdue_rotation: number; shared_keys: number; keys_unused: number; keys_without_owner: number; requests_pending: number; other_credentials: number };
 }
 // Migawki pakietów (039): zamrożony stan widoku roli z datą, różnica do poprzedniej, PDF
@@ -860,6 +861,36 @@ export interface AccessRequest {
   previous: Record<string, unknown>; api_key_id: string | null; note: string | null; status: string; requested_by: string | null;
   requested_by_name: string | null; decided_by_name: string | null; decided_at: string | null; decision_note: string | null; created_at: string;
 }
+// Odkrywanie systemów AI (052, etap 3c): skan Local Gateway w Azure klienta — tylko metadane
+export type DiscoveryCoverage = 'unmanaged' | 'known' | 'monitored' | 'controlled';
+export type DiscoveryStatus = 'new' | 'linked' | 'ignored' | 'gone';
+export interface DiscoveredDeployment { name: string; model: string | null; version: string | null; format: string | null; sku: string | null; capacity: number | null }
+export interface DiscoveredResource {
+  id: string; source: 'azure'; resource_id: string; resource_type: string; kind: string | null; name: string;
+  location: string | null; subscription_id: string | null; resource_group: string | null; endpoint: string | null;
+  endpoint_host: string | null; public_network_access: string | null; private_endpoints: number; local_auth_enabled: boolean | null;
+  created_in_azure_at: string | null; deployments: DiscoveredDeployment[]; tags: Record<string, string>;
+  first_seen_at: string; last_seen_at: string; status: DiscoveryStatus; note: string | null;
+  ai_system_id: string | null; ai_system_name: string | null; provider_id: string | null; provider_name: string | null;
+  gateway_id: string | null; gateway_name: string | null; decided_at: string | null; decided_by_name: string | null;
+  matched_provider: { provider_id: string; name: string; traffic: boolean } | null;
+  coverage: DiscoveryCoverage; security_finding: boolean;
+}
+export interface DiscoveryRun {
+  id: string; gateway_id: string | null; gateway_name: string | null; scopes: string[]; scanned_scopes: string[];
+  errors: { scope: string; code: string }[]; started_at: string | null; finished_at: string | null; received_at: string;
+  status: 'receiving' | 'completed' | 'partial' | 'failed'; resources_total: number; new_resources: number; gone_resources: number;
+}
+export interface DiscoveryGateway {
+  id: string; name: string; gateway_version: string | null; discovery_enabled: boolean; discovery_scopes: number;
+  discovery_last_run: string | null; last_seen_at: string | null; version_ok: boolean; can_scan: boolean;
+}
+export interface DiscoverySummary {
+  resources: number; coverage: Record<DiscoveryCoverage, number>; systems_without_resource: number;
+  security_findings: number; unmanaged: number;
+}
+export interface DiscoveryOverview { summary: DiscoverySummary; resources: DiscoveredResource[]; runs: DiscoveryRun[]; gateways: DiscoveryGateway[]; can_scan: boolean }
+
 export interface AgentAccess {
   agent: { id: string; name: string; status: string; risk_level: string; lifecycle_stage: string | null; system_name: string | null;
            owner_user_id: string | null; owner_name: string | null; technical_contact_email: string | null };
@@ -880,6 +911,16 @@ export interface AccessOverview {
 }
 
 export const api = {
+  discovery: {
+    overview: () => get<DiscoveryOverview>('/discovery'),
+    resource: (id: string) => get<DiscoveredResource>(`/discovery/resources/${id}`),
+    link: (id: string, body: { ai_system_id: string; note?: string }) => post<DiscoveredResource>(`/discovery/resources/${id}/link`, body),
+    createSystem: (id: string, body: { name?: string; note?: string }) => post<{ ai_system_id: string; resource: DiscoveredResource }>(`/discovery/resources/${id}/create-system`, body),
+    createProvider: (id: string, body: { name?: string; max_data_sensitivity?: string }) => post<{ provider_id: string; resource: DiscoveredResource }>(`/discovery/resources/${id}/create-provider`, body),
+    ignore: (id: string, note: string) => post<DiscoveredResource>(`/discovery/resources/${id}/ignore`, { note }),
+    scan: (gatewayId?: string) => post<{ commands: { gateway_id: string; command_id: string }[] }>('/discovery/scan', gatewayId ? { gateway_id: gatewayId } : {}),
+    forSystem: (systemId: string) => get<DiscoveredResource[]>(`/ai-systems/${systemId}/discovered-resources`),
+  },
   access: {
     get: (agentId: string) => get<AgentAccess>(`/agents/${agentId}/access`),
     history: (agentId: string) => get<AccessHistoryItem[]>(`/agents/${agentId}/access/history`),

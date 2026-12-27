@@ -110,6 +110,16 @@
     "existingSecret": {
       "type": "string"
     },
+    "discovery": {
+      "type": "object",
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "scopes": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "intervalHours": { "type": "integer", "minimum": 0, "maximum": 720 }
+      },
+      "if": { "properties": { "enabled": { "const": true } } },
+      "then": { "properties": { "scopes": { "minItems": 1 } } }
+    },
     "azure": {
       "type": "object",
       "properties": {

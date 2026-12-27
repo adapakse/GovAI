@@ -1,0 +1,95 @@
+{
+  "actions": {
+    "createProvider": "Create provider (no key)",
+    "createSystem": "Create AI system (intake)",
+    "ignore": "Ignore",
+    "ignoreReason": "Reason for ignoring",
+    "link": "Link",
+    "pickSystem": "Choose an AI system…",
+    "providerCreated": "Provider created — set the credential in the Local Gateway.",
+    "providerHint": "A provider created from a resource has no key in GOVai: the Local Gateway uses the customer’s key or managed identity.",
+    "systemCreated": "AI system created at the “proposed” stage."
+  },
+  "coverage": {
+    "controlled": "Controlled",
+    "known": "Known",
+    "monitored": "Monitored",
+    "unmanaged": "Unmanaged"
+  },
+  "detail": {
+    "deployments": "Model deployments",
+    "endpoint": "Endpoint",
+    "localAuth": "Key authentication",
+    "matched": "GOVai provider",
+    "network": "Network",
+    "networkValue": "public access: {access}; private endpoints: {private}",
+    "no": "disabled",
+    "note": "Decision",
+    "resourceId": "Resource ID",
+    "seen": "Seen",
+    "subscription": "Subscription / group",
+    "tags": "Tags",
+    "traffic": "gateway traffic in 30 days",
+    "yes": "enabled"
+  },
+  "disclaimer": "Discovery covers only the subscriptions scanned by the Local Gateway and does not prove the inventory is complete — add systems outside them (e.g. SaaS services) to the register manually.",
+  "errorCodes": {
+    "credential_unavailable": "no Azure identity in the gateway",
+    "forbidden": "missing Reader role"
+  },
+  "filters": {
+    "allCoverage": "Any coverage",
+    "allStatus": "Any status",
+    "allTypes": "Any type"
+  },
+  "gatewaysTitle": "Local gateways",
+  "gw": {
+    "disabled": "discovery disabled",
+    "enabled": "discovery enabled ({scopes} scopes)",
+    "lastRun": "last scan {at}",
+    "outdated": "version < 0.5.0 — update the gateway"
+  },
+  "kpi": {
+    "resources": "Discovered AI resources",
+    "systemsWithout": "{n} AI systems without a discovered resource"
+  },
+  "loading": "Loading…",
+  "noGateways": "No active local gateways.",
+  "noResources": "No resources for the selected filters.",
+  "noRuns": "No runs yet.",
+  "resourcesTitle": "AI resources",
+  "runStatus": {
+    "completed": "completed",
+    "failed": "failed",
+    "partial": "partial",
+    "receiving": "in progress"
+  },
+  "runSummary": "{total} resources, new {added}, gone {gone}; scopes {scopes}/{of}",
+  "runsTitle": "Scan runs",
+  "scanNow": "Scan now",
+  "scanRequested": "Scan requested — results appear once the gateway finishes.",
+  "scanUnavailable": "No Local Gateway 0.5.0+ with discovery enabled.",
+  "securityFinding": "public access + key",
+  "setup": {
+    "body": "On Local Gateway 0.5.0+, grant its managed identity (e.g. AKS Workload Identity) the Reader role on subscriptions with AI resources, set discovery.enabled and discovery.scopes in Helm, and check the result with govai-lgw discover --dry-run. Guide: docs/local-gateway-install.md.",
+    "title": "How to enable discovery"
+  },
+  "status": {
+    "gone": "gone",
+    "ignored": "ignored",
+    "linked": "linked",
+    "new": "new"
+  },
+  "subtitle": "AI resources in Azure subscriptions, scanned by your Local Gateway with your identity — only metadata reaches GOVai, never keys.",
+  "systemPanel": {
+    "open": "Discovery →",
+    "title": "Discovered Azure resources"
+  },
+  "title": "AI system discovery",
+  "types": {
+    "microsoft_botservice_botservices": "Azure Bot Service",
+    "microsoft_cognitiveservices_accounts": "Azure OpenAI / AI Services account",
+    "microsoft_machinelearningservices_workspaces": "Azure ML / AI Foundry workspace",
+    "microsoft_search_searchservices": "Azure AI Search"
+  }
+}

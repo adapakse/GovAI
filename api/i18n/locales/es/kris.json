@@ -25,6 +25,7 @@
     "oversight_pending_age_h": "Caso de supervisión pendiente más antiguo (h)",
     "pii_detections": "Detecciones de PII",
     "providers_without_failover": "Agentes sin plan de conmutación (proveedores)",
-    "tools_unreviewed_write_execute": "Herramientas de agentes sin revisión"
+    "tools_unreviewed_write_execute": "Herramientas de agentes sin revisión",
+    "unmanaged_ai_resources": "Recursos de IA no gestionados"
   }
 }

@@ -1,0 +1,95 @@
+{
+  "actions": {
+    "createProvider": "Ustvari ponudnika (brez ključa)",
+    "createSystem": "Ustvari sistem UI (prijava)",
+    "ignore": "Prezri",
+    "ignoreReason": "Utemeljitev prezrtja",
+    "link": "Poveži",
+    "pickSystem": "Izberite sistem UI…",
+    "providerCreated": "Ponudnik ustvarjen — poverilnico nastavite v lokalnem prehodu.",
+    "providerHint": "Ponudnik, ustvarjen iz vira, v GOVai nima ključa: lokalni prehod uporablja ključ ali upravljano identiteto stranke.",
+    "systemCreated": "Sistem UI ustvarjen v fazi »predlagan«."
+  },
+  "coverage": {
+    "controlled": "Obvladovani",
+    "known": "Znani",
+    "monitored": "Nadzorovani",
+    "unmanaged": "Neupravljani"
+  },
+  "detail": {
+    "deployments": "Uvedbe modelov",
+    "endpoint": "Končna točka",
+    "localAuth": "Preverjanje s ključem",
+    "matched": "Ponudnik GOVai",
+    "network": "Omrežje",
+    "networkValue": "javni dostop: {access}; zasebne končne točke: {private}",
+    "no": "izklopljeno",
+    "note": "Odločitev",
+    "resourceId": "ID vira",
+    "seen": "Viden",
+    "subscription": "Naročnina / skupina",
+    "tags": "Oznake",
+    "traffic": "promet prek prehoda v 30 dneh",
+    "yes": "vklopljeno"
+  },
+  "disclaimer": "Odkrivanje zajema samo naročnine, ki jih pregleda lokalni prehod, in ne dokazuje popolnosti inventarja — sisteme zunaj njih (npr. storitve SaaS) v register dodajte ročno.",
+  "errorCodes": {
+    "credential_unavailable": "v prehodu ni identitete Azure",
+    "forbidden": "manjka vloga Reader"
+  },
+  "filters": {
+    "allCoverage": "Vsako pokritje",
+    "allStatus": "Vsako stanje",
+    "allTypes": "Vsak tip"
+  },
+  "gatewaysTitle": "Lokalni prehodi",
+  "gw": {
+    "disabled": "odkrivanje izklopljeno",
+    "enabled": "odkrivanje vklopljeno ({scopes} obsegov)",
+    "lastRun": "zadnji pregled {at}",
+    "outdated": "različica < 0.5.0 — posodobite prehod"
+  },
+  "kpi": {
+    "resources": "Odkriti viri UI",
+    "systemsWithout": "{n} sistemov UI brez odkritega vira"
+  },
+  "loading": "Nalaganje…",
+  "noGateways": "Ni aktivnih lokalnih prehodov.",
+  "noResources": "Za izbrane filtre ni virov.",
+  "noRuns": "Še noben zagon.",
+  "resourcesTitle": "Viri UI",
+  "runStatus": {
+    "completed": "končan",
+    "failed": "neuspešen",
+    "partial": "delni",
+    "receiving": "v teku"
+  },
+  "runSummary": "{total} virov, novih {added}, izginilo {gone}; obsegi {scopes}/{of}",
+  "runsTitle": "Zagoni pregleda",
+  "scanNow": "Preglej zdaj",
+  "scanRequested": "Pregled zahtevan — rezultat bo prikazan, ko prehod konča.",
+  "scanUnavailable": "Ni lokalnega prehoda 0.5.0+ z vklopljenim odkrivanjem.",
+  "securityFinding": "javni dostop + ključ",
+  "setup": {
+    "body": "V lokalnem prehodu 0.5.0+ njegovi upravljani identiteti (npr. Workload Identity AKS) dodelite vlogo Reader na naročninah z viri UI, v Helmu nastavite discovery.enabled in discovery.scopes ter rezultat preverite z govai-lgw discover --dry-run. Navodila: docs/local-gateway-install.md.",
+    "title": "Kako vklopiti odkrivanje"
+  },
+  "status": {
+    "gone": "izginil",
+    "ignored": "prezrt",
+    "linked": "povezan",
+    "new": "nov"
+  },
+  "subtitle": "Viri UI v naročninah Azure, ki jih pregleda vaš lokalni prehod z vašo identiteto — v GOVai pridejo samo metapodatki, nikoli ključi.",
+  "systemPanel": {
+    "open": "Odkrivanje →",
+    "title": "Odkriti viri Azure"
+  },
+  "title": "Odkrivanje sistemov UI",
+  "types": {
+    "microsoft_botservice_botservices": "Azure Bot Service",
+    "microsoft_cognitiveservices_accounts": "Račun Azure OpenAI / AI Services",
+    "microsoft_machinelearningservices_workspaces": "Delovni prostor Azure ML / AI Foundry",
+    "microsoft_search_searchservices": "Azure AI Search"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "errors": {
+    "invalid_sensitivity": "Neveljavna raven občutljivosti podatkov.",
+    "no_capable_gateway": "Ni lokalnega prehoda 0.5.0+ z vklopljenim odkrivanjem.",
+    "no_endpoint": "Vir nima naslova končne točke.",
+    "not_a_model_endpoint": "Ponudnika je mogoče ustvariti samo iz računa Azure OpenAI ali Azure AI Services.",
+    "not_found": "Takega vira ni.",
+    "run_conflict": "Zagon odkrivanja pripada drugemu prehodu.",
+    "system_not_found": "Takega sistema UI ni."
+  },
+  "provider_note": "Ustvarjeno iz odkritega vira Azure. Ključ ali upravljana identiteta ostane pri stranki v lokalnem prehodu.",
+  "system_description": "Ustvarjeno iz odkritega vira Azure ({type}, regija {location}); modeli: {models}."
+}

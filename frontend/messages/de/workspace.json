@@ -52,6 +52,8 @@
     "approvalsSub": "Gates dieser Rolle",
     "calls": "Aufrufe ({days} Tage)",
     "callsSub": "{blocked} blockiert · {pii} PII-Treffer · {cost} €",
+    "discovery": "Nicht verwaltete KI-Ressourcen",
+    "discoverySub": "{total} erkannt · {monitored} überwacht · {security} mit öffentlichem Zugriff und Schlüssel",
     "evidence": "Nachweise",
     "evidenceSub": "{review} zu prüfen · {expiring} laufen ab/abgelaufen",
     "incidents": "Offene Vorfälle",

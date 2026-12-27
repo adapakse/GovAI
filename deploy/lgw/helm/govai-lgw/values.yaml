@@ -38,6 +38,14 @@ azure:
     clientId: ""                    # client ID tożsamości zarządzanej (rola Cognitive Services OpenAI User)
     tenantId: ""
 
+# Odkrywanie systemów AI w Azure klienta (bramka ≥ 0.5.0; docs/ai-discovery.md). Skan Azure Resource Graph
+# TOŻSAMOŚCIĄ KLIENTA (zwykle Workload Identity powyżej: azure.workloadIdentity.enabled + clientId) z rolą Reader na
+# podanych zakresach. Do platformy wychodzą wyłącznie metadane zasobów — nigdy klucze. Domyślnie wyłączone.
+discovery:
+  enabled: false
+  scopes: []                        # ["<id-subskrypcji>", "subscriptions/<id>", "managementGroups/<id>"]
+  intervalHours: 24                 # 0 = tylko na żądanie (panel „Skanuj teraz”, govai-lgw discover)
+
 serviceAccount:
   create: true
   name: ""

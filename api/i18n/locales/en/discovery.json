@@ -1,0 +1,13 @@
+{
+  "errors": {
+    "invalid_sensitivity": "Invalid data sensitivity level.",
+    "no_capable_gateway": "No Local Gateway 0.5.0+ with discovery enabled.",
+    "no_endpoint": "The resource has no endpoint address.",
+    "not_a_model_endpoint": "A provider can only be created from an Azure OpenAI or Azure AI Services account.",
+    "not_found": "No such resource.",
+    "run_conflict": "The discovery run belongs to another gateway.",
+    "system_not_found": "No such AI system."
+  },
+  "provider_note": "Created from a discovered Azure resource. The key or managed identity stays with the customer in the Local Gateway.",
+  "system_description": "Created from a discovered Azure resource ({type}, region {location}); models: {models}."
+}
