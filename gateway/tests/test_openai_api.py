@@ -147,6 +147,11 @@ def env(monkeypatch, scanner):
         async def verify_api_key(self, key_hash):
             if key_hash == auth_middleware._hash_key(GOOD_KEY):
                 return {"key_id": KEY_ID, "agent_id": AGENT_ID, "tenant_id": TENANT, "name": "k", "attribution": e.key_attribution}
+            # tożsamość (051): znany klucz po rotacji (okres nakładania minął) / czekający na akceptację
+            if key_hash == auth_middleware._hash_key("gai_rotated"):
+                return {"rejected": "credential_rotated"}
+            if key_hash == auth_middleware._hash_key("gai_pending"):
+                return {"rejected": "credential_pending_approval"}
             return None
 
         async def tenant_status(self, tenant_id):
@@ -254,6 +259,27 @@ def test_unknown_bearer_key_rejected_openai_format(env, client):
     assert r.status_code == 401
     err = r.json()["error"]
     assert err["type"] == "authentication_error" and err["code"] == "invalid_api_key" and err["message"]
+
+
+def test_rotated_and_pending_keys_rejected_with_codes(env, client):
+    """051: klucz zastąpiony rotacją → 401 credential_rotated; czekający na akceptację → 401 credential_pending_approval;
+    komunikat mówi, co zrobić; nieznany klucz nadal ogólne invalid_api_key."""
+    for raw, code in (("gai_rotated", "credential_rotated"), ("gai_pending", "credential_pending_approval")):
+        r = client.post("/v1/chat/completions", json={"messages": MSG}, headers={"Authorization": f"Bearer {raw}"})
+        assert r.status_code == 401
+        err = r.json()["error"]
+        assert err["code"] == code and err["type"] == "authentication_error" and err["message"]
+    r = client.post("/v1/chat/completions", json={"messages": MSG}, headers={"X-API-Key": "gai_unknown"})
+    assert r.status_code == 401 and r.json()["error"]["code"] == "invalid_api_key"
+
+
+def test_key_id_in_audit_attribution(env, client):
+    """051: poświadczenie, które wykonało wywołanie (id klucza, nie sekret) trafia do atrybucji audytu."""
+    r = client.post("/v1/chat/completions", json={"messages": MSG}, headers={"X-API-Key": GOOD_KEY})
+    assert r.status_code == 200, r.text
+    entries = [x for x in env.audits if (x.metadata or {}).get("attribution")]
+    assert entries and entries[-1].metadata["attribution"]["api_key_id"] == KEY_ID
+    assert GOOD_KEY not in json.dumps(entries[-1].metadata)
 
 
 def test_invalid_jwt_rejected_openai_format(env, client):

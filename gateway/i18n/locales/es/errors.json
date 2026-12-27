@@ -5,6 +5,8 @@
   "apiKeyAgentMismatch": "Esta clave de API no está asignada al agente '{agent_id}'.",
   "auth": {
     "actingNotAllowed": "Actuar en el contexto de otra organización requiere permisos de superadministrador.",
+    "credentialPendingApproval": "La clave API está pendiente de aprobación por una segunda persona y aún no está activa",
+    "credentialRotated": "La clave API se sustituyó por una nueva (rotación) y el periodo de solapamiento ha terminado: usa la nueva clave",
     "invalidApiKey": "Clave API no válida o caducada",
     "invalidToken": "Token no válido o caducado",
     "missing": "Falta la autorización",

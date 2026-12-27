@@ -5,13 +5,14 @@ import { useParams } from 'next/navigation';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import ToolPermissionsPanel from '@/components/ToolPermissionsPanel';
+import AgentAccessPanel from '@/components/AgentAccessPanel';
 import { api, Agent, AiActRequirement, ComplianceReport, ComplianceDecl, DeclStatus, FeatureRule, PiiMode, PiiProfile } from '@/lib/api';
 import FeatureRulesEditor, { featureRuleError } from '@/components/FeatureRulesEditor';
 import PiiProfileEditor from '@/components/PiiProfileEditor';
 import RiskBadge from '@/components/RiskBadge';
 import { useFormat } from '@/lib/format';
 
-type Tab = 'compliance' | 'stats' | 'registry' | 'tools';
+type Tab = 'compliance' | 'stats' | 'registry' | 'tools' | 'access';
 
 // Wymagania z auto-checkiem — status liczony z faktu w rejestrze agenta, nie
 // z samo-deklaracji. Musi być spójne z api/services/compliance.py:_AUTO_CHECKS
@@ -582,6 +583,7 @@ export default function AgentDetailPage() {
           { key: 'compliance', label: t('detail.tabs.compliance') },
           { key: 'stats',      label: t('detail.tabs.stats') },
           { key: 'tools',      label: t('detail.tabs.tools') },
+          { key: 'access',     label: t('detail.tabs.access') },
           { key: 'registry',   label: declFilled > 0
               ? t('detail.tabs.registryWithCount', { count: declFilled })
               : t('detail.tabs.registry') },
@@ -746,6 +748,7 @@ export default function AgentDetailPage() {
 
       {/* Zakładka: Narzędzia (050) — polityka czytaj/pisz/wykonaj egzekwowana w bramce */}
       {tab === 'tools' && <ToolPermissionsPanel agentId={agent.id} />}
+      {tab === 'access' && <AgentAccessPanel agentId={agent.id} />}
     </div>
   );
 }

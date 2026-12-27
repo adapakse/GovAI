@@ -14,6 +14,12 @@
     "cto": "CTO / IT"
   },
   "kpi": {
+    "access_keys_overdue": "API keys due for rotation",
+    "access_keys_unused": "Keys unused for 30 days",
+    "access_keys_without_owner": "Keys without a technical owner",
+    "access_other_credentials": "Other credentials (certificates, workload identities)",
+    "access_requests_pending": "Access extension requests",
+    "access_shared_keys": "Keys shared by all agents",
     "actions_critical": "Critical actions",
     "actions_open": "Open actions",
     "actions_overdue": "Overdue actions",
@@ -143,6 +149,7 @@
     }
   },
   "pdf": {
+    "access_title": "Agent access (identities and credentials)",
     "actions_title": "Remediation actions",
     "approvals_title": "Requests awaiting decision",
     "by_risk": "By risk",

@@ -14,6 +14,12 @@
     "cto": "CTO / IT"
   },
   "kpi": {
+    "access_keys_overdue": "API-Schlüssel zur Rotation fällig",
+    "access_keys_unused": "Seit 30 Tagen ungenutzte Schlüssel",
+    "access_keys_without_owner": "Schlüssel ohne technisch Verantwortlichen",
+    "access_other_credentials": "Weitere Berechtigungsnachweise (Zertifikate, Workload-Identitäten)",
+    "access_requests_pending": "Anträge auf Zugriffserweiterung",
+    "access_shared_keys": "Von allen Agenten geteilte Schlüssel",
     "actions_critical": "Kritische Maßnahmen",
     "actions_open": "Offene Maßnahmen",
     "actions_overdue": "Überfällige Maßnahmen",
@@ -143,6 +149,7 @@
     }
   },
   "pdf": {
+    "access_title": "Zugriff der Agenten (Identitäten und Berechtigungsnachweise)",
     "actions_title": "Abhilfemaßnahmen",
     "approvals_title": "Anträge, die auf Entscheidung warten",
     "by_risk": "Nach Risiko",

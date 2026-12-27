@@ -61,6 +61,10 @@ def kpis_from_payload(p: dict[str, Any]) -> dict[str, float]:
     kr = p.get("kris")
     if kr:
         k["kri_breaches_open"], k["kri_critical"] = kr.get("breaches_open", 0), kr.get("critical", 0)
+    acc = p.get("access")
+    if isinstance(acc, dict):
+        k["access_keys_overdue"], k["access_shared_keys"] = acc.get("keys_overdue_rotation", 0), acc.get("shared_keys", 0)
+        k["access_keys_unused"], k["access_requests_pending"] = acc.get("keys_unused", 0), acc.get("requests_pending", 0)
     reg = p.get("regulatory")
     if isinstance(reg, dict):
         latest = reg.get("latest") or {}

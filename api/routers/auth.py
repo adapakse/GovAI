@@ -132,6 +132,10 @@ class ApiKeyCreate(BaseModel):
     attribution: Optional[dict] = None
     # Klucz pilotażowy (034): jedyny, którym system AI na etapie „pilot” przyjmuje ruch
     pilot: bool = False
+    # Tożsamość (051): właściciel techniczny (domyślnie twórca) i środowisko
+    owner_user_id: Optional[str] = None
+    environment: Optional[Literal["dev", "test", "prod"]] = None
+    note: Optional[str] = Field(default=None, max_length=1000)
 
     @field_validator("attribution")
     @classmethod
@@ -607,6 +611,22 @@ async def new_api_key(
         pilot=body.pilot,
     )
     logger.info("Nowy klucz API '%s' — utworzył: %s", body.name, user.email)
+    # Tożsamość (051): metadane poświadczenia; klucz agenta, dla którego wydanie wymaga akceptacji (domyślnie agent
+    # systemu w produkcji), powstaje NIEAKTYWNY i czeka na decyzję drugiej osoby — sekret widzi tylko wnioskodawca.
+    from repositories import access_repository as access_repo
+    from services import access as access_service
+    await access_repo.set_key_meta(result["id"], body.owner_user_id or user.id, body.environment)
+    stage = await access_repo.lifecycle_stage(body.agent_id) if body.agent_id else None
+    if body.agent_id and await access_service.requires_approval(stage):
+        await access_repo.mark_pending(result["id"])
+        rid = await access_repo.create_request(
+            body.agent_id, "key_activation", {"api_key_id": result["id"], "name": body.name, "prefix": result["key_prefix"],
+                                              "environment": body.environment, "pilot": body.pilot}, {}, body.note, user.id, result["id"])
+        await access_repo.log_event("key_pending", user.id, agent_id=body.agent_id, api_key_id=result["id"],
+                                    detail={"prefix": result["key_prefix"], "request_id": rid})
+        return {**result, "pending_approval": True, "request_id": rid}
+    await access_repo.log_event("key_issued", user.id, agent_id=body.agent_id, api_key_id=result["id"],
+                                detail={"prefix": result["key_prefix"], "pilot": body.pilot, "environment": body.environment})
     return result
 
 
@@ -615,19 +635,28 @@ async def revoke_api_key(
     key_id: str,
     user: CurrentUser = Depends(require_permission(permissions.API_KEYS_MANAGE)),
 ):
-    """Dezaktywuje klucz API."""
-    result = await auth_repo.deactivate_api_key(key_id)
-    if result == "UPDATE 0":
+    """Unieważnia klucz API (natychmiast — zawężenie dostępu nie wymaga wniosku)."""
+    from repositories import access_repository as access_repo
+    key = await access_repo.get_key(key_id)
+    if key is None:
         raise HTTPException(404, t("auth.errors.api_key_not_found"))
+    if not await access_repo.revoke_key(key_id, user.id):
+        await auth_repo.deactivate_api_key(key_id)
+    await access_repo.log_event("key_revoked", user.id, agent_id=str(key["agent_id"]) if key["agent_id"] else None,
+                                api_key_id=key_id, detail={"prefix": key["key_prefix"]})
     return {"message": t("auth.messages.api_key_deactivated", key_id=key_id)}
 
 # ── Helper ────────────────────────────────────────────────────────────────────
 
 def _key_row(row) -> dict:
+    from services import access as access_service
     d = dict(row)
+    if "approval_status" in d:
+        d["status"] = access_service.key_status(row)
     d["id"] = str(d["id"])
-    if d.get("agent_id"):
-        d["agent_id"] = str(d["agent_id"])
+    for k in ("agent_id", "owner_user_id", "rotated_from_id"):
+        if d.get(k):
+            d[k] = str(d[k])
     for k, v in d.items():
         if hasattr(v, "isoformat"):
             d[k] = v.isoformat()

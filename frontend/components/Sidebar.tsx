@@ -22,6 +22,7 @@ const NAV = [
   { href: '/audit',     label: 'audit', icon: <AuditIcon /> },
   { href: '/policies',  label: 'policies', icon: <PoliciesIcon /> },
   { href: '/tools',     label: 'tools', icon: <PoliciesIcon /> },
+  { href: '/access',    label: 'access', icon: <PoliciesIcon /> },
   { href: '/compliance/changes', label: 'changes', icon: <PoliciesIcon /> },
   { href: '/notifications', label: 'notifications', icon: <OversightIcon /> },
   { href: '/providers', label: 'providers', icon: <ProvidersIcon /> },

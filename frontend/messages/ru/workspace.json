@@ -43,6 +43,8 @@
     }
   },
   "kpi": {
+    "access": "Доступ агентов",
+    "accessSub": "ключей к ротации: {rotation} · общих: {shared} · запросов: {pending}",
     "actionsOpen": "Открытые действия",
     "actionsSub": "{overdue} просрочено · {critical} критических",
     "approvals": "Запросы на решение",

@@ -24,6 +24,7 @@
     "title": "Meine Einstellungen"
   },
   "nav": {
+    "access": "Zugriff der Agenten",
     "admin": "Admin",
     "agents": "KI-Agenten",
     "apiKeys": "API-Schlüssel",

@@ -133,7 +133,14 @@ async def find_active_api_key(key_hash: str) -> Optional[dict]:
             key_hash,
         )
         if not row:
-            return None
+            # Tożsamość (051): powód odrzucenia znanego klucza — po rotacji (okres nakładania minął) albo czekający
+            # na akceptację; nieznany / unieważniony / wygasły klucz → None (ogólne invalid_api_key, bez podpowiedzi).
+            reason = await conn.fetchval(
+                """SELECT CASE WHEN rotated_at IS NOT NULL AND revoked_at IS NULL AND expires_at <= NOW() THEN 'credential_rotated'
+                               WHEN approval_status = 'pending' AND revoked_at IS NULL THEN 'credential_pending_approval'
+                          END
+                     FROM api_keys WHERE key_hash = $1""", key_hash)
+            return {"rejected": reason} if reason else None
         await conn.execute("UPDATE api_keys SET last_used_at = NOW() WHERE id = $1", row["id"])
     # Etykiety klucza (E8.2) — pula bramki bez kodeka jsonb, kolumna jako ::text
     attribution = _json.loads(row["attribution"]) if row["attribution"] else {}

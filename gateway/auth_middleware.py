@@ -170,6 +170,12 @@ class AuthMiddleware(BaseHTTPMiddleware):
 
         elif api_key_header:
             key_data = await _verify_api_key(api_key_header)
+            if key_data and key_data.get("rejected"):
+                # Tożsamość (051): klucz zastąpiony rotacją albo czekający na akceptację — kod mówi, co zrobić
+                reason = key_data["rejected"]
+                logger.warning("Gateway: odrzucono klucz API (%s)", reason)
+                msg = "errors.auth.credentialRotated" if reason == "credential_rotated" else "errors.auth.credentialPendingApproval"
+                return error_response(401, t(msg), code=reason)
             if not key_data:
                 logger.warning("Gateway: odrzucono klucz API (nieznany lub wygasły)")
                 return error_response(401, t("errors.auth.invalidApiKey"), code="invalid_api_key")

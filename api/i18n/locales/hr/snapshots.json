@@ -14,6 +14,12 @@
     "cto": "CTO / IT"
   },
   "kpi": {
+    "access_keys_overdue": "API ključevi za rotaciju",
+    "access_keys_unused": "Ključevi nekorišteni 30 dana",
+    "access_keys_without_owner": "Ključevi bez tehničkog vlasnika",
+    "access_other_credentials": "Ostale vjerodajnice (certifikati, identiteti radnih opterećenja)",
+    "access_requests_pending": "Zahtjevi za proširenje pristupa",
+    "access_shared_keys": "Ključevi zajednički svim agentima",
     "actions_critical": "Kritične mjere",
     "actions_open": "Otvorene mjere",
     "actions_overdue": "Zakašnjele mjere",
@@ -143,6 +149,7 @@
     }
   },
   "pdf": {
+    "access_title": "Pristup agenata (identiteti i vjerodajnice)",
     "actions_title": "Korektivne mjere",
     "approvals_title": "Zahtjevi koji čekaju odluku",
     "by_risk": "Po riziku",

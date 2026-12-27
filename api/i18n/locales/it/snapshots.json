@@ -14,6 +14,12 @@
     "cto": "CTO / IT"
   },
   "kpi": {
+    "access_keys_overdue": "Chiavi API da ruotare",
+    "access_keys_unused": "Chiavi inutilizzate da 30 giorni",
+    "access_keys_without_owner": "Chiavi senza responsabile tecnico",
+    "access_other_credentials": "Altre credenziali (certificati, identità di workload)",
+    "access_requests_pending": "Richieste di estensione dell’accesso",
+    "access_shared_keys": "Chiavi condivise da tutti gli agenti",
     "actions_critical": "Azioni critiche",
     "actions_open": "Azioni aperte",
     "actions_overdue": "Azioni in ritardo",
@@ -143,6 +149,7 @@
     }
   },
   "pdf": {
+    "access_title": "Accesso degli agenti (identità e credenziali)",
     "actions_title": "Azioni correttive",
     "approvals_title": "Richieste in attesa di decisione",
     "by_risk": "Per rischio",

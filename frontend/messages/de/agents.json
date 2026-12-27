@@ -55,6 +55,7 @@
       "totalCost": "Gesamtkosten"
     },
     "tabs": {
+      "access": "Zugriff",
       "compliance": "AI-Act-Konformität",
       "registry": "Register",
       "registryWithCount": "Register ({count} erklärt)",

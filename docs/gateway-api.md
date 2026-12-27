@@ -395,6 +395,8 @@ z `Accept-Language` (11 języków), inaczej w domyślnym języku organizacji.
 | 400 | `model_not_found` | model spoza listy agenta (`error.allowed_models`) |
 | 400 | `provider_invalid_request` | dostawca odrzucił parametry |
 | 401 | `missing_auth`, `invalid_api_key`, `invalid_token` | uwierzytelnienie |
+| 401 | `credential_rotated` | klucz zastąpiony rotacją, okres nakładania minął — użyj nowego klucza (bramka hostowana; LGW: `invalid_api_key`), `docs/agent-identities.md` |
+| 401 | `credential_pending_approval` | klucz agenta produkcyjnego czeka na akceptację drugiej osoby |
 | 403 | `api_key_agent_mismatch`, `agent_not_registered`, `agent_inactive`, `tenant_inactive` | dostęp |
 | 403 | `agent_not_approved` | system AI agenta nie jest zatwierdzony do ruchu (organizacja egzekwuje cykl życia, `docs/ai-systems.md`): `error.stage` = etap systemu, `error.reason` = `not_approved` (etap inny niż pilot/produkcja) albo `pilot_key_required` (etap pilot, a klucz API nie jest pilotażowy); wymaga akceptacji w panelu lub klucza pilotażowego — **nie ponawiać** |
 | 403 | `tool_not_allowed` | agent w trybie `enforce` polityki narzędzi (`docs/tool-permissions.md`), a `tool_choice` wymusza narzędzie, które polityka zabrania — usuń `tool_choice` albo złóż wniosek o zmianę polityki; **nie ponawiać** |

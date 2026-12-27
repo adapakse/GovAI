@@ -24,6 +24,7 @@
     "title": "Mi configuración"
   },
   "nav": {
+    "access": "Acceso de los agentes",
     "admin": "Administración",
     "agents": "Agentes",
     "apiKeys": "Claves API",

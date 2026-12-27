@@ -43,6 +43,8 @@
     }
   },
   "kpi": {
+    "access": "Agent access",
+    "accessSub": "{rotation} keys to rotate · {shared} shared · {pending} requests",
     "actionsOpen": "Open actions",
     "actionsSub": "{overdue} overdue · {critical} critical",
     "approvals": "Requests to decide",

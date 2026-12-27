@@ -1,0 +1,15 @@
+{
+  "errors": {
+    "agent_not_found": "No existe ese agente.",
+    "cancel_forbidden": "Solo quien la presentó puede retirar la solicitud.",
+    "credential_not_found": "No existe esa credencial.",
+    "forbidden": "No tienes permiso para ver el acceso de los agentes.",
+    "invalid_thumbprint": "La huella del certificado debe ser un hash SHA-256 (64 caracteres hexadecimales).",
+    "key_not_active": "La clave no está activa.",
+    "key_not_suspended": "La clave no está suspendida.",
+    "request_not_found": "No existe esa solicitud.",
+    "request_not_pending": "La solicitud ya no espera una decisión.",
+    "self_approval": "No puedes aprobar tu propia solicitud de acceso.",
+    "workload_fields": "Una identidad de carga de trabajo requiere emisor (issuer) y sujeto (subject)."
+  }
+}

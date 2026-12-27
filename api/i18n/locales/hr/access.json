@@ -1,0 +1,15 @@
+{
+  "errors": {
+    "agent_not_found": "Takav agent ne postoji.",
+    "cancel_forbidden": "Zahtjev može povući samo njegov autor.",
+    "credential_not_found": "Takve vjerodajnice ne postoje.",
+    "forbidden": "Nemate ovlasti za pregled pristupa agenata.",
+    "invalid_thumbprint": "Otisak certifikata mora biti SHA-256 sažetak (64 heksadecimalna znaka).",
+    "key_not_active": "Ključ nije aktivan.",
+    "key_not_suspended": "Ključ nije suspendiran.",
+    "request_not_found": "Takav zahtjev ne postoji.",
+    "request_not_pending": "Zahtjev više ne čeka odluku.",
+    "self_approval": "Ne možete odobriti vlastiti zahtjev za pristup.",
+    "workload_fields": "Identitet radnog opterećenja zahtijeva izdavatelja (issuer) i subjekt (subject)."
+  }
+}

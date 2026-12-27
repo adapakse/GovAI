@@ -59,6 +59,9 @@ DEFINITIONS: dict[str, dict[str, Any]] = {
     # uprawnienia narzędzi (050): narzędzia wywoływane przez modele bez wpisu w polityce + write/execute bez akceptacji
     "tools_unreviewed_write_execute": {"category": "technical", "unit": "", "window": "7d", "direction": "above", "warn": 1,
                                        "critical": 5, "auto_incident": False, "incident_kind": "security"},
+    # tożsamości (051): aktywne klucze API starsze niż access.key_max_age_days bez rotacji
+    "keys_overdue_rotation": {"category": "technical", "unit": "", "window": "24h", "direction": "above", "warn": 1,
+                              "critical": 5, "auto_incident": False, "incident_kind": "security"},
 }
 
 
@@ -235,6 +238,12 @@ async def run_tenant(tenant_id: str) -> dict[str, int]:
             out["notifications"] += await governance.remind_due()
         except Exception:
             logger.exception("Przypomnienia ładu nie wysłane")
+        # tożsamości (051): przypomnienie o rotacji klucza dla właściciela technicznego — raz na klucz
+        try:
+            from services import access as access_service
+            out["notifications"] += await access_service.remind_rotation()
+        except Exception:
+            logger.exception("Przypomnienia o rotacji kluczy nie wysłane")
     return out
 
 

@@ -55,6 +55,7 @@
       "totalCost": "Ukupni trošak"
     },
     "tabs": {
+      "access": "Pristup",
       "compliance": "Usklađenost s AI Actom",
       "registry": "Registar",
       "registryWithCount": "Registar ({count} deklarirano)",

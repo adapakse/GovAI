@@ -88,3 +88,7 @@ routery już z niego nie korzystają.
 `tools.approve` — akceptacja i odrzucanie wniosków (zawsze przez osobę inną niż autor, poza organizacją demo
 z dopuszczoną samoakceptacją). Szablony: partner kancelarii i administrator IT — oba; compliance officer — `tools.approve`;
 bank: CTO — oba, CRO — `tools.approve`. Szczegóły: `docs/tool-permissions.md`.
+
+Tożsamości agentów (051) nie dodają uprawnień: poświadczenia (rotacja, zawieszenie, unieważnienie, certyfikaty,
+tożsamości obciążeń) — `api_keys.manage`; wnioski o rozszerzenie dostępu (aktywacja klucza agenta produkcyjnego,
+nowe modele, łagodniejszy tryb PII) zatwierdza `tools.approve` (osoba inna niż autor). Szczegóły: `docs/agent-identities.md`.

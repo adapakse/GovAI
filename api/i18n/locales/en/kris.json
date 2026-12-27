@@ -21,6 +21,7 @@
     "error_ratio": "Error ratio",
     "evidence_expired": "Expired evidence",
     "high_risk_without_validation": "High-risk systems without validation",
+    "keys_overdue_rotation": "API keys due for rotation",
     "oversight_pending_age_h": "Oldest pending oversight case (h)",
     "pii_detections": "PII detections",
     "providers_without_failover": "Agents without a failover plan (providers)",

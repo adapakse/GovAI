@@ -43,6 +43,8 @@
     }
   },
   "kpi": {
+    "access": "Dostop agentov",
+    "accessSub": "ključi za rotacijo: {rotation} · skupni: {shared} · zahteve: {pending}",
     "actionsOpen": "Odprti ukrepi",
     "actionsSub": "{overdue} zamujenih · {critical} kritičnih",
     "approvals": "Zahteve za odločitev",

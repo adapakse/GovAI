@@ -24,6 +24,7 @@
     "title": "Moje postavke"
   },
   "nav": {
+    "access": "Pristup agenata",
     "admin": "Administracija",
     "agents": "Agenti",
     "apiKeys": "API ključevi",

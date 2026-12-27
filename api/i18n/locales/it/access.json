@@ -1,0 +1,15 @@
+{
+  "errors": {
+    "agent_not_found": "Agente inesistente.",
+    "cancel_forbidden": "Solo il richiedente può ritirare la richiesta.",
+    "credential_not_found": "Credenziale inesistente.",
+    "forbidden": "Non sei autorizzato a visualizzare l’accesso degli agenti.",
+    "invalid_thumbprint": "L’impronta del certificato deve essere un hash SHA-256 (64 caratteri esadecimali).",
+    "key_not_active": "La chiave non è attiva.",
+    "key_not_suspended": "La chiave non è sospesa.",
+    "request_not_found": "Richiesta inesistente.",
+    "request_not_pending": "La richiesta non è più in attesa di decisione.",
+    "self_approval": "Non puoi approvare la tua richiesta di accesso.",
+    "workload_fields": "Un’identità di workload richiede emittente (issuer) e soggetto (subject)."
+  }
+}

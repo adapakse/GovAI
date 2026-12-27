@@ -24,6 +24,7 @@
     "title": "Le mie impostazioni"
   },
   "nav": {
+    "access": "Accesso degli agenti",
     "admin": "Admin",
     "agents": "Agenti",
     "apiKeys": "Chiavi API",

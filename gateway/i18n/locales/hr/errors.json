@@ -5,6 +5,8 @@
   "apiKeyAgentMismatch": "Ovaj API ključ nije dodijeljen agentu '{agent_id}'.",
   "auth": {
     "actingNotAllowed": "Djelovanje u kontekstu druge organizacije zahtijeva prava superadministratora.",
+    "credentialPendingApproval": "API ključ čeka odobrenje druge osobe i još nije aktivan",
+    "credentialRotated": "API ključ zamijenjen je novim (rotacija) i razdoblje preklapanja je isteklo — upotrijebite novi ključ",
     "invalidApiKey": "API ključ je neispravan ili je istekao",
     "invalidToken": "Token je neispravan ili je istekao",
     "missing": "Nedostaje autorizacija",
