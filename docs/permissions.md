@@ -92,3 +92,10 @@ bank: CTO — oba, CRO — `tools.approve`. Szczegóły: `docs/tool-permissions.
 Tożsamości agentów (051) nie dodają uprawnień: poświadczenia (rotacja, zawieszenie, unieważnienie, certyfikaty,
 tożsamości obciążeń) — `api_keys.manage`; wnioski o rozszerzenie dostępu (aktywacja klucza agenta produkcyjnego,
 nowe modele, łagodniejszy tryb PII) zatwierdza `tools.approve` (osoba inna niż autor). Szczegóły: `docs/agent-identities.md`.
+
+## Integracje (053)
+
+`integrations.manage` — webhooki zdarzeń (odbiorcy, sekrety podpisu, historia dostarczeń, ponowienia) i konektor
+Microsoft Sentinel (`/integrations/*`); dostaje też powiadomienie o automatycznym wyłączeniu odbiorcy. Szablony:
+partner i administrator IT (kancelaria), CTO / IT / CISO (bank). Ustawienie `integrations.allow_private_targets`
+(adresy prywatne i HTTP — tylko instancje dedykowane) zmienia wyłącznie super-admin. Szczegóły: `docs/integrations.md`.
