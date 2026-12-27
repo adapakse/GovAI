@@ -42,7 +42,7 @@ przypadek, lista przypadków z ostatnim wynikiem).
 
 Dwa źródła oceny (`provider_health_checks.source`):
 
-- **Sonda** (`providers.health_probe_enabled`, **domyślnie włączona** od migracji 046, co `health_probe_interval_s`, domyślnie 300 s) — najtańsze
+- **Sonda** (`providers.health_probe_enabled`; od migracji 049 **domyślnie tylko u dostawców platformy** — u dostawców organizacji wyłączona, bo GOVai często nie ma dostępu sieciowego do ich zasobów, np. prywatny endpoint osiągalny tylko przez bramkę lokalną; organizacja włącza ją świadomie; co `health_probe_interval_s`, domyślnie 300 s) — najtańsze
   wiarygodne wywołanie z poświadczeniem dostawcy, bez tokenów generacji: `GET …/models` (OpenAI-compatible, Azure,
   DeepSeek, vLLM/custom), `GET /v1/models` (Anthropic), `GET /v1beta/models` (Google), `GET /api/tags` (Ollama/Bielik).
   2xx = ok; 401/403 = `unauthorized` (osiągalny, ale bezużyteczny → porażka); timeout / 5xx / brak połączenia = porażka.

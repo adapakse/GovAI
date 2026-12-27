@@ -148,3 +148,21 @@ def test_api_key_attribution_and_feature_rules_in_bundle(api, org_a, org_b):
         assert agent["feature_rules"] == []
     finally:
         api.delete(f"/auth/api-keys/{key_id}", headers=auth(org_a.admin_token))
+
+
+def test_bundle_keeps_provider_marked_unhealthy_by_platform(api, org_a):
+    """Dostawca oznaczony jako chory z perspektywy platformy (np. prywatny endpoint nieosiągalny dla sondy GOVai)
+    zostaje w pakiecie bramki lokalnej — o dostępności rozstrzyga bramka u klienta (incydent INT 22–25.12.2026)."""
+    admin_val("UPDATE providers SET is_healthy = false WHERE id = $1", uuid.UUID(org_a.provider_id))
+    try:
+        ids = {pr["id"] for pr in _bundle(api, org_a)["payload"]["providers"]}
+        assert org_a.provider_id in ids
+    finally:
+        admin_val("UPDATE providers SET is_healthy = true WHERE id = $1", uuid.UUID(org_a.provider_id))
+
+
+def test_org_provider_probe_off_by_default(org_a):
+    """Od 049 sonda zdrowia domyślnie tylko u dostawców platformy; dostawca organizacji ma ją wyłączoną."""
+    assert admin_val("SELECT health_probe_enabled FROM providers WHERE id = $1", uuid.UUID(org_a.provider_id)) is False
+    assert admin_val("SELECT column_default FROM information_schema.columns "
+                     "WHERE table_name = 'providers' AND column_name = 'health_probe_enabled'") == "false"
