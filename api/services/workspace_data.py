@@ -44,6 +44,13 @@ async def build(kind: str) -> dict:
         from repositories import access_repository as access_repo
         from services import settings_service as _settings
         out["access"] = await access_repo.summary(_settings.get_int("access.key_max_age_days", 180))
+        # integracje (053): stan webhooków i konektora Sentinel
+        from repositories import integrations_repository as integrations_repo
+        stats = await integrations_repo.delivery_stats()
+        sentinel = await integrations_repo.get_connector("sentinel")
+        out["integrations"] = {**{k: int(stats[k] or 0) for k in stats.keys()},
+                               "sentinel_enabled": bool(sentinel and sentinel["enabled"]),
+                               "sentinel_error": bool(sentinel and sentinel["enabled"] and sentinel["last_error"])}
     elif kind == "ceo":
         out["approvals"] = [a for a in await repo.pending_approvals_by_gate() if "production" in (a["pending_gates"] or [])]
         out["risks"] = await repo.risks_overview()

@@ -1,0 +1,159 @@
+{
+  "audit": {
+    "actions": {
+      "sentinel_disabled": "Sentinel-Konnektor deaktiviert",
+      "sentinel_saved": "Sentinel-Konnektor gespeichert",
+      "sentinel_tested": "Sentinel-Konnektor getestet",
+      "webhook_created": "Webhook-Empfänger hinzugefügt",
+      "webhook_deleted": "Webhook-Empfänger gelöscht",
+      "webhook_delivery_retried": "Zustellung wiederholt",
+      "webhook_secret_rotated": "Neues Webhook-Geheimnis",
+      "webhook_tested": "Webhook getestet",
+      "webhook_updated": "Webhook-Empfänger geändert"
+    },
+    "title": "Konfigurationsänderungen"
+  },
+  "cards": {
+    "delivered24h": "Zugestellt (24 h)",
+    "disabled": "Deaktiviert",
+    "failed24h": "Fehlgeschlagen (24 h)",
+    "pending": "In der Warteschlange",
+    "webhooks": "Webhook-Empfänger"
+  },
+  "catalog": {
+    "hint": "Klicken Sie auf einen Typ, um einen Beispielumschlag zu sehen.",
+    "title": "Ereignistypen"
+  },
+  "deliveries": {
+    "cols": {
+      "attempts": "Versuche",
+      "result": "Ergebnis",
+      "status": "Status",
+      "time": "Zeit",
+      "type": "Typ"
+    },
+    "next": "nächster Versuch {at}",
+    "none": "Keine Zustellungen.",
+    "queued": "Zustellung erneut eingereiht.",
+    "retry": "Wiederholen",
+    "status": {
+      "cancelled": "abgebrochen",
+      "delivered": "zugestellt",
+      "failed": "fehlgeschlagen",
+      "pending": "eingereiht"
+    },
+    "test": "Test"
+  },
+  "form": {
+    "allTypes": "Alle Ereignistypen",
+    "create": "Empfänger hinzufügen",
+    "created": "Empfänger hinzugefügt — kopieren Sie das Signaturgeheimnis.",
+    "eventTypes": "Ereignistypen",
+    "httpsOnly": "Nur öffentliche HTTPS-Adressen sind erlaubt — private und lokale Adressen werden abgelehnt (SSRF-Schutz).",
+    "minSeverity": "Mindestschweregrad",
+    "name": "Name",
+    "newTitle": "Neuer Empfänger",
+    "privateAllowed": "Diese Instanz erlaubt private Adressen und HTTP (dedizierte Instanz).",
+    "url": "Adresse (HTTPS)"
+  },
+  "secret": {
+    "done": "Geheimnis gespeichert",
+    "hint": "Jetzt kopieren — es wird nicht erneut angezeigt. Der Empfänger prüft damit den Header X-GovAI-Signature (HMAC-SHA256).",
+    "title": "Signaturgeheimnis für „{name}“"
+  },
+  "sentinel": {
+    "allTypes": "Alle Ereignistypen",
+    "disable": "Export deaktivieren",
+    "docs": "Vorlage zum Anlegen von DCE, DCR und Tabelle sowie Beispiel-KQL-Abfragen: docs/integrations-sentinel.md.",
+    "enabled": "Export aktiv",
+    "fields": {
+      "authority_host": "Anmeldeserver (optional)",
+      "client_id": "Anwendungs-ID (Client-ID)",
+      "client_secret": "Client-Secret",
+      "dce_url": "Datensammlungsendpunkt (DCE)",
+      "dcr_immutable_id": "Unveränderliche DCR-ID",
+      "entra_tenant_id": "Entra-Mandanten-ID",
+      "stream_name": "Datenstrom"
+    },
+    "hint": "Exportiert Ereignisse über die Logs Ingestion API (DCE + DCR) in die Tabelle GovAIEvents_CL eines Log-Analytics-Arbeitsbereichs. Die Entra-Anwendung in Ihrem Mandanten benötigt die Rolle „Monitoring Metrics Publisher“ auf der Datensammlungsregel.",
+    "lastError": "Letzter Fehler: {error} ({at})",
+    "lastSuccess": "Letzter erfolgreicher Versand: {at}",
+    "save": "Speichern",
+    "saved": "Konfiguration gespeichert.",
+    "secretSet": "gesetzt (…{last4}) — zum Ändern eingeben",
+    "state": "Status: {state} · gesendete Ereignisse: {sent}",
+    "test": "Verbindung testen",
+    "testFailed": "Test fehlgeschlagen: {error}",
+    "testOk": "Verbindung funktioniert — Testereignis gesendet.",
+    "title": "Microsoft Sentinel"
+  },
+  "severity": {
+    "critical": "kritisch",
+    "high": "hoch",
+    "info": "informativ",
+    "low": "niedrig",
+    "medium": "mittel"
+  },
+  "status": {
+    "disabled_gone": "deaktiviert (410 Gone)",
+    "disabled_manual": "deaktiviert",
+    "disabled_too_many_failures": "nach Fehlschlägen deaktiviert",
+    "enabled": "aktiv"
+  },
+  "subtitle": "Ereignis-Webhooks für ITSM, Automatisierung und eigene SIEM sowie Export nach Microsoft Sentinel. Gesendet werden nur Metadaten — keine Prompt- oder Antwortinhalte und keine Geheimnisse.",
+  "title": "Integrationen",
+  "types": {
+    "access_change_approved": "Zugriffserweiterung genehmigt",
+    "access_change_rejected": "Zugriffserweiterung abgelehnt",
+    "access_change_requested": "Zugriffserweiterung für Agent beantragt",
+    "call_blocked": "Aufruf vom Gateway blockiert",
+    "call_pii_detected": "Personenbezogene Daten im Aufruf erkannt",
+    "credential_revoked": "API-Schlüssel widerrufen",
+    "credential_rotated": "API-Schlüssel rotiert",
+    "credential_suspended": "API-Schlüssel gesperrt",
+    "gateway_offline": "Lokales Gateway offline (2 h)",
+    "gateway_online": "Lokales Gateway wieder online",
+    "gateway_stale": "Lokales Gateway ohne Kontakt (15 min)",
+    "incident_closed": "Vorfall geschlossen",
+    "incident_escalated": "Vorfall eskaliert",
+    "incident_opened": "Vorfall gemeldet",
+    "incident_updated": "Vorfall geändert",
+    "integration_test": "Testereignis",
+    "kri_breach_opened": "Schwelle eines Risikoindikators überschritten",
+    "kri_breach_resolved": "Überschreitung eines Risikoindikators beendet",
+    "lifecycle_request_decided": "Über Antrag entschieden",
+    "lifecycle_request_submitted": "Phasenwechsel eines KI-Systems beantragt",
+    "oversight_decided": "Entscheidung der menschlichen Aufsicht",
+    "oversight_pending": "Fall wartet auf menschliche Entscheidung",
+    "provider_health_changed": "Anbieterzustand geändert",
+    "regulatory_release_applied": "Release des Vorschriftenkatalogs angewendet",
+    "tool_policy_changed": "Werkzeugrichtlinie des Agenten geändert"
+  },
+  "warnings": {
+    "attention": "Einige Empfänger sind deaktiviert oder haben fehlgeschlagene Zustellungen — prüfen Sie den Zustellverlauf."
+  },
+  "webhooks": {
+    "cols": {
+      "events": "Ereignisse",
+      "last": "Letzte Zustellung",
+      "name": "Empfänger",
+      "status": "Status"
+    },
+    "confirmDelete": "Empfänger „{name}“ samt Zustellverlauf löschen?",
+    "delete": "Löschen",
+    "deliveries": "Zustellungen",
+    "disable": "Deaktivieren",
+    "enable": "Aktivieren",
+    "failures": "{n} Fehlschläge in Folge",
+    "hint": "GOVai sendet Ereignisse per POST (JSON, Umschlag govai.event.v1) mit HMAC-Signatur. Zustellung mindestens einmal: Der Empfänger erkennt Wiederholungen an X-GovAI-Event-Id. Wiederholungen bis zu 24 h; Antwort 410 deaktiviert den Empfänger.",
+    "minSeverity": "Schweregrad ab: {severity}",
+    "none": "Keine Webhook-Empfänger.",
+    "pending": "{n} in der Warteschlange",
+    "rotate": "Neues Geheimnis",
+    "test": "Test",
+    "testFailed": "Testereignis nicht zugestellt: {error}",
+    "testOk": "Testereignis zugestellt.",
+    "title": "Webhooks",
+    "typesCount": "{n} Ereignistypen"
+  }
+}

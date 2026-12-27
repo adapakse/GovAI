@@ -40,6 +40,7 @@ const ADMIN_NAV: { href: string; label: string; icon: React.ReactNode; access: N
   { href: '/settings',         label: 'settings', icon: <SettingsIcon />, access: 'all' },
   { href: '/users',            label: 'users', icon: <UsersIcon />, access: 'orgAdmin' },
   { href: '/sso',              label: 'sso', icon: <KeyIcon />, access: 'all' },
+  { href: '/integrations',     label: 'integrations', icon: <ProvidersIcon />, access: 'all' },
   { href: '/api-keys',         label: 'apiKeys', icon: <KeyIcon />, access: 'orgAdmin' },
   { href: '/gateways',         label: 'gateways', icon: <ProvidersIcon />, access: 'orgAdmin' },
   { href: '/platform/tenants', label: 'tenants', icon: <TenantsIcon />, access: 'superAdmin' },
@@ -65,6 +66,8 @@ export default function Sidebar() {
     if (href === '/demo') return user?.tenant?.is_demo === true;
     // Logowanie jednokrotne (048) — tylko z uprawnieniem sso.manage
     if (href === '/sso') return (user?.permissions ?? []).includes('sso.manage');
+    // Integracje (053) — webhooki i Sentinel, uprawnienie integrations.manage
+    if (href === '/integrations') return (user?.permissions ?? []).includes('integrations.manage');
     if (access === 'orgAdmin') return isOrgAdmin;
     if (access === 'superAdmin') return isPlatformAdmin;
     return true;

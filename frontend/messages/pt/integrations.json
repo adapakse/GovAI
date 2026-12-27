@@ -1,0 +1,159 @@
+{
+  "audit": {
+    "actions": {
+      "sentinel_disabled": "Conector Sentinel desativado",
+      "sentinel_saved": "Conector Sentinel guardado",
+      "sentinel_tested": "Conector Sentinel testado",
+      "webhook_created": "Recetor de webhook adicionado",
+      "webhook_deleted": "Recetor de webhook eliminado",
+      "webhook_delivery_retried": "Entrega repetida",
+      "webhook_secret_rotated": "Novo segredo de webhook",
+      "webhook_tested": "Webhook testado",
+      "webhook_updated": "Recetor de webhook alterado"
+    },
+    "title": "Alterações de configuração"
+  },
+  "cards": {
+    "delivered24h": "Entregues (24 h)",
+    "disabled": "Desativados",
+    "failed24h": "Falhados (24 h)",
+    "pending": "Em fila",
+    "webhooks": "Recetores de webhooks"
+  },
+  "catalog": {
+    "hint": "Clique num tipo para ver um envelope de exemplo.",
+    "title": "Tipos de evento"
+  },
+  "deliveries": {
+    "cols": {
+      "attempts": "Tentativas",
+      "result": "Resultado",
+      "status": "Estado",
+      "time": "Hora",
+      "type": "Tipo"
+    },
+    "next": "próxima tentativa {at}",
+    "none": "Sem entregas.",
+    "queued": "Entrega colocada novamente em fila.",
+    "retry": "Repetir",
+    "status": {
+      "cancelled": "cancelado",
+      "delivered": "entregue",
+      "failed": "falhado",
+      "pending": "em fila"
+    },
+    "test": "teste"
+  },
+  "form": {
+    "allTypes": "Todos os tipos de evento",
+    "create": "Adicionar recetor",
+    "created": "Recetor adicionado — copie o segredo de assinatura.",
+    "eventTypes": "Tipos de evento",
+    "httpsOnly": "Só são permitidos endereços HTTPS públicos — os endereços privados e locais são rejeitados (proteção SSRF).",
+    "minSeverity": "Gravidade mínima",
+    "name": "Nome",
+    "newTitle": "Novo recetor",
+    "privateAllowed": "Esta instância permite endereços privados e HTTP (instância dedicada).",
+    "url": "Endereço (HTTPS)"
+  },
+  "secret": {
+    "done": "Guardei o segredo",
+    "hint": "Copie-o agora — não voltará a ser apresentado. O recetor usa-o para verificar o cabeçalho X-GovAI-Signature (HMAC-SHA256).",
+    "title": "Segredo de assinatura para «{name}»"
+  },
+  "sentinel": {
+    "allTypes": "Todos os tipos de evento",
+    "disable": "Desativar exportação",
+    "docs": "Modelo para criar o DCE, a DCR e a tabela, e exemplos de consultas KQL: docs/integrations-sentinel.md.",
+    "enabled": "Exportação ativa",
+    "fields": {
+      "authority_host": "Servidor de início de sessão (opcional)",
+      "client_id": "ID da aplicação (client ID)",
+      "client_secret": "Segredo do cliente",
+      "dce_url": "Ponto final de recolha de dados (DCE)",
+      "dcr_immutable_id": "ID imutável da DCR",
+      "entra_tenant_id": "ID do inquilino Entra",
+      "stream_name": "Fluxo"
+    },
+    "hint": "Exporta os eventos para a tabela GovAIEvents_CL de uma área de trabalho do Log Analytics através da Logs Ingestion API (DCE + DCR). A aplicação Entra no seu inquilino precisa da função «Monitoring Metrics Publisher» na regra de recolha de dados.",
+    "lastError": "Último erro: {error} ({at})",
+    "lastSuccess": "Último envio bem-sucedido: {at}",
+    "save": "Guardar",
+    "saved": "Configuração guardada.",
+    "secretSet": "definido (…{last4}) — escreva para alterar",
+    "state": "Estado: {state} · eventos enviados: {sent}",
+    "test": "Testar ligação",
+    "testFailed": "Teste falhado: {error}",
+    "testOk": "A ligação funciona — evento de teste enviado.",
+    "title": "Microsoft Sentinel"
+  },
+  "severity": {
+    "critical": "crítica",
+    "high": "elevada",
+    "info": "informativa",
+    "low": "baixa",
+    "medium": "média"
+  },
+  "status": {
+    "disabled_gone": "desativado (410 Gone)",
+    "disabled_manual": "desativado",
+    "disabled_too_many_failures": "desativado após falhas",
+    "enabled": "ativo"
+  },
+  "subtitle": "Webhooks de eventos para ITSM, automatizações e SIEM próprios, além de exportação para o Microsoft Sentinel. Só são enviados metadados — sem conteúdo de prompts ou respostas e sem segredos.",
+  "title": "Integrações",
+  "types": {
+    "access_change_approved": "Extensão do acesso aprovada",
+    "access_change_rejected": "Extensão do acesso rejeitada",
+    "access_change_requested": "Pedida extensão do acesso do agente",
+    "call_blocked": "Chamada bloqueada pelo gateway",
+    "call_pii_detected": "Dados pessoais detetados numa chamada",
+    "credential_revoked": "Chave API revogada",
+    "credential_rotated": "Chave API rodada",
+    "credential_suspended": "Chave API suspensa",
+    "gateway_offline": "Gateway local offline (2 h)",
+    "gateway_online": "Gateway local novamente online",
+    "gateway_stale": "Gateway local sem contacto (15 min)",
+    "incident_closed": "Incidente encerrado",
+    "incident_escalated": "Incidente escalado",
+    "incident_opened": "Incidente comunicado",
+    "incident_updated": "Incidente alterado",
+    "integration_test": "Evento de teste",
+    "kri_breach_opened": "Limiar de indicador de risco ultrapassado",
+    "kri_breach_resolved": "Fim da ultrapassagem de um indicador de risco",
+    "lifecycle_request_decided": "Pedido decidido",
+    "lifecycle_request_submitted": "Pedida alteração de fase de um sistema de IA",
+    "oversight_decided": "Decisão da supervisão humana",
+    "oversight_pending": "Caso a aguardar decisão humana",
+    "provider_health_changed": "Estado do fornecedor alterado",
+    "regulatory_release_applied": "Aplicada versão do catálogo regulamentar",
+    "tool_policy_changed": "Política de ferramentas do agente alterada"
+  },
+  "warnings": {
+    "attention": "Alguns recetores estão desativados ou têm entregas falhadas — consulte o histórico de entregas."
+  },
+  "webhooks": {
+    "cols": {
+      "events": "Eventos",
+      "last": "Última entrega",
+      "name": "Recetor",
+      "status": "Estado"
+    },
+    "confirmDelete": "Eliminar o recetor «{name}» e o respetivo histórico de entregas?",
+    "delete": "Eliminar",
+    "deliveries": "Entregas",
+    "disable": "Desativar",
+    "enable": "Ativar",
+    "failures": "{n} falhas consecutivas",
+    "hint": "O GOVai envia os eventos por POST (JSON, envelope govai.event.v1) com assinatura HMAC. Entrega pelo menos uma vez: o recetor identifica repetições por X-GovAI-Event-Id. Novas tentativas até 24 h; a resposta 410 desativa o recetor.",
+    "minSeverity": "gravidade a partir de: {severity}",
+    "none": "Não há recetores de webhooks.",
+    "pending": "{n} em fila",
+    "rotate": "Novo segredo",
+    "test": "Testar",
+    "testFailed": "Evento de teste não entregue: {error}",
+    "testOk": "Evento de teste entregue.",
+    "title": "Webhooks",
+    "typesCount": "{n} tipos de evento"
+  }
+}
