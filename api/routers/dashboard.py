@@ -107,7 +107,6 @@ async def live_feed(websocket: WebSocket):
         except RuntimeError:
             pass   # klient już rozłączony
         return
-    await websocket.send_json({"type": "ready"})
 
     if _redis is None:
         await websocket.send_json({"type": "error", "message": t("dashboard.errors.redis_unavailable")})
@@ -122,6 +121,9 @@ async def live_feed(websocket: WebSocket):
         "audit:new_call", "audit:blocked", "audit:error",
         "oversight:pending", "oversight:escalated",
     )))
+    # "ready" dopiero po subskrypcji: zdarzenie opublikowane między uwierzytelnieniem a subskrypcją przepadało
+    # (wyścig widoczny w test_oversight_ttl, CI #119)
+    await websocket.send_json({"type": "ready"})
 
     try:
         async for message in pubsub.listen():
