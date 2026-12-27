@@ -255,6 +255,10 @@ async def compute(code: str, scope: str, scope_id: Optional[str], time_window: s
             """SELECT COALESCE(SUM(t.uncovered), 0) FROM (
                    SELECT DISTINCT ON (provider_id) uncovered FROM provider_failover_tests ORDER BY provider_id, run_at DESC) t""")
         return float(v or 0)
+    if code == "tools_unreviewed_write_execute":
+        from repositories import tool_policy_repository
+        rows = await tool_policy_repository.unreviewed_tools(max(1, iv.days or 1))
+        return float(len(rows))
     if code == "high_risk_without_validation":
         # systemy wysokiego ryzyka w pilocie/produkcji z co najmniej jednym obowiązkiem bez walidacji albo niezadeklarowanym
         v = await pool.fetchval(
