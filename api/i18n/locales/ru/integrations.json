@@ -1,0 +1,14 @@
+{
+  "errors": {
+    "event_types_required": "Выберите хотя бы один тип событий.",
+    "not_found": "Интеграция не найдена.",
+    "secret_box_missing": "Шифрование секретов на этом экземпляре не настроено.",
+    "secret_required": "Укажите client secret приложения Entra.",
+    "sentinel_not_configured": "Коннектор Microsoft Sentinel не настроен.",
+    "target_https_required": "Адрес назначения должен использовать HTTPS.",
+    "target_invalid_url": "Недопустимый адрес назначения.",
+    "target_private_target": "Адрес назначения указывает на частную или локальную сеть — запрещено.",
+    "target_unresolvable": "Не удаётся разрешить имя узла назначения.",
+    "unknown_event_type": "Неизвестный тип события: {type}."
+  }
+}

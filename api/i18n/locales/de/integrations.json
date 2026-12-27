@@ -1,0 +1,14 @@
+{
+  "errors": {
+    "event_types_required": "Wählen Sie mindestens einen Ereignistyp.",
+    "not_found": "Integration nicht gefunden.",
+    "secret_box_missing": "Die Verschlüsselung von Geheimnissen ist auf dieser Instanz nicht konfiguriert.",
+    "secret_required": "Geben Sie das Client-Secret der Entra-Anwendung an.",
+    "sentinel_not_configured": "Der Microsoft-Sentinel-Konnektor ist nicht konfiguriert.",
+    "target_https_required": "Die Zieladresse muss HTTPS verwenden.",
+    "target_invalid_url": "Ungültige Zieladresse.",
+    "target_private_target": "Die Zieladresse verweist auf ein privates oder lokales Netz — nicht erlaubt.",
+    "target_unresolvable": "Der Hostname der Zieladresse lässt sich nicht auflösen.",
+    "unknown_event_type": "Unbekannter Ereignistyp: {type}."
+  }
+}

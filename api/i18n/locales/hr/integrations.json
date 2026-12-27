@@ -1,0 +1,14 @@
+{
+  "errors": {
+    "event_types_required": "Odaberite barem jednu vrstu događaja.",
+    "not_found": "Integracija nije pronađena.",
+    "secret_box_missing": "Šifriranje tajni nije konfigurirano na ovoj instanci.",
+    "secret_required": "Unesite tajnu klijenta aplikacije Entra.",
+    "sentinel_not_configured": "Konektor Microsoft Sentinel nije konfiguriran.",
+    "target_https_required": "Odredišna adresa mora koristiti HTTPS.",
+    "target_invalid_url": "Neispravna odredišna adresa.",
+    "target_private_target": "Odredišna adresa upućuje na privatnu ili lokalnu mrežu — nije dopušteno.",
+    "target_unresolvable": "Ime odredišnog poslužitelja ne može se razriješiti.",
+    "unknown_event_type": "Nepoznata vrsta događaja: {type}."
+  }
+}

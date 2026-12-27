@@ -1,0 +1,14 @@
+{
+  "errors": {
+    "event_types_required": "Sélectionnez au moins un type d’événement.",
+    "not_found": "Intégration introuvable.",
+    "secret_box_missing": "Le chiffrement des secrets n’est pas configuré sur cette instance.",
+    "secret_required": "Indiquez le secret client de l’application Entra.",
+    "sentinel_not_configured": "Le connecteur Microsoft Sentinel n’est pas configuré.",
+    "target_https_required": "L’adresse cible doit utiliser HTTPS.",
+    "target_invalid_url": "Adresse cible invalide.",
+    "target_private_target": "L’adresse cible pointe vers un réseau privé ou local : non autorisé.",
+    "target_unresolvable": "Le nom d’hôte cible ne peut pas être résolu.",
+    "unknown_event_type": "Type d’événement inconnu : {type}."
+  }
+}

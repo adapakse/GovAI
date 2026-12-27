@@ -1,0 +1,14 @@
+{
+  "errors": {
+    "event_types_required": "Izberite vsaj eno vrsto dogodkov.",
+    "not_found": "Integracije ni mogoče najti.",
+    "secret_box_missing": "Šifriranje skrivnosti na tej instanci ni nastavljeno.",
+    "secret_required": "Vnesite skrivnost odjemalca aplikacije Entra.",
+    "sentinel_not_configured": "Konektor Microsoft Sentinel ni nastavljen.",
+    "target_https_required": "Ciljni naslov mora uporabljati HTTPS.",
+    "target_invalid_url": "Neveljaven ciljni naslov.",
+    "target_private_target": "Ciljni naslov kaže na zasebno ali lokalno omrežje — ni dovoljeno.",
+    "target_unresolvable": "Imena ciljnega gostitelja ni mogoče razrešiti.",
+    "unknown_event_type": "Neznana vrsta dogodka: {type}."
+  }
+}
