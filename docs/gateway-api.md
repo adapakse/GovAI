@@ -443,3 +443,11 @@ powielałoby modele spaCy w pamięci i zadania tła); skalowanie — repliki kon
 W trybie `enforce` polityki narzędzi agenta bramka usuwa z żądania narzędzia, których polityka zabrania, zanim trafi
 ono do modelu. Odpowiedź niesie nagłówek **`X-GovAI-Tools-Removed`** z listą usuniętych nazw (po przecinku). Tryb
 `monitor` (domyślny) niczego nie zmienia — decyzje są tylko w audycie. Szczegóły: `docs/tool-permissions.md`.
+
+## Odkrywanie zasobów AI (Local Gateway ≥ 0.5.0, etap 3c)
+
+Kanał bramki lokalnej `POST /edge/v1/discovery` (podpisany kluczem bramki, jak pozostałe `/edge/v1`) przyjmuje część
+wyniku skanu Azure Resource Graph: `run_id`, `part`/`parts`, zakresy, błędy per zakres i do 500 zasobów z listą
+dozwolonych pól (bez kluczy). Polecenie platformy `discovery_scan` (`GET /edge/v1/commands`) uruchamia skan na żądanie;
+heartbeat niesie stan odkrywania (`discovery: {enabled, scopes, last_run}` — liczba zakresów, bez identyfikatorów).
+Szczegóły: `docs/ai-discovery.md`.
