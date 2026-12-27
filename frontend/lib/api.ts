@@ -567,7 +567,7 @@ export interface Incident {
   contained_agent_id: string | null; created_by: string | null; created_by_name: string | null; created_at: string; updated_at: string;
   actions_total: number; actions_open: number; events?: IncidentEvent[]; actions?: IncidentAction[];
 }
-export type KriCode = 'blocked_ratio' | 'pii_detections' | 'cost_eur' | 'error_ratio' | 'oversight_pending_age_h' | 'actions_overdue' | 'evidence_expired' | 'high_risk_without_validation' | 'providers_without_failover';
+export type KriCode = 'blocked_ratio' | 'pii_detections' | 'cost_eur' | 'error_ratio' | 'oversight_pending_age_h' | 'actions_overdue' | 'evidence_expired' | 'high_risk_without_validation' | 'providers_without_failover' | 'commitments_overdue' | 'tools_unreviewed_write_execute';
 export type KriStatus = 'ok' | 'warn' | 'critical';
 export interface Kri {
   id: string; code: KriCode; name: string; category: 'technical' | 'compliance' | 'risk'; scope: 'tenant' | 'system' | 'agent'; scope_id: string | null; scope_name: string | null;
@@ -814,7 +814,47 @@ export interface Governance {
 }
 export interface CommitteeSnapshot extends Omit<Snapshot, 'kind'> { kind: 'committee'; committee_id: string | null }
 
+// Uprawnienia narzędzi agenta (050): tryb, polityka, wnioski z akceptacją, narzędzia obserwowane w ruchu
+export type ToolMode = 'off' | 'monitor' | 'enforce';
+export type ToolAccess = 'read' | 'write' | 'execute';
+export type ToolDecision = 'allow' | 'deny' | 'approval_required';
+export interface ToolPolicyEntry { id: string; tool_name: string; access: ToolAccess; decision: ToolDecision; note: string | null; approved_at: string | null; approved_by_name: string | null }
+export interface ToolChange {
+  id: string; agent_id: string; agent_name: string; status: 'pending' | 'approved' | 'rejected' | 'cancelled';
+  change: { set?: { tool_name: string; access: ToolAccess; decision: ToolDecision; note?: string | null }[]; remove?: string[]; mode?: ToolMode; default?: 'allow' | 'deny' };
+  previous: { mode?: ToolMode; default?: 'allow' | 'deny' } | null; note: string | null;
+  requested_by: string | null; requested_by_name: string | null; decided_by_name: string | null; decided_at: string | null;
+  decision_note: string | null; created_at: string;
+}
+export interface ToolsState {
+  agent_id: string; agent_name: string; mode: ToolMode; default: 'allow' | 'deny'; policies: ToolPolicyEntry[];
+  pending: ToolChange[]; history: ToolChange[]; lgw_min_version: string; outdated_gateways: { name: string; gateway_version: string }[];
+  can_manage: boolean; can_approve: boolean;
+}
+export interface ToolsObserved {
+  days: number; block_days: number;
+  tools: { tool_name: string; declared: number; called: number; last_seen: string | null; in_policy: boolean }[];
+  would_block: { tool_name: string; kind: string; count: number; last_seen: string | null }[];
+}
+export interface ToolsOverview {
+  by_mode: Partial<Record<ToolMode, number>>;
+  agents: { id: string; name: string; status: string; mode: ToolMode; default: 'allow' | 'deny'; policies: number; pending: number }[];
+  pending: ToolChange[];
+  unreviewed: { agent_id: string; agent_name: string; tool_name: string; reason: 'not_in_policy' | 'write_execute_unapproved'; access: ToolAccess | null }[];
+  lgw_min_version: string;
+}
+
 export const api = {
+  tools: {
+    get: (agentId: string) => get<ToolsState>(`/agents/${agentId}/tools`),
+    observed: (agentId: string) => get<ToolsObserved>(`/agents/${agentId}/tools/observed`),
+    request: (agentId: string, body: { set?: { tool_name: string; access: ToolAccess; decision: ToolDecision; note?: string }[]; remove?: string[]; mode?: ToolMode; default?: 'allow' | 'deny'; note?: string }) =>
+      post<ToolChange>(`/agents/${agentId}/tools/changes`, body),
+    approve: (id: string, note?: string) => post<ToolChange>(`/tools/changes/${id}/approve`, { note }),
+    reject: (id: string, note?: string) => post<ToolChange>(`/tools/changes/${id}/reject`, { note }),
+    cancel: (id: string) => post<ToolChange>(`/tools/changes/${id}/cancel`),
+    overview: () => get<ToolsOverview>('/tools/overview'),
+  },
   threads: {
     list: (params: { object_type?: ThreadObject; object_id?: string; kind?: ThreadKind; board?: boolean } = {}) => {
       const q = new URLSearchParams(Object.entries(params).filter(([, v]) => v !== undefined && v !== '' && v !== false).map(([k, v]) => [k, String(v)])).toString();

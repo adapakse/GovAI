@@ -28,5 +28,8 @@
   "policiesUnavailable": "Pravilniki organizacije so začasno nedosegljivi — poskusite znova pozneje.",
   "simulateRequiresPanel": "Simulator in načrt preklopa sta na voljo samo iz nadzorne plošče (uporabniški žeton), ne z API ključem agenta.",
   "streamNotSupported": "Pretakanje (stream=true) ni podprto v prehodu GOVai — zahtevo pošljite brez stream.",
+  "toolCallNotAllowed": "Model je poklical orodje „{tool}“, ki ga politika agenta „{agent}“ ne dovoljuje — odgovor blokiran.",
+  "toolCallRequiresApproval": "Klic orodja „{tool}“ s strani agenta „{agent}“ zahteva človeško odobritev — odgovor ni bil posredovan.",
+  "toolNotAllowed": "Zahteva vsiljuje orodje „{tool}“, ki ga politika agenta „{agent}“ ne dovoljuje. Odstranite tool_choice ali oddajte zahtevek za spremembo politike.",
   "unsupportedN": "Prehod GOVai podpira samo n=1."
 }

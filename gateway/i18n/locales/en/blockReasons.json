@@ -8,5 +8,8 @@
   "pii_blocked": "Personal data in the request ({categories}) — agent PII mode: block",
   "policy_custom": "{reason}",
   "policy_default": "Blocked by security policy",
+  "tool_call_not_allowed": "The model called tool “{tool}”, which the agent’s policy does not allow — response blocked",
+  "tool_call_requires_approval": "Calling tool “{tool}” requires approval (agent tool policy) — response withheld",
+  "tool_not_allowed": "Tool “{tool}” is not allowed by the agent’s tool policy (enforcing mode)",
   "unknown_agent": "Unknown agent_id: {agent_id} — not in the GOVai registry"
 }

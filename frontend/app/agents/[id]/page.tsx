@@ -4,13 +4,14 @@ import { useEffect, useRef, useState } from 'react';
 import { useParams } from 'next/navigation';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
+import ToolPermissionsPanel from '@/components/ToolPermissionsPanel';
 import { api, Agent, AiActRequirement, ComplianceReport, ComplianceDecl, DeclStatus, FeatureRule, PiiMode, PiiProfile } from '@/lib/api';
 import FeatureRulesEditor, { featureRuleError } from '@/components/FeatureRulesEditor';
 import PiiProfileEditor from '@/components/PiiProfileEditor';
 import RiskBadge from '@/components/RiskBadge';
 import { useFormat } from '@/lib/format';
 
-type Tab = 'compliance' | 'stats' | 'registry';
+type Tab = 'compliance' | 'stats' | 'registry' | 'tools';
 
 // Wymagania z auto-checkiem — status liczony z faktu w rejestrze agenta, nie
 // z samo-deklaracji. Musi być spójne z api/services/compliance.py:_AUTO_CHECKS
@@ -580,6 +581,7 @@ export default function AgentDetailPage() {
         {([
           { key: 'compliance', label: t('detail.tabs.compliance') },
           { key: 'stats',      label: t('detail.tabs.stats') },
+          { key: 'tools',      label: t('detail.tabs.tools') },
           { key: 'registry',   label: declFilled > 0
               ? t('detail.tabs.registryWithCount', { count: declFilled })
               : t('detail.tabs.registry') },
@@ -741,6 +743,9 @@ export default function AgentDetailPage() {
       {tab === 'registry' && (
         <RegistryTab agent={agent} onSaved={setAgent} />
       )}
+
+      {/* Zakładka: Narzędzia (050) — polityka czytaj/pisz/wykonaj egzekwowana w bramce */}
+      {tab === 'tools' && <ToolPermissionsPanel agentId={agent.id} />}
     </div>
   );
 }

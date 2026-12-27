@@ -8,5 +8,8 @@
   "pii_blocked": "Osebni podatki v zahtevi ({categories}) — način PII agenta: block",
   "policy_custom": "{reason}",
   "policy_default": "Blokirano z varnostnim pravilnikom",
+  "tool_call_not_allowed": "Model je poklical nedovoljeno orodje „{tool}“ — odgovor blokiran",
+  "tool_call_requires_approval": "Klic orodja „{tool}“ zahteva odobritev (politika orodij) — odgovor zadržan",
+  "tool_not_allowed": "Orodje „{tool}“ ni dovoljeno po politiki orodij agenta (uveljavljanje)",
   "unknown_agent": "Neznan agent_id: {agent_id} — ni v registru GOVai"
 }

@@ -58,7 +58,8 @@
       "compliance": "AI Act compliance",
       "registry": "Registry",
       "registryWithCount": "Registry ({count} declared)",
-      "stats": "30-day statistics"
+      "stats": "30-day statistics",
+      "tools": "Tools"
     }
   },
   "featureRules": {

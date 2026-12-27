@@ -1,0 +1,103 @@
+{
+  "access": {
+    "execute": "Ausführen",
+    "read": "Lesen",
+    "write": "Schreiben"
+  },
+  "addTool": "Tool hinzufügen",
+  "agentsTitle": "Agenten",
+  "approve": "Genehmigen",
+  "cancel": "Zurückziehen",
+  "change": {
+    "default": "außerhalb der Richtlinie: {to}",
+    "mode": "Modus: {from} → {to}",
+    "remove": "Entfernung: {list}"
+  },
+  "changesTitle": "Anträge und Genehmigungsverlauf",
+  "cols": {
+    "access": "Zugriff",
+    "agent": "Agent",
+    "approved": "Genehmigt",
+    "called": "Aufrufe",
+    "decision": "Entscheidung",
+    "declared": "Deklarationen",
+    "inPolicy": "In Richtlinie",
+    "lastSeen": "Zuletzt",
+    "note": "Notiz",
+    "pending": "Anträge",
+    "policies": "Einträge",
+    "tool": "Tool",
+    "wouldBlock": "Würde blockiert"
+  },
+  "decidedBy": "entschieden von {name}",
+  "decisions": {
+    "allow": "erlaubt",
+    "approval_required": "genehmigungspflichtig",
+    "deny": "verboten"
+  },
+  "defaultLabel": "Tool außerhalb der Richtlinie",
+  "defaults": {
+    "allow": "zugelassen",
+    "deny": "gesperrt"
+  },
+  "edit": "Ändern",
+  "enforceOldGateways": "Ältere lokale Gateways (< {version}) wenden die Sperre nicht an.",
+  "enforceWarning": "Mit Durchsetzung wären in den letzten {days} Tagen {count} Tool-Verwendungen blockiert worden.",
+  "fromObservation": "aus beobachtetem Verkehr",
+  "justification": "Begründung",
+  "loading": "Wird geladen…",
+  "mode": "Modus",
+  "modeHint": {
+    "enforce": "Das Gateway entfernt nicht erlaubte Tools aus der Anfrage, bevor sie das Modell erreicht, und blockiert Antworten, in denen das Modell ein nicht erlaubtes Tool aufruft.",
+    "monitor": "Das Gateway blockiert nichts — es protokolliert, welche Tools entfernt oder blockiert würden. So erstellen Sie die Richtlinie vor der Durchsetzung.",
+    "off": "Das Gateway bewertet die Tools dieses Agenten nicht."
+  },
+  "modeHintShort": {
+    "enforce": "Blockierung",
+    "monitor": "nur Kennzeichnung",
+    "off": "keine Tool-Bewertung"
+  },
+  "modes": {
+    "enforce": "Durchsetzung",
+    "monitor": "Überwachung",
+    "off": "Aus"
+  },
+  "no": "nein",
+  "noChange": "keine Änderung",
+  "noChanges": "Keine Anträge.",
+  "noObserved": "Der Agent hat in diesem Zeitraum keine Tools deklariert.",
+  "noPolicy": "Keine Einträge — im Überwachungsmodus sind alle Tools zugelassen.",
+  "noUnreviewed": "Alle Tools wurden geprüft.",
+  "notApproved": "ohne Genehmigung",
+  "observedHint": "Die Spalte „Würde blockiert“ umfasst die letzten {days} Tage.",
+  "observedLabel": "beobachtet",
+  "observedNote": "Das Gateway sieht Tool-Deklarationen und Tool-Aufrufe des Modells, nicht aber die in der Anwendung ausgeführte Aktion — Tools sind als „beobachtet“ gekennzeichnet.",
+  "observedTitle": "Tools im Verkehr (letzte {days} Tage)",
+  "outdatedGateways": "Lokale Gateways älter als {version} ignorieren die Tool-Richtlinie: {list}.",
+  "overviewSubtitle": "Agentenmodi, offene Anträge und ungeprüfte Tools in der gesamten Organisation.",
+  "overviewTitle": "Tool-Berechtigungen",
+  "pendingTitle": "Offene Anträge",
+  "policy": "Tool-Richtlinie",
+  "policyFromObserved": "Richtlinie aus Beobachtungen erstellen",
+  "reasons": {
+    "not_in_policy": "nicht in der Richtlinie",
+    "write_execute_unapproved": "Schreiben/Ausführen ohne Genehmigung"
+  },
+  "reject": "Ablehnen",
+  "remove": "Entfernen",
+  "requestHint": "Die Änderung wird nach Genehmigung durch eine andere Person mit Genehmigungsrecht wirksam.",
+  "requestTitle": "Änderungsantrag",
+  "requestedBy": "beantragt von {name}",
+  "status": {
+    "approved": "genehmigt",
+    "cancelled": "zurückgezogen",
+    "pending": "ausstehend",
+    "rejected": "abgelehnt"
+  },
+  "submit": "Antrag stellen",
+  "toolsCount": "{n} Tools",
+  "unreviewedCount": "{n} ungeprüfte Tools",
+  "unreviewedHint": "Von Modellen ohne Richtlinieneintrag aufgerufen (Zugriff unbekannt) oder mit Schreiben/Ausführen ohne Genehmigung zugelassen.",
+  "unreviewedTitle": "Ungeprüfte Tools",
+  "yes": "ja"
+}

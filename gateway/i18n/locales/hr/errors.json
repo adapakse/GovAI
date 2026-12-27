@@ -28,5 +28,8 @@
   "policiesUnavailable": "Pravila organizacije privremeno su nedostupna — pokušajte ponovno kasnije.",
   "simulateRequiresPanel": "Simulator i plan prebacivanja dostupni su samo iz panela (korisnički token), a ne API ključem agenta.",
   "streamNotSupported": "Strujanje (stream=true) nije podržano u GOVai pristupniku — pošaljite zahtjev bez stream.",
+  "toolCallNotAllowed": "Model je pozvao alat „{tool}”, koji politika agenta „{agent}” ne dopušta — odgovor blokiran.",
+  "toolCallRequiresApproval": "Poziv alata „{tool}” od strane agenta „{agent}” zahtijeva ljudsko odobrenje — odgovor nije proslijeđen.",
+  "toolNotAllowed": "Zahtjev nameće alat „{tool}”, koji politika agenta „{agent}” ne dopušta. Uklonite tool_choice ili podnesite zahtjev za promjenu politike.",
   "unsupportedN": "GOVai pristupnik podržava samo n=1."
 }

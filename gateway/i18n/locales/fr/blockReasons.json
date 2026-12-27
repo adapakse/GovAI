@@ -8,5 +8,8 @@
   "pii_blocked": "Données personnelles dans la requête ({categories}) — mode PII de l’agent : block",
   "policy_custom": "{reason}",
   "policy_default": "Bloqué par la politique de sécurité",
+  "tool_call_not_allowed": "Le modèle a appelé l’outil non autorisé « {tool} » — réponse bloquée",
+  "tool_call_requires_approval": "L’appel de l’outil « {tool} » est soumis à approbation (politique d’outils) — réponse retenue",
+  "tool_not_allowed": "L’outil « {tool} » n’est pas autorisé par la politique de l’agent (application)",
   "unknown_agent": "agent_id inconnu : {agent_id} — absent du registre GOVai"
 }

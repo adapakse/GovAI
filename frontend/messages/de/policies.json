@@ -113,6 +113,7 @@
       "missing_messages": "keine Nachrichten",
       "model_not_allowed": "Modell {model} nicht in der erlaubten Liste",
       "no_eligible_provider": "kein Anbieter für Modell {model} auf dieser Sensitivitätsstufe",
+      "tool_not_allowed": "Tool „{tool}“ erzwungen, aber nicht erlaubt",
       "unknown_agent": "unbekannter Agent"
     },
     "resultTitle": "Gateway-Entscheidung Schritt für Schritt",
@@ -147,6 +148,10 @@
       "request": "Anfrage",
       "routing": "Anbieterauswahl",
       "sensitivity": "Datensensitivität",
+      "tools": "Tools",
+      "toolsApproval": "genehmigungspflichtig: {list}",
+      "toolsDetail": "Modus {mode} · deklariert: {count}",
+      "toolsRemoved": "bei Durchsetzung entfernt: {list}",
       "wouldBlock": "würde im Schattenmodus blockieren"
     },
     "system": "Systemnachricht (optional)",

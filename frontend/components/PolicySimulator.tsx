@@ -89,6 +89,14 @@ export default function PolicySimulator() {
           + (ents.length ? ` · ${ents.map(e => `${e.entity} → ${e.action}`).join(', ')}` : '') + (s.would_block ? ` · ${t('simulator.steps.wouldBlock')}` : '');
       }
       case 'policies': return t('simulator.steps.policiesDetail', { rules: Number(s.rules), source: t(`simulator.sources.${String(s.source)}`), decision: String(s.decision) }) + (s.policy_id ? ` · ${s.policy_id}` : '');
+      case 'tools': {
+        const removed = (s.removed_if_enforced as string[] | undefined) ?? [];
+        const approval = (s.approval_required as string[] | undefined) ?? [];
+        return t('simulator.steps.toolsDetail', { mode: String(s.mode), count: ((s.declared as string[] | undefined) ?? []).length })
+          + (removed.length ? ` · ${t('simulator.steps.toolsRemoved', { list: removed.join(', ') })}` : '')
+          + (approval.length ? ` · ${t('simulator.steps.toolsApproval', { list: approval.join(', ') })}` : '')
+          + (s.reason ? ` · ${t('simulator.reasons.tool_not_allowed', { tool: String(s.tool ?? '') })}` : '');
+      }
       case 'sensitivity': return String(s.level);
       case 'routing': {
         if (s.status === 'blocked') return t('simulator.reasons.no_eligible_provider', { model: String(s.model) });

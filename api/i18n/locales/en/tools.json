@@ -1,0 +1,12 @@
+{
+  "errors": {
+    "agent_not_found": "No such agent.",
+    "cancel_forbidden": "Only the author can withdraw the request.",
+    "change_not_found": "No such request.",
+    "change_not_pending": "The request has already been decided.",
+    "duplicate_tool": "A tool appears more than once in the request.",
+    "empty_change": "The request changes nothing.",
+    "forbidden": "You are not allowed to manage tool permissions.",
+    "self_approval": "You cannot approve your own request — a second person is required."
+  }
+}

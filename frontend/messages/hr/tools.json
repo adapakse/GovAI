@@ -1,0 +1,103 @@
+{
+  "access": {
+    "execute": "izvršavanje",
+    "read": "čitanje",
+    "write": "pisanje"
+  },
+  "addTool": "Dodaj alat",
+  "agentsTitle": "Agenti UI",
+  "approve": "Odobri",
+  "cancel": "Povuci",
+  "change": {
+    "default": "izvan politike: {to}",
+    "mode": "način: {from} → {to}",
+    "remove": "uklanjanje: {list}"
+  },
+  "changesTitle": "Zahtjevi i povijest odobrenja",
+  "cols": {
+    "access": "Pristup",
+    "agent": "Agent",
+    "approved": "Odobreno",
+    "called": "Pozivi",
+    "decision": "Odluka",
+    "declared": "Deklaracije",
+    "inPolicy": "U politici",
+    "lastSeen": "Zadnje",
+    "note": "Napomena",
+    "pending": "Zahtjevi",
+    "policies": "Unosi",
+    "tool": "Alat",
+    "wouldBlock": "Bilo bi blokirano"
+  },
+  "decidedBy": "odlučio/la: {name}",
+  "decisions": {
+    "allow": "dopušteno",
+    "approval_required": "zahtijeva odobrenje",
+    "deny": "zabranjeno"
+  },
+  "defaultLabel": "Alat izvan politike",
+  "defaults": {
+    "allow": "dopušten",
+    "deny": "blokiran"
+  },
+  "edit": "Promijeni",
+  "enforceOldGateways": "Stariji lokalni pristupnici (< {version}) neće primijeniti blokadu.",
+  "enforceWarning": "Uz uključeno provođenje u zadnjih {days} dana bilo bi blokirano {count} korištenja alata.",
+  "fromObservation": "iz uočenog prometa",
+  "justification": "Obrazloženje",
+  "loading": "Učitavanje…",
+  "mode": "Način",
+  "modeHint": {
+    "enforce": "Pristupnik uklanja nedopuštene alate iz zahtjeva prije nego što stigne do modela i blokira odgovore u kojima model poziva nedopušteni alat.",
+    "monitor": "Pristupnik ništa ne blokira — bilježi koji bi alati bili uklonjeni ili blokirani. Tako gradite politiku prije njezina provođenja.",
+    "off": "Pristupnik ne procjenjuje alate ovog agenta."
+  },
+  "modeHintShort": {
+    "enforce": "blokiranje",
+    "monitor": "samo označavanje",
+    "off": "bez procjene"
+  },
+  "modes": {
+    "enforce": "Provođenje",
+    "monitor": "Praćenje",
+    "off": "Isključeno"
+  },
+  "no": "ne",
+  "noChange": "bez promjene",
+  "noChanges": "Nema zahtjeva.",
+  "noObserved": "Agent u ovom razdoblju nije deklarirao alate.",
+  "noPolicy": "Nema unosa — u praćenju su svi alati dopušteni.",
+  "noUnreviewed": "Svi alati su pregledani.",
+  "notApproved": "bez odobrenja",
+  "observedHint": "Stupac „Bilo bi blokirano“ obuhvaća zadnjih {days} dana.",
+  "observedLabel": "uočeno",
+  "observedNote": "Pristupnik vidi deklaracije alata i pozive modela, ali ne i radnju izvršenu u aplikaciji — alati su označeni kao „uočeni“.",
+  "observedTitle": "Alati u prometu (zadnjih {days} dana)",
+  "outdatedGateways": "Lokalni pristupnici stariji od {version} zanemaruju politiku alata: {list}.",
+  "overviewSubtitle": "Načini agenata, zahtjevi na čekanju i nepregledani alati u cijeloj organizaciji.",
+  "overviewTitle": "Dopuštenja alata",
+  "pendingTitle": "Zahtjevi na čekanju",
+  "policy": "Politika alata",
+  "policyFromObserved": "Izradi politiku iz uočenog",
+  "reasons": {
+    "not_in_policy": "nije u politici",
+    "write_execute_unapproved": "pisanje/izvršavanje bez odobrenja"
+  },
+  "reject": "Odbij",
+  "remove": "Ukloni",
+  "requestHint": "Promjena stupa na snagu nakon odobrenja druge osobe s pravom odobravanja.",
+  "requestTitle": "Zahtjev za promjenu",
+  "requestedBy": "podnio/la: {name}",
+  "status": {
+    "approved": "odobren",
+    "cancelled": "povučen",
+    "pending": "na čekanju",
+    "rejected": "odbijen"
+  },
+  "submit": "Podnesi zahtjev",
+  "toolsCount": "alata: {n}",
+  "unreviewedCount": "nepregledanih alata: {n}",
+  "unreviewedHint": "Pozivaju ih modeli bez unosa u politici (pristup nepoznat) ili s pisanjem/izvršavanjem dopuštenim bez odobrenja.",
+  "unreviewedTitle": "Nepregledani alati",
+  "yes": "da"
+}

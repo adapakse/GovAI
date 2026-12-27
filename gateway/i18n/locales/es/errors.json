@@ -28,5 +28,8 @@
   "policiesUnavailable": "Las políticas de la organización no están disponibles temporalmente — inténtelo de nuevo más tarde.",
   "simulateRequiresPanel": "El simulador y el plan de conmutación solo están disponibles desde el panel (token de usuario), no con una clave API de agente.",
   "streamNotSupported": "El streaming (stream=true) no es compatible con la pasarela GOVai: envía la solicitud sin stream.",
+  "toolCallNotAllowed": "El modelo llamó a la herramienta “{tool}”, que la política del agente “{agent}” no permite — respuesta bloqueada.",
+  "toolCallRequiresApproval": "La llamada a la herramienta “{tool}” por el agente “{agent}” requiere aprobación humana — la respuesta no se entregó.",
+  "toolNotAllowed": "La solicitud fuerza la herramienta “{tool}”, que la política del agente “{agent}” no permite. Quita tool_choice o solicita un cambio de política.",
   "unsupportedN": "La pasarela GOVai solo admite n=1."
 }

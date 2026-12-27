@@ -1,0 +1,12 @@
+{
+  "errors": {
+    "agent_not_found": "Agente inexistente.",
+    "cancel_forbidden": "Só o autor pode retirar o pedido.",
+    "change_not_found": "Pedido inexistente.",
+    "change_not_pending": "O pedido já foi decidido.",
+    "duplicate_tool": "Uma ferramenta aparece mais de uma vez no pedido.",
+    "empty_change": "O pedido não altera nada.",
+    "forbidden": "Não tem permissão para gerir permissões de ferramentas.",
+    "self_approval": "Não pode aprovar o seu próprio pedido — é necessária uma segunda pessoa."
+  }
+}

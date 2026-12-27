@@ -58,7 +58,8 @@
       "compliance": "Cumplimiento del AI Act",
       "registry": "Registro",
       "registryWithCount": "Registro ({count} declarados)",
-      "stats": "Estadísticas de 30 días"
+      "stats": "Estadísticas de 30 días",
+      "tools": "Herramientas"
     }
   },
   "featureRules": {

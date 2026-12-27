@@ -113,6 +113,7 @@
       "missing_messages": "nessun messaggio",
       "model_not_allowed": "modello {model} non nell’elenco consentito",
       "no_eligible_provider": "nessun fornitore per il modello {model} a questo livello di sensibilità",
+      "tool_not_allowed": "strumento “{tool}” forzato ma non consentito",
       "unknown_agent": "agente sconosciuto"
     },
     "resultTitle": "Decisione del gateway passo per passo",
@@ -147,6 +148,10 @@
       "request": "Richiesta",
       "routing": "Scelta del fornitore",
       "sensitivity": "Sensibilità dei dati",
+      "tools": "Strumenti",
+      "toolsApproval": "richiedono approvazione: {list}",
+      "toolsDetail": "modalità {mode} · dichiarati: {count}",
+      "toolsRemoved": "rimossi in applicazione: {list}",
       "wouldBlock": "bloccherebbe in modalità ombra"
     },
     "system": "Messaggio di sistema (facoltativo)",

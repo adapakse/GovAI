@@ -23,6 +23,7 @@
     "high_risk_without_validation": "Systemy wysokiego ryzyka bez walidacji",
     "oversight_pending_age_h": "Najstarsza sprawa nadzoru (h)",
     "pii_detections": "Wykrycia danych osobowych",
-    "providers_without_failover": "Agenci bez planu awaryjnego (dostawcy)"
+    "providers_without_failover": "Agenci bez planu awaryjnego (dostawcy)",
+    "tools_unreviewed_write_execute": "Narzędzia agentów bez przeglądu"
   }
 }
