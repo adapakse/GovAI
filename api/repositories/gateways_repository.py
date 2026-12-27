@@ -130,13 +130,17 @@ async def bundle_api_keys():
 
 
 async def bundle_providers():
-    """Dostawcy widoczni organizacji — własni (bez kluczy) i platformy tylko dla demo (zasada bramki)."""
+    """Dostawcy widoczni organizacji — własni (bez kluczy) i platformy tylko dla demo (zasada bramki).
+
+    Bez filtra is_healthy: zdrowie liczone z platformy nie mówi nic o osiągalności zasobu z sieci klienta (prywatny
+    endpoint widoczny tylko dla bramki lokalnej — incydent INT 22–25.12.2026, migracja 049). Bramka lokalna ma własne
+    ponowienia i wyłącznik obwodu (0.3.0). Wyłączenie dostawcy dla bramki lokalnej: active = false."""
     pool = get_pool()
     return await pool.fetch(
         """SELECT p.id, p.name, p.provider_type, p.model_ids, p.base_url, p.max_data_sensitivity,
                   p.priority, p.api_version
            FROM providers p
-           WHERE p.active = true AND p.is_healthy = true
+           WHERE p.active = true
              AND (p.tenant_id = current_tenant_id()
                   OR (p.tenant_id IS NULL AND EXISTS (SELECT 1 FROM tenants t WHERE t.id = current_tenant_id() AND t.is_demo)))
            ORDER BY p.id""")
