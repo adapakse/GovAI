@@ -1,0 +1,6 @@
+{
+  "errors": {
+    "forbidden": "Sin permiso para este espacio de rol.",
+    "unknown": "No existe ese espacio de rol."
+  }
+}

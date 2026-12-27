@@ -7,6 +7,7 @@ import {
   apiRefresh, apiMe, getRefreshToken, logoutTokens,
 } from '@/lib/auth';
 import { effectiveLocale, getActiveLocale, setLocaleCookie } from '@/lib/locale';
+import { applyTheme, getActiveTheme, isTheme, setThemeCookie } from '@/lib/theme';
 
 interface AuthCtx {
   user: AuthUser | null;
@@ -55,6 +56,12 @@ export default function AuthProvider({ children }: { children: React.ReactNode }
             return;
           }
         }
+        // Motyw z profilu (036) — bez przeładowania: wystarczy atrybut na <html> i ciasteczko na kolejne rendery.
+        // Brak wyboru w profilu (null) nie nadpisuje ciasteczka tej przeglądarki.
+        if (isTheme(stored.theme) && stored.theme !== getActiveTheme()) {
+          applyTheme(stored.theme);
+          setThemeCookie(stored.theme);
+        }
         setUser(stored);
         setIsLoading(false);
         // Odśwież dane z /auth/me (organizacja, must_change_password, acting_as).
@@ -99,6 +106,13 @@ export default function AuthProvider({ children }: { children: React.ReactNode }
   useEffect(() => {
     if (user?.must_change_password && pathname !== CHANGE_PASSWORD_PATH && pathname !== LOGIN_PATH) {
       router.replace(CHANGE_PASSWORD_PATH);
+    }
+  }, [user, pathname]);
+
+  // MFA wymagane, a nieskonfigurowane (048) — do czasu konfiguracji dostępna jest tylko strona bezpieczeństwa
+  useEffect(() => {
+    if (user?.mfa_setup_required && !user?.must_change_password && pathname !== '/security' && pathname !== LOGIN_PATH) {
+      router.replace('/security');
     }
   }, [user, pathname]);
 

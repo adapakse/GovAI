@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { api, PlatformTenant, TenantCreated, TenantUser } from '@/lib/api';
+import { api, BankDemoSeeded, PlatformTenant, SsoDomain, TenantCreated, TenantProfile, TenantUser } from '@/lib/api';
 import { apiMe, enterTenantSession } from '@/lib/auth';
 import { LOCALES, LOCALE_NAMES } from '@/i18n/locales';
 import { useAuth } from '@/components/AuthProvider';
@@ -198,7 +198,7 @@ function DeleteTenantModal({ tenant, onDeleted, onCancel }: {
           <button
             onClick={remove}
             disabled={busy || typed !== tenant.slug}
-            className="px-4 py-2 bg-govred text-white text-sm font-semibold rounded-lg hover:bg-govred/80 disabled:opacity-40"
+            className="px-4 py-2 bg-govred text-onaccent text-sm font-semibold rounded-lg hover:bg-govred/80 disabled:opacity-40"
           >
             {busy ? '...' : t('confirm')}
           </button>
@@ -227,6 +227,39 @@ function TenantUsersModal({ tenant, onClose }: { tenant: PlatformTenant; onClose
       .catch(e => { setUsers([]); setError(e instanceof Error ? e.message : String(e)); });
   }, [tenant.id]);
 
+  const [mfaTarget, setMfaTarget] = useState<TenantUser | null>(null);
+  const [ssoDomains, setSsoDomains] = useState<SsoDomain[]>([]);
+
+  useEffect(() => {
+    api.platform.tenantSso(tenant.id).then(r => setSsoDomains(r.domains)).catch(() => setSsoDomains([]));
+  }, [tenant.id]);
+
+  async function verifyDomain(d: SsoDomain) {
+    setBusy(true);
+    try {
+      await api.platform.verifyTenantDomain(tenant.id, d.id);
+      setSsoDomains(prev => prev.map(x => (x.id === d.id ? { ...x, verified: true } : x)));
+    } catch (e) {
+      setError(e instanceof Error ? e.message : String(e));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function resetMfa(u: TenantUser) {
+    setBusy(true);
+    try {
+      await api.platform.resetMfa(tenant.id, u.id);
+      setMfaTarget(null);
+      setUsers(prev => (prev ?? []).map(x => (x.id === u.id ? { ...x, mfa_enabled: false } : x)));
+    } catch (e) {
+      setMfaTarget(null);
+      setError(e instanceof Error ? e.message : String(e));
+    } finally {
+      setBusy(false);
+    }
+  }
+
   async function reset(u: TenantUser) {
     setBusy(true);
     try {
@@ -245,6 +278,22 @@ function TenantUsersModal({ tenant, onClose }: { tenant: PlatformTenant; onClose
     <>
       <Modal title={t('title', { name: tenant.name })} onClose={onClose} wide>
         {error && <div className="mb-3 text-sm text-red-300">{error}</div>}
+        {ssoDomains.length > 0 && (
+          <div className="mb-4 p-3 rounded border border-blue/20 text-sm">
+            <div className="text-xs text-mgray uppercase tracking-wider mb-2">{t('ssoDomains')}</div>
+            {ssoDomains.map(d => (
+              <div key={d.id} className="flex items-center justify-between py-1">
+                <span className="text-white">{d.domain}</span>
+                {d.verified ? (
+                  <span className="text-xs text-green-300">{t('domainVerified')}</span>
+                ) : (
+                  <button onClick={() => verifyDomain(d)} disabled={busy}
+                    className={`${BTN_SM} text-mgray hover:text-white border-blue/20`}>{t('verifyManually')}</button>
+                )}
+              </div>
+            ))}
+          </div>
+        )}
         {users === null ? (
           <div className="text-mgray animate-pulse py-6">{t('loading')}</div>
         ) : users.length === 0 ? (
@@ -268,11 +317,20 @@ function TenantUsersModal({ tenant, onClose }: { tenant: PlatformTenant; onClose
                     <div className="text-xs text-mgray/60">{u.email}</div>
                   </td>
                   <td className="py-2 pr-3 text-xs">{tr.has(u.role) ? tr(u.role) : u.role}</td>
-                  <td className="py-2 pr-3 text-xs">{ts.has(u.status) ? ts(u.status) : u.status}</td>
+                  <td className="py-2 pr-3 text-xs">
+                    {ts.has(u.status) ? ts(u.status) : u.status}
+                    {u.mfa_enabled && <span className="ml-2 px-1.5 py-0.5 rounded bg-green-900/40 text-green-300">MFA</span>}
+                    {u.sso_exempt && <span className="ml-1 px-1.5 py-0.5 rounded bg-orange-900/40 text-orange-300">{t('ssoExempt')}</span>}
+                  </td>
                   <td className="py-2 pr-3 text-xs text-mgray/70">
                     {u.last_login_at ? fmt.dateTime(u.last_login_at) : t('never')}
                   </td>
-                  <td className="py-2 text-right">
+                  <td className="py-2 text-right whitespace-nowrap">
+                    {u.mfa_enabled && (
+                      <button onClick={() => setMfaTarget(u)} className={`${BTN_SM} text-mgray hover:text-white border-blue/20 mr-1.5`}>
+                        {t('resetMfa')}
+                      </button>
+                    )}
                     <button onClick={() => setResetTarget(u)}
                       className={`${BTN_SM} text-mgray hover:text-white border-blue/20`}>
                       {t('resetPassword')}
@@ -284,6 +342,17 @@ function TenantUsersModal({ tenant, onClose }: { tenant: PlatformTenant; onClose
           </table>
         )}
       </Modal>
+
+      {mfaTarget && (
+        <ConfirmModal
+          title={t('resetMfaConfirm.title')}
+          message={t('resetMfaConfirm.message', { email: mfaTarget.email })}
+          confirmLabel={t('resetMfa')}
+          busy={busy}
+          onConfirm={() => resetMfa(mfaTarget)}
+          onCancel={() => setMfaTarget(null)}
+        />
+      )}
 
       {resetTarget && (
         <ConfirmModal
@@ -326,6 +395,9 @@ export default function PlatformTenantsPage() {
   const [suspendTarget, setSuspendTarget] = useState<PlatformTenant | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
   const [actingExpired, setActingExpired] = useState(false);
+  // demo banku (038): wynik posiewu z hasłami (pokazywany raz) i potwierdzenie resetu
+  const [bankSeeded, setBankSeeded] = useState<BankDemoSeeded | null>(null);
+  const [bankResetTarget, setBankResetTarget] = useState<PlatformTenant | null>(null);
 
   // Powrót po wygaśnięciu tokenu wejścia do organizacji (lib/auth.ts ACTING_EXPIRED_URL)
   useEffect(() => {
@@ -358,6 +430,42 @@ export default function PlatformTenantsPage() {
   const visible = useMemo(() => tenants
     .filter(x => showDeleted || !x.deleted_at)
     .filter(x => matchesQuery([x.name, x.slug], query)), [tenants, showDeleted, query]);
+
+  async function setProfile(tenant: PlatformTenant, profile: TenantProfile) {
+    setBusy(tenant.id);
+    try { await api.platform.updateTenant(tenant.id, { profile }); await load(); }
+    catch (e) { setError(e instanceof Error ? e.message : String(e)); }
+    finally { setBusy(null); }
+  }
+
+  async function setJurisdictions(tenant: PlatformTenant, raw: string) {
+    const codes = raw.split(/[,\s]+/).map(x => x.trim().toUpperCase()).filter(Boolean);
+    if (codes.join(',') === (tenant.jurisdictions ?? []).join(',')) return;
+    setBusy(tenant.id);
+    try { await api.platform.updateTenant(tenant.id, { jurisdictions: codes.length ? codes : ['EU'] }); await load(); }
+    catch (e) { setError(e instanceof Error ? e.message : String(e)); }
+    finally { setBusy(null); }
+  }
+  async function setDemo(tenant: PlatformTenant, is_demo: boolean) {
+    setBusy(tenant.id);
+    try { await api.platform.updateTenant(tenant.id, { is_demo }); await load(); }
+    catch (e) { setError(e instanceof Error ? e.message : String(e)); }
+    finally { setBusy(null); }
+  }
+
+  async function seedBank(tenant: PlatformTenant) {
+    setBusy(tenant.id);
+    try { setBankSeeded(await api.platform.seedBankDemo(tenant.id)); await load(); }
+    catch (e) { setError(e instanceof Error ? e.message : String(e)); }
+    finally { setBusy(null); }
+  }
+
+  async function resetBank(tenant: PlatformTenant) {
+    setBusy(tenant.id);
+    try { await api.platform.resetBankDemo(tenant.id); setBankResetTarget(null); await load(); }
+    catch (e) { setBankResetTarget(null); setError(e instanceof Error ? e.message : String(e)); }
+    finally { setBusy(null); }
+  }
 
   async function setStatus(tenant: PlatformTenant, status: 'active' | 'suspended') {
     setBusy(tenant.id);
@@ -459,9 +567,38 @@ export default function PlatformTenantsPage() {
                             {t('demo')}
                           </span>
                         )}
+                        {x.sso && (
+                          <span title={t('ssoBadge', { provider: x.sso.display_name, verified: x.sso.verified, domains: x.sso.domains })}
+                            className={`text-[10px] font-bold px-1.5 py-0.5 rounded border uppercase ${x.sso.enabled ? 'border-teal/60 text-teal' : 'border-blue/30 text-mgray/60'}`}>
+                            SSO{x.sso.enforce ? ' ✓' : ''}
+                          </span>
+                        )}
                         {own && <span className="text-mgray/50 text-xs font-normal">{t('own')}</span>}
                       </div>
                       <div className="text-xs text-mgray/60 font-mono">{x.slug}</div>
+                      {state !== 'deleted' && (
+                        <div className="mt-1 flex items-center gap-2 text-[11px] text-mgray/70">
+                          <label className="flex items-center gap-1">
+                            <span>{t('profile')}:</span>
+                            <select value={x.profile} disabled={rowBusy} onChange={e => setProfile(x, e.target.value as TenantProfile)}
+                              className="bg-navy border border-blue/30 rounded px-1 py-0.5 text-[11px] text-white">
+                              {(['law_firm', 'bank', 'enterprise'] as TenantProfile[]).map(p => <option key={p} value={p}>{t(`profiles.${p}`)}</option>)}
+                            </select>
+                          </label>
+                          {!own && (
+                            <label className="flex items-center gap-1" title={t('demo')}>
+                              <input type="checkbox" checked={x.is_demo} disabled={rowBusy} onChange={e => setDemo(x, e.target.checked)} className="accent-teal" />
+                              <span>{t('demo').toLowerCase()}</span>
+                            </label>
+                          )}
+                          <label className="flex items-center gap-1" title={t('jurisdictionsHint')}>
+                            <span>{t('jurisdictions')}:</span>
+                            <input defaultValue={(x.jurisdictions ?? ['EU']).join(', ')} disabled={rowBusy} onBlur={e => setJurisdictions(x, e.target.value)}
+                              className="bg-navy border border-blue/30 rounded px-1 py-0.5 text-[11px] text-white w-24" />
+                          </label>
+                          {x.demo_dataset === 'bank' && <span className="px-1.5 py-0.5 rounded bg-purple-900/20 border border-purple-800 text-purple-300">{t('demoBank.seeded')}</span>}
+                        </div>
+                      )}
                     </td>
                     <td className="px-4 py-2.5">
                       <span className={`text-xs font-bold px-2 py-0.5 rounded border ${STATE_STYLE[state]}`}>
@@ -484,6 +621,19 @@ export default function PlatformTenantsPage() {
                               className={`${BTN_SM} text-teal border-teal/40 hover:bg-teal/10`}>
                               {t('actions.enter')}
                             </button>
+                          )}
+                          {x.is_demo && x.profile === 'bank' && (
+                            x.demo_dataset === 'bank' ? (
+                              <button onClick={() => setBankResetTarget(x)} disabled={rowBusy} title={t('demoBank.hint')}
+                                className={`${BTN_SM} text-purple-300 border-purple-800 hover:bg-purple-900/20`}>
+                                {t('demoBank.reset')}
+                              </button>
+                            ) : (
+                              <button onClick={() => seedBank(x)} disabled={rowBusy} title={t('demoBank.hint')}
+                                className={`${BTN_SM} text-purple-300 border-purple-800 hover:bg-purple-900/20`}>
+                                {t('demoBank.seed')}
+                              </button>
+                            )
                           )}
                           {state === 'active' ? (
                             <button onClick={() => setSuspendTarget(x)} disabled={rowBusy || own}
@@ -533,6 +683,39 @@ export default function PlatformTenantsPage() {
       )}
 
       {usersOf && <TenantUsersModal tenant={usersOf} onClose={() => setUsersOf(null)} />}
+
+      {bankResetTarget && (
+        <ConfirmModal
+          title={t('demoBank.reset')}
+          message={t('demoBank.confirmReset')}
+          confirmLabel={t('demoBank.reset')}
+          danger
+          busy={busy === bankResetTarget.id}
+          onConfirm={() => resetBank(bankResetTarget)}
+          onCancel={() => setBankResetTarget(null)}
+        />
+      )}
+
+      {bankSeeded && (
+        <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-6" onClick={() => setBankSeeded(null)}>
+          <div className="bg-navy border border-blue/30 rounded-xl p-6 w-full max-w-3xl space-y-4" onClick={e => e.stopPropagation()}>
+            <h3 className="text-white font-semibold">{t('demoBank.accounts')}</h3>
+            <table className="w-full text-sm">
+              <tbody className="divide-y divide-blue/10">
+                {bankSeeded.accounts.map(a => (
+                  <tr key={a.email}>
+                    <td className="py-1.5 pr-3 text-white">{a.full_name}</td>
+                    <td className="py-1.5 pr-3 text-xs text-mgray">{a.role}</td>
+                    <td className="py-1.5 pr-3 text-xs text-teal font-mono">{a.email}</td>
+                    <td className="py-1.5 text-xs text-white font-mono">{a.password}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <div className="text-right"><button onClick={() => setBankSeeded(null)} className={`${BTN_SM} text-mgray border-blue/30 hover:text-white`}>OK</button></div>
+          </div>
+        </div>
+      )}
 
       {created && (
         <SecretModal

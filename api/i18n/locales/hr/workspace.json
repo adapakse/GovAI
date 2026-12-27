@@ -1,0 +1,6 @@
+{
+  "errors": {
+    "forbidden": "Nema dopuštenja za ovaj radni prostor uloge.",
+    "unknown": "Ne postoji takav radni prostor uloge."
+  }
+}

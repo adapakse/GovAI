@@ -1,0 +1,217 @@
+{
+  "default_title": "{kind} pack",
+  "default_title_committee": "Pack: {name}",
+  "errors": {
+    "forbidden_create": "You are not allowed to create a snapshot of this view.",
+    "not_found": "No such snapshot."
+  },
+  "kinds": {
+    "board": "Board",
+    "ceo": "Executive",
+    "committee": "Committee",
+    "compliance": "Compliance",
+    "cro": "CRO",
+    "cto": "CTO / IT"
+  },
+  "kpi": {
+    "actions_critical": "Critical actions",
+    "actions_open": "Open actions",
+    "actions_overdue": "Overdue actions",
+    "approvals_pending": "Pending requests",
+    "board_questions_open": "Open board questions",
+    "calls_blocked": "Blocked calls",
+    "calls_pii": "PII detections",
+    "calls_total": "Gateway calls",
+    "commitments_open": "Open commitments",
+    "commitments_overdue": "Overdue commitments",
+    "cost_eur": "Cost (EUR)",
+    "decisions": "Decisions in period",
+    "evidence_current": "Current evidence",
+    "evidence_expiring": "Evidence expiring/expired",
+    "evidence_review": "Evidence awaiting review",
+    "governance_decisions": "Decisions in register",
+    "incidents_critical": "Critical incidents",
+    "incidents_material": "Material incidents (period)",
+    "incidents_open": "Open incidents",
+    "kri_breaches_open": "Open KRI breaches",
+    "kri_critical": "KRIs in critical state",
+    "obligations_declared": "Obligations declared",
+    "obligations_gaps": "Obligation gaps",
+    "obligations_validated": "Obligations validated",
+    "opinions_dissent": "Dissenting opinions",
+    "regulatory_new_gaps": "New gaps after regulatory change",
+    "regulatory_revalidate": "Declarations to revalidate",
+    "regulatory_systems_affected": "Systems affected by the latest regulatory change",
+    "risks_high": "Risks ≥ 15",
+    "risks_open": "Open risks",
+    "systems_high": "High-risk systems",
+    "systems_production": "Systems in production",
+    "systems_total": "AI systems"
+  },
+  "labels": {
+    "action_status": {
+      "cancelled": "cancelled",
+      "done": "done",
+      "in_progress": "in progress",
+      "open": "open"
+    },
+    "body": {
+      "audit_committee": "audit committee",
+      "board": "board",
+      "management": "management",
+      "risk_committee": "risk committee"
+    },
+    "commitment_status": {
+      "cancelled": "cancelled",
+      "done": "done",
+      "in_progress": "in progress",
+      "open": "open"
+    },
+    "decision": {
+      "approved": "approved",
+      "rejected": "rejected"
+    },
+    "gates": {
+      "classification": "classification",
+      "production": "production",
+      "risk": "risk",
+      "technical": "technical"
+    },
+    "incident_status": {
+      "closed": "closed",
+      "contained": "contained",
+      "investigating": "investigating",
+      "open": "open",
+      "rejected": "rejected"
+    },
+    "kri_status": {
+      "critical": "critical",
+      "ok": "within limits",
+      "warn": "warning"
+    },
+    "outcome": {
+      "approved": "approved",
+      "deferred": "deferred",
+      "rejected": "rejected"
+    },
+    "review": {
+      "accepted": "accepted",
+      "pending": "awaiting review",
+      "rejected": "rejected"
+    },
+    "risk": {
+      "high": "high",
+      "limited": "limited",
+      "minimal": "minimal",
+      "none": "unclassified",
+      "unacceptable": "unacceptable"
+    },
+    "risk_status": {
+      "accepted": "accepted",
+      "closed": "closed",
+      "mitigated": "mitigated",
+      "open": "open"
+    },
+    "severity": {
+      "critical": "critical",
+      "major": "major",
+      "minor": "minor"
+    },
+    "stages": {
+      "assessment": "assessment",
+      "pilot": "pilot",
+      "production": "production",
+      "proposed": "proposed",
+      "rejected": "rejected",
+      "retired": "retired"
+    },
+    "stance": {
+      "concur": "concur",
+      "dissent": "dissent",
+      "qualified": "qualified"
+    },
+    "thread_status": {
+      "answered": "answered",
+      "closed": "closed",
+      "open": "open"
+    },
+    "treatments": {
+      "accept": "accept",
+      "avoid": "avoid",
+      "mitigate": "mitigate",
+      "transfer": "transfer"
+    }
+  },
+  "pdf": {
+    "actions_title": "Remediation actions",
+    "approvals_title": "Requests awaiting decision",
+    "by_risk": "By risk",
+    "by_stage": "By stage",
+    "cols": {
+      "action": "Action",
+      "answer": "Answer",
+      "asked_by": "Asked by",
+      "body": "Body",
+      "commitment": "Commitment",
+      "critical": "Critical",
+      "current": "Now",
+      "decided": "Date",
+      "decision": "Decision",
+      "decision_title": "Decision",
+      "declared": "Declared",
+      "delta": "Change",
+      "due": "Due",
+      "evidence": "Evidence",
+      "gaps": "Gaps",
+      "gates": "Pending gates",
+      "gateway": "Gateway",
+      "incident": "Incident",
+      "indicator": "Indicator",
+      "last_seen": "Last seen",
+      "number": "No.",
+      "opinion": "Opinion",
+      "owner": "Owner",
+      "previous": "Previous",
+      "question": "Question",
+      "risk": "Risk",
+      "risk_title": "Risk",
+      "score": "Score",
+      "severity": "Severity",
+      "since": "Since",
+      "stage": "Stage",
+      "stance": "Stance",
+      "status": "Status",
+      "system": "System",
+      "target": "Target stage",
+      "treatment": "Treatment",
+      "valid_until": "Valid until",
+      "validated": "Validated",
+      "version": "Version",
+      "warn": "Warning"
+    },
+    "commitments_title": "Commitments",
+    "compared": "Compared with the previous snapshot of this view.",
+    "decisions_title": "Decisions in period",
+    "evidence_title": "Evidence expiring or expired",
+    "first": "First snapshot of this view — no comparison.",
+    "footer": "Generated by GOVai from snapshot {id} (period {period} days). The document reflects the state on the day it was saved; snapshots cannot be edited.",
+    "gateways_title": "Local gateways",
+    "governance_title": "Governance: questions, opinions, decisions",
+    "incidents_title": "Incidents",
+    "kpi_title": "Indicators",
+    "kris_title": "Risk indicators outside limits",
+    "meta": "{org} · view: {kind} · as of {date} · prepared by: {by}",
+    "none": "No items.",
+    "obligations_title": "Obligations per system",
+    "opinions_title": "Independent opinions",
+    "questions_title": "Questions and answers",
+    "register_title": "Decision register",
+    "regulatory_latest": "Latest applied release: {jurisdiction}/{version} ({date}) — systems affected: {systems}, new gaps: {gaps}, to revalidate: {reval}, classification review proposals: {reviews}.",
+    "regulatory_none": "No catalogue release with changes was applied in the period.",
+    "regulatory_title": "Regulatory changes",
+    "resolutions_note": "The GOVai decision register does not replace resolutions of corporate bodies; formal resolutions remain in the company records.",
+    "risks_title": "Top risks",
+    "stale": "no contact",
+    "systems_title": "AI systems"
+  }
+}

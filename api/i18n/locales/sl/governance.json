@@ -1,0 +1,35 @@
+{
+  "committee_defaults": {
+    "audit": "Revizijski odbor",
+    "board_bank": "Nadzorni svet",
+    "board_law_firm": "Uprava pisarne",
+    "monthly": "mesečno",
+    "quarterly": "četrtletno",
+    "risk": "Odbor za tveganja"
+  },
+  "errors": {
+    "already_superseded": "Ta odločitev je že nadomeščena.",
+    "board_close_only": "Vprašanje nadzornega sveta lahko zapre le nadzorni svet.",
+    "close_forbidden": "Nit zapre avtor ali naslovnik.",
+    "commitment_source_required": "Zaveza mora izhajati iz odločitve ali niti.",
+    "committee_not_found": "Takšnega odbora ni.",
+    "forbidden": "Za to dejanje nimate dovoljenja.",
+    "invalid_addressee": "Neveljaven naslovnik.",
+    "invalid_body": "Neznan organ.",
+    "invalid_filter": "Neznan filter sistemov.",
+    "invalid_kind": "Neznana vrsta niti.",
+    "invalid_mandate": "Neznan mandat odbora.",
+    "invalid_member": "Neveljaven član odbora.",
+    "invalid_object": "Neznana vrsta predmeta.",
+    "invalid_outcome": "Neznan izid odločitve.",
+    "invalid_reference": "Neveljavna povezava.",
+    "invalid_status": "Neveljavno stanje.",
+    "name_mandate_required": "Navedite ime in mandat odbora.",
+    "not_answered": "Vprašanje nadzornega sveta se zapre šele po odgovoru.",
+    "not_found": "Takšne niti ni.",
+    "object_not_found": "Takšnega predmeta v organizaciji ni.",
+    "stance_only_for_opinion": "Stališče velja le za neodvisno mnenje.",
+    "stance_required": "Neodvisno mnenje zahteva stališče (soglasje, pridržki, nasprotovanje).",
+    "thread_closed": "Nit je zaprta."
+  }
+}

@@ -31,7 +31,10 @@ def test_expired_case_is_escalated_only_in_its_org(org_a, org_b):
     async def scenario():
         received = []
         stop = asyncio.Event()
-        async with websockets.connect(f"{WS_URL}/ws/live-feed?token={org_a.token}") as ws:
+        ws = await websockets.connect(f"{WS_URL}/ws/live-feed")
+        await ws.send(json.dumps({"type": "auth", "token": org_a.token}))
+        assert json.loads(await asyncio.wait_for(ws.recv(), timeout=5)) == {"type": "ready"}
+        async with ws:
             async def collect():
                 while not stop.is_set():
                     try:

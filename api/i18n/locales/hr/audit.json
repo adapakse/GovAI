@@ -1,6 +1,7 @@
 {
   "errors": {
     "call_not_found": "Poziv '{call_id}' nije pronađen u revizijskom zapisniku",
-    "invalid_period": "Neispravno razdoblje — „do” mora biti nakon „od”."
+    "invalid_period": "Neispravno razdoblje — „do” mora biti nakon „od”.",
+    "trace_not_found": "Nema događaja za ovaj id zadatka."
   }
 }

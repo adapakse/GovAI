@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title data-i18n="blog.meta.title">Blog — GovAI</title>
+<title data-i18n="blog.meta.title">Blog — GOVai</title>
 <meta name="description" content="Zgodność z EU AI Act, czytelnie — terminy, obowiązki i decyzje architektoniczne pisane z perspektywy zespołu, który musi to wdrożyć." data-i18n-attr="content:blog.meta.description">
 <link rel="canonical" href="https://{{ADDRESS}}/blog.html">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="GovAI">
-<meta property="og:title" content="Blog — GovAI" data-i18n-attr="content:blog.meta.ogTitle">
+<meta property="og:site_name" content="GOVai">
+<meta property="og:title" content="Blog — GOVai" data-i18n-attr="content:blog.meta.ogTitle">
 <meta property="og:description" content="Zgodność z EU AI Act, czytelnie — terminy, obowiązki i decyzje architektoniczne pisane z perspektywy zespołu, który musi to wdrożyć." data-i18n-attr="content:blog.meta.ogDescription">
 <meta property="og:url" content="https://{{ADDRESS}}/blog.html">
 <meta property="og:locale" content="pl_PL">
@@ -167,14 +167,8 @@
 <header>
   <div class="container topbar">
     <a href="index.html" class="brand">
-      <svg class="mark" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-        <defs><linearGradient id="rg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#00B4D8"/><stop offset="100%" stop-color="#1E6FBF"/></linearGradient>
-        <mask id="gm"><rect x="0" y="0" width="100" height="100" fill="#fff"/><rect x="58" y="10" width="32" height="32" fill="#000"/></mask></defs>
-        <circle cx="50" cy="50" r="30" fill="none" stroke="url(#rg)" stroke-width="13" mask="url(#gm)"/>
-        <line x1="74" y1="27" x2="56" y2="27" stroke="url(#rg)" stroke-width="13" stroke-linecap="round"/>
-        <circle cx="56" cy="27" r="8.5" fill="var(--bg)"/>
-      </svg>
-      Gov<span style="color:var(--accent-ink)">AI</span>
+      <svg class="mark" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M50 8 L86 22 V52 C86 72 70 86 50 94 C30 86 14 72 14 52 V22 Z" fill="none" stroke="currentColor" stroke-width="9" stroke-linejoin="round"/><rect x="34" y="34" width="14" height="14" rx="2" fill="currentColor"/><rect x="52" y="34" width="14" height="14" rx="2" fill="var(--accent-ink)"/><rect x="34" y="52" width="14" height="14" rx="2" fill="currentColor"/><rect x="52" y="52" width="14" height="14" rx="2" fill="currentColor"/></svg>
+      <span>GOV<span style="color:var(--accent-ink);font-weight:500">ai</span></span>
     </a>
     <div class="navright">
       <nav class="mainnav">
@@ -258,7 +252,7 @@
 <footer>
   <div class="container foot-bottom">
     <div>
-      <div data-i18n="common.footer.rights">© 2026 GovAI. Wszelkie prawa zastrzeżone.</div>
+      <div data-i18n="common.footer.rights">© 2026 GOVai. Wszelkie prawa zastrzeżone.</div>
       <div class="foot-owner"><span data-i18n="common.footer.owner">Właściciel platformy:</span> Comparme Sp. z o.o. · ul. Herbu Janina 5, 02-972 Warszawa · NIP 5213664910 · REGON 147067912</div>
     </div>
     <div style="display:flex; gap:16px;"><a href="index.html" data-i18n="common.footer.home">Strona główna</a><a href="polityka-prywatnosci.html" data-i18n="common.footer.privacy">Prywatność</a><a href="index.html#cta" data-i18n="common.cta.bookDemo">Umów demo</a></div>
@@ -281,7 +275,7 @@
     { slug: "checklist-rejestracja-agenta", date: "2026-04-09", read: 4 }
   ];
 
-  var I18N = window.GovAII18N;
+  var I18N = window.GOVaiI18N;
   function t(key, fallback, params){ return I18N ? I18N.t(key, fallback, params) : fallback; }
   function lang(){ return I18N ? I18N.lang() : "pl"; }
   function esc(s){

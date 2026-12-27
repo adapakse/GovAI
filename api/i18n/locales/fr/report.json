@@ -6,7 +6,7 @@
   },
   "fallbackNarrative": "Le système « {name} » est classé au niveau de risque {risk}. Une analyse complète de la conformité nécessite une vérification par le classificateur IA. Veuillez relancer la génération du rapport.",
   "fileName": "ai-act-rapport-{name}.pdf",
-  "footer": "GovAI v0.2.0 · Rapport généré le {date} UTC · Règlement (UE) 2024/1689 (EU AI Act). Ce document est fourni à titre informatif et ne constitue pas un conseil juridique.",
+  "footer": "GOVai v0.2.0 · Rapport généré le {date} UTC · Règlement (UE) 2024/1689 (EU AI Act). Ce document est fourni à titre informatif et ne constitue pas un conseil juridique.",
   "format": {
     "dateTime": "%d/%m/%Y %H:%M"
   },

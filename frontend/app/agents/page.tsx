@@ -310,7 +310,7 @@ function RetireModal({ agent, agents, onClose }: { agent: Agent; agents: Agent[]
             </button>
             {!done && (
               <button type="button" onClick={submit} disabled={busy}
-                className="flex-1 py-2.5 bg-red-700 text-white font-semibold rounded-lg text-sm hover:bg-red-600 disabled:opacity-50">
+                className="flex-1 py-2.5 bg-red-700 text-onaccent font-semibold rounded-lg text-sm hover:bg-red-600 disabled:opacity-50">
                 {busy ? t('working') : (target && !transferred ? t('transferAndRetire') : t('retire'))}
               </button>
             )}

@@ -1,0 +1,47 @@
+{
+  "assessment": {
+    "errors": {
+      "acceptance_note_required": "Accepting a risk requires a justification.",
+      "action_not_found": "The action does not exist.",
+      "closure_note_required": "Closing an action requires a justification.",
+      "evidence_not_current": "This evidence is no longer current.",
+      "evidence_not_found": "The evidence does not exist.",
+      "file_empty": "The file is empty.",
+      "file_too_large": "The file exceeds the {limit} MB limit.",
+      "file_type_not_allowed": "File type not allowed: {mime}.",
+      "invalid_kind": "Invalid evidence kind.",
+      "not_declared": "The owner has not declared this requirement yet.",
+      "requirement_not_found": "No such requirement in the organisation catalogue.",
+      "risk_accept_forbidden": "Accepting a risk requires board or Risk Committee permission.",
+      "risk_not_found": "The risk does not exist.",
+      "self_validation_forbidden": "The author of a declaration cannot validate it (maker–checker).",
+      "validation_note_required": "Rejection requires a justification."
+    }
+  },
+  "errors": {
+    "agent_not_found": "Agent does not exist in this organisation.",
+    "invalid_jurisdiction": "Invalid jurisdiction code: {code} (expected EU or a two-letter country code).",
+    "name_required": "System name is required.",
+    "not_found": "AI system does not exist.",
+    "system_has_agents": "The system has agents assigned — move them to another system first."
+  },
+  "lifecycle": {
+    "errors": {
+      "comment_required": "Rejecting or returning requires a comment.",
+      "gate_closed": "This gate has already been decided.",
+      "gate_not_found": "No such gate in the request: {gate}.",
+      "invalid_gates": "Invalid gate definition.",
+      "invalid_transition": "A request for stage \"{to}\" cannot be made from stage \"{from}\".",
+      "no_permission_for_gate": "No permission to decide at gate \"{gate}\" (required: {permission}).",
+      "pending_exists": "This system already has a pending request.",
+      "request_not_found": "The request does not exist.",
+      "request_not_pending": "The request is no longer pending.",
+      "self_approval_forbidden": "The requester or the system owner cannot approve their own request.",
+      "stage_blocked": "Stage \"{to}\" is not available for a system with this risk level."
+    }
+  },
+  "versions": {
+    "created_from_agent": "created from agent",
+    "moved_agent": "agent {agent} moved"
+  }
+}

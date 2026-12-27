@@ -22,6 +22,154 @@
     "subtitle": "Operațiunile administratorilor platformei: crearea și modificarea organizațiilor, resetări de parole, intrări în contextul organizațiilor.",
     "title": "Jurnalul platformei"
   },
+  "catalog": {
+    "addressee": {
+      "both": "furnizor și implementator",
+      "deployer": "implementator",
+      "provider": "furnizor"
+    },
+    "cancel": "Anulează",
+    "changeKind": {
+      "changed": "modificată",
+      "date_shift": "termen amânat",
+      "editorial": "redacțională",
+      "new": "nouă",
+      "relaxed": "relaxată",
+      "unchanged": "neschimbată",
+      "withdrawn": "retrasă"
+    },
+    "delete": "Șterge",
+    "deleteItemTitle": "Ștergeți poziția?",
+    "documentsCount": "{n} doc.",
+    "download": "Descarcă",
+    "edit": "Editează",
+    "editItem": "Editare poziție",
+    "empty": "Nicio ediție.",
+    "extract": {
+      "accept": "Acceptă",
+      "acceptEdited": "Acceptă cu corecție",
+      "acceptRate": "{pct}% acceptate fără corecție",
+      "baseLatest": "ultima publicată",
+      "baseRelease": "Ediție de bază",
+      "cols": {
+        "proposal": "Propunere",
+        "quote": "Citat din act",
+        "review": "Analiză"
+      },
+      "confidence": {
+        "high": "ridicată",
+        "low": "scăzută",
+        "medium": "medie"
+      },
+      "document": "Documentul sursei",
+      "edit": "Corectează și acceptă",
+      "editNote": "Nota revizorului",
+      "editTitle": "Corecția revizorului",
+      "empty": "Nicio extragere pentru această ediție.",
+      "hint": "Modelul primește ediția anterioară și textul împărțit pe articole; fiecare propunere are un citat verificat caracter cu caracter — pozițiile fără citat sunt respinse. Acceptarea creează o poziție a ediției; o corecție contează ca modificare umană.",
+      "newKey": "cerință nouă",
+      "noDocuments": "Nu există documente încărcate pentru sursele acestei jurisdicții — încărcați textul actului la „Surse juridice”.",
+      "noItems": "Modelul nu a propus nicio diferență.",
+      "reject": "Respinge",
+      "rejectNote": "motivul respingerii",
+      "review": {
+        "accepted": "acceptată",
+        "edited": "acceptată cu corecție",
+        "proposed": "de analizat",
+        "rejected": "respinsă"
+      },
+      "run": "Rulează extragerea",
+      "running": "Analiză…",
+      "stats": "{items} propuneri din {proposed} · respinse fără citat: {noQuote} · schemă greșită: {schema}",
+      "status": {
+        "done": "finalizată",
+        "failed": "eroare",
+        "running": "în curs"
+      },
+      "title": "Extragerea diferențelor catalogului din textul actului (model)"
+    },
+    "fields": {
+      "effectiveFrom": "În vigoare de la",
+      "jurisdiction": "Jurisdicție",
+      "notes": "Note",
+      "preparedBy": "Pregătit de",
+      "reviewedBy": "Revizor juridic",
+      "title": "Titlu",
+      "version": "Versiune"
+    },
+    "informative": "informativă (fără declarație)",
+    "item": {
+      "article": "Articol",
+      "deadlineDays": "Termen (zile)",
+      "declKey": "Cheia declarației agentului",
+      "effectiveTo": "În vigoare până la",
+      "key": "Cheie",
+      "keyAuto": "derivată din articol",
+      "quote": "Citat din act",
+      "quoteHint": "Fragment literal din actul juridic — o poziție fără citat nu ar trebui să treacă revizuirea.",
+      "riskLevel": "Nivel de risc",
+      "severity": "Gravitate",
+      "supersedesHint": "gol = aceeași cheie din ediția anterioară",
+      "supersedesKey": "Înlocuiește (cheie)",
+      "text": "Textul cerinței"
+    },
+    "itemCols": {
+      "addressee": "Destinatar",
+      "change": "Tip de modificare",
+      "effective": "În vigoare",
+      "key": "Articol / cheie",
+      "title": "Cerință"
+    },
+    "itemsCount": "{n} poziții",
+    "lockedHint": "Ediție publicată sau înlocuită — doar citire. Modificările ulterioare merg într-o ediție nouă.",
+    "newItem": "+ Poziție",
+    "newRelease": "+ Ediție nouă",
+    "newSource": "+ Sursă",
+    "noAccess": "Doar super-adminul platformei.",
+    "noDocuments": "Niciun document încărcat.",
+    "noItems": "Această ediție nu are încă poziții.",
+    "publish": "Publică",
+    "publishConfirm": "Publică",
+    "publishMessage": "Publicarea este ireversibilă: ediția ajunge la toate organizațiile cu această jurisdicție, ediția anterioară este înlocuită, iar declarațiile trec pe noile versiuni ale cerințelor (cele modificate și relaxate necesită revalidare). Introduceți numele revizorului juridic.",
+    "publishTitle": "Publicarea ediției {version}",
+    "published": "Publicată. Declarații transferate: {moved}, de revalidat: {revalidation}.",
+    "publishedAt": "Publicat",
+    "reviewerPlaceholder": "de ex. av. Anna Nowak",
+    "save": "Salvează",
+    "source": {
+      "authoritative": "sursă oficială",
+      "fetchNotes": "Cum se obține versiunea următoare",
+      "identifier": "Identificator",
+      "key": "Cheie",
+      "kind": "Tip",
+      "nonAuthoritative": "comentariu",
+      "publisher": "Editor",
+      "versionDate": "Data versiunii"
+    },
+    "sourceKind": {
+      "amending_regulation": "regulament de modificare",
+      "authority_notice": "comunicat al autorității",
+      "commentary": "comentariu",
+      "consolidated_text": "text consolidat",
+      "implementing_act": "act de punere în aplicare",
+      "national_act": "lege națională",
+      "regulation": "regulament"
+    },
+    "sourcesHint": "Acte, texte consolidate și comunicate ale autorităților cu adresa publicării; textul încărcat al actului stă la baza unei ediții.",
+    "sourcesLabel": "Surse",
+    "sourcesTitle": "Surse juridice",
+    "status": {
+      "draft": "ciornă",
+      "in_review": "în revizuire",
+      "published": "publicată",
+      "superseded": "înlocuită"
+    },
+    "subtitle": "Catalog versionat per jurisdicție: ciornă → revizuire juridică → publicare. Organizațiile văd doar edițiile publicate; publicarea transferă declarațiile pe noile versiuni ale cerințelor.",
+    "title": "Catalogul cerințelor — ediții",
+    "toDraft": "Înapoi la ciornă",
+    "toReview": "Trimite la revizuire juridică",
+    "upload": "Încarcă textul"
+  },
   "tenants": {
     "actingExpired": "Sesiunea în contextul organizației a expirat (60 de minute) — ați revenit în panoul platformei. Pentru a continua, intrați din nou în organizație.",
     "actions": {
@@ -55,6 +203,14 @@
       "typeSlug": "Pentru confirmare, introduceți slug-ul organizației: <code>{slug}</code>"
     },
     "demo": "demo",
+    "demoBank": {
+      "accounts": "Conturi demo (parole vizibile doar acum)",
+      "confirmReset": "Eliminați toate obiectele demo bancar din această organizație?",
+      "hint": "Necesită o organizație demo cu profilul „bank”. Cinci sisteme Meridian Bank, roluri bancare, declarații, dovezi, acțiuni, riscuri și o cerere în curs.",
+      "reset": "Elimină demo bancar",
+      "seed": "Încarcă demo bancar",
+      "seeded": "demo bancar"
+    },
     "empty": "Nicio organizație",
     "form": {
       "adminEmail": "Adresă de e-mail",
@@ -80,17 +236,26 @@
       "slugPreview": "Subdomeniul organizației: {slug}",
       "title": "Organizație nouă"
     },
+    "jurisdictions": "Jurisdicții",
+    "jurisdictionsHint": "Coduri separate prin virgulă, de ex. EU, PL. Cataloagele naționale sunt un supliment gratuit activat aici per organizație.",
     "loading": "Se încarcă...",
     "noAccess": "Panoul organizațiilor este disponibil doar administratorului platformei.",
     "own": "(organizația dvs.)",
+    "profile": "Profil",
+    "profiles": {
+      "bank": "bancă",
+      "enterprise": "întreprindere",
+      "law_firm": "firmă de avocatură"
+    },
     "searchPlaceholder": "Căutați după nume sau slug...",
     "showDeleted": "Afișează șterse ({count})",
+    "ssoBadge": "{provider}: {verified} din {domains} domenii verificate",
     "state": {
       "active": "Activă",
       "deleted": "Ștearsă",
       "suspended": "Suspendată"
     },
-    "subtitle": "Organizațiile (clienții) platformei GovAI — creare, suspendare și intrare în contextul unei organizații.",
+    "subtitle": "Organizațiile (clienții) platformei GOVai — creare, suspendare și intrare în contextul unei organizații.",
     "suspendConfirm": {
       "confirm": "Suspendă",
       "message": "Suspendați organizația {name}? Utilizatorii ei nu se vor putea autentifica, iar gateway-ul va respinge apelurile agenților ei până la reactivare.",
@@ -104,6 +269,7 @@
         "status": "Stare",
         "user": "Utilizator"
       },
+      "domainVerified": "verificat",
       "empty": "Niciun utilizator",
       "loading": "Se încarcă...",
       "never": "niciodată",
@@ -112,13 +278,21 @@
         "message": "Emiteți o parolă temporară nouă pentru {name} ({email})? Sesiunile sale curente vor fi încheiate.",
         "title": "Resetarea parolei"
       },
+      "resetMfa": "Resetează MFA",
+      "resetMfaConfirm": {
+        "message": "Contul {email} va pierde aplicația de autentificare și codurile de recuperare, iar toate sesiunile lui vor fi închise. Dacă MFA este obligatorie, va trebui configurată din nou la următoarea autentificare.",
+        "title": "Resetezi MFA?"
+      },
       "resetPassword": "Resetează parola",
       "secret": {
         "description": "Parolă temporară pentru {email}. Utilizatorul o va schimba la prima autentificare.",
         "label": "Parolă temporară",
         "title": "Parolă temporară nouă"
       },
-      "title": "Utilizatorii organizației {name}"
+      "ssoDomains": "Domenii SSO",
+      "ssoExempt": "urgență",
+      "title": "Utilizatorii organizației {name}",
+      "verifyManually": "Verifică manual"
     }
   }
 }

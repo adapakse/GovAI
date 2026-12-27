@@ -39,6 +39,7 @@ ACT_TOKEN_MINUTES = 60   # token super-admina w kontekście organizacji (enter)
 def create_access_token(
     user_id: str, email: str, role: str, tenant_id: str,
     act_tenant_id: Optional[str] = None,
+    amr: Optional[str] = None,
 ) -> str:
     minutes = settings_service.get_int("security.access_token_expire_minutes", settings.access_token_expire_minutes)
     if act_tenant_id:
@@ -56,6 +57,9 @@ def create_access_token(
         "iat": datetime.now(timezone.utc),
         "type": "access",
     }
+    if amr:
+        # Sposób uwierzytelnienia sesji (048): pwd | mfa | sso — wymuszenie MFA dotyczy sesji hasłowych
+        payload["amr"] = amr
     if act_tenant_id:
         # POST /platform/tenants/{id}/enter — uprawnienia super-admina sprawdza
         # get_current_user z rekordu w bazie przy każdym żądaniu.
@@ -82,6 +86,7 @@ async def create_refresh_token(
     tenant_id: str,
     ip_address: Optional[str] = None,
     user_agent: Optional[str] = None,
+    amr: Optional[str] = None,
 ) -> str:
     """Generuje refresh token, zapisuje hash w DB, zwraca surowy token dla klienta."""
     raw = secrets.token_urlsafe(48)
@@ -91,9 +96,9 @@ async def create_refresh_token(
 
     pool = get_pool()
     await pool.execute(
-        """INSERT INTO refresh_tokens (user_id, tenant_id, token_hash, expires_at, ip_address, user_agent)
-           VALUES ($1, $2, $3, $4, $5, $6)""",
-        user_id, tenant_id, token_hash, expires_at, ip_address, user_agent,
+        """INSERT INTO refresh_tokens (user_id, tenant_id, token_hash, expires_at, ip_address, user_agent, amr)
+           VALUES ($1, $2, $3, $4, $5, $6, $7)""",
+        user_id, tenant_id, token_hash, expires_at, ip_address, user_agent, amr,
     )
     return raw
 
@@ -102,13 +107,14 @@ async def verify_refresh_token(raw: str) -> Optional[dict]:
     token_hash = _hash_token(raw)
     pool = get_pool()
     row = await pool.fetchrow(
-        """SELECT id, user_id, tenant_id FROM refresh_tokens
+        """SELECT id, user_id, tenant_id, amr FROM refresh_tokens
            WHERE token_hash = $1 AND NOT revoked AND expires_at > NOW()""",
         token_hash,
     )
     if not row:
         return None
-    return {"user_id": str(row["user_id"]), "token_id": str(row["id"]), "tenant_id": str(row["tenant_id"])}
+    return {"user_id": str(row["user_id"]), "token_id": str(row["id"]), "tenant_id": str(row["tenant_id"]),
+            "amr": row["amr"]}
 
 async def revoke_refresh_token(raw: str) -> None:
     token_hash = _hash_token(raw)
@@ -131,8 +137,8 @@ async def revoke_all_user_tokens(user_id: str) -> None:
 # organizacji: logowanie, weryfikacja tokenu). Organizacja zawsze z rekordu
 # użytkownika, nigdy z danych od klienta.
 _IDENTITY_SELECT = """
-    SELECT u.id, u.email, u.full_name, u.role, u.status, u.password_hash, u.locale,
-           u.is_super_admin, u.must_change_password, u.tenant_id,
+    SELECT u.id, u.email, u.full_name, u.role, u.status, u.password_hash, u.locale, u.theme,
+           u.is_super_admin, u.must_change_password, u.tenant_id, u.mfa_enabled, u.sso_exempt,
            t.slug AS tenant_slug, t.name AS tenant_name, t.status AS tenant_status,
            t.is_demo AS tenant_is_demo, t.deleted_at AS tenant_deleted_at
     FROM users u JOIN tenants t ON t.id = u.tenant_id
@@ -160,7 +166,7 @@ async def find_login_identities(email: str, tenant_id: Optional[str] = None) -> 
 async def get_user_by_email(email: str) -> Optional[dict]:
     pool = get_pool()
     row = await pool.fetchrow(
-        "SELECT id, email, full_name, role, status, password_hash, locale FROM users WHERE lower(email) = $1",
+        "SELECT id, email, full_name, role, status, password_hash, locale, theme FROM users WHERE lower(email) = $1",
         email.lower().strip(),
     )
     return dict(row) if row else None
@@ -168,8 +174,9 @@ async def get_user_by_email(email: str) -> Optional[dict]:
 async def get_user_by_id(user_id: str) -> Optional[dict]:
     pool = get_pool()
     row = await pool.fetchrow(
-        """SELECT id, email, full_name, role, status, department, phone, locale,
-                  last_login_at, must_change_password, created_at, updated_at
+        """SELECT id, email, full_name, role, status, department, phone, locale, theme,
+                  last_login_at, must_change_password, created_at, updated_at,
+                  mfa_enabled, mfa_enrolled_at, sso_exempt, is_super_admin
            FROM users WHERE id = $1""",
         user_id,
     )
@@ -180,6 +187,14 @@ async def update_user_locale(user_id: str, locale: Optional[str]) -> None:
     pool = get_pool()
     await pool.execute(
         "UPDATE users SET locale = $2, updated_at = NOW() WHERE id = $1", user_id, locale,
+    )
+
+
+async def update_user_theme(user_id: str, theme: Optional[str]) -> None:
+    """Motyw interfejsu z profilu (036): light | dark, None = domyślny (jasny)."""
+    pool = get_pool()
+    await pool.execute(
+        "UPDATE users SET theme = $2, updated_at = NOW() WHERE id = $1", user_id, theme,
     )
 
 async def update_last_login(user_id: str) -> None:
@@ -279,6 +294,7 @@ async def create_api_key(
     agent_id: Optional[str] = None,
     expires_days: Optional[int] = None,
     attribution: Optional[dict] = None,
+    pilot: bool = False,
 ) -> dict:
     """Zwraca {'key': surowy_klucz, 'prefix': ...} — klucz wyświetlany TYLKO RAZ.
     attribution — etykiety klucza (client, feature) do audytu, gdy aplikacja nie wysyła nagłówków X-GovAI-* (E8.2)."""
@@ -291,10 +307,10 @@ async def create_api_key(
     )
     pool = get_pool()
     row = await pool.fetchrow(
-        """INSERT INTO api_keys (name, key_hash, key_prefix, created_by, agent_id, expires_at, attribution)
-           VALUES ($1, $2, $3, $4, $5, $6, $7)
-           RETURNING id, name, key_prefix, agent_id, expires_at, created_at, attribution""",
-        name, key_hash, prefix, created_by, agent_id, expires_at, attribution or {},
+        """INSERT INTO api_keys (name, key_hash, key_prefix, created_by, agent_id, expires_at, attribution, pilot)
+           VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
+           RETURNING id, name, key_prefix, agent_id, expires_at, created_at, attribution, pilot""",
+        name, key_hash, prefix, created_by, agent_id, expires_at, attribution or {}, bool(pilot),
     )
     return {**dict(row), "key": raw, "id": str(row["id"])}
 

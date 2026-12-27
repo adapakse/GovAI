@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { api, Agent, AuditEntry } from '@/lib/api';
 import PolicyBadge from '@/components/PolicyBadge';
+import CallTrace from '@/components/CallTrace';
 import { useFormat } from '@/lib/format';
 
 const COLUMNS = ['time', 'agent', 'result', 'eventType', 'pii', 'latency', 'details'] as const;
@@ -25,6 +26,7 @@ export default function AuditPage() {
   const [entries, setEntries] = useState<AuditEntry[]>([]);
   const [loading, setLoading] = useState(true);
   const [selected, setSelected] = useState<AuditEntry | null>(null);
+  const [showTrace, setShowTrace] = useState(false);
 
   const [filterResult, setFilterResult] = useState('');
   const [filterPii, setFilterPii]       = useState('');
@@ -222,7 +224,7 @@ export default function AuditPage() {
                 </td>
                 <td className="px-4 py-2.5">
                   <button
-                    onClick={() => setSelected(e)}
+                    onClick={() => { setSelected(e); setShowTrace(false); }}
                     className="text-xs text-teal hover:underline"
                   >
                     {t('table.show')}
@@ -237,7 +239,7 @@ export default function AuditPage() {
       {/* Modal szczegółów */}
       {selected && (
         <div className="fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-4" onClick={() => setSelected(null)}>
-          <div className="bg-dark border border-blue/40 rounded-xl w-full max-w-lg shadow-2xl" onClick={e => e.stopPropagation()}>
+          <div className="bg-dark border border-blue/40 rounded-xl w-full max-w-2xl shadow-2xl" onClick={e => e.stopPropagation()}>
             <div className="px-6 py-4 border-b border-blue/30 flex items-center justify-between">
               <h2 className="text-base font-bold text-white">{t('details.title')}</h2>
               <button onClick={() => setSelected(null)} className="text-mgray hover:text-white text-xl">×</button>
@@ -278,6 +280,11 @@ export default function AuditPage() {
                   <span className="text-white break-all">{value}</span>
                 </div>
               ))}
+              {/* Oś czasu wywołania (2b, CTO-03) */}
+              <div className="pt-3 border-t border-blue/20">
+                {showTrace ? <CallTrace callId={selected.call_id} taskId={selected.task_id || undefined} />
+                  : <button onClick={() => setShowTrace(true)} className="text-xs text-teal hover:underline">{t('trace.open')}</button>}
+              </div>
               {selected.block_reason && (
                 <div className={`mt-3 rounded-lg px-3 py-2 text-xs border ${
                   selected.policy_result === 'error'

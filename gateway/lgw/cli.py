@@ -8,7 +8,7 @@ treści zapytań ani sekretów — tylko stan, identyfikatory i skróty.
   apply <bundle.json>               pakiet awaryjny z pliku (podpisany kluczem platformy)
   export-outbox <plik>              kopia oczekujących zdarzeń (metadane) — bez usuwania z outboxu
   rotate-identity                   nowe klucze bramki; stare przestają działać natychmiast
-  diagnostics [--out plik]          zrzut diagnostyczny bez treści (do zgłoszenia do GovAI)
+  diagnostics [--out plik]          zrzut diagnostyczny bez treści (do zgłoszenia do GOVai)
 """
 from __future__ import annotations
 
@@ -111,6 +111,13 @@ def cmd_status(cfg: LgwSettings) -> dict:
     }
     if b:
         p = b.payload
+        # Cykl życia (0.2.0): czy organizacja egzekwuje etapy i ilu agentów bramka odrzuci jako niezatwierdzonych
+        agents = p.get("agents") or []
+        out["lifecycle"] = {
+            "enforced": bool((p.get("tenant") or {}).get("lifecycle_enforced")),
+            "not_approved_agents": sum(1 for a in agents if a.get("status_source") == "lifecycle"),
+            "pilot_agents": sum(1 for a in agents if a.get("lifecycle_stage") == "pilot"),
+        }
         out["bundle"] = {
             "digest": b.digest, "issued_at": b.issued_at, "received_at": _iso(b.received_at),
             "age_days": round(b.age_days(), 2), "max_stale_days": b.max_stale_days, "stale": b.is_stale(),
@@ -142,7 +149,7 @@ def cmd_status(cfg: LgwSettings) -> dict:
 
 def _print_status(s: dict) -> None:
     ident, b, ob = s["identity"], s["bundle"], s["outbox"]
-    print(f"GovAI Local Gateway {s['version']}  →  {s['platform']}")
+    print(f"GOVai Local Gateway {s['version']}  →  {s['platform']}")
     if not ident:
         print("Tożsamość:   brak (serwer utworzy ją przy starcie; rejestracja: govai-lgw enroll <token>)")
     elif not ident["enrolled"]:
@@ -167,7 +174,7 @@ def _print_status(s: dict) -> None:
         pct = 100 * ob["bytes"] / ob["max_bytes"] if ob["max_bytes"] else 0
         print(f"Outbox:      oczekujących {ob['pending']}, {ob['bytes']} B ({pct:.1f}% limitu)")
     if s["quarantine_files"]:
-        print(f"Kwarantanna: {s['quarantine_files']} plików odrzuconych partii — zgłoś do GovAI")
+        print(f"Kwarantanna: {s['quarantine_files']} plików odrzuconych partii — zgłoś do GOVai")
     j = s["journal"]
     if not j["enabled"]:
         print("Dziennik:    WYŁĄCZONY (GOVAI_LGW_JOURNAL=0) — treść wywołań nie jest zapisywana")
@@ -337,7 +344,7 @@ def _count(d: Path) -> int:
 
 
 def build_parser() -> argparse.ArgumentParser:
-    p = argparse.ArgumentParser(prog="govai-lgw", description="GovAI Local Gateway — narzędzie administracyjne")
+    p = argparse.ArgumentParser(prog="govai-lgw", description="GOVai Local Gateway — narzędzie administracyjne")
     sub = p.add_subparsers(dest="cmd", required=True)
     e = sub.add_parser("enroll", help="rejestracja bramki w platformie")
     e.add_argument("token")

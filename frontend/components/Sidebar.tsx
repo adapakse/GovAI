@@ -5,16 +5,24 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { useAuth } from '@/components/AuthProvider';
-import LanguagePicker from '@/components/LanguagePicker';
 import { isActingAsTenant } from '@/lib/auth';
 
 // label = klucz shell.nav.<label> w messages/<locale>/shell.json
 const NAV = [
   { href: '/dashboard', label: 'dashboard', icon: <DashIcon /> },
+  { href: '/systems',   label: 'systems', icon: <AgentsIcon /> },
+  { href: '/approvals', label: 'approvals', icon: <OversightIcon /> },
   { href: '/agents',    label: 'agents', icon: <AgentsIcon /> },
   { href: '/oversight', label: 'oversight', icon: <OversightIcon /> },
+  { href: '/incidents', label: 'incidents', icon: <OversightIcon /> },
+  { href: '/kris',      label: 'kris', icon: <ReportsIcon /> },
+  { href: '/committees', label: 'committees', icon: <UsersIcon /> },
+  { href: '/decisions', label: 'decisions', icon: <PoliciesIcon /> },
+  { href: '/threads',   label: 'threads', icon: <OversightIcon /> },
   { href: '/audit',     label: 'audit', icon: <AuditIcon /> },
   { href: '/policies',  label: 'policies', icon: <PoliciesIcon /> },
+  { href: '/compliance/changes', label: 'changes', icon: <PoliciesIcon /> },
+  { href: '/notifications', label: 'notifications', icon: <OversightIcon /> },
   { href: '/providers', label: 'providers', icon: <ProvidersIcon /> },
   { href: '/usage',     label: 'usage', icon: <ReportsIcon /> },
   { href: '/reports',   label: 'reports', icon: <ReportsIcon /> },
@@ -29,11 +37,15 @@ const ADMIN_NAV: { href: string; label: string; icon: React.ReactNode; access: N
   { href: '/demo',             label: 'demo', icon: <DemoIcon />, access: 'all' },
   { href: '/settings',         label: 'settings', icon: <SettingsIcon />, access: 'all' },
   { href: '/users',            label: 'users', icon: <UsersIcon />, access: 'orgAdmin' },
+  { href: '/sso',              label: 'sso', icon: <KeyIcon />, access: 'all' },
   { href: '/api-keys',         label: 'apiKeys', icon: <KeyIcon />, access: 'orgAdmin' },
   { href: '/gateways',         label: 'gateways', icon: <ProvidersIcon />, access: 'orgAdmin' },
   { href: '/platform/tenants', label: 'tenants', icon: <TenantsIcon />, access: 'superAdmin' },
+  { href: '/platform/catalog', label: 'catalog', icon: <PoliciesIcon />, access: 'superAdmin' },
   { href: '/platform/audit',   label: 'platformAudit', icon: <AuditIcon />, access: 'superAdmin' },
 ];
+
+const WORKSPACE_KINDS = ['cro', 'compliance', 'cto', 'ceo', 'board'] as const;
 
 // Strony bez paska bocznego
 const NO_SIDEBAR = ['/login', '/change-password'];
@@ -41,6 +53,7 @@ const NO_SIDEBAR = ['/login', '/change-password'];
 export default function Sidebar() {
   const path = usePathname();
   const [pendingCount, setPendingCount] = useState(0);
+  const [unreadCount, setUnreadCount] = useState(0);
   const { user, logout } = useAuth();
   const t = useTranslations('shell');
   const isOrgAdmin = user?.role === 'partner' || user?.role === 'it_admin';
@@ -48,6 +61,8 @@ export default function Sidebar() {
   const adminNav = ADMIN_NAV.filter(({ href, access }) => {
     // Symulator (/demo) tylko w organizacji demo — API i tak zwraca 403 dla pozostałych
     if (href === '/demo') return user?.tenant?.is_demo === true;
+    // Logowanie jednokrotne (048) — tylko z uprawnieniem sso.manage
+    if (href === '/sso') return (user?.permissions ?? []).includes('sso.manage');
     if (access === 'orgAdmin') return isOrgAdmin;
     if (access === 'superAdmin') return isPlatformAdmin;
     return true;
@@ -72,6 +87,12 @@ export default function Sidebar() {
           const data = await r.json();
           setPendingCount(Array.isArray(data) ? data.length : 0);
         }
+        // skrzynka powiadomień (041): licznik nieprzeczytanych przy pozycji menu
+        const n = await fetch(`${API}/notifications/unread-count`, {
+          cache: 'no-store',
+          headers: { Authorization: `Bearer ${token}`, 'Accept-Language': document.documentElement.lang },
+        });
+        if (n.ok) setUnreadCount(Number((await n.json()).unread ?? 0));
       } catch {}
     }
 
@@ -83,38 +104,47 @@ export default function Sidebar() {
   if (NO_SIDEBAR.includes(path)) return null;
 
   return (
-    <aside className="w-52 bg-navy flex flex-col flex-shrink-0 border-r border-blue/30">
+    <aside className="w-52 h-screen bg-navy flex flex-col flex-shrink-0 border-r border-blue/30 overflow-hidden">
       {/* Logo */}
       <div className="px-5 py-5 border-b border-blue/30 flex items-center gap-3">
-        {/* SVG logo-mark inline */}
-        <svg width="28" height="28" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <defs>
-            <linearGradient id="sbRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#00B4D8"/>
-              <stop offset="100%" stopColor="#1E6FBF"/>
-            </linearGradient>
-            <mask id="sbGapMask">
-              <rect x="0" y="0" width="100" height="100" fill="white"/>
-              <rect x="58" y="10" width="32" height="32" fill="black"/>
-            </mask>
-          </defs>
-          <circle cx="50" cy="50" r="30" fill="none" stroke="url(#sbRingGrad)" strokeWidth="13" mask="url(#sbGapMask)"/>
-          <line x1="74" y1="27" x2="56" y2="27" stroke="url(#sbRingGrad)" strokeWidth="13" strokeLinecap="round"/>
-          <circle cx="56" cy="27" r="8.5" fill="#F0F4F8"/>
+        {/* Znak GOVai (branding/logo-mark-dark-bg.svg) inline */}
+        <svg width="30" height="30" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" className="text-white">
+          <path d="M50 8 L86 22 V52 C86 72 70 86 50 94 C30 86 14 72 14 52 V22 Z" fill="none" stroke="currentColor" strokeWidth="9" strokeLinejoin="round"/>
+          <rect x="34" y="34" width="14" height="14" rx="2" fill="currentColor"/>
+          <rect x="52" y="34" width="14" height="14" rx="2" className="fill-accent"/>
+          <rect x="34" y="52" width="14" height="14" rx="2" fill="currentColor"/>
+          <rect x="52" y="52" width="14" height="14" rx="2" fill="currentColor"/>
         </svg>
         <div>
-          <div className="text-white font-bold text-xl tracking-wide leading-none">
-            Gov<span className="text-teal">AI</span>
+          <div className="text-white font-bold text-xl tracking-tight leading-none">
+            GOV<span className="font-medium text-accent">ai</span>
           </div>
           <div className="text-mgray text-[11px] mt-0.5 tracking-wide">EU AI Act Compliance</div>
         </div>
       </div>
 
       {/* Nav */}
-      <nav className="flex-1 py-3">
+      <nav className="flex-1 min-h-0 overflow-y-auto py-3">
+        {/* Widoki ról (1g): strona startowa roli; użytkownik z kilkoma rolami przełącza się między nimi */}
+        {(user?.workspaces ?? []).length > 0 && (
+          <div className="mb-1">
+            <div className="px-4 pt-1 pb-1 text-[10px] uppercase tracking-wider text-mgray/50">{t('nav.workspaces')}</div>
+            {WORKSPACE_KINDS.filter(k => user?.workspaces?.includes(k)).map(k => {
+              const href = `/workspace/${k}`; const active = path === href;
+              return (
+                <Link key={k} href={href} className={`flex items-center gap-3 px-4 py-2 text-sm transition-colors ${active ? 'bg-blue/30 text-teal border-r-2 border-teal' : 'text-mgray hover:bg-blue/20 hover:text-white'}`}>
+                  <span className={`w-4 h-4 flex-shrink-0 ${active ? 'text-teal' : 'text-mgray/70'}`}><DashIcon /></span>
+                  <span className="flex-1 font-medium">{t(`workspaces.${k}`)}</span>
+                </Link>
+              );
+            })}
+            <div className="mx-4 my-2 border-t border-blue/20" />
+          </div>
+        )}
         {NAV.map(({ href, icon, label }) => {
           const active = path === href || path.startsWith(href + '/');
-          const showBadge = href === '/oversight' && pendingCount > 0;
+          const badge = href === '/oversight' ? pendingCount : href === '/notifications' ? unreadCount : 0;
+          const showBadge = badge > 0;
           return (
             <Link
               key={href}
@@ -130,8 +160,8 @@ export default function Sidebar() {
               </span>
               <span className="flex-1 font-medium">{t(`nav.${label}`)}</span>
               {showBadge && (
-                <span className="text-xs font-bold bg-orange-500 text-white rounded-full w-5 h-5 flex items-center justify-center">
-                  {pendingCount > 9 ? '9+' : pendingCount}
+                <span className="text-xs font-bold bg-orange-500 text-onaccent rounded-full w-5 h-5 flex items-center justify-center">
+                  {badge > 9 ? '9+' : badge}
                 </span>
               )}
             </Link>
@@ -186,17 +216,15 @@ export default function Sidebar() {
           </div>
         )}
         {user && (
-          <div className="mb-2.5">
-            <LanguagePicker mode="user" />
-          </div>
-        )}
-        {/* Wszystkie konta mają lokalne hasło (brak SSO/LDAP) — link dla każdego zalogowanego */}
-        {user && (
           <Link
-            href="/change-password"
-            className="block mb-1.5 text-mgray/50 hover:text-white transition-colors"
+            href="/my-settings"
+            className={`flex items-center gap-2 mb-1.5 transition-colors ${path === '/my-settings' ? 'text-white' : 'text-mgray/60 hover:text-white'}`}
           >
-            {t('changePassword')}
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z" />
+            </svg>
+            {t('nav.mySettings')}
           </Link>
         )}
         <button

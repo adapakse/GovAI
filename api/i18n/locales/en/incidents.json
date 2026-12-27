@@ -1,0 +1,18 @@
+{
+  "errors": {
+    "agent_not_found": "No such agent.",
+    "agent_retired": "The agent is retired.",
+    "closure_evidence_not_found": "The referenced evidence was not found (it must be current and belong to the incident system).",
+    "closure_evidence_required": "Closing an incident of this severity requires evidence from the evidence library.",
+    "incident_closed": "The incident is closed.",
+    "invalid_escalation": "Escalation is possible only to the CRO or the executive board.",
+    "invalid_kind": "Invalid incident kind.",
+    "invalid_severity": "Invalid incident severity.",
+    "invalid_status": "Invalid status.",
+    "not_found": "No such incident.",
+    "nothing_to_release": "No agent was suspended from this incident.",
+    "self_closure_forbidden": "A critical incident is closed by someone other than its owner and reporter (maker–checker).",
+    "system_required_for_action": "A remediation action requires an AI system (the incident has none — provide it in the request).",
+    "transition_not_allowed": "Transition from {current} to {target} is not allowed."
+  }
+}

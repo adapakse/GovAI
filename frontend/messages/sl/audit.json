@@ -93,5 +93,35 @@
     "piiHistory": "+{count} v zgodovini pogovora",
     "piiTotalHint": "V celotni zahtevi (z zgodovino pogovora): {count}",
     "show": "Prikaži"
+  },
+  "trace": {
+    "attempt": "poskus {kind}: {provider} / {model} → {result} {error}",
+    "callsCount": "{n} klicev",
+    "failover": "preklop {from} → {to} ({model})",
+    "incidents": "Incidenti",
+    "kinds": {
+      "attempt": "Poskus pri ponudniku",
+      "event": "Dogodek",
+      "failover": "Preklop",
+      "oversight": "Človeški nadzor",
+      "pii": "Osebni podatki",
+      "policy": "Pravilnik",
+      "tool_calls": "Orodja v odgovoru",
+      "tools_declared": "Orodja v zahtevi"
+    },
+    "loading": "Nalaganje časovnice…",
+    "observed": "opazovano",
+    "observedNote": "Prehod vidi orodja le v vsebini zahteve in odgovora — njihova izvedba poteka zunaj njega in ni preverjena.",
+    "open": "Pokaži časovnico",
+    "oversight": "nadzor: {status} {type}",
+    "pii": "{count} entitet: {categories}",
+    "scope": "Obseg",
+    "scopes": {
+      "call": "klic",
+      "task": "opravilo"
+    },
+    "shadow": "senčni način",
+    "toolCalls": "klicana od modela: {list}",
+    "toolsDeclared": "navedena: {list}"
   }
 }

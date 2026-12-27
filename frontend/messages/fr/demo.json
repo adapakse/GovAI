@@ -4,9 +4,9 @@
     "blocked": "🚫 Bloqué : {reason}",
     "clear": "Effacer",
     "connectionError": "Erreur de connexion : {error}",
-    "defaultBlockReason": "Politique de sécurité GovAI",
-    "emptyHint": "Saisissez un message ci-dessous — il sera traité par GovAI Gateway (analyse DCP → politiques → {model})",
-    "pipeline": "Chat libre · GovAI Gateway → analyse DCP → politiques → {model}",
+    "defaultBlockReason": "Politique de sécurité GOVai",
+    "emptyHint": "Saisissez un message ci-dessous — il sera traité par GOVai Gateway (analyse DCP → politiques → {model})",
+    "pipeline": "Chat libre · GOVai Gateway → analyse DCP → politiques → {model}",
     "placeholder": "Écrivez un message à l’agent...",
     "sectionTitle": "Chat libre — appel direct via la passerelle",
     "send": "Envoyer ▶"
@@ -68,8 +68,8 @@
         "title": "File de contrôle (art. 14)"
       },
       "7": {
-        "desc": "Sélectionnez l’agent DeepSeek et écrivez un message quelconque. GovAI intercepte le trafic, recherche les DCP et vérifie les politiques — exactement comme pour Claude.",
-        "title": "Tester DeepSeek via GovAI"
+        "desc": "Sélectionnez l’agent DeepSeek et écrivez un message quelconque. GOVai intercepte le trafic, recherche les DCP et vérifie les politiques — exactement comme pour Claude.",
+        "title": "Tester DeepSeek via GOVai"
       }
     },
     "title": "📋 Guide de démonstration — 7 étapes"
@@ -99,6 +99,6 @@
     "statusSeeded": "● Alimenté",
     "title": "Données de démonstration (30 jours d’historique)"
   },
-  "subtitle": "Chaque appel passe par GovAI Gateway → analyse DCP → moteur de politiques → modèle d’IA. Résultats visibles dans le Journal et la file de Contrôle.",
+  "subtitle": "Chaque appel passe par GOVai Gateway → analyse DCP → moteur de politiques → modèle d’IA. Résultats visibles dans le Journal et la file de Contrôle.",
   "title": "Simulateur d’agents IA"
 }

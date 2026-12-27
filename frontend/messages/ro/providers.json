@@ -56,6 +56,33 @@
     "type": "Tip *"
   },
   "groupCount": "{count, plural, one {# furnizor} few {# furnizori} other {# de furnizori}}",
+  "health": {
+    "auto": "gestionează starea automat",
+    "checkNow": "Verifică acum",
+    "coveredAgent": "{name} → {provider} / {model}",
+    "failoverSummary": "Dacă acest furnizor ar cădea: {covered} agenți au furnizor de rezervă, {uncovered} rămân fără, {unaffected} nu îl folosesc.",
+    "failoverTest": "Test de comutare",
+    "failures": "{n} eșecuri consecutive",
+    "hideHistory": "Ascunde istoricul",
+    "history": "Istoric",
+    "lastProbe": "ultima verificare {date}",
+    "modeProbe": "sondă la fiecare {s} s",
+    "modeTraffic": "evaluare din trafic (ultimele 15 min)",
+    "noChecks": "Nicio verificare.",
+    "noTraffic": "Trafic insuficient pentru evaluare — activează sonda sau așteaptă apeluri.",
+    "probe": "sondă",
+    "reasons": {
+      "failover_disabled": "comutare dezactivată",
+      "no_alternative": "niciun furnizor alternativ"
+    },
+    "sources": {
+      "manual": "manual",
+      "probe": "sondă",
+      "traffic": "trafic"
+    },
+    "title": "Sănătate",
+    "uncoveredAgent": "{name} ({model}) — fără plan de comutare"
+  },
   "loading": "Se încarcă furnizorii de modele...",
   "noResults": "Niciun furnizor de modele nu corespunde căutării „{query}”.",
   "routingInfo": "<title>Logica de rutare: </title>Fiecare apel al unui agent este clasificat în funcție de sensibilitatea datelor (public → internal → confidential → privileged). Gateway-ul alege furnizorul de modele activ și funcțional cu cea mai mică prioritate care acceptă nivelul necesar sau unul superior. Datele privilegiate (secretul profesional al avocatului) sunt direcționate exclusiv către furnizori on-prem.",

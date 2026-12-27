@@ -93,5 +93,35 @@
     "piiHistory": "+{count} в истории диалога",
     "piiTotalHint": "Во всём запросе (с историей диалога): {count}",
     "show": "Показать"
+  },
+  "trace": {
+    "attempt": "попытка {kind}: {provider} / {model} → {result} {error}",
+    "callsCount": "{n} вызовов",
+    "failover": "переключение {from} → {to} ({model})",
+    "incidents": "Инциденты",
+    "kinds": {
+      "attempt": "Попытка у провайдера",
+      "event": "Событие",
+      "failover": "Переключение",
+      "oversight": "Надзор человека",
+      "pii": "Персональные данные",
+      "policy": "Политика",
+      "tool_calls": "Инструменты в ответе",
+      "tools_declared": "Инструменты в запросе"
+    },
+    "loading": "Загрузка хронологии…",
+    "observed": "наблюдаемое",
+    "observedNote": "Шлюз видит инструменты только в содержимом запроса и ответа — их выполнение происходит вне шлюза и не проверяется.",
+    "open": "Показать хронологию",
+    "oversight": "надзор: {status} {type}",
+    "pii": "{count} сущностей: {categories}",
+    "scope": "Область",
+    "scopes": {
+      "call": "вызов",
+      "task": "задача"
+    },
+    "shadow": "теневой режим",
+    "toolCalls": "вызваны моделью: {list}",
+    "toolsDeclared": "объявлены: {list}"
   }
 }

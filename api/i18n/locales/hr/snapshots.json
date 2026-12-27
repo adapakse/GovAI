@@ -1,0 +1,217 @@
+{
+  "default_title": "Paket {kind}",
+  "default_title_committee": "Paket: {name}",
+  "errors": {
+    "forbidden_create": "Nemate ovlasti za izradu snimke ovog prikaza.",
+    "not_found": "Takva snimka ne postoji."
+  },
+  "kinds": {
+    "board": "Nadzorni odbor",
+    "ceo": "Uprava",
+    "committee": "Odbor",
+    "compliance": "Usklađenost",
+    "cro": "CRO",
+    "cto": "CTO / IT"
+  },
+  "kpi": {
+    "actions_critical": "Kritične mjere",
+    "actions_open": "Otvorene mjere",
+    "actions_overdue": "Zakašnjele mjere",
+    "approvals_pending": "Zahtjevi na čekanju",
+    "board_questions_open": "Otvorena pitanja nadzornog odbora",
+    "calls_blocked": "Blokirani pozivi",
+    "calls_pii": "Detekcije PII",
+    "calls_total": "Pozivi kroz pristupnik",
+    "commitments_open": "Otvorene obveze",
+    "commitments_overdue": "Zakašnjele obveze",
+    "cost_eur": "Trošak (EUR)",
+    "decisions": "Odluke u razdoblju",
+    "evidence_current": "Važeći dokazi",
+    "evidence_expiring": "Dokazi koji istječu/istekli",
+    "evidence_review": "Dokazi na pregledu",
+    "governance_decisions": "Odluke u registru",
+    "incidents_critical": "Kritični incidenti",
+    "incidents_material": "Značajni incidenti (razdoblje)",
+    "incidents_open": "Otvoreni incidenti",
+    "kri_breaches_open": "Otvorena kršenja KRI",
+    "kri_critical": "KRI u kritičnom stanju",
+    "obligations_declared": "Prijavljene obveze",
+    "obligations_gaps": "Praznine u obvezama",
+    "obligations_validated": "Potvrđene obveze",
+    "opinions_dissent": "Mišljenja s neslaganjem",
+    "regulatory_new_gaps": "Nove praznine nakon regulatorne promjene",
+    "regulatory_revalidate": "Izjave za ponovnu provjeru",
+    "regulatory_systems_affected": "Sustavi zahvaćeni posljednjom regulatornom promjenom",
+    "risks_high": "Rizici ≥ 15",
+    "risks_open": "Otvoreni rizici",
+    "systems_high": "Sustavi visokog rizika",
+    "systems_production": "Sustavi u produkciji",
+    "systems_total": "Sustavi UI"
+  },
+  "labels": {
+    "action_status": {
+      "cancelled": "otkazana",
+      "done": "dovršena",
+      "in_progress": "u tijeku",
+      "open": "otvorena"
+    },
+    "body": {
+      "audit_committee": "revizijski odbor",
+      "board": "nadzorni odbor",
+      "management": "uprava",
+      "risk_committee": "odbor za rizike"
+    },
+    "commitment_status": {
+      "cancelled": "otkazana",
+      "done": "ispunjena",
+      "in_progress": "u tijeku",
+      "open": "otvorena"
+    },
+    "decision": {
+      "approved": "odobreno",
+      "rejected": "odbijeno"
+    },
+    "gates": {
+      "classification": "klasifikacija",
+      "production": "produkcija",
+      "risk": "rizik",
+      "technical": "tehnička"
+    },
+    "incident_status": {
+      "closed": "zatvoren",
+      "contained": "obuzdan",
+      "investigating": "u analizi",
+      "open": "otvoren",
+      "rejected": "odbijen"
+    },
+    "kri_status": {
+      "critical": "kritično",
+      "ok": "u granicama",
+      "warn": "upozorenje"
+    },
+    "outcome": {
+      "approved": "odobreno",
+      "deferred": "odgođeno",
+      "rejected": "odbijeno"
+    },
+    "review": {
+      "accepted": "prihvaćen",
+      "pending": "na pregledu",
+      "rejected": "odbijen"
+    },
+    "risk": {
+      "high": "visoko",
+      "limited": "ograničeno",
+      "minimal": "minimalno",
+      "none": "neklasificirano",
+      "unacceptable": "neprihvatljivo"
+    },
+    "risk_status": {
+      "accepted": "prihvaćen",
+      "closed": "zatvoren",
+      "mitigated": "ublažen",
+      "open": "otvoren"
+    },
+    "severity": {
+      "critical": "kritično",
+      "major": "značajno",
+      "minor": "manje"
+    },
+    "stages": {
+      "assessment": "procjena",
+      "pilot": "pilot",
+      "production": "produkcija",
+      "proposed": "predložen",
+      "rejected": "odbijen",
+      "retired": "povučen"
+    },
+    "stance": {
+      "concur": "suglasnost",
+      "dissent": "neslaganje",
+      "qualified": "s rezervama"
+    },
+    "thread_status": {
+      "answered": "odgovoreno",
+      "closed": "zatvoreno",
+      "open": "otvoreno"
+    },
+    "treatments": {
+      "accept": "prihvatiti",
+      "avoid": "izbjeći",
+      "mitigate": "ublažiti",
+      "transfer": "prenijeti"
+    }
+  },
+  "pdf": {
+    "actions_title": "Korektivne mjere",
+    "approvals_title": "Zahtjevi koji čekaju odluku",
+    "by_risk": "Po riziku",
+    "by_stage": "Po fazi",
+    "cols": {
+      "action": "Mjera",
+      "answer": "Odgovor",
+      "asked_by": "Postavio/la",
+      "body": "Tijelo",
+      "commitment": "Obveza",
+      "critical": "Kritično",
+      "current": "Sada",
+      "decided": "Datum",
+      "decision": "Odluka",
+      "decision_title": "Odluka",
+      "declared": "Prijavljeno",
+      "delta": "Promjena",
+      "due": "Rok",
+      "evidence": "Dokaz",
+      "gaps": "Praznine",
+      "gates": "Vrata na čekanju",
+      "gateway": "Pristupnik",
+      "incident": "Incident",
+      "indicator": "Pokazatelj",
+      "last_seen": "Zadnji kontakt",
+      "number": "Br.",
+      "opinion": "Mišljenje",
+      "owner": "Vlasnik",
+      "previous": "Prije",
+      "question": "Pitanje",
+      "risk": "Rizik",
+      "risk_title": "Rizik",
+      "score": "Ocjena",
+      "severity": "Težina",
+      "since": "Od",
+      "stage": "Faza",
+      "stance": "Stav",
+      "status": "Status",
+      "system": "Sustav",
+      "target": "Ciljna faza",
+      "treatment": "Postupanje",
+      "valid_until": "Vrijedi do",
+      "validated": "Potvrđeno",
+      "version": "Verzija",
+      "warn": "Upozorenje"
+    },
+    "commitments_title": "Obveze",
+    "compared": "Usporedba s prethodnom snimkom ovog prikaza.",
+    "decisions_title": "Odluke u razdoblju",
+    "evidence_title": "Dokazi koji istječu ili su istekli",
+    "first": "Prva snimka ovog prikaza — bez usporedbe.",
+    "footer": "Generirano u GOVai iz snimke {id} (razdoblje {period} dana). Dokument odražava stanje na dan spremanja; snimke se ne mogu uređivati.",
+    "gateways_title": "Lokalni pristupnici",
+    "governance_title": "Upravljanje: pitanja, mišljenja, odluke",
+    "incidents_title": "Incidenti",
+    "kpi_title": "Pokazatelji",
+    "kris_title": "Pokazatelji rizika izvan granica",
+    "meta": "{org} · prikaz: {kind} · stanje na {date} · pripremio/la: {by}",
+    "none": "Nema stavki.",
+    "obligations_title": "Obveze po sustavu",
+    "opinions_title": "Neovisna mišljenja",
+    "questions_title": "Pitanja i odgovori",
+    "register_title": "Registar odluka",
+    "regulatory_latest": "Posljednje primijenjeno izdanje: {jurisdiction}/{version} ({date}) — zahvaćenih sustava: {systems}, novih praznina: {gaps}, za ponovnu provjeru: {reval}, prijedloga pregleda klasifikacije: {reviews}.",
+    "regulatory_none": "U razdoblju nije primijenjeno nijedno izdanje kataloga s promjenama.",
+    "regulatory_title": "Regulatorne promjene",
+    "resolutions_note": "Registar odluka u GOVai ne zamjenjuje odluke tijela; formalne odluke ostaju u dokumentaciji društva.",
+    "risks_title": "Najveći rizici",
+    "stale": "nema kontakta",
+    "systems_title": "Sustavi UI"
+  }
+}

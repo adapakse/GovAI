@@ -7,25 +7,52 @@
   "logout": "Esci",
   "meta": {
     "description": "Conformità all'EU AI Act | Gateway di sicurezza | Sorveglianza umana",
-    "title": "GovAI — Piattaforma di governance degli agenti AI"
+    "title": "GOVai — Piattaforma di governance degli agenti AI"
+  },
+  "mySettings": {
+    "account": "Account",
+    "email": "E-mail",
+    "name": "Nome e cognome",
+    "openSecurity": "Gestisci l’autenticazione a due fattori",
+    "organization": "Organizzazione",
+    "passwordHint": "La password di accesso a GOVai. Con l’accesso SSO la password si usa solo per l’account di emergenza.",
+    "preferences": "Preferenze",
+    "preferencesHint": "Lingua e tema vengono salvati nel tuo profilo e valgono su ogni dispositivo.",
+    "role": "Ruolo",
+    "securityHint": "Autenticazione a due fattori (app di autenticazione) e codici di recupero.",
+    "subtitle": "Il tuo account, le preferenze e la sicurezza di accesso.",
+    "title": "Le mie impostazioni"
   },
   "nav": {
     "admin": "Admin",
     "agents": "Agenti",
     "apiKeys": "Chiavi API",
+    "approvals": "Approvazioni",
     "audit": "Log di audit",
+    "catalog": "Catalogo dei requisiti",
+    "changes": "Modifiche normative",
+    "committees": "Comitati",
     "dashboard": "Dashboard",
+    "decisions": "Decisioni",
     "demo": "Simulatore",
     "gateways": "Gateway",
+    "incidents": "Incidenti",
+    "kris": "Indicatori di rischio",
+    "mySettings": "Le mie impostazioni",
+    "notifications": "Notifiche",
     "oversight": "Sorveglianza",
     "platformAudit": "Registro piattaforma",
     "policies": "Policy",
     "providers": "Provider",
     "reports": "Report",
     "settings": "Parametri",
+    "sso": "Accesso unico",
+    "systems": "Sistemi di IA",
     "tenants": "Organizzazioni",
+    "threads": "Discussioni",
     "usage": "Utilizzo",
-    "users": "Utenti"
+    "users": "Utenti",
+    "workspaces": "Aree di ruolo"
   },
   "roles": {
     "associate": "Associate",
@@ -33,5 +60,18 @@
     "it_admin": "Amministratore IT",
     "partner": "Partner",
     "reviewer": "Revisore"
+  },
+  "security": "Sicurezza dell’account",
+  "theme": {
+    "dark": "Scuro",
+    "label": "Tema",
+    "light": "Chiaro"
+  },
+  "workspaces": {
+    "board": "Consiglio",
+    "ceo": "Direzione",
+    "compliance": "Compliance",
+    "cro": "CRO — rischio",
+    "cto": "CTO — controllo IA"
   }
 }

@@ -6,7 +6,7 @@
   },
   "fallbackNarrative": "Das System „{name}“ wurde der Risikostufe {risk} zugeordnet. Eine vollständige Konformitätsanalyse erfordert die Überprüfung durch den KI-Klassifikator. Bitte erstellen Sie den Bericht erneut.",
   "fileName": "ai-act-bericht-{name}.pdf",
-  "footer": "GovAI v0.2.0 · Bericht erstellt am {date} UTC · Verordnung (EU) 2024/1689 (EU AI Act). Dieses Dokument dient ausschließlich Informationszwecken und stellt keine Rechtsberatung dar.",
+  "footer": "GOVai v0.2.0 · Bericht erstellt am {date} UTC · Verordnung (EU) 2024/1689 (EU AI Act). Dieses Dokument dient ausschließlich Informationszwecken und stellt keine Rechtsberatung dar.",
   "format": {
     "dateTime": "%d.%m.%Y %H:%M"
   },

@@ -66,6 +66,8 @@
   "empty": "Aucune passerelle. Créez la première pour recevoir un jeton d’enregistrement.",
   "gaps": "lacunes dans la séquence d’événements : {count}",
   "loading": "Chargement…",
+  "outdated": "mise à jour requise (≥ 0.2.0)",
+  "outdatedHint": "Une passerelle antérieure à 0.2.0 n’applique pas les stades du cycle de vie : un système au stade « pilote » accepte toute clé et les refus ne portent pas le code agent_not_approved.",
   "revoke": {
     "message": "La passerelle « {name} » ne sera plus acceptée par la plateforme : elle ne récupérera plus le paquet de configuration et n’enverra plus d’événements. Action irréversible — pour redéployer, créez une nouvelle passerelle.",
     "title": "Révoquer la passerelle ?"

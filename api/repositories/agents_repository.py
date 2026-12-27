@@ -39,7 +39,7 @@ async def list_agents(
 
     where = " AND ".join(conditions)
     return await pool.fetch(
-        f"""SELECT id, name, description, owner_name, owner_email, team,
+        f"""SELECT id, name, description, owner_name, owner_email, team, failover_allowed,
                    risk_level, annex_iii_cat, legal_basis, status,
                    requires_oversight, model_id, monthly_budget_eur,
                    allowed_data_cats, allowed_models, pii_mode, created_at, updated_at

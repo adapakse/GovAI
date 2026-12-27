@@ -51,7 +51,14 @@ docker image inspect python:3.12-slim >/dev/null 2>&1 || docker pull -q python:3
 echo "Sieć: $NETWORK, obraz: $IMAGE"
 
 # ── przygotowanie w platformie: bramka + agent + klucz API ────────────────────────────────────
-TOK=$(C -H 'Content-Type: application/json' --data-binary "{\"email\":\"$ADMIN_EMAIL\",\"password\":\"$ADMIN_PASSWORD\"}" http://api:8000/auth/login | J 'd["access_token"]')
+# Od 048 super-admin loguje się z MFA TOTP: pomocnik konfiguruje MFA na świeżym stosie, sekret trzymamy w .tmp
+# (lokalne powtórki); można go też podać zmienną GOVAI_ADMIN_TOTP_SECRET.
+TOTP_FILE="$TMP_DIR/admin_totp_secret"
+TOTP_SECRET="${GOVAI_ADMIN_TOTP_SECRET:-$( [ -f "$TOTP_FILE" ] && cat "$TOTP_FILE" || true )}"
+LOGIN_JSON=$(docker run --rm -i --network "$NETWORK" -e GOVAI_ADMIN_EMAIL="$ADMIN_EMAIL" -e GOVAI_ADMIN_PASSWORD="$ADMIN_PASSWORD" \
+  -e GOVAI_ADMIN_TOTP_SECRET="$TOTP_SECRET" python:3.12-slim python - < "$SCRIPT_DIR/admin_login.py")
+echo "$LOGIN_JSON" | J 'd["secret"]' > "$TOTP_FILE"
+TOK=$(echo "$LOGIN_JSON" | J 'd["token"]')
 TENANT=$(C -H "Authorization: Bearer $TOK" http://api:8000/auth/me | J 'd["tenant"]["id"]')
 ADMIN_ID=$(C -H "Authorization: Bearer $TOK" http://api:8000/auth/me | J 'd["id"]')
 AGENT_ID=$(python3 -c 'import uuid;print(uuid.uuid4())' 2>/dev/null || docker run --rm python:3.12-slim python -c 'import uuid;print(uuid.uuid4())')

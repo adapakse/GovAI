@@ -59,7 +59,7 @@
     "locked": "bloqueado",
     "overriddenHint": "A sua organização substituiu o valor predefinido da plataforma.",
     "platformParam": "Parâmetro da plataforma",
-    "platformParamHint": "Parâmetro técnico comum a todas as organizações — só o administrador da plataforma GovAI o pode alterar.",
+    "platformParamHint": "Parâmetro técnico comum a todas as organizações — só o administrador da plataforma GOVai o pode alterar.",
     "range": "intervalo: {range}",
     "save": "✓ Guardar",
     "showHistory": "histórico",

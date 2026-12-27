@@ -1,5 +1,6 @@
 {
   "agent_inactive": "Agent ima status '{status}' — poziv je odbijen prije obrade",
+  "agent_not_approved": "Agent nije odobren u životnom ciklusu (faza: {stage}, razlog: {reason})",
   "budget_exceeded": "Prekoračen mjesečni proračun agenta ({budget} EUR) — način blokade",
   "llm_error": "Pogreška jezičnog modela ({provider}): {error}",
   "model_not_allowed": "Model '{model}' nije na popisu dopuštenih modela agenta",
@@ -7,5 +8,5 @@
   "pii_blocked": "Osobni podaci u zahtjevu ({categories}) — PII način agenta: block",
   "policy_custom": "{reason}",
   "policy_default": "Blokirano sigurnosnim pravilom",
-  "unknown_agent": "Nepoznat agent_id: {agent_id} — ne postoji u registru GovAI"
+  "unknown_agent": "Nepoznat agent_id: {agent_id} — ne postoji u registru GOVai"
 }

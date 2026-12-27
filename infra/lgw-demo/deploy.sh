@@ -4,14 +4,14 @@
 # tokenem, klucze dostawców lokalnie (Key Vault przez tożsamość VM), Azure OpenAI platformy tożsamością VM
 # (rola Cognitive Services OpenAI User — test E3.5 na prawdziwej VM). Edge kieruje lgw-demo.<domena> → VM:8001.
 #
-#   AZURE_CONFIG_DIR=C:/Users/apt/.azure-govai bash infra/lgw-demo/deploy.sh int [lgw-v0.1.0]
+#   AZURE_CONFIG_DIR=C:/Users/apt/.azure-govai bash infra/lgw-demo/deploy.sh int [lgw-v0.2.0]
 #
 # Przed pierwszym uruchomieniem: w panelu (organizacja demo, jako partner/it_admin) Bramki → Dodaj (np. demo-vm)
 # i token → `az keyvault secret set --vault-name kv-govai -n lgw-demo-int-enroll-token --value <token>`.
 # Skrypt jest idempotentny: bez tokenu instaluje i czeka na rejestrację; z zarejestrowaną bramką tylko aktualizuje.
 set -euo pipefail
 export MSYS_NO_PATHCONV=1
-ENV=${1:?int|prod}; VERSION=${2:-lgw-v0.1.0}
+ENV=${1:?int|prod}; VERSION=${2:-lgw-v0.2.0}
 case "$ENV" in int|prod) ;; *) echo "środowisko: int|prod" >&2; exit 2 ;; esac
 SUB=${GOVAI_SUBSCRIPTION:-5e23c5f2-d269-41d3-b558-7d65dad68f1e}
 RG=${GOVAI_RG:-rg-govai}; KV=${GOVAI_KV:-kv-govai}; VM=${GOVAI_DATA_VM:-vm-govai-data}; NSG=nsg-govai-data

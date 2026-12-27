@@ -126,6 +126,8 @@ services:
       BUNDLE_SIGNING_KEY: ${BUNDLE_SIGNING_KEY:-}
       REDIS_URL: redis://redis:6379
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
+      # Model zastępczy dla promptów aktualizacji przepisów (tylko testy/CI; produkcja: 0)
+      LLM_FAKE: ${LLM_FAKE:-0}
       JWT_SECRET: ${JWT_SECRET:-ZMIEN_MNIE_NA_LOSOWY_32_BAJTOWY_KLUCZ_HEX}
       JWT_ALGORITHM: HS256
       ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-https://localhost}
@@ -142,6 +144,10 @@ services:
       SMTP_SECURITY: ${SMTP_SECURITY:-starttls}
       BUDGET_ALERT_INTERVAL_SECONDS: ${BUDGET_ALERT_INTERVAL_SECONDS:-300}
       PANEL_BASE_URL: ${PANEL_BASE_URL:-}
+      # SSO (048): adres powrotu od dostawcy tożsamości ({base}/api/auth/sso/callback); pusty = PANEL_BASE_URL
+      SSO_REDIRECT_BASE: ${SSO_REDIRECT_BASE:-}
+      # Wystawca OIDC po http — wyłącznie testy z podstawionym dostawcą (CI); produkcja: 0
+      SSO_ALLOW_HTTP: ${SSO_ALLOW_HTTP:-0}
     depends_on:
       postgres:
         condition: service_healthy

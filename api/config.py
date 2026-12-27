@@ -52,8 +52,21 @@ class Settings(BaseSettings):
     smtp_security: str = "starttls"     # starttls | ssl | none
     # Pętla powiadomień o budżecie (s); 0 = wyłączona (np. repliki pomocnicze).
     budget_alert_interval_seconds: int = 300
+    # Pętla wdrożeń wydań katalogu wymagań w organizacjach (s); 0 = wyłączona.
+    catalog_rollout_interval_seconds: int = 300
+    # Zdrowie dostawców (045): co ile sekund pętla sprawdza dostawców (sonda / ocena z ruchu)
+    provider_health_interval_seconds: int = 300
+    # Pętla wskaźników ryzyka KRI (wartości, naruszenia, anomalie, powiadomienia) (s); 0 = wyłączona.
+    kri_interval_seconds: int = 300
+    # Tryb zastępczy modelu dla promptów A/B (testy izolacji, CI): odpowiedź czytana z wejścia promptu
+    llm_fake: bool = False
     # Adres panelu w treści powiadomień, gdy brak TENANT_BASE_DOMAINS (instancja dedykowana), np. https://govai.firma.pl
     panel_base_url: str = ""
+    # SSO (048): adres, pod którym przeglądarka wraca od dostawcy tożsamości ({base}/api/auth/sso/callback —
+    # ten adres rejestruje się w Entra / Okta / Google); pusty = panel_base_url.
+    sso_redirect_base: str = ""
+    # SSO: zgoda na wystawcę OIDC po http (wyłącznie testy z podstawionym dostawcą w sieci docker; produkcja = https)
+    sso_allow_http: bool = False
 
     @property
     def tenant_base_domains(self) -> list[str]:

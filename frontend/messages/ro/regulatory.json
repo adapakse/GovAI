@@ -1,0 +1,166 @@
+{
+  "changes": {
+    "action": "acțiune: {status}",
+    "all": "toate",
+    "announcedAt": "anunțată {date}",
+    "clearRelease": "toate edițiile",
+    "cols": {
+      "deltas": "Modificări",
+      "published": "Publicată",
+      "release": "Ediție",
+      "status": "Stare",
+      "systems": "Sisteme"
+    },
+    "count": "{n} modificări",
+    "effectiveFrom": "în vigoare de la {date}",
+    "empty": "Nicio modificare pentru filtrele selectate.",
+    "filterKind": "Tip",
+    "noReleases": "Nicio ediție nu a fost încă aplicată în această organizație.",
+    "releasesTitle": "Ediții",
+    "subtitle": "Edițiile catalogului de cerințe aplicate în organizație și efectele lor per sistem de IA.",
+    "title": "Modificări de reglementare"
+  },
+  "kinds": {
+    "changed_revalidate": "necesită revalidare",
+    "classification_review": "revizuire a clasificării propusă",
+    "date_shift": "termen amânat",
+    "new_gap": "lacună nouă",
+    "relaxed": "relaxat",
+    "withdrawn": "retras"
+  },
+  "notifications": {
+    "audience": {
+      "commitment_overdue": "angajament",
+      "compliance": "Conformitate",
+      "executive": "conducere",
+      "incident": "incident",
+      "kri": "KRI",
+      "owner": "responsabil de sistem",
+      "policy_tests": "politici",
+      "provider_health": "furnizori",
+      "risk": "risc",
+      "technical": "IT",
+      "thread_due": "termen",
+      "thread_new": "fir",
+      "thread_reply": "răspuns"
+    },
+    "emailed": "e-mail trimis",
+    "empty": "Nicio notificare.",
+    "kinds": {
+      "announced": "Modificări de reglementare viitoare — {jurisdiction}/{version}",
+      "applied": "Modificări de reglementare aplicate — {jurisdiction}/{version}",
+      "commitment_overdue": "Angajament întârziat: {title}",
+      "escalated": "Incident {number} escaladat: {title}",
+      "incident": "Incident {number}: {title}",
+      "kri": "Încălcări ale indicatorilor de risc ({total})",
+      "provider_recovered": "Furnizorul {name} din nou sănătos",
+      "provider_unhealthy": "Furnizorul {name} indisponibil",
+      "tests_failed": "{failed} cazuri de test ale politicilor eșuează",
+      "thread_due": "Termen depășit: {title}",
+      "thread_new": "Fir nou: {title}",
+      "thread_reply": "Răspuns în fir: {title}"
+    },
+    "markAll": "Marchează toate ca citite",
+    "markRead": "Marchează ca citită",
+    "subtitle": "{unread} necitite",
+    "summary": {
+      "announced": "{title} — aplicare după fereastra de anunț; analizați modificările din timp.",
+      "commitment": "Responsabil: {name} · termen {due}",
+      "compliance": "{title}: {total} modificări în {systems} sisteme — obligațiile noi au acțiuni, cele modificate necesită revalidare.",
+      "executive": "{title}: {total} modificări, {systems} sisteme afectate — decizii necesare.",
+      "incident": "Gravitate: {severity} · sistem: {system}",
+      "kri": "{total} încălcări noi, dintre care {critical} critice — triaj în Indicatori de risc.",
+      "owner": "{title}: {total} poziții de declarat sau revalidat în sistemele dvs.",
+      "policy_tests": "După o modificare a politicilor sau a unui profil PII, {failed} din {total} cazuri de test nu mai trec.",
+      "provider_health": "{name}: stare schimbată pe baza: {source}; eroare: {error}. Gateway-ul ocolește un furnizor nesănătos și comută traficul.",
+      "risk": "{title}: cerințe critice noi în producție sau propuneri de revizuire a clasificării ({total} modificări).",
+      "technical": "{title}: modificări ale cerințelor tehnice ({total}).",
+      "thread": "Privind: {name} · termen {due}"
+    },
+    "threads": "Fire pentru mine",
+    "title": "Notificări"
+  },
+  "remap": {
+    "acceptHigh": "Acceptă pozițiile cu încredere ridicată",
+    "acceptPicked": "Acceptă selectate ({n})",
+    "actionCreated": "acțiune creată",
+    "applies": {
+      "false": "nu se aplică",
+      "true": "se aplică",
+      "unknown": "date lipsă în pașaport"
+    },
+    "confidence": {
+      "high": "încredere ridicată",
+      "low": "încredere scăzută",
+      "medium": "încredere medie"
+    },
+    "decision": {
+      "accepted": "acceptată",
+      "changed_by_human": "modificată de om"
+    },
+    "declaration": {
+      "closed": "lacuna dispare",
+      "keep": "declarație actuală",
+      "new_gap": "lacună nouă",
+      "revalidate": "de revalidat"
+    },
+    "deterministic": "prin regula de aplicare",
+    "dismiss": "Respinge",
+    "hideClosed": "Ascunde analizate",
+    "hint": "După aplicarea ediției, modelul a pregătit pentru fiecare sistem afectat o propunere: ce se aplică, ce declarații necesită revalidare, ce acțiuni rezultă. Nimic nu se schimbă fără acceptarea de către Conformitate; nivelul de risc nu se schimbă niciodată automat.",
+    "humanRate": "{pct}% din poziții modificate de om",
+    "nonePending": "Nicio propunere de analizat.",
+    "note": "Notă",
+    "notePlaceholder": "Notă la decizie (obligatorie la respingere)",
+    "openSystem": "Fișa sistemului →",
+    "overridden": "model suprascris de regulă",
+    "riskReview": "propunere de revizuire a clasificării",
+    "roles": {
+      "business": "business",
+      "compliance": "conformitate",
+      "it": "IT"
+    },
+    "showClosed": "Arată analizate ({n})",
+    "stats": "{n} poziții · {high} cu încredere ridicată · {overridden} suprascrise de regulă · {unknown} fără date",
+    "status": {
+      "applied": "acceptată",
+      "dismissed": "respinsă",
+      "pending_review": "de analizat"
+    },
+    "title": "Propuneri de remapare (model)"
+  },
+  "report": {
+    "pdf": "Raport PDF"
+  },
+  "rollouts": {
+    "cols": {
+      "deltas": "Modificări",
+      "status": "Stare",
+      "systems": "Sisteme",
+      "tenant": "Organizație",
+      "updated": "Actualizat"
+    },
+    "empty": "Nicio organizație nu a fost încă acoperită de această ediție.",
+    "ran": "Rulare: {applied} aplicate · {announced} anunțate · {failed} erori · {emails} e-mailuri",
+    "retry": "Reîncearcă",
+    "run": "Rulează acum",
+    "status": {
+      "announced": "anunțat",
+      "applied": "aplicat",
+      "failed": "eroare",
+      "pending": "în așteptare"
+    },
+    "title": "Implementare în organizații"
+  },
+  "system": {
+    "empty": "Nicio ediție a catalogului nu a modificat încă obligațiile acestui sistem.",
+    "overall": {
+      "compliant": "conform",
+      "gaps": "lacune",
+      "unknown": "neevaluat",
+      "upcoming_gaps": "lacune viitoare"
+    },
+    "snapshot": "ultimul instantaneu {version}: {overall} · lacune {gaps} · viitoare {upcoming} · {date}",
+    "title": "Modificări de reglementare"
+  }
+}

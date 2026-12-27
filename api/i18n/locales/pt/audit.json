@@ -1,6 +1,7 @@
 {
   "errors": {
     "call_not_found": "Chamada '{call_id}' não encontrada no registo de auditoria",
-    "invalid_period": "Período inválido — «até» tem de ser posterior a «de»."
+    "invalid_period": "Período inválido — «até» tem de ser posterior a «de».",
+    "trace_not_found": "Sem eventos para este id de tarefa."
   }
 }

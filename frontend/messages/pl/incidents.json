@@ -1,0 +1,119 @@
+{
+  "cols": {
+    "detected": "Wykryto",
+    "number": "Nr",
+    "owner": "Właściciel",
+    "severity": "Waga",
+    "status": "Status",
+    "system": "System",
+    "title": "Incydent"
+  },
+  "detail": {
+    "actionTitle": "Nowe działanie…",
+    "actions": "Działania naprawcze",
+    "addAction": "Dodaj działanie",
+    "affected": "{n} dotkniętych",
+    "agent": "Agent",
+    "apply": "Zastosuj",
+    "changeStatus": "Zmień status",
+    "closed": "Zamknięto",
+    "closure": "Zamknięcie",
+    "closureEvidence": "Dowód zamknięcia",
+    "contained": "Opanowano",
+    "containment": "Opanowanie (containment)",
+    "containmentHint": "Zawieszenie agenta zatrzymuje jego ruch w bramce natychmiast; odwieszenie też z tego miejsca.",
+    "description": "Opis",
+    "detected": "Wykryto",
+    "escalate": "Eskalacja",
+    "escalateNow": "Eskaluj",
+    "evidenceHint": "Incydent krytyczny/istotny zamyka się z dowodem z biblioteki systemu (raport, wynik testu).",
+    "evidenceNoSystem": "Incydent bez systemu AI: przypisz system, żeby wskazać dowód zamknięcia.",
+    "impact": "Skutek",
+    "makerChecker": "Krytyczny incydent zamyka inna osoba niż właściciel i zgłaszający.",
+    "noActions": "Brak działań naprawczych.",
+    "note": "Notatka (opcjonalnie)",
+    "owner": "Właściciel",
+    "pickAgent": "Wybierz agenta…",
+    "pickEvidence": "Wybierz dowód zamknięcia…",
+    "pickStatus": "Wybierz status…",
+    "release": "Odwieś agenta",
+    "reportedBy": "Zgłosił(a)",
+    "rootCause": "Przyczyna źródłowa",
+    "rootCausePlaceholder": "Ustalona przyczyna…",
+    "save": "Zapisz",
+    "suspendAgent": "Zawieś agenta",
+    "suspendConfirm": "Agent „{agent}” przestanie obsługiwać wywołania. Potwierdzasz?",
+    "suspendNow": "Tak, zawieś",
+    "system": "System AI",
+    "timeline": "Oś zdarzeń",
+    "toCeo": "do zarządu",
+    "toCro": "do CRO"
+  },
+  "escalatedTo": "eskalowano do {to}",
+  "event": {
+    "action": "Dodano działanie naprawcze",
+    "contained": "Zawieszono agenta {agent}",
+    "created": "Zgłoszono incydent",
+    "escalated": "Eskalowano do {to_role}",
+    "note": "Notatka",
+    "released": "Odwieszono agenta {agent}",
+    "status": "Status: {from} → {to}",
+    "updated": "Zaktualizowano dane"
+  },
+  "filters": {
+    "all": "Wszystkie",
+    "anyKind": "Każdy rodzaj",
+    "anySeverity": "Każda waga",
+    "anySystem": "Każdy system",
+    "open": "Otwarte"
+  },
+  "form": {
+    "affected": "Liczba osób / klientów",
+    "cancel": "Anuluj",
+    "description": "Opis — co się stało",
+    "impact": "Skutek (kogo i jak dotyczy)",
+    "noSystem": "Bez systemu AI",
+    "saving": "Zapisywanie…",
+    "submit": "Zgłoś",
+    "title": "Tytuł incydentu"
+  },
+  "kind": {
+    "availability": "dostępność",
+    "compliance": "zgodność",
+    "cost": "koszty",
+    "model_behaviour": "zachowanie modelu",
+    "other": "inne",
+    "pii": "dane osobowe",
+    "security": "bezpieczeństwo"
+  },
+  "loading": "Ładowanie…",
+  "none": "Brak incydentów.",
+  "openActions": "{n} otwartych działań",
+  "report": "Zgłoś incydent",
+  "severity": {
+    "critical": "krytyczny",
+    "major": "istotny",
+    "minor": "drobny"
+  },
+  "source": {
+    "gateway_event": "zdarzenie bramki",
+    "kri_breach": "naruszenie KRI",
+    "manual": "zgłoszenie ręczne",
+    "oversight": "nadzór"
+  },
+  "status": {
+    "closed": "zamknięty",
+    "contained": "opanowany",
+    "investigating": "w analizie",
+    "open": "otwarty",
+    "rejected": "odrzucony"
+  },
+  "subtitle": "{critical} krytycznych otwartych · {escalated} eskalowanych",
+  "systemPanel": {
+    "all": "Wszystkie →",
+    "none": "Brak incydentów dla tego systemu.",
+    "report": "Zgłoś",
+    "title": "Incydenty"
+  },
+  "title": "Incydenty"
+}

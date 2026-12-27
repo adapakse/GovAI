@@ -1,0 +1,166 @@
+{
+  "changes": {
+    "action": "ukrep: {status}",
+    "all": "vse",
+    "announcedAt": "napovedano {date}",
+    "clearRelease": "vse izdaje",
+    "cols": {
+      "deltas": "Spremembe",
+      "published": "Objavljeno",
+      "release": "Izdaja",
+      "status": "Stanje",
+      "systems": "Sistemi"
+    },
+    "count": "{n} sprememb",
+    "effectiveFrom": "velja od {date}",
+    "empty": "Ni sprememb za izbrane filtre.",
+    "filterKind": "Vrsta",
+    "noReleases": "V tej organizaciji še ni bila uveljavljena nobena izdaja.",
+    "releasesTitle": "Izdaje",
+    "subtitle": "Izdaje kataloga zahtev, uveljavljene v organizaciji, in njihovi učinki po sistemih UI.",
+    "title": "Regulativne spremembe"
+  },
+  "kinds": {
+    "changed_revalidate": "potrebna ponovna potrditev",
+    "classification_review": "predlagan pregled razvrstitve",
+    "date_shift": "rok premaknjen",
+    "new_gap": "nova vrzel",
+    "relaxed": "omiljeno",
+    "withdrawn": "umaknjeno"
+  },
+  "notifications": {
+    "audience": {
+      "commitment_overdue": "zaveza",
+      "compliance": "Skladnost",
+      "executive": "uprava",
+      "incident": "incident",
+      "kri": "KRI",
+      "owner": "lastnik sistema",
+      "policy_tests": "pravilniki",
+      "provider_health": "ponudniki",
+      "risk": "tveganje",
+      "technical": "IT",
+      "thread_due": "rok",
+      "thread_new": "nit",
+      "thread_reply": "odgovor"
+    },
+    "emailed": "e-pošta poslana",
+    "empty": "Ni obvestil.",
+    "kinds": {
+      "announced": "Prihajajoče regulativne spremembe — {jurisdiction}/{version}",
+      "applied": "Regulativne spremembe uveljavljene — {jurisdiction}/{version}",
+      "commitment_overdue": "Zapadla zaveza: {title}",
+      "escalated": "Incident {number} eskaliran: {title}",
+      "incident": "Incident {number}: {title}",
+      "kri": "Kršitve kazalnikov tveganja ({total})",
+      "provider_recovered": "Ponudnik {name} spet zdrav",
+      "provider_unhealthy": "Ponudnik {name} ni dosegljiv",
+      "tests_failed": "{failed} testnih primerov pravilnikov ne uspe",
+      "thread_due": "Nit po roku: {title}",
+      "thread_new": "Nova nit: {title}",
+      "thread_reply": "Odgovor v niti: {title}"
+    },
+    "markAll": "Označi vse kot prebrano",
+    "markRead": "Označi kot prebrano",
+    "subtitle": "{unread} neprebranih",
+    "summary": {
+      "announced": "{title} — uveljavitev po napovednem oknu; spremembe preglejte vnaprej.",
+      "commitment": "Lastnik: {name} · rok {due}",
+      "compliance": "{title}: {total} sprememb v {systems} sistemih — nove obveznosti imajo ukrepe, spremenjene zahtevajo ponovno potrditev.",
+      "executive": "{title}: {total} sprememb, {systems} prizadetih sistemov — potrebne odločitve.",
+      "incident": "Resnost: {severity} · sistem: {system}",
+      "kri": "{total} novih kršitev, od tega {critical} kritičnih — triaža v Kazalnikih tveganja.",
+      "owner": "{title}: {total} postavk za izjavo ali ponovno potrditev v vaših sistemih.",
+      "policy_tests": "Po spremembi pravilnikov ali profila PII {failed} od {total} testnih primerov ne uspe več.",
+      "provider_health": "{name}: stanje spremenjeno na podlagi: {source}; napaka: {error}. Prehod preskoči nezdravega ponudnika in preusmeri promet.",
+      "risk": "{title}: nove kritične zahteve v produkciji ali predlogi za pregled razvrstitve ({total} sprememb).",
+      "technical": "{title}: spremembe tehničnih zahtev ({total}).",
+      "thread": "Zadeva: {name} · rok {due}"
+    },
+    "threads": "Niti zame",
+    "title": "Obvestila"
+  },
+  "remap": {
+    "acceptHigh": "Sprejmi postavke z visoko gotovostjo",
+    "acceptPicked": "Sprejmi izbrane ({n})",
+    "actionCreated": "ukrep ustvarjen",
+    "applies": {
+      "false": "ne velja",
+      "true": "velja",
+      "unknown": "manjkajo podatki potnega lista"
+    },
+    "confidence": {
+      "high": "visoka gotovost",
+      "low": "nizka gotovost",
+      "medium": "srednja gotovost"
+    },
+    "decision": {
+      "accepted": "sprejeto",
+      "changed_by_human": "spremenil človek"
+    },
+    "declaration": {
+      "closed": "vrzel izgine",
+      "keep": "izjava velja",
+      "new_gap": "nova vrzel",
+      "revalidate": "za ponovno potrditev"
+    },
+    "deterministic": "po pravilu uporabe",
+    "dismiss": "Zavrni",
+    "hideClosed": "Skrij obravnavane",
+    "hint": "Po uveljavitvi izdaje je model za vsak zadevani sistem pripravil predlog: kaj velja, katere izjave je treba ponovno potrditi, kateri ukrepi sledijo. Brez sprejema s strani skladnosti se nič ne spremeni; stopnja tveganja se nikoli ne spremeni samodejno.",
+    "humanRate": "{pct}% postavk je spremenil človek",
+    "nonePending": "Ni predlogov za obravnavo.",
+    "note": "Opomba",
+    "notePlaceholder": "Opomba k odločitvi (obvezna pri zavrnitvi)",
+    "openSystem": "Kartica sistema →",
+    "overridden": "model preglašen s pravilom",
+    "riskReview": "predlagan pregled razvrstitve",
+    "roles": {
+      "business": "poslovanje",
+      "compliance": "skladnost",
+      "it": "IT"
+    },
+    "showClosed": "Pokaži obravnavane ({n})",
+    "stats": "{n} postavk · {high} z visoko gotovostjo · {overridden} preglašenih s pravilom · {unknown} brez podatkov",
+    "status": {
+      "applied": "sprejet",
+      "dismissed": "zavrnjen",
+      "pending_review": "za obravnavo"
+    },
+    "title": "Predlogi preslikave (model)"
+  },
+  "report": {
+    "pdf": "Poročilo PDF"
+  },
+  "rollouts": {
+    "cols": {
+      "deltas": "Spremembe",
+      "status": "Stanje",
+      "systems": "Sistemi",
+      "tenant": "Organizacija",
+      "updated": "Posodobljeno"
+    },
+    "empty": "Nobena organizacija še ni zajeta s to izdajo.",
+    "ran": "Zagon: {applied} uveljavljenih · {announced} napovedanih · {failed} napak · {emails} e-pošt",
+    "retry": "Ponovi",
+    "run": "Zaženi zdaj",
+    "status": {
+      "announced": "napovedano",
+      "applied": "uveljavljeno",
+      "failed": "napaka",
+      "pending": "čaka"
+    },
+    "title": "Uveljavitev v organizacijah"
+  },
+  "system": {
+    "empty": "Nobena izdaja kataloga še ni spremenila obveznosti tega sistema.",
+    "overall": {
+      "compliant": "skladen",
+      "gaps": "vrzeli",
+      "unknown": "ni ocenjeno",
+      "upcoming_gaps": "prihajajoče vrzeli"
+    },
+    "snapshot": "zadnji posnetek {version}: {overall} · vrzeli {gaps} · prihajajoče {upcoming} · {date}",
+    "title": "Regulativne spremembe"
+  }
+}

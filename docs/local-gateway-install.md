@@ -193,3 +193,35 @@ stary przestaje działać. Bramka, która przez cały okres przejściowy nie pob
 
 Panel → Bramki → *Unieważnij*: platforma odrzuca podpis bramki (401), bramka loguje błąd i działa na ostatnim
 pakiecie do `max_stale_days`. Żeby zatrzymać ruch natychmiast — zatrzymaj kontener albo usuń pakiet z wolumenu.
+
+## 12. Aktualizacja bramki (wydanie 0.2.0)
+
+Bramki nie aktualizują się same (D12): klient instaluje nową paczkę z wydania GitHub `lgw-v0.2.0` (obraz po skrócie,
+wykres Helm albo paczka compose) i restartuje kontener. Tożsamość, przypięty klucz platformy, pakiet i kolejka zdarzeń
+leżą w wolumenie danych — po podmianie obrazu bramka startuje na dotychczasowym stanie, bez ponownej rejestracji.
+
+Co zmienia 0.2.0 (cykl życia systemów AI, `docs/ai-systems.md`):
+
+- Pakiet niesie etap systemu AI każdego agenta (`lifecycle_stage`) i flagę organizacji `lifecycle_enforced`. Gdy
+  organizacja egzekwuje etapy, bramka odrzuca wywołania agentów systemów poza etapem *pilot*/*produkcja* z kodem
+  **403 `agent_not_approved`** (`error.reason`: `not_approved`), a w etapie *pilot* przyjmuje wyłącznie klucze API
+  oznaczone w panelu jako pilotażowe (`pilot_key_required`). Zdarzenia odmowy trafiają do platformy jak każde inne
+  (tylko metadane).
+- Bramki 0.1.x widzą agenta niezatwierdzonego jako zawieszonego (`agent_inactive`), ale etap *pilot* przepuszczają
+  każdym kluczem — panel „Bramki” oznacza je jako *wymaga aktualizacji (≥ 0.2.0)*. Do czasu aktualizacji nie włączaj
+  egzekwowania etapów dla organizacji, która liczy na klucze pilotażowe.
+- `govai-lgw status` pokazuje sekcję `lifecycle`: czy etapy są egzekwowane, ilu agentów bramka odrzuci jako
+  niezatwierdzonych i ilu jest w pilocie.
+
+Kolejność: najpierw aktualizacja bramek, potem włączenie egzekwowania w organizacji (`PATCH /api/ai-systems/lifecycle/settings`).
+Schemat pakietu pozostaje `1` — bramka 0.2.0 przyjmuje pakiety z platformy sprzed cyklu życia (agent bez pól etapu = produkcja).
+
+## 13. Wydanie lgw-v0.3.0 — odporność (etap 2b)
+
+Bramka lokalna 0.3.0 dostaje ten sam kod odporności co hostowana: ponowienia u dostawcy, wyłącznik obwodu per
+dostawca i przełączenie na kolejnego dozwolonego dostawcę / model agenta (pakiet niesie `failover_allowed` agenta
+i parametry `gateway.retry_*` / `gateway.breaker_*` w migawce parametrów). Nowe zdarzenie `provider_failover`
+idzie do platformy przez `/edge/v1` jak pozostałe; platforma przyjmuje je od każdej wersji bramki. Panel Bramki
+oznacza wersje < 0.3.0 jako nieaktualne. Symulator polityk działa wyłącznie przez bramkę hostowaną (token panelu) —
+na tej samej konfiguracji organizacji, więc wynik dotyczy także bramki lokalnej. Aktualizacja: jak w §12
+(`docker compose pull && docker compose up -d`), bez zmian w konfiguracji klienta.

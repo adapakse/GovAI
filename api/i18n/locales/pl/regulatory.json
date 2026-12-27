@@ -1,0 +1,71 @@
+{
+  "addressees": {
+    "both": "obaj",
+    "deployer": "podmiot stosujący",
+    "provider": "dostawca"
+  },
+  "change_kinds": {
+    "changed": "zmienione",
+    "date_shift": "zmiana terminu",
+    "editorial": "redakcyjne",
+    "new": "nowe",
+    "relaxed": "złagodzone",
+    "unchanged": "bez zmian",
+    "withdrawn": "wycofane"
+  },
+  "errors": {
+    "report_not_available": "Raport wpływu jest dostępny dopiero po wdrożeniu wydania w organizacji.",
+    "suggestion_closed": "Ta propozycja została już rozpatrzona.",
+    "suggestion_not_found": "Nie ma takiej propozycji."
+  },
+  "overall": {
+    "compliant": "zgodny",
+    "gaps": "luki",
+    "unknown": "brak oceny",
+    "upcoming_gaps": "luki nadchodzące"
+  },
+  "remap": {
+    "action_description": "Działanie zaproponowane przez model po wdrożeniu wydania {jurisdiction}/{version} ({article}); rola wykonująca: {role}. Przyjęte przez Compliance."
+  },
+  "report": {
+    "actions_title": "Nowe zadania naprawcze",
+    "changes_title": "Zmiany w wydaniu",
+    "cols": {
+      "action": "Zadanie",
+      "addressee": "Adresat",
+      "after": "Po",
+      "article": "Artykuł",
+      "before": "Przed",
+      "change": "Zmiana",
+      "due": "Termin",
+      "effective": "Od",
+      "identifier": "Identyfikator",
+      "indicator": "Wskaźnik",
+      "new_gaps": "Nowe luki",
+      "other": "Inne",
+      "owner": "Właściciel",
+      "publisher": "Wydawca",
+      "quote": "Cytat",
+      "requirement": "Wymaganie",
+      "revalidate": "Do walidacji",
+      "severity": "Waga",
+      "source": "Źródło",
+      "status": "Status",
+      "system": "System",
+      "version_date": "Wersja z"
+    },
+    "footer": "Wygenerowano z GOVai z zamrożonych danych wdrożenia wydania {release_id}. Raport odzwierciedla stan z dnia wdrożenia; dane nie podlegają edycji.",
+    "kpi": {
+      "compliant_share": "Odsetek systemów bez luk",
+      "gaps": "Luki łącznie",
+      "needs_revalidation": "Deklaracje do ponownej walidacji"
+    },
+    "kpi_title": "Wskaźniki przed i po wdrożeniu",
+    "meta": "{org} · wydanie: {release} · opublikowano {published} · wdrożono {applied} · recenzent wydania: {reviewer}",
+    "none": "Brak pozycji.",
+    "sources_title": "Źródła prawa",
+    "summary": "Wydanie dotknęło {affected} z {total} systemów AI: {deltas} różnic, w tym {new_gaps} nowych luk, {revalidate} deklaracji do ponownej walidacji, {reviews} propozycji przeglądu klasyfikacji, {shifts} przesunięć terminów i {relaxed} złagodzeń lub wycofań.",
+    "systems_title": "Systemy AI z różnicami",
+    "title": "Raport wpływu zmiany przepisów — {jurisdiction}/{version}"
+  }
+}

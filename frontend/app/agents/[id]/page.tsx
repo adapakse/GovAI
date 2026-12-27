@@ -87,10 +87,12 @@ function RegistryTab({ agent, onSaved }: { agent: Agent; onSaved: (updated: Agen
     pii_mode:                 (agent.pii_mode ?? 'mask') as PiiMode,
     pii_profile:              (agent.pii_profile ?? null) as PiiProfile | null,
     feature_rules:            (agent.feature_rules ?? []) as FeatureRule[],
+    failover_allowed:         agent.failover_allowed ?? true,
   });
   const initialGateway = useRef({ allowed_models: form.allowed_models, pii_mode: form.pii_mode,
                                    pii_profile: JSON.stringify(form.pii_profile),
-                                   feature_rules: JSON.stringify(form.feature_rules) });
+                                   feature_rules: JSON.stringify(form.feature_rules),
+                                   failover_allowed: form.failover_allowed });
   // Agenci organizacji — kandydaci na agenta docelowego reguł funkcji i nazwy w podglądzie
   const [orgAgents, setOrgAgents] = useState<Agent[]>([]);
   useEffect(() => { api.agents.list().then(setOrgAgents).catch(() => setOrgAgents([])); }, []);
@@ -127,11 +129,12 @@ function RegistryTab({ agent, onSaved }: { agent: Agent; onSaved: (updated: Agen
     try {
       // Ustawienia bramki wysyłane tylko po zmianie — API pozwala na nie wyłącznie
       // partnerowi i administratorowi IT, a reszta rejestru zostaje dostępna dla innych ról.
-      const { allowed_models, pii_mode, pii_profile, feature_rules, ...registry } = form;
+      const { allowed_models, pii_mode, pii_profile, feature_rules, failover_allowed, ...registry } = form;
       const body = {
         ...registry,
         ...(allowed_models !== initialGateway.current.allowed_models ? { allowed_models: splitLines(allowed_models) } : {}),
         ...(pii_mode !== initialGateway.current.pii_mode ? { pii_mode } : {}),
+        ...(failover_allowed !== initialGateway.current.failover_allowed ? { failover_allowed } : {}),
         // {} = usuń profil (powrót do trybu PII)
         ...(JSON.stringify(pii_profile) !== initialGateway.current.pii_profile ? { pii_profile: pii_profile ?? {} } : {}),
         // [] = usuń wszystkie reguły
@@ -152,7 +155,7 @@ function RegistryTab({ agent, onSaved }: { agent: Agent; onSaved: (updated: Agen
       const savedAgent = updated as Agent;
       const savedRules = savedAgent.feature_rules ?? [];
       initialGateway.current = { allowed_models, pii_mode, pii_profile: JSON.stringify(pii_profile),
-                                 feature_rules: JSON.stringify(savedRules) };
+                                 feature_rules: JSON.stringify(savedRules), failover_allowed };
       setForm(f => ({ ...f, feature_rules: savedRules }));
       onSaved(savedAgent);
       setSaved(true);
@@ -366,6 +369,12 @@ function RegistryTab({ agent, onSaved }: { agent: Agent; onSaved: (updated: Agen
             <p className="text-xs text-mgray/50 mt-1">{t(`registry.fields.piiModeHint.${form.pii_mode}`)}</p>
           </div>
         </div>
+        <label className="flex items-center gap-2 text-sm text-white cursor-pointer">
+          <input type="checkbox" className="accent-teal" checked={form.failover_allowed}
+            onChange={e => setForm(f => ({ ...f, failover_allowed: e.target.checked }))} />
+          {t('registry.fields.failoverAllowed')}
+        </label>
+        <p className="text-xs text-mgray/50 -mt-2">{t('registry.fields.failoverAllowedHint')}</p>
         <div className="border-t border-blue/20 pt-4">
           <h4 className="text-xs font-semibold text-white mb-2">{t('piiProfile.title')}</h4>
           <PiiProfileEditor value={form.pii_profile} onChange={p => setForm(f => ({ ...f, pii_profile: p }))} />

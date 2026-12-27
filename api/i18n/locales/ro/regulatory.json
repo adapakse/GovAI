@@ -1,0 +1,71 @@
+{
+  "addressees": {
+    "both": "ambii",
+    "deployer": "implementator",
+    "provider": "furnizor"
+  },
+  "change_kinds": {
+    "changed": "modificat",
+    "date_shift": "amânare termen",
+    "editorial": "redacțional",
+    "new": "nou",
+    "relaxed": "relaxat",
+    "unchanged": "neschimbat",
+    "withdrawn": "retras"
+  },
+  "errors": {
+    "report_not_available": "Raportul de impact este disponibil numai după aplicarea ediției în organizație.",
+    "suggestion_closed": "Această propunere a fost deja analizată.",
+    "suggestion_not_found": "Nu există o astfel de propunere."
+  },
+  "overall": {
+    "compliant": "conform",
+    "gaps": "lacune",
+    "unknown": "neevaluat",
+    "upcoming_gaps": "lacune viitoare"
+  },
+  "remap": {
+    "action_description": "Acțiune propusă de model după aplicarea ediției {jurisdiction}/{version} ({article}); rol executant: {role}. Acceptată de Conformitate."
+  },
+  "report": {
+    "actions_title": "Acțiuni corective noi",
+    "changes_title": "Modificări în ediție",
+    "cols": {
+      "action": "Acțiune",
+      "addressee": "Destinatar",
+      "after": "După",
+      "article": "Articol",
+      "before": "Înainte",
+      "change": "Modificare",
+      "due": "Termen",
+      "effective": "De la",
+      "identifier": "Identificator",
+      "indicator": "Indicator",
+      "new_gaps": "Lacune noi",
+      "other": "Altele",
+      "owner": "Responsabil",
+      "publisher": "Editor",
+      "quote": "Citat",
+      "requirement": "Cerință",
+      "revalidate": "De validat",
+      "severity": "Gravitate",
+      "source": "Sursă",
+      "status": "Stare",
+      "system": "Sistem",
+      "version_date": "Versiune din"
+    },
+    "footer": "Generat de GOVai din datele înghețate ale aplicării ediției {release_id}. Raportul reflectă starea din ziua aplicării; datele nu pot fi editate.",
+    "kpi": {
+      "compliant_share": "Ponderea sistemelor fără lacune",
+      "gaps": "Lacune în total",
+      "needs_revalidation": "Declarații de revalidat"
+    },
+    "kpi_title": "Indicatori înainte și după",
+    "meta": "{org} · ediție: {release} · publicată {published} · aplicată {applied} · revizor al ediției: {reviewer}",
+    "none": "Nicio poziție.",
+    "sources_title": "Surse juridice",
+    "summary": "Ediția a afectat {affected} din {total} sisteme de IA: {deltas} diferențe, dintre care {new_gaps} lacune noi, {revalidate} declarații de revalidat, {reviews} propuneri de revizuire a clasificării, {shifts} amânări de termene și {relaxed} relaxări sau retrageri.",
+    "systems_title": "Sisteme de IA cu diferențe",
+    "title": "Raport de impact al modificării legislative — {jurisdiction}/{version}"
+  }
+}

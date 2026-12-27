@@ -39,8 +39,12 @@ izolowane przez Row Level Security) + opcjonalnie instancje dedykowane.
 - Nowa tabela z danymi organizacji = kolumna `tenant_id` + FK + `ENABLE/FORCE ROW LEVEL SECURITY` + polityka
   `tenant_isolation` (wzór: `db/migrations/015_multitenancy.sql`) + test w `tests/isolation/`.
 - Klucze obce nie podlegają RLS — powiązania z obiektami organizacji przez złożony FK `(tenant_id, x_id)` albo jawną kontrolę w API.
+  Złożony FK z `ON DELETE SET NULL` **musi** wskazać kolumnę: `ON DELETE SET NULL (x_id)` — inaczej zeruje też `tenant_id` (NOT NULL → błąd; poprawione w 038).
 - `platform_db()` tylko: logowanie, panel super-admina (`/platform/*`), zadania tła. Każda operacja super-admina → `platform_audit_log`.
 - `audit_log` jest niezmienny (trigger). Nie dodawaj UPDATE/DELETE na nim (wyjątek: reset danych organizacji demo z `app.audit_purge`).
+- Autoryzacja w API przez **uprawnienia**, nie role: `Depends(require_permission(permissions.X))` /
+  `user.has_permission(...)` (kody w `api/services/permissions.py`, katalog i szablony ról w migracji 031,
+  opis `docs/permissions.md`). Nowe `require_role(...)` i porównania `user.role == ...` w routerach są błędem.
 
 ### Baza i migracje
 - Każda zmiana schematu = nowy plik `db/migrations/NNN_opis.sql`, **idempotentny** (`IF NOT EXISTS`, `ON CONFLICT`, bloki `DO $$`).
@@ -55,6 +59,13 @@ izolowane przez Row Level Security) + opcjonalnie instancje dedykowane.
 - Klucze providerów: `api_key_env` tylko z białej listy kluczy platformy (`PLATFORM_KEY_ENVS`) i nigdy z własnym `base_url`;
   własne klucze organizacji tylko zaszyfrowane (`secret_box.py`, AES-GCM, `PROVIDER_KEYS_SECRET`) i nigdy w odpowiedziach API.
 - Hasło startowe admina z `002_auth.sql` jest publiczne — każde środowisko musi je zmienić po instalacji.
+
+### Motyw i kolory (frontend)
+- Kolory w panelu tylko przez tokeny Tailwind (`bg-navy`, `text-white`, `border-blue/30`, `text-teal`…) — to zmienne CSS
+  z `frontend/app/globals.css`, które dają jasny (domyślny) albo ciemny motyw (`<html data-theme="dark">`).
+  Żadnych kolorów szesnastkowych w komponentach; nowy odcień = nowy token w `tailwind.config.js` + obu motywach w `globals.css`.
+- Tekst na wypełnionym kolorowym tle (przyciski, plakietki) to `text-onaccent`, nie `text-white` (w jasnym motywie `white` jest granatem).
+- Wykresy Recharts biorą kolory z `chartTheme()` (`frontend/lib/theme.ts`). Wybór motywu: `users.theme` (036) + ciasteczko `govai_theme`.
 
 ### i18n (11 języków)
 - Teksty UI/API/gateway/landing tylko przez klucze tłumaczeń; nowy klucz we **wszystkich** językach

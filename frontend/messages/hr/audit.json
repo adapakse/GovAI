@@ -93,5 +93,35 @@
     "piiHistory": "+{count} u povijesti razgovora",
     "piiTotalHint": "U cijelom zahtjevu (s poviješću razgovora): {count}",
     "show": "Prikaži"
+  },
+  "trace": {
+    "attempt": "pokušaj {kind}: {provider} / {model} → {result} {error}",
+    "callsCount": "{n} poziva",
+    "failover": "prebacivanje {from} → {to} ({model})",
+    "incidents": "Incidenti",
+    "kinds": {
+      "attempt": "Pokušaj kod pružatelja",
+      "event": "Događaj",
+      "failover": "Prebacivanje",
+      "oversight": "Ljudski nadzor",
+      "pii": "Osobni podaci",
+      "policy": "Politika",
+      "tool_calls": "Alati u odgovoru",
+      "tools_declared": "Alati u zahtjevu"
+    },
+    "loading": "Učitavanje vremenske crte…",
+    "observed": "promatrano",
+    "observedNote": "Pristupnik vidi alate samo u sadržaju zahtjeva i odgovora — njihovo izvođenje događa se izvan njega i nije provjereno.",
+    "open": "Prikaži vremensku crtu",
+    "oversight": "nadzor: {status} {type}",
+    "pii": "{count} entiteta: {categories}",
+    "scope": "Opseg",
+    "scopes": {
+      "call": "poziv",
+      "task": "zadatak"
+    },
+    "shadow": "način sjene",
+    "toolCalls": "pozvani od modela: {list}",
+    "toolsDeclared": "deklarirani: {list}"
   }
 }

@@ -59,7 +59,7 @@
     "locked": "zaključano",
     "overriddenHint": "Vaša organizacija nadjačala je zadanu vrijednost platforme.",
     "platformParam": "Parametar platforme",
-    "platformParamHint": "Tehnički parametar zajednički svim organizacijama — može ga promijeniti samo administrator platforme GovAI.",
+    "platformParamHint": "Tehnički parametar zajednički svim organizacijama — može ga promijeniti samo administrator platforme GOVai.",
     "range": "raspon: {range}",
     "save": "✓ Spremi",
     "showHistory": "povijest",

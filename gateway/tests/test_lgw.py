@@ -271,6 +271,37 @@ async def _test_outbox_event_sink_metadata_only(cfg, monkeypatch):
     await sink.stop()
 
 
+# ── Cykl życia systemu AI w pakiecie (034, LGW 0.2.0) ────────────────────────────────────────
+
+def test_bundle_config_source_lifecycle_and_pilot_key(cfg, store, monkeypatch):
+    return asyncio.run(_test_bundle_config_source_lifecycle(cfg, store, monkeypatch))
+
+
+async def _test_bundle_config_source_lifecycle(cfg, store, monkeypatch):
+    """Pakiet z egzekwowaniem: agent niezatwierdzony przychodzi jako suspended (status_source=lifecycle) dla starszych
+    bramek; nowa bramka odtwarza prawdziwy status i egzekwuje etap sama, a klucz pilotażowy przechodzi tylko w pilocie."""
+    pf = Platform(); store.pin_platform_key("k", pf.pub_b64)
+    base = payload()
+    agent = dict(base["agents"][0], status="suspended", status_source="lifecycle", real_status="active", lifecycle_stage="proposed")
+    base["tenant"]["lifecycle_enforced"] = True
+    base["agents"] = [agent]
+    base["api_keys"] = [dict(base["api_keys"][0], pilot=True)]
+    store.accept(pf.sign(base), TENANT, GW)
+    src = BundleConfigSource(store, cfg, TENANT)
+    await src.start()
+    a = await src.agent(TENANT, AGENT)
+    assert a.status == "active" and a.lifecycle_stage == "proposed" and a.lifecycle_enforced is True
+    assert a.lifecycle_blocks(pilot_key=True) == "not_approved"
+    key = await src.verify_api_key(hashlib.sha256(RAW_KEY.encode()).hexdigest())
+    assert key and key["pilot"] is True
+    # pilot: tylko klucz pilotażowy; produkcja: każdy; bez egzekwowania: każdy
+    a.lifecycle_stage = "pilot"
+    assert a.lifecycle_blocks(pilot_key=False) == "pilot_key_required" and a.lifecycle_blocks(pilot_key=True) is None
+    a.lifecycle_stage = "production"
+    assert a.lifecycle_blocks(pilot_key=False) is None
+    assert (await src.health())["bundle"] == "ok"
+
+
 # ── CLI (E3.2): status / apply / export-outbox / przeładowanie tożsamości i pakietu ─────────
 
 def _pin_and_enroll(cfg, store, platform):

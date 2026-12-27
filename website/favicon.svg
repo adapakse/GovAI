@@ -1,16 +1,9 @@
 <svg width="64" height="64" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <linearGradient id="favGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#00B4D8"/>
-      <stop offset="100%" stop-color="#1E6FBF"/>
-    </linearGradient>
-    <mask id="favMask">
-      <rect x="0" y="0" width="100" height="100" fill="white"/>
-      <rect x="58" y="10" width="32" height="32" fill="black"/>
-    </mask>
-  </defs>
-  <rect x="0" y="0" width="100" height="100" rx="20" fill="#0D1B2A"/>
-  <circle cx="50" cy="50" r="28" fill="none" stroke="url(#favGrad)" stroke-width="14" mask="url(#favMask)"/>
-  <line x1="75" y1="26" x2="56" y2="26" stroke="url(#favGrad)" stroke-width="14" stroke-linecap="round"/>
-  <circle cx="56" cy="26" r="9" fill="#F0F4F8"/>
+  <!-- GOVai — favicon: tarcza na granatowej płytce. Geometria lekko powiększona względem znaku, żeby czytała się w 16 px. -->
+  <rect x="0" y="0" width="100" height="100" rx="20" fill="#1B355E"/>
+  <path d="M50 10 L84 23 V52 C84 71 69 85 50 92 C31 85 16 71 16 52 V23 Z" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linejoin="round"/>
+  <rect x="35" y="35" width="13" height="13" rx="2" fill="#FFFFFF"/>
+  <rect x="52" y="35" width="13" height="13" rx="2" fill="#5BA4F0"/>
+  <rect x="35" y="52" width="13" height="13" rx="2" fill="#FFFFFF"/>
+  <rect x="52" y="52" width="13" height="13" rx="2" fill="#FFFFFF"/>
 </svg>

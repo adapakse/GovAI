@@ -18,7 +18,7 @@ zostają tylko dla klasyfikatora AI Act.
 Uruchomienie / aktualizacja do nowego wydania:
 
 ```sh
-AZURE_CONFIG_DIR=C:/Users/apt/.azure-govai bash infra/lgw-demo/deploy.sh int lgw-v0.1.0
+AZURE_CONFIG_DIR=C:/Users/apt/.azure-govai bash infra/lgw-demo/deploy.sh int lgw-v0.2.0
 ```
 
 Dlaczego VM, a nie Container Apps: bramka trzyma stan w SQLite (outbox, dziennik treści) i plikach 0600 —

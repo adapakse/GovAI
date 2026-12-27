@@ -1,5 +1,6 @@
 {
   "agent_inactive": "L'agente ha lo stato '{status}' — chiamata respinta prima dell'elaborazione",
+  "agent_not_approved": "Agente non approvato nel ciclo di vita (fase: {stage}, motivo: {reason})",
   "budget_exceeded": "Budget mensile dell’agente superato ({budget} EUR) — modalità blocco",
   "llm_error": "Errore del modello linguistico ({provider}): {error}",
   "model_not_allowed": "Il modello '{model}' non è nell’elenco dei modelli consentiti dell’agente",
@@ -7,5 +8,5 @@
   "pii_blocked": "Dati personali nella richiesta ({categories}) — modalità PII dell’agente: block",
   "policy_custom": "{reason}",
   "policy_default": "Bloccato dalla policy di sicurezza",
-  "unknown_agent": "agent_id sconosciuto: {agent_id} — non presente nel registro GovAI"
+  "unknown_agent": "agent_id sconosciuto: {agent_id} — non presente nel registro GOVai"
 }

@@ -7,25 +7,52 @@
   "logout": "Odjava",
   "meta": {
     "description": "Skladnost z EU AI Act | Varnostni prehod | Človeški nadzor",
-    "title": "GovAI — Platforma za upravljanje agentov UI"
+    "title": "GOVai — Platforma za upravljanje agentov UI"
+  },
+  "mySettings": {
+    "account": "Račun",
+    "email": "E-pošta",
+    "name": "Ime in priimek",
+    "openSecurity": "Upravljanje dvostopenjskega preverjanja pristnosti",
+    "organization": "Organizacija",
+    "passwordHint": "Geslo za prijavo v GOVai. Pri prijavi prek SSO se geslo uporablja samo za račun za nujne primere.",
+    "preferences": "Nastavitve",
+    "preferencesHint": "Jezik in tema se shranita v vaš profil in veljata na vseh napravah.",
+    "role": "Vloga",
+    "securityHint": "Dvostopenjsko preverjanje pristnosti (aplikacija za preverjanje) in obnovitvene kode.",
+    "subtitle": "Vaš račun, nastavitve in varnost prijave.",
+    "title": "Moje nastavitve"
   },
   "nav": {
     "admin": "Skrbništvo",
     "agents": "Agenti",
     "apiKeys": "Ključi API",
+    "approvals": "Odobritve",
     "audit": "Dnevnik",
+    "catalog": "Katalog zahtev",
+    "changes": "Regulativne spremembe",
+    "committees": "Odbori",
     "dashboard": "Nadzorna plošča",
+    "decisions": "Odločitve",
     "demo": "Simulator",
     "gateways": "Prehodi",
+    "incidents": "Incidenti",
+    "kris": "Kazalniki tveganja",
+    "mySettings": "Moje nastavitve",
+    "notifications": "Obvestila",
     "oversight": "Nadzor",
     "platformAudit": "Dnevnik platforme",
     "policies": "Pravilniki",
     "providers": "Dobavitelji",
     "reports": "Poročila",
     "settings": "Parametri",
+    "sso": "Enotna prijava",
+    "systems": "Sistemi UI",
     "tenants": "Organizacije",
+    "threads": "Niti",
     "usage": "Poraba",
-    "users": "Uporabniki"
+    "users": "Uporabniki",
+    "workspaces": "Delovni prostori vlog"
   },
   "roles": {
     "associate": "Sodelavec",
@@ -33,5 +60,18 @@
     "it_admin": "Skrbnik IT",
     "partner": "Partner",
     "reviewer": "Pregledovalec"
+  },
+  "security": "Varnost računa",
+  "theme": {
+    "dark": "Temna",
+    "label": "Tema",
+    "light": "Svetla"
+  },
+  "workspaces": {
+    "board": "Nadzorni svet",
+    "ceo": "Uprava",
+    "compliance": "Skladnost",
+    "cro": "CRO — tveganje",
+    "cto": "CTO — nadzor UI"
   }
 }

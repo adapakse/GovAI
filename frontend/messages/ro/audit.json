@@ -93,5 +93,35 @@
     "piiHistory": "+{count} în istoricul conversației",
     "piiTotalHint": "În întreaga cerere (cu istoricul): {count}",
     "show": "Afișați"
+  },
+  "trace": {
+    "attempt": "încercare {kind}: {provider} / {model} → {result} {error}",
+    "callsCount": "{n} apeluri",
+    "failover": "comutare {from} → {to} ({model})",
+    "incidents": "Incidente",
+    "kinds": {
+      "attempt": "Încercare la furnizor",
+      "event": "Eveniment",
+      "failover": "Comutare",
+      "oversight": "Supraveghere umană",
+      "pii": "Date personale",
+      "policy": "Politică",
+      "tool_calls": "Instrumente în răspuns",
+      "tools_declared": "Instrumente în cerere"
+    },
+    "loading": "Se încarcă cronologia…",
+    "observed": "observat",
+    "observedNote": "Gateway-ul vede instrumentele doar în conținutul cererii și al răspunsului — executarea lor are loc în afara sa și nu este verificată.",
+    "open": "Arată cronologia",
+    "oversight": "supraveghere: {status} {type}",
+    "pii": "{count} entități: {categories}",
+    "scope": "Domeniu",
+    "scopes": {
+      "call": "apel",
+      "task": "sarcină"
+    },
+    "shadow": "mod umbră",
+    "toolCalls": "apelate de model: {list}",
+    "toolsDeclared": "declarate: {list}"
   }
 }

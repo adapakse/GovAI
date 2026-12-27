@@ -26,7 +26,8 @@ from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field, field_validator
 
 from database import platform_db, tenant_db
-from dependencies.auth import CurrentUser, get_current_user, require_role
+from dependencies.auth import CurrentUser, get_current_user, require_permission
+from services import permissions
 from i18n import t
 from repositories import gateways_repository as gateways_repo
 from repositories import settings_repository as settings_repo
@@ -34,7 +35,7 @@ from services import bundle as bundle_service
 
 logger = logging.getLogger(__name__)
 router = APIRouter(tags=["gateways"])
-_WRITE_ROLES = require_role("partner", "it_admin")
+_WRITE_ROLES = require_permission(permissions.GATEWAYS_MANAGE)
 
 ENROLLMENT_TOKEN_HOURS = 24
 _NAME_RE = re.compile(r"^[a-z0-9][a-z0-9-]{1,62}$")

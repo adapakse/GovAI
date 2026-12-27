@@ -59,7 +59,7 @@
     "locked": "zaklenjeno",
     "overriddenHint": "Vaša organizacija je preglasila privzeto vrednost platforme.",
     "platformParam": "Parameter platforme",
-    "platformParamHint": "Tehnični parameter, skupen vsem organizacijam — spremeni ga lahko samo skrbnik platforme GovAI.",
+    "platformParamHint": "Tehnični parameter, skupen vsem organizacijam — spremeni ga lahko samo skrbnik platforme GOVai.",
     "range": "razpon: {range}",
     "save": "✓ Shrani",
     "showHistory": "zgodovina",

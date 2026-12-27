@@ -1,0 +1,18 @@
+{
+  "errors": {
+    "agent_not_found": "Nie ma takiego agenta.",
+    "agent_retired": "Agent jest wycofany.",
+    "closure_evidence_not_found": "Nie znaleziono wskazanego dowodu (musi być aktualny i należeć do systemu incydentu).",
+    "closure_evidence_required": "Zamknięcie incydentu o tej wadze wymaga dowodu z biblioteki dowodów.",
+    "incident_closed": "Incydent jest zamknięty.",
+    "invalid_escalation": "Eskalacja możliwa tylko do CRO albo zarządu.",
+    "invalid_kind": "Nieprawidłowy rodzaj incydentu.",
+    "invalid_severity": "Nieprawidłowa waga incydentu.",
+    "invalid_status": "Nieprawidłowy status.",
+    "not_found": "Nie ma takiego incydentu.",
+    "nothing_to_release": "Z tego incydentu nie zawieszono żadnego agenta.",
+    "self_closure_forbidden": "Krytyczny incydent zamyka inna osoba niż właściciel i zgłaszający (maker–checker).",
+    "system_required_for_action": "Działanie naprawcze wymaga systemu AI (incydent nie ma systemu — wskaż go w żądaniu).",
+    "transition_not_allowed": "Przejście ze statusu {current} do {target} nie jest dozwolone."
+  }
+}

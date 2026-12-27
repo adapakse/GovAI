@@ -1,0 +1,6 @@
+{
+  "errors": {
+    "forbidden": "Keine Berechtigung für diesen Rollen-Arbeitsbereich.",
+    "unknown": "Kein solcher Rollen-Arbeitsbereich."
+  }
+}

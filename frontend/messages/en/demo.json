@@ -4,9 +4,9 @@
     "blocked": "🚫 Blocked: {reason}",
     "clear": "Clear",
     "connectionError": "Connection error: {error}",
-    "defaultBlockReason": "GovAI security policy",
-    "emptyHint": "Type a message below — it will be processed by GovAI Gateway (PII scan → policies → {model})",
-    "pipeline": "Free chat · GovAI Gateway → PII scan → policies → {model}",
+    "defaultBlockReason": "GOVai security policy",
+    "emptyHint": "Type a message below — it will be processed by GOVai Gateway (PII scan → policies → {model})",
+    "pipeline": "Free chat · GOVai Gateway → PII scan → policies → {model}",
     "placeholder": "Write a message to the agent...",
     "sectionTitle": "Free chat — direct call through the Gateway",
     "send": "Send ▶"
@@ -68,8 +68,8 @@
         "title": "Oversight queue (Art. 14)"
       },
       "7": {
-        "desc": "Select the DeepSeek agent and write any message. GovAI intercepts the traffic, scans for PII and checks policies — exactly as for Claude.",
-        "title": "Test DeepSeek through GovAI"
+        "desc": "Select the DeepSeek agent and write any message. GOVai intercepts the traffic, scans for PII and checks policies — exactly as for Claude.",
+        "title": "Test DeepSeek through GOVai"
       }
     },
     "title": "📋 Demo Guide — 7 steps"
@@ -99,6 +99,6 @@
     "statusSeeded": "● Seeded",
     "title": "Demo data (30 days of history)"
   },
-  "subtitle": "Every call passes through GovAI Gateway → PII scan → Policy engine → AI model. Results are visible in the Audit log and the Oversight queue.",
+  "subtitle": "Every call passes through GOVai Gateway → PII scan → Policy engine → AI model. Results are visible in the Audit log and the Oversight queue.",
   "title": "AI Agent Simulator"
 }

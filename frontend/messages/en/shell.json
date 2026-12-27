@@ -7,25 +7,52 @@
   "logout": "Sign out",
   "meta": {
     "description": "EU AI Act Compliance | Security Gateway | Human Oversight",
-    "title": "GovAI — AI Agent Governance Platform"
+    "title": "GOVai — AI Agent Governance Platform"
+  },
+  "mySettings": {
+    "account": "Account",
+    "email": "Email",
+    "name": "Full name",
+    "openSecurity": "Manage two-factor authentication",
+    "organization": "Organisation",
+    "passwordHint": "Your GOVai sign-in password. With SSO sign-in, the password is used only for the break-glass account.",
+    "preferences": "Preferences",
+    "preferencesHint": "Language and theme are saved in your profile and apply on every device.",
+    "role": "Role",
+    "securityHint": "Two-factor authentication (authenticator app) and recovery codes.",
+    "subtitle": "Your account, preferences and sign-in security.",
+    "title": "My settings"
   },
   "nav": {
     "admin": "Admin",
     "agents": "Agents",
     "apiKeys": "API keys",
+    "approvals": "Approvals",
     "audit": "Audit log",
+    "catalog": "Requirements catalog",
+    "changes": "Regulatory changes",
+    "committees": "Committees",
     "dashboard": "Dashboard",
+    "decisions": "Decisions",
     "demo": "Simulator",
     "gateways": "Gateways",
+    "incidents": "Incidents",
+    "kris": "Risk indicators",
+    "mySettings": "My settings",
+    "notifications": "Notifications",
     "oversight": "Oversight",
     "platformAudit": "Platform log",
     "policies": "Policies",
     "providers": "Model providers",
     "reports": "Reports",
     "settings": "Settings",
+    "sso": "Single sign-on",
+    "systems": "AI systems",
     "tenants": "Organisations",
+    "threads": "Threads",
     "usage": "Usage",
-    "users": "Users"
+    "users": "Users",
+    "workspaces": "Role workspaces"
   },
   "roles": {
     "associate": "Associate",
@@ -33,5 +60,18 @@
     "it_admin": "IT administrator",
     "partner": "Partner",
     "reviewer": "Reviewer"
+  },
+  "security": "Account security",
+  "theme": {
+    "dark": "Dark",
+    "label": "Theme",
+    "light": "Light"
+  },
+  "workspaces": {
+    "board": "Board",
+    "ceo": "Executive",
+    "compliance": "Compliance",
+    "cro": "CRO — risk",
+    "cto": "CTO — AI control"
   }
 }

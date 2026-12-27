@@ -1,0 +1,18 @@
+{
+  "errors": {
+    "agent_not_found": "Kein solcher Agent.",
+    "agent_retired": "Der Agent ist stillgelegt.",
+    "closure_evidence_not_found": "Der angegebene Nachweis wurde nicht gefunden (muss aktuell sein und zum System des Vorfalls gehören).",
+    "closure_evidence_required": "Das Schließen eines Vorfalls dieser Schwere erfordert einen Nachweis aus der Nachweisbibliothek.",
+    "incident_closed": "Der Vorfall ist geschlossen.",
+    "invalid_escalation": "Eskalation nur an CRO oder Vorstand möglich.",
+    "invalid_kind": "Ungültige Art des Vorfalls.",
+    "invalid_severity": "Ungültige Schwere des Vorfalls.",
+    "invalid_status": "Ungültiger Status.",
+    "not_found": "Kein solcher Vorfall.",
+    "nothing_to_release": "Aus diesem Vorfall wurde kein Agent gesperrt.",
+    "self_closure_forbidden": "Einen kritischen Vorfall schließt eine andere Person als Verantwortlicher und Melder (Vier-Augen-Prinzip).",
+    "system_required_for_action": "Eine Abhilfemaßnahme erfordert ein KI-System (der Vorfall hat keines — bitte in der Anfrage angeben).",
+    "transition_not_allowed": "Übergang von {current} nach {target} ist nicht erlaubt."
+  }
+}

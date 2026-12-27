@@ -52,7 +52,9 @@ TENANT_TABLES_DELETE_ORDER = [
 SNAPSHOT_TABLES = {
     "agents": "",
     "policies": "",
-    "providers": " - 'is_healthy' - 'last_health_check_at'",
+    # stan zdrowia i sondy utrzymuje pętla w tle (045/046, sonda domyślnie włączona) — nie jest zmianą danych przez żądanie
+    "providers": (" - 'is_healthy' - 'last_health_check_at' - 'consecutive_failures' - 'consecutive_successes'"
+                  " - 'last_probe_at' - 'last_probe_latency_ms' - 'last_probe_error' - 'updated_at'"),
     "ai_act_requirements": "",
     "users": "",
     "api_keys": " - 'last_used_at'",
@@ -306,6 +308,40 @@ def _token(email: str, password: str) -> str:
     return r.json()["access_token"]
 
 
+# ── MFA TOTP (048): kod jak w aplikacji uwierzytelniającej (RFC 6238, SHA1, 6 cyfr, 30 s) ──────────────
+
+def totp_code(secret: str, offset_steps: int = 0) -> str:
+    import base64, hmac as _hmac, struct
+    key = base64.b32decode(secret.upper() + "=" * (-len(secret) % 8))
+    step = int(time.time() // 30) + offset_steps
+    digest = _hmac.new(key, struct.pack(">Q", step), hashlib.sha1).digest()
+    o = digest[-1] & 0x0F
+    return str((struct.unpack(">I", digest[o:o + 4])[0] & 0x7FFFFFFF) % 1_000_000).zfill(6)
+
+
+def enroll_mfa(token: str) -> tuple[str, list[str]]:
+    """Konfiguracja MFA na zalogowanym koncie: sekret + kody zapasowe. Potwierdza kodem z poprzedniego kroku,
+    żeby kolejne logowanie mogło użyć kodu bieżącego (ochrona przed ponownym użyciem kroku)."""
+    with httpx.Client(base_url=API_URL, timeout=30) as c:
+        r = c.post("/auth/mfa/enroll", headers={"Authorization": f"Bearer {token}"})
+        assert r.status_code == 200, f"enroll: {r.status_code} {r.text}"
+        secret = r.json()["secret"]
+        r = c.post("/auth/mfa/verify", headers={"Authorization": f"Bearer {token}"},
+                   json={"code": totp_code(secret, -1)})
+        assert r.status_code == 200, f"verify: {r.status_code} {r.text}"
+        return secret, r.json()["recovery_codes"]
+
+
+def mfa_token(email: str, password: str, secret: str, offset_steps: int = 0) -> str:
+    """Logowanie dwuetapowe: hasło → mfa_token → kod TOTP → access token."""
+    r = login(email, password)
+    assert r.status_code == 200 and r.json().get("mfa_required"), f"login: {r.status_code} {r.text}"
+    with httpx.Client(base_url=API_URL, timeout=30) as c:
+        r2 = c.post("/auth/login/mfa", json={"mfa_token": r.json()["mfa_token"], "code": totp_code(secret, offset_steps)})
+    assert r2.status_code == 200, f"login/mfa: {r2.status_code} {r2.text}"
+    return r2.json()["access_token"]
+
+
 @pytest.fixture(scope="session")
 def orgs():
     run_id = secrets.token_hex(4)
@@ -342,8 +378,12 @@ def org_b(orgs) -> Org:
 def platform_ids() -> dict[str, list[str]]:
     return {
         "providers": [str(r["id"]) for r in admin_fetch("SELECT id FROM providers WHERE tenant_id IS NULL")],
+        # katalog wersjonowany (040): organizacje widzą tylko wiersze z wydań opublikowanych/zastąpionych,
+        # jurysdykcji EU i w oknie obowiązywania — wydania w przeglądzie i katalogi krajowe celowo nie
         "requirements": [str(r["id"]) for r in admin_fetch(
-            "SELECT id FROM ai_act_requirements WHERE tenant_id IS NULL")],
+            "SELECT id FROM ai_act_requirements WHERE tenant_id IS NULL AND jurisdiction = 'EU' "
+            "AND (release_id IS NULL OR release_id IN (SELECT id FROM catalog_releases WHERE status IN ('published', 'superseded'))) "
+            "AND (effective_to IS NULL OR effective_to >= CURRENT_DATE)")],
     }
 
 

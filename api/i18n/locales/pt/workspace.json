@@ -1,0 +1,6 @@
+{
+  "errors": {
+    "forbidden": "Sem permissão para esta área de função.",
+    "unknown": "Não existe tal área de função."
+  }
+}

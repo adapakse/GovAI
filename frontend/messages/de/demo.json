@@ -4,9 +4,9 @@
     "blocked": "🚫 Blockiert: {reason}",
     "clear": "Leeren",
     "connectionError": "Verbindungsfehler: {error}",
-    "defaultBlockReason": "GovAI-Sicherheitsrichtlinie",
-    "emptyHint": "Geben Sie unten eine Nachricht ein — sie wird vom GovAI Gateway verarbeitet (PII-Scan → Richtlinien → {model})",
-    "pipeline": "Freier Chat · GovAI Gateway → PII-Scan → Richtlinien → {model}",
+    "defaultBlockReason": "GOVai-Sicherheitsrichtlinie",
+    "emptyHint": "Geben Sie unten eine Nachricht ein — sie wird vom GOVai Gateway verarbeitet (PII-Scan → Richtlinien → {model})",
+    "pipeline": "Freier Chat · GOVai Gateway → PII-Scan → Richtlinien → {model}",
     "placeholder": "Nachricht an den KI-Agenten schreiben...",
     "sectionTitle": "Freier Chat — direkter Aufruf über das Gateway",
     "send": "Senden ▶"
@@ -68,8 +68,8 @@
         "title": "Aufsichtswarteschlange (Art. 14)"
       },
       "7": {
-        "desc": "Wählen Sie den DeepSeek-Agenten und schreiben Sie eine beliebige Nachricht. GovAI fängt den Datenverkehr ab, scannt nach personenbezogenen Daten und prüft die Richtlinien — genau wie bei Claude.",
-        "title": "DeepSeek über GovAI testen"
+        "desc": "Wählen Sie den DeepSeek-Agenten und schreiben Sie eine beliebige Nachricht. GOVai fängt den Datenverkehr ab, scannt nach personenbezogenen Daten und prüft die Richtlinien — genau wie bei Claude.",
+        "title": "DeepSeek über GOVai testen"
       }
     },
     "title": "📋 Demo-Leitfaden — 7 Schritte"
@@ -99,6 +99,6 @@
     "statusSeeded": "● Befüllt",
     "title": "Demo-Daten (30 Tage Historie)"
   },
-  "subtitle": "Jeder Aufruf durchläuft GovAI Gateway → PII-Scan → Policy Engine → KI-Modell. Die Ergebnisse sind im Audit-Log und in der Aufsichtswarteschlange sichtbar.",
+  "subtitle": "Jeder Aufruf durchläuft GOVai Gateway → PII-Scan → Policy Engine → KI-Modell. Die Ergebnisse sind im Audit-Log und in der Aufsichtswarteschlange sichtbar.",
   "title": "KI-Agenten-Simulator"
 }

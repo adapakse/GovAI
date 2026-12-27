@@ -16,6 +16,7 @@ from i18n import get_locale
 async def list_requirements(
     risk_level: Optional[str] = None,
     active_only: bool = False,
+    jurisdictions: Optional[list[str]] = None,
 ):
     """Lista wymagań — opcjonalnie filtrowana wg risk_level / active.
 
@@ -25,11 +26,21 @@ async def list_requirements(
     requirement_title / requirement_text są już w języku żądania (tłumaczenie
     z title_i18n/text_i18n, fallback: kolumna bazowa po polsku) — dzięki temu
     każdy konsument (router, raporty PDF) dostaje treść we właściwym języku.
+
+    Katalog wersjonowany (040) — JEDYNE miejsce z regułą widoczności, używane przez panel, obowiązki systemu,
+    ocenę agenta i raporty: wiersze platformy tylko z wydań published/superseded (własne wymagania organizacji
+    nie mają wydania), jurysdykcja EU + jurysdykcje organizacji (albo przekazane: efektywne jurysdykcje systemu),
+    wymaganie po effective_to niewidoczne, przed effective_from widoczne z flagą upcoming.
     """
     pool = get_pool()
-    conditions = ["1=1"]
-    params: list = [get_locale()]
-    idx = 2
+    conditions = [
+        "(release_id IS NULL OR release_id IN (SELECT id FROM catalog_releases WHERE status IN ('published', 'superseded')))",
+        "jurisdiction = ANY(ARRAY['EU']::text[] || COALESCE($2::text[], "
+        "(SELECT jurisdictions FROM tenants WHERE id = current_tenant_id()), ARRAY[]::text[]))",
+        "(effective_to IS NULL OR effective_to >= CURRENT_DATE)",
+    ]
+    params: list = [get_locale(), [j.upper() for j in jurisdictions] if jurisdictions else None]
+    idx = 3
 
     if risk_level:
         conditions.append(f"risk_level = ${idx}::risk_level")
@@ -43,7 +54,11 @@ async def list_requirements(
                    COALESCE(NULLIF(text_i18n  ->> $1::text, ''), requirement_text)  AS requirement_text,
                    active, sort_order, created_at,
                    default_severity, default_deadline_days, decl_key,
-                   (tenant_id IS NULL) AS is_platform
+                   (tenant_id IS NULL) AS is_platform,
+                   jurisdiction, requirement_key, applies_when, effective_from, effective_to, change_kind, addressee,
+                   informative, quote, release_id,
+                   (effective_from IS NOT NULL AND effective_from > CURRENT_DATE) AS upcoming,
+                   (SELECT r.version FROM catalog_releases r WHERE r.id = release_id) AS release_version
             FROM ai_act_requirements
             WHERE {' AND '.join(conditions)}
             ORDER BY

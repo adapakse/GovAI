@@ -1,0 +1,336 @@
+{
+  "approvals": {
+    "columns": {
+      "by": "Podnositelj",
+      "gates": "Vrata",
+      "requested": "Podneseno",
+      "risk": "Rizik",
+      "system": "Sustav",
+      "target": "Ciljna faza"
+    },
+    "empty": "Nema zahtjeva na čekanju.",
+    "mine": "vaša odluka",
+    "others": "odlučuje druga uloga",
+    "subtitle": "Zahtjevi za pilot i produkciju koji čekaju odluku u vašoj organizaciji.",
+    "title": "Odobrenja"
+  },
+  "assessment": {
+    "actions": {
+      "add": "+ Dodaj mjeru",
+      "cancelAction": "Otkazano",
+      "close": "Zatvori",
+      "closedWith": "Zatvoreno ({name})",
+      "closureNote": "Obrazloženje zatvaranja (obavezno)",
+      "done": "Izvršeno",
+      "due": "rok {date}",
+      "empty": "Nema mjera.",
+      "fields": {
+        "description": "Opis",
+        "dueDate": "Rok",
+        "requirement": "Zahtjev",
+        "risk": "Rizik",
+        "severity": "Ozbiljnost",
+        "title": "Naslov"
+      },
+      "openCount": "{n} otvorenih",
+      "overdue": "kasni",
+      "start": "Započni",
+      "status": {
+        "cancelled": "otkazano",
+        "done": "izvršeno",
+        "in_progress": "u tijeku",
+        "open": "otvoreno"
+      },
+      "title": "Korektivne mjere"
+    },
+    "cancel": "Odustani",
+    "declared": {
+      "na": "Nije primjenjivo",
+      "no": "Neispunjeno",
+      "partial": "Djelomično",
+      "undeclared": "Bez izjave",
+      "yes": "Ispunjeno"
+    },
+    "evidence": {
+      "accept": "Prihvati",
+      "add": "+ Dodaj dokaz",
+      "covers": "pokriva",
+      "empty": "Nema dokaza. Dodajte dokumente, rezultate testova ili politike i povežite ih sa zahtjevima.",
+      "fields": {
+        "description": "Opis",
+        "file": "Datoteka",
+        "kind": "Vrsta",
+        "requirements": "Zahtjevi (Ctrl za više)",
+        "supersedes": "Zamjenjuje verziju",
+        "title": "Naslov",
+        "validUntil": "Vrijedi do"
+      },
+      "kinds": {
+        "assessment": "procjena (DPIA, FRIA)",
+        "certificate": "certifikat",
+        "document": "dokument",
+        "other": "ostalo",
+        "policy": "politika / postupak",
+        "test_result": "rezultat testa"
+      },
+      "rejectBtn": "Odbij",
+      "review": {
+        "accepted": "prihvaćen",
+        "pending": "čeka pregled",
+        "rejected": "odbijen"
+      },
+      "reviewNote": "napomene pregleda",
+      "title": "Knjižnica dokaza",
+      "upload": "Učitaj",
+      "uploading": "Učitavanje…",
+      "validUntil": "vrijedi do {date}",
+      "withdraw": "Povuci"
+    },
+    "obligations": {
+      "columns": {
+        "declaration": "Izjava vlasnika",
+        "evidence": "Dokazi",
+        "requirement": "Zahtjev",
+        "validation": "Validacija usklađenosti"
+      },
+      "deadlineDays": "rok {days} dana od utvrđivanja praznine",
+      "declareAs": "Izjavi: {status}",
+      "declaredNote": "Obrazloženje izjave",
+      "empty": "Nema zahtjeva za ovu razinu rizika.",
+      "evidenceCount": "{n} dokaza ({accepted} prihvaćenih)",
+      "fromAgent": "iz samoizjave komponente (prije 037)",
+      "informative": "informativno",
+      "intro": "Zahtjevi proizlaze iz razine rizika sustava. Vlasnik izjavljuje ispunjenje, usklađenost validira, dokazi potvrđuju. Promjena izjave poništava validaciju.",
+      "linkedEvidence": "Povezani dokazi",
+      "needsRevalidation": "za ponovnu potvrdu",
+      "noEvidence": "nema dokaza",
+      "notePlaceholder": "Obrazloženje / napomene (neobavezno; obavezno pri odbijanju)",
+      "openActions": "{n} otvorenih mjera",
+      "reject": "Odbij",
+      "summary": "izjavljeno {declared}/{total} · validirano {validated} · praznine {gaps}",
+      "title": "Obveze prema AI Actu",
+      "upcoming": "primjenjuje se od {date}",
+      "validate": "Validiraj",
+      "validationNote": "Napomene validacije"
+    },
+    "risks": {
+      "accept": "Prihvati",
+      "acceptanceNote": "Obrazloženje prihvaćanja rizika (obavezno)",
+      "acceptedBy": "Prihvaćeno ({name})",
+      "add": "+ Dodaj rizik",
+      "categories": {
+        "data": "podaci",
+        "ethical": "etički",
+        "financial": "financijski",
+        "legal": "pravni",
+        "model": "model",
+        "operational": "operativni",
+        "security": "sigurnost"
+      },
+      "closeRisk": "Zatvori",
+      "confirmAccept": "Potvrdi prihvaćanje",
+      "empty": "Nema utvrđenih rizika.",
+      "fields": {
+        "category": "Kategorija",
+        "description": "Opis",
+        "impact": "Utjecaj (1–5)",
+        "likelihood": "Vjerojatnost (1–5)",
+        "reviewDate": "Datum pregleda",
+        "title": "Naslov",
+        "treatment": "Postupanje"
+      },
+      "lxi": "V {l} × U {i}",
+      "maxScore": "najviši rezultat {score}",
+      "mitigate": "Ublaži",
+      "review": "pregled {date}",
+      "status": {
+        "accepted": "prihvaćen",
+        "closed": "zatvoren",
+        "mitigating": "u ublažavanju",
+        "open": "otvoren"
+      },
+      "title": "Registar rizika",
+      "treatments": {
+        "accept": "prihvaćanje",
+        "avoid": "izbjegavanje",
+        "mitigate": "ublažavanje",
+        "transfer": "prijenos"
+      }
+    },
+    "save": "Spremi",
+    "severity": {
+      "critical": "kritična",
+      "major": "značajna",
+      "minor": "manja"
+    },
+    "validation": {
+      "pending": "čeka validaciju",
+      "rejected": "odbijeno",
+      "validated": "validirano"
+    }
+  },
+  "autonomy": {
+    "act": "Djeluje samostalno",
+    "assist": "Pomaže (čovjek odlučuje)",
+    "recommend": "Preporučuje",
+    "unknown": "nije utvrđena"
+  },
+  "basis": {
+    "annex_i": "Prilog I. (sigurnosna komponenta proizvoda)",
+    "annex_iii": "Prilog III. (područja visokog rizika)",
+    "none": "Nije primjenjivo",
+    "unknown": "nije utvrđena"
+  },
+  "columns": {
+    "components": "Komponente",
+    "coverage": "Pokrivenost",
+    "jurisdictions": "Jurisdikcije",
+    "name": "Sustav",
+    "owner": "Vlasnik",
+    "risk": "Rizik",
+    "stage": "Faza",
+    "version": "Verzija"
+  },
+  "components": "{active}/{total} aktivnih",
+  "count": "{count} sustava",
+  "coverage": {
+    "all": "Sve razine pokrivenosti",
+    "controlled": "Kontroliran",
+    "known": "Poznat",
+    "monitored": "Nadziran",
+    "unmanaged": "Neupravljan"
+  },
+  "coverageHelp": {
+    "controlled": "aktivni agent sa zaštitom osobnih podataka",
+    "known": "agenti postoje, nijedan nije aktivan",
+    "monitored": "aktivni agent prolazi kroz pristupnik",
+    "unmanaged": "nema agenta — pristupnik ne vidi promet"
+  },
+  "create": {
+    "cancel": "Odustani",
+    "description": "Opis",
+    "hint": "Za AI sustav izvan pristupnika (npr. usluga kupljena kao proizvod). Agent registriran u registru automatski dobiva sustav.",
+    "name": "Naziv sustava",
+    "submit": "Stvori",
+    "title": "Novi AI sustav"
+  },
+  "detail": {
+    "back": "← Inventar AI sustava",
+    "byUnknown": "sustav",
+    "cancel": "Odustani",
+    "changed": "Izmijenjena polja: {fields}",
+    "components": "Komponente (agenti pristupnika)",
+    "created": "stvoren",
+    "delete": "Izbriši prazan sustav",
+    "deleteConfirm": "Izbrisati sustav „{name}”? Nema komponenti; povijest verzija bit će uklonjena.",
+    "edit": "Uredi putovnicu",
+    "material": "bitna promjena",
+    "move": "Premjesti",
+    "moveSelect": "— odaberite agenta iz drugog sustava —",
+    "moveTitle": "Premjesti agenta u ovaj sustav",
+    "noAgents": "Ovaj sustav nema agenta u pristupniku — pokrivenost: neupravljan.",
+    "passport": "Putovnica",
+    "save": "Spremi putovnicu",
+    "saved": "Putovnica spremljena kao verzija {version}.",
+    "saving": "Spremanje…",
+    "versionLabel": "Verzija {version}",
+    "versions": "Povijest verzija"
+  },
+  "empty": "Nema sustava.",
+  "fields": {
+    "agents": "Agenti",
+    "ai_act_role": "Uloga prema Aktu o AI",
+    "autonomy": "Autonomija",
+    "business_process": "Poslovni proces",
+    "description": "Opis",
+    "generates_content": "Generira sadržaj",
+    "high_risk_basis": "Osnova visokog rizika",
+    "interacts_with_persons": "Interakcija s fizičkim osobama",
+    "jurisdictions": "Jurisdikcije",
+    "jurisdictionsHelp": "Kodovi: EU, PL, DE… Prazno = jurisdikcije organizacije.",
+    "name": "Naziv",
+    "owner_email": "E-pošta vlasnika",
+    "owner_name": "Poslovni vlasnik",
+    "placed_on_market_at": "Datum stavljanja u uporabu",
+    "status": "Status"
+  },
+  "inherited": "(od organizacije)",
+  "lifecycle": {
+    "approvals": "{n}/{min} odobrenja",
+    "blocked": "Ova faza nije dostupna za sustave neprihvatljivog rizika.",
+    "cancel": "Povuci zahtjev",
+    "comment": "Komentar (obavezan kod odbijanja i vraćanja)",
+    "decide": {
+      "approve": "Odobri",
+      "reject": "Odbij",
+      "reservation": "Zabilježi rezervu",
+      "return": "Vrati na doradu"
+    },
+    "enforced": "Organizacija provodi faze u pristupniku",
+    "gate": {
+      "classification": "Klasifikacija (usklađenost)",
+      "production": "Odluka o produkciji (ovlašteno tijelo)",
+      "risk": "Procjena rizika (CRO)",
+      "technical": "Tehnički test (IT)"
+    },
+    "gateStatus": {
+      "approved": "odobrena",
+      "pending": "čeka",
+      "rejected": "odbijena",
+      "returned": "vraćena"
+    },
+    "gates": "Vrata odobrenja",
+    "history": "Povijest zahtjeva",
+    "legacy": "Prebačen u produkciju bez odobrenja pri uvođenju životnog ciklusa — za pregled.",
+    "noRights": "O ovim vratima odlučuje druga uloga.",
+    "notEnforced": "Faze se prate, ali ih pristupnik ne provodi (postavka organizacije)",
+    "note": "Obrazloženje (neobavezno)",
+    "pending": "Zahtjev za fazu „{stage}” čeka odobrenje",
+    "request": {
+      "pilot": "Zatraži pilot",
+      "production": "Zatraži produkciju"
+    },
+    "requestStatus": {
+      "approved": "odobren",
+      "cancelled": "povučen",
+      "pending": "čeka",
+      "rejected": "odbijen",
+      "returned": "vraćen"
+    },
+    "requestedBy": "podnio: {name}",
+    "selfConflict": "Ne možete odobriti ovaj zahtjev: vi ste podnositelj ili vlasnik sustava (maker–checker).",
+    "stage": "Faza",
+    "stages": {
+      "assessment": "U procjeni",
+      "pilot": "Pilot",
+      "production": "Produkcija",
+      "proposed": "Predložen",
+      "rejected": "Odbijen",
+      "retired": "Povučen"
+    },
+    "submit": "Pošalji zahtjev",
+    "templatesHint": "Vrata proizlaze iz predloška organizacije za razinu rizika {risk}.",
+    "title": "Životni ciklus"
+  },
+  "loading": "Učitavanje…",
+  "newButton": "+ Novi sustav",
+  "noRisk": "—",
+  "role": {
+    "both": "Dobavljač i subjekt koji uvodi sustav",
+    "deployer": "Subjekt koji uvodi sustav",
+    "provider": "Dobavljač",
+    "unknown": "nije utvrđena"
+  },
+  "search": "Pretraži — naziv, vlasnik, proces…",
+  "status": {
+    "active": "Aktivan",
+    "retired": "Povučen"
+  },
+  "subtitle": "Jedna primjena AI u jednom poslovnom procesu. Agenti pristupnika komponente su sustava; sustav bez agenta poznat je, ali nije nadziran.",
+  "title": "Inventar AI sustava",
+  "yesNo": {
+    "no": "ne",
+    "unknown": "nije utvrđeno",
+    "yes": "da"
+  }
+}

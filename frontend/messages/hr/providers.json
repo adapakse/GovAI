@@ -56,6 +56,33 @@
     "type": "Vrsta *"
   },
   "groupCount": "{count, plural, one {# pružatelj} few {# pružatelja} many {# pružatelja} other {# pružatelja}}",
+  "health": {
+    "auto": "automatski upravljaj stanjem",
+    "checkNow": "Provjeri sada",
+    "coveredAgent": "{name} → {provider} / {model}",
+    "failoverSummary": "Ako bi ovaj pružatelj pao: {covered} agenata ima pričuvnog pružatelja, {uncovered} ostaje bez, {unaffected} ga ne koristi.",
+    "failoverTest": "Test prebacivanja",
+    "failures": "{n} uzastopnih neuspjeha",
+    "hideHistory": "Sakrij povijest",
+    "history": "Povijest",
+    "lastProbe": "zadnja provjera {date}",
+    "modeProbe": "sonda svakih {s} s",
+    "modeTraffic": "procjena iz prometa (zadnjih 15 min)",
+    "noChecks": "Nema provjera.",
+    "noTraffic": "Premalo prometa za procjenu — uključite sondu ili pričekajte pozive.",
+    "probe": "sonda",
+    "reasons": {
+      "failover_disabled": "prebacivanje isključeno",
+      "no_alternative": "nema alternativnog pružatelja"
+    },
+    "sources": {
+      "manual": "ručno",
+      "probe": "sonda",
+      "traffic": "promet"
+    },
+    "title": "Zdravlje",
+    "uncoveredAgent": "{name} ({model}) — bez plana prebacivanja"
+  },
   "loading": "Učitavanje pružatelja...",
   "noResults": "Nema pružatelja koji odgovaraju upitu „{query}”.",
   "routingInfo": "<title>Logika usmjeravanja: </title>Svaki poziv agenta klasificira se prema osjetljivosti podataka (public → internal → confidential → privileged). Gateway odabire aktivnog, ispravnog pružatelja s najnižim prioritetom koji podržava potrebnu ili višu razinu. Povlašteni podaci (odvjetnička tajna) usmjeravaju se isključivo pružateljima on-prem.",

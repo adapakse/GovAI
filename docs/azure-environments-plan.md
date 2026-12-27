@@ -157,6 +157,8 @@ Key Vault `kv-govai`, referencje `keyvaultref:https://kv-govai.vault.azure.net/s
 | `database-admin-url` | `DATABASE_ADMIN_URL` (superużytkownik, ten sam host/port) | job `govai-migrate[-int]` |
 | `redis-url` | `REDIS_URL` = `redis://:<pw>@10.50.2.10:6379/0` (INT: `:6380`) | api, gateway |
 | `provider-keys-secret` | `PROVIDER_KEYS_SECRET` | api, gateway |
+
+SSO (048) nie wymaga nowego sekretu: sekret klienta OIDC organizacji szyfruje `PROVIDER_KEYS_SECRET`, stan logowania trzyma Redis. Zmienna (nie sekret) `SSO_REDIRECT_BASE` w `govai-api<sfx>` = publiczny adres panelu (adres powrotu od dostawcy tożsamości).
 | `anthropic-api-key` | `ANTHROPIC_API_KEY` | api, gateway |
 | `deepseek-api-key` | `DEEPSEEK_API_KEY` | gateway |
 

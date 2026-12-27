@@ -22,6 +22,154 @@
     "subtitle": "Radnje administratora platforme: osnivanje i promjene organizacija, resetiranja lozinki, ulasci u kontekst organizacija.",
     "title": "Dnevnik platforme"
   },
+  "catalog": {
+    "addressee": {
+      "both": "dobavljač i subjekt koji uvodi",
+      "deployer": "subjekt koji uvodi",
+      "provider": "dobavljač"
+    },
+    "cancel": "Odustani",
+    "changeKind": {
+      "changed": "izmijenjeno",
+      "date_shift": "pomaknut rok",
+      "editorial": "redakcijsko",
+      "new": "novo",
+      "relaxed": "ublaženo",
+      "unchanged": "nepromijenjeno",
+      "withdrawn": "povučeno"
+    },
+    "delete": "Obriši",
+    "deleteItemTitle": "Obrisati stavku?",
+    "documentsCount": "{n} dok.",
+    "download": "Preuzmi",
+    "edit": "Uredi",
+    "editItem": "Uređivanje stavke",
+    "empty": "Nema izdanja.",
+    "extract": {
+      "accept": "Prihvati",
+      "acceptEdited": "Prihvati s ispravkom",
+      "acceptRate": "{pct}% prihvaćeno bez ispravka",
+      "baseLatest": "posljednje objavljeno",
+      "baseRelease": "Osnovno izdanje",
+      "cols": {
+        "proposal": "Prijedlog",
+        "quote": "Citat iz akta",
+        "review": "Pregled"
+      },
+      "confidence": {
+        "high": "visoka",
+        "low": "niska",
+        "medium": "srednja"
+      },
+      "document": "Dokument izvora",
+      "edit": "Ispravi i prihvati",
+      "editNote": "Napomena recenzenta",
+      "editTitle": "Ispravak recenzenta",
+      "empty": "Nema ekstrakcija za ovo izdanje.",
+      "hint": "Model prima prethodno izdanje i tekst podijeljen na članke; svaki prijedlog ima citat provjeren znak po znak — stavke bez citata se odbijaju. Prihvaćanje stvara stavku izdanja; ispravak se računa kao ljudska promjena.",
+      "newKey": "novi zahtjev",
+      "noDocuments": "Nema učitanih dokumenata za izvore ove jurisdikcije — učitajte tekst akta u odjeljku „Pravni izvori”.",
+      "noItems": "Model nije predložio nijednu razliku.",
+      "reject": "Odbij",
+      "rejectNote": "razlog odbijanja",
+      "review": {
+        "accepted": "prihvaćeno",
+        "edited": "prihvaćeno s ispravkom",
+        "proposed": "za pregled",
+        "rejected": "odbijeno"
+      },
+      "run": "Pokreni ekstrakciju",
+      "running": "Analiza…",
+      "stats": "{items} prijedloga od {proposed} · odbijeno bez citata: {noQuote} · pogrešna shema: {schema}",
+      "status": {
+        "done": "dovršena",
+        "failed": "greška",
+        "running": "u tijeku"
+      },
+      "title": "Ekstrakcija razlika kataloga iz teksta akta (model)"
+    },
+    "fields": {
+      "effectiveFrom": "Vrijedi od",
+      "jurisdiction": "Jurisdikcija",
+      "notes": "Bilješka",
+      "preparedBy": "Pripremio/la",
+      "reviewedBy": "Pravni recenzent",
+      "title": "Naslov",
+      "version": "Verzija"
+    },
+    "informative": "informativno (bez izjave)",
+    "item": {
+      "article": "Članak",
+      "deadlineDays": "Rok (dani)",
+      "declKey": "Ključ izjave agenta",
+      "effectiveTo": "Vrijedi do",
+      "key": "Ključ",
+      "keyAuto": "izveden iz članka",
+      "quote": "Citat iz akta",
+      "quoteHint": "Doslovni ulomak pravnog akta — stavka bez citata ne bi smjela proći pregled.",
+      "riskLevel": "Razina rizika",
+      "severity": "Težina",
+      "supersedesHint": "prazno = isti ključ u prethodnom izdanju",
+      "supersedesKey": "Zamjenjuje (ključ)",
+      "text": "Tekst zahtjeva"
+    },
+    "itemCols": {
+      "addressee": "Adresat",
+      "change": "Vrsta promjene",
+      "effective": "Vrijedi",
+      "key": "Članak / ključ",
+      "title": "Zahtjev"
+    },
+    "itemsCount": "{n} stavki",
+    "lockedHint": "Objavljeno ili zamijenjeno izdanje — samo za čitanje. Daljnje promjene idu u novo izdanje.",
+    "newItem": "+ Stavka",
+    "newRelease": "+ Novo izdanje",
+    "newSource": "+ Izvor",
+    "noAccess": "Samo superadministrator platforme.",
+    "noDocuments": "Nema učitanih dokumenata.",
+    "noItems": "Ovo izdanje još nema stavki.",
+    "publish": "Objavi",
+    "publishConfirm": "Objavi",
+    "publishMessage": "Objava je nepovratna: izdanje dolazi do svih organizacija s ovom jurisdikcijom, prethodno izdanje se zamjenjuje, a izjave prelaze na nove verzije zahtjeva (izmijenjene i ublažene treba ponovno potvrditi). Unesite ime pravnog recenzenta.",
+    "publishTitle": "Objava izdanja {version}",
+    "published": "Objavljeno. Prenesene izjave: {moved}, za ponovnu potvrdu: {revalidation}.",
+    "publishedAt": "Objavljeno",
+    "reviewerPlaceholder": "npr. odvj. Anna Nowak",
+    "save": "Spremi",
+    "source": {
+      "authoritative": "službeni izvor",
+      "fetchNotes": "Kako dohvatiti sljedeću verziju",
+      "identifier": "Identifikator",
+      "key": "Ključ",
+      "kind": "Vrsta",
+      "nonAuthoritative": "komentar",
+      "publisher": "Izdavač",
+      "versionDate": "Datum verzije"
+    },
+    "sourceKind": {
+      "amending_regulation": "uredba o izmjeni",
+      "authority_notice": "priopćenje tijela",
+      "commentary": "komentar",
+      "consolidated_text": "pročišćeni tekst",
+      "implementing_act": "provedbeni akt",
+      "national_act": "nacionalni zakon",
+      "regulation": "uredba"
+    },
+    "sourcesHint": "Akti, pročišćeni tekstovi i priopćenja tijela s adresom objave; učitani tekst akta temelj je izdanja.",
+    "sourcesLabel": "Izvori",
+    "sourcesTitle": "Pravni izvori",
+    "status": {
+      "draft": "nacrt",
+      "in_review": "u pregledu",
+      "published": "objavljeno",
+      "superseded": "zamijenjeno"
+    },
+    "subtitle": "Verzionirani katalog po jurisdikciji: nacrt → pravni pregled → objava. Organizacije vide samo objavljena izdanja; objava prenosi izjave na nove verzije zahtjeva.",
+    "title": "Katalog zahtjeva — izdanja",
+    "toDraft": "Natrag u nacrt",
+    "toReview": "Na pravni pregled",
+    "upload": "Učitaj tekst"
+  },
   "tenants": {
     "actingExpired": "Sesija u kontekstu organizacije je istekla (60 minuta) — vraćeni ste na ploču platforme. Za nastavak ponovno uđite u organizaciju.",
     "actions": {
@@ -55,6 +203,14 @@
       "typeSlug": "Za potvrdu upišite slug organizacije: <code>{slug}</code>"
     },
     "demo": "demo",
+    "demoBank": {
+      "accounts": "Demo računi (lozinke vidljive samo sada)",
+      "confirmReset": "Ukloniti sve objekte bankovnog dema iz ove organizacije?",
+      "hint": "Zahtijeva demonstracijsku organizaciju s profilom „bank”. Pet sustava Meridian Bank, bankovne uloge, izjave, dokazi, mjere, rizici i zahtjev u tijeku.",
+      "reset": "Ukloni bankovni demo",
+      "seed": "Učitaj bankovni demo",
+      "seeded": "bankovni demo"
+    },
     "empty": "Nema organizacija",
     "form": {
       "adminEmail": "Adresa e-pošte",
@@ -80,17 +236,26 @@
       "slugPreview": "Poddomena organizacije: {slug}",
       "title": "Nova organizacija"
     },
+    "jurisdictions": "Jurisdikcije",
+    "jurisdictionsHint": "Kodovi odvojeni zarezom, npr. EU, PL. Nacionalni katalozi besplatan su dodatak koji se ovdje uključuje po organizaciji.",
     "loading": "Učitavanje...",
     "noAccess": "Ploča organizacija dostupna je samo administratoru platforme.",
     "own": "(vaša organizacija)",
+    "profile": "Profil",
+    "profiles": {
+      "bank": "banka",
+      "enterprise": "poduzeće",
+      "law_firm": "odvjetnički ured"
+    },
     "searchPlaceholder": "Pretraži po nazivu ili slugu...",
     "showDeleted": "Prikaži izbrisane ({count})",
+    "ssoBadge": "{provider}: potvrđeno {verified} od {domains} domena",
     "state": {
       "active": "Aktivna",
       "deleted": "Izbrisana",
       "suspended": "Suspendirana"
     },
-    "subtitle": "Organizacije (klijenti) platforme GovAI — osnivanje, suspenzija i ulazak u kontekst organizacije.",
+    "subtitle": "Organizacije (klijenti) platforme GOVai — osnivanje, suspenzija i ulazak u kontekst organizacije.",
     "suspendConfirm": {
       "confirm": "Suspendiraj",
       "message": "Suspendirati organizaciju {name}? Njezini se korisnici neće moći prijaviti, a pristupnik će odbijati pozive njezinih agenata do ponovne aktivacije.",
@@ -104,6 +269,7 @@
         "status": "Status",
         "user": "Korisnik"
       },
+      "domainVerified": "potvrđena",
       "empty": "Nema korisnika",
       "loading": "Učitavanje...",
       "never": "nikad",
@@ -112,13 +278,21 @@
         "message": "Dodijeliti novu privremenu lozinku korisniku {name} ({email})? Njegove trenutne sesije bit će prekinute.",
         "title": "Resetiranje lozinke"
       },
+      "resetMfa": "Poništi MFA",
+      "resetMfaConfirm": {
+        "message": "Račun {email} izgubit će aplikaciju za autentifikaciju i pričuvne kodove, a sve njegove sesije bit će završene. Ako je MFA obavezan, trebat će ga ponovno postaviti pri sljedećoj prijavi.",
+        "title": "Poništiti MFA?"
+      },
       "resetPassword": "Resetiraj lozinku",
       "secret": {
         "description": "Privremena lozinka za {email}. Korisnik će je promijeniti pri prvoj prijavi.",
         "label": "Privremena lozinka",
         "title": "Nova privremena lozinka"
       },
-      "title": "Korisnici organizacije {name}"
+      "ssoDomains": "Domene SSO",
+      "ssoExempt": "hitni slučajevi",
+      "title": "Korisnici organizacije {name}",
+      "verifyManually": "Potvrdi ručno"
     }
   }
 }

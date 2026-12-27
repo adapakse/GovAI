@@ -93,5 +93,35 @@
     "piiHistory": "+{count} nella cronologia",
     "piiTotalHint": "Nell’intera richiesta (con la cronologia): {count}",
     "show": "Mostra"
+  },
+  "trace": {
+    "attempt": "tentativo {kind}: {provider} / {model} → {result} {error}",
+    "callsCount": "{n} chiamate",
+    "failover": "failover {from} → {to} ({model})",
+    "incidents": "Incidenti",
+    "kinds": {
+      "attempt": "Tentativo presso il fornitore",
+      "event": "Evento",
+      "failover": "Failover",
+      "oversight": "Supervisione umana",
+      "pii": "Dati personali",
+      "policy": "Policy",
+      "tool_calls": "Strumenti nella risposta",
+      "tools_declared": "Strumenti nella richiesta"
+    },
+    "loading": "Caricamento cronologia…",
+    "observed": "osservato",
+    "observedNote": "Il gateway vede gli strumenti solo nel contenuto di richiesta e risposta — la loro esecuzione avviene all’esterno e non è verificata.",
+    "open": "Mostra cronologia",
+    "oversight": "supervisione: {status} {type}",
+    "pii": "{count} entità: {categories}",
+    "scope": "Ambito",
+    "scopes": {
+      "call": "chiamata",
+      "task": "attività"
+    },
+    "shadow": "modalità ombra",
+    "toolCalls": "chiamati dal modello: {list}",
+    "toolsDeclared": "dichiarati: {list}"
   }
 }

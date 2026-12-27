@@ -59,7 +59,7 @@
     "locked": "gesperrt",
     "overriddenHint": "Ihre Organisation hat den Standardwert der Plattform überschrieben.",
     "platformParam": "Plattformparameter",
-    "platformParamHint": "Technischer Parameter für alle Organisationen — nur der GovAI-Plattformadministrator kann ihn ändern.",
+    "platformParamHint": "Technischer Parameter für alle Organisationen — nur der GOVai-Plattformadministrator kann ihn ändern.",
     "range": "Bereich: {range}",
     "save": "✓ Speichern",
     "showHistory": "Verlauf",

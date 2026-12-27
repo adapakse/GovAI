@@ -56,6 +56,33 @@
     "type": "Type *"
   },
   "groupCount": "{count, plural, one {# fournisseur} other {# fournisseurs}}",
+  "health": {
+    "auto": "gérer l’état automatiquement",
+    "checkNow": "Vérifier maintenant",
+    "coveredAgent": "{name} → {provider} / {model}",
+    "failoverSummary": "Si ce fournisseur tombait : {covered} agents ont un fournisseur de secours, {uncovered} en sont privés, {unaffected} ne l’utilisent pas.",
+    "failoverTest": "Test de bascule",
+    "failures": "{n} échecs consécutifs",
+    "hideHistory": "Masquer l’historique",
+    "history": "Historique",
+    "lastProbe": "dernière vérification {date}",
+    "modeProbe": "sonde toutes les {s} s",
+    "modeTraffic": "évaluation du trafic (15 dernières min)",
+    "noChecks": "Aucune vérification.",
+    "noTraffic": "Trafic insuffisant pour évaluer — activez la sonde ou attendez des appels.",
+    "probe": "sonde",
+    "reasons": {
+      "failover_disabled": "bascule désactivée",
+      "no_alternative": "aucun fournisseur alternatif"
+    },
+    "sources": {
+      "manual": "manuel",
+      "probe": "sonde",
+      "traffic": "trafic"
+    },
+    "title": "Santé",
+    "uncoveredAgent": "{name} ({model}) — aucun plan de bascule"
+  },
   "loading": "Chargement des fournisseurs de modèles...",
   "noResults": "Aucun fournisseur de modèles correspondant à « {query} ».",
   "routingInfo": "<title>Logique de routage : </title>Chaque appel d’agent est classé selon la sensibilité des données (public → internal → confidential → privileged). La passerelle sélectionne le fournisseur actif et opérationnel ayant la priorité la plus basse qui prend en charge le niveau requis ou un niveau supérieur. Les données privilégiées (secret professionnel de l’avocat) sont acheminées exclusivement vers des fournisseurs on-prem.",

@@ -1,0 +1,71 @@
+{
+  "addressees": {
+    "both": "beide",
+    "deployer": "Betreiber",
+    "provider": "Anbieter"
+  },
+  "change_kinds": {
+    "changed": "geändert",
+    "date_shift": "Terminverschiebung",
+    "editorial": "redaktionell",
+    "new": "neu",
+    "relaxed": "gelockert",
+    "unchanged": "unverändert",
+    "withdrawn": "aufgehoben"
+  },
+  "errors": {
+    "report_not_available": "Der Auswirkungsbericht ist erst verfügbar, nachdem die Ausgabe in der Organisation angewendet wurde.",
+    "suggestion_closed": "Dieser Vorschlag wurde bereits geprüft.",
+    "suggestion_not_found": "Kein solcher Vorschlag."
+  },
+  "overall": {
+    "compliant": "konform",
+    "gaps": "Lücken",
+    "unknown": "nicht bewertet",
+    "upcoming_gaps": "kommende Lücken"
+  },
+  "remap": {
+    "action_description": "Vom Modell nach Anwendung der Ausgabe {jurisdiction}/{version} ({article}) vorgeschlagene Maßnahme; ausführende Rolle: {role}. Von Compliance angenommen."
+  },
+  "report": {
+    "actions_title": "Neue Abhilfemaßnahmen",
+    "changes_title": "Änderungen in der Ausgabe",
+    "cols": {
+      "action": "Maßnahme",
+      "addressee": "Adressat",
+      "after": "Nachher",
+      "article": "Artikel",
+      "before": "Vorher",
+      "change": "Änderung",
+      "due": "Termin",
+      "effective": "Ab",
+      "identifier": "Kennung",
+      "indicator": "Kennzahl",
+      "new_gaps": "Neue Lücken",
+      "other": "Sonstige",
+      "owner": "Verantwortlich",
+      "publisher": "Herausgeber",
+      "quote": "Zitat",
+      "requirement": "Anforderung",
+      "revalidate": "Zu validieren",
+      "severity": "Schwere",
+      "source": "Quelle",
+      "status": "Status",
+      "system": "System",
+      "version_date": "Fassung vom"
+    },
+    "footer": "Erstellt mit GOVai aus den eingefrorenen Rollout-Daten der Ausgabe {release_id}. Der Bericht gibt den Stand am Tag der Anwendung wieder; die Daten können nicht bearbeitet werden.",
+    "kpi": {
+      "compliant_share": "Anteil der Systeme ohne Lücken",
+      "gaps": "Lücken gesamt",
+      "needs_revalidation": "Erneut zu validierende Erklärungen"
+    },
+    "kpi_title": "Kennzahlen vorher und nachher",
+    "meta": "{org} · Ausgabe: {release} · veröffentlicht {published} · angewendet {applied} · Prüfer der Ausgabe: {reviewer}",
+    "none": "Keine Einträge.",
+    "sources_title": "Rechtsquellen",
+    "summary": "Die Ausgabe betraf {affected} von {total} KI-Systemen: {deltas} Unterschiede, davon {new_gaps} neue Lücken, {revalidate} erneut zu validierende Erklärungen, {reviews} Vorschläge zur Überprüfung der Klassifizierung, {shifts} Terminverschiebungen und {relaxed} Lockerungen oder Aufhebungen.",
+    "systems_title": "KI-Systeme mit Unterschieden",
+    "title": "Auswirkungsbericht Rechtsänderung — {jurisdiction}/{version}"
+  }
+}

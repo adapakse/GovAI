@@ -1,0 +1,35 @@
+{
+  "committee_defaults": {
+    "audit": "Comité d’audit",
+    "board_bank": "Conseil de surveillance",
+    "board_law_firm": "Direction du cabinet",
+    "monthly": "mensuel",
+    "quarterly": "trimestriel",
+    "risk": "Comité des risques"
+  },
+  "errors": {
+    "already_superseded": "Cette décision a déjà été remplacée.",
+    "board_close_only": "Seul le conseil peut clore une question du conseil.",
+    "close_forbidden": "L’auteur ou le destinataire clôt le fil.",
+    "commitment_source_required": "Un engagement doit découler d’une décision ou d’un fil.",
+    "committee_not_found": "Comité introuvable.",
+    "forbidden": "Vous n’êtes pas autorisé à effectuer cette action.",
+    "invalid_addressee": "Destinataire invalide.",
+    "invalid_body": "Organe inconnu.",
+    "invalid_filter": "Filtre de systèmes inconnu.",
+    "invalid_kind": "Type de fil inconnu.",
+    "invalid_mandate": "Mandat du comité inconnu.",
+    "invalid_member": "Membre du comité invalide.",
+    "invalid_object": "Type d’objet inconnu.",
+    "invalid_outcome": "Issue de décision inconnue.",
+    "invalid_reference": "Lien invalide.",
+    "invalid_status": "Statut invalide.",
+    "name_mandate_required": "Indiquez le nom et le mandat du comité.",
+    "not_answered": "Une question du conseil ne se clôt qu’après réponse.",
+    "not_found": "Fil introuvable.",
+    "object_not_found": "Objet introuvable dans l’organisation.",
+    "stance_only_for_opinion": "La position ne concerne que l’avis indépendant.",
+    "stance_required": "Un avis indépendant exige une position (accord, réserves, désaccord).",
+    "thread_closed": "Le fil est clos."
+  }
+}

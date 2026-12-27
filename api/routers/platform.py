@@ -13,6 +13,9 @@ Każda zmiana (create/patch/delete/reset/enter) trafia do platform_audit_log.
   POST   /platform/tenants/{id}/users/{user_id}/reset-password
   POST   /platform/tenants/{id}/enter
   GET    /platform/audit?limit=
+  GET    /platform/tenants/{id}/sso                       status SSO i domeny organizacji (048)
+  POST   /platform/tenants/{id}/sso/domains/{d}/verify    ręczna weryfikacja domeny (048)
+  POST   /platform/tenants/{id}/users/{user_id}/mfa/reset reset MFA konta (048)
 """
 from __future__ import annotations
 
@@ -24,16 +27,18 @@ import asyncpg
 from fastapi import APIRouter, Depends, HTTPException, Query
 from pydantic import BaseModel, field_validator
 
-from database import platform_db
+from database import platform_db, tenant_db
 from dependencies.auth import CurrentUser, require_super_admin
 from i18n import LOCALES, is_locale, t
 from repositories import platform_repository as platform_repo
-from services import settings_service
+from repositories import sso_repository as sso_repo
+from services import demo_bank, settings_service
 from services.auth_service import (
     ACT_TOKEN_MINUTES, change_password, create_access_token, create_user,
     generate_temporary_password,
 )
 from services.tenant_host import is_valid_slug
+from routers.ai_systems import _validate_jurisdictions
 
 logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/platform", tags=["platform"])
@@ -82,6 +87,11 @@ class TenantCreate(BaseModel):
 class TenantUpdate(BaseModel):
     name: Optional[str] = None
     status: Optional[Literal["active", "suspended"]] = None
+    # profil szablonów ról i bramek (031/034/038): zmiana przebudowuje role i szablony akceptacji
+    profile: Optional[Literal["law_firm", "bank", "enterprise"]] = None
+    # organizacja demonstracyjna (symulator, posiew danych)
+    is_demo: Optional[bool] = None
+    jurisdictions: Optional[list[str]] = None
 
     @field_validator("name")
     @classmethod
@@ -110,6 +120,7 @@ def _tenant_dict(row) -> dict:
     for k in ("users_count", "agents_count"):
         if k in d:
             d[k] = int(d[k] or 0)
+    d["jurisdictions"] = list(row["jurisdictions"]) if "jurisdictions" in row.keys() and row["jurisdictions"] else ["EU"]
     return d
 
 
@@ -137,7 +148,13 @@ async def _existing_tenant(tenant_id: str):
 async def list_tenants(user: CurrentUser = Depends(require_super_admin)):
     async with platform_db():
         rows = await platform_repo.list_tenants()
-    return [_tenant_dict(r) for r in rows]
+        sso_status = await sso_repo.sso_status_platform()
+    out = []
+    for r in rows:
+        d = _tenant_dict(r)
+        d["sso"] = _sso_status(sso_status.get(d["id"]))
+        out.append(d)
+    return out
 
 
 @router.post("/tenants", status_code=201)
@@ -198,10 +215,17 @@ async def update_tenant(tenant_id: str, body: TenantUpdate, user: CurrentUser = 
             raise HTTPException(400, t("platform.errors.tenant_deleted"))
         if body.status == "suspended" and str(existing["id"]) == user.home_tenant_id:
             raise HTTPException(400, t("platform.errors.cannot_suspend_own"))
-        if body.name is None and body.status is None:
+        jurisdictions = None
+        if body.jurisdictions is not None:
+            try:
+                jurisdictions = _validate_jurisdictions(body.jurisdictions) or ["EU"]
+            except ValueError as exc:
+                raise HTTPException(400, str(exc)) from exc
+        if body.name is None and body.status is None and body.profile is None and body.is_demo is None and jurisdictions is None:
             return _tenant_dict(existing)
-        row = await platform_repo.update_tenant(str(existing["id"]), body.name, body.status)
-        changes = {k: v for k, v in (("name", body.name), ("status", body.status)) if v is not None}
+        row = await platform_repo.update_tenant(str(existing["id"]), body.name, body.status, body.profile, body.is_demo, jurisdictions)
+        changes = {k: v for k, v in (("name", body.name), ("status", body.status), ("profile", body.profile), ("is_demo", body.is_demo),
+                                     ("jurisdictions", jurisdictions)) if v is not None}
         await _audit(user, "tenant.update", str(existing["id"]), {
             "slug": existing["slug"], "changes": changes,
             "previous": {k: existing[k] for k in changes},
@@ -298,3 +322,96 @@ async def platform_audit(
     async with platform_db():
         rows = await platform_repo.list_audit(limit)
     return [_jsonable(r) for r in rows]
+
+
+# ── Dane demo banku (038) ─────────────────────────────────────────────────────
+
+@router.post("/tenants/{tenant_id}/demo/bank", status_code=201)
+async def seed_bank_demo(tenant_id: str, user: CurrentUser = Depends(require_super_admin)):
+    """Posiew zestawu „Meridian Bank” (5 systemów, role bankowe, deklaracje, dowody, działania, ryzyka, wniosek)
+    w organizacji demonstracyjnej o profilu bank. Hasła kont demo zwracane są tylko w tej odpowiedzi."""
+    async with platform_db():
+        existing = await _existing_tenant(tenant_id)
+        if existing["deleted_at"] is not None:
+            raise HTTPException(400, t("platform.errors.tenant_deleted"))
+        if not existing["is_demo"] or existing["profile"] != "bank":
+            raise HTTPException(409, t("platform.errors.demo_bank_requires_demo_bank_tenant"))
+        if existing["demo_dataset"] == "bank":
+            raise HTTPException(409, t("platform.errors.demo_bank_already_seeded"))
+    async with tenant_db(str(existing["id"])):
+        result = await demo_bank.seed(str(existing["id"]), user.id)
+    async with platform_db():
+        await platform_repo.set_demo_dataset(str(existing["id"]), "bank")
+        await _audit(user, "tenant.demo_bank_seed", str(existing["id"]), {"slug": existing["slug"], "systems": result.get("systems", 0),
+                                                                           "users": result.get("users", 0)})
+    return result
+
+
+@router.delete("/tenants/{tenant_id}/demo/bank")
+async def reset_bank_demo(tenant_id: str, user: CurrentUser = Depends(require_super_admin)):
+    """Usuwa obiekty posiane przez zestaw banku (agenci, systemy, konta demo); administratorzy zostają."""
+    async with platform_db():
+        existing = await _existing_tenant(tenant_id)
+        if existing["demo_dataset"] != "bank":
+            raise HTTPException(409, t("platform.errors.demo_bank_not_seeded"))
+    async with tenant_db(str(existing["id"])):
+        result = await demo_bank.reset(str(existing["id"]))
+    async with platform_db():
+        await platform_repo.set_demo_dataset(str(existing["id"]), None)
+        await _audit(user, "tenant.demo_bank_reset", str(existing["id"]), {"slug": existing["slug"], **result})
+    return result
+
+
+# ── SSO i MFA organizacji (048) ────────────────────────────────────────────────
+
+def _sso_status(st) -> Optional[dict]:
+    if not st:
+        return None
+    return {k: (int(v) if k in ("domains", "verified") else v) for k, v in st.items()}
+
+
+@router.get("/tenants/{tenant_id}/sso")
+async def tenant_sso(tenant_id: str, user: CurrentUser = Depends(require_super_admin)):
+    async with platform_db():
+        existing = await _existing_tenant(tenant_id)
+        status_map = await sso_repo.sso_status_platform()
+        domains = await sso_repo.tenant_domains_platform(str(existing["id"]))
+    return {
+        "sso": _sso_status(status_map.get(str(existing["id"]))),
+        "domains": [{"id": str(d["id"]), "domain": d["domain"], "verified": d["verified"],
+                     "verified_at": d["verified_at"].isoformat() if d["verified_at"] else None,
+                     "verified_by": d["verified_by"]} for d in domains],
+    }
+
+
+@router.post("/tenants/{tenant_id}/sso/domains/{domain_id}/verify")
+async def verify_tenant_domain(tenant_id: str, domain_id: str, user: CurrentUser = Depends(require_super_admin)):
+    """Ręczne potwierdzenie domeny przez super-admina (np. gdy klient nie może dodać rekordu TXT)."""
+    async with platform_db():
+        existing = await _existing_tenant(tenant_id)
+        domain = await sso_repo.verify_domain_platform(str(existing["id"]), _valid_uuid(domain_id), user.email)
+        if not domain:
+            raise HTTPException(404, t("sso.errors.domain_not_found"))
+        await _audit(user, "tenant.sso_domain_verify", str(existing["id"]), {"slug": existing["slug"], "domain": domain})
+    return {"verified": True, "domain": domain}
+
+
+@router.post("/tenants/{tenant_id}/users/{user_id}/mfa/reset")
+async def reset_tenant_user_mfa(tenant_id: str, user_id: str, user: CurrentUser = Depends(require_super_admin)):
+    """Reset MFA (zgubiony telefon i kody zapasowe): sekret i kody usunięte, sesje unieważnione. Konto, które musi
+    mieć MFA, przy następnym logowaniu przechodzi konfigurację od nowa."""
+    from services.auth_service import revoke_all_user_tokens
+    async with platform_db():
+        existing = await _existing_tenant(tenant_id)
+        target = await platform_repo.tenant_user(str(existing["id"]), _valid_uuid(user_id))
+        if not target:
+            raise HTTPException(404, t("auth.errors.user_not_found"))
+        await sso_repo.clear_mfa(str(target["id"]))
+        await revoke_all_user_tokens(str(target["id"]))
+        await sso_repo.log_event(str(existing["id"]), str(target["id"]), target["email"], "mfa_reset", "ok",
+                                 f"by {user.email}", None)
+        await _audit(user, "user.mfa_reset", str(existing["id"]), {
+            "slug": existing["slug"], "user_id": str(target["id"]), "email": target["email"],
+        })
+    logger.info("Reset MFA %s (%s) przez %s", target["email"], existing["slug"], user.email)
+    return {"mfa_enabled": False}

@@ -4,9 +4,9 @@
     "blocked": "🚫 Blocat: {reason}",
     "clear": "Ștergeți",
     "connectionError": "Eroare de conexiune: {error}",
-    "defaultBlockReason": "Politica de securitate GovAI",
-    "emptyHint": "Introduceți un mesaj mai jos — acesta va fi procesat de GovAI Gateway (scanare date personale → politici → {model})",
-    "pipeline": "Chat liber · GovAI Gateway → scanare date personale → politici → {model}",
+    "defaultBlockReason": "Politica de securitate GOVai",
+    "emptyHint": "Introduceți un mesaj mai jos — acesta va fi procesat de GOVai Gateway (scanare date personale → politici → {model})",
+    "pipeline": "Chat liber · GOVai Gateway → scanare date personale → politici → {model}",
     "placeholder": "Scrieți un mesaj către agent...",
     "sectionTitle": "Chat liber — apel direct prin Gateway",
     "send": "Trimiteți ▶"
@@ -68,8 +68,8 @@
         "title": "Coada de supraveghere (art. 14)"
       },
       "7": {
-        "desc": "Selectați agentul DeepSeek și scrieți orice mesaj. GovAI interceptează traficul, scanează datele personale și verifică politicile — identic ca pentru Claude.",
-        "title": "Testați DeepSeek prin GovAI"
+        "desc": "Selectați agentul DeepSeek și scrieți orice mesaj. GOVai interceptează traficul, scanează datele personale și verifică politicile — identic ca pentru Claude.",
+        "title": "Testați DeepSeek prin GOVai"
       }
     },
     "title": "📋 Ghid demo — 7 pași"
@@ -99,6 +99,6 @@
     "statusSeeded": "● Populat",
     "title": "Date demo (30 de zile istorice)"
   },
-  "subtitle": "Fiecare apel trece prin GovAI Gateway → scanare date personale → motorul de politici → model AI. Rezultatele sunt vizibile în Jurnal și în coada de Supraveghere.",
+  "subtitle": "Fiecare apel trece prin GOVai Gateway → scanare date personale → motorul de politici → model AI. Rezultatele sunt vizibile în Jurnal și în coada de Supraveghere.",
   "title": "Simulator de agenți AI"
 }

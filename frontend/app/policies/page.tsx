@@ -7,8 +7,9 @@ import SearchBox from '@/components/SearchBox';
 import { matchesQuery } from '@/lib/search';
 import { useAuth } from '@/components/AuthProvider';
 import PlatformBadge from '@/components/PlatformBadge';
+import PolicySimulator from '@/components/PolicySimulator';
 
-type Tab = 'rules' | 'aiact';
+type Tab = 'rules' | 'aiact' | 'simulator';
 
 const RISK_ORDER: RiskLevel[] = ['unacceptable', 'high', 'limited', 'minimal'];
 
@@ -575,6 +576,9 @@ function RequirementRow({ req, onChanged }: { req: AiActRequirement; onChanged: 
           <span className="text-xs font-mono font-bold text-teal">{req.article_ref}</span>
           <span className="text-sm font-semibold text-white">{req.requirement_title}</span>
           {req.is_platform && <PlatformBadge />}
+          {req.release_version && <span className="text-[10px] px-1.5 py-0.5 rounded border border-blue/30 text-mgray">{req.jurisdiction}/{req.release_version}</span>}
+          {req.upcoming && req.effective_from && <span className="text-[10px] px-1.5 py-0.5 rounded border border-blue-700 text-blue-300 bg-blue-900/20">{t('requirement.upcoming', { date: req.effective_from })}</span>}
+          {req.informative && <span className="text-[10px] px-1.5 py-0.5 rounded border border-mgray/40 text-mgray">{t('requirement.informative')}</span>}
           <span className={`text-[10px] px-1.5 py-0.5 rounded ${SEVERITY_BADGE[req.default_severity]}`}>
             {t.has(`severity.${req.default_severity}`) ? t(`severity.${req.default_severity}`) : req.default_severity}
           </span>
@@ -662,7 +666,7 @@ export default function PoliciesPage() {
 
       {/* Zakładki */}
       <div className="flex gap-1 border-b border-blue/20">
-        {([['rules', t('tabs.rules')], ['aiact', t('tabs.aiact')]] as const).map(([id, label]) => (
+        {([['rules', t('tabs.rules')], ['aiact', t('tabs.aiact')], ['simulator', t('tabs.simulator')]] as const).map(([id, label]) => (
           <button
             key={id}
             onClick={() => setTab(id)}
@@ -679,6 +683,8 @@ export default function PoliciesPage() {
 
       {loading ? (
         <div className="text-mgray animate-pulse py-8">{t('loading')}</div>
+      ) : tab === 'simulator' ? (
+        <PolicySimulator />
       ) : tab === 'rules' ? (
 
         /* ── TAB: Reguły ── */

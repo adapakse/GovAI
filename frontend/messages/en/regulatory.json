@@ -1,0 +1,166 @@
+{
+  "changes": {
+    "action": "action: {status}",
+    "all": "all",
+    "announcedAt": "announced {date}",
+    "clearRelease": "all releases",
+    "cols": {
+      "deltas": "Changes",
+      "published": "Published",
+      "release": "Release",
+      "status": "Status",
+      "systems": "Systems"
+    },
+    "count": "{n} changes",
+    "effectiveFrom": "effective from {date}",
+    "empty": "No changes for the selected filters.",
+    "filterKind": "Kind",
+    "noReleases": "No release has been applied in this organisation yet.",
+    "releasesTitle": "Releases",
+    "subtitle": "Requirements catalog releases applied in the organisation and their effects per AI system.",
+    "title": "Regulatory changes"
+  },
+  "kinds": {
+    "changed_revalidate": "revalidation needed",
+    "classification_review": "classification review proposed",
+    "date_shift": "date shifted",
+    "new_gap": "new gap",
+    "relaxed": "relaxed",
+    "withdrawn": "withdrawn"
+  },
+  "notifications": {
+    "audience": {
+      "commitment_overdue": "commitment",
+      "compliance": "Compliance",
+      "executive": "executive",
+      "incident": "incident",
+      "kri": "KRI",
+      "owner": "system owner",
+      "policy_tests": "policies",
+      "provider_health": "providers",
+      "risk": "risk",
+      "technical": "IT",
+      "thread_due": "due date",
+      "thread_new": "thread",
+      "thread_reply": "reply"
+    },
+    "emailed": "e-mail sent",
+    "empty": "No notifications.",
+    "kinds": {
+      "announced": "Upcoming regulatory changes — {jurisdiction}/{version}",
+      "applied": "Regulatory changes applied — {jurisdiction}/{version}",
+      "commitment_overdue": "Commitment overdue: {title}",
+      "escalated": "Incident {number} escalated: {title}",
+      "incident": "Incident {number}: {title}",
+      "kri": "Risk indicator breaches ({total})",
+      "provider_recovered": "Provider {name} healthy again",
+      "provider_unhealthy": "Provider {name} unavailable",
+      "tests_failed": "{failed} policy test cases failing",
+      "thread_due": "Thread overdue: {title}",
+      "thread_new": "New thread: {title}",
+      "thread_reply": "Reply in thread: {title}"
+    },
+    "markAll": "Mark all as read",
+    "markRead": "Mark as read",
+    "subtitle": "{unread} unread",
+    "summary": {
+      "announced": "{title} — applied after the announcement window; review the changes early.",
+      "commitment": "Owner: {name} · due {due}",
+      "compliance": "{title}: {total} changes across {systems} systems — new obligations have actions, changed ones need revalidation.",
+      "executive": "{title}: {total} changes, {systems} systems affected — decisions required.",
+      "incident": "Severity: {severity} · system: {system}",
+      "kri": "{total} new breaches, {critical} critical — triage in Risk indicators.",
+      "owner": "{title}: {total} items to declare or revalidate in your systems.",
+      "policy_tests": "After a change of policies or a PII profile, {failed} of {total} test cases stopped passing.",
+      "provider_health": "{name}: state changed based on: {source}; error: {error}. The gateway skips an unhealthy provider and fails traffic over.",
+      "risk": "{title}: new critical requirements in production or classification review proposals ({total} changes).",
+      "technical": "{title}: technical requirement changes ({total}).",
+      "thread": "About: {name} · due {due}"
+    },
+    "threads": "Threads for me",
+    "title": "Notifications"
+  },
+  "remap": {
+    "acceptHigh": "Accept high-confidence items",
+    "acceptPicked": "Accept selected ({n})",
+    "actionCreated": "action created",
+    "applies": {
+      "false": "does not apply",
+      "true": "applies",
+      "unknown": "passport data missing"
+    },
+    "confidence": {
+      "high": "high confidence",
+      "low": "low confidence",
+      "medium": "medium confidence"
+    },
+    "decision": {
+      "accepted": "accepted",
+      "changed_by_human": "changed by human"
+    },
+    "declaration": {
+      "closed": "gap closes",
+      "keep": "declaration current",
+      "new_gap": "new gap",
+      "revalidate": "to revalidate"
+    },
+    "deterministic": "by applicability rule",
+    "dismiss": "Dismiss",
+    "hideClosed": "Hide reviewed",
+    "hint": "After the release was applied, the model prepared a proposal for each affected system: what applies, which declarations need revalidation, what actions follow. Nothing changes until Compliance accepts it; the risk level never changes automatically.",
+    "humanRate": "{pct}% of items changed by a human",
+    "nonePending": "No proposals awaiting review.",
+    "note": "Note",
+    "notePlaceholder": "Decision note (required when dismissing)",
+    "openSystem": "System card →",
+    "overridden": "model overridden by rule",
+    "riskReview": "classification review proposed",
+    "roles": {
+      "business": "business",
+      "compliance": "compliance",
+      "it": "IT"
+    },
+    "showClosed": "Show reviewed ({n})",
+    "stats": "{n} items · {high} high confidence · {overridden} overridden by rule · {unknown} missing data",
+    "status": {
+      "applied": "accepted",
+      "dismissed": "dismissed",
+      "pending_review": "awaiting review"
+    },
+    "title": "Remapping proposals (model)"
+  },
+  "report": {
+    "pdf": "PDF report"
+  },
+  "rollouts": {
+    "cols": {
+      "deltas": "Changes",
+      "status": "Status",
+      "systems": "Systems",
+      "tenant": "Organisation",
+      "updated": "Updated"
+    },
+    "empty": "No organisation has been covered by this release yet.",
+    "ran": "Run: {applied} applied · {announced} announced · {failed} failed · {emails} e-mails",
+    "retry": "Retry",
+    "run": "Run now",
+    "status": {
+      "announced": "announced",
+      "applied": "applied",
+      "failed": "failed",
+      "pending": "pending"
+    },
+    "title": "Rollout to organisations"
+  },
+  "system": {
+    "empty": "No catalog release has changed this system’s obligations yet.",
+    "overall": {
+      "compliant": "compliant",
+      "gaps": "gaps",
+      "unknown": "not assessed",
+      "upcoming_gaps": "upcoming gaps"
+    },
+    "snapshot": "latest snapshot {version}: {overall} · gaps {gaps} · upcoming {upcoming} · {date}",
+    "title": "Regulatory changes"
+  }
+}

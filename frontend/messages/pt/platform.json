@@ -22,6 +22,154 @@
     "subtitle": "Operações dos administradores da plataforma: criação e alteração de organizações, reposição de palavras-passe, entrada no contexto de organizações.",
     "title": "Registo da plataforma"
   },
+  "catalog": {
+    "addressee": {
+      "both": "fornecedor e responsável pela implantação",
+      "deployer": "responsável pela implantação",
+      "provider": "fornecedor"
+    },
+    "cancel": "Cancelar",
+    "changeKind": {
+      "changed": "alterado",
+      "date_shift": "prazo adiado",
+      "editorial": "editorial",
+      "new": "novo",
+      "relaxed": "flexibilizado",
+      "unchanged": "sem alterações",
+      "withdrawn": "retirado"
+    },
+    "delete": "Eliminar",
+    "deleteItemTitle": "Eliminar o item?",
+    "documentsCount": "{n} doc.",
+    "download": "Transferir",
+    "edit": "Editar",
+    "editItem": "Editar item",
+    "empty": "Sem edições.",
+    "extract": {
+      "accept": "Aceitar",
+      "acceptEdited": "Aceitar com correção",
+      "acceptRate": "{pct}% aceites sem correção",
+      "baseLatest": "última publicada",
+      "baseRelease": "Edição base",
+      "cols": {
+        "proposal": "Proposta",
+        "quote": "Citação do ato",
+        "review": "Análise"
+      },
+      "confidence": {
+        "high": "elevada",
+        "low": "baixa",
+        "medium": "média"
+      },
+      "document": "Documento da fonte",
+      "edit": "Corrigir e aceitar",
+      "editNote": "Nota do revisor",
+      "editTitle": "Correção do revisor",
+      "empty": "Sem extrações para esta edição.",
+      "hint": "O modelo recebe a edição anterior e o texto dividido em artigos; cada proposta tem uma citação verificada carácter a carácter — itens sem citação são rejeitados. A aceitação cria um item da edição; uma correção conta como alteração humana.",
+      "newKey": "novo requisito",
+      "noDocuments": "Não há documentos carregados para as fontes desta jurisdição — carregue o texto do ato em «Fontes jurídicas».",
+      "noItems": "O modelo não propôs diferenças.",
+      "reject": "Rejeitar",
+      "rejectNote": "motivo da rejeição",
+      "review": {
+        "accepted": "aceite",
+        "edited": "aceite com correção",
+        "proposed": "por analisar",
+        "rejected": "rejeitada"
+      },
+      "run": "Executar extração",
+      "running": "A analisar…",
+      "stats": "{items} propostas de {proposed} · rejeitadas sem citação: {noQuote} · esquema inválido: {schema}",
+      "status": {
+        "done": "concluída",
+        "failed": "erro",
+        "running": "em curso"
+      },
+      "title": "Extração das diferenças do catálogo a partir do texto do ato (modelo)"
+    },
+    "fields": {
+      "effectiveFrom": "Em vigor desde",
+      "jurisdiction": "Jurisdição",
+      "notes": "Notas",
+      "preparedBy": "Preparado por",
+      "reviewedBy": "Revisor jurídico",
+      "title": "Título",
+      "version": "Versão"
+    },
+    "informative": "informativo (sem declaração)",
+    "item": {
+      "article": "Artigo",
+      "deadlineDays": "Prazo (dias)",
+      "declKey": "Chave de declaração do agente",
+      "effectiveTo": "Em vigor até",
+      "key": "Chave",
+      "keyAuto": "derivada do artigo",
+      "quote": "Citação do ato",
+      "quoteHint": "Excerto literal do ato jurídico — um item sem citação não deve passar a revisão.",
+      "riskLevel": "Nível de risco",
+      "severity": "Gravidade",
+      "supersedesHint": "vazio = mesma chave na edição anterior",
+      "supersedesKey": "Substitui (chave)",
+      "text": "Texto do requisito"
+    },
+    "itemCols": {
+      "addressee": "Destinatário",
+      "change": "Tipo de alteração",
+      "effective": "Vigência",
+      "key": "Artigo / chave",
+      "title": "Requisito"
+    },
+    "itemsCount": "{n} itens",
+    "lockedHint": "Edição publicada ou substituída — só de leitura. Alterações posteriores vão para uma nova edição.",
+    "newItem": "+ Item",
+    "newRelease": "+ Nova edição",
+    "newSource": "+ Fonte",
+    "noAccess": "Apenas o superadministrador da plataforma.",
+    "noDocuments": "Sem documentos carregados.",
+    "noItems": "Esta edição ainda não tem itens.",
+    "publish": "Publicar",
+    "publishConfirm": "Publicar",
+    "publishMessage": "A publicação é irreversível: a edição chega a todas as organizações desta jurisdição, a edição anterior é substituída e as declarações passam para as novas versões dos requisitos (as alteradas e flexibilizadas exigem revalidação). Indique o nome do revisor jurídico.",
+    "publishTitle": "Publicar a edição {version}",
+    "published": "Publicada. Declarações transferidas: {moved}, a revalidar: {revalidation}.",
+    "publishedAt": "Publicado",
+    "reviewerPlaceholder": "p. ex. Dra. Anna Nowak",
+    "save": "Guardar",
+    "source": {
+      "authoritative": "fonte oficial",
+      "fetchNotes": "Como obter a versão seguinte",
+      "identifier": "Identificador",
+      "key": "Chave",
+      "kind": "Tipo",
+      "nonAuthoritative": "comentário",
+      "publisher": "Editor",
+      "versionDate": "Data da versão"
+    },
+    "sourceKind": {
+      "amending_regulation": "regulamento modificativo",
+      "authority_notice": "comunicação da autoridade",
+      "commentary": "comentário",
+      "consolidated_text": "texto consolidado",
+      "implementing_act": "ato de execução",
+      "national_act": "lei nacional",
+      "regulation": "regulamento"
+    },
+    "sourcesHint": "Atos, textos consolidados e comunicações das autoridades com o endereço de publicação; o texto carregado do ato é a base de uma edição.",
+    "sourcesLabel": "Fontes",
+    "sourcesTitle": "Fontes jurídicas",
+    "status": {
+      "draft": "rascunho",
+      "in_review": "em revisão",
+      "published": "publicada",
+      "superseded": "substituída"
+    },
+    "subtitle": "Catálogo versionado por jurisdição: rascunho → revisão jurídica → publicação. As organizações só veem edições publicadas; a publicação transfere as declarações para as novas versões dos requisitos.",
+    "title": "Catálogo de requisitos — edições",
+    "toDraft": "Voltar a rascunho",
+    "toReview": "Enviar para revisão jurídica",
+    "upload": "Carregar texto"
+  },
   "tenants": {
     "actingExpired": "A sessão no contexto da organização expirou (60 minutos) — regressou ao painel da plataforma. Entre novamente na organização para continuar.",
     "actions": {
@@ -55,6 +203,14 @@
       "typeSlug": "Para confirmar, introduza o slug da organização: <code>{slug}</code>"
     },
     "demo": "demo",
+    "demoBank": {
+      "accounts": "Contas demo (palavras-passe visíveis só agora)",
+      "confirmReset": "Remover todos os objetos da demo bancária desta organização?",
+      "hint": "Requer uma organização demo com o perfil «bank». Cinco sistemas Meridian Bank, funções bancárias, declarações, evidências, ações, riscos e um pedido em curso.",
+      "reset": "Remover demo bancária",
+      "seed": "Carregar demo bancária",
+      "seeded": "demo bancária"
+    },
     "empty": "Sem organizações",
     "form": {
       "adminEmail": "Endereço de e-mail",
@@ -80,17 +236,26 @@
       "slugPreview": "Subdomínio da organização: {slug}",
       "title": "Nova organização"
     },
+    "jurisdictions": "Jurisdições",
+    "jurisdictionsHint": "Códigos separados por vírgulas, p. ex. EU, PL. Os catálogos nacionais são um complemento gratuito ativado aqui por organização.",
     "loading": "A carregar...",
     "noAccess": "O painel de organizações está disponível apenas para o administrador da plataforma.",
     "own": "(a sua organização)",
+    "profile": "Perfil",
+    "profiles": {
+      "bank": "banco",
+      "enterprise": "empresa",
+      "law_firm": "escritório de advogados"
+    },
     "searchPlaceholder": "Pesquisar por nome ou slug...",
     "showDeleted": "Mostrar eliminadas ({count})",
+    "ssoBadge": "{provider}: {verified} de {domains} domínios verificados",
     "state": {
       "active": "Ativa",
       "deleted": "Eliminada",
       "suspended": "Suspensa"
     },
-    "subtitle": "Organizações (clientes) da plataforma GovAI — criação, suspensão e entrada no contexto de uma organização.",
+    "subtitle": "Organizações (clientes) da plataforma GOVai — criação, suspensão e entrada no contexto de uma organização.",
     "suspendConfirm": {
       "confirm": "Suspender",
       "message": "Suspender a organização {name}? Os seus utilizadores não poderão iniciar sessão e o gateway rejeitará as chamadas dos seus agentes até à reativação.",
@@ -104,6 +269,7 @@
         "status": "Estado",
         "user": "Utilizador"
       },
+      "domainVerified": "verificado",
       "empty": "Sem utilizadores",
       "loading": "A carregar...",
       "never": "nunca",
@@ -112,13 +278,21 @@
         "message": "Emitir uma nova palavra-passe temporária para {name} ({email})? As sessões atuais serão terminadas.",
         "title": "Repor palavra-passe"
       },
+      "resetMfa": "Repor MFA",
+      "resetMfaConfirm": {
+        "message": "A conta {email} perderá a aplicação autenticadora e os códigos de recuperação, e todas as suas sessões serão terminadas. Se a MFA for obrigatória, terá de ser configurada de novo no próximo início de sessão.",
+        "title": "Repor a MFA?"
+      },
       "resetPassword": "Repor palavra-passe",
       "secret": {
         "description": "Palavra-passe temporária para {email}. O utilizador irá alterá-la no primeiro início de sessão.",
         "label": "Palavra-passe temporária",
         "title": "Nova palavra-passe temporária"
       },
-      "title": "Utilizadores da organização {name}"
+      "ssoDomains": "Domínios SSO",
+      "ssoExempt": "emergência",
+      "title": "Utilizadores da organização {name}",
+      "verifyManually": "Verificar manualmente"
     }
   }
 }

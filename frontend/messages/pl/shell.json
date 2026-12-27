@@ -7,25 +7,52 @@
   "logout": "Wyloguj",
   "meta": {
     "description": "Zgodność z EU AI Act | Bramka Bezpieczeństwa | Nadzór Człowieka",
-    "title": "GovAI — Platforma Zarządzania Agentami AI"
+    "title": "GOVai — Platforma Zarządzania Agentami AI"
+  },
+  "mySettings": {
+    "account": "Konto",
+    "email": "E-mail",
+    "name": "Imię i nazwisko",
+    "openSecurity": "Zarządzaj uwierzytelnianiem dwuskładnikowym",
+    "organization": "Organizacja",
+    "passwordHint": "Hasło do logowania w GOVai. Przy logowaniu przez SSO hasło jest używane tylko na koncie awaryjnym.",
+    "preferences": "Preferencje",
+    "preferencesHint": "Język i motyw zapisują się w Twoim profilu i obowiązują na każdym urządzeniu.",
+    "role": "Rola",
+    "securityHint": "Uwierzytelnianie dwuskładnikowe (aplikacja uwierzytelniająca) i kody zapasowe.",
+    "subtitle": "Twoje konto, preferencje i bezpieczeństwo logowania.",
+    "title": "Moje ustawienia"
   },
   "nav": {
     "admin": "Admin",
     "agents": "Agenci",
     "apiKeys": "Klucze API",
+    "approvals": "Akceptacje",
     "audit": "Dziennik",
+    "catalog": "Katalog wymagań",
+    "changes": "Zmiany przepisów",
+    "committees": "Komitety",
     "dashboard": "Pulpit",
+    "decisions": "Decyzje",
     "demo": "Symulator",
     "gateways": "Bramki",
+    "incidents": "Incydenty",
+    "kris": "Wskaźniki ryzyka",
+    "mySettings": "Moje ustawienia",
+    "notifications": "Powiadomienia",
     "oversight": "Nadzór",
     "platformAudit": "Dziennik platformy",
     "policies": "Polityki",
     "providers": "Providerzy",
     "reports": "Raporty",
     "settings": "Parametry",
+    "sso": "Logowanie SSO",
+    "systems": "Systemy AI",
     "tenants": "Organizacje",
+    "threads": "Wątki",
     "usage": "Wykorzystanie",
-    "users": "Użytkownicy"
+    "users": "Użytkownicy",
+    "workspaces": "Widoki ról"
   },
   "roles": {
     "associate": "Associate",
@@ -33,5 +60,18 @@
     "it_admin": "Administrator IT",
     "partner": "Partner",
     "reviewer": "Recenzent"
+  },
+  "security": "Bezpieczeństwo konta",
+  "theme": {
+    "dark": "Ciemny",
+    "label": "Motyw",
+    "light": "Jasny"
+  },
+  "workspaces": {
+    "board": "Rada",
+    "ceo": "Zarząd",
+    "compliance": "Compliance",
+    "cro": "CRO — ryzyko",
+    "cto": "CTO — kontrola AI"
   }
 }

@@ -2,17 +2,184 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Tokeny motywu (RGB bez nawiasu — Tailwind dokłada przezroczystość).
+   Domyślnie jasny; ciemny po <html data-theme="dark"> (ciasteczko govai_theme,
+   wybór w profilu users.theme). Nazwy tokenów są historyczne: w jasnym motywie
+   „white” to kolor tekstu głównego, a „dark” to tło strony. */
+:root {
+  color-scheme: light;
+  --c-dark: 238 242 247;    /* #EEF2F7 tło */
+  --c-navy: 255 255 255;    /* #FFFFFF powierzchnie */
+  --c-blue: 30 111 191;     /* #1E6FBF */
+  --c-teal: 14 124 155;     /* #0E7C9B — ciemniejszy turkus, czytelny na bieli */
+  --c-mgray: 91 107 130;    /* #5B6B82 */
+  --c-lgray: 27 53 94;      /* #1B355E */
+  --c-govred: 180 35 24;    /* #B42318 */
+  --c-white: 13 27 42;      /* #0D1B2A tekst główny */
+  --c-accent: 30 111 191;   /* #1E6FBF */
+  --c-onaccent: 255 255 255;
+  --c-scroll-track: 222 228 238;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --c-dark: 13 27 42;       /* #0D1B2A */
+  --c-navy: 27 53 94;       /* #1B355E */
+  --c-blue: 30 111 191;     /* #1E6FBF */
+  --c-teal: 0 180 216;      /* #00B4D8 */
+  --c-mgray: 203 213 225;   /* #CBD5E1 */
+  --c-lgray: 240 244 248;   /* #F0F4F8 */
+  --c-govred: 192 57 43;    /* #C0392B */
+  --c-white: 255 255 255;
+  --c-accent: 91 164 240;   /* #5BA4F0 */
+  --c-onaccent: 255 255 255;
+  --c-scroll-track: 27 53 94;
+}
+
+/* Paleta Tailwind jako tokeny (generowane: scratchpad/gen_palette.mjs). Ciemny motyw = oryginał,
+   jasny = odcienie odbite (300↔700, 900↔100…): pastelowe tła i ciemny tekst bez zmian w klasach. */
+:root {
+  --p-red-100: 127 29 29;
+  --p-red-200: 153 27 27;
+  --p-red-300: 185 28 28;
+  --p-red-400: 220 38 38;
+  --p-red-500: 239 68 68;
+  --p-red-600: 248 113 113;
+  --p-red-700: 252 165 165;
+  --p-red-800: 254 202 202;
+  --p-red-900: 254 226 226;
+  --p-green-100: 20 83 45;
+  --p-green-200: 22 101 52;
+  --p-green-300: 21 128 61;
+  --p-green-400: 22 163 74;
+  --p-green-500: 34 197 94;
+  --p-green-600: 74 222 128;
+  --p-green-700: 134 239 172;
+  --p-green-800: 187 247 208;
+  --p-green-900: 220 252 231;
+  --p-yellow-100: 113 63 18;
+  --p-yellow-200: 133 77 14;
+  --p-yellow-300: 161 98 7;
+  --p-yellow-400: 202 138 4;
+  --p-yellow-500: 234 179 8;
+  --p-yellow-600: 250 204 21;
+  --p-yellow-700: 253 224 71;
+  --p-yellow-800: 254 240 138;
+  --p-yellow-900: 254 249 195;
+  --p-orange-100: 124 45 18;
+  --p-orange-200: 154 52 18;
+  --p-orange-300: 194 65 12;
+  --p-orange-400: 234 88 12;
+  --p-orange-500: 249 115 22;
+  --p-orange-600: 251 146 60;
+  --p-orange-700: 253 186 116;
+  --p-orange-800: 254 215 170;
+  --p-orange-900: 255 237 213;
+  --p-blue-100: 30 58 138;
+  --p-blue-200: 30 64 175;
+  --p-blue-300: 29 78 216;
+  --p-blue-400: 37 99 235;
+  --p-blue-500: 59 130 246;
+  --p-blue-600: 96 165 250;
+  --p-blue-700: 147 197 253;
+  --p-blue-800: 191 219 254;
+  --p-blue-900: 219 234 254;
+  --p-purple-100: 88 28 135;
+  --p-purple-200: 107 33 168;
+  --p-purple-300: 126 34 206;
+  --p-purple-400: 147 51 234;
+  --p-purple-500: 168 85 247;
+  --p-purple-600: 192 132 252;
+  --p-purple-700: 216 180 254;
+  --p-purple-800: 233 213 255;
+  --p-purple-900: 243 232 255;
+  --p-gray-100: 17 24 39;
+  --p-gray-200: 31 41 55;
+  --p-gray-300: 55 65 81;
+  --p-gray-400: 75 85 99;
+  --p-gray-500: 107 114 128;
+  --p-gray-600: 156 163 175;
+  --p-gray-700: 209 213 219;
+  --p-gray-800: 229 231 235;
+  --p-gray-900: 243 244 246;
+}
+:root[data-theme="dark"] {
+  --p-red-100: 254 226 226;
+  --p-red-200: 254 202 202;
+  --p-red-300: 252 165 165;
+  --p-red-400: 248 113 113;
+  --p-red-500: 239 68 68;
+  --p-red-600: 220 38 38;
+  --p-red-700: 185 28 28;
+  --p-red-800: 153 27 27;
+  --p-red-900: 127 29 29;
+  --p-green-100: 220 252 231;
+  --p-green-200: 187 247 208;
+  --p-green-300: 134 239 172;
+  --p-green-400: 74 222 128;
+  --p-green-500: 34 197 94;
+  --p-green-600: 22 163 74;
+  --p-green-700: 21 128 61;
+  --p-green-800: 22 101 52;
+  --p-green-900: 20 83 45;
+  --p-yellow-100: 254 249 195;
+  --p-yellow-200: 254 240 138;
+  --p-yellow-300: 253 224 71;
+  --p-yellow-400: 250 204 21;
+  --p-yellow-500: 234 179 8;
+  --p-yellow-600: 202 138 4;
+  --p-yellow-700: 161 98 7;
+  --p-yellow-800: 133 77 14;
+  --p-yellow-900: 113 63 18;
+  --p-orange-100: 255 237 213;
+  --p-orange-200: 254 215 170;
+  --p-orange-300: 253 186 116;
+  --p-orange-400: 251 146 60;
+  --p-orange-500: 249 115 22;
+  --p-orange-600: 234 88 12;
+  --p-orange-700: 194 65 12;
+  --p-orange-800: 154 52 18;
+  --p-orange-900: 124 45 18;
+  --p-blue-100: 219 234 254;
+  --p-blue-200: 191 219 254;
+  --p-blue-300: 147 197 253;
+  --p-blue-400: 96 165 250;
+  --p-blue-500: 59 130 246;
+  --p-blue-600: 37 99 235;
+  --p-blue-700: 29 78 216;
+  --p-blue-800: 30 64 175;
+  --p-blue-900: 30 58 138;
+  --p-purple-100: 243 232 255;
+  --p-purple-200: 233 213 255;
+  --p-purple-300: 216 180 254;
+  --p-purple-400: 192 132 252;
+  --p-purple-500: 168 85 247;
+  --p-purple-600: 147 51 234;
+  --p-purple-700: 126 34 206;
+  --p-purple-800: 107 33 168;
+  --p-purple-900: 88 28 135;
+  --p-gray-100: 243 244 246;
+  --p-gray-200: 229 231 235;
+  --p-gray-300: 209 213 219;
+  --p-gray-400: 156 163 175;
+  --p-gray-500: 107 114 128;
+  --p-gray-600: 75 85 99;
+  --p-gray-700: 55 65 81;
+  --p-gray-800: 31 41 55;
+  --p-gray-900: 17 24 39;
+}
+
 @layer base {
   body {
-    background-color: #0D1B2A;
-    color: #F0F4F8;
+    background-color: rgb(var(--c-dark));
+    color: rgb(var(--c-white));
     font-family: Inter, 'Segoe UI', Arial, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   ::-webkit-scrollbar { width: 6px; height: 6px; }
-  ::-webkit-scrollbar-track { background: #1B355E; }
-  ::-webkit-scrollbar-thumb { background: #00B4D8; border-radius: 3px; }
-  ::-webkit-scrollbar-thumb:hover { background: #1E6FBF; }
+  ::-webkit-scrollbar-track { background: rgb(var(--c-scroll-track)); }
+  ::-webkit-scrollbar-thumb { background: rgb(var(--c-teal)); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: rgb(var(--c-blue)); }
 }

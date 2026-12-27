@@ -66,6 +66,8 @@
   "empty": "Ni prehodov. Ustvarite prvega, da prejmete registracijski žeton.",
   "gaps": "vrzeli v zaporedju dogodkov: {count}",
   "loading": "Nalaganje…",
+  "outdated": "potrebna posodobitev (≥ 0.2.0)",
+  "outdatedHint": "Prehod, starejši od 0.2.0, ne uveljavlja faz življenjskega cikla: sistem v fazi »pilot« sprejme vsak ključ, zavrnitve pa nimajo kode agent_not_approved.",
   "revoke": {
     "message": "Prehoda »{name}« platforma ne bo več sprejemala: ne bo prevzel konfiguracijskega paketa niti pošiljal dogodkov. Dejanja ni mogoče razveljaviti — za ponovno namestitev ustvarite nov prehod.",
     "title": "Preklicati prehod?"

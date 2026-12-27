@@ -1,0 +1,47 @@
+{
+  "assessment": {
+    "errors": {
+      "acceptance_note_required": "L’accettazione del rischio richiede una motivazione.",
+      "action_not_found": "L’azione non esiste.",
+      "closure_note_required": "La chiusura di un’azione richiede una motivazione.",
+      "evidence_not_current": "Questa evidenza non è più attuale.",
+      "evidence_not_found": "L’evidenza non esiste.",
+      "file_empty": "Il file è vuoto.",
+      "file_too_large": "Il file supera il limite di {limit} MB.",
+      "file_type_not_allowed": "Tipo di file non consentito: {mime}.",
+      "invalid_kind": "Tipo di evidenza non valido.",
+      "not_declared": "Il proprietario non ha ancora dichiarato questo requisito.",
+      "requirement_not_found": "Nessun requisito di questo tipo nel catalogo dell’organizzazione.",
+      "risk_accept_forbidden": "L’accettazione del rischio richiede l’autorizzazione del consiglio o del Comitato Rischi.",
+      "risk_not_found": "Il rischio non esiste.",
+      "self_validation_forbidden": "L’autore di una dichiarazione non può convalidarla (maker–checker).",
+      "validation_note_required": "Il rifiuto richiede una motivazione."
+    }
+  },
+  "errors": {
+    "agent_not_found": "L’agente non esiste in questa organizzazione.",
+    "invalid_jurisdiction": "Codice giurisdizione non valido: {code} (atteso EU o codice paese a due lettere).",
+    "name_required": "Il nome del sistema è obbligatorio.",
+    "not_found": "Il sistema di IA non esiste.",
+    "system_has_agents": "Il sistema ha agenti assegnati: spostali prima in un altro sistema."
+  },
+  "lifecycle": {
+    "errors": {
+      "comment_required": "Rifiuto e rinvio richiedono un commento.",
+      "gate_closed": "Questo gate è già stato deciso.",
+      "gate_not_found": "Nessun gate di questo tipo nella richiesta: {gate}.",
+      "invalid_gates": "Definizione dei gate non valida.",
+      "invalid_transition": "Dalla fase “{from}” non si può richiedere la fase “{to}”.",
+      "no_permission_for_gate": "Nessuna autorizzazione a decidere al gate “{gate}” (richiesta: {permission}).",
+      "pending_exists": "Per questo sistema esiste già una richiesta in sospeso.",
+      "request_not_found": "La richiesta non esiste.",
+      "request_not_pending": "La richiesta non è più in sospeso.",
+      "self_approval_forbidden": "Il richiedente o il proprietario del sistema non può approvare la propria richiesta.",
+      "stage_blocked": "La fase “{to}” non è disponibile per un sistema con questo livello di rischio."
+    }
+  },
+  "versions": {
+    "created_from_agent": "creato dall’agente",
+    "moved_agent": "agente {agent} spostato"
+  }
+}

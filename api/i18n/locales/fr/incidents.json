@@ -1,0 +1,18 @@
+{
+  "errors": {
+    "agent_not_found": "Agent introuvable.",
+    "agent_retired": "L’agent est retiré.",
+    "closure_evidence_not_found": "Preuve indiquée introuvable (elle doit être en vigueur et appartenir au système de l’incident).",
+    "closure_evidence_required": "La clôture d’un incident de cette gravité exige une preuve de la bibliothèque.",
+    "incident_closed": "L’incident est clôturé.",
+    "invalid_escalation": "Escalade possible uniquement vers le CRO ou la direction.",
+    "invalid_kind": "Type d’incident invalide.",
+    "invalid_severity": "Gravité d’incident invalide.",
+    "invalid_status": "Statut invalide.",
+    "not_found": "Incident introuvable.",
+    "nothing_to_release": "Aucun agent n’a été suspendu depuis cet incident.",
+    "self_closure_forbidden": "Un incident critique est clôturé par une personne autre que le responsable et le déclarant (maker–checker).",
+    "system_required_for_action": "Une action corrective exige un système d’IA (l’incident n’en a pas — indiquez-le dans la requête).",
+    "transition_not_allowed": "La transition de {current} vers {target} n’est pas autorisée."
+  }
+}

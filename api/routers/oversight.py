@@ -8,7 +8,8 @@ from pydantic import BaseModel
 
 from uuid import uuid4
 
-from dependencies.auth import CurrentUser, get_current_user, require_role
+from dependencies.auth import CurrentUser, get_current_user, require_permission
+from services import permissions
 from i18n import t
 from repositories import gateways_repository as gateways_repo
 from repositories import oversight_repository as oversight_repo
@@ -19,7 +20,7 @@ from services import settings_service
 logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/oversight", tags=["oversight"])
 
-_REVIEW_ROLES = require_role("reviewer", "partner", "associate")
+_REVIEW_ROLES = require_permission(permissions.OVERSIGHT_DECIDE)
 
 
 class ReviewSubmit(BaseModel):

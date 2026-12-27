@@ -308,6 +308,8 @@
       "costAlertThresholdPlaceholder": "npr. 160 = opozorilo pri 80 %",
       "dataRetentionDays": "Hramba podatkov (dni)",
       "dataRetentionDaysPlaceholder": "npr. 365",
+      "failoverAllowed": "Ob napaki preklopi na naslednjega ponudnika",
+      "failoverAllowedHint": "Ko izbrani ponudnik odpove (429, 5xx, časovna omejitev), prehod po ponovitvah pošlje klic naslednjemu dovoljenemu ponudniku ali modelu agenta. Izklopite, če pogodba dovoljuje le enega ponudnika.",
       "gdprLegalBasis": "Pravna podlaga po GDPR",
       "geographicScope": "Geografsko področje",
       "geographicScopePlaceholder": "npr. SI, EU",
@@ -369,9 +371,9 @@
     "errors": {
       "sessionExpired": "Seja je potekla"
     },
-    "footer": "Poročilo je ustvaril GovAI v0.2.0 · EU AI Act (Uredba (EU) 2024/1689) · Dokument je informativne narave. Ne predstavlja pravnega nasveta.",
+    "footer": "Poročilo je ustvaril GOVai v0.2.0 · EU AI Act (Uredba (EU) 2024/1689) · Dokument je informativne narave. Ne predstavlja pravnega nasveta.",
     "generatingPdf": "Ustvarjanje PDF ...",
-    "header": "GovAI · Poročilo o skladnosti z EU AI Act · Uredba (EU) 2024/1689",
+    "header": "GOVai · Poročilo o skladnosti z EU AI Act · Uredba (EU) 2024/1689",
     "immediately": "TAKOJ",
     "loading": "Ustvarjanje poročila o skladnosti z AI Act ...",
     "meta": {

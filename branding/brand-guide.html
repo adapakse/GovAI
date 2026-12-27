@@ -2,7 +2,7 @@
 <html lang="pl">
 <head>
 <meta charset="UTF-8">
-<title>GovAI — Brand Guide</title>
+<title>GOVai — Brand Guide</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -23,7 +23,7 @@
   }
   .wrap { max-width: 1080px; margin: 0 auto; padding: 60px 32px 120px; }
   h1 { font-size: 42px; font-weight: 800; margin: 0 0 6px; }
-  h1 span { color: var(--teal); }
+  h1 span { color: #5BA4F0; font-weight: 500; }
   .lead { color: var(--mgray); font-size: 16px; margin-bottom: 64px; }
   section { margin-bottom: 64px; }
   h2 {
@@ -80,23 +80,27 @@
 <body>
 <div class="wrap">
 
-  <h1>Gov<span>AI</span> — Brand Guide</h1>
-  <p class="lead">Platforma zgodności z EU AI Act. Identyfikacja wizualna v1.0 — czerwiec 2026.</p>
+  <h1>GOV<span>ai</span> — Brand Guide</h1>
+  <p class="lead">Enterprise AI Governance &amp; Intelligence. Identyfikacja wizualna v2.0 — grudzień 2026 (v1.0 „GovAI” z pierścieniem: czerwiec 2026).</p>
 
   <section>
     <h2>Logo — wersje podstawowe</h2>
     <div class="card-row">
+      <div class="logo-card light">
+        <img src="./logo-lockup-light-bg.svg" width="220" alt="GOVai logo na tle jasnym">
+        <span class="cap">Logotyp pełny · tło jasne (domyślny: panel w motywie jasnym, dokumenty, raporty PDF)</span>
+      </div>
       <div class="logo-card">
-        <img src="./logo-lockup-dark-bg.svg" width="220" alt="GovAI logo na tle ciemnym">
-        <span class="cap">Logotyp pełny · tło ciemne (domyślny)</span>
+        <img src="./logo-lockup-dark-bg.svg" width="220" alt="GOVai logo na tle ciemnym">
+        <span class="cap">Logotyp pełny · tło ciemne (motyw ciemny, prezentacje)</span>
       </div>
       <div class="logo-card light">
-        <img src="./logo-lockup-light-bg.svg" width="220" alt="GovAI logo na tle jasnym">
-        <span class="cap">Logotyp pełny · tło jasne (dokumenty, raporty PDF)</span>
+        <img src="./logo-mark.svg" width="80" alt="GOVai znak">
+        <span class="cap">Znak samodzielny · tło jasne</span>
       </div>
       <div class="logo-card">
-        <img src="./logo-mark.svg" width="80" alt="GovAI znak">
-        <span class="cap">Znak samodzielny (favicon, awatar, social)</span>
+        <img src="./logo-mark-dark-bg.svg" width="80" alt="GOVai znak na tle ciemnym">
+        <span class="cap">Znak samodzielny · tło ciemne (pasek boczny, awatar, social)</span>
       </div>
     </div>
   </section>
@@ -104,11 +108,12 @@
   <section>
     <h2>Koncepcja znaku</h2>
     <p style="color:var(--mgray); font-size:14.5px; max-width:720px;">
-      Znak to stylizowana litera <strong style="color:var(--lgray)">„G”</strong> z przerwą — bramą,
-      przez którą przechodzi każde wywołanie modelu AI. W miejscu przerwy świeci węzeł
-      (punkt kontrolny) symbolizujący inspekcję każdego zapytania przez bramkę GovAI
-      przed dotarciem do modelu. Gradient teal → blue odzwierciedla przejście
-      danych przez warstwę kontroli.
+      <strong style="color:var(--lgray)">Tarcza</strong> to bezpieczeństwo i zgodność — język, którym mówią banki
+      i działy compliance. <strong style="color:var(--lgray)">Siatka 2×2</strong> wewnątrz to inwentarz systemów AI
+      organizacji; <strong style="color:var(--lgray)">jedno wyróżnione pole</strong> to system, który właśnie jest
+      pod nadzorem. Znak jest płaski, dwukolorowy (granat + niebieski akcent), bez gradientów, i czyta się
+      w 16 px tak samo jak w 160 px. Wordmark „GOV<span style="color:#5BA4F0">ai</span>”: wersaliki GOV w granacie
+      (700), „ai” lżejsze (500) w niebieskim akcencie.
     </p>
   </section>
 
@@ -121,7 +126,11 @@
       </div>
       <div class="logo-card light">
         <img src="./logo-mark-mono-dark.svg" width="64" alt="Wersja granatowa">
-        <span class="cap">Granatowa — druk jednokolorowy, watermark dokumentów</span>
+        <span class="cap">Granatowa — druk jednokolorowy, pieczęć na raportach PDF i pakietach dla rady, znak wodny</span>
+      </div>
+      <div class="logo-card light">
+        <img src="./favicon.svg" width="64" alt="Favicon">
+        <span class="cap">Favicon — tarcza na granatowej płytce (geometria lekko powiększona pod 16 px)</span>
       </div>
     </div>
   </section>
@@ -130,14 +139,14 @@
     <h2>Pole ochronne i minimalny rozmiar</h2>
     <div class="clearspace-demo">
       <div class="clearspace-box">
-        <img src="./logo-mark.svg" width="70" alt="Pole ochronne">
+        <img src="./logo-mark-dark-bg.svg" width="70" alt="Pole ochronne">
       </div>
     </div>
-    <p class="meta">Minimalny odstęp wokół znaku = wysokość litery „G” znaku (oznaczona linią przerywaną). Nie umieszczać innych elementów wewnątrz tego pola.</p>
+    <p class="meta">Minimalny odstęp wokół znaku = połowa wysokości tarczy (oznaczony linią przerywaną). Nie umieszczać innych elementów wewnątrz tego pola.</p>
     <div class="min-size-row">
-      <div class="item"><img src="./logo-mark.svg" width="16"><div class="lbl">16px — favicon</div></div>
-      <div class="item"><img src="./logo-mark.svg" width="24"><div class="lbl">24px — minimum UI</div></div>
-      <div class="item"><img src="./logo-mark.svg" width="40"><div class="lbl">40px — rekomendowane</div></div>
+      <div class="item"><img src="./logo-mark-dark-bg.svg" width="16"><div class="lbl">16px — minimum znaku</div></div>
+      <div class="item"><img src="./logo-mark-dark-bg.svg" width="24"><div class="lbl">24px — minimum lockupu (wysokość)</div></div>
+      <div class="item"><img src="./logo-mark-dark-bg.svg" width="40"><div class="lbl">40px — rekomendowane w UI</div></div>
     </div>
   </section>
 
@@ -149,7 +158,7 @@
       <div class="swatch on-dark" style="background:var(--blue)"><div class="name">Blue</div><div class="hex">#1E6FBF</div></div>
       <div class="swatch on-dark" style="background:var(--teal)"><div class="name" style="color:#0D1B2A">Teal</div><div class="hex" style="color:rgba(0,0,0,0.6)">#00B4D8</div></div>
     </div>
-    <p class="meta">Teal (#00B4D8) jest kolorem głównym akcentu — używać do CTA, aktywnych stanów, linków, podświetleń. Navy/Dark to tła. Blue to drugi akcent (gradient, ikony pomocnicze).</p>
+    <p class="meta">Marka (logo, nagłówki dokumentów) używa tylko Navy (#1B355E) i Blue (#1E6FBF; na ciemnym tle #5BA4F0). Teal (#00B4D8) pozostaje kolorem akcji w produkcie — CTA, aktywne stany, linki — ale nie występuje w znaku ani wordmarku. Dark to tło motywu ciemnego; w motywie jasnym tłem jest biel i #F0F4F8.</p>
   </section>
 
   <section>
@@ -167,7 +176,7 @@
     <h2>Typografia</h2>
     <div class="type-sample">
       <div class="h-display">Inter — nagłówki i logotyp</div>
-      <div class="h-sub">Wagi: 700 (Bold) dla nagłówków i UI, 800 (Extrabold) tylko w logotypie i tytułach slajdów</div>
+      <div class="h-sub">Wagi: 700 (Bold) dla nagłówków, UI i „GOV” w logotypie; 500 (Medium) dla „ai” w logotypie; 800 tylko w tytułach slajdów</div>
       <p class="body-txt">
         Tekst podstawowy (400/regular) używany w treści, opisach agentów, raportach.
         Inter to font geometryczny, neutralny, dobrze czytelny w gęstych tabelach danych —
@@ -186,13 +195,15 @@
           <li>Zachowuj pole ochronne wokół znaku</li>
           <li>Używaj wersji jasnej/ciemnej zgodnie z tłem</li>
           <li>Zachowuj proporcje znaku przy skalowaniu</li>
-          <li>Stosuj gradient teal→blue tylko w znaku, nie w tekście dłuższym niż wordmark</li>
+          <li>Pisz nazwę zawsze jako „GOVai” — wersaliki GOV, minuskuła ai; w tekście ciągłym bez kolorowania</li>
+          <li>W druku jednokolorowym używaj wersji granatowej lub białej, nigdy kolorowej w skali szarości</li>
         </ul>
       </div>
       <div class="rule-box dont">
         <h3>✕ Nie</h3>
         <ul>
-          <li>Nie zmieniaj kolorów znaku poza zdefiniowaną paletą</li>
+          <li>Nie zmieniaj kolorów znaku poza zdefiniowaną paletą; nie dodawaj gradientów</li>
+          <li>Nie zmieniaj, które pole siatki jest wyróżnione, i nie dodawaj pól</li>
           <li>Nie obracaj, nie rozciągaj, nie dodawaj efektów (cienie, obrysy)</li>
           <li>Nie umieszczaj znaku na tle o niskim kontraście</li>
           <li>Nie rozdzielaj ikony od wordmarku w jednej kompozycji jako dwóch niezależnych elementów</li>
@@ -201,7 +212,7 @@
     </div>
   </section>
 
-  <footer>GovAI — EU AI Act Compliance Platform · Brand Guide v1.0</footer>
+  <footer>GOVai — Enterprise AI Governance &amp; Intelligence · Brand Guide v2.0 · rastry: <code>build_raster.py</code> (Pillow, patrz nagłówek pliku)</footer>
 </div>
 </body>
 </html>

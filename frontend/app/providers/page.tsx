@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { api, Provider, DataSensitivityLevel, ProviderType } from '@/lib/api';
+import { api, FailoverPlan, Provider, ProviderHealthCheck, DataSensitivityLevel, ProviderType } from '@/lib/api';
 import SearchBox from '@/components/SearchBox';
 import { matchesQuery } from '@/lib/search';
 import { useFormat } from '@/lib/format';
@@ -290,6 +290,35 @@ function ProviderCard({ provider, onChanged }: { provider: Provider; onChanged: 
     }
   }
 
+  const [probeBusy, setProbeBusy] = useState(false);
+  const [failover, setFailover] = useState<FailoverPlan | null>(null);
+  const [history, setHistory] = useState<ProviderHealthCheck[] | null>(null);
+
+  async function toggleProbe() {
+    setProbeBusy(true);
+    try { await api.providers.probeSettings(provider.id, { health_probe_enabled: !provider.health_probe_enabled }); onChanged(); }
+    catch (e) { alert(String(e)); } finally { setProbeBusy(false); }
+  }
+  async function toggleAutoHealth() {
+    try { await api.providers.probeSettings(provider.id, { auto_health: !(provider.auto_health ?? true) }); onChanged(); }
+    catch (e) { alert(String(e)); }
+  }
+  async function probeNow() {
+    setProbeBusy(true);
+    try { const r = await api.providers.probeNow(provider.id); if (r.skipped) alert(t('health.noTraffic')); onChanged(); }
+    catch (e) { alert(String(e)); } finally { setProbeBusy(false); }
+  }
+  async function runFailover() {
+    setProbeBusy(true);
+    try { setFailover(await api.providers.failoverTest(provider.id)); }
+    catch (e) { alert(String(e)); } finally { setProbeBusy(false); }
+  }
+  async function loadHistory() {
+    if (history) { setHistory(null); return; }
+    try { const r = await api.providers.healthHistory(provider.id); setHistory(r.checks); if (!failover && r.last_failover_test) setFailover(r.last_failover_test.result); }
+    catch (e) { alert(String(e)); }
+  }
+
   async function toggleHealth() {
     try {
       await api.providers.setHealth(provider.id, !provider.is_healthy);
@@ -563,6 +592,54 @@ function ProviderCard({ provider, onChanged }: { provider: Provider; onChanged: 
               <span>{t('card.lastCheck', { date: fmt.date(provider.last_health_check_at) })}</span>
             )}
           </div>
+
+          {/* Zdrowie dostawcy (2b, CORE-12): sonda / ocena z ruchu, histereza, test przełączenia */}
+          {!readOnly && (
+            <div className="rounded-lg border border-blue/20 bg-dark/40 p-3 space-y-2 text-xs">
+              <div className="flex flex-wrap items-center gap-3">
+                <span className="text-white font-semibold">{t('health.title')}</span>
+                <label className="flex items-center gap-1.5 text-mgray cursor-pointer">
+                  <input type="checkbox" checked={!!provider.health_probe_enabled} onChange={toggleProbe} disabled={probeBusy} className="accent-teal" />
+                  {t('health.probe')}
+                </label>
+                <label className="flex items-center gap-1.5 text-mgray cursor-pointer">
+                  <input type="checkbox" checked={provider.auto_health ?? true} onChange={toggleAutoHealth} className="accent-teal" />
+                  {t('health.auto')}
+                </label>
+                <span className="text-mgray/60">{provider.health_probe_enabled ? t('health.modeProbe', { s: provider.health_probe_interval_s ?? 300 }) : t('health.modeTraffic')}</span>
+              </div>
+              <div className="flex flex-wrap items-center gap-3 text-mgray/70">
+                {provider.last_probe_at && <span>{t('health.lastProbe', { date: fmt.dateTime(provider.last_probe_at) })}{provider.last_probe_latency_ms != null ? ` · ${provider.last_probe_latency_ms} ms` : ''}{provider.last_probe_error ? ` · ${provider.last_probe_error}` : ''}</span>}
+                {(provider.consecutive_failures ?? 0) > 0 && <span className="text-orange-300">{t('health.failures', { n: provider.consecutive_failures ?? 0 })}</span>}
+                <button onClick={probeNow} disabled={probeBusy} className="text-teal hover:underline disabled:opacity-50">{t('health.checkNow')}</button>
+                <button onClick={loadHistory} className="text-teal hover:underline">{history ? t('health.hideHistory') : t('health.history')}</button>
+                <button onClick={runFailover} disabled={probeBusy} className="text-teal hover:underline disabled:opacity-50">{t('health.failoverTest')}</button>
+              </div>
+              {history && (
+                <ul className="max-h-32 overflow-y-auto divide-y divide-blue/10">
+                  {history.length === 0 && <li className="py-1 text-mgray">{t('health.noChecks')}</li>}
+                  {history.map(c => (
+                    <li key={c.id} className="py-1 flex gap-3">
+                      <span className={c.ok ? 'text-green-400' : 'text-red-300'}>{c.ok ? '●' : '●'}</span>
+                      <span className="text-mgray">{fmt.dateTime(c.checked_at)}</span>
+                      <span className="text-mgray/70">{t(`health.sources.${c.source}`)}{c.latency_ms != null ? ` · ${c.latency_ms} ms` : ''}{c.error ? ` · ${c.error}` : ''}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {failover && (
+                <div className="space-y-1">
+                  <div className="text-white">{t('health.failoverSummary', { covered: failover.summary.covered ?? 0, uncovered: failover.summary.uncovered ?? 0, unaffected: failover.summary.unaffected ?? 0 })}</div>
+                  {failover.agents.filter(a => a.status === 'uncovered').map(a => (
+                    <div key={a.agent_id} className="text-red-300">{t('health.uncoveredAgent', { name: a.name, model: a.model })}{a.reason ? ` (${t(`health.reasons.${a.reason}`)})` : ''}</div>
+                  ))}
+                  {failover.agents.filter(a => a.status === 'covered').map(a => (
+                    <div key={a.agent_id} className="text-mgray">{t('health.coveredAgent', { name: a.name, provider: a.fallback?.provider.name ?? '', model: a.fallback?.model ?? '' })}</div>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
 
           {/* Notes */}
           {provider.notes && (

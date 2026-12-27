@@ -1,0 +1,18 @@
+{
+  "errors": {
+    "agent_not_found": "No existe ese agente.",
+    "agent_retired": "El agente está retirado.",
+    "closure_evidence_not_found": "No se encontró la evidencia indicada (debe estar vigente y pertenecer al sistema del incidente).",
+    "closure_evidence_required": "Cerrar un incidente de esta gravedad requiere una evidencia de la biblioteca.",
+    "incident_closed": "El incidente está cerrado.",
+    "invalid_escalation": "Solo se puede escalar al CRO o a la dirección.",
+    "invalid_kind": "Tipo de incidente no válido.",
+    "invalid_severity": "Gravedad del incidente no válida.",
+    "invalid_status": "Estado no válido.",
+    "not_found": "No existe ese incidente.",
+    "nothing_to_release": "No se suspendió ningún agente desde este incidente.",
+    "self_closure_forbidden": "Un incidente crítico lo cierra una persona distinta del responsable y del notificante (maker–checker).",
+    "system_required_for_action": "Una acción correctiva requiere un sistema de IA (el incidente no tiene — indícalo en la solicitud).",
+    "transition_not_allowed": "La transición de {current} a {target} no está permitida."
+  }
+}

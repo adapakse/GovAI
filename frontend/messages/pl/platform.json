@@ -22,6 +22,154 @@
     "subtitle": "Operacje administratorów platformy: zakładanie i zmiany organizacji, resety haseł, wejścia w kontekst organizacji.",
     "title": "Dziennik platformy"
   },
+  "catalog": {
+    "addressee": {
+      "both": "dostawca i wdrażający",
+      "deployer": "wdrażający",
+      "provider": "dostawca"
+    },
+    "cancel": "Anuluj",
+    "changeKind": {
+      "changed": "zmienione",
+      "date_shift": "przesunięty termin",
+      "editorial": "redakcyjne",
+      "new": "nowe",
+      "relaxed": "złagodzone",
+      "unchanged": "bez zmian",
+      "withdrawn": "wycofane"
+    },
+    "delete": "Usuń",
+    "deleteItemTitle": "Usunąć pozycję?",
+    "documentsCount": "{n} dok.",
+    "download": "Pobierz",
+    "edit": "Edytuj",
+    "editItem": "Edycja pozycji",
+    "empty": "Brak wydań.",
+    "extract": {
+      "accept": "Przyjmij",
+      "acceptEdited": "Przyjmij z poprawką",
+      "acceptRate": "{pct}% przyjętych bez poprawki",
+      "baseLatest": "ostatnie opublikowane",
+      "baseRelease": "Wydanie bazowe",
+      "cols": {
+        "proposal": "Propozycja",
+        "quote": "Cytat z aktu",
+        "review": "Przegląd"
+      },
+      "confidence": {
+        "high": "wysoka",
+        "low": "niska",
+        "medium": "średnia"
+      },
+      "document": "Dokument źródła",
+      "edit": "Popraw i przyjmij",
+      "editNote": "Uwaga recenzenta",
+      "editTitle": "Poprawka recenzenta",
+      "empty": "Brak ekstrakcji dla tego wydania.",
+      "hint": "Model dostaje poprzednie wydanie i tekst aktu podzielony na artykuły; każda propozycja ma cytat sprawdzony znakowo w tekście — pozycje bez cytatu są odrzucane. Przyjęcie tworzy pozycję wydania, poprawka liczy się jako zmiana przez człowieka.",
+      "newKey": "nowe wymaganie",
+      "noDocuments": "Brak wgranych dokumentów dla źródeł tej jurysdykcji — wgraj tekst aktu w sekcji „Źródła prawa”.",
+      "noItems": "Model nie zaproponował żadnej różnicy.",
+      "reject": "Odrzuć",
+      "rejectNote": "powód odrzucenia",
+      "review": {
+        "accepted": "przyjęta",
+        "edited": "przyjęta z poprawką",
+        "proposed": "do przeglądu",
+        "rejected": "odrzucona"
+      },
+      "run": "Uruchom ekstrakcję",
+      "running": "Analiza…",
+      "stats": "{items} propozycji z {proposed} · odrzucone bez cytatu: {noQuote} · błędny schemat: {schema}",
+      "status": {
+        "done": "zakończona",
+        "failed": "błąd",
+        "running": "w toku"
+      },
+      "title": "Ekstrakcja różnicy katalogu z tekstu aktu (model)"
+    },
+    "fields": {
+      "effectiveFrom": "Obowiązuje od",
+      "jurisdiction": "Jurysdykcja",
+      "notes": "Notatka",
+      "preparedBy": "Przygotował(a)",
+      "reviewedBy": "Recenzent prawny",
+      "title": "Tytuł",
+      "version": "Wersja"
+    },
+    "informative": "informacyjne (bez deklaracji)",
+    "item": {
+      "article": "Artykuł",
+      "deadlineDays": "Termin (dni)",
+      "declKey": "Klucz deklaracji agenta",
+      "effectiveTo": "Obowiązuje do",
+      "key": "Klucz",
+      "keyAuto": "automatycznie z artykułu",
+      "quote": "Cytat z aktu",
+      "quoteHint": "Dosłowny fragment aktu prawnego — bez cytatu pozycja nie powinna przejść przeglądu.",
+      "riskLevel": "Poziom ryzyka",
+      "severity": "Waga",
+      "supersedesHint": "puste = ten sam klucz w poprzednim wydaniu",
+      "supersedesKey": "Zastępuje (klucz)",
+      "text": "Treść wymagania"
+    },
+    "itemCols": {
+      "addressee": "Adresat",
+      "change": "Rodzaj zmiany",
+      "effective": "Obowiązuje",
+      "key": "Artykuł / klucz",
+      "title": "Wymaganie"
+    },
+    "itemsCount": "{n} pozycji",
+    "lockedHint": "Wydanie opublikowane lub zastąpione — bez zmian. Kolejne zmiany to nowe wydanie.",
+    "newItem": "+ Pozycja",
+    "newRelease": "+ Nowe wydanie",
+    "newSource": "+ Źródło",
+    "noAccess": "Tylko super-admin platformy.",
+    "noDocuments": "Brak wgranych dokumentów.",
+    "noItems": "Wydanie nie ma jeszcze pozycji.",
+    "publish": "Opublikuj",
+    "publishConfirm": "Publikuję",
+    "publishMessage": "Publikacja jest nieodwracalna: wydanie trafia do wszystkich organizacji z tą jurysdykcją, poprzednie wydanie zostaje zastąpione, deklaracje przechodzą na nowe wersje wymagań (zmienione i złagodzone — do ponownej walidacji). Podaj imię i nazwisko recenzenta prawnego.",
+    "publishTitle": "Publikacja wydania {version}",
+    "published": "Opublikowano. Przeniesione deklaracje: {moved}, do ponownej walidacji: {revalidation}.",
+    "publishedAt": "Opublikowano",
+    "reviewerPlaceholder": "np. r.pr. Anna Nowak",
+    "save": "Zapisz",
+    "source": {
+      "authoritative": "źródło urzędowe",
+      "fetchNotes": "Jak pobrać kolejną wersję",
+      "identifier": "Identyfikator",
+      "key": "Klucz",
+      "kind": "Rodzaj",
+      "nonAuthoritative": "opracowanie",
+      "publisher": "Wydawca",
+      "versionDate": "Data wersji"
+    },
+    "sourceKind": {
+      "amending_regulation": "rozporządzenie zmieniające",
+      "authority_notice": "komunikat organu",
+      "commentary": "opracowanie",
+      "consolidated_text": "tekst skonsolidowany",
+      "implementing_act": "akt wykonawczy",
+      "national_act": "ustawa krajowa",
+      "regulation": "rozporządzenie"
+    },
+    "sourcesHint": "Akty, wersje skonsolidowane i komunikaty organów z adresem publikacji; wgrany tekst aktu jest podstawą wydania.",
+    "sourcesLabel": "Źródła",
+    "sourcesTitle": "Źródła prawa",
+    "status": {
+      "draft": "szkic",
+      "in_review": "w przeglądzie",
+      "published": "opublikowane",
+      "superseded": "zastąpione"
+    },
+    "subtitle": "Wersjonowany katalog per jurysdykcja: szkic → przegląd prawny → publikacja. Organizacje widzą wyłącznie wydania opublikowane; publikacja przenosi deklaracje na nowe wersje wymagań.",
+    "title": "Katalog wymagań — wydania",
+    "toDraft": "Wróć do szkicu",
+    "toReview": "Do przeglądu prawnego",
+    "upload": "Wgraj tekst"
+  },
   "tenants": {
     "actingExpired": "Sesja w kontekście organizacji wygasła (60 minut) — wróciłeś do panelu platformy. Aby kontynuować, wejdź do organizacji ponownie.",
     "actions": {
@@ -55,6 +203,14 @@
       "typeSlug": "Aby potwierdzić, wpisz slug organizacji: <code>{slug}</code>"
     },
     "demo": "demo",
+    "demoBank": {
+      "accounts": "Konta demo (hasła widoczne tylko teraz)",
+      "confirmReset": "Usunąć wszystkie obiekty demo banku z tej organizacji?",
+      "hint": "Wymaga organizacji demo o profilu „bank”. Pięć systemów Meridian Bank, role bankowe, deklaracje, dowody, działania, ryzyka i wniosek w toku.",
+      "reset": "Usuń demo banku",
+      "seed": "Posiej demo banku",
+      "seeded": "demo banku"
+    },
     "empty": "Brak organizacji",
     "form": {
       "adminEmail": "Adres e-mail",
@@ -80,17 +236,26 @@
       "slugPreview": "Subdomena organizacji: {slug}",
       "title": "Nowa organizacja"
     },
+    "jurisdictions": "Jurysdykcje",
+    "jurisdictionsHint": "Kody rozdzielone przecinkami, np. EU, PL. Krajowe katalogi to bezpłatny dodatek włączany tu per organizacja.",
     "loading": "Ładowanie...",
     "noAccess": "Panel organizacji jest dostępny tylko dla administratora platformy.",
     "own": "(Twoja organizacja)",
+    "profile": "Profil",
+    "profiles": {
+      "bank": "bank",
+      "enterprise": "przedsiębiorstwo",
+      "law_firm": "kancelaria"
+    },
     "searchPlaceholder": "Szukaj po nazwie lub slugu...",
     "showDeleted": "Pokaż usunięte ({count})",
+    "ssoBadge": "{provider}: zweryfikowane domeny {verified} z {domains}",
     "state": {
       "active": "Aktywna",
       "deleted": "Usunięta",
       "suspended": "Zawieszona"
     },
-    "subtitle": "Organizacje (klienci) platformy GovAI — zakładanie, zawieszanie i wejście w kontekst organizacji.",
+    "subtitle": "Organizacje (klienci) platformy GOVai — zakładanie, zawieszanie i wejście w kontekst organizacji.",
     "suspendConfirm": {
       "confirm": "Zawieś",
       "message": "Zawiesić organizację {name}? Jej użytkownicy nie zalogują się, a bramka odrzuci wywołania jej agentów do czasu ponownej aktywacji.",
@@ -104,6 +269,7 @@
         "status": "Status",
         "user": "Użytkownik"
       },
+      "domainVerified": "zweryfikowana",
       "empty": "Brak użytkowników",
       "loading": "Ładowanie...",
       "never": "nigdy",
@@ -112,13 +278,21 @@
         "message": "Nadać nowe hasło tymczasowe użytkownikowi {name} ({email})? Jego bieżące sesje zostaną zakończone.",
         "title": "Reset hasła"
       },
+      "resetMfa": "Zresetuj MFA",
+      "resetMfaConfirm": {
+        "message": "Konto {email} straci skonfigurowaną aplikację uwierzytelniającą i kody zapasowe, a wszystkie jego sesje zostaną zakończone. Jeśli MFA jest wymagane, przy następnym logowaniu trzeba je skonfigurować od nowa.",
+        "title": "Zresetować MFA?"
+      },
       "resetPassword": "Resetuj hasło",
       "secret": {
         "description": "Hasło tymczasowe dla {email}. Użytkownik zmieni je przy pierwszym logowaniu.",
         "label": "Hasło tymczasowe",
         "title": "Nowe hasło tymczasowe"
       },
-      "title": "Użytkownicy organizacji {name}"
+      "ssoDomains": "Domeny SSO",
+      "ssoExempt": "awaryjne",
+      "title": "Użytkownicy organizacji {name}",
+      "verifyManually": "Zweryfikuj ręcznie"
     }
   }
 }

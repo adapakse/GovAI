@@ -1,0 +1,166 @@
+{
+  "changes": {
+    "action": "acción: {status}",
+    "all": "todos",
+    "announcedAt": "anunciada {date}",
+    "clearRelease": "todas las versiones",
+    "cols": {
+      "deltas": "Cambios",
+      "published": "Publicada",
+      "release": "Versión",
+      "status": "Estado",
+      "systems": "Sistemas"
+    },
+    "count": "{n} cambios",
+    "effectiveFrom": "vigente desde {date}",
+    "empty": "Sin cambios para los filtros seleccionados.",
+    "filterKind": "Tipo",
+    "noReleases": "Aún no se ha aplicado ninguna versión en esta organización.",
+    "releasesTitle": "Versiones",
+    "subtitle": "Versiones del catálogo de requisitos aplicadas en la organización y sus efectos por sistema de IA.",
+    "title": "Cambios normativos"
+  },
+  "kinds": {
+    "changed_revalidate": "requiere revalidación",
+    "classification_review": "revisión de clasificación propuesta",
+    "date_shift": "plazo desplazado",
+    "new_gap": "nueva brecha",
+    "relaxed": "relajado",
+    "withdrawn": "retirado"
+  },
+  "notifications": {
+    "audience": {
+      "commitment_overdue": "compromiso",
+      "compliance": "Cumplimiento",
+      "executive": "dirección",
+      "incident": "incidente",
+      "kri": "KRI",
+      "owner": "responsable del sistema",
+      "policy_tests": "políticas",
+      "provider_health": "proveedores",
+      "risk": "riesgo",
+      "technical": "TI",
+      "thread_due": "plazo",
+      "thread_new": "hilo",
+      "thread_reply": "respuesta"
+    },
+    "emailed": "correo enviado",
+    "empty": "Sin notificaciones.",
+    "kinds": {
+      "announced": "Próximos cambios normativos — {jurisdiction}/{version}",
+      "applied": "Cambios normativos aplicados — {jurisdiction}/{version}",
+      "commitment_overdue": "Compromiso vencido: {title}",
+      "escalated": "Incidente {number} escalado: {title}",
+      "incident": "Incidente {number}: {title}",
+      "kri": "Infracciones de indicadores de riesgo ({total})",
+      "provider_recovered": "Proveedor {name} de nuevo sano",
+      "provider_unhealthy": "Proveedor {name} no disponible",
+      "tests_failed": "{failed} casos de prueba de políticas fallan",
+      "thread_due": "Hilo vencido: {title}",
+      "thread_new": "Nuevo hilo: {title}",
+      "thread_reply": "Respuesta en el hilo: {title}"
+    },
+    "markAll": "Marcar todas como leídas",
+    "markRead": "Marcar como leída",
+    "subtitle": "{unread} sin leer",
+    "summary": {
+      "announced": "{title} — se aplicará tras la ventana de anuncio; revisa los cambios con antelación.",
+      "commitment": "Responsable: {name} · plazo {due}",
+      "compliance": "{title}: {total} cambios en {systems} sistemas — las nuevas obligaciones tienen acciones, las modificadas requieren revalidación.",
+      "executive": "{title}: {total} cambios, {systems} sistemas afectados — se requieren decisiones.",
+      "incident": "Gravedad: {severity} · sistema: {system}",
+      "kri": "{total} nuevas infracciones, {critical} críticas — triaje en Indicadores de riesgo.",
+      "owner": "{title}: {total} elementos que declarar o revalidar en tus sistemas.",
+      "policy_tests": "Tras un cambio de políticas o de un perfil PII, {failed} de {total} casos de prueba dejaron de pasar.",
+      "provider_health": "{name}: estado cambiado según: {source}; error: {error}. La pasarela omite un proveedor no sano y conmuta el tráfico.",
+      "risk": "{title}: nuevos requisitos críticos en producción o propuestas de revisión de clasificación ({total} cambios).",
+      "technical": "{title}: cambios en requisitos técnicos ({total}).",
+      "thread": "Sobre: {name} · plazo {due}"
+    },
+    "threads": "Hilos para mí",
+    "title": "Notificaciones"
+  },
+  "remap": {
+    "acceptHigh": "Aceptar elementos de alta confianza",
+    "acceptPicked": "Aceptar seleccionados ({n})",
+    "actionCreated": "acción creada",
+    "applies": {
+      "false": "no aplica",
+      "true": "aplica",
+      "unknown": "faltan datos del pasaporte"
+    },
+    "confidence": {
+      "high": "confianza alta",
+      "low": "confianza baja",
+      "medium": "confianza media"
+    },
+    "decision": {
+      "accepted": "aceptado",
+      "changed_by_human": "cambiado por persona"
+    },
+    "declaration": {
+      "closed": "la brecha desaparece",
+      "keep": "declaración vigente",
+      "new_gap": "brecha nueva",
+      "revalidate": "por revalidar"
+    },
+    "deterministic": "por regla de aplicación",
+    "dismiss": "Rechazar",
+    "hideClosed": "Ocultar revisadas",
+    "hint": "Tras aplicar la versión, el modelo preparó para cada sistema afectado una propuesta: qué aplica, qué declaraciones requieren revalidación, qué acciones se derivan. Nada cambia sin la aceptación de Cumplimiento; el nivel de riesgo nunca cambia automáticamente.",
+    "humanRate": "{pct}% de elementos cambiados por una persona",
+    "nonePending": "Sin propuestas pendientes.",
+    "note": "Nota",
+    "notePlaceholder": "Nota de la decisión (obligatoria al rechazar)",
+    "openSystem": "Ficha del sistema →",
+    "overridden": "modelo sobrescrito por regla",
+    "riskReview": "revisión de clasificación propuesta",
+    "roles": {
+      "business": "negocio",
+      "compliance": "cumplimiento",
+      "it": "TI"
+    },
+    "showClosed": "Mostrar revisadas ({n})",
+    "stats": "{n} elementos · {high} de alta confianza · {overridden} sobrescritos por regla · {unknown} sin datos",
+    "status": {
+      "applied": "aceptada",
+      "dismissed": "rechazada",
+      "pending_review": "pendiente"
+    },
+    "title": "Propuestas de reasignación (modelo)"
+  },
+  "report": {
+    "pdf": "Informe PDF"
+  },
+  "rollouts": {
+    "cols": {
+      "deltas": "Cambios",
+      "status": "Estado",
+      "systems": "Sistemas",
+      "tenant": "Organización",
+      "updated": "Actualizado"
+    },
+    "empty": "Ninguna organización ha sido cubierta aún por esta versión.",
+    "ran": "Ejecución: {applied} aplicadas · {announced} anunciadas · {failed} errores · {emails} correos",
+    "retry": "Reintentar",
+    "run": "Ejecutar ahora",
+    "status": {
+      "announced": "anunciado",
+      "applied": "aplicado",
+      "failed": "error",
+      "pending": "pendiente"
+    },
+    "title": "Despliegue en organizaciones"
+  },
+  "system": {
+    "empty": "Ninguna versión del catálogo ha cambiado aún las obligaciones de este sistema.",
+    "overall": {
+      "compliant": "conforme",
+      "gaps": "brechas",
+      "unknown": "sin evaluar",
+      "upcoming_gaps": "brechas próximas"
+    },
+    "snapshot": "última instantánea {version}: {overall} · brechas {gaps} · próximas {upcoming} · {date}",
+    "title": "Cambios normativos"
+  }
+}

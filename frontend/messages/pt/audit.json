@@ -93,5 +93,35 @@
     "piiHistory": "+{count} no histórico da conversa",
     "piiTotalHint": "Em todo o pedido (com o histórico): {count}",
     "show": "Mostrar"
+  },
+  "trace": {
+    "attempt": "tentativa {kind}: {provider} / {model} → {result} {error}",
+    "callsCount": "{n} chamadas",
+    "failover": "comutação {from} → {to} ({model})",
+    "incidents": "Incidentes",
+    "kinds": {
+      "attempt": "Tentativa no fornecedor",
+      "event": "Evento",
+      "failover": "Comutação",
+      "oversight": "Supervisão humana",
+      "pii": "Dados pessoais",
+      "policy": "Política",
+      "tool_calls": "Ferramentas na resposta",
+      "tools_declared": "Ferramentas no pedido"
+    },
+    "loading": "A carregar cronologia…",
+    "observed": "observado",
+    "observedNote": "O gateway só vê as ferramentas no conteúdo do pedido e da resposta — a sua execução acontece fora dele e não é verificada.",
+    "open": "Mostrar cronologia",
+    "oversight": "supervisão: {status} {type}",
+    "pii": "{count} entidades: {categories}",
+    "scope": "Âmbito",
+    "scopes": {
+      "call": "chamada",
+      "task": "tarefa"
+    },
+    "shadow": "modo sombra",
+    "toolCalls": "chamadas pelo modelo: {list}",
+    "toolsDeclared": "declaradas: {list}"
   }
 }

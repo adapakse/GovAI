@@ -22,6 +22,154 @@
     "subtitle": "Opérations des administrateurs de la plateforme : création et modification d’organisations, réinitialisations de mots de passe, accès au contexte d’organisations.",
     "title": "Journal de la plateforme"
   },
+  "catalog": {
+    "addressee": {
+      "both": "fournisseur et déployeur",
+      "deployer": "déployeur",
+      "provider": "fournisseur"
+    },
+    "cancel": "Annuler",
+    "changeKind": {
+      "changed": "modifié",
+      "date_shift": "délai décalé",
+      "editorial": "rédactionnel",
+      "new": "nouveau",
+      "relaxed": "assoupli",
+      "unchanged": "inchangé",
+      "withdrawn": "retiré"
+    },
+    "delete": "Supprimer",
+    "deleteItemTitle": "Supprimer l’élément ?",
+    "documentsCount": "{n} doc.",
+    "download": "Télécharger",
+    "edit": "Modifier",
+    "editItem": "Modifier l’élément",
+    "empty": "Aucune édition.",
+    "extract": {
+      "accept": "Accepter",
+      "acceptEdited": "Accepter avec correction",
+      "acceptRate": "{pct}% acceptées sans correction",
+      "baseLatest": "dernière publiée",
+      "baseRelease": "Édition de base",
+      "cols": {
+        "proposal": "Proposition",
+        "quote": "Citation de l’acte",
+        "review": "Examen"
+      },
+      "confidence": {
+        "high": "élevée",
+        "low": "faible",
+        "medium": "moyenne"
+      },
+      "document": "Document source",
+      "edit": "Corriger et accepter",
+      "editNote": "Note du réviseur",
+      "editTitle": "Correction du réviseur",
+      "empty": "Aucune extraction pour cette édition.",
+      "hint": "Le modèle reçoit l’édition précédente et le texte découpé en articles ; chaque proposition porte une citation vérifiée caractère par caractère — les éléments sans citation sont rejetés. L’acceptation crée un élément d’édition ; une correction compte comme modification humaine.",
+      "newKey": "nouvelle exigence",
+      "noDocuments": "Aucun document chargé pour les sources de cette juridiction — chargez le texte de l’acte dans « Sources juridiques ».",
+      "noItems": "Le modèle n’a proposé aucune différence.",
+      "reject": "Rejeter",
+      "rejectNote": "motif du rejet",
+      "review": {
+        "accepted": "acceptée",
+        "edited": "acceptée avec correction",
+        "proposed": "à examiner",
+        "rejected": "rejetée"
+      },
+      "run": "Lancer l’extraction",
+      "running": "Analyse…",
+      "stats": "{items} propositions sur {proposed} · rejetées sans citation : {noQuote} · schéma invalide : {schema}",
+      "status": {
+        "done": "terminée",
+        "failed": "erreur",
+        "running": "en cours"
+      },
+      "title": "Extraction des différences du catalogue depuis le texte de l’acte (modèle)"
+    },
+    "fields": {
+      "effectiveFrom": "En vigueur à partir du",
+      "jurisdiction": "Juridiction",
+      "notes": "Notes",
+      "preparedBy": "Préparé par",
+      "reviewedBy": "Réviseur juridique",
+      "title": "Titre",
+      "version": "Version"
+    },
+    "informative": "informatif (sans déclaration)",
+    "item": {
+      "article": "Article",
+      "deadlineDays": "Délai (jours)",
+      "declKey": "Clé de déclaration de l’agent",
+      "effectiveTo": "En vigueur jusqu’au",
+      "key": "Clé",
+      "keyAuto": "dérivée de l’article",
+      "quote": "Citation de l’acte",
+      "quoteHint": "Extrait littéral de l’acte juridique — un élément sans citation ne devrait pas passer la revue.",
+      "riskLevel": "Niveau de risque",
+      "severity": "Gravité",
+      "supersedesHint": "vide = même clé dans l’édition précédente",
+      "supersedesKey": "Remplace (clé)",
+      "text": "Texte de l’exigence"
+    },
+    "itemCols": {
+      "addressee": "Destinataire",
+      "change": "Type de changement",
+      "effective": "En vigueur",
+      "key": "Article / clé",
+      "title": "Exigence"
+    },
+    "itemsCount": "{n} éléments",
+    "lockedHint": "Édition publiée ou remplacée — lecture seule. Les modifications ultérieures vont dans une nouvelle édition.",
+    "newItem": "+ Élément",
+    "newRelease": "+ Nouvelle édition",
+    "newSource": "+ Source",
+    "noAccess": "Réservé au super-administrateur de la plateforme.",
+    "noDocuments": "Aucun document téléversé.",
+    "noItems": "Cette édition n’a pas encore d’éléments.",
+    "publish": "Publier",
+    "publishConfirm": "Publier",
+    "publishMessage": "La publication est irréversible : l’édition atteint toutes les organisations de cette juridiction, l’édition précédente est remplacée et les déclarations passent sur les nouvelles versions des exigences (les éléments modifiés et assouplis doivent être revalidés). Indiquez le nom du réviseur juridique.",
+    "publishTitle": "Publier l’édition {version}",
+    "published": "Publiée. Déclarations reportées : {moved}, à revalider : {revalidation}.",
+    "publishedAt": "Publié",
+    "reviewerPlaceholder": "p. ex. Me Anna Nowak",
+    "save": "Enregistrer",
+    "source": {
+      "authoritative": "source officielle",
+      "fetchNotes": "Comment obtenir la version suivante",
+      "identifier": "Identifiant",
+      "key": "Clé",
+      "kind": "Type",
+      "nonAuthoritative": "commentaire",
+      "publisher": "Éditeur",
+      "versionDate": "Date de version"
+    },
+    "sourceKind": {
+      "amending_regulation": "règlement modificatif",
+      "authority_notice": "communication d’autorité",
+      "commentary": "commentaire",
+      "consolidated_text": "texte consolidé",
+      "implementing_act": "acte d’exécution",
+      "national_act": "loi nationale",
+      "regulation": "règlement"
+    },
+    "sourcesHint": "Actes, textes consolidés et communications des autorités avec leur adresse de publication ; le texte téléversé de l’acte est la base d’une édition.",
+    "sourcesLabel": "Sources",
+    "sourcesTitle": "Sources juridiques",
+    "status": {
+      "draft": "brouillon",
+      "in_review": "en revue",
+      "published": "publiée",
+      "superseded": "remplacée"
+    },
+    "subtitle": "Catalogue versionné par juridiction : brouillon → revue juridique → publication. Les organisations ne voient que les éditions publiées ; la publication reporte les déclarations sur les nouvelles versions des exigences.",
+    "title": "Catalogue des exigences — éditions",
+    "toDraft": "Revenir au brouillon",
+    "toReview": "Envoyer en revue juridique",
+    "upload": "Téléverser le texte"
+  },
   "tenants": {
     "actingExpired": "La session dans le contexte de l’organisation a expiré (60 minutes) — vous êtes revenu au panneau de la plateforme. Pour continuer, accédez de nouveau à l’organisation.",
     "actions": {
@@ -55,6 +203,14 @@
       "typeSlug": "Pour confirmer, saisissez le slug de l’organisation : <code>{slug}</code>"
     },
     "demo": "démo",
+    "demoBank": {
+      "accounts": "Comptes de démo (mots de passe visibles maintenant seulement)",
+      "confirmReset": "Supprimer tous les objets de la démo bancaire de cette organisation ?",
+      "hint": "Exige une organisation de démonstration au profil « bank ». Cinq systèmes Meridian Bank, rôles bancaires, déclarations, preuves, actions, risques et une demande en cours.",
+      "reset": "Supprimer la démo bancaire",
+      "seed": "Charger la démo bancaire",
+      "seeded": "démo bancaire"
+    },
     "empty": "Aucune organisation",
     "form": {
       "adminEmail": "Adresse e-mail",
@@ -80,17 +236,26 @@
       "slugPreview": "Sous-domaine de l’organisation : {slug}",
       "title": "Nouvelle organisation"
     },
+    "jurisdictions": "Juridictions",
+    "jurisdictionsHint": "Codes séparés par des virgules, p. ex. EU, PL. Les catalogues nationaux sont un complément gratuit activé ici par organisation.",
     "loading": "Chargement...",
     "noAccess": "Le panneau des organisations est réservé à l’administrateur de la plateforme.",
     "own": "(votre organisation)",
+    "profile": "Profil",
+    "profiles": {
+      "bank": "banque",
+      "enterprise": "entreprise",
+      "law_firm": "cabinet"
+    },
     "searchPlaceholder": "Rechercher par nom ou slug...",
     "showDeleted": "Afficher les organisations supprimées ({count})",
+    "ssoBadge": "{provider} : {verified} domaines vérifiés sur {domains}",
     "state": {
       "active": "Active",
       "deleted": "Supprimée",
       "suspended": "Suspendue"
     },
-    "subtitle": "Organisations (clients) de la plateforme GovAI — création, suspension et accès au contexte d’une organisation.",
+    "subtitle": "Organisations (clients) de la plateforme GOVai — création, suspension et accès au contexte d’une organisation.",
     "suspendConfirm": {
       "confirm": "Suspendre",
       "message": "Suspendre l’organisation {name} ? Ses utilisateurs ne pourront plus se connecter et la passerelle rejettera les appels de ses agents jusqu’à sa réactivation.",
@@ -104,6 +269,7 @@
         "status": "Statut",
         "user": "Utilisateur"
       },
+      "domainVerified": "vérifié",
       "empty": "Aucun utilisateur",
       "loading": "Chargement...",
       "never": "jamais",
@@ -112,13 +278,21 @@
         "message": "Attribuer un nouveau mot de passe temporaire à {name} ({email}) ? Ses sessions en cours seront fermées.",
         "title": "Réinitialiser le mot de passe"
       },
+      "resetMfa": "Réinitialiser la MFA",
+      "resetMfaConfirm": {
+        "message": "Le compte {email} perdra son application d’authentification et ses codes de secours, et toutes ses sessions seront fermées. Si la MFA est obligatoire, elle devra être reconfigurée à la prochaine connexion.",
+        "title": "Réinitialiser la MFA ?"
+      },
       "resetPassword": "Réinitialiser le mot de passe",
       "secret": {
         "description": "Mot de passe temporaire pour {email}. L’utilisateur le modifiera lors de sa première connexion.",
         "label": "Mot de passe temporaire",
         "title": "Nouveau mot de passe temporaire"
       },
-      "title": "Utilisateurs de l’organisation {name}"
+      "ssoDomains": "Domaines SSO",
+      "ssoExempt": "secours",
+      "title": "Utilisateurs de l’organisation {name}",
+      "verifyManually": "Vérifier manuellement"
     }
   }
 }

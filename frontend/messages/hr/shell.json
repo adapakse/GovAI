@@ -7,25 +7,52 @@
   "logout": "Odjava",
   "meta": {
     "description": "Usklađenost s EU AI Actom | Sigurnosni pristupnik | Ljudski nadzor",
-    "title": "GovAI — Platforma za upravljanje AI agentima"
+    "title": "GOVai — Platforma za upravljanje AI agentima"
+  },
+  "mySettings": {
+    "account": "Račun",
+    "email": "E-pošta",
+    "name": "Ime i prezime",
+    "openSecurity": "Upravljanje dvofaktorskom autentifikacijom",
+    "organization": "Organizacija",
+    "passwordHint": "Lozinka za prijavu u GOVai. Pri prijavi putem SSO-a lozinka se koristi samo za račun za hitne slučajeve.",
+    "preferences": "Postavke",
+    "preferencesHint": "Jezik i tema spremaju se u vaš profil i vrijede na svim uređajima.",
+    "role": "Uloga",
+    "securityHint": "Dvofaktorska autentifikacija (aplikacija za autentifikaciju) i kodovi za oporavak.",
+    "subtitle": "Vaš račun, postavke i sigurnost prijave.",
+    "title": "Moje postavke"
   },
   "nav": {
     "admin": "Administracija",
     "agents": "Agenti",
     "apiKeys": "API ključevi",
+    "approvals": "Odobrenja",
     "audit": "Zapisnik",
+    "catalog": "Katalog zahtjeva",
+    "changes": "Regulatorne promjene",
+    "committees": "Odbori",
     "dashboard": "Nadzorna ploča",
+    "decisions": "Odluke",
     "demo": "Simulator",
     "gateways": "Pristupnici",
+    "incidents": "Incidenti",
+    "kris": "Pokazatelji rizika",
+    "mySettings": "Moje postavke",
+    "notifications": "Obavijesti",
     "oversight": "Nadzor",
     "platformAudit": "Dnevnik platforme",
     "policies": "Pravila",
     "providers": "Pružatelji modela",
     "reports": "Izvješća",
     "settings": "Parametri",
+    "sso": "Jedinstvena prijava",
+    "systems": "AI sustavi",
     "tenants": "Organizacije",
+    "threads": "Niti",
     "usage": "Potrošnja",
-    "users": "Korisnici"
+    "users": "Korisnici",
+    "workspaces": "Radni prostori uloga"
   },
   "roles": {
     "associate": "Suradnik",
@@ -33,5 +60,18 @@
     "it_admin": "IT administrator",
     "partner": "Partner",
     "reviewer": "Recenzent"
+  },
+  "security": "Sigurnost računa",
+  "theme": {
+    "dark": "Tamna",
+    "label": "Tema",
+    "light": "Svijetla"
+  },
+  "workspaces": {
+    "board": "Nadzorni odbor",
+    "ceo": "Uprava",
+    "compliance": "Usklađenost",
+    "cro": "CRO — rizik",
+    "cto": "CTO — kontrola AI"
   }
 }

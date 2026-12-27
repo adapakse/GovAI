@@ -8,7 +8,8 @@ from uuid import uuid4
 from fastapi import APIRouter, Depends, HTTPException, Query
 from pydantic import BaseModel, Field, field_validator
 
-from dependencies.auth import CurrentUser, get_current_user, require_role
+from dependencies.auth import CurrentUser, get_current_user, require_permission
+from services import permissions
 from i18n import t
 from repositories import agents_repository as agents_repo
 from repositories import compliance_repository as compliance_repo
@@ -26,7 +27,6 @@ router = APIRouter(prefix="/agents", tags=["agents"])
 PII_MODES = ("mask", "audit", "block")
 # Ustawienia bramki (tryb PII, dozwolone modele) zmieniają poziom ochrony danych —
 # tylko role administracyjne.
-_GATEWAY_SETTINGS_ROLES = {"partner", "it_admin"}
 _MAX_ALLOWED_MODELS = 50
 
 
@@ -55,7 +55,7 @@ def _normalize_models(v: Optional[list[str]]) -> Optional[list[str]]:
 
 
 def _require_gateway_settings_role(user: CurrentUser) -> None:
-    if user.role not in _GATEWAY_SETTINGS_ROLES:
+    if not user.has_permission(permissions.AGENTS_GATEWAY_SETTINGS):
         raise HTTPException(403, t("agents.errors.gateway_settings_forbidden"))
 
 
@@ -126,6 +126,8 @@ class AgentRegistryUpdate(BaseModel):
     cost_alert_threshold_eur: Optional[float] = Field(None, ge=0, le=10_000_000)
     # Budżet (030): off | alert (tylko powiadomienia) | block (bramka odrzuca wywołania po przekroczeniu)
     budget_enforcement:       Optional[str]   = None
+    # odporność (045): przełączenie na kolejnego dostawcę przy awarii
+    failover_allowed:         Optional[bool]  = None
     # Dodatkowi odbiorcy powiadomień o budżecie (obok administratorów, właściciela i kontaktu technicznego)
     budget_notify_emails:     Optional[list[str]] = None
 
@@ -256,7 +258,7 @@ async def list_agents(
 @router.post("", status_code=201)
 async def register_agent(
     data: AgentCreate,
-    user: CurrentUser = Depends(require_role("partner", "it_admin", "associate")),
+    user: CurrentUser = Depends(require_permission(permissions.AGENTS_REGISTER)),
 ):
     """
     Rejestracja nowego agenta z automatyczną klasyfikacją AI Act.
@@ -317,7 +319,7 @@ async def get_agent(agent_id: str, user: CurrentUser = Depends(get_current_user,
 async def update_status(
     agent_id: str,
     body: AgentStatusUpdate,
-    user: CurrentUser = Depends(require_role("partner", "it_admin")),
+    user: CurrentUser = Depends(require_permission(permissions.AGENTS_STATUS)),
 ):
     """
     Zmiana statusu agenta (active / suspended / quarantined / retired).
@@ -350,7 +352,7 @@ class AgentTransfer(BaseModel):
 async def transfer_bindings(
     agent_id: str,
     body: AgentTransfer,
-    user: CurrentUser = Depends(require_role("partner", "it_admin")),
+    user: CurrentUser = Depends(require_permission(permissions.AGENTS_TRANSFER)),
 ):
     """
     Przenosi powiązania agenta na innego agenta tej samej organizacji: aktywne klucze API, odwołania
@@ -377,7 +379,7 @@ async def transfer_bindings(
 @router.delete("/{agent_id}")
 async def delete_agent(
     agent_id: str,
-    user: CurrentUser = Depends(require_role("partner", "it_admin")),
+    user: CurrentUser = Depends(require_permission(permissions.AGENTS_DELETE)),
 ):
     """
     Usunięcie agenta z rejestru — tylko wycofanego (retired) i bez historii (wywołania w dzienniku
@@ -403,7 +405,7 @@ async def delete_agent(
 async def update_registry(
     agent_id: str,
     data: AgentRegistryUpdate,
-    user: CurrentUser = Depends(require_role("partner", "it_admin", "associate")),
+    user: CurrentUser = Depends(require_permission(permissions.AGENTS_REGISTRY_EDIT)),
 ):
     """
     Aktualizacja danych rejestru agenta — deklaracje compliance, wersja,
@@ -420,13 +422,14 @@ async def update_registry(
         "intended_purpose", "intended_users", "geographic_scope",
         "model_version", "technical_contact_email", "compliance_officer_email",
         "monthly_budget_eur", "cost_alert_threshold_eur", "pii_mode", "model_id", "budget_enforcement",
+        "failover_allowed",
     ]
     array_fields = ["input_modalities", "output_modalities", "integration_points", "allowed_models",
                     "budget_notify_emails"]
 
     if (data.pii_mode is not None or data.allowed_models is not None or data.model_id is not None
             or data.pii_profile is not None or data.feature_rules is not None
-            or data.budget_enforcement is not None):
+            or data.budget_enforcement is not None or data.failover_allowed is not None):
         # tryb budżetu `block` zatrzymuje ruch agenta — ta sama rola co ustawienia bramki
         _require_gateway_settings_role(user)
 
@@ -474,7 +477,12 @@ async def update_registry(
         feature_rules=data.feature_rules,
     )
     row = await agents_repo.get_agent_by_id(agent_id)
-    return _row_to_dict(row)
+    out = _row_to_dict(row)
+    if data.pii_profile is not None or data.pii_mode is not None or data.allowed_models is not None or data.model_id is not None:
+        # symulator (045): zmiana profilu PII / modeli → automatyczny przebieg przypadków testowych agenta
+        from services import policy_tests
+        out["test_run"] = await policy_tests.after_change(user, agent_id)
+    return out
 
 
 @router.get("/{agent_id}/compliance")

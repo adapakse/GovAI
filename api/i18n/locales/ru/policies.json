@@ -1,10 +1,16 @@
 {
   "errors": {
+    "agent_not_found": "Такого агента нет.",
     "agent_policy_requires_agent_id": "Политика уровня агента требует agent_id",
+    "gateway_error": "Шлюз вернул ошибку ({status}).",
+    "gateway_unavailable": "Шлюз недоступен — симуляция не выполнена.",
+    "invalid_expected": "Ожидаемый результат: allowed, blocked или oversight_required.",
     "invalid_level": "Уровень должен иметь одно из значений: org, team или agent",
     "invalid_rule_type": "Тип правила должен иметь одно из значений: allow, deny или require_oversight",
     "keywords_not_list": "Поле 'keywords' должно быть списком",
+    "messages_required": "Укажите хотя бы одно сообщение разговора.",
     "not_found": "Политика «{policy_id}» не существует",
-    "team_policy_requires_team": "Политика уровня команды требует поля team"
+    "team_policy_requires_team": "Политика уровня команды требует поля team",
+    "test_case_not_found": "Такого тестового случая нет."
   }
 }

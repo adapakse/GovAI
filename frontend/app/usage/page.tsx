@@ -5,6 +5,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslations } from 'next-intl';
+import { chartTheme } from '@/lib/theme';
 import {
   ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, CartesianGrid, Legend,
 } from 'recharts';
@@ -272,9 +273,9 @@ export default function UsagePage() {
             <div className="h-72">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={chart.data}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#1e3a5f" vertical={false} />
-                  <XAxis dataKey="label" tick={{ fill: '#8aa0b8', fontSize: 11 }} />
-                  <YAxis tick={{ fill: '#8aa0b8', fontSize: 11 }}
+                  <CartesianGrid strokeDasharray="3 3" stroke={chartTheme().grid} vertical={false} />
+                  <XAxis dataKey="label" tick={{ fill: chartTheme().tick, fontSize: 11 }} />
+                  <YAxis tick={{ fill: chartTheme().tick, fontSize: 11 }}
                     tickFormatter={(v: number) => metric === 'cost' ? eur(v, v > 0 && v < 1 ? 2 : 0) : num(v)} />
                   <Tooltip cursor={{ fill: 'rgba(138,160,184,0.08)' }}
                     content={<AgentTooltip series={chart.series} metric={metric} money={smallEur} count={num} />} />

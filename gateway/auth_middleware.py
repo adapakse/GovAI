@@ -178,6 +178,8 @@ class AuthMiddleware(BaseHTTPMiddleware):
             request.state.auth_via = "api_key"
             # Etykiety klucza (E8.2) — atrybucja, gdy aplikacja nie wysyła nagłówków X-GovAI-*
             request.state.auth_key_attribution = key_data.get("attribution") or {}
+            # Klucz pilotażowy (034) — etap „pilot” systemu AI przyjmuje ruch tylko takim kluczem
+            request.state.auth_key_pilot = bool(key_data.get("pilot"))
             tenant_id = key_data["tenant_id"]
 
         else:

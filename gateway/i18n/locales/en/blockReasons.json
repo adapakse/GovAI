@@ -1,5 +1,6 @@
 {
   "agent_inactive": "Agent has status '{status}' — call rejected before processing",
+  "agent_not_approved": "Agent not approved in the lifecycle (stage: {stage}, reason: {reason})",
   "budget_exceeded": "Monthly agent budget exceeded ({budget} EUR) — block mode",
   "llm_error": "Language model error ({provider}): {error}",
   "model_not_allowed": "Model '{model}' is not on the agent’s list of allowed models",
@@ -7,5 +8,5 @@
   "pii_blocked": "Personal data in the request ({categories}) — agent PII mode: block",
   "policy_custom": "{reason}",
   "policy_default": "Blocked by security policy",
-  "unknown_agent": "Unknown agent_id: {agent_id} — not in the GovAI registry"
+  "unknown_agent": "Unknown agent_id: {agent_id} — not in the GOVai registry"
 }

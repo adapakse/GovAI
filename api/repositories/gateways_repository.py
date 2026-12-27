@@ -101,15 +101,18 @@ async def complete_enrollment(token_id: str, gateway_id: str, signing_pubkey: st
 
 async def bundle_tenant():
     pool = get_pool()
-    return await pool.fetchrow("SELECT id, slug, status, is_demo FROM tenants WHERE id = current_tenant_id()")
+    return await pool.fetchrow(
+        """SELECT t.id, t.slug, t.status, t.is_demo, ls.lifecycle_enforced
+             FROM tenants t, LATERAL tenant_lifecycle_settings(t.id) ls WHERE t.id = current_tenant_id()""")
 
 
 async def bundle_agents():
     pool = get_pool()
     return await pool.fetch(
-        """SELECT id, name, status, risk_level, requires_oversight, model_id, allowed_models, pii_mode,
-                  pii_profile, feature_rules, allowed_data_cats, monthly_budget_eur, budget_enforcement, annex_iii_cat, owner_email, team
-           FROM agents WHERE status <> 'retired' ORDER BY id""")
+        """SELECT a.id, a.name, a.status, a.risk_level, a.requires_oversight, a.model_id, a.allowed_models, a.pii_mode,
+                  a.pii_profile, a.feature_rules, a.allowed_data_cats, a.monthly_budget_eur, a.budget_enforcement,
+                  a.annex_iii_cat, a.owner_email, a.team, lg.lifecycle_stage
+           FROM agents a, LATERAL agent_lifecycle_gate(a.id) lg WHERE a.status <> 'retired' ORDER BY a.id""")
 
 
 async def bundle_policies():
@@ -122,18 +125,22 @@ async def bundle_policies():
 async def bundle_api_keys():
     pool = get_pool()
     return await pool.fetch(
-        """SELECT id, key_hash, agent_id, expires_at, attribution FROM api_keys
+        """SELECT id, key_hash, agent_id, expires_at, attribution, pilot FROM api_keys
            WHERE active = true AND (expires_at IS NULL OR expires_at > NOW()) ORDER BY id""")
 
 
 async def bundle_providers():
-    """Dostawcy widoczni organizacji — własni (bez kluczy) i platformy tylko dla demo (zasada bramki)."""
+    """Dostawcy widoczni organizacji — własni (bez kluczy) i platformy tylko dla demo (zasada bramki).
+
+    Bez filtra is_healthy: zdrowie liczone z platformy nie mówi nic o osiągalności zasobu z sieci klienta (prywatny
+    endpoint widoczny tylko dla bramki lokalnej — incydent INT 22–25.12.2026, migracja 049). Bramka lokalna ma własne
+    ponowienia i wyłącznik obwodu (0.3.0). Wyłączenie dostawcy dla bramki lokalnej: active = false."""
     pool = get_pool()
     return await pool.fetch(
         """SELECT p.id, p.name, p.provider_type, p.model_ids, p.base_url, p.max_data_sensitivity,
                   p.priority, p.api_version
            FROM providers p
-           WHERE p.active = true AND p.is_healthy = true
+           WHERE p.active = true
              AND (p.tenant_id = current_tenant_id()
                   OR (p.tenant_id IS NULL AND EXISTS (SELECT 1 FROM tenants t WHERE t.id = current_tenant_id() AND t.is_demo)))
            ORDER BY p.id""")

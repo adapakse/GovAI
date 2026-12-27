@@ -56,6 +56,33 @@
     "type": "Typ *"
   },
   "groupCount": "{count, plural, one {# Modellanbieter} other {# Modellanbieter}}",
+  "health": {
+    "auto": "Zustand automatisch steuern",
+    "checkNow": "Jetzt prüfen",
+    "coveredAgent": "{name} → {provider} / {model}",
+    "failoverSummary": "Fiele dieser Anbieter aus: {covered} Agenten haben einen Ersatzanbieter, {uncovered} bleiben ohne, {unaffected} nutzen ihn nicht.",
+    "failoverTest": "Failover-Test",
+    "failures": "{n} Fehler in Folge",
+    "hideHistory": "Verlauf ausblenden",
+    "history": "Verlauf",
+    "lastProbe": "letzte Prüfung {date}",
+    "modeProbe": "Prüfung alle {s} s",
+    "modeTraffic": "Verkehrsbewertung (letzte 15 Min.)",
+    "noChecks": "Keine Prüfungen.",
+    "noTraffic": "Zu wenig Verkehr zur Bewertung — Prüfung aktivieren oder auf Aufrufe warten.",
+    "probe": "Prüfung",
+    "reasons": {
+      "failover_disabled": "Failover deaktiviert",
+      "no_alternative": "kein alternativer Anbieter"
+    },
+    "sources": {
+      "manual": "manuell",
+      "probe": "Prüfung",
+      "traffic": "Verkehr"
+    },
+    "title": "Zustand",
+    "uncoveredAgent": "{name} ({model}) — kein Failover-Plan"
+  },
   "loading": "Modellanbieter werden geladen...",
   "noResults": "Keine Modellanbieter gefunden für „{query}“.",
   "routingInfo": "<title>Routing-Logik: </title>Jeder Aufruf eines KI-Agenten wird nach der Sensibilität der Daten klassifiziert (public → internal → confidential → privileged). Das Gateway wählt den aktiven, funktionsfähigen Modellanbieter mit der niedrigsten Priorität, der die erforderliche oder eine höhere Stufe unterstützt. Privilegierte Daten (Anwaltsgeheimnis) werden ausschließlich an On-Premises-Modellanbieter geleitet.",

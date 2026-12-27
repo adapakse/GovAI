@@ -30,6 +30,7 @@ from i18n import match_locale, set_locale, t
 from repositories import platform_repository as platform_repo
 from services import settings_service
 from services.auth_service import decode_access_token, get_identity
+from services.permissions import load_user_permissions
 from services.tenant_host import request_host, slug_from_host
 
 _bearer = HTTPBearer(auto_error=False)
@@ -41,6 +42,17 @@ PASSWORD_CHANGE_ALLOWED = frozenset({
     ("POST", "/auth/me/password"),
     ("POST", "/auth/logout"),
     ("PUT", "/auth/me/locale"),
+})
+
+# Konto, które musi mieć MFA (super-admin; organizacja z security.require_mfa), a go nie skonfigurowało, po
+# zalogowaniu hasłem ma dostęp tylko do konfiguracji MFA (048) — 403 z X-GovAI-Error: mfa_setup_required.
+MFA_SETUP_ALLOWED = frozenset({
+    ("GET", "/auth/me"),
+    ("POST", "/auth/mfa/enroll"),
+    ("POST", "/auth/mfa/verify"),
+    ("POST", "/auth/logout"),
+    ("PUT", "/auth/me/locale"),
+    ("PUT", "/auth/me/theme"),
 })
 
 ROLE_HIERARCHY = {
@@ -69,9 +81,20 @@ class CurrentUser:
     must_change_password: bool = False
     # Organizacja macierzysta konta (różna od tenant_id tylko przy acting_as)
     home_tenant_id: str = ""
+    # Suma uprawnień aktywnych ról użytkownika (migracja 031; kody w services.permissions)
+    permissions: frozenset = frozenset()
+    # Sposób uwierzytelnienia sesji (048): pwd | mfa | sso; tokeny sprzed 048 bez claimu = pwd
+    amr: str = "pwd"
+    mfa_enabled: bool = False
+    # Ustalane w get_current_user (ustawienie organizacji): sesja ograniczona do konfiguracji MFA
+    mfa_setup_required: bool = False
 
     def has_role(self, *roles: str) -> bool:
         return self.role in roles
+
+    def has_permission(self, *codes: str) -> bool:
+        """Czy użytkownik ma którekolwiek z podanych uprawnień."""
+        return any(c in self.permissions for c in codes)
 
     def has_min_level(self, min_role: str) -> bool:
         return ROLE_HIERARCHY.get(self.role, 0) >= ROLE_HIERARCHY.get(min_role, 0)
@@ -101,6 +124,7 @@ async def authenticate_token(token: str, host: Optional[str] = None) -> CurrentU
     async with platform_db():
         user = await get_identity(payload.get("sub", ""))
         target = await platform_repo.tenant_by_id(act_tenant_id) if (act_tenant_id and user) else None
+        permissions = await load_user_permissions(str(user["id"])) if user else frozenset()
 
     if not user:
         raise _unauthorized(t("auth.errors.user_does_not_exist"))
@@ -124,6 +148,9 @@ async def authenticate_token(token: str, host: Optional[str] = None) -> CurrentU
         is_super_admin=bool(user["is_super_admin"]),
         must_change_password=bool(user.get("must_change_password")),
         home_tenant_id=str(user["tenant_id"]),
+        permissions=permissions,
+        amr=str(payload.get("amr") or "pwd"),
+        mfa_enabled=bool(user.get("mfa_enabled")),
     )
 
     if act_tenant_id:
@@ -175,6 +202,19 @@ async def get_current_user(
             )
 
     async with tenant_db(user.tenant_id):
+        # MFA wymagane, a niekonfigurowane — tylko w sesji hasłowej (sesja SSO ma MFA u dostawcy tożsamości).
+        # Wymóg organizacji czytany w kontekście organizacji macierzystej konta; super-admin — zawsze.
+        if user.amr != "sso" and not user.mfa_enabled and not user.must_change_password:
+            from services import mfa as mfa_service
+            if user.is_super_admin or (not user.acting_as and mfa_service.required(False)):
+                user.mfa_setup_required = True
+                route = request.scope.get("route")
+                if (request.method, getattr(route, "path", None)) not in MFA_SETUP_ALLOWED:
+                    raise HTTPException(
+                        status_code=status.HTTP_403_FORBIDDEN,
+                        detail=t("auth.errors.mfa_setup_required"),
+                        headers={"X-GovAI-Error": "mfa_setup_required"},
+                    )
         # Bez obsługiwanego Accept-Language — domyślny język organizacji
         # (LocaleMiddleware zna tylko domyślny język platformy).
         if not match_locale(request.headers.get("accept-language")):
@@ -193,6 +233,23 @@ def require_role(*roles: str) -> Callable:
             raise HTTPException(
                 status_code=status.HTTP_403_FORBIDDEN,
                 detail=t("auth.errors.role_forbidden", role=user.role, required=", ".join(roles)),
+            )
+        return user
+    return _check
+
+
+def require_permission(*codes: str) -> Callable:
+    """
+    Dependency factory sprawdzające uprawnienie (którekolwiek z podanych) — model z migracji 031.
+    Zastępuje require_role w routerach: role są konfigurowalne per organizacja, kontrola zostaje stała.
+
+    Przykład: Depends(require_permission(permissions.USERS_MANAGE))
+    """
+    async def _check(user: CurrentUser = Depends(get_current_user, scope="function")) -> CurrentUser:
+        if not user.has_permission(*codes):
+            raise HTTPException(
+                status_code=status.HTTP_403_FORBIDDEN,
+                detail=t("auth.errors.permission_forbidden", required=", ".join(codes)),
             )
         return user
     return _check

@@ -1,6 +1,7 @@
 {
   "errors": {
     "call_not_found": "Apelul '{call_id}' nu a fost găsit în jurnal",
-    "invalid_period": "Perioadă invalidă — „până la” trebuie să fie după „de la”."
+    "invalid_period": "Perioadă invalidă — „până la” trebuie să fie după „de la”.",
+    "trace_not_found": "Nu există evenimente pentru acest id de sarcină."
   }
 }

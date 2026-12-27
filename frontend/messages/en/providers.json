@@ -56,6 +56,33 @@
     "type": "Type *"
   },
   "groupCount": "{count, plural, one {# provider} other {# providers}}",
+  "health": {
+    "auto": "manage state automatically",
+    "checkNow": "Check now",
+    "coveredAgent": "{name} → {provider} / {model}",
+    "failoverSummary": "If this provider went down: {covered} agents have a backup provider, {uncovered} are left without one, {unaffected} do not use it.",
+    "failoverTest": "Failover test",
+    "failures": "{n} consecutive failures",
+    "hideHistory": "Hide history",
+    "history": "History",
+    "lastProbe": "last check {date}",
+    "modeProbe": "probe every {s} s",
+    "modeTraffic": "traffic evaluation (last 15 min)",
+    "noChecks": "No checks.",
+    "noTraffic": "Not enough traffic to evaluate — enable the probe or wait for calls.",
+    "probe": "probe",
+    "reasons": {
+      "failover_disabled": "failover disabled",
+      "no_alternative": "no alternative provider"
+    },
+    "sources": {
+      "manual": "manual",
+      "probe": "probe",
+      "traffic": "traffic"
+    },
+    "title": "Health",
+    "uncoveredAgent": "{name} ({model}) — no failover plan"
+  },
   "loading": "Loading model providers...",
   "noResults": "No providers matching “{query}”.",
   "routingInfo": "<title>Routing logic: </title>Every agent call is classified by data sensitivity (public → internal → confidential → privileged). The Gateway selects the active, healthy provider with the lowest priority that supports the required level or higher. Privileged data (legal professional privilege) is routed exclusively to on-prem providers.",

@@ -1,6 +1,7 @@
 {
   "errors": {
     "call_not_found": "Aufruf '{call_id}' wurde im Audit-Log nicht gefunden",
-    "invalid_period": "Ungültiger Zeitraum — „bis“ muss nach „von“ liegen."
+    "invalid_period": "Ungültiger Zeitraum — „bis“ muss nach „von“ liegen.",
+    "trace_not_found": "Keine Ereignisse für diese Aufgaben-ID."
   }
 }

@@ -1,0 +1,47 @@
+{
+  "assessment": {
+    "errors": {
+      "acceptance_note_required": "Sprejem tveganja zahteva utemeljitev.",
+      "action_not_found": "Ukrep ne obstaja.",
+      "closure_note_required": "Zaprtje ukrepa zahteva utemeljitev.",
+      "evidence_not_current": "Ta dokaz ni več aktualen.",
+      "evidence_not_found": "Dokaz ne obstaja.",
+      "file_empty": "Datoteka je prazna.",
+      "file_too_large": "Datoteka presega omejitev {limit} MB.",
+      "file_type_not_allowed": "Nedovoljena vrsta datoteke: {mime}.",
+      "invalid_kind": "Neveljavna vrsta dokaza.",
+      "not_declared": "Lastnik te zahteve še ni deklariral.",
+      "requirement_not_found": "Take zahteve ni v katalogu organizacije.",
+      "risk_accept_forbidden": "Sprejem tveganja zahteva dovoljenje uprave ali odbora za tveganja.",
+      "risk_not_found": "Tveganje ne obstaja.",
+      "self_validation_forbidden": "Avtor deklaracije je ne more sam potrditi (maker–checker).",
+      "validation_note_required": "Zavrnitev zahteva utemeljitev."
+    }
+  },
+  "errors": {
+    "agent_not_found": "Agent v tej organizaciji ne obstaja.",
+    "invalid_jurisdiction": "Neveljavna koda jurisdikcije: {code} (pričakovano EU ali dvočrkovna koda države).",
+    "name_required": "Ime sistema je obvezno.",
+    "not_found": "Sistem UI ne obstaja.",
+    "system_has_agents": "Sistem ima dodeljene agente — najprej jih premaknite v drug sistem."
+  },
+  "lifecycle": {
+    "errors": {
+      "comment_required": "Zavrnitev ali vrnitev zahteva komentar.",
+      "gate_closed": "O teh vratih je že odločeno.",
+      "gate_not_found": "V zahtevi ni takih vrat: {gate}.",
+      "invalid_gates": "Neveljavna opredelitev vrat.",
+      "invalid_transition": "Iz faze »{from}« ni mogoče zaprositi za fazo »{to}«.",
+      "no_permission_for_gate": "Ni dovoljenja za odločanje pri vratih »{gate}« (zahtevano: {permission}).",
+      "pending_exists": "Ta sistem že ima čakajočo zahtevo.",
+      "request_not_found": "Zahteva ne obstaja.",
+      "request_not_pending": "Zahteva ne čaka več na odločitev.",
+      "self_approval_forbidden": "Predlagatelj ali lastnik sistema ne more odobriti lastne zahteve.",
+      "stage_blocked": "Faza »{to}« ni na voljo za sistem s to stopnjo tveganja."
+    }
+  },
+  "versions": {
+    "created_from_agent": "ustvarjen iz agenta",
+    "moved_agent": "agent {agent} premaknjen"
+  }
+}

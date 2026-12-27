@@ -68,7 +68,7 @@
   },
   "platform": {
     "badge": "Plateforme",
-    "rowHint": "Cette entrée est gérée par GovAI : elle est commune à toutes les organisations et en lecture seule."
+    "rowHint": "Cette entrée est gérée par GOVai : elle est commune à toutes les organisations et en lecture seule."
   },
   "policyResult": {
     "allowed": "Autorisé",

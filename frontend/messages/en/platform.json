@@ -22,6 +22,154 @@
     "subtitle": "Operations of platform administrators: creating and changing organisations, password resets, entering organisation contexts.",
     "title": "Platform log"
   },
+  "catalog": {
+    "addressee": {
+      "both": "provider and deployer",
+      "deployer": "deployer",
+      "provider": "provider"
+    },
+    "cancel": "Cancel",
+    "changeKind": {
+      "changed": "changed",
+      "date_shift": "date shift",
+      "editorial": "editorial",
+      "new": "new",
+      "relaxed": "relaxed",
+      "unchanged": "unchanged",
+      "withdrawn": "withdrawn"
+    },
+    "delete": "Delete",
+    "deleteItemTitle": "Delete item?",
+    "documentsCount": "{n} doc.",
+    "download": "Download",
+    "edit": "Edit",
+    "editItem": "Edit item",
+    "empty": "No releases.",
+    "extract": {
+      "accept": "Accept",
+      "acceptEdited": "Accept with correction",
+      "acceptRate": "{pct}% accepted without correction",
+      "baseLatest": "latest published",
+      "baseRelease": "Base release",
+      "cols": {
+        "proposal": "Proposal",
+        "quote": "Quote from the act",
+        "review": "Review"
+      },
+      "confidence": {
+        "high": "high",
+        "low": "low",
+        "medium": "medium"
+      },
+      "document": "Source document",
+      "edit": "Correct and accept",
+      "editNote": "Reviewer note",
+      "editTitle": "Reviewer correction",
+      "empty": "No extractions for this release.",
+      "hint": "The model receives the previous release and the act split into articles; every proposal carries a quote verified character by character in the text — items without a quote are rejected. Accepting creates a release item; a correction counts as a human change.",
+      "newKey": "new requirement",
+      "noDocuments": "No documents uploaded for sources of this jurisdiction — upload the act text under “Legal sources”.",
+      "noItems": "The model proposed no differences.",
+      "reject": "Reject",
+      "rejectNote": "rejection reason",
+      "review": {
+        "accepted": "accepted",
+        "edited": "accepted with correction",
+        "proposed": "to review",
+        "rejected": "rejected"
+      },
+      "run": "Run extraction",
+      "running": "Analysing…",
+      "stats": "{items} proposals of {proposed} · rejected without quote: {noQuote} · bad schema: {schema}",
+      "status": {
+        "done": "done",
+        "failed": "failed",
+        "running": "running"
+      },
+      "title": "Catalogue diff extraction from the act text (model)"
+    },
+    "fields": {
+      "effectiveFrom": "Effective from",
+      "jurisdiction": "Jurisdiction",
+      "notes": "Notes",
+      "preparedBy": "Prepared by",
+      "reviewedBy": "Legal reviewer",
+      "title": "Title",
+      "version": "Version"
+    },
+    "informative": "informative (no declaration)",
+    "item": {
+      "article": "Article",
+      "deadlineDays": "Deadline (days)",
+      "declKey": "Agent declaration key",
+      "effectiveTo": "Effective to",
+      "key": "Key",
+      "keyAuto": "derived from the article",
+      "quote": "Quote from the act",
+      "quoteHint": "Verbatim fragment of the legal act — an item without a quote should not pass review.",
+      "riskLevel": "Risk level",
+      "severity": "Severity",
+      "supersedesHint": "empty = same key in the previous release",
+      "supersedesKey": "Supersedes (key)",
+      "text": "Requirement text"
+    },
+    "itemCols": {
+      "addressee": "Addressee",
+      "change": "Change kind",
+      "effective": "Effective",
+      "key": "Article / key",
+      "title": "Requirement"
+    },
+    "itemsCount": "{n} items",
+    "lockedHint": "Published or superseded release — read only. Further changes go into a new release.",
+    "newItem": "+ Item",
+    "newRelease": "+ New release",
+    "newSource": "+ Source",
+    "noAccess": "Platform super-admin only.",
+    "noDocuments": "No documents uploaded.",
+    "noItems": "This release has no items yet.",
+    "publish": "Publish",
+    "publishConfirm": "Publish",
+    "publishMessage": "Publishing is irreversible: the release reaches every organisation with this jurisdiction, the previous release is superseded and declarations move to the new requirement versions (changed and relaxed ones need revalidation). Enter the legal reviewer’s name.",
+    "publishTitle": "Publish release {version}",
+    "published": "Published. Declarations carried over: {moved}, needing revalidation: {revalidation}.",
+    "publishedAt": "Published",
+    "reviewerPlaceholder": "e.g. Anna Nowak, attorney-at-law",
+    "save": "Save",
+    "source": {
+      "authoritative": "official source",
+      "fetchNotes": "How to fetch the next version",
+      "identifier": "Identifier",
+      "key": "Key",
+      "kind": "Kind",
+      "nonAuthoritative": "commentary",
+      "publisher": "Publisher",
+      "versionDate": "Version date"
+    },
+    "sourceKind": {
+      "amending_regulation": "amending regulation",
+      "authority_notice": "authority notice",
+      "commentary": "commentary",
+      "consolidated_text": "consolidated text",
+      "implementing_act": "implementing act",
+      "national_act": "national act",
+      "regulation": "regulation"
+    },
+    "sourcesHint": "Acts, consolidated texts and authority notices with their publication address; the uploaded text of the act is the basis of a release.",
+    "sourcesLabel": "Sources",
+    "sourcesTitle": "Legal sources",
+    "status": {
+      "draft": "draft",
+      "in_review": "in review",
+      "published": "published",
+      "superseded": "superseded"
+    },
+    "subtitle": "Versioned catalog per jurisdiction: draft → legal review → publication. Organisations only see published releases; publishing carries declarations over to the new requirement versions.",
+    "title": "Requirements catalog — releases",
+    "toDraft": "Back to draft",
+    "toReview": "Send to legal review",
+    "upload": "Upload text"
+  },
   "tenants": {
     "actingExpired": "The session in the organisation context has expired (60 minutes) — you are back in the platform panel. Enter the organisation again to continue.",
     "actions": {
@@ -55,6 +203,14 @@
       "typeSlug": "To confirm, type the organisation slug: <code>{slug}</code>"
     },
     "demo": "demo",
+    "demoBank": {
+      "accounts": "Demo accounts (passwords shown only now)",
+      "confirmReset": "Remove all bank demo objects from this organisation?",
+      "hint": "Requires a demo organisation with the “bank” profile. Five Meridian Bank systems, bank roles, declarations, evidence, actions, risks and a pending request.",
+      "reset": "Remove bank demo",
+      "seed": "Seed bank demo",
+      "seeded": "bank demo"
+    },
     "empty": "No organisations",
     "form": {
       "adminEmail": "E-mail address",
@@ -80,17 +236,26 @@
       "slugPreview": "Organisation subdomain: {slug}",
       "title": "New organisation"
     },
+    "jurisdictions": "Jurisdictions",
+    "jurisdictionsHint": "Comma-separated codes, e.g. EU, PL. National catalogs are a free add-on enabled here per organisation.",
     "loading": "Loading...",
     "noAccess": "The organisations panel is available only to the platform administrator.",
     "own": "(your organisation)",
+    "profile": "Profile",
+    "profiles": {
+      "bank": "bank",
+      "enterprise": "enterprise",
+      "law_firm": "law firm"
+    },
     "searchPlaceholder": "Search by name or slug...",
     "showDeleted": "Show deleted ({count})",
+    "ssoBadge": "{provider}: {verified} of {domains} domains verified",
     "state": {
       "active": "Active",
       "deleted": "Deleted",
       "suspended": "Suspended"
     },
-    "subtitle": "Organisations (customers) of the GovAI platform — creation, suspension and entering an organisation context.",
+    "subtitle": "Organisations (customers) of the GOVai platform — creation, suspension and entering an organisation context.",
     "suspendConfirm": {
       "confirm": "Suspend",
       "message": "Suspend organisation {name}? Its users will not be able to sign in and the gateway will reject calls from its agents until it is reactivated.",
@@ -104,6 +269,7 @@
         "status": "Status",
         "user": "User"
       },
+      "domainVerified": "verified",
       "empty": "No users",
       "loading": "Loading...",
       "never": "never",
@@ -112,13 +278,21 @@
         "message": "Issue a new temporary password to {name} ({email})? Their current sessions will be ended.",
         "title": "Reset password"
       },
+      "resetMfa": "Reset MFA",
+      "resetMfaConfirm": {
+        "message": "The account {email} will lose its authenticator app and recovery codes, and all its sessions will end. If MFA is required, it has to be set up again at the next sign-in.",
+        "title": "Reset MFA?"
+      },
       "resetPassword": "Reset password",
       "secret": {
         "description": "Temporary password for {email}. The user will change it at first sign-in.",
         "label": "Temporary password",
         "title": "New temporary password"
       },
-      "title": "Users of organisation {name}"
+      "ssoDomains": "SSO domains",
+      "ssoExempt": "break-glass",
+      "title": "Users of organisation {name}",
+      "verifyManually": "Verify manually"
     }
   }
 }

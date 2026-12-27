@@ -155,9 +155,9 @@ export default function OversightModal({ task, onClose, onDone }: Props) {
                   onClick={() => setAction(a)}
                   className={`flex-1 py-2.5 rounded-lg text-sm font-semibold border transition-all ${
                     action === a
-                      ? a === 'approved'   ? 'bg-green-600 border-green-500 text-white'
-                      : a === 'rejected'   ? 'bg-red-600 border-red-500 text-white'
-                      :                     'bg-orange-600 border-orange-500 text-white'
+                      ? a === 'approved'   ? 'bg-green-600 border-green-500 text-onaccent'
+                      : a === 'rejected'   ? 'bg-red-600 border-red-500 text-onaccent'
+                      :                     'bg-orange-600 border-orange-500 text-onaccent'
                       : 'bg-navy border-blue/40 text-mgray hover:border-blue/70'
                   }`}
                 >

@@ -1,0 +1,18 @@
+{
+  "errors": {
+    "agent_not_found": "Nu există un astfel de agent.",
+    "agent_retired": "Agentul este retras.",
+    "closure_evidence_not_found": "Dovada indicată nu a fost găsită (trebuie să fie curentă și să aparțină sistemului incidentului).",
+    "closure_evidence_required": "Închiderea unui incident de această gravitate necesită o dovadă din bibliotecă.",
+    "incident_closed": "Incidentul este închis.",
+    "invalid_escalation": "Escaladarea este posibilă doar către CRO sau conducere.",
+    "invalid_kind": "Tip de incident invalid.",
+    "invalid_severity": "Gravitate invalidă a incidentului.",
+    "invalid_status": "Stare invalidă.",
+    "not_found": "Nu există un astfel de incident.",
+    "nothing_to_release": "Niciun agent nu a fost suspendat din acest incident.",
+    "self_closure_forbidden": "Un incident critic este închis de altă persoană decât responsabilul și raportorul (maker–checker).",
+    "system_required_for_action": "O acțiune corectivă necesită un sistem de IA (incidentul nu are — indicați-l în cerere).",
+    "transition_not_allowed": "Tranziția din {current} în {target} nu este permisă."
+  }
+}

@@ -9,6 +9,6 @@
     "invalid_value": "Valore non valido: {error}",
     "not_editable": "Il parametro '{key}' non è modificabile",
     "not_found": "Il parametro '{key}' non esiste",
-    "platform_only": "'{key}' è un parametro tecnico della piattaforma: solo un amministratore GovAI può modificarlo."
+    "platform_only": "'{key}' è un parametro tecnico della piattaforma: solo un amministratore GOVai può modificarlo."
   }
 }

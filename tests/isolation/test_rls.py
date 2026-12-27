@@ -111,6 +111,60 @@ INSERT_FOREIGN = {
                   "VALUES ($1, gen_random_uuid(), 'x', 'allowed')", ()),
     "app_settings_values": ("INSERT INTO app_settings_values (tenant_id, key, value) "
                             "VALUES ($1, 'pagination.audit_default_limit', '5')", ()),
+    # model uprawnień (031)
+    "roles": ("INSERT INTO roles (tenant_id, code, name) VALUES ($1, 'rls-x', 'x')", ()),
+    "org_units": ("INSERT INTO org_units (tenant_id, code, name) VALUES ($1, 'rls-x', 'x')", ()),
+    # systemy AI (032)
+    "ai_systems": ("INSERT INTO ai_systems (tenant_id, name) VALUES ($1, 'rls-x')", ()),
+    # cykl życia (034)
+    "approval_templates": ("INSERT INTO approval_templates (tenant_id, risk_level, target_stage, gates) "
+                           "VALUES ($1, 'minimal', 'pilot', '[]'::jsonb)", ()),
+    # ocena i dowody (037) — FK złożony do ai_systems innej organizacji też musi paść na RLS
+    "risks": ("INSERT INTO risks (tenant_id, system_id, title, likelihood, impact) "
+              "VALUES ($1, (SELECT id FROM ai_systems LIMIT 1), 'rls-x', 1, 1)", ()),
+    "remediation_actions": ("INSERT INTO remediation_actions (tenant_id, system_id, title) "
+                            "VALUES ($1, (SELECT id FROM ai_systems LIMIT 1), 'rls-x')", ()),
+    # symulator i zdrowie dostawców (045)
+    "policy_test_cases": ("INSERT INTO policy_test_cases (tenant_id, agent_id, name, messages, expected) "
+                          "VALUES ($1, (SELECT id FROM agents LIMIT 1), 'rls-x', '[]'::jsonb, 'allowed')", ()),
+    "policy_simulations": ("INSERT INTO policy_simulations (tenant_id, kind) VALUES ($1, 'manual')", ()),
+    "provider_health_checks": ("INSERT INTO provider_health_checks (tenant_id, provider_id, source, ok) "
+                               "VALUES ($1, (SELECT id FROM providers WHERE tenant_id IS NOT NULL LIMIT 1), 'probe', true)", ()),
+    "provider_failover_tests": ("INSERT INTO provider_failover_tests (tenant_id, provider_id, result) "
+                                "VALUES ($1, (SELECT id FROM providers WHERE tenant_id IS NOT NULL LIMIT 1), '{}'::jsonb)", ()),
+    # migawki pakietów (039)
+    "snapshots": ("INSERT INTO snapshots (tenant_id, kind, title, payload, kpis) "
+                  "VALUES ($1, 'cro', 'rls-x', '{}'::jsonb, '{}'::jsonb)", ()),
+    # wdrożenia wydań katalogu (041)
+    "catalog_release_rollouts": ("INSERT INTO catalog_release_rollouts (tenant_id, release_id) "
+                                 "VALUES ($1, (SELECT id FROM catalog_releases LIMIT 1))", ()),
+    "compliance_snapshots": ("INSERT INTO compliance_snapshots (tenant_id, system_id, overall) "
+                             "VALUES ($1, (SELECT id FROM ai_systems LIMIT 1), 'unknown')", ()),
+    "compliance_deltas": ("INSERT INTO compliance_deltas (tenant_id, system_id, to_release_id, kind, title) "
+                          "VALUES ($1, (SELECT id FROM ai_systems LIMIT 1), (SELECT id FROM catalog_releases LIMIT 1), 'new_gap', 'rls-x')", ()),
+    "notifications": ("INSERT INTO notifications (tenant_id, user_id, kind) VALUES ($1, (SELECT id FROM users LIMIT 1), 'rls-x')", ()),
+    # incydenty i KRI (044)
+    "incidents": ("INSERT INTO incidents (tenant_id, seq, title, severity) VALUES ($1, 9999, 'rls-x', 'minor')", ()),
+    "incident_events": ("INSERT INTO incident_events (tenant_id, incident_id, kind) VALUES ($1, (SELECT id FROM incidents LIMIT 1), 'note')", ()),
+    "kris": ("INSERT INTO kris (tenant_id, code, name, category) VALUES ($1, 'cost_eur', 'rls-x', 'technical')", ()),
+    "kri_values": ("INSERT INTO kri_values (tenant_id, kri_id, value, status) VALUES ($1, (SELECT id FROM kris LIMIT 1), 0, 'ok')", ()),
+    "kri_breaches": ("INSERT INTO kri_breaches (tenant_id, kri_id, level, peak_value) VALUES ($1, (SELECT id FROM kris LIMIT 1), 'warn', 1)", ()),
+    # przemapowanie modelem (042)
+    "compliance_remap_suggestions": ("INSERT INTO compliance_remap_suggestions (tenant_id, system_id, release_id, model) "
+                                     "VALUES ($1, (SELECT id FROM ai_systems LIMIT 1), (SELECT id FROM catalog_releases LIMIT 1), 'x')", ()),
+    # ład (047): wątki, decyzje, zobowiązania, komitety
+    "threads": ("INSERT INTO threads (tenant_id, object_type, object_id, kind, title) "
+                "VALUES ($1, 'ai_system', gen_random_uuid(), 'comment', 'rls-x')", ()),
+    "decisions": ("INSERT INTO decisions (tenant_id, seq, title, body, outcome) VALUES ($1, 999999, 'rls-x', 'management', 'approved')", ()),
+    "commitments": ("INSERT INTO commitments (tenant_id, title) VALUES ($1, 'rls-x')", ()),
+    "committees": ("INSERT INTO committees (tenant_id, name, mandate) VALUES ($1, 'rls-x', 'custom')", ()),
+    # SSO i MFA (048)
+    "tenant_sso": ("INSERT INTO tenant_sso (tenant_id, provider_kind, display_name, issuer, client_id) "
+                   "VALUES ($1, 'oidc', 'rls-x', 'https://idp.rls.test', 'x')", ()),
+    "tenant_sso_domains": ("INSERT INTO tenant_sso_domains (tenant_id, domain) VALUES ($1, 'rls-x.invalid')", ()),
+    "user_recovery_codes": ("INSERT INTO user_recovery_codes (tenant_id, user_id, code_hash) "
+                            "VALUES ($1, (SELECT id FROM users LIMIT 1), 'x')", ()),
+    "auth_events": ("INSERT INTO auth_events (tenant_id, method, result) VALUES ($1, 'password', 'failed')", ()),
 }
 
 

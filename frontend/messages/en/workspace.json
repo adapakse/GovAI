@@ -1,0 +1,97 @@
+{
+  "actionsTitle": "Remediation actions",
+  "agentsSummary": "agents: {active} active, {suspended} suspended · oversight: {oversight} pending",
+  "approvalsTitle": "Requests awaiting this role’s decision",
+  "cols": {
+    "declared": "Declared",
+    "gaps": "Gaps",
+    "risk": "Risk",
+    "stage": "Stage",
+    "system": "System",
+    "validated": "Validated"
+  },
+  "decisionsTitle": "Decisions in the last 90 days",
+  "evidenceExpiring": "Evidence expiring or expired",
+  "gatewaysTitle": "Local gateways",
+  "goApprovals": "All approvals →",
+  "goChanges": "Regulatory changes →",
+  "goIncidents": "All incidents →",
+  "goKris": "All indicators →",
+  "heatmap": "Risk heatmap (likelihood × impact)",
+  "impactShort": "I",
+  "incidentsTitle": "Open incidents",
+  "kinds": {
+    "board": {
+      "subtitle": "Aggregates without operational data: risks, obligations, evidence, last quarter’s decisions.",
+      "title": "Governance Oversight — Board"
+    },
+    "ceo": {
+      "subtitle": "Production decisions, top risks, overdue actions, cost and decision history.",
+      "title": "Executive Intelligence — Executive board"
+    },
+    "compliance": {
+      "subtitle": "Validations, evidence to review or expiring, classifications to approve, overdue reviews.",
+      "title": "Regulatory Assurance — Compliance"
+    },
+    "cro": {
+      "subtitle": "Risk heatmap, requests at the risk gate, obligation gaps of high-risk systems.",
+      "title": "Risk Intelligence — CRO"
+    },
+    "cto": {
+      "subtitle": "Gateway traffic, blocks, agents, local gateways, technical tests to approve.",
+      "title": "AI Control Centre — CTO / IT"
+    }
+  },
+  "kpi": {
+    "actionsOpen": "Open actions",
+    "actionsSub": "{overdue} overdue · {critical} critical",
+    "approvals": "Requests to decide",
+    "approvalsAllSub": "all pending",
+    "approvalsSub": "this role’s gates",
+    "calls": "Calls ({days} days)",
+    "callsSub": "{blocked} blocked · {pii} PII detections · {cost} €",
+    "evidence": "Evidence",
+    "evidenceSub": "{review} to review · {expiring} expiring/expired",
+    "incidents": "Open incidents",
+    "incidentsSub": "{critical} critical · {escalated} escalated",
+    "kris": "KRI breaches",
+    "krisSub": "{critical} critical · {warn} warnings",
+    "regulatory": "Latest regulatory change",
+    "regulatoryNone": "no changes applied",
+    "regulatorySub": "{systems} systems affected · {gaps} new gaps · {reval} to revalidate",
+    "risksOpen": "Open risks",
+    "risksSub": "{high} ≥ 15 · highest score {max}",
+    "systems": "AI systems",
+    "systemsSub": "{high} high-risk · {production} in production",
+    "validated": "Validated obligations",
+    "validatedSub": "{validated}/{declared} validated · {gaps} gaps"
+  },
+  "krisOk": "All indicators within limits.",
+  "krisTitle": "Risk indicators outside limits",
+  "likelihoodShort": "L",
+  "loading": "Loading workspace…",
+  "noGateways": "No local gateways registered.",
+  "noRiskYet": "{n} without components (risk not set)",
+  "none": "Nothing here.",
+  "obligationsTitle": "AI Act obligations by system",
+  "pendingGates": "gates",
+  "reviewsOverdue": "Overdue registry reviews",
+  "snapshots": {
+    "by": "prepared by {by}",
+    "changed": "{n} indicators changed",
+    "first": "first snapshot",
+    "hint": "A snapshot freezes this view as of a date — meeting material for a committee or the board, with a comparison to the previous one and PDF export. Snapshots cannot be edited or deleted.",
+    "none": "No snapshots yet — save the first one to have a baseline.",
+    "pdf": "PDF",
+    "save": "Save snapshot",
+    "saving": "Saving…",
+    "title": "Pack snapshots",
+    "titlePlaceholder": "Title (e.g. Risk Committee Q1)",
+    "unchanged": "indicators unchanged"
+  },
+  "stale": "no contact",
+  "systemsByRisk": "Systems by risk",
+  "systemsByStage": "Systems by stage",
+  "topRisks": "Top risks",
+  "unknown": "No such role workspace."
+}

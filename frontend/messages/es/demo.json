@@ -4,9 +4,9 @@
     "blocked": "🚫 Bloqueado: {reason}",
     "clear": "Borrar",
     "connectionError": "Error de conexión: {error}",
-    "defaultBlockReason": "Política de seguridad de GovAI",
-    "emptyHint": "Escriba un mensaje a continuación — será procesado por GovAI Gateway (análisis de datos personales → políticas → {model})",
-    "pipeline": "Chat libre · GovAI Gateway → análisis de datos personales → políticas → {model}",
+    "defaultBlockReason": "Política de seguridad de GOVai",
+    "emptyHint": "Escriba un mensaje a continuación — será procesado por GOVai Gateway (análisis de datos personales → políticas → {model})",
+    "pipeline": "Chat libre · GOVai Gateway → análisis de datos personales → políticas → {model}",
     "placeholder": "Escriba un mensaje al agente...",
     "sectionTitle": "Chat libre — llamada directa a través de la pasarela",
     "send": "Enviar ▶"
@@ -68,8 +68,8 @@
         "title": "Cola de supervisión (art. 14)"
       },
       "7": {
-        "desc": "Seleccione el agente DeepSeek y escriba cualquier mensaje. GovAI intercepta el tráfico, analiza los datos personales y comprueba las políticas — exactamente igual que con Claude.",
-        "title": "Probar DeepSeek a través de GovAI"
+        "desc": "Seleccione el agente DeepSeek y escriba cualquier mensaje. GOVai intercepta el tráfico, analiza los datos personales y comprueba las políticas — exactamente igual que con Claude.",
+        "title": "Probar DeepSeek a través de GOVai"
       }
     },
     "title": "📋 Guía de demostración — 7 pasos"
@@ -99,6 +99,6 @@
     "statusSeeded": "● Cargado",
     "title": "Datos de demostración (30 días de historial)"
   },
-  "subtitle": "Cada llamada pasa por GovAI Gateway → análisis de datos personales → motor de políticas → modelo de IA. Resultados visibles en el Registro y en la cola de Supervisión.",
+  "subtitle": "Cada llamada pasa por GOVai Gateway → análisis de datos personales → motor de políticas → modelo de IA. Resultados visibles en el Registro y en la cola de Supervisión.",
   "title": "Simulador de agentes de IA"
 }

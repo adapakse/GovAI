@@ -5,7 +5,7 @@ import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { useAuth } from '@/components/AuthProvider';
 import PasswordInput from '@/components/PasswordInput';
-import { apiChangeOwnPassword, apiLogin, saveSession } from '@/lib/auth';
+import { apiChangeOwnPassword, apiLogin, isMfaChallenge, saveSession } from '@/lib/auth';
 
 const MIN_LENGTH = 12;
 
@@ -37,7 +37,9 @@ export default function ChangePasswordPage() {
       // logujemy się od razu nowym hasłem, żeby sesja nie wygasła za kilkadziesiąt minut.
       if (user?.email) {
         try {
-          saveSession(await apiLogin(user.email, password));
+          // Konto z MFA dostaje wyzwanie zamiast sesji — zostaje bieżący token (nowa sesja przy kolejnym logowaniu)
+          const r = await apiLogin(user.email, password);
+          if (!isMfaChallenge(r)) saveSession(r);
         } catch { /* np. kilka organizacji pod adresem uniwersalnym — zostaje bieżący token */ }
       }
       await refreshUser();

@@ -39,6 +39,7 @@ function CreateKeyForm({ agents, onCreated }: { agents: Agent[]; onCreated: (k: 
   // Etykiety klucza (E8.2) — atrybucja w audycie bez nagłówków X-GovAI-* w kodzie klienta
   const [client, setClient] = useState('');
   const [feature, setFeature] = useState('');
+  const [pilot, setPilot] = useState(false);
 
   async function save() {
     setSaving(true);
@@ -52,7 +53,9 @@ function CreateKeyForm({ agents, onCreated }: { agents: Agent[]; onCreated: (k: 
         agent_id: agentId || null,
         expires_days: expiry || null,
         attribution: Object.keys(attribution).length ? attribution : null,
+        pilot,
       });
+      setPilot(false);
       setOpen(false);
       setName('');
       setAgentId('');
@@ -117,6 +120,10 @@ function CreateKeyForm({ agents, onCreated }: { agents: Agent[]; onCreated: (k: 
         </div>
       </div>
       <p className="text-xs text-mgray/60">{t('form.attributionHint')}</p>
+      <label className="flex items-start gap-2 text-xs text-mgray cursor-pointer">
+        <input type="checkbox" checked={pilot} onChange={e => setPilot(e.target.checked)} className="mt-0.5 accent-teal" />
+        <span><span className="text-white">{t('form.pilot')}</span> — {t('form.pilotHint')}</span>
+      </label>
       {error && <div className="text-sm text-red-300">{error}</div>}
       <div className="flex gap-3">
         <button
@@ -237,7 +244,7 @@ export default function ApiKeysPage() {
                 return (
                   <tr key={k.id} className="border-t border-blue/15 hover:bg-blue/5">
                     <td className="px-4 py-2.5">
-                      <div className="text-white font-medium">{k.name}</div>
+                      <div className="text-white font-medium">{k.name}{k.pilot && <span className="ml-2 text-[10px] uppercase px-1.5 py-0.5 rounded bg-blue-500/15 text-blue-300">{t('pilotBadge')}</span>}</div>
                       <div className="text-xs text-mgray/50">{t('createdAt', { date: fmt.date(k.created_at) })}</div>
                     </td>
                     <td className="px-4 py-2.5 font-mono text-xs text-teal/80">{k.key_prefix}…</td>

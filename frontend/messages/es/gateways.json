@@ -66,6 +66,8 @@
   "empty": "Aún no hay pasarelas. Crea la primera para recibir un token de registro.",
   "gaps": "huecos en la secuencia de eventos: {count}",
   "loading": "Cargando…",
+  "outdated": "requiere actualización (≥ 0.2.0)",
+  "outdatedHint": "Una pasarela anterior a 0.2.0 no aplica las fases del ciclo de vida: un sistema en fase «piloto» acepta cualquier clave y los rechazos no llevan el código agent_not_approved.",
   "revoke": {
     "message": "La pasarela «{name}» dejará de ser aceptada por la plataforma: no descargará el paquete de configuración ni enviará eventos. No se puede deshacer — para volver a desplegar, crea una nueva pasarela.",
     "title": "¿Revocar la pasarela?"

@@ -1,0 +1,166 @@
+{
+  "changes": {
+    "action": "action : {status}",
+    "all": "tous",
+    "announcedAt": "annoncée le {date}",
+    "clearRelease": "toutes les éditions",
+    "cols": {
+      "deltas": "Changements",
+      "published": "Publiée",
+      "release": "Édition",
+      "status": "Statut",
+      "systems": "Systèmes"
+    },
+    "count": "{n} changements",
+    "effectiveFrom": "applicable à partir du {date}",
+    "empty": "Aucun changement pour les filtres sélectionnés.",
+    "filterKind": "Type",
+    "noReleases": "Aucune édition n’a encore été appliquée dans cette organisation.",
+    "releasesTitle": "Éditions",
+    "subtitle": "Éditions du catalogue d’exigences appliquées dans l’organisation et leurs effets par système d’IA.",
+    "title": "Changements réglementaires"
+  },
+  "kinds": {
+    "changed_revalidate": "revalidation requise",
+    "classification_review": "revue de classification proposée",
+    "date_shift": "échéance décalée",
+    "new_gap": "nouvelle lacune",
+    "relaxed": "assoupli",
+    "withdrawn": "retiré"
+  },
+  "notifications": {
+    "audience": {
+      "commitment_overdue": "engagement",
+      "compliance": "Conformité",
+      "executive": "direction",
+      "incident": "incident",
+      "kri": "KRI",
+      "owner": "responsable du système",
+      "policy_tests": "politiques",
+      "provider_health": "fournisseurs",
+      "risk": "risque",
+      "technical": "IT",
+      "thread_due": "échéance",
+      "thread_new": "fil",
+      "thread_reply": "réponse"
+    },
+    "emailed": "e-mail envoyé",
+    "empty": "Aucune notification.",
+    "kinds": {
+      "announced": "Changements réglementaires à venir — {jurisdiction}/{version}",
+      "applied": "Changements réglementaires appliqués — {jurisdiction}/{version}",
+      "commitment_overdue": "Engagement en retard : {title}",
+      "escalated": "Incident {number} escaladé : {title}",
+      "incident": "Incident {number} : {title}",
+      "kri": "Dépassements d’indicateurs de risque ({total})",
+      "provider_recovered": "Fournisseur {name} de nouveau sain",
+      "provider_unhealthy": "Fournisseur {name} indisponible",
+      "tests_failed": "{failed} cas de test de politiques échouent",
+      "thread_due": "Fil en retard : {title}",
+      "thread_new": "Nouveau fil : {title}",
+      "thread_reply": "Réponse dans le fil : {title}"
+    },
+    "markAll": "Tout marquer comme lu",
+    "markRead": "Marquer comme lu",
+    "subtitle": "{unread} non lues",
+    "summary": {
+      "announced": "{title} — application après la fenêtre d’annonce ; examinez les changements à l’avance.",
+      "commitment": "Responsable : {name} · échéance {due}",
+      "compliance": "{title} : {total} changements sur {systems} systèmes — les nouvelles obligations ont des actions, les modifiées nécessitent une revalidation.",
+      "executive": "{title} : {total} changements, {systems} systèmes concernés — décisions requises.",
+      "incident": "Gravité : {severity} · système : {system}",
+      "kri": "{total} nouveaux dépassements, dont {critical} critiques — triage dans Indicateurs de risque.",
+      "owner": "{title} : {total} éléments à déclarer ou revalider dans vos systèmes.",
+      "policy_tests": "Après une modification des politiques ou d’un profil PII, {failed} des {total} cas de test ne passent plus.",
+      "provider_health": "{name} : état modifié d’après : {source} ; erreur : {error}. La passerelle ignore un fournisseur défaillant et bascule le trafic.",
+      "risk": "{title} : nouvelles exigences critiques en production ou propositions de revue de classification ({total} changements).",
+      "technical": "{title} : changements d’exigences techniques ({total}).",
+      "thread": "Concerne : {name} · échéance {due}"
+    },
+    "threads": "Fils pour moi",
+    "title": "Notifications"
+  },
+  "remap": {
+    "acceptHigh": "Accepter les éléments à confiance élevée",
+    "acceptPicked": "Accepter la sélection ({n})",
+    "actionCreated": "action créée",
+    "applies": {
+      "false": "ne s’applique pas",
+      "true": "s’applique",
+      "unknown": "données du passeport manquantes"
+    },
+    "confidence": {
+      "high": "confiance élevée",
+      "low": "confiance faible",
+      "medium": "confiance moyenne"
+    },
+    "decision": {
+      "accepted": "acceptée",
+      "changed_by_human": "modifiée par un humain"
+    },
+    "declaration": {
+      "closed": "la lacune disparaît",
+      "keep": "déclaration à jour",
+      "new_gap": "nouvelle lacune",
+      "revalidate": "à revalider"
+    },
+    "deterministic": "par règle d’application",
+    "dismiss": "Rejeter",
+    "hideClosed": "Masquer les examinées",
+    "hint": "Après l’application de l’édition, le modèle a préparé pour chaque système touché une proposition : ce qui s’applique, quelles déclarations revalider, quelles actions en découlent. Rien ne change sans l’acceptation de la Conformité ; le niveau de risque ne change jamais automatiquement.",
+    "humanRate": "{pct}% des éléments modifiés par un humain",
+    "nonePending": "Aucune proposition en attente.",
+    "note": "Note",
+    "notePlaceholder": "Note de décision (obligatoire en cas de rejet)",
+    "openSystem": "Fiche système →",
+    "overridden": "modèle écrasé par la règle",
+    "riskReview": "revue de classification proposée",
+    "roles": {
+      "business": "métier",
+      "compliance": "conformité",
+      "it": "IT"
+    },
+    "showClosed": "Afficher les examinées ({n})",
+    "stats": "{n} éléments · {high} à confiance élevée · {overridden} écrasés par règle · {unknown} sans données",
+    "status": {
+      "applied": "acceptée",
+      "dismissed": "rejetée",
+      "pending_review": "en attente"
+    },
+    "title": "Propositions de réaffectation (modèle)"
+  },
+  "report": {
+    "pdf": "Rapport PDF"
+  },
+  "rollouts": {
+    "cols": {
+      "deltas": "Changements",
+      "status": "Statut",
+      "systems": "Systèmes",
+      "tenant": "Organisation",
+      "updated": "Mis à jour"
+    },
+    "empty": "Aucune organisation n’est encore couverte par cette édition.",
+    "ran": "Exécution : {applied} appliquées · {announced} annoncées · {failed} erreurs · {emails} e-mails",
+    "retry": "Réessayer",
+    "run": "Exécuter maintenant",
+    "status": {
+      "announced": "annoncé",
+      "applied": "appliqué",
+      "failed": "erreur",
+      "pending": "en attente"
+    },
+    "title": "Déploiement dans les organisations"
+  },
+  "system": {
+    "empty": "Aucune édition du catalogue n’a encore modifié les obligations de ce système.",
+    "overall": {
+      "compliant": "conforme",
+      "gaps": "lacunes",
+      "unknown": "non évalué",
+      "upcoming_gaps": "lacunes à venir"
+    },
+    "snapshot": "dernier instantané {version} : {overall} · lacunes {gaps} · à venir {upcoming} · {date}",
+    "title": "Changements réglementaires"
+  }
+}

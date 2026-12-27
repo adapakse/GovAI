@@ -1,0 +1,71 @@
+{
+  "addressees": {
+    "both": "oba",
+    "deployer": "uvajalec",
+    "provider": "ponudnik"
+  },
+  "change_kinds": {
+    "changed": "spremenjeno",
+    "date_shift": "premik roka",
+    "editorial": "redakcijsko",
+    "new": "novo",
+    "relaxed": "omiljeno",
+    "unchanged": "nespremenjeno",
+    "withdrawn": "umaknjeno"
+  },
+  "errors": {
+    "report_not_available": "Poročilo o vplivu je na voljo šele po uveljavitvi izdaje v organizaciji.",
+    "suggestion_closed": "Ta predlog je bil že obravnavan.",
+    "suggestion_not_found": "Takega predloga ni."
+  },
+  "overall": {
+    "compliant": "skladen",
+    "gaps": "vrzeli",
+    "unknown": "ni ocenjeno",
+    "upcoming_gaps": "prihajajoče vrzeli"
+  },
+  "remap": {
+    "action_description": "Ukrep, ki ga je model predlagal po uveljavitvi izdaje {jurisdiction}/{version} ({article}); izvajalska vloga: {role}. Sprejela skladnost."
+  },
+  "report": {
+    "actions_title": "Novi popravni ukrepi",
+    "changes_title": "Spremembe v izdaji",
+    "cols": {
+      "action": "Ukrep",
+      "addressee": "Naslovnik",
+      "after": "Potem",
+      "article": "Člen",
+      "before": "Prej",
+      "change": "Sprememba",
+      "due": "Rok",
+      "effective": "Od",
+      "identifier": "Identifikator",
+      "indicator": "Kazalnik",
+      "new_gaps": "Nove vrzeli",
+      "other": "Drugo",
+      "owner": "Lastnik",
+      "publisher": "Izdajatelj",
+      "quote": "Navedek",
+      "requirement": "Zahteva",
+      "revalidate": "Za potrditev",
+      "severity": "Resnost",
+      "source": "Vir",
+      "status": "Stanje",
+      "system": "Sistem",
+      "version_date": "Različica z dne"
+    },
+    "footer": "Ustvarjeno z GOVai iz zamrznjenih podatkov uveljavitve izdaje {release_id}. Poročilo odraža stanje na dan uveljavitve; podatkov ni mogoče urejati.",
+    "kpi": {
+      "compliant_share": "Delež sistemov brez vrzeli",
+      "gaps": "Vrzeli skupaj",
+      "needs_revalidation": "Izjave za ponovno potrditev"
+    },
+    "kpi_title": "Kazalniki pred in po",
+    "meta": "{org} · izdaja: {release} · objavljena {published} · uveljavljena {applied} · pregledovalec izdaje: {reviewer}",
+    "none": "Ni postavk.",
+    "sources_title": "Pravni viri",
+    "summary": "Izdaja je zadevala {affected} od {total} sistemov UI: {deltas} razlik, od tega {new_gaps} novih vrzeli, {revalidate} izjav za ponovno potrditev, {reviews} predlogov za pregled razvrstitve, {shifts} premikov rokov in {relaxed} omilitev ali umikov.",
+    "systems_title": "Sistemi UI z razlikami",
+    "title": "Poročilo o vplivu regulativne spremembe — {jurisdiction}/{version}"
+  }
+}

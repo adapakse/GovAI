@@ -66,6 +66,8 @@
   "empty": "Noch keine Gateways. Legen Sie das erste an, um ein Registrierungstoken zu erhalten.",
   "gaps": "Lücken in der Ereignissequenz: {count}",
   "loading": "Wird geladen…",
+  "outdated": "Aktualisierung erforderlich (≥ 0.2.0)",
+  "outdatedHint": "Ein Gateway älter als 0.2.0 setzt die Lebenszyklus-Stufen nicht durch: ein System in der Stufe „Pilot“ nimmt jeden Schlüssel an, und Ablehnungen tragen keinen Code agent_not_approved.",
   "revoke": {
     "message": "Gateway „{name}“ wird von der Plattform nicht mehr akzeptiert: kein Konfigurationspaket, keine Ereignisse. Nicht rückgängig zu machen — für eine erneute Bereitstellung ein neues Gateway anlegen.",
     "title": "Gateway widerrufen?"

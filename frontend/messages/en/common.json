@@ -68,7 +68,7 @@
   },
   "platform": {
     "badge": "Platform",
-    "rowHint": "This entry is managed by GovAI — it is shared by all organisations and read-only."
+    "rowHint": "This entry is managed by GOVai — it is shared by all organisations and read-only."
   },
   "policyResult": {
     "allowed": "Allowed",

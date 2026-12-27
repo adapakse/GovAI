@@ -7,25 +7,52 @@
   "logout": "Se déconnecter",
   "meta": {
     "description": "Conformité à l’EU AI Act | Passerelle de sécurité | Contrôle humain",
-    "title": "GovAI — Plateforme de gouvernance des agents IA"
+    "title": "GOVai — Plateforme de gouvernance des agents IA"
+  },
+  "mySettings": {
+    "account": "Compte",
+    "email": "E-mail",
+    "name": "Nom complet",
+    "openSecurity": "Gérer l’authentification à deux facteurs",
+    "organization": "Organisation",
+    "passwordHint": "Votre mot de passe de connexion à GOVai. Avec la connexion SSO, il ne sert qu’au compte de secours.",
+    "preferences": "Préférences",
+    "preferencesHint": "La langue et le thème sont enregistrés dans votre profil et s’appliquent sur tous vos appareils.",
+    "role": "Rôle",
+    "securityHint": "Authentification à deux facteurs (application d’authentification) et codes de récupération.",
+    "subtitle": "Votre compte, vos préférences et la sécurité de connexion.",
+    "title": "Mes paramètres"
   },
   "nav": {
     "admin": "Admin",
     "agents": "Agents",
     "apiKeys": "Clés API",
+    "approvals": "Approbations",
     "audit": "Journal",
+    "catalog": "Catalogue des exigences",
+    "changes": "Changements réglementaires",
+    "committees": "Comités",
     "dashboard": "Tableau de bord",
+    "decisions": "Décisions",
     "demo": "Simulateur",
     "gateways": "Passerelles",
+    "incidents": "Incidents",
+    "kris": "Indicateurs de risque",
+    "mySettings": "Mes paramètres",
+    "notifications": "Notifications",
     "oversight": "Contrôle",
     "platformAudit": "Journal de la plateforme",
     "policies": "Politiques",
     "providers": "Fournisseurs de modèles",
     "reports": "Rapports",
     "settings": "Paramètres",
+    "sso": "Authentification unique",
+    "systems": "Systèmes d’IA",
     "tenants": "Organisations",
+    "threads": "Fils",
     "usage": "Utilisation",
-    "users": "Utilisateurs"
+    "users": "Utilisateurs",
+    "workspaces": "Espaces de rôle"
   },
   "roles": {
     "associate": "Collaborateur",
@@ -33,5 +60,18 @@
     "it_admin": "Administrateur informatique",
     "partner": "Associé",
     "reviewer": "Examinateur"
+  },
+  "security": "Sécurité du compte",
+  "theme": {
+    "dark": "Sombre",
+    "label": "Thème",
+    "light": "Clair"
+  },
+  "workspaces": {
+    "board": "Conseil",
+    "ceo": "Direction",
+    "compliance": "Conformité",
+    "cro": "CRO — risque",
+    "cto": "CTO — contrôle IA"
   }
 }

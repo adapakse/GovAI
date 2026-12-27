@@ -93,5 +93,35 @@
     "piiHistory": "+{count} dans l’historique",
     "piiTotalHint": "Dans toute la requête (avec l’historique) : {count}",
     "show": "Afficher"
+  },
+  "trace": {
+    "attempt": "tentative {kind} : {provider} / {model} → {result} {error}",
+    "callsCount": "{n} appels",
+    "failover": "bascule {from} → {to} ({model})",
+    "incidents": "Incidents",
+    "kinds": {
+      "attempt": "Tentative chez le fournisseur",
+      "event": "Événement",
+      "failover": "Bascule",
+      "oversight": "Supervision humaine",
+      "pii": "Données personnelles",
+      "policy": "Politique",
+      "tool_calls": "Outils dans la réponse",
+      "tools_declared": "Outils dans la requête"
+    },
+    "loading": "Chargement de la chronologie…",
+    "observed": "observé",
+    "observedNote": "La passerelle ne voit les outils que dans le contenu de la requête et de la réponse — leur exécution a lieu en dehors et n’est pas vérifiée.",
+    "open": "Afficher la chronologie",
+    "oversight": "supervision : {status} {type}",
+    "pii": "{count} entités : {categories}",
+    "scope": "Portée",
+    "scopes": {
+      "call": "appel",
+      "task": "tâche"
+    },
+    "shadow": "mode ombre",
+    "toolCalls": "appelés par le modèle : {list}",
+    "toolsDeclared": "déclarés : {list}"
   }
 }

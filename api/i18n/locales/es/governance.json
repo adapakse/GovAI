@@ -1,0 +1,35 @@
+{
+  "committee_defaults": {
+    "audit": "Comité de Auditoría",
+    "board_bank": "Consejo de Supervisión",
+    "board_law_firm": "Dirección del despacho",
+    "monthly": "mensual",
+    "quarterly": "trimestral",
+    "risk": "Comité de Riesgos"
+  },
+  "errors": {
+    "already_superseded": "Esta decisión ya ha sido sustituida.",
+    "board_close_only": "Solo el consejo puede cerrar una pregunta del consejo.",
+    "close_forbidden": "Cierra el hilo el autor o el destinatario.",
+    "commitment_source_required": "Un compromiso debe derivar de una decisión o de un hilo.",
+    "committee_not_found": "No existe ese comité.",
+    "forbidden": "No tienes permiso para esta acción.",
+    "invalid_addressee": "Destinatario no válido.",
+    "invalid_body": "Órgano desconocido.",
+    "invalid_filter": "Filtro de sistemas desconocido.",
+    "invalid_kind": "Tipo de hilo desconocido.",
+    "invalid_mandate": "Mandato del comité desconocido.",
+    "invalid_member": "Miembro del comité no válido.",
+    "invalid_object": "Tipo de objeto desconocido.",
+    "invalid_outcome": "Resultado de la decisión desconocido.",
+    "invalid_reference": "Vínculo no válido.",
+    "invalid_status": "Estado no válido.",
+    "name_mandate_required": "Indica el nombre y el mandato del comité.",
+    "not_answered": "Una pregunta del consejo solo se cierra tras la respuesta.",
+    "not_found": "No existe ese hilo.",
+    "object_not_found": "No existe ese objeto en la organización.",
+    "stance_only_for_opinion": "La posición solo se aplica a una opinión independiente.",
+    "stance_required": "Una opinión independiente requiere una posición (conforme, con reservas, en contra).",
+    "thread_closed": "El hilo está cerrado."
+  }
+}

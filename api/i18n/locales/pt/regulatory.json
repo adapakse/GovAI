@@ -1,0 +1,71 @@
+{
+  "addressees": {
+    "both": "ambos",
+    "deployer": "responsável pela implantação",
+    "provider": "fornecedor"
+  },
+  "change_kinds": {
+    "changed": "alterado",
+    "date_shift": "adiamento de prazo",
+    "editorial": "editorial",
+    "new": "novo",
+    "relaxed": "atenuado",
+    "unchanged": "sem alterações",
+    "withdrawn": "retirado"
+  },
+  "errors": {
+    "report_not_available": "O relatório de impacto só fica disponível depois de a edição ser aplicada na organização.",
+    "suggestion_closed": "Esta proposta já foi analisada.",
+    "suggestion_not_found": "Proposta inexistente."
+  },
+  "overall": {
+    "compliant": "conforme",
+    "gaps": "lacunas",
+    "unknown": "não avaliado",
+    "upcoming_gaps": "lacunas futuras"
+  },
+  "remap": {
+    "action_description": "Ação proposta pelo modelo após a aplicação da edição {jurisdiction}/{version} ({article}); função executante: {role}. Aceite pela Conformidade."
+  },
+  "report": {
+    "actions_title": "Novas ações corretivas",
+    "changes_title": "Alterações na edição",
+    "cols": {
+      "action": "Ação",
+      "addressee": "Destinatário",
+      "after": "Depois",
+      "article": "Artigo",
+      "before": "Antes",
+      "change": "Alteração",
+      "due": "Prazo",
+      "effective": "A partir de",
+      "identifier": "Identificador",
+      "indicator": "Indicador",
+      "new_gaps": "Novas lacunas",
+      "other": "Outras",
+      "owner": "Responsável",
+      "publisher": "Editor",
+      "quote": "Citação",
+      "requirement": "Requisito",
+      "revalidate": "A validar",
+      "severity": "Gravidade",
+      "source": "Fonte",
+      "status": "Estado",
+      "system": "Sistema",
+      "version_date": "Versão de"
+    },
+    "footer": "Gerado pelo GOVai a partir dos dados congelados da aplicação da edição {release_id}. O relatório reflete o estado no dia da aplicação; os dados não podem ser editados.",
+    "kpi": {
+      "compliant_share": "Percentagem de sistemas sem lacunas",
+      "gaps": "Lacunas no total",
+      "needs_revalidation": "Declarações a revalidar"
+    },
+    "kpi_title": "Indicadores antes e depois",
+    "meta": "{org} · edição: {release} · publicada {published} · aplicada {applied} · revisor da edição: {reviewer}",
+    "none": "Sem itens.",
+    "sources_title": "Fontes jurídicas",
+    "summary": "A edição afetou {affected} de {total} sistemas de IA: {deltas} diferenças, incluindo {new_gaps} novas lacunas, {revalidate} declarações a revalidar, {reviews} propostas de revisão da classificação, {shifts} adiamentos de prazo e {relaxed} atenuações ou retiradas.",
+    "systems_title": "Sistemas de IA com diferenças",
+    "title": "Relatório de impacto da alteração regulatória — {jurisdiction}/{version}"
+  }
+}

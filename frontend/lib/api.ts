@@ -41,6 +41,17 @@ export function isPasswordChangeRequired(r: Response): boolean {
   return r.status === 403 && r.headers.get('X-GovAI-Error') === 'password_change_required';
 }
 
+// Konto musi mieć MFA, a go nie skonfigurowało (048): API przepuszcza tylko konfigurację MFA
+export function isMfaSetupRequired(r: Response): boolean {
+  return r.status === 403 && r.headers.get('X-GovAI-Error') === 'mfa_setup_required';
+}
+
+export function handleMfaSetupRequired() {
+  if (typeof window !== 'undefined' && window.location.pathname !== '/security') {
+    window.location.href = '/security';
+  }
+}
+
 export function handlePasswordChangeRequired() {
   if (typeof window !== 'undefined' && window.location.pathname !== '/change-password') {
     window.location.href = '/change-password';
@@ -56,6 +67,7 @@ async function request<T>(method: string, path: string, body?: unknown): Promise
   });
   if (r.status === 401) { handle401(); throw new Error('HTTP 401'); }
   if (isPasswordChangeRequired(r)) { handlePasswordChangeRequired(); }
+  if (isMfaSetupRequired(r)) { handleMfaSetupRequired(); }
   if (!r.ok) {
     const err = await r.json().catch(() => ({}));
     throw new Error(errorDetail(err) ?? `${method} ${path} → ${r.status}`);
@@ -127,6 +139,8 @@ export interface Agent {
   technical_contact_email: string | null;
   compliance_officer_email: string | null;
   cost_alert_threshold_eur: number | null;
+  // odporność (045): przełączenie na kolejnego dostawcę przy awarii
+  failover_allowed?: boolean;
 }
 
 export interface OversightTask {
@@ -299,6 +313,41 @@ export interface AiActRequirement {
   created_at: string;
   // true = wiersz katalogu platformy (zarządza GovAI) — zmiana tylko przez super-admina
   is_platform?: boolean;
+  // katalog wersjonowany (040)
+  jurisdiction?: string; requirement_key?: string | null; release_id?: string | null; release_version?: string | null;
+  effective_from?: string | null; effective_to?: string | null; upcoming?: boolean; change_kind?: ChangeKind | null;
+  addressee?: Addressee; informative?: boolean; quote?: string | null; applies_when?: Record<string, unknown>;
+}
+export type ChangeKind = 'unchanged' | 'new' | 'changed' | 'relaxed' | 'withdrawn' | 'date_shift' | 'editorial';
+export type Addressee = 'provider' | 'deployer' | 'both';
+export type ReleaseStatus = 'draft' | 'in_review' | 'published' | 'superseded';
+export interface CatalogRelease {
+  id: string; jurisdiction: string; version: string; status: ReleaseStatus; title: string; notes: string | null; source_ids: string[];
+  prepared_by: string | null; reviewed_by: string | null; published_at: string | null; effective_from: string | null;
+  created_at: string; updated_at: string; items_count: number;
+}
+export interface CatalogItem {
+  id: string; release_id: string; risk_level: RiskLevel; article_ref: string; requirement_title: string; requirement_text: string;
+  active: boolean; sort_order: number; default_severity: 'critical' | 'major' | 'minor'; default_deadline_days: number; decl_key: string | null;
+  source_id: string | null; jurisdiction: string; requirement_key: string | null; applies_when: Record<string, unknown>;
+  effective_from: string | null; effective_to: string | null; change_kind: ChangeKind | null; supersedes_id: string | null;
+  supersedes_article_ref: string | null; supersedes_title: string | null; refines_requirement_id: string | null; relation_kind: string | null;
+  addressee: Addressee; informative: boolean; quote: string | null; created_at: string;
+}
+export interface CatalogItemBody {
+  risk_level: RiskLevel; article_ref: string; requirement_title: string; requirement_text: string; requirement_key?: string;
+  change_kind: ChangeKind; supersedes_key?: string; supersedes_id?: string; effective_from?: string; effective_to?: string;
+  addressee: Addressee; informative: boolean; quote?: string; default_severity: 'critical' | 'major' | 'minor'; default_deadline_days: number;
+  decl_key?: string; applies_when?: Record<string, unknown>; source_id?: string;
+}
+export interface LegalSource {
+  id: string; key: string; jurisdiction: string; kind: string; identifier: string | null; title: string; publisher: string | null; url: string;
+  fetch_method: string; fetch_notes: string | null; version_date: string | null; in_force_from: string | null; authoritative: boolean;
+  notes: string | null; created_at: string; updated_at: string; documents_count: number;
+}
+export interface LegalDocument {
+  id: string; source_id: string; file_name: string; mime_type: string; size_bytes: number; sha256: string; storage: string;
+  version_date: string | null; note: string | null; created_at: string; uploaded_by_name: string | null;
 }
 
 export type DataSensitivityLevel = 'public' | 'internal' | 'confidential' | 'privileged';
@@ -318,6 +367,14 @@ export interface Provider {
   priority: number;
   is_healthy: boolean;
   last_health_check_at: string | null;
+  // zdrowie dostawców (045): sonda / ocena z ruchu, histereza
+  health_probe_enabled?: boolean;
+  health_probe_interval_s?: number;
+  auto_health?: boolean;
+  consecutive_failures?: number;
+  last_probe_at?: string | null;
+  last_probe_latency_ms?: number | null;
+  last_probe_error?: string | null;
   notes: string | null;
   created_by: string | null;
   created_at: string;
@@ -357,6 +414,326 @@ export interface ComplianceReport {
 export type BudgetEnforcement = 'off' | 'alert' | 'block';
 export type BudgetState = 'no_budget' | 'ok' | 'at_risk' | 'threshold' | 'exceeded' | 'blocked';
 
+// System AI (migracja 032): jedno zastosowanie AI w procesie biznesowym; agenci w bramce są komponentami
+export type Coverage = 'unmanaged' | 'known' | 'monitored' | 'controlled';
+export type AiActRole = 'provider' | 'deployer' | 'both';
+export type HighRiskBasis = 'annex_i' | 'annex_iii' | 'none';
+export type Autonomy = 'assist' | 'recommend' | 'act';
+export interface AiSystemPassport {
+  name: string; description: string | null; business_process: string | null;
+  owner_name: string | null; owner_email: string | null; owner_user_id: string | null; org_unit_id: string | null;
+  jurisdictions: string[]; ai_act_role: AiActRole | null; high_risk_basis: HighRiskBasis | null;
+  interacts_with_persons: boolean | null; generates_content: boolean | null; autonomy: Autonomy | null;
+  placed_on_market_at: string | null; status: 'active' | 'retired';
+}
+export interface AiSystem extends AiSystemPassport {
+  id: string; passport_version: number; created_at: string; updated_at: string;
+  agents_total: number; agents_active: number; risk_level: RiskLevel | null; requires_oversight: boolean;
+  coverage: Coverage; effective_jurisdictions: string[]; tenant_jurisdictions: string[];
+  lifecycle_stage: LifecycleStage; lifecycle_note: string | null;
+}
+export interface AiSystemComponent {
+  id: string; name: string; status: AgentStatus; risk_level: RiskLevel; requires_oversight: boolean;
+  model_id: string; pii_mode: string | null; has_pii_profile: boolean; monthly_budget_eur: number;
+}
+export interface AiSystemVersion {
+  version: number; changed_fields: string[]; changed_by: string | null; changed_by_name: string | null;
+  note: string | null; created_at: string; snapshot: Record<string, unknown>;
+}
+export interface AiSystemDetail extends AiSystem { agents: AiSystemComponent[]; versions: AiSystemVersion[] }
+
+// Cykl życia z akceptacjami (migracja 034)
+export type LifecycleStage = 'proposed' | 'assessment' | 'pilot' | 'production' | 'rejected' | 'retired';
+export type LifecycleTarget = 'pilot' | 'production';
+export type GateDecision = 'approve' | 'reject' | 'return' | 'reservation';
+export interface ApprovalGate {
+  gate: string; permission: string; min_approvals: number; approvals: number;
+  status: 'pending' | 'approved' | 'rejected' | 'returned'; approved_by: string[];
+}
+export interface ApprovalDecision {
+  id: number; gate: string; user_id: string | null; user_email: string | null; user_name: string | null;
+  decision: GateDecision; comment: string | null; created_at: string;
+}
+export interface ApprovalRequest {
+  id: string; system_id: string; target_stage: LifecycleTarget;
+  status: 'pending' | 'approved' | 'rejected' | 'returned' | 'cancelled';
+  requested_by: string | null; requested_by_name?: string | null; passport_version: number; risk_level: RiskLevel;
+  gates: ApprovalGate[]; note: string | null; created_at: string; decided_at: string | null;
+  decisions?: ApprovalDecision[]; can_decide_gates?: string[]; self_approval_conflict?: boolean;
+}
+export interface LifecycleSettings { lifecycle_enforced: boolean; allow_self_approval: boolean }
+export interface SystemLifecycle {
+  stage: LifecycleStage; note: string | null; risk_level: RiskLevel; settings: LifecycleSettings;
+  can_request: Record<LifecycleTarget, boolean>;
+  templates: Record<LifecycleTarget, { gates: Omit<ApprovalGate, 'approvals' | 'status' | 'approved_by'>[]; blocked: boolean } | null>;
+  current: ApprovalRequest | null; history: ApprovalRequest[];
+}
+export interface PendingApproval extends ApprovalRequest { system_name: string; owner_user_id: string | null; can_decide_gates: string[] }
+
+// Widoki ról (krok 1g)
+export type WorkspaceKind = 'cro' | 'compliance' | 'cto' | 'ceo' | 'board';
+export interface WorkspaceApproval { id: string; system_id: string; system_name: string; target_stage: LifecycleTarget; risk_level: RiskLevel; created_at: string; pending_gates: string[] | null }
+export interface WorkspaceRisks { open: number; high: number; accepted: number; review_overdue: number; max_score: number; heatmap?: { likelihood: number; impact: number; n: number }[]; items?: (Risk & { owner_name: string | null })[] }
+export interface WorkspaceActions { open: number; overdue: number; critical_open: number; done_30d: number; items?: RemediationAction[] }
+export interface WorkspaceObligations { declared: number; validated: number; awaiting_validation: number; rejected: number; declared_gaps: number; systems?: { system_id: string; name: string; risk_level: RiskLevel; lifecycle_stage: LifecycleStage; required: number; declared: number; validated: number; declared_gaps: number }[] }
+export interface WorkspaceEvidenceItem { id: string; title: string; valid_until: string | null; system_id: string; system_name: string; review_status: string }
+export interface WorkspaceEvidence { current: number; awaiting_review: number; expired: number; expiring: number; expiring_items?: WorkspaceEvidenceItem[] }
+export interface WorkspaceGateway { calls: { total: number; blocked: number; budget_blocked: number; lifecycle_blocked: number; errors: number; cost_eur: number; pii_detected: number; days: number }; gateways?: { id: string; name: string; status: string; gateway_version: string | null; last_seen_at: string | null; outbox_pending: number | null; stale: boolean }[]; agents?: { active: number; suspended: number; quarantined: number; budget_block: number }; oversight_pending: number }
+export interface Workspace {
+  governance?: Governance;
+  kind: WorkspaceKind;
+  systems: { total: number; by_stage: Record<string, number>; by_risk: Record<string, number> };
+  approvals?: WorkspaceApproval[]; approvals_pending?: number;
+  risks?: WorkspaceRisks; actions?: WorkspaceActions; obligations?: WorkspaceObligations;
+  evidence?: WorkspaceEvidence;
+  gateway?: WorkspaceGateway;
+  decisions?: { id: string; system_id: string; system_name: string; target_stage: LifecycleTarget; status: 'approved' | 'rejected'; decided_at: string | null; risk_level: RiskLevel }[];
+  reviews_overdue?: { id: string; name: string; risk_level: RiskLevel; next_review_date: string; system_id: string | null }[];
+  incidents?: WorkspaceIncidents; kris?: WorkspaceKris;
+  regulatory?: RegulatoryOverview;
+}
+// Migawki pakietów (039): zamrożony stan widoku roli z datą, różnica do poprzedniej, PDF
+export interface SnapshotDiffEntry { previous: number; current: number; delta: number }
+export interface Snapshot {
+  id: string; kind: WorkspaceKind; title: string; period_days: number;
+  kpis: Record<string, number>; diff: Record<string, SnapshotDiffEntry> | null; previous_id: string | null;
+  created_at: string; created_by_name: string | null; payload?: Workspace;
+}
+export interface BankDemoSeeded { accounts: { email: string; full_name: string; role: string; password: string }[]; system_ids: Record<string, string>; systems: number; agents: number; users: number }
+
+
+// Ocena i dowody (migracja 037): obowiązki w trzech kolumnach, biblioteka dowodów, działania naprawcze, rejestr ryzyk
+export type DeclaredStatus = 'yes' | 'partial' | 'no' | 'na';
+export type ValidationStatus = 'pending' | 'validated' | 'rejected';
+export type EvidenceKind = 'document' | 'test_result' | 'policy' | 'certificate' | 'assessment' | 'other';
+export type ActionStatus = 'open' | 'in_progress' | 'done' | 'cancelled';
+export type Severity = 'critical' | 'major' | 'minor';
+export type RiskCategory = 'legal' | 'operational' | 'model' | 'data' | 'security' | 'ethical' | 'financial';
+export type RiskTreatment = 'accept' | 'mitigate' | 'transfer' | 'avoid';
+export type RiskStatus = 'open' | 'mitigating' | 'accepted' | 'closed';
+export interface Obligation {
+  requirement_id: string; obligation_id?: string | null; article_ref: string; title: string; text: string; severity: Severity; deadline_days: number;
+  decl_key: string | null; is_platform: boolean;
+  declared_status: DeclaredStatus | null; declared_note: string | null; declared_by_name: string | null; declared_by?: string | null;
+  declared_at: string | null; declared_source: 'system' | 'agent' | null;
+  validation_status: ValidationStatus; validation_note: string | null; validated_by_name: string | null; validated_at: string | null;
+  evidence_count: number; evidence_accepted: number; open_actions: number;
+  jurisdiction?: string; release_version?: string | null; change_kind?: ChangeKind | null; addressee?: Addressee; informative?: boolean;
+  upcoming?: boolean; effective_from?: string | null; needs_revalidation?: boolean;
+}
+export interface ObligationsSummary {
+  total: number; declared: number; validated: number; rejected: number; gaps: number; with_evidence: number;
+  evidence_current: number; actions_open: number; actions_overdue: number; risks_open: number; risk_max_score: number | null;
+  upcoming?: number; needs_revalidation?: number; informative?: number;
+}
+export interface Obligations { system_id: string; risk_level: RiskLevel; summary: ObligationsSummary; items: Obligation[] }
+export interface Evidence {
+  id: string; system_id: string; title: string; kind: EvidenceKind; description: string | null; file_name: string; mime_type: string;
+  size_bytes: number; sha256: string; storage: string; version: number; supersedes_id: string | null;
+  status: 'current' | 'superseded' | 'withdrawn'; valid_until: string | null;
+  review_status: 'pending' | 'accepted' | 'rejected'; review_note: string | null; reviewed_at: string | null;
+  created_at: string; uploaded_by: string | null; uploaded_by_name: string | null; reviewed_by_name: string | null; requirement_ids: string[];
+}
+// Zmiany przepisów i powiadomienia (041)
+export type DeltaKind = 'new_gap' | 'changed_revalidate' | 'relaxed' | 'withdrawn' | 'date_shift' | 'classification_review';
+export type RolloutStatus = 'pending' | 'announced' | 'applied' | 'failed';
+export interface ComplianceDelta {
+  id: string; system_id: string; system_name: string; from_release_id: string | null; to_release_id: string;
+  jurisdiction: string; release_version: string; release_title: string; published_at: string | null;
+  kind: DeltaKind; requirement_id: string | null; requirement_key: string | null; article_ref: string | null; title: string;
+  severity: Severity; effective_from: string | null; action_id: string | null; action_status: ActionStatus | null;
+  action_due_date: string | null; created_at: string;
+}
+export interface ComplianceChangeRelease {
+  id: string; jurisdiction: string; version: string; title: string; published_at: string | null; effective_from: string | null;
+  rollout_status: RolloutStatus; announced_at: string | null; applied_at: string | null; deltas: number; systems: number;
+}
+export interface ComplianceSnapshot {
+  id: string; release_id: string | null; release_version: string | null; jurisdiction: string;
+  overall: 'compliant' | 'gaps' | 'upcoming_gaps' | 'unknown'; gaps: number; upcoming_gaps: number; computed_at: string;
+}
+// Incydenty i KRI (044)
+export type IncidentSeverity = 'critical' | 'major' | 'minor';
+export type IncidentKind = 'security' | 'pii' | 'availability' | 'compliance' | 'model_behaviour' | 'cost' | 'other';
+export type IncidentStatus = 'open' | 'investigating' | 'contained' | 'closed' | 'rejected';
+export interface IncidentEvent { id: string; kind: string; from_status: string | null; to_status: string | null; note: string | null; payload: Record<string, unknown>; user_id: string | null; user_name: string | null; created_at: string }
+export interface IncidentAction { id: string; title: string; severity: Severity; status: ActionStatus; due_date: string | null; system_id: string; system_name: string; owner_name: string | null }
+export interface Incident {
+  id: string; seq: number; number: string; title: string; description: string | null; severity: IncidentSeverity; kind: IncidentKind; status: IncidentStatus;
+  system_id: string | null; system_name: string | null; agent_id: string | null; agent_name: string | null; agent_status: string | null;
+  source: 'manual' | 'kri_breach' | 'oversight' | 'gateway_event'; source_ref: string | null; impact: string | null; affected_count: number | null;
+  root_cause: string | null; detected_at: string; contained_at: string | null; closed_at: string | null; owner_user_id: string | null; owner_name: string | null;
+  escalated_to: 'cro' | 'ceo' | null; escalated_at: string | null; closure_note: string | null; closure_evidence_id: string | null; closure_evidence_title: string | null;
+  contained_agent_id: string | null; created_by: string | null; created_by_name: string | null; created_at: string; updated_at: string;
+  actions_total: number; actions_open: number; events?: IncidentEvent[]; actions?: IncidentAction[];
+}
+export type KriCode = 'blocked_ratio' | 'pii_detections' | 'cost_eur' | 'error_ratio' | 'oversight_pending_age_h' | 'actions_overdue' | 'evidence_expired' | 'high_risk_without_validation' | 'providers_without_failover';
+export type KriStatus = 'ok' | 'warn' | 'critical';
+export interface Kri {
+  id: string; code: KriCode; name: string; category: 'technical' | 'compliance' | 'risk'; scope: 'tenant' | 'system' | 'agent'; scope_id: string | null; scope_name: string | null;
+  time_window: '1h' | '24h' | '7d' | '30d'; direction: 'above' | 'below'; warn_threshold: number | null; critical_threshold: number | null;
+  anomaly_factor: number; anomaly_windows: number; anomaly_enabled: boolean; auto_incident: boolean; enabled: boolean; is_default: boolean;
+  owner_user_id: string | null; owner_name: string | null; last_value: number | null; last_status: KriStatus | null; last_computed_at: string | null;
+  open_breaches: number; unit: string; trend?: { computed_at: string; value: number; status: KriStatus }[]; breaches_30d?: number;
+}
+export interface KriBreach {
+  id: string; kri_id: string; code: KriCode; kri_name: string; category: string; scope: string; scope_id: string | null; kind: 'threshold' | 'anomaly';
+  level: 'warn' | 'critical'; status: 'open' | 'acknowledged' | 'resolved'; started_at: string; ended_at: string | null; peak_value: number;
+  threshold: number | null; baseline: number | null; acknowledged_at: string | null; note: string | null; incident_id: string | null; incident_seq: number | null; unit: string;
+}
+export interface WorkspaceIncidents { open: number; open_critical: number; open_major: number; critical_unowned: number; closed_period: number; material_period: number; avg_close_days: number; escalated_open: number; days: number; items?: { id: string; seq: number; title: string; severity: IncidentSeverity; kind: IncidentKind; status: IncidentStatus; detected_at: string; system_id: string | null; system_name: string | null; owner_name: string | null; escalated_to: string | null }[] }
+export interface WorkspaceKris { enabled: number; critical: number; warn: number; breaches_open: number; breaches_30d: number; items?: Kri[] }
+// Symulator polityk, zdrowie dostawców, oś czasu (045, etap 2b)
+export type SimulationOutcome = 'allowed' | 'blocked' | 'oversight_required' | 'no_provider' | 'invalid';
+export interface SimulationStep { step: string; status: 'ok' | 'blocked' | 'warn' | 'skipped'; [k: string]: unknown }
+export interface SimulationResult {
+  steps: SimulationStep[];
+  result: { outcome: SimulationOutcome; http_status: number; code?: string | null; policy_id?: string | null };
+  tools_declared: string[];
+}
+export interface PolicyTestCase {
+  id: string; agent_id: string; agent_name: string; name: string; messages: { role: string; content: string }[]; model: string | null;
+  expected: 'allowed' | 'blocked' | 'oversight_required'; expected_pii: string[];
+  last_result: 'pass' | 'fail' | 'error' | null; last_outcome: string | null; last_run_at: string | null; created_at: string;
+}
+export interface TestRunResult {
+  total: number; passed: number; failed: number; errors: number;
+  cases: { id: string; agent_name: string; name: string; expected: string; result: string; outcome: string | null; previous: string | null }[];
+  regressions: { id: string; name: string }[];
+}
+export interface ProviderHealthCheck { id: string; checked_at: string; source: 'probe' | 'traffic' | 'manual'; ok: boolean; latency_ms: number | null; status_code: number | null; error: string | null; detail: Record<string, unknown> }
+export interface FailoverAgent { agent_id: string; name: string; model: string; status: 'covered' | 'uncovered' | 'unaffected' | 'no_provider'; primary: { name: string } | null; fallback: { provider: { name: string }; model: string } | null; reason?: string }
+export interface FailoverPlan { id?: string; provider_id: string; sensitivity: string; agents: FailoverAgent[]; summary: Record<string, number> }
+export interface TraceStep { time: string; kind: string; [k: string]: unknown }
+export interface CallTrace { calls: string[]; task_ids: string[]; steps: TraceStep[]; incidents: { id: string; number: string; title: string; severity: string; status: string }[] }
+
+export interface Notification {
+  id: string; kind: string; object_type: string | null; object_id: string | null; payload: Record<string, unknown>;
+  read_at: string | null; sent_email_at: string | null; created_at: string;
+}
+// Raport wpływu, Prompt A (ekstrakcja) i Prompt B (przemapowanie) — 042
+export interface CatalogExtraction {
+  id: string; release_id: string; base_release_id: string | null; document_id: string; document_name: string; model: string;
+  status: 'running' | 'done' | 'failed'; stats: Record<string, number>; error: string | null; items_count: number;
+  created_by_name: string | null; created_at: string; finished_at: string | null;
+}
+export interface CatalogExtractionItem {
+  id: string; extraction_id: string; position: number; requirement_key: string | null; change_kind: ChangeKind; article_ref: string;
+  quote: string; quote_verified: boolean; requirement_title: string | null; requirement_text: string | null; risk_level: RiskLevel | null;
+  addressee: Addressee; applies_when: Record<string, unknown>; effective_from: string | null; effective_to: string | null;
+  confidence: 'high' | 'medium' | 'low'; note: string | null; review_status: 'proposed' | 'accepted' | 'edited' | 'rejected';
+  review_note: string | null; reviewed_by_name: string | null; reviewed_at: string | null; requirement_id: string | null; created_at: string;
+}
+export interface RemapAction { owner_role: 'it' | 'business' | 'compliance'; title: string; due_date: string | null; accepted: boolean | null; action_id?: string }
+export interface RemapItem {
+  requirement_key: string; article_ref: string | null; title: string | null; change_kind: ChangeKind | null; deterministic: boolean;
+  applies: boolean | 'unknown'; overridden: boolean; reason: string | null; declaration_action: 'keep' | 'revalidate' | 'new_gap' | 'closed';
+  risk_review_suggested: boolean; risk_review_reason: string | null; actions: RemapAction[]; confidence: 'high' | 'medium' | 'low';
+  decision: 'accepted' | 'changed_by_human' | null;
+}
+export interface RemapSuggestion {
+  id: string; system_id: string; system_name: string; release_id: string; jurisdiction: string; release_version: string; release_title: string;
+  model: string; status: 'pending_review' | 'applied' | 'dismissed'; items: RemapItem[]; stats: Record<string, number>; error: string | null;
+  review_note: string | null; reviewed_by_name: string | null; reviewed_at: string | null; created_at: string; updated_at: string;
+}
+export interface RegulatoryOverview {
+  needs_revalidation: number; pending_suggestions: number;
+  latest: { release_id: string; jurisdiction: string; version: string; title: string; published_at: string | null; applied_at: string | null; systems_affected: number; new_gaps: number; revalidate: number; classification_review: number; remap_status: string } | null;
+  announced: { jurisdiction: string; version: string; announced_at: string | null } | null;
+}
+export interface ReleaseRollout {
+  id: string; tenant_id: string; tenant_slug: string; tenant_name: string; status: RolloutStatus; announced_at: string | null;
+  applied_at: string | null; attempts: number; error: string | null; systems_total: number; deltas_total: number; updated_at: string;
+  remap_status: 'none' | 'pending' | 'done' | 'failed' | 'skipped'; remap_error: string | null;
+}
+
+export interface RemediationAction {
+  id: string; system_id: string; system_name: string; requirement_id: string | null; article_ref: string | null; risk_id: string | null;
+  title: string; description: string | null; severity: Severity; status: ActionStatus; source: string;
+  owner_user_id: string | null; owner_name: string | null; due_date: string | null; closure_note: string | null; closed_at: string | null;
+  closed_by_name: string | null; created_at: string; updated_at: string; overdue: boolean;
+}
+export interface Risk {
+  id: string; system_id: string; system_name: string; title: string; description: string | null; category: RiskCategory;
+  likelihood: number; impact: number; score: number; treatment: RiskTreatment; status: RiskStatus;
+  owner_user_id: string | null; owner_name: string | null; review_date: string | null; accepted_at: string | null;
+  accepted_by_name: string | null; acceptance_note: string | null; created_at: string; updated_at: string; open_actions: number;
+}
+export interface EvidenceUpload {
+  file: File; title: string; kind: EvidenceKind; description?: string; valid_until?: string; requirement_ids?: string[]; supersedes_id?: string;
+}
+
+/** Wysyłka pliku dowodu (multipart) — poza request(), bo bez Content-Type JSON. */
+export async function uploadLegalDocument(sourceId: string, file: File, versionDate?: string, note?: string): Promise<LegalDocument> {
+  const fd = new FormData(); fd.append('file', file);
+  if (versionDate) fd.append('version_date', versionDate);
+  if (note) fd.append('note', note);
+  const headers = await authHeaders(); delete headers['Content-Type'];
+  const r = await fetch(`${API}/platform/catalog/sources/${sourceId}/documents`, { method: 'POST', headers, body: fd, cache: 'no-store' });
+  if (r.status === 401) { handle401(); throw new Error('HTTP 401'); }
+  if (!r.ok) { const err = await r.json().catch(() => ({})); throw new Error(errorDetail(err) ?? `POST document → ${r.status}`); }
+  return r.json();
+}
+export async function downloadImpactReport(r: ComplianceChangeRelease): Promise<void> {
+  const headers = await authHeaders(); delete headers['Content-Type'];
+  const res = await fetch(`${API}/compliance/changes/releases/${r.id}/report.pdf`, { headers, cache: 'no-store' });
+  if (!res.ok) throw new Error(`report → ${res.status}`);
+  const blob = await res.blob(); const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href = url; a.download = `govai-impact-${r.jurisdiction}-${r.version}.pdf`; document.body.appendChild(a); a.click();
+  a.remove(); URL.revokeObjectURL(url);
+}
+export async function downloadLegalDocument(d: LegalDocument): Promise<void> {
+  const headers = await authHeaders(); delete headers['Content-Type'];
+  const r = await fetch(`${API}/platform/catalog/documents/${d.id}/download`, { headers, cache: 'no-store' });
+  if (!r.ok) throw new Error(`download → ${r.status}`);
+  const blob = await r.blob(); const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href = url; a.download = d.file_name; document.body.appendChild(a); a.click();
+  a.remove(); URL.revokeObjectURL(url);
+}
+
+export async function uploadEvidence(systemId: string, u: EvidenceUpload): Promise<Evidence> {
+  const fd = new FormData();
+  fd.append('file', u.file); fd.append('title', u.title); fd.append('kind', u.kind);
+  if (u.description) fd.append('description', u.description);
+  if (u.valid_until) fd.append('valid_until', u.valid_until);
+  if (u.requirement_ids?.length) fd.append('requirement_ids', u.requirement_ids.join(','));
+  if (u.supersedes_id) fd.append('supersedes_id', u.supersedes_id);
+  const headers = await authHeaders(); delete headers['Content-Type'];
+  const r = await fetch(`${API}/ai-systems/${systemId}/evidence`, { method: 'POST', headers, body: fd, cache: 'no-store' });
+  if (r.status === 401) { handle401(); throw new Error('HTTP 401'); }
+  if (!r.ok) { const err = await r.json().catch(() => ({})); throw new Error(errorDetail(err) ?? `POST evidence → ${r.status}`); }
+  return r.json();
+}
+
+/** Pobranie pliku dowodu z tokenem (adres API nie przyjmuje tokenu w URL). */
+export async function downloadCommitteePackPdf(committeeId: string, s: CommitteeSnapshot): Promise<void> {
+  const headers = await authHeaders(); delete headers['Content-Type'];
+  const r = await fetch(`${API}/committees/${committeeId}/snapshots/${s.id}/pdf`, { headers, cache: 'no-store' });
+  if (!r.ok) throw new Error(`pdf → ${r.status}`);
+  const blob = await r.blob(); const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href = url; a.download = `govai-committee-pack-${s.created_at.slice(0, 10)}.pdf`;
+  document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+}
+
+export async function downloadSnapshotPdf(kind: WorkspaceKind, s: Snapshot): Promise<void> {
+  const headers = await authHeaders(); delete headers['Content-Type'];
+  const r = await fetch(`${API}/workspace/${kind}/snapshots/${s.id}/pdf`, { headers, cache: 'no-store' });
+  if (!r.ok) throw new Error(`pdf → ${r.status}`);
+  const blob = await r.blob(); const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href = url; a.download = `govai-${kind}-pack-${s.created_at.slice(0, 10)}.pdf`;
+  document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+}
+
+export async function downloadEvidence(systemId: string, e: Evidence): Promise<void> {
+  const headers = await authHeaders(); delete headers['Content-Type'];
+  const r = await fetch(`${API}/ai-systems/${systemId}/evidence/${e.id}/download`, { headers, cache: 'no-store' });
+  if (!r.ok) throw new Error(`download → ${r.status}`);
+  const blob = await r.blob(); const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href = url; a.download = e.file_name; document.body.appendChild(a); a.click();
+  a.remove(); URL.revokeObjectURL(url);
+}
+
+
 export interface UsageRow {
   key: string; label: string; cost_eur: number; calls: number;
   tokens_in: number; tokens_out: number; blocked: number;
@@ -366,6 +743,8 @@ export interface AgentBudget {
   agent_id: string; agent_name: string; agent_status: string; risk_level: string;
   monthly_budget_eur: number; cost_alert_threshold_eur: number; effective_threshold_eur: number;
   budget_enforcement: BudgetEnforcement; budget_notify_emails: string[];
+  // odporność (045): przełączenie na kolejnego dostawcę przy awarii
+  failover_allowed?: boolean;
   owner_email: string; technical_contact_email: string | null;
   month_spend_eur: number; month_calls: number; month_budget_blocked: number;
   percent_used: number | null; forecast_eur: number; state: BudgetState;
@@ -391,7 +770,159 @@ export interface BudgetAlert {
   created_at: string;
 }
 
+// Ład (047): wątki opinii i pytań, rejestr decyzji, zobowiązania, komitety
+export type ThreadObject = 'ai_system' | 'risk' | 'incident' | 'obligation' | 'evidence' | 'lifecycle_request' | 'snapshot'
+  | 'kri_breach' | 'remediation_action' | 'decision' | 'committee';
+export type ThreadKind = 'question' | 'challenge' | 'independent_opinion' | 'comment';
+export type Stance = 'concur' | 'qualified' | 'dissent';
+export interface ThreadPost { id: string; author_id: string | null; author_name: string | null; author_role_snapshot: string | null; body: string; created_at: string }
+export interface Thread {
+  id: string; object_type: ThreadObject; object_id: string; system_id: string | null; system_name: string | null; kind: ThreadKind;
+  is_board_question: boolean; stance: Stance | null; title: string; status: 'open' | 'answered' | 'closed';
+  addressed_to: string | null; addressed_user_id: string | null; addressed_user_name: string | null;
+  addressed_committee_id: string | null; addressed_committee_name: string | null; due_date: string | null; overdue: boolean;
+  created_by: string | null; created_by_name: string | null; created_at: string; closed_at: string | null; updated_at: string;
+  posts_count: number; first_body: string | null; last_answer: string | null; last_answer_by: string | null;
+  posts?: ThreadPost[]; can_post?: boolean; can_close?: boolean; mine?: boolean;
+}
+export type DecisionBody = 'management' | 'risk_committee' | 'board' | 'audit_committee';
+export interface Decision {
+  id: string; seq: number; number: string; title: string; context: string | null; recommendation: string | null;
+  alternatives: { title: string; note?: string | null }[]; body: DecisionBody; committee_id: string | null; committee_name: string | null;
+  decided_at: string; outcome: 'approved' | 'rejected' | 'deferred'; rationale: string | null;
+  related: { object_type: string; object_id: string }[]; system_id: string | null; system_name: string | null;
+  supersedes_id: string | null; superseded_by: string | null; recorded_by_name: string | null; created_at: string;
+  commitments_total: number; commitments_open: number; commitments?: Commitment[];
+}
+export interface LifecycleDecision { id: string; system_id: string; system_name: string; target_stage: string; outcome: 'approved' | 'rejected'; decided_at: string; risk_level: RiskLevel }
+export type CommitmentStatus = 'open' | 'in_progress' | 'done' | 'cancelled';
+export interface Commitment {
+  id: string; title: string; description: string | null; decision_id: string | null; decision_seq: number | null; decision_title: string | null;
+  thread_id: string | null; thread_title: string | null; owner_user_id: string | null; owner_name: string | null; due_date: string | null;
+  status: CommitmentStatus; evidence_id: string | null; evidence_title: string | null; closure_note: string | null; overdue: boolean;
+  created_at: string; closed_at: string | null;
+}
+export type CommitteeMandate = 'risk' | 'audit' | 'ai_ethics' | 'board' | 'custom';
+export interface Committee {
+  id: string; name: string; mandate: CommitteeMandate; description: string | null; member_ids: string[]; chair_user_id: string | null;
+  chair_name: string | null; cadence: string | null; blocks: string[]; system_filter: 'all' | 'high_risk'; is_default: boolean;
+  last_pack_at: string | null; open_threads: number;
+}
+export interface Governance {
+  questions: Thread[]; questions_open: number; opinions: Thread[]; opinions_dissent: number; decisions: Decision[];
+  commitments: Commitment[]; commitments_summary: { open: number; overdue: number; done_90d: number }; committees?: Committee[];
+}
+export interface CommitteeSnapshot extends Omit<Snapshot, 'kind'> { kind: 'committee'; committee_id: string | null }
+
 export const api = {
+  threads: {
+    list: (params: { object_type?: ThreadObject; object_id?: string; kind?: ThreadKind; board?: boolean } = {}) => {
+      const q = new URLSearchParams(Object.entries(params).filter(([, v]) => v !== undefined && v !== '' && v !== false).map(([k, v]) => [k, String(v)])).toString();
+      return get<{ items: Thread[]; can_post: boolean; can_board_question: boolean; can_opinion: boolean }>(`/threads${q ? `?${q}` : ''}`);
+    },
+    mine: () => get<{ items: Thread[] }>('/threads/mine'),
+    get: (id: string) => get<Thread>(`/threads/${id}`),
+    create: (body: { object_type: ThreadObject; object_id: string; kind: ThreadKind; title: string; body: string; stance?: Stance;
+      addressed_to?: string; addressed_user_id?: string; addressed_committee_id?: string; due_date?: string }) => post<Thread>('/threads', body),
+    post: (id: string, body: string) => post<Thread>(`/threads/${id}/posts`, { body }),
+    close: (id: string) => post<Thread>(`/threads/${id}/close`),
+  },
+  decisions: {
+    list: () => get<{ items: Decision[]; lifecycle: LifecycleDecision[]; can_record: boolean }>('/decisions'),
+    get: (id: string) => get<Decision>(`/decisions/${id}`),
+    create: (body: Partial<Decision> & { title: string; body: DecisionBody; outcome: Decision['outcome'] }) => post<Decision>('/decisions', body),
+  },
+  commitments: {
+    list: (open = false) => get<{ items: Commitment[]; summary: Governance['commitments_summary']; can_create: boolean }>(`/commitments${open ? '?open=true' : ''}`),
+    create: (body: { title: string; description?: string; decision_id?: string; thread_id?: string; owner_user_id?: string; due_date?: string }) => post<Commitment>('/commitments', body),
+    update: (id: string, body: { status: CommitmentStatus; evidence_id?: string; closure_note?: string }) => patch<Commitment>(`/commitments/${id}`, body),
+  },
+  committees: {
+    list: () => get<{ items: Committee[]; users: { id: string; name: string }[]; can_manage: boolean; mandates: CommitteeMandate[]; blocks: string[] }>('/committees'),
+    create: (body: Partial<Committee>) => post<Committee>('/committees', body),
+    update: (id: string, body: Partial<Committee>) => patch<Committee>(`/committees/${id}`, body),
+    remove: (id: string) => del<{ deleted: boolean }>(`/committees/${id}`),
+    view: (id: string) => get<Workspace & { committee: Committee; governance: Governance }>(`/committees/${id}/view`),
+    packs: (id: string) => get<{ items: CommitteeSnapshot[]; can_create: boolean }>(`/committees/${id}/snapshots`),
+    createPack: (id: string, body: { title?: string }) => post<CommitteeSnapshot>(`/committees/${id}/snapshots`, body),
+  },
+  incidents: {
+    list: (params: { status?: string; severity?: string; kind?: string; system_id?: string; open?: boolean } = {}) => {
+      const q = new URLSearchParams(Object.entries(params).filter(([, v]) => v !== undefined && v !== '' && v !== false).map(([k, v]) => [k, String(v)])).toString();
+      return get<{ items: Incident[]; can_manage: boolean; can_close: boolean }>(`/incidents${q ? `?${q}` : ''}`);
+    },
+    get: (id: string) => get<Incident>(`/incidents/${id}`),
+    create: (body: Partial<Incident> & { title: string; severity: IncidentSeverity }) => post<Incident>('/incidents', body),
+    update: (id: string, body: Partial<Incident>) => patch<Incident>(`/incidents/${id}`, body),
+    transition: (id: string, body: { status: IncidentStatus; note?: string; closure_evidence_id?: string }) => post<Incident>(`/incidents/${id}/transition`, body),
+    escalate: (id: string, to: 'cro' | 'ceo', note?: string) => post<Incident>(`/incidents/${id}/escalate`, { to, note }),
+    contain: (id: string, agent_id: string, note?: string) => post<Incident & { containment: { agent_name: string; new_status: string } }>(`/incidents/${id}/contain`, { agent_id, note }),
+    release: (id: string, note?: string) => post<Incident>(`/incidents/${id}/release`, { note }),
+    addAction: (id: string, body: { title: string; description?: string; severity?: Severity; owner_user_id?: string; due_date?: string; system_id?: string }) => post<Incident>(`/incidents/${id}/actions`, body),
+  },
+  kris: {
+    list: (category?: string) => get<{ items: Kri[]; definitions: Record<string, { category: string; unit: string; window: string; direction: string }>; can_manage: boolean }>(`/kris${category ? `?category=${category}` : ''}`),
+    overview: (category?: string) => get<{ items: Kri[]; breaches_open: KriBreach[] }>(`/kris/overview${category ? `?category=${category}` : ''}`),
+    breaches: (status?: string, days = 30) => get<{ items: KriBreach[]; can_triage: boolean }>(`/kris/breaches?days=${days}${status ? `&status=${status}` : ''}`),
+    history: (id: string) => get<{ kri: Kri; values: { computed_at: string; value: number; status: KriStatus }[]; breaches: KriBreach[] }>(`/kris/${id}/history`),
+    create: (body: Partial<Kri> & { code: KriCode; name: string }) => post<Kri>('/kris', body),
+    update: (id: string, body: Partial<Kri>) => patch<Kri>(`/kris/${id}`, body),
+    delete: (id: string) => del(`/kris/${id}`),
+    acknowledge: (id: string, note?: string) => post<KriBreach>(`/kris/breaches/${id}/acknowledge`, { note }),
+    resolve: (id: string, note?: string) => post<KriBreach>(`/kris/breaches/${id}/resolve`, { note }),
+    toIncident: (id: string, note?: string) => post<{ incident_id: string; breach: KriBreach }>(`/kris/breaches/${id}/incident`, { note }),
+  },
+  notifications: {
+    list: (limit = 50, offset = 0, unreadOnly = false) => get<{ items: Notification[]; unread: number; limit: number; offset: number }>(`/notifications?limit=${limit}&offset=${offset}${unreadOnly ? '&unread_only=true' : ''}`),
+    unreadCount: () => get<{ unread: number }>('/notifications/unread-count'),
+    read: (id: string) => post<{ ok: boolean }>(`/notifications/${id}/read`, {}),
+    readAll: () => post<{ marked: number }>('/notifications/read-all', {}),
+  },
+  regulatory: {
+    changes: (params: { system_id?: string; release_id?: string } = {}) => {
+      const q = new URLSearchParams(Object.entries(params).filter(([, v]) => v) as [string, string][]).toString();
+      return get<{ releases: ComplianceChangeRelease[]; items: ComplianceDelta[]; pending_suggestions: number }>(`/compliance/changes${q ? `?${q}` : ''}`);
+    },
+    remap: (status?: string) => get<{ items: RemapSuggestion[]; can_review: boolean }>(`/compliance/remap${status ? `?status=${status}` : ''}`),
+    systemRemap: (systemId: string) => get<{ items: RemapSuggestion[]; can_review: boolean }>(`/ai-systems/${systemId}/compliance/remap`),
+    applyRemap: (id: string, body: { requirement_keys?: string[]; min_confidence?: 'high' | 'medium' | 'low'; note?: string }) => post<RemapSuggestion>(`/compliance/remap/${id}/apply`, body),
+    dismissRemap: (id: string, note: string) => post<RemapSuggestion>(`/compliance/remap/${id}/dismiss`, { note }),
+  },
+  aiSystems: {
+    list: (params: Record<string, string> = {}) =>
+      get<AiSystem[]>(`/ai-systems${Object.keys(params).length ? `?${new URLSearchParams(params)}` : ''}`),
+    get: (id: string) => get<AiSystemDetail>(`/ai-systems/${id}`),
+    create: (body: Partial<AiSystemPassport> & { name: string }) => post<AiSystemDetail>('/ai-systems', body),
+    update: (id: string, body: Partial<AiSystemPassport>) => patch<AiSystemDetail>(`/ai-systems/${id}`, body),
+    moveAgent: (id: string, agentId: string) => post<AiSystemDetail>(`/ai-systems/${id}/agents`, { agent_id: agentId }),
+    delete: (id: string) => del(`/ai-systems/${id}`),
+    lifecycle: (id: string) => get<SystemLifecycle>(`/ai-systems/${id}/lifecycle`),
+    requestStage: (id: string, target: LifecycleTarget, note?: string) =>
+      post<SystemLifecycle>(`/ai-systems/${id}/lifecycle/requests`, { target_stage: target, note }),
+    decide: (id: string, requestId: string, gate: string, decision: GateDecision, comment?: string) =>
+      post<SystemLifecycle>(`/ai-systems/${id}/lifecycle/requests/${requestId}/decisions`, { gate, decision, comment }),
+    cancelRequest: (id: string) => post<SystemLifecycle>(`/ai-systems/${id}/lifecycle/cancel`),
+    pending: () => get<PendingApproval[]>('/ai-systems/lifecycle/pending'),
+    lifecycleSettings: () => get<LifecycleSettings>('/ai-systems/lifecycle/settings'),
+    // ocena i dowody (037)
+    obligations: (id: string) => get<Obligations>(`/ai-systems/${id}/obligations`),
+    declare: (id: string, reqId: string, status: DeclaredStatus, note?: string) => put<Obligations>(`/ai-systems/${id}/obligations/${reqId}`, { status, note }),
+    validate: (id: string, reqId: string, status: 'validated' | 'rejected', note?: string) => post<Obligations>(`/ai-systems/${id}/obligations/${reqId}/validate`, { status, note }),
+    evidence: (id: string, history = false) => get<Evidence[]>(`/ai-systems/${id}/evidence${history ? '?history=true' : ''}`),
+    linkEvidence: (id: string, eid: string, requirementIds: string[]) => put<Evidence>(`/ai-systems/${id}/evidence/${eid}/requirements`, { requirement_ids: requirementIds }),
+    reviewEvidence: (id: string, eid: string, status: 'accepted' | 'rejected', note?: string) => post<Evidence>(`/ai-systems/${id}/evidence/${eid}/review`, { status, note }),
+    withdrawEvidence: (id: string, eid: string) => post<Evidence>(`/ai-systems/${id}/evidence/${eid}/withdraw`),
+    actions: (id: string) => get<RemediationAction[]>(`/ai-systems/${id}/actions`),
+    createAction: (id: string, body: Partial<RemediationAction>) => post<RemediationAction>(`/ai-systems/${id}/actions`, body),
+    updateAction: (id: string, aid: string, body: Partial<RemediationAction>) => patch<RemediationAction>(`/ai-systems/${id}/actions/${aid}`, body),
+    risks: (id: string) => get<Risk[]>(`/ai-systems/${id}/risks`),
+    changes: (id: string) => get<{ items: ComplianceDelta[]; snapshots: ComplianceSnapshot[] }>(`/ai-systems/${id}/compliance/changes`),
+    createRisk: (id: string, body: Partial<Risk>) => post<Risk>(`/ai-systems/${id}/risks`, body),
+    updateRisk: (id: string, rid: string, body: Partial<Risk>) => patch<Risk>(`/ai-systems/${id}/risks/${rid}`, body),
+    allActions: (open = false) => get<RemediationAction[]>(`/assessment/actions${open ? '?open=true' : ''}`),
+    allRisks: (open = false) => get<Risk[]>(`/assessment/risks${open ? '?open=true' : ''}`),
+    updateLifecycleSettings: (body: Partial<LifecycleSettings>) => patch<LifecycleSettings>('/ai-systems/lifecycle/settings', body),
+  },
   usage: {
     report: (params: Record<string, string>) =>
       get<UsageReport>(`/usage?${new URLSearchParams(params).toString()}`),
@@ -438,6 +969,8 @@ export const api = {
       return get<AuditEntry[]>(`/audit${q}`);
     },
     summary: (days = 7) => get(`/audit/summary?days=${days}`),
+    trace: (callId: string) => get<CallTrace>(`/audit/trace/${callId}`),
+    traceTask: (taskId: string) => get<CallTrace>(`/audit/trace?task_id=${encodeURIComponent(taskId)}`),
     filters: (params: Record<string, string>) =>
       get<{ features: string[]; pii_categories: string[] }>(`/audit/filters?${new URLSearchParams(params).toString()}`),
   },
@@ -445,6 +978,15 @@ export const api = {
     agentPdfUrl: (id: string) => `${API}/agents/${id}/report/pdf`,
   },
   policies: {
+    simulate: (body: { agent_id: string; messages: { role: string; content: string }[]; model?: string; overrides?: Record<string, unknown> }) =>
+      post<SimulationResult>('/policies/simulate', body),
+    testCases: {
+      list: (agentId?: string) => get<PolicyTestCase[]>(`/policies/test-cases${agentId ? `?agent_id=${agentId}` : ''}`),
+      create: (body: { agent_id: string; name: string; messages: { role: string; content: string }[]; model?: string | null; expected: string; expected_pii?: string[] }) =>
+        post<PolicyTestCase>('/policies/test-cases', body),
+      delete: (id: string) => del<{ deleted: string }>(`/policies/test-cases/${id}`),
+      run: (agentId?: string) => post<TestRunResult>(`/policies/test-cases/run${agentId ? `?agent_id=${agentId}` : ''}`, {}),
+    },
     list: () => get<Policy[]>('/policies?active_only=false'),
     toggle: (id: string) => patch<Policy>(`/policies/${id}/toggle`, {}),
     updateKeywords: (id: string, keywords: string[]) =>
@@ -471,6 +1013,11 @@ export const api = {
     delete: (id: string) => del<{ deleted: string; name: string }>(`/providers/${id}`),
     setHealth: (id: string, healthy: boolean) =>
       patch<Provider>(`/providers/${id}/health?healthy=${healthy}`, {}),
+    probeSettings: (id: string, body: { health_probe_enabled?: boolean; health_probe_interval_s?: number; auto_health?: boolean }) =>
+      patch<Provider>(`/providers/${id}/probe`, body),
+    probeNow: (id: string) => post<{ source: string; skipped?: boolean; changed: boolean | null; provider?: Provider }>(`/providers/${id}/probe`, {}),
+    healthHistory: (id: string) => get<{ checks: ProviderHealthCheck[]; last_failover_test: (FailoverPlan & { run_at: string; covered: number; uncovered: number; result: FailoverPlan }) | null }>(`/providers/${id}/health-history`),
+    failoverTest: (id: string) => post<FailoverPlan>(`/providers/${id}/failover-test`, {}),
   },
   demo: {
     scenarios: () =>
@@ -528,25 +1075,82 @@ export const api = {
   apiKeys: {
     list: () => get<ApiKey[]>('/auth/api-keys'),
     create: (body: { name: string; agent_id: string | null; expires_days: number | null;
-                     attribution?: { client?: string; feature?: string } | null }) =>
+                     attribution?: { client?: string; feature?: string } | null; pilot?: boolean }) =>
       post<ApiKeyCreated>('/auth/api-keys', body),
     revoke: (id: string) => del<{ message: string }>(`/auth/api-keys/${id}`),
   },
   // Panel super-admina platformy
+  workspace: {
+    list: () => get<{ available: WorkspaceKind[] }>('/workspace'),
+    get: (kind: WorkspaceKind) => get<Workspace>(`/workspace/${kind}`),
+    snapshots: {
+      list: (kind: WorkspaceKind) => get<{ items: Snapshot[]; can_create: boolean }>(`/workspace/${kind}/snapshots`),
+      create: (kind: WorkspaceKind, body: { title?: string; period_days?: number }) => post<Snapshot>(`/workspace/${kind}/snapshots`, body),
+      get: (kind: WorkspaceKind, id: string) => get<Snapshot>(`/workspace/${kind}/snapshots/${id}`),
+    },
+  },
+  sso: {
+    get: () => get<SsoSettings>('/sso'),
+    save: (body: SsoConfigInput) => put<SsoSettings>('/sso', body),
+    remove: () => del<{ deleted: boolean }>('/sso'),
+    test: () => post<{ ok: boolean; error?: string; issuer?: string; keys?: number }>('/sso/test'),
+    addDomain: (domain: string) => post<SsoDomain>('/sso/domains', { domain }),
+    removeDomain: (id: string) => del<{ deleted: boolean }>(`/sso/domains/${id}`),
+    verifyDomain: (id: string) => post<{ verified: boolean; txt_name?: string; txt_value?: string }>(`/sso/domains/${id}/verify`),
+    setExempt: (userId: string, exempt: boolean) => put<{ user_id: string; exempt: boolean }>(`/sso/exempt/${userId}`, { exempt }),
+    events: (limit = 100) => get<AuthEvent[]>(`/sso/events?limit=${limit}`),
+  },
+  mfa: {
+    enroll: () => post<{ secret: string; otpauth_uri: string }>('/auth/mfa/enroll'),
+    verify: (code: string) => post<{ mfa_enabled: boolean; recovery_codes: string[] }>('/auth/mfa/verify', { code }),
+    disable: (password: string, code: string) => post<{ mfa_enabled: boolean }>('/auth/mfa/disable', { password, code }),
+    recoveryCodes: (code: string) => post<{ recovery_codes: string[] }>('/auth/mfa/recovery-codes', { code }),
+  },
   platform: {
     tenants: () => get<PlatformTenant[]>('/platform/tenants'),
     createTenant: (body: {
       slug: string; name: string; default_locale?: string;
       admin_email: string; admin_full_name: string;
     }) => post<TenantCreated>('/platform/tenants', body),
-    updateTenant: (id: string, body: { name?: string; status?: TenantStatus }) =>
+    updateTenant: (id: string, body: { name?: string; status?: TenantStatus; profile?: TenantProfile; is_demo?: boolean; jurisdictions?: string[] }) =>
       patch<PlatformTenant>(`/platform/tenants/${id}`, body),
     deleteTenant: (id: string) => del<unknown>(`/platform/tenants/${id}`),
+    seedBankDemo: (id: string) => post<BankDemoSeeded>(`/platform/tenants/${id}/demo/bank`),
+    resetBankDemo: (id: string) => del<{ agents: number; systems: number; users: number }>(`/platform/tenants/${id}/demo/bank`),
     tenantUsers: (id: string) => get<TenantUser[]>(`/platform/tenants/${id}/users`),
+    resetMfa: (id: string, userId: string) => post<{ mfa_enabled: boolean }>(`/platform/tenants/${id}/users/${userId}/mfa/reset`),
+    tenantSso: (id: string) => get<{ sso: PlatformSsoStatus | null; domains: SsoDomain[] }>(`/platform/tenants/${id}/sso`),
+    verifyTenantDomain: (id: string, domainId: string) =>
+      post<{ verified: boolean; domain: string }>(`/platform/tenants/${id}/sso/domains/${domainId}/verify`),
     resetPassword: (id: string, userId: string) =>
       post<{ temporary_password: string }>(`/platform/tenants/${id}/users/${userId}/reset-password`),
     enter: (id: string) => post<{ access_token: string }>(`/platform/tenants/${id}/enter`),
     audit: (limit = 200) => get<PlatformAuditEntry[]>(`/platform/audit?limit=${limit}`),
+    catalog: {
+      releases: (jurisdiction?: string) => get<CatalogRelease[]>(`/platform/catalog/releases${jurisdiction ? `?jurisdiction=${jurisdiction}` : ''}`),
+      release: (id: string) => get<CatalogRelease & { items: CatalogItem[] }>(`/platform/catalog/releases/${id}`),
+      createRelease: (body: { jurisdiction: string; version: string; title: string; notes?: string; effective_from?: string; source_ids?: string[]; prepared_by?: string }) =>
+        post<CatalogRelease>('/platform/catalog/releases', body),
+      updateRelease: (id: string, body: { title?: string; notes?: string; effective_from?: string; source_ids?: string[]; prepared_by?: string; status?: 'draft' | 'in_review' }) =>
+        patch<CatalogRelease>(`/platform/catalog/releases/${id}`, body),
+      publish: (id: string, reviewed_by: string) => post<CatalogRelease & { moved_obligations: number; revalidation: number }>(`/platform/catalog/releases/${id}/publish`, { reviewed_by }),
+      addItem: (id: string, body: CatalogItemBody) => post<CatalogItem>(`/platform/catalog/releases/${id}/items`, body),
+      updateItem: (id: string, itemId: string, body: Partial<CatalogItemBody>) => patch<CatalogItem>(`/platform/catalog/releases/${id}/items/${itemId}`, body),
+      deleteItem: (id: string, itemId: string) => del<unknown>(`/platform/catalog/releases/${id}/items/${itemId}`),
+      sources: () => get<LegalSource[]>('/platform/catalog/sources'),
+      createSource: (body: Record<string, unknown>) => post<LegalSource>('/platform/catalog/sources', body),
+      updateSource: (id: string, body: Record<string, unknown>) => patch<LegalSource>(`/platform/catalog/sources/${id}`, body),
+      documents: (sourceId: string) => get<LegalDocument[]>(`/platform/catalog/sources/${sourceId}/documents`),
+      rollouts: (releaseId: string) => get<ReleaseRollout[]>(`/platform/catalog/releases/${releaseId}/rollouts`),
+      retryRollout: (releaseId: string, tenantId: string) => post<{ ok: boolean }>(`/platform/catalog/releases/${releaseId}/rollouts/${tenantId}/retry`, {}),
+      runRollouts: () => post<{ applied: number; announced: number; failed: number; emails: number; remapped?: number }>('/platform/catalog/rollouts/run', {}),
+      extract: (sourceId: string, docId: string, body: { release_id: string; base_release_id?: string }) =>
+        post<CatalogExtraction & { items: CatalogExtractionItem[] }>(`/platform/catalog/sources/${sourceId}/documents/${docId}/extract`, body),
+      extractions: (releaseId: string) => get<CatalogExtraction[]>(`/platform/catalog/releases/${releaseId}/extractions`),
+      extraction: (id: string) => get<CatalogExtraction & { items: CatalogExtractionItem[] }>(`/platform/catalog/extractions/${id}`),
+      reviewExtractionItem: (extractionId: string, itemId: string, body: Record<string, unknown>) =>
+        post<CatalogExtractionItem>(`/platform/catalog/extractions/${extractionId}/items/${itemId}/review`, body),
+    },
   },
 };
 
@@ -581,6 +1185,8 @@ export interface ApiKey {
   created_at: string;
   // Etykiety klucza do audytu bez nagłówków X-GovAI-* (E8.2)
   attribution?: { client?: string; feature?: string };
+  // Klucz pilotażowy (034): przyjmowany przez system AI na etapie „pilot”
+  pilot?: boolean;
 }
 
 export interface ApiKeyCreated {
@@ -596,16 +1202,21 @@ export interface ApiKeyCreated {
 
 export type TenantStatus = 'active' | 'suspended';
 
+export type TenantProfile = 'law_firm' | 'bank' | 'enterprise';
 export interface PlatformTenant {
   id: string;
   slug: string;
   name: string;
   status: TenantStatus;
   is_demo: boolean;
+  profile: TenantProfile;
+  jurisdictions: string[];
+  demo_dataset: 'law_firm' | 'bank' | null;
   created_at: string;
   deleted_at: string | null;
   users_count: number;
   agents_count: number;
+  sso?: PlatformSsoStatus | null;
 }
 
 export interface TenantCreated {
@@ -621,6 +1232,39 @@ export interface TenantUser {
   role: UserRole;
   status: UserStatus;
   last_login_at: string | null;
+  mfa_enabled?: boolean;
+  sso_exempt?: boolean;
+  is_super_admin?: boolean;
+}
+
+// SSO i MFA (048)
+export interface PlatformSsoStatus { provider_kind: SsoProviderKind; display_name: string; enabled: boolean; enforce: boolean; domains: number; verified: number }
+export type SsoProviderKind = 'entra' | 'oidc';
+export interface SsoDomain {
+  id: string; domain: string; verified: boolean; verified_at: string | null; verified_by: string | null;
+  txt_name?: string; txt_value?: string;
+}
+export interface SsoConfig {
+  provider_kind: SsoProviderKind; display_name: string; entra_tenant_id: string | null; issuer: string; client_id: string;
+  scopes: string; email_claim: string; name_claim: string; groups_claim: string | null; group_role_map: Record<string, string>;
+  default_role: string; enabled: boolean; enforce: boolean; jit_provisioning: boolean; has_client_secret: boolean;
+  last_test_at: string | null; last_test_ok: boolean | null; last_test_error: string | null;
+}
+export interface SsoSettings {
+  config: SsoConfig | null;
+  domains: SsoDomain[];
+  exempt_users: { id: string; email: string; full_name: string; status: string }[];
+  redirect_uri: string | null;
+}
+export interface SsoConfigInput {
+  provider_kind: SsoProviderKind; display_name: string; entra_tenant_id?: string | null; issuer?: string | null;
+  client_id: string; client_secret?: string | null; scopes?: string; email_claim?: string; name_claim?: string;
+  groups_claim?: string | null; group_role_map?: Record<string, string>; default_role: string;
+  enabled: boolean; enforce: boolean; jit_provisioning: boolean;
+}
+export interface AuthEvent {
+  id: string; user_id: string | null; email: string | null; method: string; result: 'ok' | 'failed';
+  reason: string | null; ip_address: string | null; created_at: string;
 }
 
 export interface PlatformAuditEntry {

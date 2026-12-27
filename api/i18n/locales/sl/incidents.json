@@ -1,0 +1,18 @@
+{
+  "errors": {
+    "agent_not_found": "Takega agenta ni.",
+    "agent_retired": "Agent je umaknjen.",
+    "closure_evidence_not_found": "Navedenega dokazila ni (mora biti veljavno in pripadati sistemu incidenta).",
+    "closure_evidence_required": "Zaprtje incidenta te resnosti zahteva dokazilo iz knjižnice.",
+    "incident_closed": "Incident je zaprt.",
+    "invalid_escalation": "Eskalacija je mogoča le na CRO ali upravo.",
+    "invalid_kind": "Neveljavna vrsta incidenta.",
+    "invalid_severity": "Neveljavna resnost incidenta.",
+    "invalid_status": "Neveljavno stanje.",
+    "not_found": "Takega incidenta ni.",
+    "nothing_to_release": "Iz tega incidenta ni bil zadržan noben agent.",
+    "self_closure_forbidden": "Kritični incident zapre druga oseba kot lastnik in prijavitelj (načelo štirih oči).",
+    "system_required_for_action": "Popravni ukrep zahteva sistem UI (incident ga nima — navedite ga v zahtevi).",
+    "transition_not_allowed": "Prehod iz {current} v {target} ni dovoljen."
+  }
+}

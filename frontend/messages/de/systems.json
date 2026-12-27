@@ -1,0 +1,336 @@
+{
+  "approvals": {
+    "columns": {
+      "by": "Antragsteller",
+      "gates": "Gates",
+      "requested": "Gestellt",
+      "risk": "Risiko",
+      "system": "System",
+      "target": "Zielstufe"
+    },
+    "empty": "Keine offenen Anträge.",
+    "mine": "Ihre Entscheidung",
+    "others": "entscheidet eine andere Rolle",
+    "subtitle": "Pilot- und Produktionsanträge, die in Ihrer Organisation auf eine Entscheidung warten.",
+    "title": "Freigaben"
+  },
+  "assessment": {
+    "actions": {
+      "add": "+ Maßnahme hinzufügen",
+      "cancelAction": "Abgebrochen",
+      "close": "Schließen",
+      "closedWith": "Geschlossen ({name})",
+      "closureNote": "Begründung des Abschlusses (erforderlich)",
+      "done": "Erledigt",
+      "due": "fällig {date}",
+      "empty": "Keine Maßnahmen.",
+      "fields": {
+        "description": "Beschreibung",
+        "dueDate": "Fälligkeit",
+        "requirement": "Anforderung",
+        "risk": "Risiko",
+        "severity": "Schwere",
+        "title": "Titel"
+      },
+      "openCount": "{n} offen",
+      "overdue": "überfällig",
+      "start": "Beginnen",
+      "status": {
+        "cancelled": "abgebrochen",
+        "done": "erledigt",
+        "in_progress": "in Arbeit",
+        "open": "offen"
+      },
+      "title": "Abhilfemaßnahmen"
+    },
+    "cancel": "Abbrechen",
+    "declared": {
+      "na": "Nicht zutreffend",
+      "no": "Nicht erfüllt",
+      "partial": "Teilweise",
+      "undeclared": "Keine Erklärung",
+      "yes": "Erfüllt"
+    },
+    "evidence": {
+      "accept": "Akzeptieren",
+      "add": "+ Nachweis hinzufügen",
+      "covers": "deckt ab",
+      "empty": "Noch keine Nachweise. Fügen Sie Dokumente, Testergebnisse oder Richtlinien hinzu und verknüpfen Sie sie mit Anforderungen.",
+      "fields": {
+        "description": "Beschreibung",
+        "file": "Datei",
+        "kind": "Art",
+        "requirements": "Anforderungen (Strg für mehrere)",
+        "supersedes": "Ersetzt Version",
+        "title": "Titel",
+        "validUntil": "Gültig bis"
+      },
+      "kinds": {
+        "assessment": "Bewertung (DSFA, FRIA)",
+        "certificate": "Zertifikat",
+        "document": "Dokument",
+        "other": "Sonstiges",
+        "policy": "Richtlinie / Verfahren",
+        "test_result": "Testergebnis"
+      },
+      "rejectBtn": "Ablehnen",
+      "review": {
+        "accepted": "akzeptiert",
+        "pending": "wartet auf Prüfung",
+        "rejected": "abgelehnt"
+      },
+      "reviewNote": "Anmerkungen zur Prüfung",
+      "title": "Nachweisbibliothek",
+      "upload": "Hochladen",
+      "uploading": "Wird hochgeladen…",
+      "validUntil": "gültig bis {date}",
+      "withdraw": "Zurückziehen"
+    },
+    "obligations": {
+      "columns": {
+        "declaration": "Erklärung des Eigentümers",
+        "evidence": "Nachweise",
+        "requirement": "Anforderung",
+        "validation": "Compliance-Validierung"
+      },
+      "deadlineDays": "Frist {days} Tage ab Feststellung der Lücke",
+      "declareAs": "Erklären: {status}",
+      "declaredNote": "Begründung der Erklärung",
+      "empty": "Keine Anforderungen für diese Risikostufe.",
+      "evidenceCount": "{n} Nachweise ({accepted} akzeptiert)",
+      "fromAgent": "aus der Selbsterklärung der Komponente (vor 037)",
+      "informative": "informativ",
+      "intro": "Die Anforderungen folgen der Risikostufe des Systems. Der Eigentümer erklärt die Erfüllung, Compliance validiert, Nachweise belegen. Eine geänderte Erklärung setzt die Validierung zurück.",
+      "linkedEvidence": "Verknüpfte Nachweise",
+      "needsRevalidation": "erneut zu validieren",
+      "noEvidence": "keine Nachweise",
+      "notePlaceholder": "Begründung / Anmerkungen (optional; bei Ablehnung erforderlich)",
+      "openActions": "{n} offene Maßnahmen",
+      "reject": "Ablehnen",
+      "summary": "erklärt {declared}/{total} · validiert {validated} · Lücken {gaps}",
+      "title": "Pflichten nach dem AI Act",
+      "upcoming": "gilt ab {date}",
+      "validate": "Validieren",
+      "validationNote": "Anmerkungen der Validierung"
+    },
+    "risks": {
+      "accept": "Akzeptieren",
+      "acceptanceNote": "Begründung der Risikoakzeptanz (erforderlich)",
+      "acceptedBy": "Akzeptiert ({name})",
+      "add": "+ Risiko hinzufügen",
+      "categories": {
+        "data": "Daten",
+        "ethical": "ethisch",
+        "financial": "finanziell",
+        "legal": "rechtlich",
+        "model": "Modell",
+        "operational": "operativ",
+        "security": "Sicherheit"
+      },
+      "closeRisk": "Schließen",
+      "confirmAccept": "Akzeptanz bestätigen",
+      "empty": "Keine Risiken identifiziert.",
+      "fields": {
+        "category": "Kategorie",
+        "description": "Beschreibung",
+        "impact": "Auswirkung (1–5)",
+        "likelihood": "Wahrscheinlichkeit (1–5)",
+        "reviewDate": "Überprüfungsdatum",
+        "title": "Titel",
+        "treatment": "Behandlung"
+      },
+      "lxi": "W {l} × A {i}",
+      "maxScore": "höchster Wert {score}",
+      "mitigate": "Mindern",
+      "review": "Überprüfung {date}",
+      "status": {
+        "accepted": "akzeptiert",
+        "closed": "geschlossen",
+        "mitigating": "in Minderung",
+        "open": "offen"
+      },
+      "title": "Risikoregister",
+      "treatments": {
+        "accept": "akzeptieren",
+        "avoid": "vermeiden",
+        "mitigate": "mindern",
+        "transfer": "übertragen"
+      }
+    },
+    "save": "Speichern",
+    "severity": {
+      "critical": "kritisch",
+      "major": "wesentlich",
+      "minor": "gering"
+    },
+    "validation": {
+      "pending": "wartet auf Validierung",
+      "rejected": "abgelehnt",
+      "validated": "validiert"
+    }
+  },
+  "autonomy": {
+    "act": "Handelt autonom",
+    "assist": "Unterstützt (Mensch entscheidet)",
+    "recommend": "Empfiehlt",
+    "unknown": "nicht bestimmt"
+  },
+  "basis": {
+    "annex_i": "Anhang I (Sicherheitsbauteil eines Produkts)",
+    "annex_iii": "Anhang III (Hochrisikobereiche)",
+    "none": "Nicht zutreffend",
+    "unknown": "nicht bestimmt"
+  },
+  "columns": {
+    "components": "Komponenten",
+    "coverage": "Abdeckung",
+    "jurisdictions": "Jurisdiktionen",
+    "name": "System",
+    "owner": "Eigentümer",
+    "risk": "Risiko",
+    "stage": "Stufe",
+    "version": "Version"
+  },
+  "components": "{active}/{total} aktiv",
+  "count": "{count} Systeme",
+  "coverage": {
+    "all": "Alle Abdeckungsstufen",
+    "controlled": "Kontrolliert",
+    "known": "Bekannt",
+    "monitored": "Überwacht",
+    "unmanaged": "Nicht verwaltet"
+  },
+  "coverageHelp": {
+    "controlled": "ein aktiver Agent mit Schutz personenbezogener Daten",
+    "known": "Agenten vorhanden, keiner aktiv",
+    "monitored": "ein aktiver Agent läuft über das Gateway",
+    "unmanaged": "kein Agent — das Gateway sieht keinen Verkehr"
+  },
+  "create": {
+    "cancel": "Abbrechen",
+    "description": "Beschreibung",
+    "hint": "Für ein KI-System außerhalb des Gateways (z. B. ein als Produkt gekaufter Dienst). Ein im Register angelegter Agent erhält automatisch ein System.",
+    "name": "Systemname",
+    "submit": "Erstellen",
+    "title": "Neues KI-System"
+  },
+  "detail": {
+    "back": "← Inventar der KI-Systeme",
+    "byUnknown": "System",
+    "cancel": "Abbrechen",
+    "changed": "Geänderte Felder: {fields}",
+    "components": "Komponenten (Gateway-Agenten)",
+    "created": "erstellt",
+    "delete": "Leeres System löschen",
+    "deleteConfirm": "System „{name}“ löschen? Es hat keine Komponenten; der Versionsverlauf wird entfernt.",
+    "edit": "Pass bearbeiten",
+    "material": "wesentliche Änderung",
+    "move": "Verschieben",
+    "moveSelect": "— Agent aus einem anderen System wählen —",
+    "moveTitle": "Agent in dieses System verschieben",
+    "noAgents": "Dieses System hat keinen Gateway-Agenten — Abdeckung: nicht verwaltet.",
+    "passport": "Pass",
+    "save": "Pass speichern",
+    "saved": "Pass als Version {version} gespeichert.",
+    "saving": "Wird gespeichert…",
+    "versionLabel": "Version {version}",
+    "versions": "Versionsverlauf"
+  },
+  "empty": "Keine Systeme.",
+  "fields": {
+    "agents": "Agenten",
+    "ai_act_role": "Rolle im AI Act",
+    "autonomy": "Autonomie",
+    "business_process": "Geschäftsprozess",
+    "description": "Beschreibung",
+    "generates_content": "Erzeugt Inhalte",
+    "high_risk_basis": "Grundlage für hohes Risiko",
+    "interacts_with_persons": "Interaktion mit natürlichen Personen",
+    "jurisdictions": "Jurisdiktionen",
+    "jurisdictionsHelp": "Codes: EU, PL, DE… Leer = Jurisdiktionen der Organisation.",
+    "name": "Name",
+    "owner_email": "E-Mail des Eigentümers",
+    "owner_name": "Fachlicher Eigentümer",
+    "placed_on_market_at": "Datum der Inbetriebnahme",
+    "status": "Status"
+  },
+  "inherited": "(von der Organisation)",
+  "lifecycle": {
+    "approvals": "{n}/{min} Freigaben",
+    "blocked": "Diese Stufe ist für Systeme mit unannehmbarem Risiko nicht verfügbar.",
+    "cancel": "Antrag zurückziehen",
+    "comment": "Kommentar (bei Ablehnung und Rückgabe erforderlich)",
+    "decide": {
+      "approve": "Freigeben",
+      "reject": "Ablehnen",
+      "reservation": "Vorbehalt erfassen",
+      "return": "Zur Überarbeitung zurückgeben"
+    },
+    "enforced": "Die Organisation setzt die Stufen im Gateway durch",
+    "gate": {
+      "classification": "Klassifizierung (Compliance)",
+      "production": "Produktionsentscheidung (befugte Stelle)",
+      "risk": "Risikobewertung (CRO)",
+      "technical": "Technischer Test (IT)"
+    },
+    "gateStatus": {
+      "approved": "freigegeben",
+      "pending": "offen",
+      "rejected": "abgelehnt",
+      "returned": "zurückgegeben"
+    },
+    "gates": "Freigabe-Gates",
+    "history": "Antragsverlauf",
+    "legacy": "Bei Einführung des Lebenszyklus ohne Freigabe in die Produktion übernommen — zu prüfen.",
+    "noRights": "Über diese Gates entscheidet eine andere Rolle.",
+    "notEnforced": "Stufen werden erfasst, aber nicht vom Gateway durchgesetzt (Einstellung der Organisation)",
+    "note": "Begründung (optional)",
+    "pending": "Antrag auf Stufe „{stage}“ wartet auf Freigabe",
+    "request": {
+      "pilot": "Pilot beantragen",
+      "production": "Produktion beantragen"
+    },
+    "requestStatus": {
+      "approved": "freigegeben",
+      "cancelled": "zurückgezogen",
+      "pending": "offen",
+      "rejected": "abgelehnt",
+      "returned": "zurückgegeben"
+    },
+    "requestedBy": "gestellt von {name}",
+    "selfConflict": "Sie können diesen Antrag nicht freigeben: Sie sind Antragsteller oder Systemeigentümer (Maker–Checker).",
+    "stage": "Stufe",
+    "stages": {
+      "assessment": "In Bewertung",
+      "pilot": "Pilot",
+      "production": "Produktion",
+      "proposed": "Vorgeschlagen",
+      "rejected": "Abgelehnt",
+      "retired": "Außer Betrieb"
+    },
+    "submit": "Antrag stellen",
+    "templatesHint": "Die Gates stammen aus der Organisationsvorlage für die Risikostufe {risk}.",
+    "title": "Lebenszyklus"
+  },
+  "loading": "Wird geladen…",
+  "newButton": "+ Neues System",
+  "noRisk": "—",
+  "role": {
+    "both": "Anbieter und Betreiber",
+    "deployer": "Betreiber",
+    "provider": "Anbieter",
+    "unknown": "nicht bestimmt"
+  },
+  "search": "Suche — Name, Eigentümer, Prozess…",
+  "status": {
+    "active": "Aktiv",
+    "retired": "Außer Betrieb"
+  },
+  "subtitle": "Eine KI-Anwendung in einem Geschäftsprozess. Gateway-Agenten sind Komponenten des Systems; ein System ohne Agent ist bekannt, aber nicht überwacht.",
+  "title": "Inventar der KI-Systeme",
+  "yesNo": {
+    "no": "nein",
+    "unknown": "nicht bestimmt",
+    "yes": "ja"
+  }
+}

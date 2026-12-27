@@ -7,25 +7,52 @@
   "logout": "Abmelden",
   "meta": {
     "description": "Konformität mit dem EU AI Act | Sicherheits-Gateway | Menschliche Aufsicht",
-    "title": "GovAI — Plattform für das Management von KI-Agenten"
+    "title": "GOVai — Plattform für das Management von KI-Agenten"
+  },
+  "mySettings": {
+    "account": "Konto",
+    "email": "E-Mail",
+    "name": "Vollständiger Name",
+    "openSecurity": "Zwei-Faktor-Authentifizierung verwalten",
+    "organization": "Organisation",
+    "passwordHint": "Ihr Anmeldepasswort für GOVai. Bei SSO-Anmeldung wird das Passwort nur für das Notfallkonto verwendet.",
+    "preferences": "Einstellungen",
+    "preferencesHint": "Sprache und Design werden in Ihrem Profil gespeichert und gelten auf jedem Gerät.",
+    "role": "Rolle",
+    "securityHint": "Zwei-Faktor-Authentifizierung (Authenticator-App) und Wiederherstellungscodes.",
+    "subtitle": "Ihr Konto, Ihre Einstellungen und die Anmeldesicherheit.",
+    "title": "Meine Einstellungen"
   },
   "nav": {
     "admin": "Admin",
     "agents": "KI-Agenten",
     "apiKeys": "API-Schlüssel",
+    "approvals": "Freigaben",
     "audit": "Audit-Log",
+    "catalog": "Anforderungskatalog",
+    "changes": "Rechtsänderungen",
+    "committees": "Ausschüsse",
     "dashboard": "Dashboard",
+    "decisions": "Entscheidungen",
     "demo": "Simulator",
     "gateways": "Gateways",
+    "incidents": "Vorfälle",
+    "kris": "Risikoindikatoren",
+    "mySettings": "Meine Einstellungen",
+    "notifications": "Benachrichtigungen",
     "oversight": "Aufsicht",
     "platformAudit": "Plattformprotokoll",
     "policies": "Richtlinien",
     "providers": "Modellanbieter",
     "reports": "Berichte",
     "settings": "Parameter",
+    "sso": "Single Sign-on",
+    "systems": "KI-Systeme",
     "tenants": "Organisationen",
+    "threads": "Threads",
     "usage": "Nutzung",
-    "users": "Benutzer"
+    "users": "Benutzer",
+    "workspaces": "Rollen-Arbeitsbereiche"
   },
   "roles": {
     "associate": "Associate",
@@ -33,5 +60,18 @@
     "it_admin": "IT-Administrator",
     "partner": "Partner",
     "reviewer": "Prüfer"
+  },
+  "security": "Kontosicherheit",
+  "theme": {
+    "dark": "Dunkel",
+    "label": "Design",
+    "light": "Hell"
+  },
+  "workspaces": {
+    "board": "Aufsichtsrat",
+    "ceo": "Vorstand",
+    "compliance": "Compliance",
+    "cro": "CRO — Risiko",
+    "cto": "CTO — KI-Kontrolle"
   }
 }

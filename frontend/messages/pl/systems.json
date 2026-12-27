@@ -1,0 +1,336 @@
+{
+  "approvals": {
+    "columns": {
+      "by": "Wnioskodawca",
+      "gates": "Bramki",
+      "requested": "Złożono",
+      "risk": "Ryzyko",
+      "system": "System",
+      "target": "Etap docelowy"
+    },
+    "empty": "Brak oczekujących wniosków.",
+    "mine": "do Twojej decyzji",
+    "others": "decyduje inna rola",
+    "subtitle": "Wnioski o pilota i produkcję czekające na decyzję w Twojej organizacji.",
+    "title": "Akceptacje"
+  },
+  "assessment": {
+    "actions": {
+      "add": "+ Dodaj działanie",
+      "cancelAction": "Anulowane",
+      "close": "Zamknij",
+      "closedWith": "Zamknięte ({name})",
+      "closureNote": "Uzasadnienie zamknięcia (wymagane)",
+      "done": "Wykonane",
+      "due": "termin {date}",
+      "empty": "Brak działań.",
+      "fields": {
+        "description": "Opis",
+        "dueDate": "Termin",
+        "requirement": "Wymaganie",
+        "risk": "Ryzyko",
+        "severity": "Ważność",
+        "title": "Tytuł"
+      },
+      "openCount": "{n} otwartych",
+      "overdue": "po terminie",
+      "start": "Rozpocznij",
+      "status": {
+        "cancelled": "anulowane",
+        "done": "wykonane",
+        "in_progress": "w toku",
+        "open": "otwarte"
+      },
+      "title": "Działania naprawcze"
+    },
+    "cancel": "Anuluj",
+    "declared": {
+      "na": "Nie dotyczy",
+      "no": "Niespełnione",
+      "partial": "Częściowo",
+      "undeclared": "Brak deklaracji",
+      "yes": "Spełnione"
+    },
+    "evidence": {
+      "accept": "Akceptuj",
+      "add": "+ Dodaj dowód",
+      "covers": "pokrywa",
+      "empty": "Brak dowodów. Dodaj dokumenty, wyniki testów lub polityki i powiąż je z wymaganiami.",
+      "fields": {
+        "description": "Opis",
+        "file": "Plik",
+        "kind": "Rodzaj",
+        "requirements": "Wymagania (Ctrl — wiele)",
+        "supersedes": "Zastępuje wersję",
+        "title": "Tytuł",
+        "validUntil": "Ważny do"
+      },
+      "kinds": {
+        "assessment": "ocena (DPIA, FRIA)",
+        "certificate": "certyfikat",
+        "document": "dokument",
+        "other": "inne",
+        "policy": "polityka / procedura",
+        "test_result": "wynik testu"
+      },
+      "rejectBtn": "Odrzuć",
+      "review": {
+        "accepted": "zaakceptowany",
+        "pending": "czeka na recenzję",
+        "rejected": "odrzucony"
+      },
+      "reviewNote": "uwagi recenzji",
+      "title": "Biblioteka dowodów",
+      "upload": "Wyślij",
+      "uploading": "Wysyłanie…",
+      "validUntil": "ważny do {date}",
+      "withdraw": "Wycofaj"
+    },
+    "obligations": {
+      "columns": {
+        "declaration": "Deklaracja właściciela",
+        "evidence": "Dowody",
+        "requirement": "Wymaganie",
+        "validation": "Walidacja compliance"
+      },
+      "deadlineDays": "termin {days} dni od oznaczenia luki",
+      "declareAs": "Deklaruj: {status}",
+      "declaredNote": "Uzasadnienie deklaracji",
+      "empty": "Brak wymagań dla tego poziomu ryzyka.",
+      "evidenceCount": "{n} dowodów ({accepted} zaakceptowanych)",
+      "fromAgent": "z samo-deklaracji komponentu (przed 037)",
+      "informative": "informacyjne",
+      "intro": "Wymagania wynikają z poziomu ryzyka systemu. Właściciel deklaruje spełnienie, compliance waliduje, dowody potwierdzają. Zmiana deklaracji cofa walidację.",
+      "linkedEvidence": "Powiązane dowody",
+      "needsRevalidation": "do ponownej walidacji",
+      "noEvidence": "brak dowodów",
+      "notePlaceholder": "Uzasadnienie / uwagi (opcjonalnie; wymagane przy odrzuceniu)",
+      "openActions": "{n} otwartych działań",
+      "reject": "Odrzuć",
+      "summary": "zadeklarowane {declared}/{total} · zwalidowane {validated} · luki {gaps}",
+      "title": "Obowiązki AI Act",
+      "upcoming": "obowiązuje od {date}",
+      "validate": "Zwaliduj",
+      "validationNote": "Uwagi walidacji"
+    },
+    "risks": {
+      "accept": "Akceptuj",
+      "acceptanceNote": "Uzasadnienie akceptacji ryzyka (wymagane)",
+      "acceptedBy": "Zaakceptowane ({name})",
+      "add": "+ Dodaj ryzyko",
+      "categories": {
+        "data": "danych",
+        "ethical": "etyczne",
+        "financial": "finansowe",
+        "legal": "prawne",
+        "model": "modelu",
+        "operational": "operacyjne",
+        "security": "bezpieczeństwa"
+      },
+      "closeRisk": "Zamknij",
+      "confirmAccept": "Potwierdź akceptację",
+      "empty": "Brak zidentyfikowanych ryzyk.",
+      "fields": {
+        "category": "Kategoria",
+        "description": "Opis",
+        "impact": "Wpływ (1–5)",
+        "likelihood": "Prawdopodobieństwo (1–5)",
+        "reviewDate": "Data przeglądu",
+        "title": "Tytuł",
+        "treatment": "Postępowanie"
+      },
+      "lxi": "P {l} × W {i}",
+      "maxScore": "najwyższy wynik {score}",
+      "mitigate": "Mitygacja",
+      "review": "przegląd {date}",
+      "status": {
+        "accepted": "zaakceptowane",
+        "closed": "zamknięte",
+        "mitigating": "w mitygacji",
+        "open": "otwarte"
+      },
+      "title": "Rejestr ryzyk",
+      "treatments": {
+        "accept": "akceptacja",
+        "avoid": "unikanie",
+        "mitigate": "mitygacja",
+        "transfer": "transfer"
+      }
+    },
+    "save": "Zapisz",
+    "severity": {
+      "critical": "krytyczne",
+      "major": "istotne",
+      "minor": "drobne"
+    },
+    "validation": {
+      "pending": "oczekuje na walidację",
+      "rejected": "odrzucone",
+      "validated": "zwalidowane"
+    }
+  },
+  "autonomy": {
+    "act": "Działa samodzielnie",
+    "assist": "Wspiera (człowiek decyduje)",
+    "recommend": "Rekomenduje",
+    "unknown": "nieustalona"
+  },
+  "basis": {
+    "annex_i": "Załącznik I (element bezpieczeństwa produktu)",
+    "annex_iii": "Załącznik III (obszary wysokiego ryzyka)",
+    "none": "Nie dotyczy",
+    "unknown": "nieustalona"
+  },
+  "columns": {
+    "components": "Komponenty",
+    "coverage": "Pokrycie",
+    "jurisdictions": "Jurysdykcje",
+    "name": "System",
+    "owner": "Właściciel",
+    "risk": "Ryzyko",
+    "stage": "Etap",
+    "version": "Wersja"
+  },
+  "components": "{active}/{total} aktywnych",
+  "count": "{count} systemów",
+  "coverage": {
+    "all": "Wszystkie pokrycia",
+    "controlled": "Kontrolowany",
+    "known": "Znany",
+    "monitored": "Monitorowany",
+    "unmanaged": "Niezarządzany"
+  },
+  "coverageHelp": {
+    "controlled": "aktywny agent z ochroną danych osobowych",
+    "known": "agenci istnieją, żaden nie jest aktywny",
+    "monitored": "aktywny agent przechodzi przez bramkę",
+    "unmanaged": "brak agenta — bramka nie widzi ruchu"
+  },
+  "create": {
+    "cancel": "Anuluj",
+    "description": "Opis",
+    "hint": "Dla systemu AI spoza bramki (np. usługa kupiona jako gotowy produkt). Agent zarejestrowany w rejestrze dostaje system automatycznie.",
+    "name": "Nazwa systemu",
+    "submit": "Utwórz",
+    "title": "Nowy system AI"
+  },
+  "detail": {
+    "back": "← Inwentarz systemów AI",
+    "byUnknown": "system",
+    "cancel": "Anuluj",
+    "changed": "Zmienione pola: {fields}",
+    "components": "Komponenty (agenci w bramce)",
+    "created": "utworzony",
+    "delete": "Usuń pusty system",
+    "deleteConfirm": "Usunąć system „{name}”? System nie ma komponentów; historia wersji zostanie usunięta.",
+    "edit": "Edytuj paszport",
+    "material": "istotna zmiana",
+    "move": "Przenieś",
+    "moveSelect": "— wybierz agenta z innego systemu —",
+    "moveTitle": "Przenieś agenta do tego systemu",
+    "noAgents": "Ten system nie ma agenta w bramce — pokrycie: niezarządzany.",
+    "passport": "Paszport",
+    "save": "Zapisz paszport",
+    "saved": "Paszport zapisany jako wersja {version}.",
+    "saving": "Zapisywanie…",
+    "versionLabel": "Wersja {version}",
+    "versions": "Historia wersji"
+  },
+  "empty": "Brak systemów.",
+  "fields": {
+    "agents": "Agenci",
+    "ai_act_role": "Rola w AI Act",
+    "autonomy": "Autonomia",
+    "business_process": "Proces biznesowy",
+    "description": "Opis",
+    "generates_content": "Generuje treści",
+    "high_risk_basis": "Podstawa wysokiego ryzyka",
+    "interacts_with_persons": "Interakcja z osobami fizycznymi",
+    "jurisdictions": "Jurysdykcje",
+    "jurisdictionsHelp": "Kody: EU, PL, DE… Puste = jurysdykcje organizacji.",
+    "name": "Nazwa",
+    "owner_email": "E-mail właściciela",
+    "owner_name": "Właściciel biznesowy",
+    "placed_on_market_at": "Data wprowadzenia do użytku",
+    "status": "Status"
+  },
+  "inherited": "(z organizacji)",
+  "lifecycle": {
+    "approvals": "{n}/{min} zatwierdzeń",
+    "blocked": "Ten etap jest niedostępny dla systemów o ryzyku niedopuszczalnym.",
+    "cancel": "Wycofaj wniosek",
+    "comment": "Komentarz (wymagany przy odrzuceniu i zwrocie)",
+    "decide": {
+      "approve": "Zatwierdź",
+      "reject": "Odrzuć",
+      "reservation": "Zgłoś zastrzeżenie",
+      "return": "Zwróć do poprawy"
+    },
+    "enforced": "Organizacja egzekwuje etapy w bramce",
+    "gate": {
+      "classification": "Klasyfikacja (Compliance)",
+      "production": "Decyzja o produkcji (organ z mandatu)",
+      "risk": "Ocena ryzyka (CRO)",
+      "technical": "Test techniczny (IT)"
+    },
+    "gateStatus": {
+      "approved": "zatwierdzona",
+      "pending": "oczekuje",
+      "rejected": "odrzucona",
+      "returned": "zwrócona"
+    },
+    "gates": "Bramki akceptacji",
+    "history": "Historia wniosków",
+    "legacy": "Przeniesiony do produkcji bez akceptacji przy wdrożeniu cyklu życia — do przeglądu.",
+    "noRights": "Przy tych bramkach decyduje inna rola.",
+    "notEnforced": "Etapy są śledzone, ale bramka ich nie egzekwuje (ustawienie organizacji)",
+    "note": "Uzasadnienie (opcjonalnie)",
+    "pending": "Wniosek o etap „{stage}” czeka na akceptację",
+    "request": {
+      "pilot": "Złóż wniosek o pilota",
+      "production": "Złóż wniosek o produkcję"
+    },
+    "requestStatus": {
+      "approved": "zatwierdzony",
+      "cancelled": "wycofany",
+      "pending": "oczekuje",
+      "rejected": "odrzucony",
+      "returned": "zwrócony"
+    },
+    "requestedBy": "złożył: {name}",
+    "selfConflict": "Nie możesz zatwierdzić tego wniosku: jesteś wnioskodawcą albo właścicielem systemu (maker–checker).",
+    "stage": "Etap",
+    "stages": {
+      "assessment": "W ocenie",
+      "pilot": "Pilot",
+      "production": "Produkcja",
+      "proposed": "Zgłoszony",
+      "rejected": "Odrzucony",
+      "retired": "Wycofany"
+    },
+    "submit": "Złóż wniosek",
+    "templatesHint": "Bramki wynikają z szablonu organizacji dla poziomu ryzyka {risk}.",
+    "title": "Cykl życia"
+  },
+  "loading": "Ładowanie…",
+  "newButton": "+ Nowy system",
+  "noRisk": "—",
+  "role": {
+    "both": "Dostawca i podmiot stosujący",
+    "deployer": "Podmiot stosujący",
+    "provider": "Dostawca",
+    "unknown": "nieustalona"
+  },
+  "search": "Szukaj — nazwa, właściciel, proces…",
+  "status": {
+    "active": "Aktywny",
+    "retired": "Wycofany"
+  },
+  "subtitle": "Jedno zastosowanie AI w jednym procesie biznesowym. Agenci w bramce są komponentami systemu; system bez agenta jest znany, ale nie monitorowany.",
+  "title": "Inwentarz systemów AI",
+  "yesNo": {
+    "no": "nie",
+    "unknown": "nieustalone",
+    "yes": "tak"
+  }
+}

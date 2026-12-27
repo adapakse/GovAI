@@ -4,9 +4,9 @@
     "blocked": "🚫 Blokirano: {reason}",
     "clear": "Očisti",
     "connectionError": "Pogreška veze: {error}",
-    "defaultBlockReason": "Sigurnosno pravilo GovAI",
-    "emptyHint": "Upišite poruku u nastavku — obradit će je GovAI Gateway (provjera osobnih podataka → pravila → {model})",
-    "pipeline": "Slobodni chat · GovAI Gateway → provjera osobnih podataka → pravila → {model}",
+    "defaultBlockReason": "Sigurnosno pravilo GOVai",
+    "emptyHint": "Upišite poruku u nastavku — obradit će je GOVai Gateway (provjera osobnih podataka → pravila → {model})",
+    "pipeline": "Slobodni chat · GOVai Gateway → provjera osobnih podataka → pravila → {model}",
     "placeholder": "Napišite poruku agentu...",
     "sectionTitle": "Slobodni chat — izravan poziv kroz Gateway",
     "send": "Pošalji ▶"
@@ -68,8 +68,8 @@
         "title": "Red čekanja za nadzor (čl. 14.)"
       },
       "7": {
-        "desc": "Odaberite agenta DeepSeek i napišite bilo koju poruku. GovAI presreće promet, traži osobne podatke i provjerava pravila — jednako kao za Claude.",
-        "title": "Testirajte DeepSeek kroz GovAI"
+        "desc": "Odaberite agenta DeepSeek i napišite bilo koju poruku. GOVai presreće promet, traži osobne podatke i provjerava pravila — jednako kao za Claude.",
+        "title": "Testirajte DeepSeek kroz GOVai"
       }
     },
     "title": "📋 Vodič kroz demonstraciju — 7 koraka"
@@ -99,6 +99,6 @@
     "statusSeeded": "● Učitano",
     "title": "Demonstracijski podaci (30 dana povijesti)"
   },
-  "subtitle": "Svaki poziv prolazi kroz GovAI Gateway → provjera osobnih podataka → mehanizam pravila → AI model. Rezultati su vidljivi u zapisniku i redu čekanja za nadzor.",
+  "subtitle": "Svaki poziv prolazi kroz GOVai Gateway → provjera osobnih podataka → mehanizam pravila → AI model. Rezultati su vidljivi u zapisniku i redu čekanja za nadzor.",
   "title": "Simulator AI agenata"
 }

@@ -4,11 +4,11 @@
   "decisionType": "Appel de l’agent {risk}",
   "page": {
     "agent": "Agent",
-    "closeHint": "Prenez la décision dans le panneau GovAI. Vous pouvez fermer cet onglet.",
+    "closeHint": "Prenez la décision dans le panneau GOVai. Vous pouvez fermer cet onglet.",
     "decision": "Décision",
-    "footer": "Le contenu reste dans le réseau de l’organisation — la plateforme GovAI ne le voit pas. L’affichage est enregistré dans le journal d’audit.",
+    "footer": "Le contenu reste dans le réseau de l’organisation — la plateforme GOVai ne le voit pas. L’affichage est enregistré dans le journal d’audit.",
     "forwarded": "Requête transmise au modèle (après protection des données)",
-    "invalidToken": "Le lien est invalide ou a expiré (valable 5 minutes). Retournez au panneau GovAI et cliquez de nouveau sur « Afficher le contenu ».",
+    "invalidToken": "Le lien est invalide ou a expiré (valable 5 minutes). Retournez au panneau GOVai et cliquez de nouveau sur « Afficher le contenu ».",
     "lang": "fr",
     "loading": "Chargement…",
     "notFound": "Le cas n’est pas dans le journal local de contenu de cette passerelle (autre passerelle ou entrée hors rétention).",
@@ -16,6 +16,6 @@
     "pending": "en attente de décision",
     "role": "Réviseur",
     "submitted": "Soumis",
-    "title": "GovAI Local Gateway — contenu du cas de supervision"
+    "title": "GOVai Local Gateway — contenu du cas de supervision"
   }
 }

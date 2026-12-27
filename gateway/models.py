@@ -45,6 +45,23 @@ class AgentRecord:
     feature_rules: list = field(default_factory=list)
     # Budżet (030): off | alert | block — w trybie block bramka odrzuca wywołania po przekroczeniu monthly_budget_eur
     budget_enforcement: str = "alert"
+    # Cykl życia systemu AI (034): etap systemu, do którego należy agent, i czy organizacja go egzekwuje.
+    # Ruch przyjmują tylko pilot (wyłącznie klucze pilotażowe) i production; reszta → 403 agent_not_approved.
+    lifecycle_stage: str = "production"
+    lifecycle_enforced: bool = False
+    # Odporność (2b): czy przy awarii dostawcy bramka może przełączyć wywołanie na kolejnego dozwolonego
+    # dostawcę / model agenta (resilience.attempt_plan). False = tylko ponowienia u wybranego dostawcy.
+    failover_allowed: bool = True
+
+    def lifecycle_blocks(self, pilot_key: bool) -> Optional[str]:
+        """Powód odrzucenia przez cykl życia albo None, gdy agent może przyjmować ruch."""
+        if not self.lifecycle_enforced:
+            return None
+        if self.lifecycle_stage == "production":
+            return None
+        if self.lifecycle_stage == "pilot":
+            return None if pilot_key else "pilot_key_required"
+        return "not_approved"
 
     def effective_allowed_models(self) -> list[str]:
         """Modele, które aplikacja może wskazać polem "model": model_id + allowed_models."""

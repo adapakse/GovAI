@@ -66,6 +66,8 @@
   "empty": "No gateways yet. Create the first one to receive an enrollment token.",
   "gaps": "event sequence gaps: {count}",
   "loading": "Loading…",
+  "outdated": "update required (≥ 0.2.0)",
+  "outdatedHint": "A gateway older than 0.2.0 does not enforce lifecycle stages: a system at the “pilot” stage accepts any key and refusals carry no agent_not_approved code.",
   "revoke": {
     "message": "Gateway “{name}” will no longer be accepted by the platform: it will not fetch the configuration bundle or send events. This cannot be undone — to redeploy, create a new gateway.",
     "title": "Revoke the gateway?"
