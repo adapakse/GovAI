@@ -397,6 +397,9 @@ z `Accept-Language` (11 języków), inaczej w domyślnym języku organizacji.
 | 401 | `missing_auth`, `invalid_api_key`, `invalid_token` | uwierzytelnienie |
 | 403 | `api_key_agent_mismatch`, `agent_not_registered`, `agent_inactive`, `tenant_inactive` | dostęp |
 | 403 | `agent_not_approved` | system AI agenta nie jest zatwierdzony do ruchu (organizacja egzekwuje cykl życia, `docs/ai-systems.md`): `error.stage` = etap systemu, `error.reason` = `not_approved` (etap inny niż pilot/produkcja) albo `pilot_key_required` (etap pilot, a klucz API nie jest pilotażowy); wymaga akceptacji w panelu lub klucza pilotażowego — **nie ponawiać** |
+| 403 | `tool_not_allowed` | agent w trybie `enforce` polityki narzędzi (`docs/tool-permissions.md`), a `tool_choice` wymusza narzędzie, które polityka zabrania — usuń `tool_choice` albo złóż wniosek o zmianę polityki; **nie ponawiać** |
+| 403 | `tool_call_requires_approval` | model wywołał narzędzie z decyzją „wymaga akceptacji” (tryb `enforce`) — odpowiedź nie została przekazana; `error.call_id` |
+| 502 | `tool_call_not_allowed` | model wywołał narzędzie niedozwolone w polityce agenta (tryb `enforce`) — odpowiedź zablokowana; ponowienie może dać inną odpowiedź modelu |
 | 403 | `call_blocked` | polityka organizacji (`error.policy_id`, `error.call_id`) |
 | 403 | `pii_detected` | `pii_mode = block` |
 | 429 | `provider_rate_limited` | limit dostawcy |
@@ -432,3 +435,9 @@ powielałoby modele spaCy w pamięci i zadania tła); skalowanie — repliki kon
   są logowane wyłącznie z nazwy.
 - **`POST /internal/simulate`**, **`POST /internal/failover-plan`** — endpointy wewnętrzne dla API panelu (token
   użytkownika; klucz API agenta → 403 `simulate_requires_panel`). Symulacja nie wywołuje dostawcy i nie zapisuje audytu.
+
+## Uprawnienia narzędzi (050)
+
+W trybie `enforce` polityki narzędzi agenta bramka usuwa z żądania narzędzia, których polityka zabrania, zanim trafi
+ono do modelu. Odpowiedź niesie nagłówek **`X-GovAI-Tools-Removed`** z listą usuniętych nazw (po przecinku). Tryb
+`monitor` (domyślny) niczego nie zmienia — decyzje są tylko w audycie. Szczegóły: `docs/tool-permissions.md`.

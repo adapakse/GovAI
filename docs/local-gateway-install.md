@@ -225,3 +225,13 @@ idzie do platformy przez `/edge/v1` jak pozostałe; platforma przyjmuje je od ka
 oznacza wersje < 0.3.0 jako nieaktualne. Symulator polityk działa wyłącznie przez bramkę hostowaną (token panelu) —
 na tej samej konfiguracji organizacji, więc wynik dotyczy także bramki lokalnej. Aktualizacja: jak w §12
 (`docker compose pull && docker compose up -d`), bez zmian w konfiguracji klienta.
+
+## 14. Wydanie lgw-v0.4.0 — uprawnienia narzędzi (etap 3a)
+
+Bramka 0.4.0 egzekwuje politykę narzędzi agenta z pakietu (`tool_policy_mode`, `tool_default`, `tool_rules`) tym
+samym kodem co bramka hostowana: w trybie `enforce` usuwa narzędzia zabronione z żądania, blokuje wywołania
+niedozwolone w odpowiedzi i wysyła zdarzenia `tool_not_allowed` / `tool_call_not_allowed`. Starsze bramki
+ignorują politykę (jak tryb `off`) — dopóki żaden agent organizacji nie jest w `enforce`, aktualizacja nie jest
+pilna. Panel „Bramki” oznacza wersje < 0.4.0 jako nieaktualne, gdy organizacja ma agenta w `enforce`, a zakładka
+„Narzędzia” agenta ostrzega przy wniosku o włączenie `enforce`. Aktualizacja jak w §12: nowy obraz
+`ghcr.io/adapakse/govai-gateway:lgw-v0.4.0` (skrót z wydania), `helm upgrade` z wykresem 0.4.0.
