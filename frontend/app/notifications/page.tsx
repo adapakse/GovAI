@@ -18,6 +18,7 @@ function targetOf(n: Notification): string {
   if (n.kind === 'kri.breach') return '/kris';
   if (n.kind === 'access.key_rotation') return n.payload && (n.payload as Record<string, unknown>).agent_id ? `/agents/${(n.payload as Record<string, unknown>).agent_id}` : '/access';
   if (n.kind === 'provider.health') return '/providers';
+  if (n.kind.startsWith('discovery.')) return '/discovery';
   if (n.kind === 'integration.disabled') return '/integrations';
   if (n.kind === 'policy.tests_failed') return '/policies';
   if (n.object_type === 'catalog_release' && n.object_id) return `/compliance/changes?release=${n.object_id}`;
@@ -46,6 +47,7 @@ export default function NotificationsPage() {
     if (n.kind === 'kri.breach') return t('notifications.kinds.kri', { total: Number(p.total ?? 0) });
     if (n.kind === 'access.key_rotation') return t('notifications.kinds.key_rotation', { prefix: String(p.prefix ?? ''), name: String(p.name ?? '') });
     if (n.kind === 'provider.health') return t(`notifications.kinds.${p.healthy ? 'provider_recovered' : 'provider_unhealthy'}`, { name: String(p.name ?? '') });
+    if (n.kind === 'discovery.unmanaged' || n.kind === 'discovery.security') return t(`notifications.kinds.${n.kind === 'discovery.unmanaged' ? 'discovery_unmanaged' : 'discovery_security'}`, { name: String(p.name ?? '') });
     if (n.kind === 'policy.tests_failed') return t('notifications.kinds.tests_failed', { failed: Number(p.failed ?? 0) });
     if (n.kind === 'integration.disabled') return t('notifications.kinds.integration_disabled', { name: String(p.name ?? '') });
     const key = n.kind === 'catalog.release_announced' ? 'announced' : 'applied';
@@ -62,6 +64,7 @@ export default function NotificationsPage() {
     if (n.kind === 'kri.breach') return t('notifications.summary.kri', { total, critical: Number(p.critical ?? 0) });
     if (n.kind === 'access.key_rotation') return t('notifications.summary.key_rotation', { days: Number(p.days ?? 0), agent: String(p.agent_name ?? '—') });
     if (n.kind === 'catalog.release_announced') return t('notifications.summary.announced', { title: String(p.title ?? '') });
+    if (n.kind === 'discovery.unmanaged' || n.kind === 'discovery.security') return t(`notifications.summary.${n.kind === 'discovery.unmanaged' ? 'discovery_unmanaged' : 'discovery_security'}`, { type: String(p.resource_type ?? '') });
     if (n.kind === 'provider.health') return t('notifications.summary.provider_health', { name: String(p.name ?? ''), source: String(p.source ?? ''), error: String(p.error ?? '—') });
     if (n.kind === 'integration.disabled') return t('notifications.summary.integration_disabled', { error: String(p.error ?? '—') });
     if (n.kind === 'policy.tests_failed') return t('notifications.summary.policy_tests', { failed: Number(p.failed ?? 0), total: Number(p.total ?? 0) });

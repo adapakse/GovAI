@@ -52,6 +52,8 @@
     "approvalsSub": "porțile acestui rol",
     "calls": "Apeluri ({days} zile)",
     "callsSub": "{blocked} blocate · {pii} detecții PII · {cost} €",
+    "discovery": "Resurse de IA negestionate",
+    "discoverySub": "{total} descoperite · {monitored} monitorizate · {security} cu acces public și cheie",
     "evidence": "Dovezi",
     "evidenceSub": "{review} de revizuit · {expiring} expiră/expirate",
     "incidents": "Incidente deschise",

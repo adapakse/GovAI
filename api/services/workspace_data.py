@@ -44,6 +44,9 @@ async def build(kind: str) -> dict:
         from repositories import access_repository as access_repo
         from services import settings_service as _settings
         out["access"] = await access_repo.summary(_settings.get_int("access.key_max_age_days", 180))
+        # odkrywanie (052): pokrycie odkrytych zasobów AI — tylko liczby
+        from services import discovery as _discovery
+        out["discovery"] = await _discovery.summary()
         # integracje (053): stan webhooków i konektora Sentinel
         from repositories import integrations_repository as integrations_repo
         stats = await integrations_repo.delivery_stats()

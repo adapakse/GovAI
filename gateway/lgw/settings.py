@@ -32,6 +32,10 @@ class LgwSettings:
     journal_enabled: bool = field(default_factory=lambda: _env("JOURNAL", "1") not in ("0", "false", "off"))
     journal_retention_days: int = field(default_factory=lambda: int(_env("JOURNAL_RETENTION_DAYS", "0")))   # 0 = z pakietu
     journal_max_bytes: int = field(default_factory=lambda: int(_env("JOURNAL_MAX_BYTES", str(10 * 1024 ** 3))))
+    # Odkrywanie systemów AI w Azure klienta (3c): domyślnie wyłączone; tożsamość klienta (DefaultAzureCredential)
+    discovery_enabled: bool = field(default_factory=lambda: _env("DISCOVERY", "0").lower() in ("1", "true", "yes", "on"))
+    discovery_scopes: str = field(default_factory=lambda: _env("DISCOVERY_SCOPES", ""))
+    discovery_interval_hours: int = field(default_factory=lambda: int(_env("DISCOVERY_INTERVAL_HOURS", "24")))
 
     @property
     def bundle_path(self) -> Path:
@@ -60,6 +64,10 @@ class LgwSettings:
     @property
     def journal_key_path(self) -> Path:
         return self.data_dir / "journal.key"
+
+    @property
+    def discovery_pending_path(self) -> Path:
+        return self.data_dir / "discovery-pending.json"
 
 
 settings = LgwSettings()

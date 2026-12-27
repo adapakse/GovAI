@@ -1,0 +1,95 @@
+{
+  "actions": {
+    "createProvider": "Utwórz dostawcę (bez klucza)",
+    "createSystem": "Utwórz system AI (zgłoszenie)",
+    "ignore": "Zignoruj",
+    "ignoreReason": "Uzasadnienie zignorowania",
+    "link": "Powiąż",
+    "pickSystem": "Wybierz system AI…",
+    "providerCreated": "Utworzono dostawcę — poświadczenie podaj w bramce lokalnej.",
+    "providerHint": "Dostawca utworzony z zasobu nie ma klucza w GOVai: bramka lokalna używa klucza albo tożsamości zarządzanej klienta.",
+    "systemCreated": "Utworzono system AI w etapie „zgłoszony”."
+  },
+  "coverage": {
+    "controlled": "Kontrolowane",
+    "known": "Znane",
+    "monitored": "Monitorowane",
+    "unmanaged": "Niezarządzane"
+  },
+  "detail": {
+    "deployments": "Wdrożenia modeli",
+    "endpoint": "Endpoint",
+    "localAuth": "Uwierzytelnianie kluczem",
+    "matched": "Dostawca GOVai",
+    "network": "Sieć",
+    "networkValue": "dostęp publiczny: {access}; prywatne endpointy: {private}",
+    "no": "wyłączone",
+    "note": "Decyzja",
+    "resourceId": "Identyfikator zasobu",
+    "seen": "Widziany",
+    "subscription": "Subskrypcja / grupa",
+    "tags": "Tagi",
+    "traffic": "ruch przez bramkę w 30 dniach",
+    "yes": "włączone"
+  },
+  "disclaimer": "Odkrywanie obejmuje wyłącznie subskrypcje skanowane przez bramkę lokalną i nie dowodzi kompletności inwentarza — systemy spoza tych subskrypcji (np. usługi SaaS) dopisz ręcznie w rejestrze.",
+  "errorCodes": {
+    "credential_unavailable": "brak tożsamości Azure w bramce",
+    "forbidden": "brak roli Reader"
+  },
+  "filters": {
+    "allCoverage": "Każde pokrycie",
+    "allStatus": "Każdy status",
+    "allTypes": "Każdy typ"
+  },
+  "gatewaysTitle": "Bramki lokalne",
+  "gw": {
+    "disabled": "odkrywanie wyłączone",
+    "enabled": "odkrywanie włączone ({scopes} zakresów)",
+    "lastRun": "ostatni skan {at}",
+    "outdated": "wersja < 0.5.0 — zaktualizuj bramkę"
+  },
+  "kpi": {
+    "resources": "Odkryte zasoby AI",
+    "systemsWithout": "{n} systemów AI bez odkrytego zasobu"
+  },
+  "loading": "Wczytywanie…",
+  "noGateways": "Brak aktywnych bramek lokalnych.",
+  "noResources": "Brak zasobów dla wybranych filtrów.",
+  "noRuns": "Jeszcze żadnego przebiegu.",
+  "resourcesTitle": "Zasoby AI",
+  "runStatus": {
+    "completed": "zakończony",
+    "failed": "nieudany",
+    "partial": "częściowy",
+    "receiving": "w trakcie"
+  },
+  "runSummary": "{total} zasobów, nowe {added}, zniknęło {gone}; zakresy {scopes}/{of}",
+  "runsTitle": "Przebiegi skanu",
+  "scanNow": "Skanuj teraz",
+  "scanRequested": "Zlecono skan — wynik pojawi się po zakończeniu przez bramkę.",
+  "scanUnavailable": "Brak bramki lokalnej 0.5.0+ z włączonym odkrywaniem.",
+  "securityFinding": "publiczny dostęp + klucz",
+  "setup": {
+    "body": "W bramce lokalnej 0.5.0+ nadaj jej tożsamości zarządzanej (np. Workload Identity AKS) rolę Reader na subskrypcjach z zasobami AI, ustaw discovery.enabled i discovery.scopes w Helm i sprawdź wynik poleceniem govai-lgw discover --dry-run. Instrukcja: docs/local-gateway-install.md.",
+    "title": "Jak włączyć odkrywanie"
+  },
+  "status": {
+    "gone": "zniknął",
+    "ignored": "zignorowany",
+    "linked": "powiązany",
+    "new": "nowy"
+  },
+  "subtitle": "Zasoby AI w subskrypcjach Azure, skanowane przez Waszą bramkę lokalną Waszą tożsamością — do GOVai trafiają tylko metadane, nigdy klucze.",
+  "systemPanel": {
+    "open": "Odkrywanie →",
+    "title": "Odkryte zasoby Azure"
+  },
+  "title": "Odkrywanie systemów AI",
+  "types": {
+    "microsoft_botservice_botservices": "Azure Bot Service",
+    "microsoft_cognitiveservices_accounts": "Konto Azure OpenAI / AI Services",
+    "microsoft_machinelearningservices_workspaces": "Obszar roboczy Azure ML / AI Foundry",
+    "microsoft_search_searchservices": "Azure AI Search"
+  }
+}

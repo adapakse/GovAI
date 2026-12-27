@@ -52,6 +52,8 @@
     "approvalsSub": "шлюзы этой роли",
     "calls": "Вызовы ({days} дн.)",
     "callsSub": "{blocked} заблокировано · {pii} обнаружений PII · {cost} €",
+    "discovery": "Неуправляемые ресурсы ИИ",
+    "discoverySub": "обнаружено {total} · под наблюдением {monitored} · с публичным доступом и ключом {security}",
     "evidence": "Свидетельства",
     "evidenceSub": "{review} на проверку · {expiring} истекает/истекло",
     "incidents": "Открытые инциденты",

@@ -52,6 +52,8 @@
     "approvalsSub": "gate di questo ruolo",
     "calls": "Chiamate ({days} giorni)",
     "callsSub": "{blocked} bloccate · {pii} rilevamenti PII · {cost} €",
+    "discovery": "Risorse di IA non gestite",
+    "discoverySub": "{total} individuate · {monitored} monitorate · {security} con accesso pubblico e chiave",
     "evidence": "Evidenze",
     "evidenceSub": "{review} da revisionare · {expiring} in scadenza/scadute",
     "incidents": "Incidenti aperti",

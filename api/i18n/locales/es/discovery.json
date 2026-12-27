@@ -1,0 +1,13 @@
+{
+  "errors": {
+    "invalid_sensitivity": "Nivel de sensibilidad de datos no válido.",
+    "no_capable_gateway": "No hay pasarela local 0.5.0+ con el descubrimiento activado.",
+    "no_endpoint": "El recurso no tiene dirección de endpoint.",
+    "not_a_model_endpoint": "Solo se puede crear un proveedor desde una cuenta de Azure OpenAI o Azure AI Services.",
+    "not_found": "No existe ese recurso.",
+    "run_conflict": "La ejecución de descubrimiento pertenece a otra pasarela.",
+    "system_not_found": "No existe ese sistema de IA."
+  },
+  "provider_note": "Creado a partir de un recurso de Azure descubierto. La clave o la identidad administrada permanece en el cliente, en la pasarela local.",
+  "system_description": "Creado a partir de un recurso de Azure descubierto ({type}, región {location}); modelos: {models}."
+}

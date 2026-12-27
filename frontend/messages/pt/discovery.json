@@ -1,0 +1,95 @@
+{
+  "actions": {
+    "createProvider": "Criar fornecedor (sem chave)",
+    "createSystem": "Criar sistema de IA (pedido)",
+    "ignore": "Ignorar",
+    "ignoreReason": "Justificação para ignorar",
+    "link": "Associar",
+    "pickSystem": "Escolha um sistema de IA…",
+    "providerCreated": "Fornecedor criado — defina a credencial no gateway local.",
+    "providerHint": "Um fornecedor criado a partir de um recurso não tem chave no GOVai: o gateway local usa a chave ou a identidade gerida do cliente.",
+    "systemCreated": "Sistema de IA criado na fase «proposto»."
+  },
+  "coverage": {
+    "controlled": "Controlados",
+    "known": "Conhecidos",
+    "monitored": "Monitorizados",
+    "unmanaged": "Não geridos"
+  },
+  "detail": {
+    "deployments": "Implementações de modelos",
+    "endpoint": "Endpoint",
+    "localAuth": "Autenticação por chave",
+    "matched": "Fornecedor GOVai",
+    "network": "Rede",
+    "networkValue": "acesso público: {access}; endpoints privados: {private}",
+    "no": "desativada",
+    "note": "Decisão",
+    "resourceId": "ID do recurso",
+    "seen": "Visto",
+    "subscription": "Subscrição / grupo",
+    "tags": "Etiquetas",
+    "traffic": "tráfego pelo gateway em 30 dias",
+    "yes": "ativada"
+  },
+  "disclaimer": "A descoberta abrange apenas as subscrições analisadas pelo gateway local e não prova que o inventário está completo — acrescente manualmente ao registo os sistemas fora delas (p. ex., serviços SaaS).",
+  "errorCodes": {
+    "credential_unavailable": "sem identidade Azure no gateway",
+    "forbidden": "falta a função Reader"
+  },
+  "filters": {
+    "allCoverage": "Qualquer cobertura",
+    "allStatus": "Qualquer estado",
+    "allTypes": "Qualquer tipo"
+  },
+  "gatewaysTitle": "Gateways locais",
+  "gw": {
+    "disabled": "descoberta desativada",
+    "enabled": "descoberta ativada ({scopes} âmbitos)",
+    "lastRun": "última análise {at}",
+    "outdated": "versão < 0.5.0 — atualize o gateway"
+  },
+  "kpi": {
+    "resources": "Recursos de IA descobertos",
+    "systemsWithout": "{n} sistemas de IA sem recurso descoberto"
+  },
+  "loading": "A carregar…",
+  "noGateways": "Nenhum gateway local ativo.",
+  "noResources": "Sem recursos para os filtros escolhidos.",
+  "noRuns": "Ainda nenhuma execução.",
+  "resourcesTitle": "Recursos de IA",
+  "runStatus": {
+    "completed": "concluída",
+    "failed": "falhada",
+    "partial": "parcial",
+    "receiving": "em curso"
+  },
+  "runSummary": "{total} recursos, novos {added}, desaparecidos {gone}; âmbitos {scopes}/{of}",
+  "runsTitle": "Execuções da análise",
+  "scanNow": "Analisar agora",
+  "scanRequested": "Análise pedida — o resultado aparece quando o gateway terminar.",
+  "scanUnavailable": "Não existe gateway local 0.5.0+ com a descoberta ativada.",
+  "securityFinding": "acesso público + chave",
+  "setup": {
+    "body": "No gateway local 0.5.0+, atribua à sua identidade gerida (p. ex., Workload Identity do AKS) a função Reader nas subscrições com recursos de IA, defina discovery.enabled e discovery.scopes no Helm e verifique o resultado com govai-lgw discover --dry-run. Guia: docs/local-gateway-install.md.",
+    "title": "Como ativar a descoberta"
+  },
+  "status": {
+    "gone": "desaparecido",
+    "ignored": "ignorado",
+    "linked": "associado",
+    "new": "novo"
+  },
+  "subtitle": "Recursos de IA nas subscrições Azure, analisados pelo vosso gateway local com a vossa identidade — ao GOVai chegam apenas metadados, nunca chaves.",
+  "systemPanel": {
+    "open": "Descoberta →",
+    "title": "Recursos Azure descobertos"
+  },
+  "title": "Descoberta de sistemas de IA",
+  "types": {
+    "microsoft_botservice_botservices": "Azure Bot Service",
+    "microsoft_cognitiveservices_accounts": "Conta Azure OpenAI / AI Services",
+    "microsoft_machinelearningservices_workspaces": "Área de trabalho Azure ML / AI Foundry",
+    "microsoft_search_searchservices": "Azure AI Search"
+  }
+}

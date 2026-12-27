@@ -1,0 +1,13 @@
+{
+  "errors": {
+    "invalid_sensitivity": "Ungültige Datensensibilitätsstufe.",
+    "no_capable_gateway": "Kein lokales Gateway 0.5.0+ mit aktivierter Erkennung.",
+    "no_endpoint": "Die Ressource hat keine Endpunktadresse.",
+    "not_a_model_endpoint": "Ein Anbieter kann nur aus einem Azure-OpenAI- oder Azure-AI-Services-Konto erstellt werden.",
+    "not_found": "Keine solche Ressource.",
+    "run_conflict": "Der Erkennungslauf gehört zu einem anderen Gateway.",
+    "system_not_found": "Kein solches KI-System."
+  },
+  "provider_note": "Aus einer erkannten Azure-Ressource erstellt. Schlüssel oder verwaltete Identität bleiben beim Kunden im lokalen Gateway.",
+  "system_description": "Aus einer erkannten Azure-Ressource erstellt ({type}, Region {location}); Modelle: {models}."
+}

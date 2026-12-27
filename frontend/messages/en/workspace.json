@@ -52,6 +52,8 @@
     "approvalsSub": "this role’s gates",
     "calls": "Calls ({days} days)",
     "callsSub": "{blocked} blocked · {pii} PII detections · {cost} €",
+    "discovery": "Unmanaged AI resources",
+    "discoverySub": "{total} discovered · {monitored} monitored · {security} with public access and key",
     "evidence": "Evidence",
     "evidenceSub": "{review} to review · {expiring} expiring/expired",
     "incidents": "Open incidents",

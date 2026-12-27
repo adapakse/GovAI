@@ -176,6 +176,10 @@ INSERT_FOREIGN = {
     "access_change_requests": ("INSERT INTO access_change_requests (tenant_id, agent_id, kind, change) "
                                "VALUES ($1, (SELECT id FROM agents LIMIT 1), 'models', '{}'::jsonb)", ()),
     "access_events": ("INSERT INTO access_events (tenant_id, kind) VALUES ($1, 'key_issued')", ()),
+    # odkrywanie systemów AI (052)
+    "discovery_runs": ("INSERT INTO discovery_runs (id, tenant_id) VALUES (gen_random_uuid(), $1)", ()),
+    "discovered_resources": ("INSERT INTO discovered_resources (tenant_id, resource_id, resource_type, name) "
+                             "VALUES ($1, '/subscriptions/x/rls-x', 'microsoft.search/searchservices', 'rls-x')", ()),
     # integracje (053)
     "webhook_endpoints": ("INSERT INTO webhook_endpoints (tenant_id, name, url, event_types, secret_encrypted, secret_last4) "
                           "VALUES ($1, 'x', 'https://x.test', ARRAY['*'], 'x', 'xxxx')", ()),

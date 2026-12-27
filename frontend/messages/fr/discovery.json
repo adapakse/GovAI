@@ -1,0 +1,95 @@
+{
+  "actions": {
+    "createProvider": "Créer un fournisseur (sans clé)",
+    "createSystem": "Créer un système d’IA (demande)",
+    "ignore": "Ignorer",
+    "ignoreReason": "Justification de l’exclusion",
+    "link": "Lier",
+    "pickSystem": "Choisir un système d’IA…",
+    "providerCreated": "Fournisseur créé — définissez l’identifiant dans la passerelle locale.",
+    "providerHint": "Un fournisseur créé à partir d’une ressource n’a pas de clé dans GOVai : la passerelle locale utilise la clé ou l’identité managée du client.",
+    "systemCreated": "Système d’IA créé à l’étape « proposé »."
+  },
+  "coverage": {
+    "controlled": "Contrôlées",
+    "known": "Connues",
+    "monitored": "Surveillées",
+    "unmanaged": "Non gérées"
+  },
+  "detail": {
+    "deployments": "Déploiements de modèles",
+    "endpoint": "Point de terminaison",
+    "localAuth": "Authentification par clé",
+    "matched": "Fournisseur GOVai",
+    "network": "Réseau",
+    "networkValue": "accès public : {access} ; points de terminaison privés : {private}",
+    "no": "désactivée",
+    "note": "Décision",
+    "resourceId": "ID de la ressource",
+    "seen": "Vue",
+    "subscription": "Abonnement / groupe",
+    "tags": "Étiquettes",
+    "traffic": "trafic par la passerelle sur 30 jours",
+    "yes": "activée"
+  },
+  "disclaimer": "La découverte ne couvre que les abonnements analysés par la passerelle locale et ne prouve pas l’exhaustivité de l’inventaire — ajoutez manuellement au registre les systèmes hors de ce périmètre (p. ex. services SaaS).",
+  "errorCodes": {
+    "credential_unavailable": "aucune identité Azure dans la passerelle",
+    "forbidden": "rôle Reader manquant"
+  },
+  "filters": {
+    "allCoverage": "Toute couverture",
+    "allStatus": "Tout statut",
+    "allTypes": "Tout type"
+  },
+  "gatewaysTitle": "Passerelles locales",
+  "gw": {
+    "disabled": "découverte désactivée",
+    "enabled": "découverte activée ({scopes} périmètres)",
+    "lastRun": "dernière analyse {at}",
+    "outdated": "version < 0.5.0 — mettez à jour la passerelle"
+  },
+  "kpi": {
+    "resources": "Ressources d’IA découvertes",
+    "systemsWithout": "{n} systèmes d’IA sans ressource découverte"
+  },
+  "loading": "Chargement…",
+  "noGateways": "Aucune passerelle locale active.",
+  "noResources": "Aucune ressource pour les filtres choisis.",
+  "noRuns": "Aucune exécution pour l’instant.",
+  "resourcesTitle": "Ressources d’IA",
+  "runStatus": {
+    "completed": "terminée",
+    "failed": "échouée",
+    "partial": "partielle",
+    "receiving": "en cours"
+  },
+  "runSummary": "{total} ressources, nouvelles {added}, disparues {gone} ; périmètres {scopes}/{of}",
+  "runsTitle": "Exécutions de l’analyse",
+  "scanNow": "Analyser maintenant",
+  "scanRequested": "Analyse demandée — le résultat apparaîtra quand la passerelle aura terminé.",
+  "scanUnavailable": "Aucune passerelle locale 0.5.0+ avec la découverte activée.",
+  "securityFinding": "accès public + clé",
+  "setup": {
+    "body": "Sur la passerelle locale 0.5.0+, attribuez à son identité managée (p. ex. Workload Identity AKS) le rôle Reader sur les abonnements contenant des ressources d’IA, définissez discovery.enabled et discovery.scopes dans Helm, puis vérifiez le résultat avec govai-lgw discover --dry-run. Guide : docs/local-gateway-install.md.",
+    "title": "Comment activer la découverte"
+  },
+  "status": {
+    "gone": "disparue",
+    "ignored": "ignorée",
+    "linked": "liée",
+    "new": "nouvelle"
+  },
+  "subtitle": "Ressources d’IA dans les abonnements Azure, analysées par votre passerelle locale avec votre identité — seules des métadonnées parviennent à GOVai, jamais de clés.",
+  "systemPanel": {
+    "open": "Découverte →",
+    "title": "Ressources Azure découvertes"
+  },
+  "title": "Découverte des systèmes d’IA",
+  "types": {
+    "microsoft_botservice_botservices": "Azure Bot Service",
+    "microsoft_cognitiveservices_accounts": "Compte Azure OpenAI / AI Services",
+    "microsoft_machinelearningservices_workspaces": "Espace de travail Azure ML / AI Foundry",
+    "microsoft_search_searchservices": "Azure AI Search"
+  }
+}
