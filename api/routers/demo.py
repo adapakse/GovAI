@@ -229,7 +229,7 @@ def _mk_oversight(agent_id, decision_tuple, status, reviewer, review_duration_s,
 
     return (
         agent_id,          # $1  agent_id
-        str(uuid.uuid4()), # $2  task_id
+        f"demo-{uuid.uuid4()}",  # $2  task_id (znacznik seedu — reset u agentów organizacji)
         decision_type,     # $3  decision_type
         agent_decision,    # $4  agent_decision
         None,              # $5  agent_reasoning
@@ -623,13 +623,44 @@ async def reset_fleet(user: CurrentUser = Depends(require_permission(permissions
     return {"status": "reset", "deleted_agents": n}
 
 
+async def _demo_agent_map() -> tuple[dict[str, tuple[str, str]], bool]:
+    """Agenci, na których powstają dane 30 dni: stałe A1–A3 (organizacja govai-demo z init.sql) albo — w innej
+    organizacji demo, np. demo banku — jej własni aktywni agenci dobrani po poziomie ryzyka scenariusza.
+    Zwraca (A* → (id, nazwa), czy_własni). Brak aktywnych agentów → 409 zamiast 500 z klucza obcego."""
+    fixed = [_A1, _A2, _A3]
+    if await demo_repo.existing_agent_ids(fixed) == set(fixed):
+        return {a: (a, _agent_name(a)) for a in fixed}, False
+    agents = [dict(r) for r in await demo_repo.active_agents_for_demo()]
+    if not agents:
+        raise HTTPException(409, t("demo.errors.noAgentsForSeed"))
+    prefs = {_A1: ("limited", "minimal"), _A2: ("high", "unacceptable"), _A3: ("high", "limited")}
+    used: set[str] = set()
+    out: dict[str, tuple[str, str]] = {}
+    for a, levels in prefs.items():
+        pick = (next((x for x in agents if x["risk_level"] in levels and x["id"] not in used), None)
+                or next((x for x in agents if x["id"] not in used), None) or agents[0])
+        used.add(pick["id"])
+        out[a] = (pick["id"], pick["name"])
+    return out, True
+
+
+def _remap(audit_entries: list[tuple], oversight_entries: list[tuple],
+           mapping: dict[str, tuple[str, str]]) -> tuple[list[tuple], list[tuple]]:
+    audit = [(e[0], mapping[e[1]][0], mapping[e[1]][1]) + e[3:] for e in audit_entries]
+    oversight = [(mapping[e[0]][0],) + e[1:] for e in oversight_entries]
+    return audit, oversight
+
+
 @router.post("/seed")
 async def seed_demo_data(user: CurrentUser = Depends(require_permission(permissions.DEMO_MANAGE))):
     """Wypełnia bazę 30 dniami realistycznych danych historycznych."""
     now   = datetime.now(timezone.utc)
 
+    mapping, own = await _demo_agent_map()
     audit_entries    = _gen_audit_entries(now)
     oversight_entries = _gen_oversight_entries(now)
+    if own:
+        audit_entries, oversight_entries = _remap(audit_entries, oversight_entries, mapping)
 
     await demo_repo.seed_entries(audit_entries, oversight_entries)
 
@@ -646,10 +677,14 @@ async def seed_demo_data(user: CurrentUser = Depends(require_permission(permissi
 
 @router.delete("/seed")
 async def reset_demo_data(user: CurrentUser = Depends(require_permission(permissions.DEMO_MANAGE))):
-    """Usuwa WSZYSTKIE dane demo: audit_log, oversight_queue (3 agenty) oraz flotę."""
-    ids  = [_A1, _A2, _A3]
+    """Usuwa dane demo: audit_log, oversight_queue (3 agenty — u agentów organizacji tylko wpisy z seedu) oraz flotę."""
+    try:
+        mapping, own = await _demo_agent_map()
+    except HTTPException:
+        mapping, own = {}, True
+    ids = [v[0] for v in mapping.values()] or [_A1, _A2, _A3]
 
-    n_audit, n_oq = await demo_repo.reset_demo(ids)
+    n_audit, n_oq = await demo_repo.reset_demo(ids, seeded_only=own)
     n_fleet = await demo_repo.reset_fleet()
 
     return {
@@ -663,9 +698,13 @@ async def reset_demo_data(user: CurrentUser = Depends(require_permission(permiss
 @router.get("/seed/status")
 async def seed_status(user: CurrentUser = Depends(get_current_user, scope="function")):
     """Sprawdza czy dane demo są zasiane."""
-    ids  = [_A1, _A2, _A3]
+    try:
+        mapping, own = await _demo_agent_map()
+    except HTTPException:
+        mapping, own = {}, True
+    ids = [v[0] for v in mapping.values()] or [_A1, _A2, _A3]
 
-    n_audit, n_oq = await demo_repo.seed_status(ids)
+    n_audit, n_oq = await demo_repo.seed_status(ids, seeded_only=own)
     n_fleet = await demo_repo.fleet_count()
 
     return {

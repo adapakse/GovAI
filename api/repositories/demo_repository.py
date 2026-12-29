@@ -126,8 +126,29 @@ async def fleet_count() -> int:
     return await pool.fetchval(f"SELECT COUNT(*) FROM agents WHERE {_FLEET_PREDICATE}")
 
 
-async def reset_demo(ids: list[str]) -> tuple[int, int]:
+# Wpisy z „Zasil 30 dni danych” mają w metadanych znacznik seeded (zob. demo._SEED_META); predykat odporny na zapis
+# jako obiekt jsonb i jako podwójnie zakodowany string. Dla agentów organizacji (nie A1–A3) reset kasuje tylko je.
+_SEEDED_AUDIT = "metadata::text LIKE '%seeded%'"
+
+
+async def existing_agent_ids(ids: list[str]) -> set[str]:
+    """Które z podanych id agentów istnieją w organizacji (RLS)."""
+    pool = get_pool()
+    rows = await pool.fetch("SELECT id::text AS id FROM agents WHERE id = ANY($1::uuid[])", ids)
+    return {r["id"] for r in rows}
+
+
+async def active_agents_for_demo():
+    """Aktywni agenci organizacji (bez floty demonstracyjnej) — kandydaci do danych 30 dni."""
+    pool = get_pool()
+    return await pool.fetch(
+        f"""SELECT id::text AS id, name, risk_level::text AS risk_level FROM agents
+             WHERE status = 'active' AND NOT ({_FLEET_PREDICATE}) ORDER BY created_at, name""")
+
+
+async def reset_demo(ids: list[str], seeded_only: bool = False) -> tuple[int, int]:
     """Usuwa dane audit_log i oversight_queue dla podanych agentów. Zwraca (n_audit, n_oq).
+    seeded_only — tylko wpisy z „Zasil 30 dni danych” (agenci organizacji mogą mieć prawdziwy ruch).
 
     audit_log jest niezmienny (trigger z migracji 015) — wyjątek tylko dla
     organizacji demo z jawnie włączonym app.audit_purge w tej transakcji.
@@ -135,31 +156,37 @@ async def reset_demo(ids: list[str]) -> tuple[int, int]:
     pool = get_pool()
     async with pool.acquire() as conn:
         async with conn.transaction():
+            only = f" AND {_SEEDED_AUDIT}" if seeded_only else ""
             n_audit = await conn.fetchval(
-                "SELECT COUNT(*) FROM audit_log WHERE agent_id = ANY($1::uuid[])", ids
+                f"SELECT COUNT(*) FROM audit_log WHERE agent_id = ANY($1::uuid[]){only}", ids
             )
             await conn.execute("SELECT set_config('app.audit_purge', 'on', true)")
             await conn.execute(
-                "DELETE FROM audit_log WHERE agent_id = ANY($1::uuid[])", ids
+                f"DELETE FROM audit_log WHERE agent_id = ANY($1::uuid[]){only}", ids
             )
             # Wyłączamy od razu — reszta transakcji żądania znów chroni dziennik.
             await conn.execute("SELECT set_config('app.audit_purge', 'off', true)")
+            # sprawy nadzoru z seedu nie mają recenzenta-użytkownika ani task_id z ruchu — rozpoznajemy je po
+            # znaczniku w task_id (seed nadaje „demo-…”) dla agentów organizacji; dla A1–A3 jak dotąd wszystkie
+            oq_only = " AND task_id LIKE 'demo-%'" if seeded_only else ""
             n_oq = await conn.fetchval(
-                "SELECT COUNT(*) FROM oversight_queue WHERE agent_id = ANY($1::uuid[])", ids
+                f"SELECT COUNT(*) FROM oversight_queue WHERE agent_id = ANY($1::uuid[]){oq_only}", ids
             )
             await conn.execute(
-                "DELETE FROM oversight_queue WHERE agent_id = ANY($1::uuid[])", ids
+                f"DELETE FROM oversight_queue WHERE agent_id = ANY($1::uuid[]){oq_only}", ids
             )
     return n_audit, n_oq
 
 
-async def seed_status(ids: list[str]) -> tuple[int, int]:
+async def seed_status(ids: list[str], seeded_only: bool = False) -> tuple[int, int]:
     """Zwraca liczbę wpisów (n_audit, n_oq) dla podanych agentów."""
     pool = get_pool()
+    only = f" AND {_SEEDED_AUDIT}" if seeded_only else ""
+    oq_only = " AND task_id LIKE 'demo-%'" if seeded_only else ""
     n_audit = await pool.fetchval(
-        "SELECT COUNT(*) FROM audit_log WHERE agent_id = ANY($1::uuid[])", ids
+        f"SELECT COUNT(*) FROM audit_log WHERE agent_id = ANY($1::uuid[]){only}", ids
     )
     n_oq = await pool.fetchval(
-        "SELECT COUNT(*) FROM oversight_queue WHERE agent_id = ANY($1::uuid[])", ids
+        f"SELECT COUNT(*) FROM oversight_queue WHERE agent_id = ANY($1::uuid[]){oq_only}", ids
     )
     return n_audit, n_oq
