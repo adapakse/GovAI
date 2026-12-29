@@ -16,12 +16,13 @@ from routers import sso as sso_router
 from routers import tool_policies as tool_policies_router
 from routers import access as access_router
 from routers import discovery as discovery_router
+from routers import integrations as integrations_router
 from routers import (
     agents, audit, auth, compliance, dashboard, demo, edge, gateways, oversight, platform,
     policies, providers, public, reports, settings as settings_router, usage, ai_systems, legal_sources, lifecycle, assessment, workspace, snapshots, threads, governance, notifications, regulatory as regulatory_router, catalog, incidents, kris,
 )
 from routers.dashboard import set_redis
-from services import budget_alerts, kri, kv, oversight_ttl, regulatory, settings_service
+from services import budget_alerts, integrations, kri, kv, oversight_ttl, regulatory, settings_service
 
 logging.basicConfig(
     level=logging.INFO,
@@ -79,10 +80,12 @@ async def lifespan(app: FastAPI):
     health_task = asyncio.create_task(provider_health.health_loop())
     # Wskaźniki ryzyka KRI: wartości, naruszenia progów i anomalie, powiadomienia, auto-incydenty (044).
     kri_task = asyncio.create_task(kri.kri_loop())
+    # Integracje (053): strumień zdarzeń, webhooki, eksport do Microsoft Sentinel.
+    integrations_task = asyncio.create_task(integrations.integrations_loop())
     logger.info("GovAI API gotowa")
     yield
 
-    for task in (refresh_task, ttl_task, budget_task, rollout_task, health_task, kri_task):
+    for task in (refresh_task, ttl_task, budget_task, rollout_task, health_task, kri_task, integrations_task):
         task.cancel()
         try:
             await task
@@ -173,6 +176,8 @@ app.include_router(threads.router)  # /threads — wątki opinii i pytań (047)
 app.include_router(governance.router)  # /decisions, /commitments, /committees (047)
 app.include_router(incidents.router)  # /incidents — incydenty (044)
 app.include_router(kris.router)  # /kris — wskaźniki ryzyka (044)
+app.include_router(integrations_router.router)  # /integrations — webhooki i Sentinel (053)
+app.include_router(integrations_router.platform_router)  # /platform/integrations/run
 app.include_router(kris.platform_router)  # /platform/kris/run
 app.include_router(discovery_router.router)  # /discovery, /ai-systems/{id}/discovered-resources (052)
 app.include_router(notifications.router)  # /notifications — skrzynka powiadomień (041)

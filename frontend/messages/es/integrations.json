@@ -1,0 +1,159 @@
+{
+  "audit": {
+    "actions": {
+      "sentinel_disabled": "Conector de Sentinel desactivado",
+      "sentinel_saved": "Conector de Sentinel guardado",
+      "sentinel_tested": "Conector de Sentinel probado",
+      "webhook_created": "Receptor de webhook añadido",
+      "webhook_deleted": "Receptor de webhook eliminado",
+      "webhook_delivery_retried": "Entrega reintentada",
+      "webhook_secret_rotated": "Nuevo secreto de webhook",
+      "webhook_tested": "Webhook probado",
+      "webhook_updated": "Receptor de webhook modificado"
+    },
+    "title": "Cambios de configuración"
+  },
+  "cards": {
+    "delivered24h": "Entregados (24 h)",
+    "disabled": "Desactivados",
+    "failed24h": "Fallidos (24 h)",
+    "pending": "En cola",
+    "webhooks": "Receptores de webhooks"
+  },
+  "catalog": {
+    "hint": "Haz clic en un tipo para ver un sobre de ejemplo.",
+    "title": "Tipos de evento"
+  },
+  "deliveries": {
+    "cols": {
+      "attempts": "Intentos",
+      "result": "Resultado",
+      "status": "Estado",
+      "time": "Hora",
+      "type": "Tipo"
+    },
+    "next": "próximo intento {at}",
+    "none": "No hay entregas.",
+    "queued": "Entrega puesta de nuevo en cola.",
+    "retry": "Reintentar",
+    "status": {
+      "cancelled": "cancelado",
+      "delivered": "entregado",
+      "failed": "fallido",
+      "pending": "en cola"
+    },
+    "test": "prueba"
+  },
+  "form": {
+    "allTypes": "Todos los tipos de evento",
+    "create": "Añadir receptor",
+    "created": "Receptor añadido: copia el secreto de firma.",
+    "eventTypes": "Tipos de evento",
+    "httpsOnly": "Solo se permiten direcciones HTTPS públicas: las direcciones privadas y locales se rechazan (protección SSRF).",
+    "minSeverity": "Gravedad mínima",
+    "name": "Nombre",
+    "newTitle": "Nuevo receptor",
+    "privateAllowed": "Esta instancia permite direcciones privadas y HTTP (instancia dedicada).",
+    "url": "Dirección (HTTPS)"
+  },
+  "secret": {
+    "done": "He guardado el secreto",
+    "hint": "Cópialo ahora: no se volverá a mostrar. El receptor lo usa para verificar la cabecera X-GovAI-Signature (HMAC-SHA256).",
+    "title": "Secreto de firma para «{name}»"
+  },
+  "sentinel": {
+    "allTypes": "Todos los tipos de evento",
+    "disable": "Desactivar exportación",
+    "docs": "Plantilla para crear el DCE, la DCR y la tabla, y consultas KQL de ejemplo: docs/integrations-sentinel.md.",
+    "enabled": "Exportación activada",
+    "fields": {
+      "authority_host": "Servidor de inicio de sesión (opcional)",
+      "client_id": "Id. de aplicación (client ID)",
+      "client_secret": "Secreto de cliente",
+      "dce_url": "Punto de conexión de recopilación de datos (DCE)",
+      "dcr_immutable_id": "Id. inmutable de la DCR",
+      "entra_tenant_id": "Id. de inquilino de Entra",
+      "stream_name": "Flujo"
+    },
+    "hint": "Exporta los eventos a la tabla GovAIEvents_CL de un área de trabajo de Log Analytics mediante la Logs Ingestion API (DCE + DCR). La aplicación de Entra de tu inquilino necesita el rol «Monitoring Metrics Publisher» en la regla de recopilación de datos.",
+    "lastError": "Último error: {error} ({at})",
+    "lastSuccess": "Último envío correcto: {at}",
+    "save": "Guardar",
+    "saved": "Configuración guardada.",
+    "secretSet": "configurado (…{last4}): escribe para cambiarlo",
+    "state": "Estado: {state} · eventos enviados: {sent}",
+    "test": "Probar conexión",
+    "testFailed": "Prueba fallida: {error}",
+    "testOk": "La conexión funciona: evento de prueba enviado.",
+    "title": "Microsoft Sentinel"
+  },
+  "severity": {
+    "critical": "crítica",
+    "high": "alta",
+    "info": "informativa",
+    "low": "baja",
+    "medium": "media"
+  },
+  "status": {
+    "disabled_gone": "desactivado (410 Gone)",
+    "disabled_manual": "desactivado",
+    "disabled_too_many_failures": "desactivado tras fallos",
+    "enabled": "activado"
+  },
+  "subtitle": "Webhooks de eventos para ITSM, automatizaciones y SIEM propios, además de exportación a Microsoft Sentinel. Solo se envían metadatos: sin contenido de prompts ni respuestas y sin secretos.",
+  "title": "Integraciones",
+  "types": {
+    "access_change_approved": "Ampliación del acceso aprobada",
+    "access_change_rejected": "Ampliación del acceso rechazada",
+    "access_change_requested": "Solicitada ampliación del acceso del agente",
+    "call_blocked": "Llamada bloqueada por la pasarela",
+    "call_pii_detected": "Datos personales detectados en una llamada",
+    "credential_revoked": "Clave API revocada",
+    "credential_rotated": "Clave API rotada",
+    "credential_suspended": "Clave API suspendida",
+    "gateway_offline": "Pasarela local sin conexión (2 h)",
+    "gateway_online": "Pasarela local de nuevo en línea",
+    "gateway_stale": "Pasarela local sin contacto (15 min)",
+    "incident_closed": "Incidente cerrado",
+    "incident_escalated": "Incidente escalado",
+    "incident_opened": "Incidente notificado",
+    "incident_updated": "Incidente modificado",
+    "integration_test": "Evento de prueba",
+    "kri_breach_opened": "Umbral de indicador de riesgo superado",
+    "kri_breach_resolved": "Fin de la superación de un indicador de riesgo",
+    "lifecycle_request_decided": "Solicitud resuelta",
+    "lifecycle_request_submitted": "Solicitado cambio de etapa de un sistema de IA",
+    "oversight_decided": "Decisión de supervisión humana",
+    "oversight_pending": "Caso a la espera de decisión humana",
+    "provider_health_changed": "Cambio en la salud del proveedor",
+    "regulatory_release_applied": "Aplicada una versión del catálogo normativo",
+    "tool_policy_changed": "Política de herramientas del agente modificada"
+  },
+  "warnings": {
+    "attention": "Algunos receptores están desactivados o tienen entregas fallidas: revisa el historial de entregas."
+  },
+  "webhooks": {
+    "cols": {
+      "events": "Eventos",
+      "last": "Última entrega",
+      "name": "Receptor",
+      "status": "Estado"
+    },
+    "confirmDelete": "¿Eliminar el receptor «{name}» con su historial de entregas?",
+    "delete": "Eliminar",
+    "deliveries": "Entregas",
+    "disable": "Desactivar",
+    "enable": "Activar",
+    "failures": "{n} fallos seguidos",
+    "hint": "GOVai envía los eventos por POST (JSON, sobre govai.event.v1) con firma HMAC. Entrega al menos una vez: el receptor detecta repeticiones por X-GovAI-Event-Id. Reintentos hasta 24 h; la respuesta 410 desactiva el receptor.",
+    "minSeverity": "gravedad desde: {severity}",
+    "none": "No hay receptores de webhooks.",
+    "pending": "{n} en cola",
+    "rotate": "Nuevo secreto",
+    "test": "Probar",
+    "testFailed": "Evento de prueba no entregado: {error}",
+    "testOk": "Evento de prueba entregado.",
+    "title": "Webhooks",
+    "typesCount": "{n} tipos de evento"
+  }
+}

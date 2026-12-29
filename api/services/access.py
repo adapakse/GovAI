@@ -181,7 +181,8 @@ async def remind_rotation() -> int:
         if not k["owner_user_id"]:
             continue
         payload = {"key_id": str(k["id"]), "prefix": k["key_prefix"], "name": k["name"], "agent_id": str(k["agent_id"]) if k["agent_id"] else None,
-                   "agent_name": k["agent_name"], "days": max_age, "created_at": _iso(k["created_at"])}
+                   "agent_name": k["agent_name"], "days": max_age, "created_at": _iso(k["created_at"]),
+                   "audience": "key_rotation"}   # szablon e-maila notifications.email.*_key_rotation
         if await notif_repo.insert_notification(str(k["owner_user_id"]), NOTIFY_KIND_ROTATION, "api_key", str(k["id"]), payload):
             created += 1
     return created

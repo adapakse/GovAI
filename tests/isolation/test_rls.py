@@ -180,6 +180,15 @@ INSERT_FOREIGN = {
     "discovery_runs": ("INSERT INTO discovery_runs (id, tenant_id) VALUES (gen_random_uuid(), $1)", ()),
     "discovered_resources": ("INSERT INTO discovered_resources (tenant_id, resource_id, resource_type, name) "
                              "VALUES ($1, '/subscriptions/x/rls-x', 'microsoft.search/searchservices', 'rls-x')", ()),
+    # integracje (053)
+    "webhook_endpoints": ("INSERT INTO webhook_endpoints (tenant_id, name, url, event_types, secret_encrypted, secret_last4) "
+                          "VALUES ($1, 'x', 'https://x.test', ARRAY['*'], 'x', 'xxxx')", ()),
+    "siem_connectors": ("INSERT INTO siem_connectors (tenant_id, kind) VALUES ($1, 'sentinel')", ()),
+    "integration_events": ("INSERT INTO integration_events (tenant_id, id, type, severity, occurred_at, source) "
+                           "VALUES ($1, gen_random_uuid(), 'x', 'info', NOW(), 'x')", ()),
+    "integration_audit": ("INSERT INTO integration_audit (tenant_id, action, target_type) VALUES ($1, 'x', 'x')", ()),
+    "integration_cursors": ("INSERT INTO integration_cursors (tenant_id, source, last_ts) VALUES ($1, 'x', NOW())", ()),
+    "integration_watch": ("INSERT INTO integration_watch (tenant_id, key, state) VALUES ($1, 'x', 'x')", ()),
 }
 
 

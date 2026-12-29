@@ -1,0 +1,14 @@
+{
+  "errors": {
+    "event_types_required": "Selecciona al menos un tipo de evento.",
+    "not_found": "Integración no encontrada.",
+    "secret_box_missing": "El cifrado de secretos no está configurado en esta instancia.",
+    "secret_required": "Indica el client secret de la aplicación de Entra.",
+    "sentinel_not_configured": "El conector de Microsoft Sentinel no está configurado.",
+    "target_https_required": "La dirección de destino debe usar HTTPS.",
+    "target_invalid_url": "Dirección de destino no válida.",
+    "target_private_target": "La dirección de destino apunta a una red privada o local: no permitido.",
+    "target_unresolvable": "No se puede resolver el nombre del host de destino.",
+    "unknown_event_type": "Tipo de evento desconocido: {type}."
+  }
+}

@@ -47,6 +47,13 @@ async def build(kind: str) -> dict:
         # odkrywanie (052): pokrycie odkrytych zasobów AI — tylko liczby
         from services import discovery as _discovery
         out["discovery"] = await _discovery.summary()
+        # integracje (053): stan webhooków i konektora Sentinel
+        from repositories import integrations_repository as integrations_repo
+        stats = await integrations_repo.delivery_stats()
+        sentinel = await integrations_repo.get_connector("sentinel")
+        out["integrations"] = {**{k: int(stats[k] or 0) for k in stats.keys()},
+                               "sentinel_enabled": bool(sentinel and sentinel["enabled"]),
+                               "sentinel_error": bool(sentinel and sentinel["enabled"] and sentinel["last_error"])}
     elif kind == "ceo":
         out["approvals"] = [a for a in await repo.pending_approvals_by_gate() if "production" in (a["pending_gates"] or [])]
         out["risks"] = await repo.risks_overview()

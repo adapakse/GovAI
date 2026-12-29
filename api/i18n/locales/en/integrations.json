@@ -1,0 +1,14 @@
+{
+  "errors": {
+    "event_types_required": "Select at least one event type.",
+    "not_found": "Integration not found.",
+    "secret_box_missing": "Secret encryption is not configured on this instance.",
+    "secret_required": "Provide the Entra application client secret.",
+    "sentinel_not_configured": "The Microsoft Sentinel connector is not configured.",
+    "target_https_required": "The target address must use HTTPS.",
+    "target_invalid_url": "Invalid target address.",
+    "target_private_target": "The target address points to a private or local network — not allowed.",
+    "target_unresolvable": "The target host name cannot be resolved.",
+    "unknown_event_type": "Unknown event type: {type}."
+  }
+}

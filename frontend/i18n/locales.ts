@@ -46,6 +46,7 @@ export const INTL_LOCALE: Record<Locale, string> = {
 // Nowy plik namespace trzeba dopisać tutaj (ładowanie w i18n/request.ts).
 export const NAMESPACES = [
   'discovery',
+  'integrations',
   'access',
   'tools',
   'governance',

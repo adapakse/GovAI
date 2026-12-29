@@ -24,9 +24,7 @@ def _insert_case(org, ttl_sql: str) -> str:
 
 
 def test_expired_case_is_escalated_only_in_its_org(org_a, org_b):
-    expired_a = _insert_case(org_a, "NOW() - INTERVAL '1 minute'")
-    future_a = _insert_case(org_a, "NOW() + INTERVAL '1 hour'")
-    expired_b = _insert_case(org_b, "NOW() - INTERVAL '1 minute'")
+    ids: dict[str, str] = {}
 
     async def scenario():
         received = []
@@ -34,6 +32,11 @@ def test_expired_case_is_escalated_only_in_its_org(org_a, org_b):
         ws = await websockets.connect(f"{WS_URL}/ws/live-feed")
         await ws.send(json.dumps({"type": "auth", "token": org_a.token}))
         assert json.loads(await asyncio.wait_for(ws.recv(), timeout=5)) == {"type": "ready"}
+        # sprawy wstawiamy dopiero po "ready" (subskrypcja aktywna) — inaczej pętla TTL mogła je eskalować,
+        # zanim kanał słuchał, i test gubił zdarzenie (niestabilny w CI)
+        ids["expired_a"] = await asyncio.to_thread(_insert_case, org_a, "NOW() - INTERVAL '1 minute'")
+        ids["future_a"] = await asyncio.to_thread(_insert_case, org_a, "NOW() + INTERVAL '1 hour'")
+        ids["expired_b"] = await asyncio.to_thread(_insert_case, org_b, "NOW() - INTERVAL '1 minute'")
         async with ws:
             async def collect():
                 while not stop.is_set():
@@ -47,7 +50,7 @@ def test_expired_case_is_escalated_only_in_its_org(org_a, org_b):
             # pętla API działa co intervals.ttl_monitor_seconds (60 s domyślnie) — czekamy do 75 s
             await asyncio.to_thread(
                 wait_for, "SELECT 1 FROM oversight_queue WHERE id = $1 AND status = 'escalated'",
-                uuid.UUID(expired_a), timeout=75.0)
+                uuid.UUID(ids["expired_a"]), timeout=75.0)
             await asyncio.sleep(2.0)
             stop.set()
             await task
@@ -55,6 +58,7 @@ def test_expired_case_is_escalated_only_in_its_org(org_a, org_b):
 
     try:
         received = asyncio.run(scenario())
+        expired_a, future_a, expired_b = ids["expired_a"], ids["future_a"], ids["expired_b"]
         assert admin_val("SELECT status::text FROM oversight_queue WHERE id = $1", uuid.UUID(expired_a)) == "escalated"
         assert admin_val("SELECT status::text FROM oversight_queue WHERE id = $1", uuid.UUID(future_a)) == "pending"
         # B też eskalowana (pętla jest ponad organizacjami), ale zdarzenie B nie trafia do A
@@ -64,4 +68,4 @@ def test_expired_case_is_escalated_only_in_its_org(org_a, org_b):
         assert not any(expired_b in json.dumps(e) for e in received), "A dostał eskalację sprawy B"
     finally:
         admin_fetch("DELETE FROM oversight_queue WHERE id = ANY($1::uuid[])",
-                    [uuid.UUID(x) for x in (expired_a, future_a, expired_b)])
+                    [uuid.UUID(x) for x in ids.values()])

@@ -1,0 +1,14 @@
+{
+  "errors": {
+    "event_types_required": "Selectați cel puțin un tip de eveniment.",
+    "not_found": "Integrarea nu a fost găsită.",
+    "secret_box_missing": "Criptarea secretelor nu este configurată pe această instanță.",
+    "secret_required": "Introduceți client secret-ul aplicației Entra.",
+    "sentinel_not_configured": "Conectorul Microsoft Sentinel nu este configurat.",
+    "target_https_required": "Adresa de destinație trebuie să folosească HTTPS.",
+    "target_invalid_url": "Adresă de destinație nevalidă.",
+    "target_private_target": "Adresa de destinație indică o rețea privată sau locală — nepermis.",
+    "target_unresolvable": "Numele gazdei de destinație nu poate fi rezolvat.",
+    "unknown_event_type": "Tip de eveniment necunoscut: {type}."
+  }
+}

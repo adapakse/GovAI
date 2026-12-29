@@ -492,6 +492,7 @@ export interface Workspace {
   incidents?: WorkspaceIncidents; kris?: WorkspaceKris;
   regulatory?: RegulatoryOverview;
   discovery?: DiscoverySummary;
+  integrations?: { webhooks_total: number; webhooks_disabled: number; pending: number; failed_24h: number; delivered_24h: number; sentinel_enabled: boolean; sentinel_error: boolean };
   access?: { keys_overdue_rotation: number; shared_keys: number; keys_unused: number; keys_without_owner: number; requests_pending: number; other_credentials: number };
 }
 // Migawki pakietów (039): zamrożony stan widoku roli z datą, różnica do poprzedniej, PDF
@@ -910,6 +911,37 @@ export interface AccessOverview {
   keys_overdue_rotation: AccessCredential[]; shared_keys: AccessCredential[]; pending: AccessRequest[]; key_max_age_days: number;
 }
 
+// Integracje (053): webhooki zdarzeń i Microsoft Sentinel
+export type IntegrationSeverity = 'info' | 'low' | 'medium' | 'high' | 'critical';
+export interface IntegrationEventType { type: string; severity: IntegrationSeverity; subject: string; example: Record<string, unknown> }
+export interface WebhookEndpoint {
+  id: string; name: string; url: string; enabled: boolean; event_types: string[]; min_severity: IntegrationSeverity;
+  secret_set: boolean; secret_last4: string; rotation_overlap_until: string | null; consecutive_failures: number;
+  disabled_reason: string | null; disabled_at: string | null; last_success_at: string | null; last_failure_at: string | null;
+  pending: number; failed_24h: number; created_at: string | null; secret?: string;
+}
+export interface WebhookInput { name: string; url: string; event_types: string[]; min_severity: IntegrationSeverity }
+export interface WebhookDelivery {
+  id: string; event_id: string; event_type: string; status: 'pending' | 'delivered' | 'failed' | 'cancelled';
+  attempts: number; next_attempt_at: string | null; first_attempt_at: string | null; delivered_at: string | null;
+  status_code: number | null; error: string | null; response_snippet: string | null; is_test: boolean; created_at: string | null;
+}
+export interface SentinelConnector {
+  id: string; kind: 'sentinel'; enabled: boolean; dce_url: string | null; dcr_immutable_id: string | null; stream_name: string;
+  entra_tenant_id: string | null; client_id: string | null; authority_host: string; secret_set: boolean; secret_last4: string | null;
+  event_types: string[] | null; min_severity: IntegrationSeverity; cursor_seq: number; sent_total: number;
+  last_success_at: string | null; last_error: string | null; last_error_at: string | null; consecutive_failures: number;
+}
+export interface SentinelInput {
+  enabled: boolean; dce_url: string; dcr_immutable_id: string; stream_name: string; entra_tenant_id: string; client_id: string;
+  client_secret: string | null; authority_host: string | null; event_types: string[] | null; min_severity: IntegrationSeverity;
+}
+export interface IntegrationsOverview {
+  webhooks: { webhooks_total: number; webhooks_disabled: number; pending: number; failed_24h: number; delivered_24h: number };
+  sentinel: SentinelConnector | null; allow_private_targets: boolean;
+  audit: { id: string; action: string; target_type: string; target_id: string | null; detail: Record<string, unknown>; actor_name: string | null; created_at: string | null }[];
+}
+
 export const api = {
   discovery: {
     overview: () => get<DiscoveryOverview>('/discovery'),
@@ -1219,6 +1251,22 @@ export const api = {
       create: (kind: WorkspaceKind, body: { title?: string; period_days?: number }) => post<Snapshot>(`/workspace/${kind}/snapshots`, body),
       get: (kind: WorkspaceKind, id: string) => get<Snapshot>(`/workspace/${kind}/snapshots/${id}`),
     },
+  },
+  integrations: {
+    eventTypes: () => get<{ schema: string; wildcard: string; severities: IntegrationSeverity[]; types: IntegrationEventType[] }>('/integrations/event-types'),
+    overview: () => get<IntegrationsOverview>('/integrations/overview'),
+    webhooks: () => get<WebhookEndpoint[]>('/integrations/webhooks'),
+    createWebhook: (body: WebhookInput) => post<WebhookEndpoint>('/integrations/webhooks', body),
+    updateWebhook: (id: string, body: Partial<WebhookInput> & { enabled?: boolean }) => put<WebhookEndpoint>(`/integrations/webhooks/${id}`, body),
+    deleteWebhook: (id: string) => del<{ deleted: boolean }>(`/integrations/webhooks/${id}`),
+    testWebhook: (id: string) => post<{ ok: boolean; status_code: number | null; error: string | null; delivery_id: string }>(`/integrations/webhooks/${id}/test`),
+    rotateSecret: (id: string) => post<WebhookEndpoint>(`/integrations/webhooks/${id}/rotate-secret`),
+    deliveries: (id: string, limit = 50) => get<WebhookDelivery[]>(`/integrations/webhooks/${id}/deliveries?limit=${limit}`),
+    retryDelivery: (id: string, deliveryId: string) => post<{ queued: boolean }>(`/integrations/webhooks/${id}/deliveries/${deliveryId}/retry`),
+    sentinel: () => get<{ connector: SentinelConnector | null; defaults: Record<string, string> }>('/integrations/sentinel'),
+    saveSentinel: (body: SentinelInput) => put<{ connector: SentinelConnector }>('/integrations/sentinel', body),
+    testSentinel: () => post<{ ok: boolean; error?: string }>('/integrations/sentinel/test'),
+    disableSentinel: () => post<{ connector: SentinelConnector }>('/integrations/sentinel/disable'),
   },
   sso: {
     get: () => get<SsoSettings>('/sso'),
