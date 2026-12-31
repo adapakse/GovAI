@@ -42,6 +42,8 @@ async def init_pool() -> None:
         min_size=min(2, settings.db_pool_max),
         max_size=settings.db_pool_max,   # DB_POOL_MAX (domyślnie 10)
         command_timeout=5,
+        # Bezczynne połączenie (ponad minutę) jest zamykane — sieć do VM danych potrafi je po cichu zerwać
+        max_inactive_connection_lifetime=60,
     )
     logger.info("Pula połączeń z bazą danych zainicjalizowana")
 
@@ -133,7 +135,14 @@ async def find_active_api_key(key_hash: str) -> Optional[dict]:
             key_hash,
         )
         if not row:
-            return None
+            # Tożsamość (051): powód odrzucenia znanego klucza — po rotacji (okres nakładania minął) albo czekający
+            # na akceptację; nieznany / unieważniony / wygasły klucz → None (ogólne invalid_api_key, bez podpowiedzi).
+            reason = await conn.fetchval(
+                """SELECT CASE WHEN rotated_at IS NOT NULL AND revoked_at IS NULL AND expires_at <= NOW() THEN 'credential_rotated'
+                               WHEN approval_status = 'pending' AND revoked_at IS NULL THEN 'credential_pending_approval'
+                          END
+                     FROM api_keys WHERE key_hash = $1""", key_hash)
+            return {"rejected": reason} if reason else None
         await conn.execute("UPDATE api_keys SET last_used_at = NOW() WHERE id = $1", row["id"])
     # Etykiety klucza (E8.2) — pula bramki bez kodeka jsonb, kolumna jako ::text
     attribution = _json.loads(row["attribution"]) if row["attribution"] else {}
@@ -290,6 +299,7 @@ async def get_agent(tenant_id: str, agent_id: str) -> Optional[AgentRecord]:
                    allowed_data_cats, owner_email, team, monthly_budget_eur, annex_iii_cat,
                    tenant_id, allowed_models, pii_mode, pii_profile::text AS pii_profile,
                    feature_rules::text AS feature_rules, budget_enforcement, failover_allowed,
+                   tool_policy_mode, tool_default, tool_rules::text AS tool_rules,
                    lg.lifecycle_stage, lg.lifecycle_enforced
             FROM agents, LATERAL agent_lifecycle_gate(agents.id) lg
             WHERE id = $1 AND tenant_id = $2
@@ -302,7 +312,11 @@ async def get_agent(tenant_id: str, agent_id: str) -> Optional[AgentRecord]:
     # Pula bramki nie ma kodeka jsonb — kolumna jako ::text, parsowana tutaj.
     pii_profile = _json.loads(row["pii_profile"]) if row["pii_profile"] else None
     feature_rules = _json.loads(row["feature_rules"]) if row["feature_rules"] else []
+    tool_rules = _json.loads(row["tool_rules"]) if row["tool_rules"] else {}
     return AgentRecord(
+        tool_policy_mode=row["tool_policy_mode"] or "monitor",
+        tool_default=row["tool_default"] or "allow",
+        tool_rules=tool_rules if isinstance(tool_rules, dict) else {},
         budget_enforcement=row["budget_enforcement"] or "alert",
         failover_allowed=bool(row["failover_allowed"]) if row["failover_allowed"] is not None else True,
         lifecycle_stage=row["lifecycle_stage"] or "production",

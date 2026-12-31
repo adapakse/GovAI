@@ -113,6 +113,7 @@
       "missing_messages": "ni sporočil",
       "model_not_allowed": "model {model} ni na seznamu dovoljenih",
       "no_eligible_provider": "ni ponudnika za model {model} na tej stopnji občutljivosti",
+      "tool_not_allowed": "orodje „{tool}“ vsiljeno, a ni dovoljeno",
       "unknown_agent": "neznan agent"
     },
     "resultTitle": "Odločitev prehoda po korakih",
@@ -147,6 +148,10 @@
       "request": "Zahteva",
       "routing": "Izbira ponudnika",
       "sensitivity": "Občutljivost podatkov",
+      "tools": "Orodja",
+      "toolsApproval": "zahtevajo odobritev: {list}",
+      "toolsDetail": "način {mode} · deklarirana: {count}",
+      "toolsRemoved": "odstranjena pri uveljavljanju: {list}",
       "wouldBlock": "v senčnem načinu bi blokiralo"
     },
     "system": "Sistemsko sporočilo (neobvezno)",

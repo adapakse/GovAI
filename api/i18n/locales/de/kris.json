@@ -21,8 +21,11 @@
     "error_ratio": "Fehlerquote",
     "evidence_expired": "Abgelaufene Nachweise",
     "high_risk_without_validation": "Hochrisiko-Systeme ohne Validierung",
+    "keys_overdue_rotation": "API-Schlüssel zur Rotation fällig",
     "oversight_pending_age_h": "Ältester offener Aufsichtsfall (h)",
     "pii_detections": "PII-Erkennungen",
-    "providers_without_failover": "Agenten ohne Failover-Plan (Anbieter)"
+    "providers_without_failover": "Agenten ohne Failover-Plan (Anbieter)",
+    "tools_unreviewed_write_execute": "Agenten-Tools ohne Prüfung",
+    "unmanaged_ai_resources": "Nicht verwaltete KI-Ressourcen"
   }
 }

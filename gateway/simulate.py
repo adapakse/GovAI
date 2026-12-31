@@ -19,6 +19,7 @@ from models import PII_MODES, AgentRecord, PIIScanResult, PolicyDecision, Provid
 from pii_profile import from_agent_config
 from policy_engine import PolicyEngine
 from resilience import attempt_plan, breaker
+from tool_policy import ToolPolicy, evaluate_request
 
 _SENSITIVITY_ORDER = {"public": 0, "internal": 1, "confidential": 2, "privileged": 3}
 
@@ -102,6 +103,33 @@ async def simulate(tenant_id: str, payload: dict[str, Any]) -> dict[str, Any]:
                       "allowed_models": allowed})
         return finish("blocked", 400, "model_not_found")
     steps.append({"step": "model", "status": "ok", "model": model_id, "allowed_models": allowed})
+
+    # 1.6 narzędzia (050): polityka agenta albo robocza (overrides.tool_policy = {mode, default, rules})
+    draft_tools = overrides.get("tool_policy") if isinstance(overrides.get("tool_policy"), dict) else None
+    if draft_tools is not None:
+        tp = ToolPolicy(mode=str(draft_tools.get("mode") or agent.tool_policy_mode or "monitor"),
+                        default=str(draft_tools.get("default") or agent.tool_default or "allow"),
+                        rules={str(k): v for k, v in (draft_tools.get("rules") or {}).items() if isinstance(v, dict)})
+    else:
+        tp = ToolPolicy.from_agent(agent)
+    declared = _tool_names(payload.get("tools"))
+    if declared:
+        # „jak w trybie enforce”: co zostałoby usunięte, niezależnie od bieżącego trybu agenta
+        as_enforce = evaluate_request(ToolPolicy("enforce", tp.default, tp.rules), payload.get("tools"), payload.get("tool_choice"))
+        tool_step: dict[str, Any] = {
+            "step": "tools", "status": "ok", "mode": tp.mode, "draft": draft_tools is not None, "declared": declared,
+            "decisions": [{"tool": n, "decision": tp.decision(n), "access": tp.access(n), "in_policy": n in tp.rules}
+                          for n in declared],
+            "removed_if_enforced": as_enforce.removed, "approval_required": as_enforce.approval_required,
+            "observed": True,
+        }
+        if tp.mode == "enforce" and as_enforce.error_code:
+            tool_step.update(status="blocked", reason="tool_not_allowed", tool=as_enforce.forced)
+            steps.append(tool_step)
+            return finish("blocked", 403, "tool_not_allowed")
+        if as_enforce.removed or as_enforce.approval_required:
+            tool_step["status"] = "warn"
+        steps.append(tool_step)
 
     # 2. PII wg profilu (z nadpisaniem w wersji roboczej)
     pii_mode = overrides.get("pii_mode") if overrides.get("pii_mode") in PII_MODES else agent.pii_mode

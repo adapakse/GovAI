@@ -1,0 +1,159 @@
+{
+  "audit": {
+    "actions": {
+      "sentinel_disabled": "Sentinel connector disabled",
+      "sentinel_saved": "Sentinel connector saved",
+      "sentinel_tested": "Sentinel connector tested",
+      "webhook_created": "Webhook receiver added",
+      "webhook_deleted": "Webhook receiver deleted",
+      "webhook_delivery_retried": "Delivery retried",
+      "webhook_secret_rotated": "New webhook secret",
+      "webhook_tested": "Webhook tested",
+      "webhook_updated": "Webhook receiver changed"
+    },
+    "title": "Configuration changes"
+  },
+  "cards": {
+    "delivered24h": "Delivered (24 h)",
+    "disabled": "Disabled",
+    "failed24h": "Failed (24 h)",
+    "pending": "Queued",
+    "webhooks": "Webhook receivers"
+  },
+  "catalog": {
+    "hint": "Click a type to see a sample event envelope.",
+    "title": "Event types"
+  },
+  "deliveries": {
+    "cols": {
+      "attempts": "Attempts",
+      "result": "Result",
+      "status": "Status",
+      "time": "Time",
+      "type": "Type"
+    },
+    "next": "next attempt {at}",
+    "none": "No deliveries.",
+    "queued": "Delivery queued again.",
+    "retry": "Retry",
+    "status": {
+      "cancelled": "cancelled",
+      "delivered": "delivered",
+      "failed": "failed",
+      "pending": "queued"
+    },
+    "test": "test"
+  },
+  "form": {
+    "allTypes": "All event types",
+    "create": "Add receiver",
+    "created": "Receiver added — copy the signing secret.",
+    "eventTypes": "Event types",
+    "httpsOnly": "Only public HTTPS addresses are allowed — private and local addresses are rejected (SSRF protection).",
+    "minSeverity": "Minimum severity",
+    "name": "Name",
+    "newTitle": "New receiver",
+    "privateAllowed": "This instance allows private addresses and HTTP (dedicated instance).",
+    "url": "URL (HTTPS)"
+  },
+  "secret": {
+    "done": "I have saved the secret",
+    "hint": "Copy it now — it will not be shown again. The receiver uses it to verify the X-GovAI-Signature header (HMAC-SHA256).",
+    "title": "Signing secret for “{name}”"
+  },
+  "sentinel": {
+    "allTypes": "All event types",
+    "disable": "Disable export",
+    "docs": "Template for creating the DCE, DCR and table, plus sample KQL queries: docs/integrations-sentinel.md.",
+    "enabled": "Export enabled",
+    "fields": {
+      "authority_host": "Sign-in host (optional)",
+      "client_id": "Application (client) ID",
+      "client_secret": "Client secret",
+      "dce_url": "Data collection endpoint (DCE)",
+      "dcr_immutable_id": "DCR immutable ID",
+      "entra_tenant_id": "Entra tenant ID",
+      "stream_name": "Stream"
+    },
+    "hint": "Exports events to the GovAIEvents_CL table in a Log Analytics workspace via the Logs Ingestion API (DCE + DCR). The Entra application in your tenant needs the “Monitoring Metrics Publisher” role on the data collection rule.",
+    "lastError": "Last error: {error} ({at})",
+    "lastSuccess": "Last successful send: {at}",
+    "save": "Save",
+    "saved": "Configuration saved.",
+    "secretSet": "set (…{last4}) — type to change",
+    "state": "Status: {state} · events sent: {sent}",
+    "test": "Test connection",
+    "testFailed": "Test failed: {error}",
+    "testOk": "Connection works — test event sent.",
+    "title": "Microsoft Sentinel"
+  },
+  "severity": {
+    "critical": "critical",
+    "high": "high",
+    "info": "informational",
+    "low": "low",
+    "medium": "medium"
+  },
+  "status": {
+    "disabled_gone": "disabled (410 Gone)",
+    "disabled_manual": "disabled",
+    "disabled_too_many_failures": "disabled after failures",
+    "enabled": "enabled"
+  },
+  "subtitle": "Event webhooks for ITSM, automation and your own SIEM, plus export to Microsoft Sentinel. Only metadata is sent — no prompt or response content and no secrets.",
+  "title": "Integrations",
+  "types": {
+    "access_change_approved": "Access extension approved",
+    "access_change_rejected": "Access extension rejected",
+    "access_change_requested": "Agent access extension requested",
+    "call_blocked": "Call blocked by the gateway",
+    "call_pii_detected": "Personal data detected in a call",
+    "credential_revoked": "API key revoked",
+    "credential_rotated": "API key rotated",
+    "credential_suspended": "API key suspended",
+    "gateway_offline": "Local gateway offline (2 h)",
+    "gateway_online": "Local gateway back online",
+    "gateway_stale": "Local gateway silent (15 min)",
+    "incident_closed": "Incident closed",
+    "incident_escalated": "Incident escalated",
+    "incident_opened": "Incident reported",
+    "incident_updated": "Incident changed",
+    "integration_test": "Test event",
+    "kri_breach_opened": "Risk indicator threshold breached",
+    "kri_breach_resolved": "Risk indicator breach ended",
+    "lifecycle_request_decided": "Request decided",
+    "lifecycle_request_submitted": "AI system stage change requested",
+    "oversight_decided": "Human oversight decision",
+    "oversight_pending": "Case awaiting human decision",
+    "provider_health_changed": "Provider health changed",
+    "regulatory_release_applied": "Regulatory catalogue release applied",
+    "tool_policy_changed": "Agent tool policy changed"
+  },
+  "warnings": {
+    "attention": "Some receivers are disabled or have failed deliveries — check the delivery history."
+  },
+  "webhooks": {
+    "cols": {
+      "events": "Events",
+      "last": "Last delivery",
+      "name": "Receiver",
+      "status": "Status"
+    },
+    "confirmDelete": "Delete receiver “{name}” with its delivery history?",
+    "delete": "Delete",
+    "deliveries": "Deliveries",
+    "disable": "Disable",
+    "enable": "Enable",
+    "failures": "{n} consecutive failures",
+    "hint": "GOVai POSTs events (JSON, govai.event.v1 envelope) with an HMAC signature. At-least-once delivery: the receiver detects repeats by X-GovAI-Event-Id. Retries for up to 24 h; a 410 response disables the receiver.",
+    "minSeverity": "severity from: {severity}",
+    "none": "No webhook receivers.",
+    "pending": "{n} queued",
+    "rotate": "New secret",
+    "test": "Test",
+    "testFailed": "Test event not delivered: {error}",
+    "testOk": "Test event delivered.",
+    "title": "Webhooks",
+    "typesCount": "{n} event types"
+  }
+}

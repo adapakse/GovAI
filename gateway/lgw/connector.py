@@ -24,7 +24,8 @@ logger = logging.getLogger(__name__)
 
 # Wersja wydania wpisywana przy budowie obrazu (release-lgw.yml → ARG LGW_VERSION); lokalnie/dev „0.2.0”.
 # 0.2.0: etap cyklu życia systemu AI w pakiecie, odmowa agent_not_approved, klucze pilotażowe (krok 1e).
-GATEWAY_VERSION = os.environ.get("GOVAI_LGW_VERSION", "0.3.0")
+# 0.5.0: odkrywanie systemów AI w Azure klienta (3c) — skan tożsamością klienta, do platformy tylko metadane.
+GATEWAY_VERSION = os.environ.get("GOVAI_LGW_VERSION", "0.5.0")
 
 
 class Connector:
@@ -154,7 +155,7 @@ class Connector:
     async def heartbeat(self) -> dict:
         cur = self.store.current()
         body = {"gateway_version": GATEWAY_VERSION, "bundle_digest": cur.digest if cur else None,
-                "outbox_pending": self.outbox.pending()}
+                "outbox_pending": self.outbox.pending(), "discovery": self.discovery_state()}
         if self.journal:
             seq, head = self.journal.head()
             if seq > 0:
@@ -174,6 +175,54 @@ class Connector:
                 logger.exception("Obsługa odpowiedzi heartbeatu nie powiodła się")
         return res
 
+    # ── odkrywanie systemów AI (3c) ──────────────────────────────────────────
+
+    def discovery_state(self) -> dict:
+        """Stan odkrywania do heartbeatu — bez zakresów (identyfikatory subskrypcji zostają u klienta)."""
+        last = self.outbox.get_meta("discovery_last_run")
+        return {"enabled": bool(self.cfg.discovery_enabled), "scopes": len([x for x in self.cfg.discovery_scopes.split(",") if x.strip()]),
+                "last_run": float(last) if last else None}
+
+    async def run_discovery(self, scanner=None) -> dict:
+        """Skan + zapis do kolejki wysyłki + wysyłka. Błędy wysyłki nie gubią wyniku (plik oczekujący)."""
+        from lgw import discovery
+        if scanner is None:
+            scanner = discovery.AzureResourceGraphScanner(discovery.parse_scopes(self.cfg.discovery_scopes))
+        result = await scanner.scan()
+        parts = discovery.to_parts(result)
+        self.cfg.discovery_pending_path.write_text(json.dumps(parts, ensure_ascii=False), encoding="utf-8")
+        self.outbox.set_meta("discovery_last_run", str(time.time()))
+        sent = await self.flush_discovery()
+        return {"resources": result.get("resources") and len(result["resources"]) or 0,
+                "errors": len(result.get("errors") or []), "sent_parts": sent}
+
+    async def flush_discovery(self) -> int:
+        """Wysyła oczekujące części wyniku odkrywania (POST /edge/v1/discovery); po sukcesie usuwa plik."""
+        p = self.cfg.discovery_pending_path
+        if not p.exists():
+            return 0
+        parts = json.loads(p.read_text(encoding="utf-8"))
+        for part in parts:
+            r = await self._request("POST", "/discovery", part)
+            if r.status_code == 422:
+                logger.error("Platforma odrzuciła wynik odkrywania (%s) — porzucam przebieg", r.text[:200])
+                break
+            if r.status_code != 200:
+                raise RuntimeError(f"odkrywanie: HTTP {r.status_code}")
+        p.unlink(missing_ok=True)
+        self._ok()
+        return len(parts)
+
+    async def _discovery_tick(self) -> None:
+        """Pętla: najpierw dosłanie oczekujących, potem skan według harmonogramu."""
+        await self.flush_discovery()
+        hours = self.cfg.discovery_interval_hours
+        if not self.cfg.discovery_enabled or hours <= 0:
+            return
+        last = self.outbox.get_meta("discovery_last_run")
+        if last is None or time.time() - float(last) >= hours * 3600:
+            await self.run_discovery()
+
     async def fetch_anchors(self, after_seq: int = 0) -> list[dict]:
         r = await self._request("GET", "/journal-anchors", params={"after_seq": after_seq})
         if r.status_code != 200:
@@ -187,6 +236,8 @@ class Connector:
             asyncio.create_task(self._loop("polecenia", self.poll_commands, self.cfg.bundle_poll_seconds)),
             asyncio.create_task(self._loop("heartbeat", self.heartbeat, self.cfg.heartbeat_seconds)),
         ]
+        if self.cfg.discovery_enabled or self.cfg.discovery_pending_path.exists():
+            self._tasks.append(asyncio.create_task(self._loop("odkrywanie", self._discovery_tick, 600)))
 
     async def stop(self) -> None:
         for t in self._tasks:

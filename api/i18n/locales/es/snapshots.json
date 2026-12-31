@@ -14,6 +14,12 @@
     "cto": "CTO / TI"
   },
   "kpi": {
+    "access_keys_overdue": "Claves API pendientes de rotación",
+    "access_keys_unused": "Claves sin uso en 30 días",
+    "access_keys_without_owner": "Claves sin responsable técnico",
+    "access_other_credentials": "Otras credenciales (certificados, identidades de carga de trabajo)",
+    "access_requests_pending": "Solicitudes de ampliación de acceso",
+    "access_shared_keys": "Claves compartidas por todos los agentes",
     "actions_critical": "Acciones críticas",
     "actions_open": "Acciones abiertas",
     "actions_overdue": "Acciones vencidas",
@@ -26,6 +32,10 @@
     "commitments_overdue": "Compromisos vencidos",
     "cost_eur": "Coste (EUR)",
     "decisions": "Decisiones en el periodo",
+    "discovery_monitored": "Recursos de IA supervisados por la pasarela",
+    "discovery_resources": "Recursos de IA descubiertos",
+    "discovery_security_findings": "Recursos de IA con acceso público y clave",
+    "discovery_unmanaged": "Recursos de IA no gestionados",
     "evidence_current": "Evidencias vigentes",
     "evidence_expiring": "Evidencias por vencer/vencidas",
     "evidence_review": "Evidencias por revisar",
@@ -143,6 +153,7 @@
     }
   },
   "pdf": {
+    "access_title": "Acceso de los agentes (identidades y credenciales)",
     "actions_title": "Acciones correctivas",
     "approvals_title": "Solicitudes a la espera de decisión",
     "by_risk": "Por riesgo",
@@ -192,6 +203,15 @@
     "commitments_title": "Compromisos",
     "compared": "Comparación con la instantánea anterior de esta vista.",
     "decisions_title": "Decisiones en el periodo",
+    "discovery_coverage": {
+      "controlled": "Controlados",
+      "known": "Conocidos",
+      "monitored": "Supervisados",
+      "unmanaged": "No gestionados"
+    },
+    "discovery_disclaimer": "El descubrimiento solo abarca las suscripciones analizadas por la pasarela local del cliente y no demuestra que el inventario esté completo.",
+    "discovery_systems_without_resource": "Sistemas de IA sin recurso descubierto",
+    "discovery_title": "Descubrimiento de recursos de IA (suscripciones analizadas)",
     "evidence_title": "Evidencias por vencer o vencidas",
     "first": "Primera instantánea de esta vista — sin comparación.",
     "footer": "Generado por GOVai a partir de la instantánea {id} (periodo de {period} días). El documento refleja el estado del día en que se guardó; las instantáneas no se pueden editar.",

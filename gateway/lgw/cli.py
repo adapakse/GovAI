@@ -299,6 +299,34 @@ async def cmd_rotate(cfg: LgwSettings) -> dict:
     return {"gateway_id": ident.gateway_id, "old_signing_pubkey": old_pub, "new_signing_pubkey": ident.signing_pubkey_b64}
 
 
+# ── discover (3c) ──────────────────────────────────────────────────────────────
+
+async def cmd_discover(cfg: LgwSettings, dry_run: bool, scopes: Optional[str]) -> dict:
+    """Skan zasobów AI w Azure klienta. --dry-run: wynik tylko lokalnie (klient widzi, co wyszłoby do platformy)."""
+    from lgw import discovery
+    raw = scopes if scopes is not None else cfg.discovery_scopes
+    try:
+        parsed = discovery.parse_scopes(raw)
+    except ValueError as exc:
+        raise CliError(str(exc))
+    if not parsed:
+        raise CliError("brak zakresów — ustaw GOVAI_LGW_DISCOVERY_SCOPES albo podaj --scopes")
+    scanner = discovery.AzureResourceGraphScanner(parsed)
+    if dry_run:
+        result = await scanner.scan()
+        return {"dry_run": True, "parts": discovery.to_parts(result)}
+    ident = _identity(cfg)
+    if not ident.enrolled:
+        raise CliError("bramka niezarejestrowana — użyj --dry-run albo najpierw enroll")
+    store, outbox = _store(cfg), Outbox(cfg.outbox_path)
+    conn = Connector(cfg, ident, store, outbox)
+    try:
+        return dict(await conn.run_discovery(scanner), dry_run=False)
+    finally:
+        await conn.stop()
+        outbox.close()
+
+
 # ── diagnostics ────────────────────────────────────────────────────────────────
 
 async def cmd_diagnostics(cfg: LgwSettings) -> dict:
@@ -359,6 +387,9 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("rotate-identity", help="rotacja kluczy bramki")
     v = sub.add_parser("verify-journal", help="weryfikacja łańcucha skrótów dziennika treści (z kotwicami platformy)")
     v.add_argument("--offline", action="store_true", help="bez pobierania kotwic z platformy")
+    o = sub.add_parser("discover", help="odkrywanie zasobów AI w Azure (tożsamość klienta, do platformy tylko metadane)")
+    o.add_argument("--dry-run", action="store_true", help="tylko wypisz wynik, nic nie wysyłaj do platformy")
+    o.add_argument("--scopes", help="nadpisanie GOVAI_LGW_DISCOVERY_SCOPES (po przecinku)")
     d = sub.add_parser("diagnostics", help="zrzut diagnostyczny (bez treści)")
     d.add_argument("--out", type=Path)
     return p
@@ -395,6 +426,13 @@ def main(argv: Optional[list[str]] = None) -> int:
                 print(f"  BŁĄD: {e}")
             print("Wynik: " + ("INTEGRALNOŚĆ POTWIERDZONA" if r["ok"] else "NIEZGODNOŚĆ — dziennik mógł zostać zmieniony"))
             return 0 if r["ok"] else 1
+        elif args.cmd == "discover":
+            r = asyncio.run(cmd_discover(cfg, args.dry_run, args.scopes))
+            if r["dry_run"]:
+                print(json.dumps(r["parts"], ensure_ascii=False, indent=2))
+                print("(dry-run — nic nie wysłano do platformy)", file=sys.stderr)
+            else:
+                print(f"Odkrywanie: zasobów {r['resources']}, błędów zakresów {r['errors']}, wysłano części {r['sent_parts']}")
         elif args.cmd == "diagnostics":
             r = asyncio.run(cmd_diagnostics(cfg))
             text = json.dumps(r, ensure_ascii=False, indent=2)

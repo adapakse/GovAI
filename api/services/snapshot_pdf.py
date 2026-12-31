@@ -26,7 +26,9 @@ _KPI_ORDER = ("systems_total", "systems_high", "systems_production", "risks_open
               "approvals_pending", "calls_total", "calls_blocked", "calls_pii", "cost_eur", "decisions",
               "regulatory_systems_affected", "regulatory_new_gaps", "regulatory_revalidate",
               "incidents_open", "incidents_critical", "incidents_material", "kri_breaches_open", "kri_critical",
-              "board_questions_open", "opinions_dissent", "governance_decisions", "commitments_open", "commitments_overdue")
+              "board_questions_open", "opinions_dissent", "governance_decisions", "commitments_open", "commitments_overdue",
+              "access_keys_overdue", "access_shared_keys", "access_keys_unused", "access_requests_pending",
+              "discovery_resources", "discovery_unmanaged", "discovery_monitored", "discovery_security_findings")
 
 
 def _s(name: str, **kw) -> ParagraphStyle:
@@ -253,6 +255,31 @@ def render(snap: dict[str, Any], *, org_name: str) -> bytes:
             el.append(_table(rows, [W*0.40, W*0.15, W*0.15, W*0.15, W*0.15], align_right_from=1))
         else:
             el.append(Paragraph(t("snapshots.pdf.none"), S["small"]))
+
+    # Tożsamości agentów (051): stan poświadczeń w liczbach (bez list kluczy)
+    acc = p.get("access")
+    if isinstance(acc, dict):
+        el.append(Paragraph(t("snapshots.pdf.access_title"), S["h2"]))
+        rows = [[t("snapshots.pdf.cols.indicator"), t("snapshots.pdf.cols.current")]]
+        for key, kpi in (("keys_overdue_rotation", "access_keys_overdue"), ("shared_keys", "access_shared_keys"),
+                         ("keys_unused", "access_keys_unused"), ("keys_without_owner", "access_keys_without_owner"),
+                         ("requests_pending", "access_requests_pending"), ("other_credentials", "access_other_credentials")):
+            rows.append([t(f"snapshots.kpi.{kpi}"), _num(float(acc.get(key) or 0))])
+        el.append(_table(rows, [W*0.75, W*0.25], align_right_from=1))
+
+    # Odkrywanie (052): pokrycie zasobów AI w skanowanych subskrypcjach — z zastrzeżeniem o kompletności
+    dis = p.get("discovery")
+    if isinstance(dis, dict):
+        el.append(Paragraph(t("snapshots.pdf.discovery_title"), S["h2"]))
+        cov = dis.get("coverage") or {}
+        rows = [[t("snapshots.pdf.cols.indicator"), t("snapshots.pdf.cols.current")]]
+        rows.append([t("snapshots.kpi.discovery_resources"), _num(float(dis.get("resources") or 0))])
+        for c in ("unmanaged", "known", "monitored", "controlled"):
+            rows.append([t(f"snapshots.pdf.discovery_coverage.{c}"), _num(float(cov.get(c) or 0))])
+        rows.append([t("snapshots.pdf.discovery_systems_without_resource"), _num(float(dis.get("systems_without_resource") or 0))])
+        rows.append([t("snapshots.kpi.discovery_security_findings"), _num(float(dis.get("security_findings") or 0))])
+        el.append(_table(rows, [W*0.75, W*0.25], align_right_from=1))
+        el.append(Paragraph(t("snapshots.pdf.discovery_disclaimer"), S["small"]))
 
     # Ład (047): pytania i odpowiedzi, opinie niezależne, decyzje i zobowiązania; dopisek o uchwałach
     gov = p.get("governance")

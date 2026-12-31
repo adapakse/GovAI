@@ -14,6 +14,12 @@
     "cto": "CTO / IT"
   },
   "kpi": {
+    "access_keys_overdue": "API-Schlüssel zur Rotation fällig",
+    "access_keys_unused": "Seit 30 Tagen ungenutzte Schlüssel",
+    "access_keys_without_owner": "Schlüssel ohne technisch Verantwortlichen",
+    "access_other_credentials": "Weitere Berechtigungsnachweise (Zertifikate, Workload-Identitäten)",
+    "access_requests_pending": "Anträge auf Zugriffserweiterung",
+    "access_shared_keys": "Von allen Agenten geteilte Schlüssel",
     "actions_critical": "Kritische Maßnahmen",
     "actions_open": "Offene Maßnahmen",
     "actions_overdue": "Überfällige Maßnahmen",
@@ -26,6 +32,10 @@
     "commitments_overdue": "Überfällige Zusagen",
     "cost_eur": "Kosten (EUR)",
     "decisions": "Entscheidungen im Zeitraum",
+    "discovery_monitored": "Vom Gateway überwachte KI-Ressourcen",
+    "discovery_resources": "Erkannte KI-Ressourcen",
+    "discovery_security_findings": "KI-Ressourcen mit öffentlichem Zugriff und Schlüssel",
+    "discovery_unmanaged": "Nicht verwaltete KI-Ressourcen",
     "evidence_current": "Aktuelle Nachweise",
     "evidence_expiring": "Nachweise ablaufend/abgelaufen",
     "evidence_review": "Nachweise zur Prüfung",
@@ -143,6 +153,7 @@
     }
   },
   "pdf": {
+    "access_title": "Zugriff der Agenten (Identitäten und Berechtigungsnachweise)",
     "actions_title": "Abhilfemaßnahmen",
     "approvals_title": "Anträge, die auf Entscheidung warten",
     "by_risk": "Nach Risiko",
@@ -192,6 +203,15 @@
     "commitments_title": "Zusagen",
     "compared": "Vergleich mit dem vorherigen Snapshot dieser Ansicht.",
     "decisions_title": "Entscheidungen im Zeitraum",
+    "discovery_coverage": {
+      "controlled": "Kontrolliert",
+      "known": "Bekannt",
+      "monitored": "Überwacht",
+      "unmanaged": "Nicht verwaltet"
+    },
+    "discovery_disclaimer": "Die Erkennung umfasst nur die vom lokalen Gateway des Kunden gescannten Abonnements und belegt nicht die Vollständigkeit des Inventars.",
+    "discovery_systems_without_resource": "KI-Systeme ohne erkannte Ressource",
+    "discovery_title": "Erkennung von KI-Ressourcen (gescannte Abonnements)",
     "evidence_title": "Ablaufende oder abgelaufene Nachweise",
     "first": "Erster Snapshot dieser Ansicht — kein Vergleich.",
     "footer": "Erstellt mit GOVai aus Snapshot {id} (Zeitraum {period} Tage). Das Dokument gibt den Stand am Tag der Speicherung wieder; Snapshots können nicht bearbeitet werden.",

@@ -5,6 +5,7 @@ import logging
 from typing import Optional
 
 from fastapi import APIRouter, Depends, HTTPException, Query, WebSocket, WebSocketDisconnect, status
+from redis.exceptions import ConnectionError as RedisConnectionError, TimeoutError as RedisTimeoutError
 from dependencies.auth import CurrentUser, authenticate_token, get_current_user
 from i18n import t
 from repositories import dashboard_repository as dashboard_repo
@@ -106,7 +107,6 @@ async def live_feed(websocket: WebSocket):
         except RuntimeError:
             pass   # klient już rozłączony
         return
-    await websocket.send_json({"type": "ready"})
 
     if _redis is None:
         await websocket.send_json({"type": "error", "message": t("dashboard.errors.redis_unavailable")})
@@ -121,6 +121,9 @@ async def live_feed(websocket: WebSocket):
         "audit:new_call", "audit:blocked", "audit:error",
         "oversight:pending", "oversight:escalated",
     )))
+    # "ready" dopiero po subskrypcji: zdarzenie opublikowane między uwierzytelnieniem a subskrypcją przepadało
+    # (wyścig widoczny w test_oversight_ttl, CI #119)
+    await websocket.send_json({"type": "ready"})
 
     try:
         async for message in pubsub.listen():
@@ -144,9 +147,19 @@ async def live_feed(websocket: WebSocket):
                 })
     except WebSocketDisconnect:
         pass
+    except (RedisConnectionError, RedisTimeoutError, OSError) as exc:
+        # Redis zerwał połączenie (restart, okno INT) — zamknięcie kanału 1011 bez tracebacku; panel łączy się ponownie
+        logger.warning("Kanał na żywo: utracono połączenie z Redis (%s) — zamykam WebSocket", type(exc).__name__)
+        try:
+            await websocket.close(code=status.WS_1011_INTERNAL_ERROR)
+        except Exception:
+            pass
     finally:
-        await pubsub.unsubscribe()
-        await pubsub.aclose()
+        try:
+            await pubsub.unsubscribe()
+            await pubsub.aclose()
+        except Exception:
+            pass   # połączenie z Redis już nie istnieje
 
 
 def _row_to_dict(row) -> dict:

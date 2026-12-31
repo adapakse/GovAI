@@ -165,6 +165,30 @@ INSERT_FOREIGN = {
     "user_recovery_codes": ("INSERT INTO user_recovery_codes (tenant_id, user_id, code_hash) "
                             "VALUES ($1, (SELECT id FROM users LIMIT 1), 'x')", ()),
     "auth_events": ("INSERT INTO auth_events (tenant_id, method, result) VALUES ($1, 'password', 'failed')", ()),
+    # uprawnienia narzędzi (050) — FK złożony do agenta innej organizacji też musi paść na RLS
+    "agent_tool_policies": ("INSERT INTO agent_tool_policies (tenant_id, agent_id, tool_name, access, decision) "
+                            "VALUES ($1, (SELECT id FROM agents LIMIT 1), 'rls-x', 'read', 'allow')", ()),
+    "tool_policy_changes": ("INSERT INTO tool_policy_changes (tenant_id, agent_id, change) "
+                            "VALUES ($1, (SELECT id FROM agents LIMIT 1), '{}'::jsonb)", ()),
+    # tożsamości agentów (051)
+    "agent_credentials": ("INSERT INTO agent_credentials (tenant_id, agent_id, kind, name, issuer, subject) "
+                          "VALUES ($1, (SELECT id FROM agents LIMIT 1), 'workload_identity', 'rls-x', 'i', 's')", ()),
+    "access_change_requests": ("INSERT INTO access_change_requests (tenant_id, agent_id, kind, change) "
+                               "VALUES ($1, (SELECT id FROM agents LIMIT 1), 'models', '{}'::jsonb)", ()),
+    "access_events": ("INSERT INTO access_events (tenant_id, kind) VALUES ($1, 'key_issued')", ()),
+    # odkrywanie systemów AI (052)
+    "discovery_runs": ("INSERT INTO discovery_runs (id, tenant_id) VALUES (gen_random_uuid(), $1)", ()),
+    "discovered_resources": ("INSERT INTO discovered_resources (tenant_id, resource_id, resource_type, name) "
+                             "VALUES ($1, '/subscriptions/x/rls-x', 'microsoft.search/searchservices', 'rls-x')", ()),
+    # integracje (053)
+    "webhook_endpoints": ("INSERT INTO webhook_endpoints (tenant_id, name, url, event_types, secret_encrypted, secret_last4) "
+                          "VALUES ($1, 'x', 'https://x.test', ARRAY['*'], 'x', 'xxxx')", ()),
+    "siem_connectors": ("INSERT INTO siem_connectors (tenant_id, kind) VALUES ($1, 'sentinel')", ()),
+    "integration_events": ("INSERT INTO integration_events (tenant_id, id, type, severity, occurred_at, source) "
+                           "VALUES ($1, gen_random_uuid(), 'x', 'info', NOW(), 'x')", ()),
+    "integration_audit": ("INSERT INTO integration_audit (tenant_id, action, target_type) VALUES ($1, 'x', 'x')", ()),
+    "integration_cursors": ("INSERT INTO integration_cursors (tenant_id, source, last_ts) VALUES ($1, 'x', NOW())", ()),
+    "integration_watch": ("INSERT INTO integration_watch (tenant_id, key, state) VALUES ($1, 'x', 'x')", ()),
 }
 
 

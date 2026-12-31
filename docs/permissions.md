@@ -81,3 +81,21 @@ routery już z niego nie korzystają.
 (`/sso/*`). W szablonach: `partner`, `it_admin` (kancelaria), `cto`, `org_admin` (bank). MFA własnego konta
 (`/auth/mfa/*`) nie wymaga uprawnień; wymuszenie MFA dla organizacji to ustawienie `security.require_mfa`
 (zmiana: `settings.edit`). Szczegóły: `docs/sso-mfa.md`.
+
+## Uprawnienia narzędzi (050)
+
+`tools.manage` — składanie wniosków o zmianę polityki narzędzi agenta i trybu (off / monitor / enforce);
+`tools.approve` — akceptacja i odrzucanie wniosków (zawsze przez osobę inną niż autor, poza organizacją demo
+z dopuszczoną samoakceptacją). Szablony: partner kancelarii i administrator IT — oba; compliance officer — `tools.approve`;
+bank: CTO — oba, CRO — `tools.approve`. Szczegóły: `docs/tool-permissions.md`.
+
+Tożsamości agentów (051) nie dodają uprawnień: poświadczenia (rotacja, zawieszenie, unieważnienie, certyfikaty,
+tożsamości obciążeń) — `api_keys.manage`; wnioski o rozszerzenie dostępu (aktywacja klucza agenta produkcyjnego,
+nowe modele, łagodniejszy tryb PII) zatwierdza `tools.approve` (osoba inna niż autor). Szczegóły: `docs/agent-identities.md`.
+
+## Integracje (053)
+
+`integrations.manage` — webhooki zdarzeń (odbiorcy, sekrety podpisu, historia dostarczeń, ponowienia) i konektor
+Microsoft Sentinel (`/integrations/*`); dostaje też powiadomienie o automatycznym wyłączeniu odbiorcy. Szablony:
+partner i administrator IT (kancelaria), CTO / IT / CISO (bank). Ustawienie `integrations.allow_private_targets`
+(adresy prywatne i HTTP — tylko instancje dedykowane) zmienia wyłącznie super-admin. Szczegóły: `docs/integrations.md`.

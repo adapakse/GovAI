@@ -113,6 +113,7 @@
       "missing_messages": "no messages",
       "model_not_allowed": "model {model} not in the allowed list",
       "no_eligible_provider": "no provider for model {model} at this sensitivity level",
+      "tool_not_allowed": "tool “{tool}” forced but not allowed",
       "unknown_agent": "unknown agent"
     },
     "resultTitle": "Gateway decision step by step",
@@ -147,6 +148,10 @@
       "request": "Request",
       "routing": "Provider selection",
       "sensitivity": "Data sensitivity",
+      "tools": "Tools",
+      "toolsApproval": "requires approval: {list}",
+      "toolsDetail": "mode {mode} · declared: {count}",
+      "toolsRemoved": "removed when enforcing: {list}",
       "wouldBlock": "would block in shadow mode"
     },
     "system": "System message (optional)",

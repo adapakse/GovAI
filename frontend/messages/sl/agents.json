@@ -55,10 +55,12 @@
       "totalCost": "Skupni strošek"
     },
     "tabs": {
+      "access": "Dostop",
       "compliance": "Skladnost z AI Act",
       "registry": "Register",
       "registryWithCount": "Register ({count} prijavljenih)",
-      "stats": "Statistika 30 dni"
+      "stats": "Statistika 30 dni",
+      "tools": "Orodja"
     }
   },
   "featureRules": {

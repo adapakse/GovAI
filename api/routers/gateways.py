@@ -255,7 +255,7 @@ async def bundle_public_key():
 
 # ── Polecenia dla bramki (E2.3) ────────────────────────────────────────────────
 
-COMMANDS = {"reload", "restart", "flush", "set_log_level", "diagnostics"}
+COMMANDS = {"reload", "restart", "flush", "set_log_level", "diagnostics", "discovery_scan"}
 LOG_LEVELS = {"DEBUG", "INFO", "WARNING", "ERROR"}
 
 

@@ -1,0 +1,14 @@
+{
+  "errors": {
+    "event_types_required": "Wybierz co najmniej jeden typ zdarzeń.",
+    "not_found": "Nie znaleziono integracji.",
+    "secret_box_missing": "Szyfrowanie sekretów nie jest skonfigurowane na tej instancji.",
+    "secret_required": "Podaj client secret aplikacji Entra.",
+    "sentinel_not_configured": "Konektor Microsoft Sentinel nie jest skonfigurowany.",
+    "target_https_required": "Adres docelowy musi używać HTTPS.",
+    "target_invalid_url": "Nieprawidłowy adres docelowy.",
+    "target_private_target": "Adres docelowy wskazuje sieć prywatną lub lokalną — niedozwolone.",
+    "target_unresolvable": "Nie można rozwiązać nazwy adresu docelowego.",
+    "unknown_event_type": "Nieznany typ zdarzenia: {type}."
+  }
+}

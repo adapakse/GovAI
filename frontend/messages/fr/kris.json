@@ -22,9 +22,12 @@
     "error_ratio": "Taux d’erreurs",
     "evidence_expired": "Preuves expirées",
     "high_risk_without_validation": "Systèmes à haut risque sans validation",
+    "keys_overdue_rotation": "Clés API à renouveler",
     "oversight_pending_age_h": "Plus ancien dossier de supervision en attente (h)",
     "pii_detections": "Détections de PII",
-    "providers_without_failover": "Agents sans plan de bascule (fournisseurs)"
+    "providers_without_failover": "Agents sans plan de bascule (fournisseurs)",
+    "tools_unreviewed_write_execute": "Outils d’agents sans revue",
+    "unmanaged_ai_resources": "Ressources d’IA non gérées"
   },
   "cols": {
     "breaches30": "Dépassements 30 jours",

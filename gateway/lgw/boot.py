@@ -59,6 +59,11 @@ def build() -> tuple[BundleConfigSource, OutboxEventSink, Connector, Identity]:
             # Proces bezstanowy: zakończenie = restart przez orkiestrator (compose restart: always / K8s)
             import os, signal
             os.kill(os.getpid(), signal.SIGTERM); return {"restarting": True}
+        if name == "discovery_scan":
+            # Odkrywanie systemów AI (3c): skan na żądanie z panelu — tylko gdy klient włączył odkrywanie
+            if not cfg.discovery_enabled:
+                return {"ignored": "discovery_disabled"}
+            return await connector.run_discovery()
         if name == "oversight_decision":
             # Decyzja recenzenta z Core (E4.2) — do lokalnego dziennika (podgląd i GET /v1/oversight/{id}).
             oid, action = str(params.get("oversight_id") or ""), str(params.get("action") or "")

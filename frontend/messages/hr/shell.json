@@ -24,6 +24,7 @@
     "title": "Moje postavke"
   },
   "nav": {
+    "access": "Pristup agenata",
     "admin": "Administracija",
     "agents": "Agenti",
     "apiKeys": "API ključevi",
@@ -35,8 +36,10 @@
     "dashboard": "Nadzorna ploča",
     "decisions": "Odluke",
     "demo": "Simulator",
+    "discovery": "Otkrivanje UI",
     "gateways": "Pristupnici",
     "incidents": "Incidenti",
+    "integrations": "Integracije",
     "kris": "Pokazatelji rizika",
     "mySettings": "Moje postavke",
     "notifications": "Obavijesti",
@@ -50,6 +53,7 @@
     "systems": "AI sustavi",
     "tenants": "Organizacije",
     "threads": "Niti",
+    "tools": "Dopuštenja alata",
     "usage": "Potrošnja",
     "users": "Korisnici",
     "workspaces": "Radni prostori uloga"

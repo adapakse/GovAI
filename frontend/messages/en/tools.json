@@ -1,0 +1,103 @@
+{
+  "access": {
+    "execute": "execute",
+    "read": "read",
+    "write": "write"
+  },
+  "addTool": "Add tool",
+  "agentsTitle": "Agents",
+  "approve": "Approve",
+  "cancel": "Withdraw",
+  "change": {
+    "default": "outside policy: {to}",
+    "mode": "mode: {from} → {to}",
+    "remove": "removal: {list}"
+  },
+  "changesTitle": "Requests and approval history",
+  "cols": {
+    "access": "Access",
+    "agent": "Agent",
+    "approved": "Approved",
+    "called": "Calls",
+    "decision": "Decision",
+    "declared": "Declarations",
+    "inPolicy": "In policy",
+    "lastSeen": "Last seen",
+    "note": "Note",
+    "pending": "Requests",
+    "policies": "Entries",
+    "tool": "Tool",
+    "wouldBlock": "Would be blocked"
+  },
+  "decidedBy": "decided by {name}",
+  "decisions": {
+    "allow": "allowed",
+    "approval_required": "requires approval",
+    "deny": "denied"
+  },
+  "defaultLabel": "Tool outside the policy",
+  "defaults": {
+    "allow": "allowed",
+    "deny": "blocked"
+  },
+  "edit": "Change",
+  "enforceOldGateways": "Older local gateways (< {version}) will not apply the block.",
+  "enforceWarning": "With enforcement on, {count} tool uses from the last {days} days would have been blocked.",
+  "fromObservation": "from observed traffic",
+  "justification": "Justification",
+  "loading": "Loading…",
+  "mode": "Mode",
+  "modeHint": {
+    "enforce": "The gateway removes disallowed tools from the request before it reaches the model and blocks responses in which the model calls a disallowed tool.",
+    "monitor": "The gateway blocks nothing — it records in the audit log which tools would be removed or blocked. Use this to build the policy before enforcing it.",
+    "off": "The gateway does not evaluate this agent’s tools."
+  },
+  "modeHintShort": {
+    "enforce": "blocking",
+    "monitor": "flagging only",
+    "off": "no tool evaluation"
+  },
+  "modes": {
+    "enforce": "Enforcing",
+    "monitor": "Monitoring",
+    "off": "Off"
+  },
+  "no": "no",
+  "noChange": "no change",
+  "noChanges": "No requests.",
+  "noObserved": "The agent declared no tools in this period.",
+  "noPolicy": "No entries — in monitoring mode every tool is allowed.",
+  "noUnreviewed": "All tools have been reviewed.",
+  "notApproved": "not approved",
+  "observedHint": "The “Would be blocked” column covers the last {days} days.",
+  "observedLabel": "observed",
+  "observedNote": "The gateway sees tool declarations and the model’s tool calls, but not the action executed in the application — tools are labelled “observed”.",
+  "observedTitle": "Tools in traffic (last {days} days)",
+  "outdatedGateways": "Local gateways older than {version} ignore the tool policy: {list}.",
+  "overviewSubtitle": "Agent modes, pending requests and unreviewed tools across the organisation.",
+  "overviewTitle": "Tool permissions",
+  "pendingTitle": "Pending requests",
+  "policy": "Tool policy",
+  "policyFromObserved": "Build policy from observations",
+  "reasons": {
+    "not_in_policy": "not in policy",
+    "write_execute_unapproved": "write/execute without approval"
+  },
+  "reject": "Reject",
+  "remove": "Remove",
+  "requestHint": "The change takes effect after approval by another person with approval rights.",
+  "requestTitle": "Change request",
+  "requestedBy": "requested by {name}",
+  "status": {
+    "approved": "approved",
+    "cancelled": "withdrawn",
+    "pending": "pending",
+    "rejected": "rejected"
+  },
+  "submit": "Submit request",
+  "toolsCount": "{n} tools",
+  "unreviewedCount": "{n} unreviewed tools",
+  "unreviewedHint": "Called by models without a policy entry (access unknown) or with write/execute allowed without approval.",
+  "unreviewedTitle": "Unreviewed tools",
+  "yes": "yes"
+}

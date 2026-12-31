@@ -55,10 +55,12 @@
       "totalCost": "Общая стоимость"
     },
     "tabs": {
+      "access": "Доступ",
       "compliance": "Соответствие AI Act",
       "registry": "Реестр",
       "registryWithCount": "Реестр (задекларировано: {count})",
-      "stats": "Статистика за 30 дней"
+      "stats": "Статистика за 30 дней",
+      "tools": "Инструменты"
     }
   },
   "featureRules": {

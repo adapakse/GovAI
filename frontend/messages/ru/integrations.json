@@ -1,0 +1,159 @@
+{
+  "audit": {
+    "actions": {
+      "sentinel_disabled": "Коннектор Sentinel отключён",
+      "sentinel_saved": "Коннектор Sentinel сохранён",
+      "sentinel_tested": "Коннектор Sentinel проверен",
+      "webhook_created": "Добавлен получатель вебхука",
+      "webhook_deleted": "Удалён получатель вебхука",
+      "webhook_delivery_retried": "Доставка повторена",
+      "webhook_secret_rotated": "Новый секрет вебхука",
+      "webhook_tested": "Вебхук проверен",
+      "webhook_updated": "Изменён получатель вебхука"
+    },
+    "title": "Изменения настроек"
+  },
+  "cards": {
+    "delivered24h": "Доставлено (24 ч)",
+    "disabled": "Отключены",
+    "failed24h": "Неудачно (24 ч)",
+    "pending": "В очереди",
+    "webhooks": "Получатели вебхуков"
+  },
+  "catalog": {
+    "hint": "Нажмите на тип, чтобы увидеть пример конверта события.",
+    "title": "Типы событий"
+  },
+  "deliveries": {
+    "cols": {
+      "attempts": "Попытки",
+      "result": "Результат",
+      "status": "Состояние",
+      "time": "Время",
+      "type": "Тип"
+    },
+    "next": "следующая попытка {at}",
+    "none": "Доставок нет.",
+    "queued": "Доставка снова в очереди.",
+    "retry": "Повторить",
+    "status": {
+      "cancelled": "отменено",
+      "delivered": "доставлено",
+      "failed": "неудачно",
+      "pending": "в очереди"
+    },
+    "test": "тест"
+  },
+  "form": {
+    "allTypes": "Все типы событий",
+    "create": "Добавить получателя",
+    "created": "Получатель добавлен — скопируйте секрет подписи.",
+    "eventTypes": "Типы событий",
+    "httpsOnly": "Разрешены только публичные адреса HTTPS — частные и локальные адреса отклоняются (защита от SSRF).",
+    "minSeverity": "Минимальная важность",
+    "name": "Название",
+    "newTitle": "Новый получатель",
+    "privateAllowed": "Этот экземпляр допускает частные адреса и HTTP (выделенный экземпляр).",
+    "url": "Адрес (HTTPS)"
+  },
+  "secret": {
+    "done": "Я сохранил секрет",
+    "hint": "Скопируйте сейчас — повторно он показан не будет. Получатель проверяет им заголовок X-GovAI-Signature (HMAC-SHA256).",
+    "title": "Секрет подписи для «{name}»"
+  },
+  "sentinel": {
+    "allTypes": "Все типы событий",
+    "disable": "Отключить экспорт",
+    "docs": "Шаблон создания DCE, DCR и таблицы и примеры запросов KQL: docs/integrations-sentinel.md.",
+    "enabled": "Экспорт включён",
+    "fields": {
+      "authority_host": "Сервер входа (необязательно)",
+      "client_id": "Идентификатор приложения (client ID)",
+      "client_secret": "Секрет клиента",
+      "dce_url": "Конечная точка сбора данных (DCE)",
+      "dcr_immutable_id": "Неизменяемый идентификатор DCR",
+      "entra_tenant_id": "Идентификатор клиента Entra",
+      "stream_name": "Поток"
+    },
+    "hint": "Экспортирует события в таблицу GovAIEvents_CL рабочей области Log Analytics через Logs Ingestion API (DCE + DCR). Приложению Entra в вашем клиенте нужна роль «Monitoring Metrics Publisher» на правиле сбора данных.",
+    "lastError": "Последняя ошибка: {error} ({at})",
+    "lastSuccess": "Последняя успешная отправка: {at}",
+    "save": "Сохранить",
+    "saved": "Настройки сохранены.",
+    "secretSet": "задан (…{last4}) — введите, чтобы изменить",
+    "state": "Состояние: {state} · отправлено событий: {sent}",
+    "test": "Проверить подключение",
+    "testFailed": "Проверка не пройдена: {error}",
+    "testOk": "Подключение работает — тестовое событие отправлено.",
+    "title": "Microsoft Sentinel"
+  },
+  "severity": {
+    "critical": "критическая",
+    "high": "высокая",
+    "info": "информационная",
+    "low": "низкая",
+    "medium": "средняя"
+  },
+  "status": {
+    "disabled_gone": "отключён (410 Gone)",
+    "disabled_manual": "отключён",
+    "disabled_too_many_failures": "отключён после сбоев",
+    "enabled": "включён"
+  },
+  "subtitle": "Вебхуки событий для ITSM, автоматизации и собственных SIEM, а также экспорт в Microsoft Sentinel. Передаются только метаданные — без содержимого промптов и ответов и без секретов.",
+  "title": "Интеграции",
+  "types": {
+    "access_change_approved": "Расширение доступа одобрено",
+    "access_change_rejected": "Расширение доступа отклонено",
+    "access_change_requested": "Запрошено расширение доступа агента",
+    "call_blocked": "Вызов заблокирован шлюзом",
+    "call_pii_detected": "В вызове обнаружены персональные данные",
+    "credential_revoked": "Ключ API отозван",
+    "credential_rotated": "Ключ API заменён",
+    "credential_suspended": "Ключ API приостановлен",
+    "gateway_offline": "Локальный шлюз офлайн (2 ч)",
+    "gateway_online": "Локальный шлюз снова онлайн",
+    "gateway_stale": "Локальный шлюз без связи (15 мин)",
+    "incident_closed": "Инцидент закрыт",
+    "incident_escalated": "Инцидент эскалирован",
+    "incident_opened": "Зарегистрирован инцидент",
+    "incident_updated": "Инцидент изменён",
+    "integration_test": "Тестовое событие",
+    "kri_breach_opened": "Превышен порог индикатора риска",
+    "kri_breach_resolved": "Превышение индикатора риска завершено",
+    "lifecycle_request_decided": "По запросу принято решение",
+    "lifecycle_request_submitted": "Запрошена смена этапа системы ИИ",
+    "oversight_decided": "Решение человеческого надзора",
+    "oversight_pending": "Дело ожидает решения человека",
+    "provider_health_changed": "Изменилось состояние поставщика",
+    "regulatory_release_applied": "Применён выпуск каталога требований",
+    "tool_policy_changed": "Изменена политика инструментов агента"
+  },
+  "warnings": {
+    "attention": "Некоторые получатели отключены или имеют неудачные доставки — проверьте историю доставок."
+  },
+  "webhooks": {
+    "cols": {
+      "events": "События",
+      "last": "Последняя доставка",
+      "name": "Получатель",
+      "status": "Состояние"
+    },
+    "confirmDelete": "Удалить получателя «{name}» вместе с историей доставок?",
+    "delete": "Удалить",
+    "deliveries": "Доставки",
+    "disable": "Отключить",
+    "enable": "Включить",
+    "failures": "сбоев подряд: {n}",
+    "hint": "GOVai отправляет события методом POST (JSON, конверт govai.event.v1) с подписью HMAC. Доставка как минимум один раз: получатель распознаёт повторы по X-GovAI-Event-Id. Повторы до 24 ч; ответ 410 отключает получателя.",
+    "minSeverity": "важность от: {severity}",
+    "none": "Получателей вебхуков нет.",
+    "pending": "в очереди: {n}",
+    "rotate": "Новый секрет",
+    "test": "Тест",
+    "testFailed": "Тестовое событие не доставлено: {error}",
+    "testOk": "Тестовое событие доставлено.",
+    "title": "Вебхуки",
+    "typesCount": "типов событий: {n}"
+  }
+}

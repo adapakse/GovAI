@@ -1,0 +1,159 @@
+{
+  "actions": {
+    "addCredential": "Dodaj poświadczenie",
+    "approve": "Zatwierdź",
+    "hide": "Ukryj",
+    "reactivate": "Przywróć",
+    "reject": "Odrzuć",
+    "revoke": "Unieważnij",
+    "rotate": "Rotuj",
+    "suspend": "Zawieś"
+  },
+  "activityTitle": "Aktywność według poświadczenia (30 dni)",
+  "cols": {
+    "blocked": "Zablokowane",
+    "calls": "Wywołania",
+    "credential": "Poświadczenie",
+    "gateway": "Bramka",
+    "last": "Ostatnio"
+  },
+  "credentialsHint": "Klucze API działają w bramce. Certyfikaty i tożsamości obciążeń to rejestr — bramka zacznie je weryfikować w kolejnym etapie.",
+  "credentialsTitle": "Poświadczenia",
+  "effective": {
+    "approvalNotRequired": "Rozszerzenie dostępu bez akceptacji drugiej osoby (według ustawień organizacji i cyklu życia)",
+    "approvalRequired": "Rozszerzenie dostępu wymaga akceptacji drugiej osoby",
+    "budget": "Budżet",
+    "default": "domyślny",
+    "featureRules": "Reguły funkcji",
+    "maxSensitivity": "Maks. poziom wrażliwości danych",
+    "models": "Dozwolone modele",
+    "oversight": "nadzór człowieka",
+    "owner": "Właściciel techniczny",
+    "pii": "Ochrona danych osobowych",
+    "piiProfile": "profil PII",
+    "providers": "Dostawcy",
+    "stage": "Etap",
+    "title": "Uprawnienia efektywne",
+    "tools": "Narzędzia",
+    "toolsValue": "tryb {mode} · {total} w polityce · {we} zapis/wykonanie"
+  },
+  "events": {
+    "credential_added": "Dodano poświadczenie",
+    "credential_revoked": "Unieważniono poświadczenie",
+    "key_issued": "Wydano klucz API",
+    "key_pending": "Klucz API czeka na akceptację",
+    "key_reactivated": "Przywrócono klucz API",
+    "key_revoked": "Unieważniono klucz API",
+    "key_rotated": "Rotacja klucza API",
+    "key_suspended": "Zawieszono klucz API",
+    "lifecycle_approved": "Zatwierdzono zmianę etapu",
+    "lifecycle_cancelled": "Wycofano wniosek o etap",
+    "lifecycle_pending": "Wniosek o zmianę etapu",
+    "lifecycle_rejected": "Odrzucono zmianę etapu",
+    "models_changed": "Zmiana modeli",
+    "pii_changed": "Zmiana trybu ochrony danych",
+    "request_approved": "Zatwierdzono wniosek o dostęp",
+    "request_cancelled": "Wycofano wniosek o dostęp",
+    "request_rejected": "Odrzucono wniosek o dostęp",
+    "request_submitted": "Złożono wniosek o rozszerzenie dostępu",
+    "tools_approved": "Zatwierdzono politykę narzędzi",
+    "tools_cancelled": "Wycofano wniosek o narzędzia",
+    "tools_pending": "Wniosek o politykę narzędzi",
+    "tools_rejected": "Odrzucono politykę narzędzi"
+  },
+  "findings": {
+    "agent_no_owner": "Agent nie ma właściciela technicznego",
+    "key_no_expiry": "Klucz {key}… nie ma daty wygaśnięcia",
+    "key_no_owner": "Klucz {key}… nie ma właściciela technicznego",
+    "key_overdue_rotation": "Klucz {key}… starszy niż {days} dni bez rotacji",
+    "key_shared_all_agents": "Klucz {key}… bez przypisanego agenta — może wywołać każdego agenta organizacji",
+    "key_unused": "Klucz {key}… nieużywany od ponad 30 dni",
+    "model_unused": "Model {model} dozwolony, ale nieużywany od 30 dni",
+    "privileged_without_oversight": "Agent produkcyjny ma dostęp do danych uprzywilejowanych bez nadzoru człowieka",
+    "tools_write_execute_monitor": "{count} narzędzi zapisu/wykonania, a polityka narzędzi jest tylko obserwowana"
+  },
+  "findingsTitle": "Najmniejsze uprawnienia — ustalenia",
+  "form": {
+    "name": "Nazwa",
+    "thumbprint": "Odcisk SHA-256 certyfikatu"
+  },
+  "historyTitle": "Historia dostępu",
+  "hosted": "bramka hostowana",
+  "jwt": "sesja panelu (JWT)",
+  "lastUsed": "ostatnio użyty",
+  "loading": "Ładowanie…",
+  "newKeyHint": "Skopiuj go teraz — nie zobaczysz go ponownie. Stary klucz działa jeszcze przez okres nakładania.",
+  "newKeyTitle": "Nowy klucz po rotacji ({prefix}…)",
+  "noFindings": "Bez uwag — dostęp zgodny z zasadą najmniejszych uprawnień.",
+  "none": "Brak.",
+  "notVerified": "niezweryfikowane przez bramkę",
+  "overview": {
+    "agentsTitle": "Agenci według ustaleń",
+    "critical": "Ustalenia krytyczne",
+    "findingsCount": "ustaleń: {n}",
+    "keys": "kluczy: {n}",
+    "major": "Ustalenia istotne",
+    "pending": "Wnioski do decyzji",
+    "rotation": "Klucze do rotacji",
+    "rotationSub": "starsze niż {days} dni",
+    "rotationTitle": "Klucze do rotacji",
+    "sharedTitle": "Klucze wspólne dla wszystkich agentów",
+    "subtitle": "Tożsamości i poświadczenia agentów: ustalenia najmniejszych uprawnień, klucze do rotacji, klucze wspólne i wnioski o rozszerzenie dostępu.",
+    "title": "Dostęp agentów"
+  },
+  "pendingTitle": "Wnioski o rozszerzenie dostępu",
+  "requestKinds": {
+    "key_activation": "Aktywacja klucza API",
+    "models": "Nowe modele",
+    "pii_mode": "Łagodniejszy tryb ochrony danych"
+  },
+  "sensitivity": {
+    "confidential": "poufne",
+    "internal": "wewnętrzne",
+    "privileged": "uprzywilejowane",
+    "public": "publiczne"
+  },
+  "severity": {
+    "critical": "krytyczne",
+    "major": "istotne",
+    "minor": "drobne"
+  },
+  "sources": {
+    "access": "dostęp",
+    "lifecycle": "cykl życia",
+    "tools": "narzędzia"
+  },
+  "stages": {
+    "assessment": "ocena",
+    "pilot": "pilot",
+    "production": "produkcja",
+    "proposed": "zgłoszony",
+    "rejected": "odrzucony",
+    "retired": "wycofany"
+  },
+  "status": {
+    "active": "aktywny",
+    "expired": "wygasły",
+    "pending": "czeka na akceptację",
+    "rejected": "odrzucony",
+    "revoked": "unieważniony",
+    "rotated": "zastąpiony",
+    "rotating": "w okresie nakładania",
+    "suspended": "zawieszony"
+  },
+  "suggest": {
+    "assign_owner": "Wskaż właściciela",
+    "bind_agent": "Przypisz klucz do agenta",
+    "enforce_tools": "Włącz egzekwowanie narzędzi",
+    "remove_model": "Usuń model z dozwolonych",
+    "require_oversight": "Włącz nadzór człowieka",
+    "revoke": "Unieważnij",
+    "rotate": "Rotuj klucz"
+  },
+  "types": {
+    "api_key": "Klucz API",
+    "client_certificate": "Certyfikat klienta",
+    "workload_identity": "Tożsamość obciążenia"
+  },
+  "viaRule": "przez regułę funkcji agenta {agent}"
+}

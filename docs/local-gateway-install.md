@@ -124,6 +124,7 @@ adresem (każda replika rejestruje się osobno, wspólny profil).
 | `apply <plik>` | **pakiet awaryjny** otrzymany od GovAI poza siecią (np. platforma niedostępna, a trzeba unieważnić klucz): plik podpisany kluczem platformy; pakiet innej organizacji/bramki, ze złym podpisem lub starszy niż bieżący jest odrzucany. Serwer widzi zmianę bez restartu. Kontener ma system plików tylko do odczytu (`docker cp` nie działa) — plik przez stdin: `docker compose exec -T lgw sh -c 'cat > /tmp/pakiet.json' < pakiet.json && docker compose exec lgw govai-lgw apply /tmp/pakiet.json` |
 | `export-outbox <plik>` | kopia oczekujących zdarzeń (tylko metadane) — do diagnostyki / ręcznego przekazania; outbox bez zmian |
 | `rotate-identity` | nowa para kluczy; żądanie podpisane starym kluczem + dowód nowym; stary klucz przestaje działać natychmiast, serwer przeładowuje tożsamość sam |
+| `discover [--dry-run] [--scopes …]` | odkrywanie zasobów AI w Azure klienta (≥ 0.5.0, §15); `--dry-run` wypisuje wynik lokalnie i niczego nie wysyła do platformy |
 | `diagnostics [--out plik]` | zrzut do zgłoszenia: wersje, ustawienia (bez sekretów), `status`, miejsce na dysku, osiągalność platformy, `health` serwera. **Nie zawiera treści** |
 
 ## 7. Praca bez łączności
@@ -225,3 +226,58 @@ idzie do platformy przez `/edge/v1` jak pozostałe; platforma przyjmuje je od ka
 oznacza wersje < 0.3.0 jako nieaktualne. Symulator polityk działa wyłącznie przez bramkę hostowaną (token panelu) —
 na tej samej konfiguracji organizacji, więc wynik dotyczy także bramki lokalnej. Aktualizacja: jak w §12
 (`docker compose pull && docker compose up -d`), bez zmian w konfiguracji klienta.
+
+## 14. Wydanie lgw-v0.4.0 — uprawnienia narzędzi (etap 3a)
+
+Bramka 0.4.0 egzekwuje politykę narzędzi agenta z pakietu (`tool_policy_mode`, `tool_default`, `tool_rules`) tym
+samym kodem co bramka hostowana: w trybie `enforce` usuwa narzędzia zabronione z żądania, blokuje wywołania
+niedozwolone w odpowiedzi i wysyła zdarzenia `tool_not_allowed` / `tool_call_not_allowed`. Starsze bramki
+ignorują politykę (jak tryb `off`) — dopóki żaden agent organizacji nie jest w `enforce`, aktualizacja nie jest
+pilna. Panel „Bramki” oznacza wersje < 0.4.0 jako nieaktualne, gdy organizacja ma agenta w `enforce`, a zakładka
+„Narzędzia” agenta ostrzega przy wniosku o włączenie `enforce`. Aktualizacja jak w §12: nowy obraz
+`ghcr.io/adapakse/govai-gateway:lgw-v0.4.0` (skrót z wydania), `helm upgrade` z wykresem 0.4.0.
+
+## 15. Wydanie lgw-v0.5.0 — odkrywanie systemów AI w Azure (etap 3c)
+
+Bramka 0.5.0 może skanować subskrypcje Azure klienta (Azure Resource Graph) i wysyłać do GOVai **wyłącznie metadane**
+zasobów AI (konta Azure OpenAI / AI Services z wdrożeniami modeli, obszary Azure ML / AI Foundry, AI Search, Bot
+Service) — nigdy klucze. Skan działa **tożsamością klienta**; GOVai nie dostaje żadnych poświadczeń Azure.
+Opis: `docs/ai-discovery.md`. Domyślnie wyłączone — bez tych kroków 0.5.0 działa jak 0.4.0.
+
+1. **Tożsamość zarządzana i federacja z kontem usługi bramki (AKS Workload Identity)** — klaster musi mieć włączone
+   OIDC issuer i Workload Identity:
+   ```sh
+   az identity create -g <rg> -n govai-lgw-discovery
+   CLIENT_ID=$(az identity show -g <rg> -n govai-lgw-discovery --query clientId -o tsv)
+   ISSUER=$(az aks show -g <rg-aks> -n <aks> --query oidcIssuerProfile.issuerUrl -o tsv)
+   az identity federated-credential create -g <rg> --identity-name govai-lgw-discovery -n govai-lgw \
+     --issuer "$ISSUER" --subject system:serviceaccount:<namespace>:govai-lgw --audience api://AzureADTokenExchange
+   ```
+   Jeśli bramka już używa Workload Identity do Azure OpenAI (`azure.workloadIdentity`), wystarczy ta sama tożsamość.
+   Na VM: tożsamość zarządzana VM; lokalnie: `az login` (DefaultAzureCredential).
+2. **Rola Reader** na subskrypcjach (albo grupie zarządzania) z zasobami AI:
+   ```sh
+   PRINCIPAL=$(az identity show -g <rg> -n govai-lgw-discovery --query principalId -o tsv)
+   az role assignment create --assignee-object-id "$PRINCIPAL" --assignee-principal-type ServicePrincipal \
+     --role Reader --scope /subscriptions/<id-subskrypcji>
+   ```
+   Reader nie daje dostępu do kluczy (`listKeys` wymaga innej roli) — bramka i tak ich nie pobiera.
+3. **Helm** (wartości profilu wdrożenia):
+   ```yaml
+   azure:
+     workloadIdentity:
+       enabled: true
+       clientId: "<CLIENT_ID>"
+   discovery:
+     enabled: true
+     scopes: ["<id-subskrypcji>", "managementGroups/<id>"]
+     intervalHours: 24
+   ```
+   Obraz `ghcr.io/adapakse/govai-gateway:lgw-v0.5.0` (skrót z wydania), `helm upgrade` z wykresem 0.5.0.
+4. **Sprawdzenie przed wysyłką** — co dokładnie wyjdzie do platformy:
+   ```sh
+   kubectl -n <namespace> exec govai-lgw-0 -- govai-lgw discover --dry-run
+   ```
+   Błąd `forbidden` przy zakresie = brak roli Reader; `credential_unavailable` = brak tożsamości w podzie.
+5. W panelu GOVai: **Odkrywanie AI** → „Skanuj teraz” (albo poczekaj na harmonogram). NetworkPolicy: wyjście do
+   `management.azure.com` i `login.microsoftonline.com` musi być dozwolone.

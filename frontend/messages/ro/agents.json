@@ -55,10 +55,12 @@
       "totalCost": "Cost total"
     },
     "tabs": {
+      "access": "Acces",
       "compliance": "Conformitate AI Act",
       "registry": "Registru",
       "registryWithCount": "Registru ({count} declarate)",
-      "stats": "Statistici 30 de zile"
+      "stats": "Statistici 30 de zile",
+      "tools": "Instrumente"
     }
   },
   "featureRules": {

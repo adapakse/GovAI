@@ -28,12 +28,14 @@ function isStale(g: Gateway): boolean {
 // Bramki starsze niż 0.3.0 nie mają odporności (2b: ponowienia, wyłącznik, przełączenie, zdarzenie provider_failover);
 // starsze niż 0.2.0 nie znają też etapów cyklu życia (034): system niezatwierdzony widzą jako zawieszonego,
 // ale etap „pilot” przepuszczają każdym kluczem — panel oznacza je do aktualizacji.
+// Z agentami w trybie enforce polityki narzędzi (050) minimum to 0.4.0 — starsze bramki ignorują politykę narzędzi.
 const LGW_MIN_LIFECYCLE_VERSION = [0, 3, 0];
-function isOutdated(version: string | null | undefined): boolean {
+const LGW_MIN_TOOLS_VERSION = [0, 4, 0];
+function isOutdated(version: string | null | undefined, min: number[] = LGW_MIN_LIFECYCLE_VERSION): boolean {
   const m = /(\d+)\.(\d+)\.(\d+)/.exec(version ?? '');
   if (!m) return false;
   const v = [Number(m[1]), Number(m[2]), Number(m[3])];
-  for (let i = 0; i < 3; i++) { if (v[i] !== LGW_MIN_LIFECYCLE_VERSION[i]) return v[i] < LGW_MIN_LIFECYCLE_VERSION[i]; }
+  for (let i = 0; i < 3; i++) { if (v[i] !== min[i]) return v[i] < min[i]; }
   return false;
 }
 
@@ -42,6 +44,11 @@ export default function GatewaysPage() {
   const tc = useTranslations('common');
   const fmt = useFormat();
   const { user } = useAuth();
+  // agenci w trybie enforce polityki narzędzi wymagają bramki ≥ 0.4.0
+  const [minVersion, setMinVersion] = useState<number[]>(LGW_MIN_LIFECYCLE_VERSION);
+  useEffect(() => {
+    api.tools.overview().then(o => { if ((o.by_mode.enforce ?? 0) > 0) setMinVersion(LGW_MIN_TOOLS_VERSION); }).catch(() => {});
+  }, []);
   const isOrgAdmin = user?.role === 'partner' || user?.role === 'it_admin';
 
   const [gateways, setGateways] = useState<Gateway[]>([]);
@@ -252,7 +259,7 @@ export default function GatewaysPage() {
                 <td className="px-4 py-3 text-xs text-mgray">{g.deployment_kind ?? '—'}</td>
                 <td className="px-4 py-3 text-xs text-mgray font-mono">
                   {g.gateway_version ?? '—'}
-                  {isOutdated(g.gateway_version) && <div className="text-xs text-orange-400 font-sans" title={t('outdatedHint')}>{t('outdated')}</div>}
+                  {isOutdated(g.gateway_version, minVersion) && <div className="text-xs text-orange-400 font-sans" title={t('outdatedHint')}>{t('outdated')}</div>}
                 </td>
                 <td className="px-4 py-3 text-xs text-mgray">{g.last_seen_at ? fmt.dateTime(g.last_seen_at) : '—'}</td>
                 <td className="px-4 py-3 text-xs text-mgray">{g.outbox_pending ?? '—'}</td>

@@ -1,0 +1,159 @@
+{
+  "actions": {
+    "addCredential": "Dodaj poverilnico",
+    "approve": "Odobri",
+    "hide": "Skrij",
+    "reactivate": "Znova aktiviraj",
+    "reject": "Zavrni",
+    "revoke": "Prekliči",
+    "rotate": "Rotiraj",
+    "suspend": "Začasno ustavi"
+  },
+  "activityTitle": "Dejavnost po poverilnicah (30 dni)",
+  "cols": {
+    "blocked": "Blokirani",
+    "calls": "Klici",
+    "credential": "Poverilnica",
+    "gateway": "Prehod",
+    "last": "Zadnji"
+  },
+  "credentialsHint": "Ključe API uveljavlja prehod. Potrdila in identitete delovnih obremenitev so register — prehod jih bo začel preverjati v naslednji fazi.",
+  "credentialsTitle": "Poverilnice",
+  "effective": {
+    "approvalNotRequired": "Razširitev dostopa brez odobritve druge osebe (glede na nastavitve organizacije in življenjski cikel)",
+    "approvalRequired": "Razširitev dostopa zahteva odobritev druge osebe",
+    "budget": "Proračun",
+    "default": "privzeti",
+    "featureRules": "Pravila funkcij",
+    "maxSensitivity": "Najvišja občutljivost podatkov",
+    "models": "Dovoljeni modeli",
+    "oversight": "človeški nadzor",
+    "owner": "Tehnični lastnik",
+    "pii": "Varstvo osebnih podatkov",
+    "piiProfile": "profil PII",
+    "providers": "Ponudniki",
+    "stage": "Faza",
+    "title": "Dejanske pravice",
+    "tools": "Orodja",
+    "toolsValue": "način {mode} · {total} v politiki · {we} pisanje/izvajanje"
+  },
+  "events": {
+    "credential_added": "Poverilnica dodana",
+    "credential_revoked": "Poverilnica preklicana",
+    "key_issued": "Izdan ključ API",
+    "key_pending": "Ključ API čaka na odobritev",
+    "key_reactivated": "Ključ API znova aktiviran",
+    "key_revoked": "Ključ API preklican",
+    "key_rotated": "Rotacija ključa API",
+    "key_suspended": "Ključ API začasno ustavljen",
+    "lifecycle_approved": "Sprememba faze odobrena",
+    "lifecycle_cancelled": "Zahteva za fazo umaknjena",
+    "lifecycle_pending": "Zahteva za spremembo faze",
+    "lifecycle_rejected": "Sprememba faze zavrnjena",
+    "models_changed": "Modeli spremenjeni",
+    "pii_changed": "Način varstva podatkov spremenjen",
+    "request_approved": "Zahteva za dostop odobrena",
+    "request_cancelled": "Zahteva za dostop umaknjena",
+    "request_rejected": "Zahteva za dostop zavrnjena",
+    "request_submitted": "Zahteva za razširitev dostopa",
+    "tools_approved": "Politika orodij odobrena",
+    "tools_cancelled": "Zahteva za orodja umaknjena",
+    "tools_pending": "Zahteva za politiko orodij",
+    "tools_rejected": "Politika orodij zavrnjena"
+  },
+  "findings": {
+    "agent_no_owner": "Agent nima tehničnega lastnika",
+    "key_no_expiry": "Ključ {key}… nima datuma poteka",
+    "key_no_owner": "Ključ {key}… nima tehničnega lastnika",
+    "key_overdue_rotation": "Ključ {key}… je starejši od {days} dni brez rotacije",
+    "key_shared_all_agents": "Ključ {key}… ni vezan na agenta — lahko pokliče katerega koli agenta organizacije",
+    "key_unused": "Ključ {key}… ni uporabljen že več kot 30 dni",
+    "model_unused": "Model {model} je dovoljen, a ni uporabljen 30 dni",
+    "privileged_without_oversight": "Agent v produkciji dostopa do privilegiranih podatkov brez človeškega nadzora",
+    "tools_write_execute_monitor": "{count} orodij za pisanje/izvajanje, politika orodij pa je le opazovana"
+  },
+  "findingsTitle": "Najmanjše pravice — ugotovitve",
+  "form": {
+    "name": "Ime",
+    "thumbprint": "Prstni odtis SHA-256 potrdila"
+  },
+  "historyTitle": "Zgodovina dostopa",
+  "hosted": "gostujoči prehod",
+  "jwt": "seja plošče (JWT)",
+  "lastUsed": "zadnja uporaba",
+  "loading": "Nalaganje …",
+  "newKeyHint": "Kopirajte ga zdaj — ne boste ga več videli. Stari ključ še deluje v obdobju prekrivanja.",
+  "newKeyTitle": "Nov ključ po rotaciji ({prefix}…)",
+  "noFindings": "Brez ugotovitev — dostop sledi načelu najmanjših pravic.",
+  "none": "Ni.",
+  "notVerified": "prehod je ne preverja",
+  "overview": {
+    "agentsTitle": "Agenti po ugotovitvah",
+    "critical": "Kritične ugotovitve",
+    "findingsCount": "ugotovitve: {n}",
+    "keys": "ključi: {n}",
+    "major": "Pomembne ugotovitve",
+    "pending": "Zahteve za odločitev",
+    "rotation": "Ključi za rotacijo",
+    "rotationSub": "starejši od {days} dni",
+    "rotationTitle": "Ključi za rotacijo",
+    "sharedTitle": "Ključi, ki si jih delijo vsi agenti",
+    "subtitle": "Identitete in poverilnice agentov: ugotovitve o najmanjših pravicah, ključi za rotacijo, skupni ključi in zahteve za razširitev dostopa.",
+    "title": "Dostop agentov"
+  },
+  "pendingTitle": "Zahteve za razširitev dostopa",
+  "requestKinds": {
+    "key_activation": "Aktivacija ključa API",
+    "models": "Novi modeli",
+    "pii_mode": "Manj strog način varstva podatkov"
+  },
+  "sensitivity": {
+    "confidential": "zaupni",
+    "internal": "notranji",
+    "privileged": "privilegirani",
+    "public": "javni"
+  },
+  "severity": {
+    "critical": "kritično",
+    "major": "pomembno",
+    "minor": "manjše"
+  },
+  "sources": {
+    "access": "dostop",
+    "lifecycle": "življenjski cikel",
+    "tools": "orodja"
+  },
+  "stages": {
+    "assessment": "ocena",
+    "pilot": "pilot",
+    "production": "produkcija",
+    "proposed": "predlagan",
+    "rejected": "zavrnjen",
+    "retired": "umaknjen"
+  },
+  "status": {
+    "active": "aktiven",
+    "expired": "potekel",
+    "pending": "čaka na odobritev",
+    "rejected": "zavrnjen",
+    "revoked": "preklican",
+    "rotated": "zamenjan",
+    "rotating": "v obdobju prekrivanja",
+    "suspended": "začasno ustavljen"
+  },
+  "suggest": {
+    "assign_owner": "Določite lastnika",
+    "bind_agent": "Vežite ključ na agenta",
+    "enforce_tools": "Uveljavite politiko orodij",
+    "remove_model": "Odstranite model iz dovoljenih",
+    "require_oversight": "Vklopite človeški nadzor",
+    "revoke": "Prekličite",
+    "rotate": "Rotirajte ključ"
+  },
+  "types": {
+    "api_key": "Ključ API",
+    "client_certificate": "Odjemalsko potrdilo",
+    "workload_identity": "Identiteta delovne obremenitve"
+  },
+  "viaRule": "prek pravila funkcije agenta {agent}"
+}

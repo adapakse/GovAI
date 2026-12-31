@@ -21,8 +21,11 @@
     "error_ratio": "Rata erorilor",
     "evidence_expired": "Dovezi expirate",
     "high_risk_without_validation": "Sisteme cu risc ridicat fără validare",
+    "keys_overdue_rotation": "Chei API de rotit",
     "oversight_pending_age_h": "Cel mai vechi caz de supraveghere în așteptare (h)",
     "pii_detections": "Detectări PII",
-    "providers_without_failover": "Agenți fără plan de comutare (furnizori)"
+    "providers_without_failover": "Agenți fără plan de comutare (furnizori)",
+    "tools_unreviewed_write_execute": "Instrumente ale agenților fără revizuire",
+    "unmanaged_ai_resources": "Resurse de IA negestionate"
   }
 }

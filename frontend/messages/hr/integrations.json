@@ -1,0 +1,159 @@
+{
+  "audit": {
+    "actions": {
+      "sentinel_disabled": "Konektor Sentinel isključen",
+      "sentinel_saved": "Konektor Sentinel spremljen",
+      "sentinel_tested": "Konektor Sentinel testiran",
+      "webhook_created": "Dodan primatelj webhooka",
+      "webhook_deleted": "Izbrisan primatelj webhooka",
+      "webhook_delivery_retried": "Isporuka ponovljena",
+      "webhook_secret_rotated": "Nova tajna webhooka",
+      "webhook_tested": "Webhook testiran",
+      "webhook_updated": "Promijenjen primatelj webhooka"
+    },
+    "title": "Promjene postavki"
+  },
+  "cards": {
+    "delivered24h": "Isporučene (24 h)",
+    "disabled": "Isključeni",
+    "failed24h": "Neuspjele (24 h)",
+    "pending": "U redu čekanja",
+    "webhooks": "Primatelji webhookova"
+  },
+  "catalog": {
+    "hint": "Kliknite vrstu za primjer omotnice događaja.",
+    "title": "Vrste događaja"
+  },
+  "deliveries": {
+    "cols": {
+      "attempts": "Pokušaji",
+      "result": "Rezultat",
+      "status": "Stanje",
+      "time": "Vrijeme",
+      "type": "Vrsta"
+    },
+    "next": "sljedeći pokušaj {at}",
+    "none": "Nema isporuka.",
+    "queued": "Isporuka je ponovno u redu čekanja.",
+    "retry": "Ponovi",
+    "status": {
+      "cancelled": "otkazano",
+      "delivered": "isporučeno",
+      "failed": "neuspjelo",
+      "pending": "u redu čekanja"
+    },
+    "test": "test"
+  },
+  "form": {
+    "allTypes": "Sve vrste događaja",
+    "create": "Dodaj primatelja",
+    "created": "Primatelj dodan — kopirajte tajnu za potpis.",
+    "eventTypes": "Vrste događaja",
+    "httpsOnly": "Dopuštene su samo javne HTTPS adrese — privatne i lokalne adrese se odbijaju (zaštita od SSRF-a).",
+    "minSeverity": "Najniža ozbiljnost",
+    "name": "Naziv",
+    "newTitle": "Novi primatelj",
+    "privateAllowed": "Ova instanca dopušta privatne adrese i HTTP (namjenska instanca).",
+    "url": "Adresa (HTTPS)"
+  },
+  "secret": {
+    "done": "Spremio sam tajnu",
+    "hint": "Kopirajte je sada — neće se ponovno prikazati. Primatelj njome provjerava zaglavlje X-GovAI-Signature (HMAC-SHA256).",
+    "title": "Tajna za potpis za „{name}”"
+  },
+  "sentinel": {
+    "allTypes": "Sve vrste događaja",
+    "disable": "Isključi izvoz",
+    "docs": "Predložak za stvaranje DCE-a, DCR-a i tablice te primjeri KQL upita: docs/integrations-sentinel.md.",
+    "enabled": "Izvoz uključen",
+    "fields": {
+      "authority_host": "Poslužitelj za prijavu (neobavezno)",
+      "client_id": "ID aplikacije (client ID)",
+      "client_secret": "Tajna klijenta",
+      "dce_url": "Krajnja točka za prikupljanje podataka (DCE)",
+      "dcr_immutable_id": "Nepromjenjivi ID DCR-a",
+      "entra_tenant_id": "ID zakupca Entra",
+      "stream_name": "Tok"
+    },
+    "hint": "Izvozi događaje u tablicu GovAIEvents_CL radnog prostora Log Analytics putem Logs Ingestion API-ja (DCE + DCR). Aplikaciji Entra u vašem zakupcu potrebna je uloga „Monitoring Metrics Publisher” na pravilu prikupljanja podataka.",
+    "lastError": "Posljednja pogreška: {error} ({at})",
+    "lastSuccess": "Posljednje uspješno slanje: {at}",
+    "save": "Spremi",
+    "saved": "Postavke su spremljene.",
+    "secretSet": "postavljena (…{last4}) — upišite za promjenu",
+    "state": "Stanje: {state} · poslanih događaja: {sent}",
+    "test": "Testiraj vezu",
+    "testFailed": "Test nije uspio: {error}",
+    "testOk": "Veza radi — testni događaj poslan.",
+    "title": "Microsoft Sentinel"
+  },
+  "severity": {
+    "critical": "kritična",
+    "high": "visoka",
+    "info": "informativna",
+    "low": "niska",
+    "medium": "srednja"
+  },
+  "status": {
+    "disabled_gone": "isključen (410 Gone)",
+    "disabled_manual": "isključen",
+    "disabled_too_many_failures": "isključen nakon neuspjeha",
+    "enabled": "uključen"
+  },
+  "subtitle": "Webhookovi događaja za ITSM, automatizaciju i vlastite SIEM sustave te izvoz u Microsoft Sentinel. Šalju se samo metapodaci — bez sadržaja upita i odgovora te bez tajni.",
+  "title": "Integracije",
+  "types": {
+    "access_change_approved": "Proširenje pristupa odobreno",
+    "access_change_rejected": "Proširenje pristupa odbijeno",
+    "access_change_requested": "Zatraženo proširenje pristupa agenta",
+    "call_blocked": "Poziv blokirao pristupnik",
+    "call_pii_detected": "U pozivu otkriveni osobni podaci",
+    "credential_revoked": "API ključ opozvan",
+    "credential_rotated": "API ključ zamijenjen",
+    "credential_suspended": "API ključ suspendiran",
+    "gateway_offline": "Lokalni pristupnik nedostupan (2 h)",
+    "gateway_online": "Lokalni pristupnik ponovno dostupan",
+    "gateway_stale": "Lokalni pristupnik bez kontakta (15 min)",
+    "incident_closed": "Incident zatvoren",
+    "incident_escalated": "Incident eskaliran",
+    "incident_opened": "Prijavljen incident",
+    "incident_updated": "Incident promijenjen",
+    "integration_test": "Testni događaj",
+    "kri_breach_opened": "Prekoračen prag pokazatelja rizika",
+    "kri_breach_resolved": "Završilo prekoračenje pokazatelja rizika",
+    "lifecycle_request_decided": "Odlučeno o zahtjevu",
+    "lifecycle_request_submitted": "Zatražena promjena faze sustava UI",
+    "oversight_decided": "Odluka ljudskog nadzora",
+    "oversight_pending": "Predmet čeka ljudsku odluku",
+    "provider_health_changed": "Promijenjeno stanje pružatelja",
+    "regulatory_release_applied": "Primijenjeno izdanje kataloga propisa",
+    "tool_policy_changed": "Promijenjena politika alata agenta"
+  },
+  "warnings": {
+    "attention": "Neki su primatelji isključeni ili imaju neuspjele isporuke — provjerite povijest isporuka."
+  },
+  "webhooks": {
+    "cols": {
+      "events": "Događaji",
+      "last": "Posljednja isporuka",
+      "name": "Primatelj",
+      "status": "Stanje"
+    },
+    "confirmDelete": "Izbrisati primatelja „{name}” zajedno s poviješću isporuka?",
+    "delete": "Izbriši",
+    "deliveries": "Isporuke",
+    "disable": "Isključi",
+    "enable": "Uključi",
+    "failures": "{n} uzastopnih neuspjeha",
+    "hint": "GOVai šalje događaje metodom POST (JSON, omotnica govai.event.v1) s HMAC potpisom. Isporuka barem jednom: primatelj prepoznaje ponavljanja po X-GovAI-Event-Id. Ponovni pokušaji do 24 h; odgovor 410 isključuje primatelja.",
+    "minSeverity": "ozbiljnost od: {severity}",
+    "none": "Nema primatelja webhookova.",
+    "pending": "{n} u redu čekanja",
+    "rotate": "Nova tajna",
+    "test": "Test",
+    "testFailed": "Testni događaj nije isporučen: {error}",
+    "testOk": "Testni događaj isporučen.",
+    "title": "Webhookovi",
+    "typesCount": "{n} vrsta događaja"
+  }
+}

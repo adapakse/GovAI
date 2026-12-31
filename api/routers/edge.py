@@ -11,6 +11,7 @@ w kontekście jej organizacji (RLS).
                                        idempotentna po event_id, numerowana sekwencyjnie
   POST /edge/v1/heartbeat              wersja, pakiet w użyciu, stan outboxu
   POST /edge/v1/rotate-key             rotacja kluczy bramki (podpis starym + dowód nowym)
+  POST /edge/v1/discovery              część wyniku odkrywania zasobów AI w Azure klienta (3c) — tylko metadane
 """
 from __future__ import annotations
 
@@ -25,10 +26,12 @@ from pydantic import BaseModel, Field, field_validator
 from database import platform_db, tenant_db
 from i18n import t
 from repositories import budgets_repository as budgets_repo
+from repositories import discovery_repository as discovery_repo
 from repositories import gateways_repository as gateways_repo
 from routers import dashboard
 from routers.gateways import build_signed_bundle
 from services import bundle as bundle_service
+from services import discovery as discovery_service
 from services import edge_auth
 
 logger = logging.getLogger(__name__)
@@ -54,7 +57,9 @@ EVENT_TYPES = {"call_completed", "blocked", "llm_error", "model_not_allowed", "n
                # LGW ≥ 0.2.0: system AI poza etapem pilot/production przy egzekwowaniu cyklu życia (034)
                "agent_not_approved",
                # bramka ≥ 0.3.0 (2b): przełączenie na kolejnego dostawcę po awarii (odporność)
-               "provider_failover"}
+               "provider_failover",
+               # bramka ≥ 0.4.0 (050): odmowy z polityki narzędzi (tryb enforce)
+               "tool_not_allowed", "tool_call_not_allowed"}
 POLICY_RESULTS = {"allowed", "blocked", "oversight_required", "error"}
 
 
@@ -283,6 +288,10 @@ async def post_events(batch: EventsBatch, gw: GatewayContext = Depends(signed_ga
     return {"imported": imported, "skipped_duplicates": skipped, "gaps": gaps, "last_seq": max(s for _, s in seen)}
 
 
+# Limit publikacji zdarzeń live feed (Redis pub/sub); live feed jest pomocniczy
+LIVE_PUBLISH_TIMEOUT_S = 3
+
+
 def _count_gaps(previous: Optional[int], seqs: list[int]) -> int:
     gaps = 0
     expected = (previous or 0) + 1
@@ -292,6 +301,15 @@ def _count_gaps(previous: Optional[int], seqs: list[int]) -> int:
         if s >= expected:
             expected = s + 1
     return gaps
+
+
+async def _publish_quietly(redis, channel: str, payload: str) -> None:
+    """Live feed jest pomocniczy: publikacja ma limit czasu, a błąd trafia do logu zamiast w porzucone zadanie."""
+    import asyncio
+    try:
+        await asyncio.wait_for(redis.publish(channel, payload), timeout=LIVE_PUBLISH_TIMEOUT_S)
+    except Exception as exc:
+        logger.warning("Live feed: nie opublikowano zdarzenia LGW (%s)", type(exc).__name__)
 
 
 def _publish_live(tenant_id: str, events: list[EdgeEvent]) -> None:
@@ -308,7 +326,7 @@ def _publish_live(tenant_id: str, events: list[EdgeEvent]) -> None:
                               "call_id": str(e.event_id), "policy_id": e.policy_id, "model_used": e.model_used,
                               "cost_eur": e.cost_eur, "latency_ms": e.latency_ms, "event_type": e.event_type,
                               "source": "lgw"})
-        asyncio.create_task(redis.publish(f"tenant:{tenant_id}:{channel}", payload))
+        asyncio.create_task(_publish_quietly(redis, f"tenant:{tenant_id}:{channel}", payload))
 
 
 # ── Heartbeat ──────────────────────────────────────────────────────────────────
@@ -319,6 +337,13 @@ class JournalHead(BaseModel):
     head: str = Field(min_length=64, max_length=64, pattern=r"^[0-9a-f]{64}$")
 
 
+class DiscoveryState(BaseModel):
+    """Stan odkrywania (3c) — bez zakresów: identyfikatory subskrypcji zostają u klienta."""
+    enabled: bool = False
+    scopes: int = Field(0, ge=0, le=1000)
+    last_run: Optional[float] = Field(None, ge=0)
+
+
 class Heartbeat(BaseModel):
     gateway_version: Optional[str] = Field(None, max_length=64)
     bundle_digest: Optional[str] = Field(None, min_length=64, max_length=64)
@@ -326,6 +351,7 @@ class Heartbeat(BaseModel):
     deployment_kind: Optional[str] = None
     uptime_seconds: Optional[int] = Field(None, ge=0)
     journal_head: Optional[JournalHead] = None
+    discovery: Optional[DiscoveryState] = None
 
     @field_validator("deployment_kind")
     @classmethod
@@ -340,6 +366,9 @@ async def heartbeat(body: Heartbeat, gw: GatewayContext = Depends(signed_gateway
     async with tenant_db(gw.tenant_id):
         await gateways_repo.touch_heartbeat(gw.gateway_id, body.gateway_version, body.bundle_digest,
                                             body.outbox_pending, body.deployment_kind)
+        if body.discovery is not None:
+            await discovery_repo.update_gateway_discovery(gw.gateway_id, body.discovery.enabled, body.discovery.scopes,
+                                                          body.discovery.last_run)
         try:
             current = (await build_signed_bundle(gateway_id=gw.gateway_id))["digest"]
         except bundle_service.BundleSigningUnavailable:
@@ -373,6 +402,86 @@ class RotateKeys(BaseModel):
     encryption_pubkey: str = Field(min_length=40, max_length=100)
     # podpis NOWYM kluczem nad rotation_proof_payload — żądanie samo jest podpisane STARYM
     proof: str = Field(min_length=40, max_length=200)
+
+
+# ── Odkrywanie zasobów AI (3c) ─────────────────────────────────────────────────
+
+_ARM_ID = r"^/subscriptions/[0-9a-fA-F-]{36}/resourceGroups/[^/]{1,90}/providers/[A-Za-z.]{3,80}/[^?#]{1,400}$"
+DISCOVERY_TYPES = {"microsoft.cognitiveservices/accounts", "microsoft.machinelearningservices/workspaces",
+                   "microsoft.search/searchservices", "microsoft.botservice/botservices"}
+
+
+class DiscoveredDeployment(BaseModel):
+    name: str = Field(max_length=200)
+    model: Optional[str] = Field(None, max_length=200)
+    version: Optional[str] = Field(None, max_length=100)
+    format: Optional[str] = Field(None, max_length=100)
+    sku: Optional[str] = Field(None, max_length=100)
+    capacity: Optional[int] = Field(None, ge=0)
+
+
+class DiscoveredResource(BaseModel):
+    """Lista dozwolonych pól (jak w audycie): nic poza metadanymi zasobu nie jest przyjmowane."""
+    resource_id: str = Field(pattern=_ARM_ID, max_length=600)
+    type: str = Field(max_length=120)
+    kind: Optional[str] = Field(None, max_length=100)
+    name: str = Field(max_length=260)
+    location: Optional[str] = Field(None, max_length=60)
+    subscription_id: Optional[str] = Field(None, max_length=60)
+    resource_group: Optional[str] = Field(None, max_length=120)
+    endpoint: Optional[str] = Field(None, max_length=500)
+    public_network_access: Optional[str] = Field(None, max_length=40)
+    private_endpoints: int = Field(0, ge=0, le=1000)
+    local_auth_enabled: Optional[bool] = None
+    created_at: Optional[str] = Field(None, max_length=40)
+    tags: dict[str, str] = Field(default_factory=dict)
+    deployments: list[DiscoveredDeployment] = Field(default_factory=list, max_length=500)
+
+    @field_validator("type")
+    @classmethod
+    def v_type(cls, v):
+        if v.lower() not in DISCOVERY_TYPES:
+            raise ValueError("type")
+        return v.lower()
+
+    @field_validator("tags")
+    @classmethod
+    def v_tags(cls, v):
+        if len(v) > 30 or any(len(k) > 64 or len(str(x)) > 256 for k, x in v.items()):
+            raise ValueError("tags")
+        return v
+
+
+class DiscoveryError(BaseModel):
+    scope: str = Field(max_length=200)
+    code: str = Field(max_length=64)
+
+
+class DiscoveryPart(BaseModel):
+    run_id: UUID
+    source: Literal["azure"] = "azure"
+    part: int = Field(ge=1, le=1000)
+    parts: int = Field(ge=1, le=1000)
+    started_at: Optional[datetime] = None
+    finished_at: Optional[datetime] = None
+    scopes: list[str] = Field(default_factory=list, max_length=200)
+    scanned_scopes: list[str] = Field(default_factory=list, max_length=200)
+    errors: list[DiscoveryError] = Field(default_factory=list, max_length=200)
+    resources_total: int = Field(0, ge=0)
+    resources: list[DiscoveredResource] = Field(default_factory=list, max_length=discovery_service.MAX_RESOURCES_PER_PART)
+
+
+@router.post("/discovery")
+async def post_discovery(body: DiscoveryPart, gw: GatewayContext = Depends(signed_gateway)):
+    """Część wyniku skanu (bramka ≥ 0.5.0). Organizacja wynika z bramki — zasoby trafiają tylko do niej (RLS)."""
+    part = body.model_dump()   # daty jako datetime (asyncpg), zasoby i błędy jako dict (JSONB bez json.dumps)
+    part["run_id"] = str(part["run_id"])
+    async with tenant_db(gw.tenant_id):
+        try:
+            result = await discovery_service.ingest_part(gw.gateway_id, part)
+        except PermissionError:
+            raise HTTPException(409, t("discovery.errors.run_conflict"))
+    return result
 
 
 @router.post("/rotate-key")

@@ -24,6 +24,7 @@
     "title": "Setările mele"
   },
   "nav": {
+    "access": "Accesul agenților",
     "admin": "Administrare",
     "agents": "Agenți",
     "apiKeys": "Chei API",
@@ -35,8 +36,10 @@
     "dashboard": "Tablou de bord",
     "decisions": "Decizii",
     "demo": "Simulator",
+    "discovery": "Descoperire IA",
     "gateways": "Gateway-uri",
     "incidents": "Incidente",
+    "integrations": "Integrări",
     "kris": "Indicatori de risc",
     "mySettings": "Setările mele",
     "notifications": "Notificări",
@@ -50,6 +53,7 @@
     "systems": "Sisteme AI",
     "tenants": "Organizații",
     "threads": "Fire",
+    "tools": "Permisiuni instrumente",
     "usage": "Utilizare",
     "users": "Utilizatori",
     "workspaces": "Spații de rol"

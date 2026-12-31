@@ -1,0 +1,95 @@
+{
+  "actions": {
+    "createProvider": "Creează furnizor (fără cheie)",
+    "createSystem": "Creează sistem de IA (solicitare)",
+    "ignore": "Ignoră",
+    "ignoreReason": "Motivul ignorării",
+    "link": "Leagă",
+    "pickSystem": "Alege un sistem de IA…",
+    "providerCreated": "Furnizor creat — setează credențialul în gateway-ul local.",
+    "providerHint": "Un furnizor creat dintr-o resursă nu are cheie în GOVai: gateway-ul local folosește cheia sau identitatea gestionată a clientului.",
+    "systemCreated": "Sistem de IA creat în etapa „propus”."
+  },
+  "coverage": {
+    "controlled": "Controlate",
+    "known": "Cunoscute",
+    "monitored": "Monitorizate",
+    "unmanaged": "Negestionate"
+  },
+  "detail": {
+    "deployments": "Implementări de modele",
+    "endpoint": "Endpoint",
+    "localAuth": "Autentificare cu cheie",
+    "matched": "Furnizor GOVai",
+    "network": "Rețea",
+    "networkValue": "acces public: {access}; endpoint-uri private: {private}",
+    "no": "dezactivată",
+    "note": "Decizie",
+    "resourceId": "ID resursă",
+    "seen": "Văzută",
+    "subscription": "Abonament / grup",
+    "tags": "Etichete",
+    "traffic": "trafic prin gateway în 30 de zile",
+    "yes": "activată"
+  },
+  "disclaimer": "Descoperirea acoperă doar abonamentele scanate de gateway-ul local și nu dovedește că inventarul este complet — adaugă manual în registru sistemele din afara lor (de ex. servicii SaaS).",
+  "errorCodes": {
+    "credential_unavailable": "nicio identitate Azure în gateway",
+    "forbidden": "lipsește rolul Reader"
+  },
+  "filters": {
+    "allCoverage": "Orice acoperire",
+    "allStatus": "Orice stare",
+    "allTypes": "Orice tip"
+  },
+  "gatewaysTitle": "Gateway-uri locale",
+  "gw": {
+    "disabled": "descoperire dezactivată",
+    "enabled": "descoperire activată ({scopes} domenii)",
+    "lastRun": "ultima scanare {at}",
+    "outdated": "versiune < 0.5.0 — actualizează gateway-ul"
+  },
+  "kpi": {
+    "resources": "Resurse de IA descoperite",
+    "systemsWithout": "{n} sisteme de IA fără resursă descoperită"
+  },
+  "loading": "Se încarcă…",
+  "noGateways": "Niciun gateway local activ.",
+  "noResources": "Nicio resursă pentru filtrele alese.",
+  "noRuns": "Încă nicio rulare.",
+  "resourcesTitle": "Resurse de IA",
+  "runStatus": {
+    "completed": "finalizată",
+    "failed": "eșuată",
+    "partial": "parțială",
+    "receiving": "în curs"
+  },
+  "runSummary": "{total} resurse, noi {added}, dispărute {gone}; domenii {scopes}/{of}",
+  "runsTitle": "Rulări de scanare",
+  "scanNow": "Scanează acum",
+  "scanRequested": "Scanare solicitată — rezultatul apare după ce gateway-ul termină.",
+  "scanUnavailable": "Nu există gateway local 0.5.0+ cu descoperirea activată.",
+  "securityFinding": "acces public + cheie",
+  "setup": {
+    "body": "În gateway-ul local 0.5.0+, atribuie identității sale gestionate (de ex. Workload Identity AKS) rolul Reader pe abonamentele cu resurse de IA, setează discovery.enabled și discovery.scopes în Helm și verifică rezultatul cu govai-lgw discover --dry-run. Ghid: docs/local-gateway-install.md.",
+    "title": "Cum activezi descoperirea"
+  },
+  "status": {
+    "gone": "dispărută",
+    "ignored": "ignorată",
+    "linked": "legată",
+    "new": "nouă"
+  },
+  "subtitle": "Resurse de IA din abonamentele Azure, scanate de gateway-ul vostru local cu identitatea voastră — către GOVai ajung doar metadate, niciodată chei.",
+  "systemPanel": {
+    "open": "Descoperire →",
+    "title": "Resurse Azure descoperite"
+  },
+  "title": "Descoperirea sistemelor de IA",
+  "types": {
+    "microsoft_botservice_botservices": "Azure Bot Service",
+    "microsoft_cognitiveservices_accounts": "Cont Azure OpenAI / AI Services",
+    "microsoft_machinelearningservices_workspaces": "Spațiu de lucru Azure ML / AI Foundry",
+    "microsoft_search_searchservices": "Azure AI Search"
+  }
+}

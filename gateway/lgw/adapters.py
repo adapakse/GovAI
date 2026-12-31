@@ -229,6 +229,10 @@ class BundleConfigSource:
                     pii_profile=a.get("pii_profile"), feature_rules=list(a.get("feature_rules") or []),
                     budget_enforcement=a.get("budget_enforcement") or "alert",
                     failover_allowed=bool(a.get("failover_allowed", True)),
+                    # uprawnienia narzędzi (050, LGW ≥ 0.4.0); starszy pakiet bez pól = monitor bez polityki
+                    tool_policy_mode=a.get("tool_policy_mode") or "monitor",
+                    tool_default=a.get("tool_default") or "allow",
+                    tool_rules=a.get("tool_rules") if isinstance(a.get("tool_rules"), dict) else {},
                 )
         return None
 

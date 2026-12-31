@@ -14,6 +14,12 @@
     "cto": "CTO / IT"
   },
   "kpi": {
+    "access_keys_overdue": "API ključevi za rotaciju",
+    "access_keys_unused": "Ključevi nekorišteni 30 dana",
+    "access_keys_without_owner": "Ključevi bez tehničkog vlasnika",
+    "access_other_credentials": "Ostale vjerodajnice (certifikati, identiteti radnih opterećenja)",
+    "access_requests_pending": "Zahtjevi za proširenje pristupa",
+    "access_shared_keys": "Ključevi zajednički svim agentima",
     "actions_critical": "Kritične mjere",
     "actions_open": "Otvorene mjere",
     "actions_overdue": "Zakašnjele mjere",
@@ -26,6 +32,10 @@
     "commitments_overdue": "Zakašnjele obveze",
     "cost_eur": "Trošak (EUR)",
     "decisions": "Odluke u razdoblju",
+    "discovery_monitored": "Resursi UI koje nadzire pristupnik",
+    "discovery_resources": "Otkriveni resursi UI",
+    "discovery_security_findings": "Resursi UI s javnim pristupom i ključem",
+    "discovery_unmanaged": "Neupravljani resursi UI",
     "evidence_current": "Važeći dokazi",
     "evidence_expiring": "Dokazi koji istječu/istekli",
     "evidence_review": "Dokazi na pregledu",
@@ -143,6 +153,7 @@
     }
   },
   "pdf": {
+    "access_title": "Pristup agenata (identiteti i vjerodajnice)",
     "actions_title": "Korektivne mjere",
     "approvals_title": "Zahtjevi koji čekaju odluku",
     "by_risk": "Po riziku",
@@ -192,6 +203,15 @@
     "commitments_title": "Obveze",
     "compared": "Usporedba s prethodnom snimkom ovog prikaza.",
     "decisions_title": "Odluke u razdoblju",
+    "discovery_coverage": {
+      "controlled": "Kontrolirani",
+      "known": "Poznati",
+      "monitored": "Nadzirani",
+      "unmanaged": "Neupravljani"
+    },
+    "discovery_disclaimer": "Otkrivanje obuhvaća samo pretplate koje je skenirao lokalni pristupnik klijenta i ne dokazuje potpunost inventara.",
+    "discovery_systems_without_resource": "Sustavi UI bez otkrivenog resursa",
+    "discovery_title": "Otkrivanje resursa UI (skenirane pretplate)",
     "evidence_title": "Dokazi koji istječu ili su istekli",
     "first": "Prva snimka ovog prikaza — bez usporedbe.",
     "footer": "Generirano u GOVai iz snimke {id} (razdoblje {period} dana). Dokument odražava stanje na dan spremanja; snimke se ne mogu uređivati.",

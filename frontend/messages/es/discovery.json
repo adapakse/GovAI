@@ -1,0 +1,95 @@
+{
+  "actions": {
+    "createProvider": "Crear proveedor (sin clave)",
+    "createSystem": "Crear sistema de IA (solicitud)",
+    "ignore": "Ignorar",
+    "ignoreReason": "Motivo para ignorar",
+    "link": "Vincular",
+    "pickSystem": "Elige un sistema de IA…",
+    "providerCreated": "Proveedor creado — configura la credencial en la pasarela local.",
+    "providerHint": "Un proveedor creado a partir de un recurso no tiene clave en GOVai: la pasarela local usa la clave o la identidad administrada del cliente.",
+    "systemCreated": "Sistema de IA creado en la etapa «propuesto»."
+  },
+  "coverage": {
+    "controlled": "Controlados",
+    "known": "Conocidos",
+    "monitored": "Supervisados",
+    "unmanaged": "No gestionados"
+  },
+  "detail": {
+    "deployments": "Implementaciones de modelos",
+    "endpoint": "Endpoint",
+    "localAuth": "Autenticación con clave",
+    "matched": "Proveedor de GOVai",
+    "network": "Red",
+    "networkValue": "acceso público: {access}; endpoints privados: {private}",
+    "no": "desactivada",
+    "note": "Decisión",
+    "resourceId": "ID del recurso",
+    "seen": "Visto",
+    "subscription": "Suscripción / grupo",
+    "tags": "Etiquetas",
+    "traffic": "tráfico por la pasarela en 30 días",
+    "yes": "activada"
+  },
+  "disclaimer": "El descubrimiento solo abarca las suscripciones analizadas por la pasarela local y no demuestra que el inventario esté completo — añade manualmente al registro los sistemas externos (p. ej., servicios SaaS).",
+  "errorCodes": {
+    "credential_unavailable": "sin identidad de Azure en la pasarela",
+    "forbidden": "falta el rol Reader"
+  },
+  "filters": {
+    "allCoverage": "Cualquier cobertura",
+    "allStatus": "Cualquier estado",
+    "allTypes": "Cualquier tipo"
+  },
+  "gatewaysTitle": "Pasarelas locales",
+  "gw": {
+    "disabled": "descubrimiento desactivado",
+    "enabled": "descubrimiento activado ({scopes} ámbitos)",
+    "lastRun": "último análisis {at}",
+    "outdated": "versión < 0.5.0 — actualiza la pasarela"
+  },
+  "kpi": {
+    "resources": "Recursos de IA descubiertos",
+    "systemsWithout": "{n} sistemas de IA sin recurso descubierto"
+  },
+  "loading": "Cargando…",
+  "noGateways": "No hay pasarelas locales activas.",
+  "noResources": "No hay recursos para los filtros elegidos.",
+  "noRuns": "Todavía ninguna ejecución.",
+  "resourcesTitle": "Recursos de IA",
+  "runStatus": {
+    "completed": "completada",
+    "failed": "fallida",
+    "partial": "parcial",
+    "receiving": "en curso"
+  },
+  "runSummary": "{total} recursos, nuevos {added}, desaparecidos {gone}; ámbitos {scopes}/{of}",
+  "runsTitle": "Ejecuciones del análisis",
+  "scanNow": "Analizar ahora",
+  "scanRequested": "Análisis solicitado — el resultado aparecerá cuando termine la pasarela.",
+  "scanUnavailable": "No hay pasarela local 0.5.0+ con el descubrimiento activado.",
+  "securityFinding": "acceso público + clave",
+  "setup": {
+    "body": "En la pasarela local 0.5.0+, asigna a su identidad administrada (p. ej., Workload Identity de AKS) el rol Reader en las suscripciones con recursos de IA, configura discovery.enabled y discovery.scopes en Helm y comprueba el resultado con govai-lgw discover --dry-run. Guía: docs/local-gateway-install.md.",
+    "title": "Cómo activar el descubrimiento"
+  },
+  "status": {
+    "gone": "desaparecido",
+    "ignored": "ignorado",
+    "linked": "vinculado",
+    "new": "nuevo"
+  },
+  "subtitle": "Recursos de IA en suscripciones de Azure, analizados por vuestra pasarela local con vuestra identidad — a GOVai solo llegan metadatos, nunca claves.",
+  "systemPanel": {
+    "open": "Descubrimiento →",
+    "title": "Recursos de Azure descubiertos"
+  },
+  "title": "Descubrimiento de sistemas de IA",
+  "types": {
+    "microsoft_botservice_botservices": "Azure Bot Service",
+    "microsoft_cognitiveservices_accounts": "Cuenta de Azure OpenAI / AI Services",
+    "microsoft_machinelearningservices_workspaces": "Área de trabajo de Azure ML / AI Foundry",
+    "microsoft_search_searchservices": "Azure AI Search"
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "access": {
+    "execute": "esecuzione",
+    "read": "lettura",
+    "write": "scrittura"
+  },
+  "addTool": "Aggiungi strumento",
+  "agentsTitle": "Agenti",
+  "approve": "Approva",
+  "cancel": "Ritira",
+  "change": {
+    "default": "fuori policy: {to}",
+    "mode": "modalità: {from} → {to}",
+    "remove": "rimozione: {list}"
+  },
+  "changesTitle": "Richieste e cronologia delle approvazioni",
+  "cols": {
+    "access": "Accesso",
+    "agent": "Agente",
+    "approved": "Approvato",
+    "called": "Chiamate",
+    "decision": "Decisione",
+    "declared": "Dichiarazioni",
+    "inPolicy": "Nella policy",
+    "lastSeen": "Ultimo uso",
+    "note": "Nota",
+    "pending": "Richieste",
+    "policies": "Voci",
+    "tool": "Strumento",
+    "wouldBlock": "Verrebbe bloccato"
+  },
+  "decidedBy": "decisa da {name}",
+  "decisions": {
+    "allow": "consentito",
+    "approval_required": "richiede approvazione",
+    "deny": "vietato"
+  },
+  "defaultLabel": "Strumento fuori policy",
+  "defaults": {
+    "allow": "consentito",
+    "deny": "bloccato"
+  },
+  "edit": "Modifica",
+  "enforceOldGateways": "I gateway locali più vecchi (< {version}) non applicheranno il blocco.",
+  "enforceWarning": "Con l’applicazione attiva, negli ultimi {days} giorni sarebbero stati bloccati {count} utilizzi di strumenti.",
+  "fromObservation": "dal traffico osservato",
+  "justification": "Motivazione",
+  "loading": "Caricamento…",
+  "mode": "Modalità",
+  "modeHint": {
+    "enforce": "Il gateway rimuove gli strumenti non consentiti dalla richiesta prima che arrivi al modello e blocca le risposte in cui il modello chiama uno strumento non consentito.",
+    "monitor": "Il gateway non blocca nulla: registra quali strumenti verrebbero rimossi o bloccati. Così costruisci la policy prima di applicarla.",
+    "off": "Il gateway non valuta gli strumenti di questo agente."
+  },
+  "modeHintShort": {
+    "enforce": "blocco",
+    "monitor": "solo segnalazione",
+    "off": "nessuna valutazione"
+  },
+  "modes": {
+    "enforce": "Applicazione",
+    "monitor": "Monitoraggio",
+    "off": "Disattivata"
+  },
+  "no": "no",
+  "noChange": "nessuna modifica",
+  "noChanges": "Nessuna richiesta.",
+  "noObserved": "L’agente non ha dichiarato strumenti in questo periodo.",
+  "noPolicy": "Nessuna voce: in monitoraggio tutti gli strumenti sono consentiti.",
+  "noUnreviewed": "Tutti gli strumenti sono stati revisionati.",
+  "notApproved": "senza approvazione",
+  "observedHint": "La colonna “Verrebbe bloccato” copre gli ultimi {days} giorni.",
+  "observedLabel": "osservato",
+  "observedNote": "Il gateway vede le dichiarazioni degli strumenti e le chiamate del modello, ma non l’azione eseguita nell’applicazione: gli strumenti sono contrassegnati come “osservati”.",
+  "observedTitle": "Strumenti nel traffico (ultimi {days} giorni)",
+  "outdatedGateways": "I gateway locali precedenti alla {version} ignorano la policy degli strumenti: {list}.",
+  "overviewSubtitle": "Modalità degli agenti, richieste in attesa e strumenti non revisionati in tutta l’organizzazione.",
+  "overviewTitle": "Permessi degli strumenti",
+  "pendingTitle": "Richieste in attesa",
+  "policy": "Policy degli strumenti",
+  "policyFromObserved": "Crea la policy dalle osservazioni",
+  "reasons": {
+    "not_in_policy": "assente dalla policy",
+    "write_execute_unapproved": "scrittura/esecuzione senza approvazione"
+  },
+  "reject": "Respingi",
+  "remove": "Rimuovi",
+  "requestHint": "La modifica entra in vigore dopo l’approvazione di un’altra persona autorizzata.",
+  "requestTitle": "Richiesta di modifica",
+  "requestedBy": "richiesta da {name}",
+  "status": {
+    "approved": "approvata",
+    "cancelled": "ritirata",
+    "pending": "in attesa",
+    "rejected": "respinta"
+  },
+  "submit": "Invia richiesta",
+  "toolsCount": "{n} strumenti",
+  "unreviewedCount": "{n} strumenti non revisionati",
+  "unreviewedHint": "Chiamati dai modelli senza voce nella policy (accesso sconosciuto) o con scrittura/esecuzione consentita senza approvazione.",
+  "unreviewedTitle": "Strumenti non revisionati",
+  "yes": "sì"
+}

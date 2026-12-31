@@ -22,9 +22,12 @@
     "error_ratio": "Доля ошибок",
     "evidence_expired": "Истёкшие доказательства",
     "high_risk_without_validation": "Системы высокого риска без валидации",
+    "keys_overdue_rotation": "API-ключи, требующие ротации",
     "oversight_pending_age_h": "Самое старое ожидающее дело надзора (ч)",
     "pii_detections": "Обнаружения PII",
-    "providers_without_failover": "Агенты без плана переключения (провайдеры)"
+    "providers_without_failover": "Агенты без плана переключения (провайдеры)",
+    "tools_unreviewed_write_execute": "Инструменты агентов без проверки",
+    "unmanaged_ai_resources": "Неуправляемые ресурсы ИИ"
   },
   "cols": {
     "breaches30": "Нарушения за 30 дней",

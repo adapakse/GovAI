@@ -22,9 +22,12 @@
     "error_ratio": "Odsetek błędów",
     "evidence_expired": "Dowody wygasłe",
     "high_risk_without_validation": "Systemy wysokiego ryzyka bez walidacji",
+    "keys_overdue_rotation": "Klucze API do rotacji",
     "oversight_pending_age_h": "Najstarsza sprawa nadzoru (h)",
     "pii_detections": "Wykrycia danych osobowych",
-    "providers_without_failover": "Agenci bez planu awaryjnego (dostawcy)"
+    "providers_without_failover": "Agenci bez planu awaryjnego (dostawcy)",
+    "tools_unreviewed_write_execute": "Narzędzia agentów bez przeglądu",
+    "unmanaged_ai_resources": "Niezarządzane zasoby AI"
   },
   "cols": {
     "breaches30": "Naruszenia 30 dni",

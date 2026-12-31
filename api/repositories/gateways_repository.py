@@ -111,7 +111,8 @@ async def bundle_agents():
     return await pool.fetch(
         """SELECT a.id, a.name, a.status, a.risk_level, a.requires_oversight, a.model_id, a.allowed_models, a.pii_mode,
                   a.pii_profile, a.feature_rules, a.allowed_data_cats, a.monthly_budget_eur, a.budget_enforcement,
-                  a.annex_iii_cat, a.owner_email, a.team, lg.lifecycle_stage
+                  a.annex_iii_cat, a.owner_email, a.team, a.failover_allowed,
+                  a.tool_policy_mode, a.tool_default, a.tool_rules, lg.lifecycle_stage
            FROM agents a, LATERAL agent_lifecycle_gate(a.id) lg WHERE a.status <> 'retired' ORDER BY a.id""")
 
 

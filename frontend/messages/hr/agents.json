@@ -55,10 +55,12 @@
       "totalCost": "Ukupni trošak"
     },
     "tabs": {
+      "access": "Pristup",
       "compliance": "Usklađenost s AI Actom",
       "registry": "Registar",
       "registryWithCount": "Registar ({count} deklarirano)",
-      "stats": "Statistika za 30 dana"
+      "stats": "Statistika za 30 dana",
+      "tools": "Alati"
     }
   },
   "featureRules": {

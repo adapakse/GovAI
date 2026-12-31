@@ -24,6 +24,7 @@
     "title": "Mi configuración"
   },
   "nav": {
+    "access": "Acceso de los agentes",
     "admin": "Administración",
     "agents": "Agentes",
     "apiKeys": "Claves API",
@@ -35,8 +36,10 @@
     "dashboard": "Panel",
     "decisions": "Decisiones",
     "demo": "Simulador",
+    "discovery": "Descubrimiento de IA",
     "gateways": "Pasarelas",
     "incidents": "Incidentes",
+    "integrations": "Integraciones",
     "kris": "Indicadores de riesgo",
     "mySettings": "Mi configuración",
     "notifications": "Notificaciones",
@@ -50,6 +53,7 @@
     "systems": "Sistemas de IA",
     "tenants": "Organizaciones",
     "threads": "Hilos",
+    "tools": "Permisos de herramientas",
     "usage": "Uso",
     "users": "Usuarios",
     "workspaces": "Espacios de rol"

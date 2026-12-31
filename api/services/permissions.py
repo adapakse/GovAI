@@ -56,6 +56,11 @@ THREADS_POST = "threads.post"
 THREADS_INDEPENDENT_OPINION = "threads.independent_opinion"
 COMMITTEES_MANAGE = "committees.manage"
 SSO_MANAGE = "sso.manage"
+# uprawnienia narzędzi agenta (050): wnioski o zmianę polityki / ich akceptacja (maker–checker)
+TOOLS_MANAGE = "tools.manage"
+TOOLS_APPROVE = "tools.approve"
+# integracje (053): webhooki zdarzeń i konektory SIEM
+INTEGRATIONS_MANAGE = "integrations.manage"
 
 
 async def load_user_permissions(user_id: str) -> frozenset[str]:

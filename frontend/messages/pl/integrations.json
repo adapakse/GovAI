@@ -1,0 +1,159 @@
+{
+  "audit": {
+    "actions": {
+      "sentinel_disabled": "Wyłączono konektor Sentinel",
+      "sentinel_saved": "Zapisano konektor Sentinel",
+      "sentinel_tested": "Test konektora Sentinel",
+      "webhook_created": "Dodano odbiorcę webhooka",
+      "webhook_deleted": "Usunięto odbiorcę webhooka",
+      "webhook_delivery_retried": "Ponowiono dostarczenie",
+      "webhook_secret_rotated": "Nowy sekret webhooka",
+      "webhook_tested": "Test webhooka",
+      "webhook_updated": "Zmieniono odbiorcę webhooka"
+    },
+    "title": "Zmiany konfiguracji"
+  },
+  "cards": {
+    "delivered24h": "Dostarczone (24 h)",
+    "disabled": "Wyłączeni",
+    "failed24h": "Nieudane (24 h)",
+    "pending": "W kolejce",
+    "webhooks": "Odbiorcy webhooków"
+  },
+  "catalog": {
+    "hint": "Kliknij typ, aby zobaczyć przykładową kopertę zdarzenia.",
+    "title": "Typy zdarzeń"
+  },
+  "deliveries": {
+    "cols": {
+      "attempts": "Próby",
+      "result": "Wynik",
+      "status": "Stan",
+      "time": "Czas",
+      "type": "Typ"
+    },
+    "next": "kolejna próba {at}",
+    "none": "Brak dostarczeń.",
+    "queued": "Dostarczenie wróciło do kolejki.",
+    "retry": "Ponów",
+    "status": {
+      "cancelled": "anulowane",
+      "delivered": "dostarczone",
+      "failed": "nieudane",
+      "pending": "w kolejce"
+    },
+    "test": "test"
+  },
+  "form": {
+    "allTypes": "Wszystkie typy zdarzeń",
+    "create": "Dodaj odbiorcę",
+    "created": "Odbiorca dodany — skopiuj sekret podpisu.",
+    "eventTypes": "Typy zdarzeń",
+    "httpsOnly": "Dozwolone są tylko adresy HTTPS w sieci publicznej — adresy prywatne i lokalne są odrzucane (ochrona SSRF).",
+    "minSeverity": "Minimalna waga",
+    "name": "Nazwa",
+    "newTitle": "Nowy odbiorca",
+    "privateAllowed": "Ta instancja dopuszcza adresy prywatne i HTTP (instancja dedykowana).",
+    "url": "Adres (HTTPS)"
+  },
+  "secret": {
+    "done": "Zapisałem sekret",
+    "hint": "Skopiuj teraz — nie pokażemy go ponownie. Odbiorca weryfikuje nim nagłówek X-GovAI-Signature (HMAC-SHA256).",
+    "title": "Sekret podpisu dla „{name}”"
+  },
+  "sentinel": {
+    "allTypes": "Wszystkie typy zdarzeń",
+    "disable": "Wyłącz eksport",
+    "docs": "Szablon tworzenia DCE, DCR i tabeli oraz przykładowe zapytania KQL: docs/integrations-sentinel.md.",
+    "enabled": "Eksport włączony",
+    "fields": {
+      "authority_host": "Serwer logowania (opcjonalnie)",
+      "client_id": "Identyfikator aplikacji (client ID)",
+      "client_secret": "Sekret klienta",
+      "dce_url": "Punkt końcowy zbierania danych (DCE)",
+      "dcr_immutable_id": "Niezmienny identyfikator DCR",
+      "entra_tenant_id": "Identyfikator dzierżawy Entra",
+      "stream_name": "Strumień"
+    },
+    "hint": "Eksport zdarzeń do tabeli GovAIEvents_CL w obszarze roboczym Log Analytics przez Logs Ingestion API (DCE + DCR). Aplikacja Entra w Twojej dzierżawie potrzebuje roli „Monitoring Metrics Publisher” na regule zbierania danych.",
+    "lastError": "Ostatni błąd: {error} ({at})",
+    "lastSuccess": "Ostatnia udana wysyłka: {at}",
+    "save": "Zapisz",
+    "saved": "Konfiguracja zapisana.",
+    "secretSet": "ustawiony (…{last4}) — wpisz, aby zmienić",
+    "state": "Stan: {state} · wysłanych zdarzeń: {sent}",
+    "test": "Test połączenia",
+    "testFailed": "Test nieudany: {error}",
+    "testOk": "Połączenie działa — zdarzenie testowe wysłane.",
+    "title": "Microsoft Sentinel"
+  },
+  "severity": {
+    "critical": "krytyczna",
+    "high": "wysoka",
+    "info": "informacyjna",
+    "low": "niska",
+    "medium": "średnia"
+  },
+  "status": {
+    "disabled_gone": "wyłączony (410 Gone)",
+    "disabled_manual": "wyłączony",
+    "disabled_too_many_failures": "wyłączony po porażkach",
+    "enabled": "włączony"
+  },
+  "subtitle": "Webhooki zdarzeń dla systemów ITSM, automatyzacji i własnych SIEM oraz eksport do Microsoft Sentinel. Wysyłane są tylko metadane — bez treści promptów, odpowiedzi i sekretów.",
+  "title": "Integracje",
+  "types": {
+    "access_change_approved": "Rozszerzenie dostępu zatwierdzone",
+    "access_change_rejected": "Rozszerzenie dostępu odrzucone",
+    "access_change_requested": "Wniosek o rozszerzenie dostępu agenta",
+    "call_blocked": "Wywołanie zablokowane przez bramkę",
+    "call_pii_detected": "Wykryto dane osobowe w wywołaniu",
+    "credential_revoked": "Klucz API unieważniony",
+    "credential_rotated": "Klucz API zrotowany",
+    "credential_suspended": "Klucz API zawieszony",
+    "gateway_offline": "Bramka lokalna offline (2 h)",
+    "gateway_online": "Bramka lokalna znów online",
+    "gateway_stale": "Bramka lokalna bez kontaktu (15 min)",
+    "incident_closed": "Incydent zamknięty",
+    "incident_escalated": "Incydent eskalowany",
+    "incident_opened": "Zgłoszono incydent",
+    "incident_updated": "Zmiana w incydencie",
+    "integration_test": "Zdarzenie testowe",
+    "kri_breach_opened": "Naruszenie progu wskaźnika ryzyka",
+    "kri_breach_resolved": "Koniec naruszenia wskaźnika ryzyka",
+    "lifecycle_request_decided": "Decyzja w sprawie wniosku",
+    "lifecycle_request_submitted": "Wniosek o zmianę etapu systemu AI",
+    "oversight_decided": "Decyzja nadzoru człowieka",
+    "oversight_pending": "Sprawa czeka na decyzję człowieka",
+    "provider_health_changed": "Zmiana zdrowia dostawcy",
+    "regulatory_release_applied": "Wdrożono wydanie katalogu przepisów",
+    "tool_policy_changed": "Zmieniono politykę narzędzi agenta"
+  },
+  "warnings": {
+    "attention": "Część odbiorców jest wyłączona albo ma nieudane dostarczenia — sprawdź historię dostarczeń."
+  },
+  "webhooks": {
+    "cols": {
+      "events": "Zdarzenia",
+      "last": "Ostatnie dostarczenie",
+      "name": "Odbiorca",
+      "status": "Stan"
+    },
+    "confirmDelete": "Usunąć odbiorcę „{name}” razem z historią dostarczeń?",
+    "delete": "Usuń",
+    "deliveries": "Dostarczenia",
+    "disable": "Wyłącz",
+    "enable": "Włącz",
+    "failures": "{n} kolejnych porażek",
+    "hint": "GOVai wysyła zdarzenia metodą POST (JSON, koperta govai.event.v1) z podpisem HMAC. Dostarczenie co najmniej raz: odbiorca rozpoznaje powtórki po X-GovAI-Event-Id. Ponowienia do 24 h; odpowiedź 410 wyłącza odbiorcę.",
+    "minSeverity": "waga od: {severity}",
+    "none": "Brak odbiorców webhooków.",
+    "pending": "{n} w kolejce",
+    "rotate": "Nowy sekret",
+    "test": "Test",
+    "testFailed": "Zdarzenie testowe nie dotarło: {error}",
+    "testOk": "Zdarzenie testowe dostarczone.",
+    "title": "Webhooki",
+    "typesCount": "{n} typów zdarzeń"
+  }
+}

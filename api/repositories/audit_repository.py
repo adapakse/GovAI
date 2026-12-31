@@ -31,6 +31,7 @@ async def list_audit(
     date_to: Optional[datetime] = None,
     feature: Optional[str] = None,
     pii_category: Optional[str] = None,
+    credential_id: Optional[str] = None,
 ):
     """Filtry: okres (date_from/date_to — dowolny zakres z godziną; bez nich ostatnie `days` dni), agent,
     zdarzenie, wynik, PII (true | false | new — PII w bieżącej wiadomości, bez historii rozmowy),
@@ -64,6 +65,9 @@ async def list_audit(
         conditions.append(f"metadata->'attribution'->>'feature' = ${idx}"); params.append(feature); idx += 1
     if pii_category:
         conditions.append(f"${idx} = ANY(pii_categories)"); params.append(pii_category); idx += 1
+    if credential_id:
+        # tożsamość (051): poświadczenie, które wykonało wywołanie — id klucza z atrybucji bramki (E8.2)
+        conditions.append(f"metadata->'attribution'->>'api_key_id' = ${idx}"); params.append(credential_id); idx += 1
 
     where = " AND ".join(conditions)
     return await pool.fetch(

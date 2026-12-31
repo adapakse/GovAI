@@ -14,6 +14,12 @@
     "cto": "CTO / IT"
   },
   "kpi": {
+    "access_keys_overdue": "Klucze API do rotacji",
+    "access_keys_unused": "Klucze nieużywane od 30 dni",
+    "access_keys_without_owner": "Klucze bez właściciela technicznego",
+    "access_other_credentials": "Inne poświadczenia (certyfikaty, tożsamości obciążeń)",
+    "access_requests_pending": "Wnioski o rozszerzenie dostępu",
+    "access_shared_keys": "Klucze wspólne dla wszystkich agentów",
     "actions_critical": "Działania krytyczne",
     "actions_open": "Otwarte działania",
     "actions_overdue": "Działania po terminie",
@@ -26,6 +32,10 @@
     "commitments_overdue": "Zobowiązania po terminie",
     "cost_eur": "Koszt (EUR)",
     "decisions": "Decyzje w okresie",
+    "discovery_monitored": "Zasoby AI monitorowane przez bramkę",
+    "discovery_resources": "Odkryte zasoby AI",
+    "discovery_security_findings": "Zasoby AI z publicznym dostępem i kluczem",
+    "discovery_unmanaged": "Niezarządzane zasoby AI",
     "evidence_current": "Dowody aktualne",
     "evidence_expiring": "Dowody wygasające/wygasłe",
     "evidence_review": "Dowody do recenzji",
@@ -143,6 +153,7 @@
     }
   },
   "pdf": {
+    "access_title": "Dostęp agentów (tożsamości i poświadczenia)",
     "actions_title": "Działania naprawcze",
     "approvals_title": "Wnioski czekające na decyzję",
     "by_risk": "Wg ryzyka",
@@ -192,6 +203,15 @@
     "commitments_title": "Zobowiązania",
     "compared": "Porównanie z poprzednią migawką tego widoku.",
     "decisions_title": "Decyzje w okresie",
+    "discovery_coverage": {
+      "controlled": "Kontrolowane",
+      "known": "Znane",
+      "monitored": "Monitorowane",
+      "unmanaged": "Niezarządzane"
+    },
+    "discovery_disclaimer": "Odkrywanie obejmuje wyłącznie subskrypcje skanowane przez bramkę lokalną klienta i nie dowodzi kompletności inwentarza.",
+    "discovery_systems_without_resource": "Systemy AI bez odkrytego zasobu",
+    "discovery_title": "Odkrywanie zasobów AI (skanowane subskrypcje)",
     "evidence_title": "Dowody wygasające lub wygasłe",
     "first": "Pierwsza migawka tego widoku — brak porównania.",
     "footer": "Wygenerowano z GOVai na podstawie migawki {id} (okres {period} dni). Dokument odzwierciedla stan z dnia zapisu; migawki nie podlegają edycji.",

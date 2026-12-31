@@ -7,6 +7,7 @@
   "errors": {
     "gatewayTimeout": "Tempo esgotado — a chamada ao modelo demorou demasiado.",
     "gatewayUnavailable": "Não é possível ligar ao gateway. Verifique se o contentor govai-gateway-1 está em execução.",
+    "noAgentsForSeed": "A organização não tem agentes ativos — adicione um agente para gerar dados dos últimos 30 dias.",
     "notDemoTenant": "As funcionalidades de demonstração estão disponíveis apenas na organização de demonstração.",
     "unknownAgent": "agent_id desconhecido: {agent_id}",
     "unknownScenario": "Cenário desconhecido: {scenario}"

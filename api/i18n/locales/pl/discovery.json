@@ -1,0 +1,13 @@
+{
+  "errors": {
+    "invalid_sensitivity": "Nieprawidłowy poziom wrażliwości danych.",
+    "no_capable_gateway": "Brak bramki lokalnej 0.5.0+ z włączonym odkrywaniem.",
+    "no_endpoint": "Zasób nie ma adresu endpointu.",
+    "not_a_model_endpoint": "Dostawcę można utworzyć tylko z konta Azure OpenAI lub Azure AI Services.",
+    "not_found": "Nie ma takiego zasobu.",
+    "run_conflict": "Przebieg odkrywania należy do innej bramki.",
+    "system_not_found": "Nie ma takiego systemu AI."
+  },
+  "provider_note": "Utworzony z odkrytego zasobu Azure. Klucz albo tożsamość zarządzana pozostaje u klienta w bramce lokalnej.",
+  "system_description": "Utworzony z odkrytego zasobu Azure ({type}, region {location}); modele: {models}."
+}

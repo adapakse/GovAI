@@ -24,6 +24,7 @@
     "title": "As minhas definições"
   },
   "nav": {
+    "access": "Acesso dos agentes",
     "admin": "Administração",
     "agents": "Agentes",
     "apiKeys": "Chaves de API",
@@ -35,8 +36,10 @@
     "dashboard": "Painel",
     "decisions": "Decisões",
     "demo": "Simulador",
+    "discovery": "Descoberta de IA",
     "gateways": "Gateways",
     "incidents": "Incidentes",
+    "integrations": "Integrações",
     "kris": "Indicadores de risco",
     "mySettings": "As minhas definições",
     "notifications": "Notificações",
@@ -50,6 +53,7 @@
     "systems": "Sistemas de IA",
     "tenants": "Organizações",
     "threads": "Tópicos",
+    "tools": "Permissões de ferramentas",
     "usage": "Utilização",
     "users": "Utilizadores",
     "workspaces": "Áreas de função"

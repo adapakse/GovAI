@@ -1,0 +1,159 @@
+{
+  "actions": {
+    "addCredential": "Añadir credencial",
+    "approve": "Aprobar",
+    "hide": "Ocultar",
+    "reactivate": "Reactivar",
+    "reject": "Rechazar",
+    "revoke": "Revocar",
+    "rotate": "Rotar",
+    "suspend": "Suspender"
+  },
+  "activityTitle": "Actividad por credencial (30 días)",
+  "cols": {
+    "blocked": "Bloqueadas",
+    "calls": "Llamadas",
+    "credential": "Credencial",
+    "gateway": "Pasarela",
+    "last": "Última"
+  },
+  "credentialsHint": "La pasarela aplica las claves API. Los certificados y las identidades de carga de trabajo son un registro: la pasarela empezará a verificarlos en la siguiente etapa.",
+  "credentialsTitle": "Credenciales",
+  "effective": {
+    "approvalNotRequired": "Ampliar el acceso no requiere la aprobación de una segunda persona (según la configuración de la organización y el ciclo de vida)",
+    "approvalRequired": "Ampliar el acceso requiere la aprobación de una segunda persona",
+    "budget": "Presupuesto",
+    "default": "predeterminado",
+    "featureRules": "Reglas de función",
+    "maxSensitivity": "Sensibilidad máxima de los datos",
+    "models": "Modelos permitidos",
+    "oversight": "supervisión humana",
+    "owner": "Responsable técnico",
+    "pii": "Protección de datos personales",
+    "piiProfile": "perfil PII",
+    "providers": "Proveedores",
+    "stage": "Etapa",
+    "title": "Permisos efectivos",
+    "tools": "Herramientas",
+    "toolsValue": "modo {mode} · {total} en la política · {we} escritura/ejecución"
+  },
+  "events": {
+    "credential_added": "Credencial añadida",
+    "credential_revoked": "Credencial revocada",
+    "key_issued": "Clave API emitida",
+    "key_pending": "Clave API pendiente de aprobación",
+    "key_reactivated": "Clave API reactivada",
+    "key_revoked": "Clave API revocada",
+    "key_rotated": "Rotación de clave API",
+    "key_suspended": "Clave API suspendida",
+    "lifecycle_approved": "Cambio de etapa aprobado",
+    "lifecycle_cancelled": "Solicitud de etapa retirada",
+    "lifecycle_pending": "Solicitud de cambio de etapa",
+    "lifecycle_rejected": "Cambio de etapa rechazado",
+    "models_changed": "Modelos modificados",
+    "pii_changed": "Modo de protección de datos modificado",
+    "request_approved": "Solicitud de acceso aprobada",
+    "request_cancelled": "Solicitud de acceso retirada",
+    "request_rejected": "Solicitud de acceso rechazada",
+    "request_submitted": "Solicitud de ampliación de acceso",
+    "tools_approved": "Política de herramientas aprobada",
+    "tools_cancelled": "Solicitud de herramientas retirada",
+    "tools_pending": "Solicitud de política de herramientas",
+    "tools_rejected": "Política de herramientas rechazada"
+  },
+  "findings": {
+    "agent_no_owner": "El agente no tiene responsable técnico",
+    "key_no_expiry": "La clave {key}… no tiene fecha de caducidad",
+    "key_no_owner": "La clave {key}… no tiene responsable técnico",
+    "key_overdue_rotation": "Clave {key}… con más de {days} días sin rotación",
+    "key_shared_all_agents": "La clave {key}… no está asociada a un agente: puede llamar a cualquier agente de la organización",
+    "key_unused": "Clave {key}… sin uso desde hace más de 30 días",
+    "model_unused": "El modelo {model} está permitido pero sin uso desde hace 30 días",
+    "privileged_without_oversight": "Un agente en producción accede a datos privilegiados sin supervisión humana",
+    "tools_write_execute_monitor": "{count} herramientas de escritura/ejecución con la política de herramientas solo en observación"
+  },
+  "findingsTitle": "Mínimo privilegio — observaciones",
+  "form": {
+    "name": "Nombre",
+    "thumbprint": "Huella SHA-256 del certificado"
+  },
+  "historyTitle": "Historial de acceso",
+  "hosted": "pasarela alojada",
+  "jwt": "sesión del panel (JWT)",
+  "lastUsed": "último uso",
+  "loading": "Cargando…",
+  "newKeyHint": "Cópiala ahora: no volverás a verla. La clave antigua sigue funcionando durante el periodo de solapamiento.",
+  "newKeyTitle": "Nueva clave tras la rotación ({prefix}…)",
+  "noFindings": "Sin observaciones: el acceso sigue el principio de mínimo privilegio.",
+  "none": "Ninguno.",
+  "notVerified": "no verificada por la pasarela",
+  "overview": {
+    "agentsTitle": "Agentes por observaciones",
+    "critical": "Observaciones críticas",
+    "findingsCount": "observaciones: {n}",
+    "keys": "claves: {n}",
+    "major": "Observaciones importantes",
+    "pending": "Solicitudes por decidir",
+    "rotation": "Claves por rotar",
+    "rotationSub": "con más de {days} días",
+    "rotationTitle": "Claves pendientes de rotación",
+    "sharedTitle": "Claves compartidas por todos los agentes",
+    "subtitle": "Identidades y credenciales de los agentes: observaciones de mínimo privilegio, claves por rotar, claves compartidas y solicitudes de ampliación de acceso.",
+    "title": "Acceso de los agentes"
+  },
+  "pendingTitle": "Solicitudes de ampliación de acceso",
+  "requestKinds": {
+    "key_activation": "Activación de una clave API",
+    "models": "Modelos nuevos",
+    "pii_mode": "Modo de protección de datos menos estricto"
+  },
+  "sensitivity": {
+    "confidential": "confidenciales",
+    "internal": "internos",
+    "privileged": "privilegiados",
+    "public": "públicos"
+  },
+  "severity": {
+    "critical": "crítica",
+    "major": "importante",
+    "minor": "menor"
+  },
+  "sources": {
+    "access": "acceso",
+    "lifecycle": "ciclo de vida",
+    "tools": "herramientas"
+  },
+  "stages": {
+    "assessment": "evaluación",
+    "pilot": "piloto",
+    "production": "producción",
+    "proposed": "propuesto",
+    "rejected": "rechazado",
+    "retired": "retirado"
+  },
+  "status": {
+    "active": "activa",
+    "expired": "caducada",
+    "pending": "pendiente de aprobación",
+    "rejected": "rechazada",
+    "revoked": "revocada",
+    "rotated": "sustituida",
+    "rotating": "en solapamiento",
+    "suspended": "suspendida"
+  },
+  "suggest": {
+    "assign_owner": "Asignar responsable",
+    "bind_agent": "Asociar la clave a un agente",
+    "enforce_tools": "Aplicar la política de herramientas",
+    "remove_model": "Quitar el modelo de los permitidos",
+    "require_oversight": "Activar la supervisión humana",
+    "revoke": "Revocar",
+    "rotate": "Rotar la clave"
+  },
+  "types": {
+    "api_key": "Clave API",
+    "client_certificate": "Certificado de cliente",
+    "workload_identity": "Identidad de carga de trabajo"
+  },
+  "viaRule": "mediante regla de función del agente {agent}"
+}

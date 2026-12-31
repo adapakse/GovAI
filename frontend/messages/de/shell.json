@@ -24,6 +24,7 @@
     "title": "Meine Einstellungen"
   },
   "nav": {
+    "access": "Zugriff der Agenten",
     "admin": "Admin",
     "agents": "KI-Agenten",
     "apiKeys": "API-Schlüssel",
@@ -35,8 +36,10 @@
     "dashboard": "Dashboard",
     "decisions": "Entscheidungen",
     "demo": "Simulator",
+    "discovery": "KI-Erkennung",
     "gateways": "Gateways",
     "incidents": "Vorfälle",
+    "integrations": "Integrationen",
     "kris": "Risikoindikatoren",
     "mySettings": "Meine Einstellungen",
     "notifications": "Benachrichtigungen",
@@ -50,6 +53,7 @@
     "systems": "KI-Systeme",
     "tenants": "Organisationen",
     "threads": "Threads",
+    "tools": "Tool-Berechtigungen",
     "usage": "Nutzung",
     "users": "Benutzer",
     "workspaces": "Rollen-Arbeitsbereiche"

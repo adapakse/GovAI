@@ -179,6 +179,10 @@ def build_payload(*, tenant: dict, agents: list, policies: list, api_keys: list,
             "owner_email": a.get("owner_email"), "team": a.get("team"),
             # odporność (2b): przełączenie na kolejnego dostawcę przy awarii
             "failover_allowed": bool(a.get("failover_allowed", True)),
+            # uprawnienia narzędzi (050) — bramka ≥ 0.4.0 egzekwuje; starsze ignorują pola
+            "tool_policy_mode": a.get("tool_policy_mode") or "monitor",
+            "tool_default": a.get("tool_default") or "allow",
+            "tool_rules": _jsonb(a.get("tool_rules"), {}) or {},
         } for a in agents), key=lambda x: x["id"]),
         "policies": sorted(({
             "policy_code": p["policy_code"], "name": p["name"], "rule_type": p["rule_type"],

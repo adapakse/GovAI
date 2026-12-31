@@ -24,6 +24,7 @@
     "title": "Moje ustawienia"
   },
   "nav": {
+    "access": "Dostęp agentów",
     "admin": "Admin",
     "agents": "Agenci",
     "apiKeys": "Klucze API",
@@ -35,8 +36,10 @@
     "dashboard": "Pulpit",
     "decisions": "Decyzje",
     "demo": "Symulator",
+    "discovery": "Odkrywanie AI",
     "gateways": "Bramki",
     "incidents": "Incydenty",
+    "integrations": "Integracje",
     "kris": "Wskaźniki ryzyka",
     "mySettings": "Moje ustawienia",
     "notifications": "Powiadomienia",
@@ -50,6 +53,7 @@
     "systems": "Systemy AI",
     "tenants": "Organizacje",
     "threads": "Wątki",
+    "tools": "Uprawnienia narzędzi",
     "usage": "Wykorzystanie",
     "users": "Użytkownicy",
     "workspaces": "Widoki ról"

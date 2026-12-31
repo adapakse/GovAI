@@ -55,10 +55,12 @@
       "totalCost": "Custo total"
     },
     "tabs": {
+      "access": "Acesso",
       "compliance": "Conformidade com o AI Act",
       "registry": "Registo",
       "registryWithCount": "Registo ({count} declarados)",
-      "stats": "Estatísticas de 30 dias"
+      "stats": "Estatísticas de 30 dias",
+      "tools": "Ferramentas"
     }
   },
   "featureRules": {

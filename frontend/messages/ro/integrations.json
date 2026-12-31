@@ -1,0 +1,159 @@
+{
+  "audit": {
+    "actions": {
+      "sentinel_disabled": "Conector Sentinel dezactivat",
+      "sentinel_saved": "Conector Sentinel salvat",
+      "sentinel_tested": "Conector Sentinel testat",
+      "webhook_created": "Destinatar webhook adăugat",
+      "webhook_deleted": "Destinatar webhook șters",
+      "webhook_delivery_retried": "Livrare reîncercată",
+      "webhook_secret_rotated": "Secret webhook nou",
+      "webhook_tested": "Webhook testat",
+      "webhook_updated": "Destinatar webhook modificat"
+    },
+    "title": "Modificări de configurare"
+  },
+  "cards": {
+    "delivered24h": "Livrate (24 h)",
+    "disabled": "Dezactivați",
+    "failed24h": "Eșuate (24 h)",
+    "pending": "În coadă",
+    "webhooks": "Destinatari webhook"
+  },
+  "catalog": {
+    "hint": "Faceți clic pe un tip pentru a vedea un plic de exemplu.",
+    "title": "Tipuri de evenimente"
+  },
+  "deliveries": {
+    "cols": {
+      "attempts": "Încercări",
+      "result": "Rezultat",
+      "status": "Stare",
+      "time": "Ora",
+      "type": "Tip"
+    },
+    "next": "următoarea încercare {at}",
+    "none": "Nicio livrare.",
+    "queued": "Livrarea a fost repusă în coadă.",
+    "retry": "Reîncearcă",
+    "status": {
+      "cancelled": "anulat",
+      "delivered": "livrat",
+      "failed": "eșuat",
+      "pending": "în coadă"
+    },
+    "test": "test"
+  },
+  "form": {
+    "allTypes": "Toate tipurile de evenimente",
+    "create": "Adaugă destinatar",
+    "created": "Destinatar adăugat — copiați secretul de semnare.",
+    "eventTypes": "Tipuri de evenimente",
+    "httpsOnly": "Sunt permise doar adrese HTTPS publice — adresele private și locale sunt respinse (protecție SSRF).",
+    "minSeverity": "Gravitate minimă",
+    "name": "Nume",
+    "newTitle": "Destinatar nou",
+    "privateAllowed": "Această instanță permite adrese private și HTTP (instanță dedicată).",
+    "url": "Adresă (HTTPS)"
+  },
+  "secret": {
+    "done": "Am salvat secretul",
+    "hint": "Copiați-l acum — nu va mai fi afișat. Destinatarul îl folosește pentru a verifica antetul X-GovAI-Signature (HMAC-SHA256).",
+    "title": "Secretul de semnare pentru „{name}”"
+  },
+  "sentinel": {
+    "allTypes": "Toate tipurile de evenimente",
+    "disable": "Dezactivează exportul",
+    "docs": "Șablon pentru crearea DCE, DCR și a tabelului, plus exemple de interogări KQL: docs/integrations-sentinel.md.",
+    "enabled": "Export activ",
+    "fields": {
+      "authority_host": "Server de autentificare (opțional)",
+      "client_id": "ID aplicație (client ID)",
+      "client_secret": "Secret client",
+      "dce_url": "Punct final de colectare a datelor (DCE)",
+      "dcr_immutable_id": "ID imuabil al DCR",
+      "entra_tenant_id": "ID tenant Entra",
+      "stream_name": "Flux"
+    },
+    "hint": "Exportă evenimentele în tabelul GovAIEvents_CL al unui spațiu de lucru Log Analytics prin Logs Ingestion API (DCE + DCR). Aplicația Entra din tenantul dvs. are nevoie de rolul „Monitoring Metrics Publisher” pe regula de colectare a datelor.",
+    "lastError": "Ultima eroare: {error} ({at})",
+    "lastSuccess": "Ultima trimitere reușită: {at}",
+    "save": "Salvează",
+    "saved": "Configurația a fost salvată.",
+    "secretSet": "setat (…{last4}) — scrieți pentru a-l schimba",
+    "state": "Stare: {state} · evenimente trimise: {sent}",
+    "test": "Testează conexiunea",
+    "testFailed": "Test eșuat: {error}",
+    "testOk": "Conexiunea funcționează — eveniment de test trimis.",
+    "title": "Microsoft Sentinel"
+  },
+  "severity": {
+    "critical": "critică",
+    "high": "ridicată",
+    "info": "informativă",
+    "low": "scăzută",
+    "medium": "medie"
+  },
+  "status": {
+    "disabled_gone": "dezactivat (410 Gone)",
+    "disabled_manual": "dezactivat",
+    "disabled_too_many_failures": "dezactivat după eșecuri",
+    "enabled": "activ"
+  },
+  "subtitle": "Webhookuri de evenimente pentru ITSM, automatizări și SIEM proprii, plus export către Microsoft Sentinel. Se trimit doar metadate — fără conținutul prompturilor sau al răspunsurilor și fără secrete.",
+  "title": "Integrări",
+  "types": {
+    "access_change_approved": "Extinderea accesului aprobată",
+    "access_change_rejected": "Extinderea accesului respinsă",
+    "access_change_requested": "Solicitată extinderea accesului agentului",
+    "call_blocked": "Apel blocat de gateway",
+    "call_pii_detected": "Date personale detectate într-un apel",
+    "credential_revoked": "Cheie API revocată",
+    "credential_rotated": "Cheie API rotită",
+    "credential_suspended": "Cheie API suspendată",
+    "gateway_offline": "Gateway local offline (2 h)",
+    "gateway_online": "Gateway local din nou online",
+    "gateway_stale": "Gateway local fără contact (15 min)",
+    "incident_closed": "Incident închis",
+    "incident_escalated": "Incident escaladat",
+    "incident_opened": "Incident raportat",
+    "incident_updated": "Incident modificat",
+    "integration_test": "Eveniment de test",
+    "kri_breach_opened": "Prag al unui indicator de risc depășit",
+    "kri_breach_resolved": "Sfârșitul depășirii unui indicator de risc",
+    "lifecycle_request_decided": "Cerere soluționată",
+    "lifecycle_request_submitted": "Solicitată schimbarea etapei unui sistem de IA",
+    "oversight_decided": "Decizie de supraveghere umană",
+    "oversight_pending": "Caz în așteptarea deciziei umane",
+    "provider_health_changed": "Starea furnizorului s-a schimbat",
+    "regulatory_release_applied": "Versiune a catalogului de reglementări aplicată",
+    "tool_policy_changed": "Politica de instrumente a agentului modificată"
+  },
+  "warnings": {
+    "attention": "Unii destinatari sunt dezactivați sau au livrări eșuate — verificați istoricul livrărilor."
+  },
+  "webhooks": {
+    "cols": {
+      "events": "Evenimente",
+      "last": "Ultima livrare",
+      "name": "Destinatar",
+      "status": "Stare"
+    },
+    "confirmDelete": "Ștergeți destinatarul „{name}” împreună cu istoricul livrărilor?",
+    "delete": "Șterge",
+    "deliveries": "Livrări",
+    "disable": "Dezactivează",
+    "enable": "Activează",
+    "failures": "{n} eșecuri consecutive",
+    "hint": "GOVai trimite evenimentele prin POST (JSON, plic govai.event.v1) cu semnătură HMAC. Livrare cel puțin o dată: destinatarul recunoaște repetările după X-GovAI-Event-Id. Reîncercări până la 24 h; răspunsul 410 dezactivează destinatarul.",
+    "minSeverity": "gravitate de la: {severity}",
+    "none": "Nu există destinatari webhook.",
+    "pending": "{n} în coadă",
+    "rotate": "Secret nou",
+    "test": "Test",
+    "testFailed": "Evenimentul de test nu a fost livrat: {error}",
+    "testOk": "Evenimentul de test a fost livrat.",
+    "title": "Webhookuri",
+    "typesCount": "{n} tipuri de evenimente"
+  }
+}

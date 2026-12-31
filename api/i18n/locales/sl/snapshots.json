@@ -14,6 +14,12 @@
     "cto": "CTO / IT"
   },
   "kpi": {
+    "access_keys_overdue": "Ključi API za rotacijo",
+    "access_keys_unused": "Ključi, neuporabljeni 30 dni",
+    "access_keys_without_owner": "Ključi brez tehničnega lastnika",
+    "access_other_credentials": "Druge poverilnice (potrdila, identitete delovnih obremenitev)",
+    "access_requests_pending": "Zahteve za razširitev dostopa",
+    "access_shared_keys": "Ključi, ki si jih delijo vsi agenti",
     "actions_critical": "Kritični ukrepi",
     "actions_open": "Odprti ukrepi",
     "actions_overdue": "Zamujeni ukrepi",
@@ -26,6 +32,10 @@
     "commitments_overdue": "Zapadle zaveze",
     "cost_eur": "Strošek (EUR)",
     "decisions": "Odločitve v obdobju",
+    "discovery_monitored": "Viri UI, ki jih nadzira prehod",
+    "discovery_resources": "Odkriti viri UI",
+    "discovery_security_findings": "Viri UI z javnim dostopom in ključem",
+    "discovery_unmanaged": "Neupravljani viri UI",
     "evidence_current": "Veljavna dokazila",
     "evidence_expiring": "Dokazila, ki potečejo/potekla",
     "evidence_review": "Dokazila v pregledu",
@@ -143,6 +153,7 @@
     }
   },
   "pdf": {
+    "access_title": "Dostop agentov (identitete in poverilnice)",
     "actions_title": "Popravni ukrepi",
     "approvals_title": "Zahteve, ki čakajo na odločitev",
     "by_risk": "Po tveganju",
@@ -192,6 +203,15 @@
     "commitments_title": "Zaveze",
     "compared": "Primerjava s prejšnjim posnetkom tega pogleda.",
     "decisions_title": "Odločitve v obdobju",
+    "discovery_coverage": {
+      "controlled": "Obvladovani",
+      "known": "Znani",
+      "monitored": "Nadzorovani",
+      "unmanaged": "Neupravljani"
+    },
+    "discovery_disclaimer": "Odkrivanje zajema samo naročnine, ki jih je pregledal lokalni prehod stranke, in ne dokazuje popolnosti inventarja.",
+    "discovery_systems_without_resource": "Sistemi UI brez odkritega vira",
+    "discovery_title": "Odkrivanje virov UI (pregledane naročnine)",
     "evidence_title": "Dokazila, ki potečejo ali so potekla",
     "first": "Prvi posnetek tega pogleda — brez primerjave.",
     "footer": "Ustvarjeno z GOVai iz posnetka {id} (obdobje {period} dni). Dokument odraža stanje na dan shranjevanja; posnetkov ni mogoče urejati.",

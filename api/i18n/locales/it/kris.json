@@ -21,8 +21,11 @@
     "error_ratio": "Quota di errori",
     "evidence_expired": "Evidenze scadute",
     "high_risk_without_validation": "Sistemi ad alto rischio senza validazione",
+    "keys_overdue_rotation": "Chiavi API da ruotare",
     "oversight_pending_age_h": "Caso di supervisione più vecchio (h)",
     "pii_detections": "Rilevamenti PII",
-    "providers_without_failover": "Agenti senza piano di failover (fornitori)"
+    "providers_without_failover": "Agenti senza piano di failover (fornitori)",
+    "tools_unreviewed_write_execute": "Strumenti degli agenti senza revisione",
+    "unmanaged_ai_resources": "Risorse di IA non gestite"
   }
 }

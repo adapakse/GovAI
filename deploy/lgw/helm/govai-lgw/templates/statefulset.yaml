@@ -93,6 +93,14 @@ spec:
             - name: GOVAI_LGW_AZURE_MANAGED_IDENTITY
               value: "1"
             {{- end }}
+            {{- if .Values.discovery.enabled }}
+            - name: GOVAI_LGW_DISCOVERY
+              value: "1"
+            - name: GOVAI_LGW_DISCOVERY_SCOPES
+              value: {{ join "," .Values.discovery.scopes | quote }}
+            - name: GOVAI_LGW_DISCOVERY_INTERVAL_HOURS
+              value: {{ .Values.discovery.intervalHours | quote }}
+            {{- end }}
           {{- if .Values.existingSecret }}
           envFrom:
             - secretRef:

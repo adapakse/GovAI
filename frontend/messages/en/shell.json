@@ -24,6 +24,7 @@
     "title": "My settings"
   },
   "nav": {
+    "access": "Agent access",
     "admin": "Admin",
     "agents": "Agents",
     "apiKeys": "API keys",
@@ -35,8 +36,10 @@
     "dashboard": "Dashboard",
     "decisions": "Decisions",
     "demo": "Simulator",
+    "discovery": "AI discovery",
     "gateways": "Gateways",
     "incidents": "Incidents",
+    "integrations": "Integrations",
     "kris": "Risk indicators",
     "mySettings": "My settings",
     "notifications": "Notifications",
@@ -50,6 +53,7 @@
     "systems": "AI systems",
     "tenants": "Organisations",
     "threads": "Threads",
+    "tools": "Tool permissions",
     "usage": "Usage",
     "users": "Users",
     "workspaces": "Role workspaces"

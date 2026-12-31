@@ -1,0 +1,159 @@
+{
+  "actions": {
+    "addCredential": "Dodaj vjerodajnicu",
+    "approve": "Odobri",
+    "hide": "Sakrij",
+    "reactivate": "Ponovno aktiviraj",
+    "reject": "Odbij",
+    "revoke": "Opozovi",
+    "rotate": "Rotiraj",
+    "suspend": "Suspendiraj"
+  },
+  "activityTitle": "Aktivnost po vjerodajnici (30 dana)",
+  "cols": {
+    "blocked": "Blokirani",
+    "calls": "Pozivi",
+    "credential": "Vjerodajnica",
+    "gateway": "Pristupnik",
+    "last": "Zadnji"
+  },
+  "credentialsHint": "API ključeve provodi pristupnik. Certifikati i identiteti radnih opterećenja su registar — pristupnik će ih početi provjeravati u sljedećoj fazi.",
+  "credentialsTitle": "Vjerodajnice",
+  "effective": {
+    "approvalNotRequired": "Proširenje pristupa bez odobrenja druge osobe (prema postavkama organizacije i životnom ciklusu)",
+    "approvalRequired": "Proširenje pristupa zahtijeva odobrenje druge osobe",
+    "budget": "Proračun",
+    "default": "zadani",
+    "featureRules": "Pravila funkcija",
+    "maxSensitivity": "Najveća osjetljivost podataka",
+    "models": "Dopušteni modeli",
+    "oversight": "ljudski nadzor",
+    "owner": "Tehnički vlasnik",
+    "pii": "Zaštita osobnih podataka",
+    "piiProfile": "PII profil",
+    "providers": "Pružatelji",
+    "stage": "Faza",
+    "title": "Stvarne ovlasti",
+    "tools": "Alati",
+    "toolsValue": "način {mode} · {total} u politici · {we} pisanje/izvršavanje"
+  },
+  "events": {
+    "credential_added": "Vjerodajnica dodana",
+    "credential_revoked": "Vjerodajnica opozvana",
+    "key_issued": "Izdan API ključ",
+    "key_pending": "API ključ čeka odobrenje",
+    "key_reactivated": "API ključ ponovno aktiviran",
+    "key_revoked": "API ključ opozvan",
+    "key_rotated": "Rotacija API ključa",
+    "key_suspended": "API ključ suspendiran",
+    "lifecycle_approved": "Promjena faze odobrena",
+    "lifecycle_cancelled": "Zahtjev za fazu povučen",
+    "lifecycle_pending": "Zahtjev za promjenu faze",
+    "lifecycle_rejected": "Promjena faze odbijena",
+    "models_changed": "Modeli promijenjeni",
+    "pii_changed": "Način zaštite podataka promijenjen",
+    "request_approved": "Zahtjev za pristup odobren",
+    "request_cancelled": "Zahtjev za pristup povučen",
+    "request_rejected": "Zahtjev za pristup odbijen",
+    "request_submitted": "Zahtjev za proširenje pristupa",
+    "tools_approved": "Politika alata odobrena",
+    "tools_cancelled": "Zahtjev za alate povučen",
+    "tools_pending": "Zahtjev za politiku alata",
+    "tools_rejected": "Politika alata odbijena"
+  },
+  "findings": {
+    "agent_no_owner": "Agent nema tehničkog vlasnika",
+    "key_no_expiry": "Ključ {key}… nema datum isteka",
+    "key_no_owner": "Ključ {key}… nema tehničkog vlasnika",
+    "key_overdue_rotation": "Ključ {key}… stariji od {days} dana bez rotacije",
+    "key_shared_all_agents": "Ključ {key}… nije vezan uz agenta — može pozvati bilo kojeg agenta organizacije",
+    "key_unused": "Ključ {key}… nije korišten više od 30 dana",
+    "model_unused": "Model {model} je dopušten, ali nije korišten 30 dana",
+    "privileged_without_oversight": "Agent u produkciji pristupa povlaštenim podacima bez ljudskog nadzora",
+    "tools_write_execute_monitor": "{count} alata za pisanje/izvršavanje, a politika alata se samo prati"
+  },
+  "findingsTitle": "Najmanje ovlasti — nalazi",
+  "form": {
+    "name": "Naziv",
+    "thumbprint": "SHA-256 otisak certifikata"
+  },
+  "historyTitle": "Povijest pristupa",
+  "hosted": "hostirani pristupnik",
+  "jwt": "sesija ploče (JWT)",
+  "lastUsed": "zadnja upotreba",
+  "loading": "Učitavanje…",
+  "newKeyHint": "Kopirajte ga sada — više ga nećete vidjeti. Stari ključ i dalje radi u razdoblju preklapanja.",
+  "newKeyTitle": "Novi ključ nakon rotacije ({prefix}…)",
+  "noFindings": "Bez nalaza — pristup slijedi načelo najmanjih ovlasti.",
+  "none": "Nema.",
+  "notVerified": "pristupnik ih ne provjerava",
+  "overview": {
+    "agentsTitle": "Agenti po nalazima",
+    "critical": "Kritični nalazi",
+    "findingsCount": "nalazi: {n}",
+    "keys": "ključevi: {n}",
+    "major": "Značajni nalazi",
+    "pending": "Zahtjevi za odluku",
+    "rotation": "Ključevi za rotaciju",
+    "rotationSub": "stariji od {days} dana",
+    "rotationTitle": "Ključevi za rotaciju",
+    "sharedTitle": "Ključevi zajednički svim agentima",
+    "subtitle": "Identiteti i vjerodajnice agenata: nalazi o najmanjim ovlastima, ključevi za rotaciju, zajednički ključevi i zahtjevi za proširenje pristupa.",
+    "title": "Pristup agenata"
+  },
+  "pendingTitle": "Zahtjevi za proširenje pristupa",
+  "requestKinds": {
+    "key_activation": "Aktivacija API ključa",
+    "models": "Novi modeli",
+    "pii_mode": "Manje strog način zaštite podataka"
+  },
+  "sensitivity": {
+    "confidential": "povjerljivi",
+    "internal": "interni",
+    "privileged": "povlašteni",
+    "public": "javni"
+  },
+  "severity": {
+    "critical": "kritično",
+    "major": "značajno",
+    "minor": "manje"
+  },
+  "sources": {
+    "access": "pristup",
+    "lifecycle": "životni ciklus",
+    "tools": "alati"
+  },
+  "stages": {
+    "assessment": "procjena",
+    "pilot": "pilot",
+    "production": "produkcija",
+    "proposed": "predložen",
+    "rejected": "odbijen",
+    "retired": "povučen"
+  },
+  "status": {
+    "active": "aktivan",
+    "expired": "istekao",
+    "pending": "čeka odobrenje",
+    "rejected": "odbijen",
+    "revoked": "opozvan",
+    "rotated": "zamijenjen",
+    "rotating": "u razdoblju preklapanja",
+    "suspended": "suspendiran"
+  },
+  "suggest": {
+    "assign_owner": "Odredite vlasnika",
+    "bind_agent": "Vežite ključ uz agenta",
+    "enforce_tools": "Provedite politiku alata",
+    "remove_model": "Uklonite model iz dopuštenih",
+    "require_oversight": "Uključite ljudski nadzor",
+    "revoke": "Opozovite",
+    "rotate": "Rotirajte ključ"
+  },
+  "types": {
+    "api_key": "API ključ",
+    "client_certificate": "Klijentski certifikat",
+    "workload_identity": "Identitet radnog opterećenja"
+  },
+  "viaRule": "putem pravila funkcije agenta {agent}"
+}

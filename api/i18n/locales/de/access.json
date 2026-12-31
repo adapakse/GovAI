@@ -1,0 +1,15 @@
+{
+  "errors": {
+    "agent_not_found": "Kein solcher Agent.",
+    "cancel_forbidden": "Nur der Antragsteller kann den Antrag zurückziehen.",
+    "credential_not_found": "Kein solcher Berechtigungsnachweis.",
+    "forbidden": "Keine Berechtigung, den Zugriff von Agenten einzusehen.",
+    "invalid_thumbprint": "Der Zertifikatsfingerabdruck muss ein SHA-256-Hash sein (64 Hexadezimalzeichen).",
+    "key_not_active": "Der Schlüssel ist nicht aktiv.",
+    "key_not_suspended": "Der Schlüssel ist nicht gesperrt.",
+    "request_not_found": "Kein solcher Antrag.",
+    "request_not_pending": "Der Antrag wartet nicht mehr auf eine Entscheidung.",
+    "self_approval": "Sie können Ihren eigenen Zugriffsantrag nicht genehmigen.",
+    "workload_fields": "Eine Workload-Identität erfordert Aussteller (issuer) und Subjekt (subject)."
+  }
+}

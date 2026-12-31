@@ -491,6 +491,9 @@ export interface Workspace {
   reviews_overdue?: { id: string; name: string; risk_level: RiskLevel; next_review_date: string; system_id: string | null }[];
   incidents?: WorkspaceIncidents; kris?: WorkspaceKris;
   regulatory?: RegulatoryOverview;
+  discovery?: DiscoverySummary;
+  integrations?: { webhooks_total: number; webhooks_disabled: number; pending: number; failed_24h: number; delivered_24h: number; sentinel_enabled: boolean; sentinel_error: boolean };
+  access?: { keys_overdue_rotation: number; shared_keys: number; keys_unused: number; keys_without_owner: number; requests_pending: number; other_credentials: number };
 }
 // Migawki pakietów (039): zamrożony stan widoku roli z datą, różnica do poprzedniej, PDF
 export interface SnapshotDiffEntry { previous: number; current: number; delta: number }
@@ -567,7 +570,7 @@ export interface Incident {
   contained_agent_id: string | null; created_by: string | null; created_by_name: string | null; created_at: string; updated_at: string;
   actions_total: number; actions_open: number; events?: IncidentEvent[]; actions?: IncidentAction[];
 }
-export type KriCode = 'blocked_ratio' | 'pii_detections' | 'cost_eur' | 'error_ratio' | 'oversight_pending_age_h' | 'actions_overdue' | 'evidence_expired' | 'high_risk_without_validation' | 'providers_without_failover';
+export type KriCode = 'blocked_ratio' | 'pii_detections' | 'cost_eur' | 'error_ratio' | 'oversight_pending_age_h' | 'actions_overdue' | 'evidence_expired' | 'high_risk_without_validation' | 'providers_without_failover' | 'commitments_overdue' | 'tools_unreviewed_write_execute';
 export type KriStatus = 'ok' | 'warn' | 'critical';
 export interface Kri {
   id: string; code: KriCode; name: string; category: 'technical' | 'compliance' | 'risk'; scope: 'tenant' | 'system' | 'agent'; scope_id: string | null; scope_name: string | null;
@@ -814,7 +817,167 @@ export interface Governance {
 }
 export interface CommitteeSnapshot extends Omit<Snapshot, 'kind'> { kind: 'committee'; committee_id: string | null }
 
+// Uprawnienia narzędzi agenta (050): tryb, polityka, wnioski z akceptacją, narzędzia obserwowane w ruchu
+export type ToolMode = 'off' | 'monitor' | 'enforce';
+export type ToolAccess = 'read' | 'write' | 'execute';
+export type ToolDecision = 'allow' | 'deny' | 'approval_required';
+export interface ToolPolicyEntry { id: string; tool_name: string; access: ToolAccess; decision: ToolDecision; note: string | null; approved_at: string | null; approved_by_name: string | null }
+export interface ToolChange {
+  id: string; agent_id: string; agent_name: string; status: 'pending' | 'approved' | 'rejected' | 'cancelled';
+  change: { set?: { tool_name: string; access: ToolAccess; decision: ToolDecision; note?: string | null }[]; remove?: string[]; mode?: ToolMode; default?: 'allow' | 'deny' };
+  previous: { mode?: ToolMode; default?: 'allow' | 'deny' } | null; note: string | null;
+  requested_by: string | null; requested_by_name: string | null; decided_by_name: string | null; decided_at: string | null;
+  decision_note: string | null; created_at: string;
+}
+export interface ToolsState {
+  agent_id: string; agent_name: string; mode: ToolMode; default: 'allow' | 'deny'; policies: ToolPolicyEntry[];
+  pending: ToolChange[]; history: ToolChange[]; lgw_min_version: string; outdated_gateways: { name: string; gateway_version: string }[];
+  can_manage: boolean; can_approve: boolean;
+}
+export interface ToolsObserved {
+  days: number; block_days: number;
+  tools: { tool_name: string; declared: number; called: number; last_seen: string | null; in_policy: boolean }[];
+  would_block: { tool_name: string; kind: string; count: number; last_seen: string | null }[];
+}
+export interface ToolsOverview {
+  by_mode: Partial<Record<ToolMode, number>>;
+  agents: { id: string; name: string; status: string; mode: ToolMode; default: 'allow' | 'deny'; policies: number; pending: number }[];
+  pending: ToolChange[];
+  unreviewed: { agent_id: string; agent_name: string; tool_name: string; reason: 'not_in_policy' | 'write_execute_unapproved'; access: ToolAccess | null }[];
+  lgw_min_version: string;
+}
+
+// Tożsamości agentów (051): efektywne uprawnienia, poświadczenia, ustalenia najmniejszych uprawnień, wnioski, historia
+export type CredentialStatus = 'active' | 'rotating' | 'pending' | 'suspended' | 'rotated' | 'expired' | 'revoked' | 'rejected';
+export interface AccessCredential {
+  id: string; type: 'api_key' | 'client_certificate' | 'workload_identity'; name: string; status: CredentialStatus;
+  prefix?: string; agent_id?: string | null; agent_name?: string | null; direct?: boolean; pilot?: boolean;
+  environment: string | null; owner_user_id: string | null; owner_name: string | null; expires_at: string | null;
+  last_used_at?: string | null; created_at: string | null; rotated_at?: string | null;
+  issuer?: string | null; subject?: string | null; audience?: string | null; cert_thumbprint?: string | null; verified_by_gateway?: boolean;
+}
+export interface AccessFinding { code: string; severity: 'critical' | 'major' | 'minor'; action: string; params: Record<string, string | number> }
+export interface AccessRequest {
+  id: string; agent_id: string; agent_name: string; kind: 'key_activation' | 'models' | 'pii_mode'; change: Record<string, unknown>;
+  previous: Record<string, unknown>; api_key_id: string | null; note: string | null; status: string; requested_by: string | null;
+  requested_by_name: string | null; decided_by_name: string | null; decided_at: string | null; decision_note: string | null; created_at: string;
+}
+// Odkrywanie systemów AI (052, etap 3c): skan Local Gateway w Azure klienta — tylko metadane
+export type DiscoveryCoverage = 'unmanaged' | 'known' | 'monitored' | 'controlled';
+export type DiscoveryStatus = 'new' | 'linked' | 'ignored' | 'gone';
+export interface DiscoveredDeployment { name: string; model: string | null; version: string | null; format: string | null; sku: string | null; capacity: number | null }
+export interface DiscoveredResource {
+  id: string; source: 'azure'; resource_id: string; resource_type: string; kind: string | null; name: string;
+  location: string | null; subscription_id: string | null; resource_group: string | null; endpoint: string | null;
+  endpoint_host: string | null; public_network_access: string | null; private_endpoints: number; local_auth_enabled: boolean | null;
+  created_in_azure_at: string | null; deployments: DiscoveredDeployment[]; tags: Record<string, string>;
+  first_seen_at: string; last_seen_at: string; status: DiscoveryStatus; note: string | null;
+  ai_system_id: string | null; ai_system_name: string | null; provider_id: string | null; provider_name: string | null;
+  gateway_id: string | null; gateway_name: string | null; decided_at: string | null; decided_by_name: string | null;
+  matched_provider: { provider_id: string; name: string; traffic: boolean } | null;
+  coverage: DiscoveryCoverage; security_finding: boolean;
+}
+export interface DiscoveryRun {
+  id: string; gateway_id: string | null; gateway_name: string | null; scopes: string[]; scanned_scopes: string[];
+  errors: { scope: string; code: string }[]; started_at: string | null; finished_at: string | null; received_at: string;
+  status: 'receiving' | 'completed' | 'partial' | 'failed'; resources_total: number; new_resources: number; gone_resources: number;
+}
+export interface DiscoveryGateway {
+  id: string; name: string; gateway_version: string | null; discovery_enabled: boolean; discovery_scopes: number;
+  discovery_last_run: string | null; last_seen_at: string | null; version_ok: boolean; can_scan: boolean;
+}
+export interface DiscoverySummary {
+  resources: number; coverage: Record<DiscoveryCoverage, number>; systems_without_resource: number;
+  security_findings: number; unmanaged: number;
+}
+export interface DiscoveryOverview { summary: DiscoverySummary; resources: DiscoveredResource[]; runs: DiscoveryRun[]; gateways: DiscoveryGateway[]; can_scan: boolean }
+
+export interface AgentAccess {
+  agent: { id: string; name: string; status: string; risk_level: string; lifecycle_stage: string | null; system_name: string | null;
+           owner_user_id: string | null; owner_name: string | null; technical_contact_email: string | null };
+  models: { default: string | null; allowed: string[]; used: { model: string; calls: number; last_at: string | null }[]; unused: string[] };
+  providers: { id: string; name: string; type: string; models: string[]; max_data_sensitivity: string; healthy: boolean; platform: boolean }[];
+  data: { max_sensitivity: string | null; pii_mode: string | null; pii_profile: boolean; requires_oversight: boolean };
+  tools: { mode: string; default: string; total: number; write_execute: number; denied: number };
+  budget: { monthly_eur: number | null; enforcement: string | null };
+  credentials: AccessCredential[]; shared_keys: AccessCredential[]; feature_rules: number; requires_approval: boolean;
+  findings: AccessFinding[]; pending_requests: AccessRequest[];
+}
+export interface AccessHistoryItem { at: string; source: 'access' | 'tools' | 'lifecycle'; kind: string; detail: Record<string, unknown>; ref: string | null; actor_name: string | null }
+export interface AccessActivity { api_key_id: string | null; prefix: string | null; key_name: string | null; gateway: string | null; calls: number; blocked: number; last_at: string | null }
+export interface AccessOverview {
+  totals: { critical: number; major: number; minor: number };
+  agents: { id: string; name: string; status: string; lifecycle_stage: string | null; keys: number; findings: AccessFinding[]; worst: 'critical' | 'major' | 'minor' | null }[];
+  keys_overdue_rotation: AccessCredential[]; shared_keys: AccessCredential[]; pending: AccessRequest[]; key_max_age_days: number;
+}
+
+// Integracje (053): webhooki zdarzeń i Microsoft Sentinel
+export type IntegrationSeverity = 'info' | 'low' | 'medium' | 'high' | 'critical';
+export interface IntegrationEventType { type: string; severity: IntegrationSeverity; subject: string; example: Record<string, unknown> }
+export interface WebhookEndpoint {
+  id: string; name: string; url: string; enabled: boolean; event_types: string[]; min_severity: IntegrationSeverity;
+  secret_set: boolean; secret_last4: string; rotation_overlap_until: string | null; consecutive_failures: number;
+  disabled_reason: string | null; disabled_at: string | null; last_success_at: string | null; last_failure_at: string | null;
+  pending: number; failed_24h: number; created_at: string | null; secret?: string;
+}
+export interface WebhookInput { name: string; url: string; event_types: string[]; min_severity: IntegrationSeverity }
+export interface WebhookDelivery {
+  id: string; event_id: string; event_type: string; status: 'pending' | 'delivered' | 'failed' | 'cancelled';
+  attempts: number; next_attempt_at: string | null; first_attempt_at: string | null; delivered_at: string | null;
+  status_code: number | null; error: string | null; response_snippet: string | null; is_test: boolean; created_at: string | null;
+}
+export interface SentinelConnector {
+  id: string; kind: 'sentinel'; enabled: boolean; dce_url: string | null; dcr_immutable_id: string | null; stream_name: string;
+  entra_tenant_id: string | null; client_id: string | null; authority_host: string; secret_set: boolean; secret_last4: string | null;
+  event_types: string[] | null; min_severity: IntegrationSeverity; cursor_seq: number; sent_total: number;
+  last_success_at: string | null; last_error: string | null; last_error_at: string | null; consecutive_failures: number;
+}
+export interface SentinelInput {
+  enabled: boolean; dce_url: string; dcr_immutable_id: string; stream_name: string; entra_tenant_id: string; client_id: string;
+  client_secret: string | null; authority_host: string | null; event_types: string[] | null; min_severity: IntegrationSeverity;
+}
+export interface IntegrationsOverview {
+  webhooks: { webhooks_total: number; webhooks_disabled: number; pending: number; failed_24h: number; delivered_24h: number };
+  sentinel: SentinelConnector | null; allow_private_targets: boolean;
+  audit: { id: string; action: string; target_type: string; target_id: string | null; detail: Record<string, unknown>; actor_name: string | null; created_at: string | null }[];
+}
+
 export const api = {
+  discovery: {
+    overview: () => get<DiscoveryOverview>('/discovery'),
+    resource: (id: string) => get<DiscoveredResource>(`/discovery/resources/${id}`),
+    link: (id: string, body: { ai_system_id: string; note?: string }) => post<DiscoveredResource>(`/discovery/resources/${id}/link`, body),
+    createSystem: (id: string, body: { name?: string; note?: string }) => post<{ ai_system_id: string; resource: DiscoveredResource }>(`/discovery/resources/${id}/create-system`, body),
+    createProvider: (id: string, body: { name?: string; max_data_sensitivity?: string }) => post<{ provider_id: string; resource: DiscoveredResource }>(`/discovery/resources/${id}/create-provider`, body),
+    ignore: (id: string, note: string) => post<DiscoveredResource>(`/discovery/resources/${id}/ignore`, { note }),
+    scan: (gatewayId?: string) => post<{ commands: { gateway_id: string; command_id: string }[] }>('/discovery/scan', gatewayId ? { gateway_id: gatewayId } : {}),
+    forSystem: (systemId: string) => get<DiscoveredResource[]>(`/ai-systems/${systemId}/discovered-resources`),
+  },
+  access: {
+    get: (agentId: string) => get<AgentAccess>(`/agents/${agentId}/access`),
+    history: (agentId: string) => get<AccessHistoryItem[]>(`/agents/${agentId}/access/history`),
+    activity: (agentId: string) => get<AccessActivity[]>(`/agents/${agentId}/access/activity`),
+    overview: () => get<AccessOverview>('/access/overview'),
+    addCredential: (agentId: string, body: { kind: 'client_certificate' | 'workload_identity'; name: string; cert_thumbprint?: string; issuer?: string; subject?: string; audience?: string }) =>
+      post<{ id: string }>(`/agents/${agentId}/credentials`, body),
+    revokeCredential: (agentId: string, id: string) => post<{ status: string }>(`/agents/${agentId}/credentials/${id}/revoke`),
+    rotate: (keyId: string) => post<{ key: string; id: string; key_prefix: string; old_key_id: string; overlap_hours: number }>(`/auth/api-keys/${keyId}/rotate`),
+    suspend: (keyId: string) => post<AccessCredential>(`/auth/api-keys/${keyId}/suspend`),
+    reactivate: (keyId: string) => post<AccessCredential | { status: string; request_id: string }>(`/auth/api-keys/${keyId}/reactivate`),
+    revokeKey: (keyId: string) => del<{ message: string }>(`/auth/api-keys/${keyId}`),
+    approve: (id: string, note?: string) => post<AccessRequest>(`/access/requests/${id}/approve`, { note }),
+    reject: (id: string, note?: string) => post<AccessRequest>(`/access/requests/${id}/reject`, { note }),
+  },
+  tools: {
+    get: (agentId: string) => get<ToolsState>(`/agents/${agentId}/tools`),
+    observed: (agentId: string) => get<ToolsObserved>(`/agents/${agentId}/tools/observed`),
+    request: (agentId: string, body: { set?: { tool_name: string; access: ToolAccess; decision: ToolDecision; note?: string }[]; remove?: string[]; mode?: ToolMode; default?: 'allow' | 'deny'; note?: string }) =>
+      post<ToolChange>(`/agents/${agentId}/tools/changes`, body),
+    approve: (id: string, note?: string) => post<ToolChange>(`/tools/changes/${id}/approve`, { note }),
+    reject: (id: string, note?: string) => post<ToolChange>(`/tools/changes/${id}/reject`, { note }),
+    cancel: (id: string) => post<ToolChange>(`/tools/changes/${id}/cancel`),
+    overview: () => get<ToolsOverview>('/tools/overview'),
+  },
   threads: {
     list: (params: { object_type?: ThreadObject; object_id?: string; kind?: ThreadKind; board?: boolean } = {}) => {
       const q = new URLSearchParams(Object.entries(params).filter(([, v]) => v !== undefined && v !== '' && v !== false).map(([k, v]) => [k, String(v)])).toString();
@@ -1088,6 +1251,22 @@ export const api = {
       create: (kind: WorkspaceKind, body: { title?: string; period_days?: number }) => post<Snapshot>(`/workspace/${kind}/snapshots`, body),
       get: (kind: WorkspaceKind, id: string) => get<Snapshot>(`/workspace/${kind}/snapshots/${id}`),
     },
+  },
+  integrations: {
+    eventTypes: () => get<{ schema: string; wildcard: string; severities: IntegrationSeverity[]; types: IntegrationEventType[] }>('/integrations/event-types'),
+    overview: () => get<IntegrationsOverview>('/integrations/overview'),
+    webhooks: () => get<WebhookEndpoint[]>('/integrations/webhooks'),
+    createWebhook: (body: WebhookInput) => post<WebhookEndpoint>('/integrations/webhooks', body),
+    updateWebhook: (id: string, body: Partial<WebhookInput> & { enabled?: boolean }) => put<WebhookEndpoint>(`/integrations/webhooks/${id}`, body),
+    deleteWebhook: (id: string) => del<{ deleted: boolean }>(`/integrations/webhooks/${id}`),
+    testWebhook: (id: string) => post<{ ok: boolean; status_code: number | null; error: string | null; delivery_id: string }>(`/integrations/webhooks/${id}/test`),
+    rotateSecret: (id: string) => post<WebhookEndpoint>(`/integrations/webhooks/${id}/rotate-secret`),
+    deliveries: (id: string, limit = 50) => get<WebhookDelivery[]>(`/integrations/webhooks/${id}/deliveries?limit=${limit}`),
+    retryDelivery: (id: string, deliveryId: string) => post<{ queued: boolean }>(`/integrations/webhooks/${id}/deliveries/${deliveryId}/retry`),
+    sentinel: () => get<{ connector: SentinelConnector | null; defaults: Record<string, string> }>('/integrations/sentinel'),
+    saveSentinel: (body: SentinelInput) => put<{ connector: SentinelConnector }>('/integrations/sentinel', body),
+    testSentinel: () => post<{ ok: boolean; error?: string }>('/integrations/sentinel/test'),
+    disableSentinel: () => post<{ connector: SentinelConnector }>('/integrations/sentinel/disable'),
   },
   sso: {
     get: () => get<SsoSettings>('/sso'),

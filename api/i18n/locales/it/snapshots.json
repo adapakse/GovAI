@@ -14,6 +14,12 @@
     "cto": "CTO / IT"
   },
   "kpi": {
+    "access_keys_overdue": "Chiavi API da ruotare",
+    "access_keys_unused": "Chiavi inutilizzate da 30 giorni",
+    "access_keys_without_owner": "Chiavi senza responsabile tecnico",
+    "access_other_credentials": "Altre credenziali (certificati, identità di workload)",
+    "access_requests_pending": "Richieste di estensione dell’accesso",
+    "access_shared_keys": "Chiavi condivise da tutti gli agenti",
     "actions_critical": "Azioni critiche",
     "actions_open": "Azioni aperte",
     "actions_overdue": "Azioni in ritardo",
@@ -26,6 +32,10 @@
     "commitments_overdue": "Impegni scaduti",
     "cost_eur": "Costo (EUR)",
     "decisions": "Decisioni nel periodo",
+    "discovery_monitored": "Risorse di IA monitorate dal gateway",
+    "discovery_resources": "Risorse di IA individuate",
+    "discovery_security_findings": "Risorse di IA con accesso pubblico e chiave",
+    "discovery_unmanaged": "Risorse di IA non gestite",
     "evidence_current": "Evidenze correnti",
     "evidence_expiring": "Evidenze in scadenza/scadute",
     "evidence_review": "Evidenze da revisionare",
@@ -143,6 +153,7 @@
     }
   },
   "pdf": {
+    "access_title": "Accesso degli agenti (identità e credenziali)",
     "actions_title": "Azioni correttive",
     "approvals_title": "Richieste in attesa di decisione",
     "by_risk": "Per rischio",
@@ -192,6 +203,15 @@
     "commitments_title": "Impegni",
     "compared": "Confronto con lo snapshot precedente di questa vista.",
     "decisions_title": "Decisioni nel periodo",
+    "discovery_coverage": {
+      "controlled": "Controllate",
+      "known": "Note",
+      "monitored": "Monitorate",
+      "unmanaged": "Non gestite"
+    },
+    "discovery_disclaimer": "L’individuazione copre solo le sottoscrizioni analizzate dal gateway locale del cliente e non dimostra la completezza dell’inventario.",
+    "discovery_systems_without_resource": "Sistemi di IA senza risorsa individuata",
+    "discovery_title": "Individuazione delle risorse di IA (sottoscrizioni analizzate)",
     "evidence_title": "Evidenze in scadenza o scadute",
     "first": "Primo snapshot di questa vista — nessun confronto.",
     "footer": "Generato da GOVai dallo snapshot {id} (periodo {period} giorni). Il documento riflette lo stato al giorno del salvataggio; gli snapshot non sono modificabili.",

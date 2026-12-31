@@ -5,6 +5,8 @@
   "apiKeyAgentMismatch": "Cette clé API n’est pas attribuée à l’agent '{agent_id}'.",
   "auth": {
     "actingNotAllowed": "Agir dans le contexte d'une autre organisation nécessite les droits de super-administrateur.",
+    "credentialPendingApproval": "La clé API attend l’approbation d’une seconde personne et n’est pas encore active",
+    "credentialRotated": "La clé API a été remplacée par une nouvelle (rotation) et la période de chevauchement est terminée — utilisez la nouvelle clé",
     "invalidApiKey": "Clé API invalide ou expirée",
     "invalidToken": "Jeton invalide ou expiré",
     "missing": "Autorisation manquante",
@@ -28,5 +30,8 @@
   "policiesUnavailable": "Les politiques de l'organisation sont temporairement indisponibles — veuillez réessayer plus tard.",
   "simulateRequiresPanel": "Le simulateur et le plan de bascule ne sont disponibles que depuis le panneau (jeton utilisateur), pas avec une clé API d’agent.",
   "streamNotSupported": "Le streaming (stream=true) n’est pas pris en charge par la passerelle GOVai — envoyez la requête sans stream.",
+  "toolCallNotAllowed": "Le modèle a appelé l’outil « {tool} », non autorisé par la politique de l’agent « {agent} » — réponse bloquée.",
+  "toolCallRequiresApproval": "L’appel de l’outil « {tool} » par l’agent « {agent} » nécessite une approbation humaine — la réponse n’a pas été transmise.",
+  "toolNotAllowed": "La requête impose l’outil « {tool} », non autorisé par la politique de l’agent « {agent} ». Retirez tool_choice ou demandez une modification de la politique.",
   "unsupportedN": "La passerelle GOVai ne prend en charge que n=1."
 }

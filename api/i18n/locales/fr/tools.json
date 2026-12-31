@@ -1,0 +1,12 @@
+{
+  "errors": {
+    "agent_not_found": "Agent introuvable.",
+    "cancel_forbidden": "Seul l’auteur peut retirer la demande.",
+    "change_not_found": "Demande introuvable.",
+    "change_not_pending": "La demande a déjà été tranchée.",
+    "duplicate_tool": "Un outil figure plusieurs fois dans la demande.",
+    "empty_change": "La demande ne modifie rien.",
+    "forbidden": "Vous n’êtes pas autorisé à gérer les autorisations des outils.",
+    "self_approval": "Vous ne pouvez pas approuver votre propre demande : une seconde personne est requise."
+  }
+}

@@ -113,6 +113,7 @@
       "missing_messages": "brak wiadomości",
       "model_not_allowed": "model {model} spoza listy dozwolonych",
       "no_eligible_provider": "brak dostawcy dla modelu {model} i tego poziomu wrażliwości",
+      "tool_not_allowed": "narzędzie „{tool}” wymuszone, a niedozwolone",
       "unknown_agent": "nieznany agent"
     },
     "resultTitle": "Decyzja bramki krok po kroku",
@@ -147,6 +148,10 @@
       "request": "Żądanie",
       "routing": "Wybór dostawcy",
       "sensitivity": "Wrażliwość danych",
+      "tools": "Narzędzia",
+      "toolsApproval": "wymaga akceptacji: {list}",
+      "toolsDetail": "tryb {mode} · zadeklarowane: {count}",
+      "toolsRemoved": "w trybie egzekwowania usunięte: {list}",
       "wouldBlock": "w trybie cienia zablokowałoby"
     },
     "system": "Komunikat systemowy (opcjonalnie)",

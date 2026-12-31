@@ -113,6 +113,7 @@
       "missing_messages": "aucun message",
       "model_not_allowed": "modèle {model} hors de la liste autorisée",
       "no_eligible_provider": "aucun fournisseur pour le modèle {model} à ce niveau de sensibilité",
+      "tool_not_allowed": "outil « {tool} » imposé mais non autorisé",
       "unknown_agent": "agent inconnu"
     },
     "resultTitle": "Décision de la passerelle étape par étape",
@@ -147,6 +148,10 @@
       "request": "Requête",
       "routing": "Choix du fournisseur",
       "sensitivity": "Sensibilité des données",
+      "tools": "Outils",
+      "toolsApproval": "soumis à approbation : {list}",
+      "toolsDetail": "mode {mode} · déclarés : {count}",
+      "toolsRemoved": "retirés en application : {list}",
       "wouldBlock": "bloquerait en mode ombre"
     },
     "system": "Message système (facultatif)",

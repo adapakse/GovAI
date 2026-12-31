@@ -1,0 +1,159 @@
+{
+  "actions": {
+    "addCredential": "Adaugă acreditare",
+    "approve": "Aprobă",
+    "hide": "Ascunde",
+    "reactivate": "Reactivează",
+    "reject": "Respinge",
+    "revoke": "Revocă",
+    "rotate": "Rotește",
+    "suspend": "Suspendă"
+  },
+  "activityTitle": "Activitate pe acreditare (30 de zile)",
+  "cols": {
+    "blocked": "Blocate",
+    "calls": "Apeluri",
+    "credential": "Acreditare",
+    "gateway": "Gateway",
+    "last": "Ultimul"
+  },
+  "credentialsHint": "Cheile API sunt aplicate de gateway. Certificatele și identitățile de sarcină de lucru sunt un registru — gateway-ul le va verifica din etapa următoare.",
+  "credentialsTitle": "Acreditări",
+  "effective": {
+    "approvalNotRequired": "Extinderea accesului fără aprobarea unei a doua persoane (conform setărilor organizației și ciclului de viață)",
+    "approvalRequired": "Extinderea accesului necesită aprobarea unei a doua persoane",
+    "budget": "Buget",
+    "default": "implicit",
+    "featureRules": "Reguli de funcție",
+    "maxSensitivity": "Sensibilitatea maximă a datelor",
+    "models": "Modele permise",
+    "oversight": "supraveghere umană",
+    "owner": "Responsabil tehnic",
+    "pii": "Protecția datelor personale",
+    "piiProfile": "profil PII",
+    "providers": "Furnizori",
+    "stage": "Etapă",
+    "title": "Permisiuni efective",
+    "tools": "Instrumente",
+    "toolsValue": "mod {mode} · {total} în politică · {we} scriere/execuție"
+  },
+  "events": {
+    "credential_added": "Acreditare adăugată",
+    "credential_revoked": "Acreditare revocată",
+    "key_issued": "Cheie API emisă",
+    "key_pending": "Cheie API în așteptarea aprobării",
+    "key_reactivated": "Cheie API reactivată",
+    "key_revoked": "Cheie API revocată",
+    "key_rotated": "Rotația cheii API",
+    "key_suspended": "Cheie API suspendată",
+    "lifecycle_approved": "Schimbarea etapei aprobată",
+    "lifecycle_cancelled": "Cererea de etapă retrasă",
+    "lifecycle_pending": "Cerere de schimbare a etapei",
+    "lifecycle_rejected": "Schimbarea etapei respinsă",
+    "models_changed": "Modele modificate",
+    "pii_changed": "Mod de protecție a datelor modificat",
+    "request_approved": "Cerere de acces aprobată",
+    "request_cancelled": "Cerere de acces retrasă",
+    "request_rejected": "Cerere de acces respinsă",
+    "request_submitted": "Cerere de extindere a accesului",
+    "tools_approved": "Politica instrumentelor aprobată",
+    "tools_cancelled": "Cerere privind instrumentele retrasă",
+    "tools_pending": "Cerere privind politica instrumentelor",
+    "tools_rejected": "Politica instrumentelor respinsă"
+  },
+  "findings": {
+    "agent_no_owner": "Agentul nu are responsabil tehnic",
+    "key_no_expiry": "Cheia {key}… nu are dată de expirare",
+    "key_no_owner": "Cheia {key}… nu are responsabil tehnic",
+    "key_overdue_rotation": "Cheia {key}… mai veche de {days} zile fără rotație",
+    "key_shared_all_agents": "Cheia {key}… nu este legată de un agent — poate apela orice agent al organizației",
+    "key_unused": "Cheia {key}… nefolosită de peste 30 de zile",
+    "model_unused": "Modelul {model} este permis, dar nefolosit de 30 de zile",
+    "privileged_without_oversight": "Un agent din producție accesează date privilegiate fără supraveghere umană",
+    "tools_write_execute_monitor": "{count} instrumente de scriere/execuție, iar politica instrumentelor este doar monitorizată"
+  },
+  "findingsTitle": "Privilegiu minim — constatări",
+  "form": {
+    "name": "Nume",
+    "thumbprint": "Amprenta SHA-256 a certificatului"
+  },
+  "historyTitle": "Istoricul accesului",
+  "hosted": "gateway găzduit",
+  "jwt": "sesiune de panou (JWT)",
+  "lastUsed": "ultima utilizare",
+  "loading": "Se încarcă…",
+  "newKeyHint": "Copiați-o acum — nu o veți mai vedea. Cheia veche funcționează în continuare în perioada de suprapunere.",
+  "newKeyTitle": "Cheie nouă după rotație ({prefix}…)",
+  "noFindings": "Fără constatări — accesul respectă principiul privilegiului minim.",
+  "none": "Niciunul.",
+  "notVerified": "neverificată de gateway",
+  "overview": {
+    "agentsTitle": "Agenți după constatări",
+    "critical": "Constatări critice",
+    "findingsCount": "constatări: {n}",
+    "keys": "chei: {n}",
+    "major": "Constatări majore",
+    "pending": "Cereri de decis",
+    "rotation": "Chei de rotit",
+    "rotationSub": "mai vechi de {days} zile",
+    "rotationTitle": "Chei de rotit",
+    "sharedTitle": "Chei partajate de toți agenții",
+    "subtitle": "Identitățile și acreditările agenților: constatări privind privilegiul minim, chei de rotit, chei partajate și cereri de extindere a accesului.",
+    "title": "Accesul agenților"
+  },
+  "pendingTitle": "Cereri de extindere a accesului",
+  "requestKinds": {
+    "key_activation": "Activarea unei chei API",
+    "models": "Modele noi",
+    "pii_mode": "Mod de protecție a datelor mai puțin strict"
+  },
+  "sensitivity": {
+    "confidential": "confidențiale",
+    "internal": "interne",
+    "privileged": "privilegiate",
+    "public": "publice"
+  },
+  "severity": {
+    "critical": "critică",
+    "major": "majoră",
+    "minor": "minoră"
+  },
+  "sources": {
+    "access": "acces",
+    "lifecycle": "ciclu de viață",
+    "tools": "instrumente"
+  },
+  "stages": {
+    "assessment": "evaluare",
+    "pilot": "pilot",
+    "production": "producție",
+    "proposed": "propus",
+    "rejected": "respins",
+    "retired": "retras"
+  },
+  "status": {
+    "active": "activă",
+    "expired": "expirată",
+    "pending": "așteaptă aprobarea",
+    "rejected": "respinsă",
+    "revoked": "revocată",
+    "rotated": "înlocuită",
+    "rotating": "în perioada de suprapunere",
+    "suspended": "suspendată"
+  },
+  "suggest": {
+    "assign_owner": "Desemnați un responsabil",
+    "bind_agent": "Legați cheia de un agent",
+    "enforce_tools": "Aplicați politica instrumentelor",
+    "remove_model": "Eliminați modelul din cele permise",
+    "require_oversight": "Activați supravegherea umană",
+    "revoke": "Revocați",
+    "rotate": "Rotiți cheia"
+  },
+  "types": {
+    "api_key": "Cheie API",
+    "client_certificate": "Certificat client",
+    "workload_identity": "Identitate de sarcină de lucru"
+  },
+  "viaRule": "prin regula de funcție a agentului {agent}"
+}

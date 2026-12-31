@@ -1,0 +1,13 @@
+{
+  "errors": {
+    "invalid_sensitivity": "Nível de sensibilidade dos dados inválido.",
+    "no_capable_gateway": "Não existe gateway local 0.5.0+ com a descoberta ativada.",
+    "no_endpoint": "O recurso não tem endereço de endpoint.",
+    "not_a_model_endpoint": "Só é possível criar um fornecedor a partir de uma conta Azure OpenAI ou Azure AI Services.",
+    "not_found": "Recurso inexistente.",
+    "run_conflict": "A execução de descoberta pertence a outro gateway.",
+    "system_not_found": "Sistema de IA inexistente."
+  },
+  "provider_note": "Criado a partir de um recurso Azure descoberto. A chave ou a identidade gerida fica no cliente, no gateway local.",
+  "system_description": "Criado a partir de um recurso Azure descoberto ({type}, região {location}); modelos: {models}."
+}

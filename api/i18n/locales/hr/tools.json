@@ -1,0 +1,12 @@
+{
+  "errors": {
+    "agent_not_found": "Takav agent ne postoji.",
+    "cancel_forbidden": "Zahtjev može povući samo autor.",
+    "change_not_found": "Takav zahtjev ne postoji.",
+    "change_not_pending": "O zahtjevu je već odlučeno.",
+    "duplicate_tool": "Alat se u zahtjevu pojavljuje više puta.",
+    "empty_change": "Zahtjev ništa ne mijenja.",
+    "forbidden": "Nemate ovlasti za upravljanje dopuštenjima alata.",
+    "self_approval": "Ne možete odobriti vlastiti zahtjev — potrebna je druga osoba."
+  }
+}

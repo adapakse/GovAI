@@ -113,6 +113,7 @@
       "missing_messages": "nema poruka",
       "model_not_allowed": "model {model} nije na popisu dopuštenih",
       "no_eligible_provider": "nema pružatelja za model {model} na ovoj razini osjetljivosti",
+      "tool_not_allowed": "alat „{tool}” nametnut, a nije dopušten",
       "unknown_agent": "nepoznat agent"
     },
     "resultTitle": "Odluka pristupnika korak po korak",
@@ -147,6 +148,10 @@
       "request": "Zahtjev",
       "routing": "Odabir pružatelja",
       "sensitivity": "Osjetljivost podataka",
+      "tools": "Alati",
+      "toolsApproval": "zahtijevaju odobrenje: {list}",
+      "toolsDetail": "način {mode} · deklarirano: {count}",
+      "toolsRemoved": "uklonjeni pri provođenju: {list}",
       "wouldBlock": "u načinu sjene blokiralo bi"
     },
     "system": "Sistemska poruka (neobavezno)",

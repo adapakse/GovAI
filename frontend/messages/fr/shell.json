@@ -24,6 +24,7 @@
     "title": "Mes paramètres"
   },
   "nav": {
+    "access": "Accès des agents",
     "admin": "Admin",
     "agents": "Agents",
     "apiKeys": "Clés API",
@@ -35,8 +36,10 @@
     "dashboard": "Tableau de bord",
     "decisions": "Décisions",
     "demo": "Simulateur",
+    "discovery": "Découverte de l’IA",
     "gateways": "Passerelles",
     "incidents": "Incidents",
+    "integrations": "Intégrations",
     "kris": "Indicateurs de risque",
     "mySettings": "Mes paramètres",
     "notifications": "Notifications",
@@ -50,6 +53,7 @@
     "systems": "Systèmes d’IA",
     "tenants": "Organisations",
     "threads": "Fils",
+    "tools": "Autorisations des outils",
     "usage": "Utilisation",
     "users": "Utilisateurs",
     "workspaces": "Espaces de rôle"

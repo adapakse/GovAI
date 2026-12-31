@@ -14,6 +14,12 @@
     "cto": "CTO / IT"
   },
   "kpi": {
+    "access_keys_overdue": "Chei API de rotit",
+    "access_keys_unused": "Chei nefolosite de 30 de zile",
+    "access_keys_without_owner": "Chei fără responsabil tehnic",
+    "access_other_credentials": "Alte acreditări (certificate, identități de sarcină de lucru)",
+    "access_requests_pending": "Cereri de extindere a accesului",
+    "access_shared_keys": "Chei partajate de toți agenții",
     "actions_critical": "Acțiuni critice",
     "actions_open": "Acțiuni deschise",
     "actions_overdue": "Acțiuni întârziate",
@@ -26,6 +32,10 @@
     "commitments_overdue": "Angajamente întârziate",
     "cost_eur": "Cost (EUR)",
     "decisions": "Decizii în perioadă",
+    "discovery_monitored": "Resurse de IA monitorizate de gateway",
+    "discovery_resources": "Resurse de IA descoperite",
+    "discovery_security_findings": "Resurse de IA cu acces public și cheie",
+    "discovery_unmanaged": "Resurse de IA negestionate",
     "evidence_current": "Dovezi curente",
     "evidence_expiring": "Dovezi care expiră/expirate",
     "evidence_review": "Dovezi de revizuit",
@@ -143,6 +153,7 @@
     }
   },
   "pdf": {
+    "access_title": "Accesul agenților (identități și acreditări)",
     "actions_title": "Acțiuni corective",
     "approvals_title": "Cereri în așteptarea deciziei",
     "by_risk": "După risc",
@@ -192,6 +203,15 @@
     "commitments_title": "Angajamente",
     "compared": "Comparație cu instantaneul anterior al acestei vizualizări.",
     "decisions_title": "Decizii în perioadă",
+    "discovery_coverage": {
+      "controlled": "Controlate",
+      "known": "Cunoscute",
+      "monitored": "Monitorizate",
+      "unmanaged": "Negestionate"
+    },
+    "discovery_disclaimer": "Descoperirea acoperă doar abonamentele scanate de gateway-ul local al clientului și nu dovedește că inventarul este complet.",
+    "discovery_systems_without_resource": "Sisteme de IA fără resursă descoperită",
+    "discovery_title": "Descoperirea resurselor de IA (abonamente scanate)",
     "evidence_title": "Dovezi care expiră sau au expirat",
     "first": "Primul instantaneu al acestei vizualizări — fără comparație.",
     "footer": "Generat de GOVai din instantaneul {id} (perioadă de {period} zile). Documentul reflectă starea din ziua salvării; instantaneele nu pot fi editate.",

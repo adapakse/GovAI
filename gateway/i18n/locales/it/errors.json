@@ -5,6 +5,8 @@
   "apiKeyAgentMismatch": "Questa chiave API non è assegnata all'agente '{agent_id}'.",
   "auth": {
     "actingNotAllowed": "Operare nel contesto di un'altra organizzazione richiede i diritti di super-amministratore.",
+    "credentialPendingApproval": "La chiave API attende l’approvazione di una seconda persona e non è ancora attiva",
+    "credentialRotated": "La chiave API è stata sostituita da una nuova (rotazione) e il periodo di sovrapposizione è terminato — usa la nuova chiave",
     "invalidApiKey": "Chiave API non valida o scaduta",
     "invalidToken": "Token non valido o scaduto",
     "missing": "Autorizzazione mancante",
@@ -28,5 +30,8 @@
   "policiesUnavailable": "Le policy dell'organizzazione sono temporaneamente non disponibili — riprova più tardi.",
   "simulateRequiresPanel": "Il simulatore e il piano di failover sono disponibili solo dal pannello (token utente), non con una chiave API dell’agente.",
   "streamNotSupported": "Lo streaming (stream=true) non è supportato dal gateway GOVai — invia la richiesta senza stream.",
+  "toolCallNotAllowed": "Il modello ha chiamato lo strumento “{tool}”, non consentito dalla policy dell’agente “{agent}” — risposta bloccata.",
+  "toolCallRequiresApproval": "La chiamata dello strumento “{tool}” da parte dell’agente “{agent}” richiede l’approvazione umana — la risposta non è stata inoltrata.",
+  "toolNotAllowed": "La richiesta forza lo strumento “{tool}”, non consentito dalla policy dell’agente “{agent}”. Rimuovi tool_choice o richiedi una modifica della policy.",
   "unsupportedN": "Il gateway GOVai supporta solo n=1."
 }

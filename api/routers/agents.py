@@ -443,6 +443,40 @@ async def update_registry(
         if target_row is None or target_row["status"] != "active" or str(target_row["id"]) == str(agent_id):
             raise HTTPException(422, t("agents.errors.invalid_feature_rules"))
 
+    # Tożsamość (051): rozszerzenie dostępu agenta (nowe modele, łagodniejszy tryb PII) — wniosek z akceptacją,
+    # gdy access.require_approval obejmuje agenta (domyślnie: system w produkcji). Zawężenie działa od razu.
+    from repositories import access_repository as access_repo
+    from services import access as access_service
+    pending_requests: list[str] = []
+    if data.allowed_models is not None or data.model_id is not None or data.pii_mode is not None:
+        current = await access_repo.agent(agent_id)
+        if current is not None and await access_service.requires_approval(current["lifecycle_stage"]):
+            exp = access_service.model_expansion(list(current["allowed_models"] or []), current["model_id"],
+                                                 data.allowed_models, data.model_id)
+            if exp["added"]:
+                rid = await access_repo.create_request(
+                    agent_id, "models", {"allowed_models": data.allowed_models, "model_id": data.model_id, "added": exp["added"]},
+                    {"allowed_models": list(current["allowed_models"] or []), "model_id": current["model_id"]}, None, user.id)
+                await access_repo.log_event("request_submitted", user.id, agent_id=agent_id,
+                                            detail={"request_id": rid, "kind": "models", "added": exp["added"]})
+                pending_requests.append(rid)
+                data.allowed_models = None
+                data.model_id = None
+            if access_service.pii_loosened(current["pii_mode"], data.pii_mode):
+                rid = await access_repo.create_request(agent_id, "pii_mode", {"pii_mode": data.pii_mode},
+                                                       {"pii_mode": current["pii_mode"]}, None, user.id)
+                await access_repo.log_event("request_submitted", user.id, agent_id=agent_id,
+                                            detail={"request_id": rid, "kind": "pii_mode", "pii_mode": data.pii_mode})
+                pending_requests.append(rid)
+                data.pii_mode = None
+        if current is not None:
+            if data.allowed_models is not None or data.model_id is not None:
+                await access_repo.log_event("models_changed", user.id, agent_id=agent_id,
+                                            detail={"allowed_models": data.allowed_models, "model_id": data.model_id})
+            if data.pii_mode is not None and data.pii_mode != current["pii_mode"]:
+                await access_repo.log_event("pii_changed", user.id, agent_id=agent_id,
+                                            detail={"from": current["pii_mode"], "to": data.pii_mode})
+
     simple_values = {}
     for field in simple_fields:
         val = getattr(data, field)
@@ -469,6 +503,10 @@ async def update_registry(
 
     if (not simple_values and not array_values and compliance_decl_native is None
             and data.pii_profile is None and data.feature_rules is None):
+        if pending_requests:
+            out = _row_to_dict(await agents_repo.get_agent_by_id(agent_id))
+            out["pending_access_requests"] = pending_requests
+            return out
         raise HTTPException(400, t("common.errors.no_fields_to_update"))
 
     await agents_repo.update_registry(
@@ -482,6 +520,8 @@ async def update_registry(
         # symulator (045): zmiana profilu PII / modeli → automatyczny przebieg przypadków testowych agenta
         from services import policy_tests
         out["test_run"] = await policy_tests.after_change(user, agent_id)
+    if pending_requests:
+        out["pending_access_requests"] = pending_requests
     return out
 
 
