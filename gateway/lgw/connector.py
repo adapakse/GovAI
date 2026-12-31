@@ -25,7 +25,8 @@ logger = logging.getLogger(__name__)
 # Wersja wydania wpisywana przy budowie obrazu (release-lgw.yml → ARG LGW_VERSION); lokalnie/dev „0.2.0”.
 # 0.2.0: etap cyklu życia systemu AI w pakiecie, odmowa agent_not_approved, klucze pilotażowe (krok 1e).
 # 0.5.0: odkrywanie systemów AI w Azure klienta (3c) — skan tożsamością klienta, do platformy tylko metadane.
-GATEWAY_VERSION = os.environ.get("GOVAI_LGW_VERSION", "0.5.0")
+# 0.5.1: wdrożenia modeli przez ARM (Resource Graph ich nie indeksuje), uwierzytelnianie kluczem domyślnie „włączone”.
+GATEWAY_VERSION = os.environ.get("GOVAI_LGW_VERSION", "0.5.1")
 
 
 class Connector:

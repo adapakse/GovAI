@@ -28,10 +28,18 @@ ROWS = [
 ]
 
 
+ARM_DEPLOYMENTS = {"value": [{"name": "gpt-41-mini", "sku": {"name": "GlobalStandard", "capacity": 50},
+                               "properties": {"model": {"name": "gpt-4.1-mini", "version": "2025-04-14", "format": "OpenAI"}}}]}
+
+
 def _transport(calls: list):
     def handler(request: httpx.Request) -> httpx.Response:
         calls.append(request)
-        assert "listKeys" not in str(request.url) and request.method == "POST"
+        assert "listkeys" not in str(request.url).lower()
+        if request.method == "GET":   # ARM: lista wdrożeń konta (tylko odczyt)
+            assert "/deployments" in request.url.path and "api-version=" in str(request.url)
+            return httpx.Response(200, json=ARM_DEPLOYMENTS)
+        assert request.method == "POST"
         body = json.loads(request.content)
         if body.get("subscriptions") == [SUB_DENIED]:
             return httpx.Response(403, json={"error": {"code": "AuthorizationFailed"}})
@@ -65,7 +73,9 @@ def test_scan_maps_fields_pages_and_reports_denied_scope():
     assert "microsoft.cognitiveservices/accounts" in body["query"] and "project" in body["query"]
     assert calls[0].headers["Authorization"] == "Bearer test-token"
     assert any(json.loads(c.content)["options"].get("$skipToken") == "page2" for c in calls)
-    assert all("listKeys" not in str(c.url) for c in calls)
+    assert all("listkeys" not in str(c.url).lower() for c in calls)
+    # konto z wdrożeniem w Resource Graph nie jest odpytywane przez ARM (bez zbędnych wywołań)
+    assert not any(c.method == "GET" for c in calls)
 
     assert result["scanned_scopes"] == [f"subscriptions/{SUB_OK}"]
     assert result["errors"] == [{"scope": f"subscriptions/{SUB_DENIED}", "code": "forbidden"}]
@@ -123,3 +133,27 @@ def test_dry_run_sends_nothing(monkeypatch, tmp_path):
     r = asyncio.run(cli.cmd_discover(LgwSettings(), True, SUB_OK))
     assert r["dry_run"] is True and r["parts"][0]["resources"][0]["resource_id"] == "x"
     assert sent == [] and not (tmp_path / "discovery-pending.json").exists()
+
+
+def test_deployments_from_arm_when_resource_graph_has_none_and_local_auth_default():
+    """INT 29.12.2026: Resource Graph nie zwrócił wdrożeń konta, a brak disableLocalAuth dawał local_auth = null."""
+    acc_only = [dict(ROWS[0])]
+    acc_only[0].pop("disableLocalAuth")
+    calls: list = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        calls.append(request)
+        assert "listkeys" not in str(request.url).lower()
+        if request.method == "GET":
+            return httpx.Response(200, json=ARM_DEPLOYMENTS)
+        return httpx.Response(200, json={"data": acc_only})
+
+    scanner = discovery.AzureResourceGraphScanner(discovery.parse_scopes(SUB_OK), token_provider=_token,
+                                                  transport=httpx.MockTransport(handler))
+    result = asyncio.run(scanner.scan())
+    acc = result["resources"][0]
+    assert acc["local_auth_enabled"] is True
+    assert acc["deployments"] == [{"name": "gpt-41-mini", "model": "gpt-4.1-mini", "version": "2025-04-14",
+                                   "format": "OpenAI", "sku": "GlobalStandard", "capacity": 50}]
+    gets = [c for c in calls if c.method == "GET"]
+    assert len(gets) == 1 and gets[0].url.path == ACC + "/deployments"

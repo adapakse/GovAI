@@ -28,6 +28,11 @@ import httpx
 logger = logging.getLogger(__name__)
 
 ARG_URL = "https://management.azure.com/providers/Microsoft.ResourceGraph/resources?api-version=2022-10-01"
+ARM_BASE = "https://management.azure.com"
+# Wdrożenia modeli kont Cognitive Services: Resource Graph ich nie indeksuje (INT 29.12.2026: deployments == []),
+# więc lista przez ARM — tylko odczyt (rola Reader: Microsoft.CognitiveServices/accounts/deployments/read).
+DEPLOYMENTS_API = "2023-05-01"
+MAX_DEPLOYMENT_CALLS = 500  # bezpiecznik na przebieg
 ARM_SCOPE = "https://management.azure.com/.default"
 SOURCE = "azure"
 PAGE_SIZE = 1000
@@ -102,6 +107,25 @@ def _iso(ts: float) -> str:
     return datetime.fromtimestamp(ts, tz=timezone.utc).isoformat()
 
 
+# Typy, w których brak properties.disableLocalAuth oznacza domyślne Azure: uwierzytelnianie kluczem WŁĄCZONE.
+_LOCAL_AUTH_TYPES = ("microsoft.cognitiveservices/accounts", "microsoft.search/searchservices")
+
+
+def _local_auth(rtype: str, disable_local_auth: Any) -> Optional[bool]:
+    if disable_local_auth is None:
+        return True if rtype in _LOCAL_AUTH_TYPES else None
+    return not bool(disable_local_auth)
+
+
+def map_deployment(item: dict[str, Any]) -> dict[str, Any]:
+    """Wdrożenie z ARM (…/accounts/{a}/deployments) → te same pola co z Resource Graph."""
+    props = item.get("properties") if isinstance(item.get("properties"), dict) else {}
+    model = props.get("model") if isinstance(props.get("model"), dict) else {}
+    sku = item.get("sku") if isinstance(item.get("sku"), dict) else {}
+    return {"name": item.get("name") or "", "model": model.get("name") or None, "version": model.get("version") or None,
+            "format": model.get("format") or None, "sku": sku.get("name") or None, "capacity": sku.get("capacity")}
+
+
 def map_rows(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """Wiersze ARG → zasoby (konta/obszary/usługi) z wdrożeniami modeli dołączonymi do konta-rodzica.
     Tylko pola z listy — nic więcej nie wychodzi do platformy."""
@@ -137,7 +161,7 @@ def map_rows(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
             "endpoint": (r.get("endpoint") or "").strip() or None,
             "public_network_access": pna,
             "private_endpoints": int(r.get("privateEndpoints") or 0),
-            "local_auth_enabled": None if r.get("disableLocalAuth") is None else not bool(r.get("disableLocalAuth")),
+            "local_auth_enabled": _local_auth(rtype, r.get("disableLocalAuth")),
             "created_at": (r.get("dateCreated") or "").strip() or None,
             # tagi: tylko klucz=wartość tekstowa, przycięte (metadane, nie treść)
             "tags": {str(k)[:64]: str(v)[:256] for k, v in list(tags.items())[:30]},
@@ -178,6 +202,30 @@ class AzureResourceGraphScanner:
             body["options"]["$skipToken"] = skip
         return rows
 
+    async def _fill_deployments(self, client: httpx.AsyncClient, resources: list[dict[str, Any]], token: str) -> None:
+        """Wdrożenia modeli kont Cognitive Services z ARM (GET, tylko odczyt; nigdy listKeys). Błąd odczytu wdrożeń
+        jednego konta nie psuje przebiegu — konto zostaje bez listy."""
+        calls = 0
+        for res in resources:
+            if res["type"] != "microsoft.cognitiveservices/accounts" or res["deployments"]:
+                continue
+            if calls >= MAX_DEPLOYMENT_CALLS:
+                break
+            calls += 1
+            url = f"{ARM_BASE}{res['resource_id']}/deployments?api-version={DEPLOYMENTS_API}"
+            try:
+                for _ in range(10):   # stronicowanie nextLink
+                    r = await client.get(url, headers={"Authorization": f"Bearer {token}"})
+                    if r.status_code != 200:
+                        break
+                    data = r.json()
+                    res["deployments"].extend(map_deployment(d) for d in (data.get("value") or []))
+                    url = data.get("nextLink")
+                    if not url or not str(url).startswith(ARM_BASE):
+                        break
+            except httpx.HTTPError:
+                continue
+
     async def scan(self) -> dict[str, Any]:
         """Pełny przebieg: zasoby ze wszystkich zakresów + błędy per zakres (bez szczegółów tokenów)."""
         started = time.time()
@@ -201,7 +249,8 @@ class AzureResourceGraphScanner:
                     errors.append({"scope": label, "code": "forbidden" if exc.status in (401, 403) else f"http_{exc.status}"})
                 except httpx.HTTPError as exc:
                     errors.append({"scope": label, "code": f"network_{type(exc).__name__}"})
-        resources = map_rows(all_rows)
+            resources = map_rows(all_rows)
+            await self._fill_deployments(client, resources, token)
         logger.info("Odkrywanie: %d zasobów AI w %d/%d zakresach", len(resources), len(scanned), len(self.scopes))
         return {"started_at": _iso(started), "finished_at": _iso(time.time()), "resources": resources,
                 "scopes": [scope_label(s) for s in self.scopes], "scanned_scopes": scanned, "errors": errors}
