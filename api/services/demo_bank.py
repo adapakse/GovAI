@@ -12,6 +12,7 @@ import hashlib
 import secrets
 from datetime import date, timedelta
 
+from database import get_pool
 from repositories import ai_systems_repository as systems_repo
 from repositories import demo_bank_repository as repo
 from repositories import governance_repository as gov_repo
@@ -253,6 +254,8 @@ async def seed(tenant_id: str, created_by: str) -> dict:
 
     # flagi cyklu życia przez funkcję SECURITY DEFINER (RLS na tenants nie pozwala roli aplikacji na UPDATE)
     await systems_repo.set_lifecycle_settings(tenant_id, True, True)
+    # profil prawny (055): bank — podmiot prywatny, instytucja finansowa, duża organizacja
+    await get_pool().fetchrow("SELECT * FROM set_tenant_legal_profile(true, 'private', true, true, true, 'large', $1)", created_by)
     return {"accounts": accounts, "system_ids": systems, **(await repo.counts())}
 
 

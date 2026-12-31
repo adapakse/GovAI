@@ -102,6 +102,8 @@
       "informative": "informative",
       "intro": "Requirements follow the system’s risk level. The owner declares fulfilment, compliance validates, evidence confirms. Changing a declaration resets validation.",
       "linkedEvidence": "Linked evidence",
+      "mayApply": "may apply",
+      "mayApplyHint": "The requirement depends on the organisation’s entity type or size, which are not set. Complete the legal profile in the organisation settings.",
       "needsRevalidation": "needs revalidation",
       "noEvidence": "no evidence",
       "notePlaceholder": "Rationale / notes (optional; required when rejecting)",

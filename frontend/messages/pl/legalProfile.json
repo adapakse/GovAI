@@ -1,0 +1,51 @@
+{
+  "borderlineNote": "Rozporządzenie nie definiuje pojęcia „organu publicznego”. Przypadki graniczne wymagają indywidualnej oceny prawnej.",
+  "entityType": "Typ podmiotu",
+  "entityTypeHint": "Decyduje o rejestracji w bazie UE (art. 26 ust. 8) i o obowiązku oceny wpływu na prawa podstawowe, FRIA (art. 27).",
+  "entityTypes": {
+    "body_governed_by_public_law": {
+      "desc": "Podmiot prawa publicznego, który nie jest organem publicznym. Przeprowadza FRIA (art. 27); rejestracja z art. 26 ust. 8 go nie obejmuje.",
+      "label": "Podmiot prawa publicznego"
+    },
+    "private": {
+      "desc": "Podmiot prywatny, który nie świadczy usług publicznych. Rejestracja z art. 26 ust. 8 i FRIA z art. 27 co do zasady go nie obejmują.",
+      "label": "Podmiot prywatny"
+    },
+    "private_public_service": {
+      "desc": "Podmiot prywatny świadczący usługi publiczne. Przeprowadza FRIA (art. 27); rejestracja z art. 26 ust. 8 go nie obejmuje.",
+      "label": "Podmiot prywatny świadczący usługi publiczne"
+    },
+    "public_authority": {
+      "desc": "Organ władzy publicznej. Rejestruje systemy wysokiego ryzyka w bazie UE (art. 26 ust. 8; art. 49 ust. 3 obejmuje też osoby działające w jego imieniu) i przeprowadza FRIA (art. 27).",
+      "label": "Organ publiczny"
+    },
+    "union_body": {
+      "desc": "Instytucja, organ lub jednostka organizacyjna Unii. Rejestruje systemy wysokiego ryzyka w bazie UE (art. 26 ust. 8).",
+      "label": "Instytucja, organ lub jednostka UE"
+    }
+  },
+  "financialInstitution": "Instytucja finansowa",
+  "financialInstitutionHint": "Podmiot objęty unijnym prawem usług finansowych (np. bank, zakład ubezpieczeń) — art. 26 ust. 5 i 6 AI Act.",
+  "financialInstitutionShort": "instytucja finansowa",
+  "missing": "Profil prawny jest niepełny. Wymagania zależne od typu podmiotu lub wielkości są oznaczone jako „może dotyczyć”, dopóki ich nie ustalisz.",
+  "missingShort": "profil niepełny",
+  "orgSize": "Wielkość",
+  "orgSizeHint": "Decyduje o złagodzeniach dla MŚP i małych spółek o średniej kapitalizacji (art. 11 i 63 po Omnibusie).",
+  "sizes": {
+    "large": {
+      "desc": "Organizacja większa niż small mid-cap. Złagodzenia art. 11 i 63 jej nie obejmują.",
+      "label": "Duża organizacja"
+    },
+    "small_mid_cap": {
+      "desc": "Small mid-cap w rozumieniu Omnibusu. Korzysta ze złagodzeń art. 11 i 63.",
+      "label": "Mała spółka o średniej kapitalizacji"
+    },
+    "sme": {
+      "desc": "Mikro, małe lub średnie przedsiębiorstwo. Korzysta ze złagodzeń art. 11 i 63.",
+      "label": "MŚP"
+    }
+  },
+  "subtitle": "Typ podmiotu, status instytucji finansowej i wielkość decydują, które wymagania katalogu dotyczą organizacji.",
+  "title": "Profil prawny organizacji",
+  "unset": "— nieustalony —"
+}

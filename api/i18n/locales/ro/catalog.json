@@ -12,6 +12,7 @@
     "invalid_fetch_method": "Metodă de obținere invalidă (manual, rss, api).",
     "invalid_jurisdiction": "Jurisdicția este un cod din două litere (EU, PL, …).",
     "invalid_key": "Cheia cerinței: jurisdicție.litere_mici_cifre_underscore, de ex. eu.art_9.",
+    "invalid_org_rule": "Regulă de profil al organizației nevalidă: entity_types (public_authority, body_governed_by_public_law, union_body, private_public_service, private), org_sizes (sme, small_mid_cap, large), financial_institution (true/false).",
     "invalid_relation_kind": "Relație invalidă cu cerința UE.",
     "invalid_risk_level": "Nivel de risc invalid.",
     "invalid_severity": "Gravitate invalidă (critical, major, minor).",

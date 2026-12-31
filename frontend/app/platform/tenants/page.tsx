@@ -2,7 +2,8 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { api, BankDemoSeeded, PlatformTenant, SsoDomain, TenantCreated, TenantProfile, TenantUser } from '@/lib/api';
+import LegalProfileFields from '@/components/LegalProfileFields';
+import { api, BankDemoSeeded, EntityType, OrgSize, PlatformTenant, SsoDomain, TenantCreated, TenantProfile, TenantUser } from '@/lib/api';
 import { apiMe, enterTenantSession } from '@/lib/auth';
 import { LOCALES, LOCALE_NAMES } from '@/i18n/locales';
 import { useAuth } from '@/components/AuthProvider';
@@ -446,6 +447,12 @@ export default function PlatformTenantsPage() {
     catch (e) { setError(e instanceof Error ? e.message : String(e)); }
     finally { setBusy(null); }
   }
+  async function setLegal(tenant: PlatformTenant, patch: { entity_type?: EntityType | null; financial_institution?: boolean; org_size?: OrgSize | null }) {
+    setBusy(tenant.id);
+    try { await api.platform.updateTenant(tenant.id, patch); await load(); }
+    catch (e) { setError(e instanceof Error ? e.message : String(e)); }
+    finally { setBusy(null); }
+  }
   async function setDemo(tenant: PlatformTenant, is_demo: boolean) {
     setBusy(tenant.id);
     try { await api.platform.updateTenant(tenant.id, { is_demo }); await load(); }
@@ -597,6 +604,12 @@ export default function PlatformTenantsPage() {
                               className="bg-navy border border-blue/30 rounded px-1 py-0.5 text-[11px] text-white w-24" />
                           </label>
                           {x.demo_dataset === 'bank' && <span className="px-1.5 py-0.5 rounded bg-purple-900/20 border border-purple-800 text-purple-300">{t('demoBank.seeded')}</span>}
+                        </div>
+                      )}
+                      {state !== 'deleted' && (
+                        <div className="mt-1 text-[11px] text-mgray/70">
+                          <LegalProfileFields compact disabled={rowBusy} onChange={p => setLegal(x, p)}
+                            value={{ entity_type: x.entity_type ?? null, financial_institution: !!x.financial_institution, org_size: x.org_size ?? null }} />
                         </div>
                       )}
                     </td>

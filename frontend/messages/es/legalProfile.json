@@ -1,0 +1,51 @@
+{
+  "borderlineNote": "El Reglamento no define «autoridad pública». Los casos dudosos requieren una evaluación jurídica individual.",
+  "entityType": "Tipo de entidad",
+  "entityTypeHint": "Determina el registro en la base de datos de la UE (art. 26, apdo. 8) y la obligación de evaluación de impacto en los derechos fundamentales, FRIA (art. 27).",
+  "entityTypes": {
+    "body_governed_by_public_law": {
+      "desc": "Un organismo de Derecho público que no es autoridad pública. Realiza la FRIA (art. 27); el registro del art. 26, apdo. 8, no le afecta.",
+      "label": "Organismo de Derecho público"
+    },
+    "private": {
+      "desc": "Una entidad privada que no presta servicios públicos. Por regla general no se aplican el registro del art. 26, apdo. 8, ni la FRIA del art. 27.",
+      "label": "Entidad privada"
+    },
+    "private_public_service": {
+      "desc": "Una entidad privada que presta servicios públicos. Realiza la FRIA (art. 27); el registro del art. 26, apdo. 8, no le afecta.",
+      "label": "Entidad privada que presta servicios públicos"
+    },
+    "public_authority": {
+      "desc": "Una autoridad pública. Registra los sistemas de alto riesgo en la base de datos de la UE (art. 26, apdo. 8; el art. 49, apdo. 3, incluye a quienes actúan en su nombre) y realiza la FRIA (art. 27).",
+      "label": "Autoridad pública"
+    },
+    "union_body": {
+      "desc": "Una institución, órgano u organismo de la Unión. Registra los sistemas de alto riesgo en la base de datos de la UE (art. 26, apdo. 8).",
+      "label": "Institución, órgano u organismo de la Unión"
+    }
+  },
+  "financialInstitution": "Entidad financiera",
+  "financialInstitutionHint": "Entidad sujeta al Derecho de la UE sobre servicios financieros (p. ej., banco, aseguradora) — art. 26, apdos. 5 y 6, del Reglamento de IA.",
+  "financialInstitutionShort": "entidad financiera",
+  "missing": "El perfil jurídico está incompleto. Los requisitos que dependen del tipo de entidad o del tamaño se marcan como «puede aplicarse» hasta que los definas.",
+  "missingShort": "perfil incompleto",
+  "orgSize": "Tamaño",
+  "orgSizeHint": "Determina las facilidades para pymes y pequeñas empresas de mediana capitalización (arts. 11 y 63 tras el Ómnibus).",
+  "sizes": {
+    "large": {
+      "desc": "Mayor que una small mid-cap. No se aplican las facilidades de los arts. 11 y 63.",
+      "label": "Gran organización"
+    },
+    "small_mid_cap": {
+      "desc": "Small mid-cap en el sentido del Ómnibus. Se beneficia de las facilidades de los arts. 11 y 63.",
+      "label": "Pequeña empresa de mediana capitalización"
+    },
+    "sme": {
+      "desc": "Micro, pequeña o mediana empresa. Se beneficia de las facilidades de los arts. 11 y 63.",
+      "label": "Pyme"
+    }
+  },
+  "subtitle": "El tipo de entidad, la condición de entidad financiera y el tamaño determinan qué requisitos del catálogo se aplican a la organización.",
+  "title": "Perfil jurídico de la organización",
+  "unset": "— sin definir —"
+}

@@ -102,6 +102,8 @@
       "informative": "informativ",
       "intro": "Die Anforderungen folgen der Risikostufe des Systems. Der Eigentümer erklärt die Erfüllung, Compliance validiert, Nachweise belegen. Eine geänderte Erklärung setzt die Validierung zurück.",
       "linkedEvidence": "Verknüpfte Nachweise",
+      "mayApply": "kann zutreffen",
+      "mayApplyHint": "Die Vorgabe hängt von Art oder Größe der Organisation ab, die nicht festgelegt sind. Vervollständigen Sie das rechtliche Profil in den Organisationseinstellungen.",
       "needsRevalidation": "erneut zu validieren",
       "noEvidence": "keine Nachweise",
       "notePlaceholder": "Begründung / Anmerkungen (optional; bei Ablehnung erforderlich)",

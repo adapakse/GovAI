@@ -1,0 +1,51 @@
+{
+  "borderlineNote": "The regulation does not define “public authority”. Borderline cases need an individual legal assessment.",
+  "entityType": "Entity type",
+  "entityTypeHint": "Determines registration in the EU database (Article 26(8)) and the fundamental rights impact assessment duty, FRIA (Article 27).",
+  "entityTypes": {
+    "body_governed_by_public_law": {
+      "desc": "A body governed by public law that is not a public authority. Carries out a FRIA (Article 27); the Article 26(8) registration does not cover it.",
+      "label": "Body governed by public law"
+    },
+    "private": {
+      "desc": "A private entity that does not provide public services. As a rule, neither the Article 26(8) registration nor the Article 27 FRIA applies.",
+      "label": "Private entity"
+    },
+    "private_public_service": {
+      "desc": "A private entity providing public services. Carries out a FRIA (Article 27); the Article 26(8) registration does not cover it.",
+      "label": "Private entity providing public services"
+    },
+    "public_authority": {
+      "desc": "A public authority. Registers high-risk systems in the EU database (Article 26(8); Article 49(3) also covers persons acting on its behalf) and carries out a FRIA (Article 27).",
+      "label": "Public authority"
+    },
+    "union_body": {
+      "desc": "An EU institution, body, office or agency. Registers high-risk systems in the EU database (Article 26(8)).",
+      "label": "Union institution, body, office or agency"
+    }
+  },
+  "financialInstitution": "Financial institution",
+  "financialInstitutionHint": "An entity subject to EU financial services law (e.g. a bank or insurer) — Article 26(5) and (6) AI Act.",
+  "financialInstitutionShort": "financial institution",
+  "missing": "The legal profile is incomplete. Requirements that depend on entity type or size are marked “may apply” until you set them.",
+  "missingShort": "profile incomplete",
+  "orgSize": "Size",
+  "orgSizeHint": "Determines the relief for SMEs and small mid-caps (Articles 11 and 63 after the Omnibus).",
+  "sizes": {
+    "large": {
+      "desc": "Larger than a small mid-cap. The relief in Articles 11 and 63 does not apply.",
+      "label": "Large organisation"
+    },
+    "small_mid_cap": {
+      "desc": "A small mid-cap within the meaning of the Omnibus. Benefits from the relief in Articles 11 and 63.",
+      "label": "Small mid-cap"
+    },
+    "sme": {
+      "desc": "A micro, small or medium-sized enterprise. Benefits from the relief in Articles 11 and 63.",
+      "label": "SME"
+    }
+  },
+  "subtitle": "Entity type, financial institution status and size determine which catalogue requirements apply to the organisation.",
+  "title": "Organisation legal profile",
+  "unset": "— not set —"
+}

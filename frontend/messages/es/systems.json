@@ -102,6 +102,8 @@
       "informative": "informativo",
       "intro": "Los requisitos derivan del nivel de riesgo del sistema. El propietario declara el cumplimiento, compliance valida, las evidencias confirman. Cambiar una declaración reinicia la validación.",
       "linkedEvidence": "Evidencias vinculadas",
+      "mayApply": "puede aplicarse",
+      "mayApplyHint": "El requisito depende del tipo de entidad o del tamaño de la organización, que no están definidos. Completa el perfil jurídico en los ajustes de la organización.",
       "needsRevalidation": "pendiente de revalidar",
       "noEvidence": "sin evidencias",
       "notePlaceholder": "Justificación / notas (opcional; obligatoria al rechazar)",

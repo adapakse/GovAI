@@ -102,6 +102,8 @@
       "informative": "informativo",
       "intro": "I requisiti derivano dal livello di rischio del sistema. Il proprietario dichiara l’adempimento, la compliance convalida, le evidenze confermano. Una nuova dichiarazione azzera la convalida.",
       "linkedEvidence": "Evidenze collegate",
+      "mayApply": "può applicarsi",
+      "mayApplyHint": "Il requisito dipende dal tipo di ente o dalla dimensione dell’organizzazione, non impostati. Completa il profilo giuridico nelle impostazioni dell’organizzazione.",
       "needsRevalidation": "da rivalidare",
       "noEvidence": "nessuna evidenza",
       "notePlaceholder": "Motivazione / note (facoltative; obbligatorie in caso di rifiuto)",

@@ -524,6 +524,7 @@ export interface Obligation {
   evidence_count: number; evidence_accepted: number; open_actions: number;
   jurisdiction?: string; release_version?: string | null; change_kind?: ChangeKind | null; addressee?: Addressee; informative?: boolean;
   upcoming?: boolean; effective_from?: string | null; needs_revalidation?: boolean;
+  org_profile_unknown?: boolean;   // 055: może dotyczyć — typ/wielkość organizacji nieustalone
 }
 export interface ObligationsSummary {
   total: number; declared: number; validated: number; rejected: number; gaps: number; with_evidence: number;
@@ -1275,6 +1276,12 @@ export const api = {
     run: (agent_id: string, scenario: string) =>
       post<Record<string, unknown>>('/demo/run', { agent_id, scenario }),
   },
+  // 055: profil prawny organizacji (typ podmiotu, instytucja finansowa, wielkość)
+  organization: {
+    profile: () => get<OrgLegalProfile>('/organization/profile'),
+    updateProfile: (body: { entity_type?: EntityType | null; financial_institution?: boolean; org_size?: OrgSize | null }) =>
+      patch<OrgLegalProfile>('/organization/profile', body),
+  },
   settings: {
     list: () => get<Record<string, Setting[]>>('/settings'),
     update: (key: string, value: unknown) =>
@@ -1365,7 +1372,8 @@ export const api = {
       slug: string; name: string; default_locale?: string;
       admin_email: string; admin_full_name: string;
     }) => post<TenantCreated>('/platform/tenants', body),
-    updateTenant: (id: string, body: { name?: string; status?: TenantStatus; profile?: TenantProfile; is_demo?: boolean; jurisdictions?: string[] }) =>
+    updateTenant: (id: string, body: { name?: string; status?: TenantStatus; profile?: TenantProfile; is_demo?: boolean; jurisdictions?: string[];
+                                   entity_type?: EntityType | null; financial_institution?: boolean; org_size?: OrgSize | null }) =>
       patch<PlatformTenant>(`/platform/tenants/${id}`, body),
     deleteTenant: (id: string) => del<unknown>(`/platform/tenants/${id}`),
     seedBankDemo: (id: string) => post<BankDemoSeeded>(`/platform/tenants/${id}/demo/bank`),
@@ -1456,6 +1464,13 @@ export interface ApiKeyCreated {
 export type TenantStatus = 'active' | 'suspended';
 
 export type TenantProfile = 'law_firm' | 'bank' | 'enterprise';
+export type EntityType = 'public_authority' | 'body_governed_by_public_law' | 'union_body' | 'private_public_service' | 'private';
+export type OrgSize = 'sme' | 'small_mid_cap' | 'large';
+export interface OrgLegalProfile {
+  id: string; slug: string; name: string; profile: TenantProfile; jurisdictions: string[];
+  entity_type: EntityType | null; financial_institution: boolean; org_size: OrgSize | null;
+}
+
 export interface PlatformTenant {
   id: string;
   slug: string;
@@ -1464,6 +1479,9 @@ export interface PlatformTenant {
   is_demo: boolean;
   profile: TenantProfile;
   jurisdictions: string[];
+  entity_type: EntityType | null;          // 055: profil prawny organizacji
+  financial_institution: boolean;
+  org_size: OrgSize | null;
   demo_dataset: 'law_firm' | 'bank' | null;
   created_at: string;
   deleted_at: string | null;

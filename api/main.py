@@ -15,6 +15,7 @@ from routers import sso as sso_router
 from routers import tool_policies as tool_policies_router
 from routers import access as access_router
 from routers import discovery as discovery_router
+from routers import organization as organization_router
 from routers import integrations as integrations_router
 from routers import value as value_router
 from routers import (
@@ -180,6 +181,7 @@ app.include_router(kris.router)  # /kris — wskaźniki ryzyka (044)
 app.include_router(integrations_router.router)  # /integrations — webhooki i Sentinel (053)
 app.include_router(integrations_router.platform_router)  # /platform/integrations/run
 app.include_router(kris.platform_router)  # /platform/kris/run
+app.include_router(organization_router.router)  # /organization/profile — profil prawny organizacji (055)
 app.include_router(discovery_router.router)  # /discovery, /ai-systems/{id}/discovered-resources (052)
 app.include_router(value_router.router)  # /value, /ai-systems/{id}/value — wartość biznesowa (054)
 app.include_router(notifications.router)  # /notifications — skrzynka powiadomień (041)

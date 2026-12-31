@@ -1,0 +1,51 @@
+{
+  "borderlineNote": "Uredba ne definira pojam „tijelo javne vlasti”. Granični slučajevi zahtijevaju pojedinačnu pravnu procjenu.",
+  "entityType": "Vrsta subjekta",
+  "entityTypeHint": "Određuje registraciju u bazi podataka EU-a (članak 26. stavak 8.) i obvezu procjene učinka na temeljna prava, FRIA (članak 27.).",
+  "entityTypes": {
+    "body_governed_by_public_law": {
+      "desc": "Tijelo javnog prava koje nije tijelo javne vlasti. Provodi FRIA-u (članak 27.); registracija iz članka 26. stavka 8. ga ne obuhvaća.",
+      "label": "Tijelo javnog prava"
+    },
+    "private": {
+      "desc": "Privatni subjekt koji ne pruža javne usluge. U pravilu se na njega ne primjenjuju ni registracija iz članka 26. stavka 8. ni FRIA iz članka 27.",
+      "label": "Privatni subjekt"
+    },
+    "private_public_service": {
+      "desc": "Privatni subjekt koji pruža javne usluge. Provodi FRIA-u (članak 27.); registracija iz članka 26. stavka 8. ga ne obuhvaća.",
+      "label": "Privatni subjekt koji pruža javne usluge"
+    },
+    "public_authority": {
+      "desc": "Tijelo javne vlasti. Registrira visokorizične sustave u bazi podataka EU-a (članak 26. stavak 8.; članak 49. stavak 3. obuhvaća i osobe koje djeluju u njegovo ime) i provodi FRIA-u (članak 27.).",
+      "label": "Tijelo javne vlasti"
+    },
+    "union_body": {
+      "desc": "Institucija, tijelo, ured ili agencija Unije. Registrira visokorizične sustave u bazi podataka EU-a (članak 26. stavak 8.).",
+      "label": "Institucija, tijelo, ured ili agencija Unije"
+    }
+  },
+  "financialInstitution": "Financijska institucija",
+  "financialInstitutionHint": "Subjekt na koji se primjenjuje pravo EU-a o financijskim uslugama (npr. banka, osiguratelj) — članak 26. stavci 5. i 6. Akta o UI-ju.",
+  "financialInstitutionShort": "financijska institucija",
+  "missing": "Pravni profil nije potpun. Zahtjevi koji ovise o vrsti subjekta ili veličini označeni su kao „može se primjenjivati” dok ih ne odredite.",
+  "missingShort": "profil nepotpun",
+  "orgSize": "Veličina",
+  "orgSizeHint": "Određuje olakšice za MSP-ove i mala društva srednje tržišne kapitalizacije (članci 11. i 63. nakon Omnibusa).",
+  "sizes": {
+    "large": {
+      "desc": "Veća od small mid-capa. Olakšice iz članaka 11. i 63. ne primjenjuju se.",
+      "label": "Velika organizacija"
+    },
+    "small_mid_cap": {
+      "desc": "Small mid-cap u smislu Omnibusa. Ostvaruje olakšice iz članaka 11. i 63.",
+      "label": "Malo društvo srednje tržišne kapitalizacije"
+    },
+    "sme": {
+      "desc": "Mikro, malo ili srednje poduzeće. Ostvaruje olakšice iz članaka 11. i 63.",
+      "label": "MSP"
+    }
+  },
+  "subtitle": "Vrsta subjekta, status financijske institucije i veličina određuju koji se zahtjevi kataloga primjenjuju na organizaciju.",
+  "title": "Pravni profil organizacije",
+  "unset": "— nije određeno —"
+}

@@ -12,6 +12,7 @@
     "invalid_fetch_method": "Nieprawidłowy sposób pozyskania (manual, rss, api).",
     "invalid_jurisdiction": "Jurysdykcja to kod dwuliterowy (EU, PL, …).",
     "invalid_key": "Klucz wymagania: jurysdykcja.małe_litery_cyfry_podkreślenia, np. eu.art_9.",
+    "invalid_org_rule": "Nieprawidłowa reguła profilu organizacji: entity_types (public_authority, body_governed_by_public_law, union_body, private_public_service, private), org_sizes (sme, small_mid_cap, large), financial_institution (true/false).",
     "invalid_relation_kind": "Nieprawidłowa relacja do wymagania unijnego.",
     "invalid_risk_level": "Nieprawidłowy poziom ryzyka.",
     "invalid_severity": "Nieprawidłowa waga (critical, major, minor).",

@@ -1,0 +1,51 @@
+{
+  "borderlineNote": "Die Verordnung definiert „Behörde“ nicht. Grenzfälle erfordern eine individuelle rechtliche Prüfung.",
+  "entityType": "Art der Einrichtung",
+  "entityTypeHint": "Bestimmt die Registrierung in der EU-Datenbank (Art. 26 Abs. 8) und die Pflicht zur Grundrechte-Folgenabschätzung, FRIA (Art. 27).",
+  "entityTypes": {
+    "body_governed_by_public_law": {
+      "desc": "Eine Einrichtung des öffentlichen Rechts, die keine Behörde ist. Führt eine FRIA durch (Art. 27); die Registrierung nach Art. 26 Abs. 8 erfasst sie nicht.",
+      "label": "Einrichtung des öffentlichen Rechts"
+    },
+    "private": {
+      "desc": "Eine private Einrichtung ohne öffentliche Dienste. Registrierung nach Art. 26 Abs. 8 und FRIA nach Art. 27 gelten grundsätzlich nicht.",
+      "label": "Private Einrichtung"
+    },
+    "private_public_service": {
+      "desc": "Eine private Einrichtung, die öffentliche Dienste erbringt. Führt eine FRIA durch (Art. 27); die Registrierung nach Art. 26 Abs. 8 erfasst sie nicht.",
+      "label": "Private Einrichtung, die öffentliche Dienste erbringt"
+    },
+    "public_authority": {
+      "desc": "Eine Behörde. Registriert Hochrisikosysteme in der EU-Datenbank (Art. 26 Abs. 8; Art. 49 Abs. 3 erfasst auch in ihrem Namen handelnde Personen) und führt eine FRIA durch (Art. 27).",
+      "label": "Behörde"
+    },
+    "union_body": {
+      "desc": "Ein Organ, eine Einrichtung oder sonstige Stelle der Union. Registriert Hochrisikosysteme in der EU-Datenbank (Art. 26 Abs. 8).",
+      "label": "Organ, Einrichtung oder sonstige Stelle der Union"
+    }
+  },
+  "financialInstitution": "Finanzinstitut",
+  "financialInstitutionHint": "Eine Einrichtung, die dem EU-Finanzdienstleistungsrecht unterliegt (z. B. Bank, Versicherer) — Art. 26 Abs. 5 und 6 KI-Verordnung.",
+  "financialInstitutionShort": "Finanzinstitut",
+  "missing": "Das rechtliche Profil ist unvollständig. Vorgaben, die von Art oder Größe abhängen, sind als „kann zutreffen“ markiert, bis Sie sie festlegen.",
+  "missingShort": "Profil unvollständig",
+  "orgSize": "Größe",
+  "orgSizeHint": "Bestimmt die Erleichterungen für KMU und kleine Mid-Caps (Art. 11 und 63 nach dem Omnibus).",
+  "sizes": {
+    "large": {
+      "desc": "Größer als eine kleine Mid-Cap. Die Erleichterungen der Art. 11 und 63 gelten nicht.",
+      "label": "Große Organisation"
+    },
+    "small_mid_cap": {
+      "desc": "Eine kleine Mid-Cap im Sinne des Omnibus. Profitiert von den Erleichterungen der Art. 11 und 63.",
+      "label": "Kleine Mid-Cap"
+    },
+    "sme": {
+      "desc": "Ein Kleinst-, kleines oder mittleres Unternehmen. Profitiert von den Erleichterungen der Art. 11 und 63.",
+      "label": "KMU"
+    }
+  },
+  "subtitle": "Art der Einrichtung, Status als Finanzinstitut und Größe bestimmen, welche Katalogvorgaben für die Organisation gelten.",
+  "title": "Rechtliches Organisationsprofil",
+  "unset": "— nicht festgelegt —"
+}

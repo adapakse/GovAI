@@ -102,6 +102,8 @@
       "informative": "informacyjne",
       "intro": "Wymagania wynikają z poziomu ryzyka systemu. Właściciel deklaruje spełnienie, compliance waliduje, dowody potwierdzają. Zmiana deklaracji cofa walidację.",
       "linkedEvidence": "Powiązane dowody",
+      "mayApply": "może dotyczyć",
+      "mayApplyHint": "Wymaganie zależy od typu podmiotu lub wielkości organizacji, których nie ustalono. Uzupełnij profil prawny w ustawieniach organizacji.",
       "needsRevalidation": "do ponownej walidacji",
       "noEvidence": "brak dowodów",
       "notePlaceholder": "Uzasadnienie / uwagi (opcjonalnie; wymagane przy odrzuceniu)",

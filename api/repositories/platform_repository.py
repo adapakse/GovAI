@@ -15,7 +15,7 @@ from database import get_pool
 
 DEMO_TEMPLATE_TENANT_ID = "d0000000-0000-0000-0000-000000000001"   # govai-demo — szablon polityk
 
-_TENANT_COLUMNS = "t.id, t.slug, t.name, t.status, t.is_demo, t.profile, t.demo_dataset, t.jurisdictions, t.created_at, t.updated_at, t.deleted_at"
+_TENANT_COLUMNS = "t.id, t.slug, t.name, t.status, t.is_demo, t.profile, t.demo_dataset, t.jurisdictions, t.entity_type, t.financial_institution, t.org_size, t.created_at, t.updated_at, t.deleted_at"
 
 
 async def list_tenants() -> list:
@@ -69,6 +69,25 @@ async def update_tenant(tenant_id: str, name: Optional[str], status: Optional[st
             RETURNING {_TENANT_COLUMNS}""",
         tenant_id, name, status, profile, is_demo, jurisdictions,
     )
+
+
+async def set_legal_profile(tenant_id: str, changes: dict[str, Any], actor_id: str) -> None:
+    """Profil prawny organizacji (055) z panelu platformy; każda zmiana także do historii ustawień organizacji."""
+    pool = get_pool()
+    async with pool.acquire() as conn:
+        async with conn.transaction():
+            old = await conn.fetchrow(
+                "SELECT entity_type, financial_institution, org_size FROM tenants WHERE id = $1 FOR UPDATE", tenant_id)
+            for col, val in changes.items():
+                if col not in ("entity_type", "financial_institution", "org_size"):
+                    continue
+                if old[col] == val:
+                    continue
+                await conn.execute(f"UPDATE tenants SET {col} = $2, updated_at = NOW() WHERE id = $1", tenant_id, val)
+                await conn.execute(
+                    """INSERT INTO app_settings_audit (key, old_value, new_value, updated_by, tenant_id)
+                       VALUES ($1, $2::jsonb, COALESCE($3::jsonb, 'null'::jsonb), $4, $5)""",
+                    f"organization.{col}", old[col], val, actor_id, tenant_id)
 
 
 async def soft_delete_tenant(tenant_id: str):

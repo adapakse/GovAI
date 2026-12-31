@@ -10,6 +10,7 @@ from __future__ import annotations
 from typing import Any, Optional
 
 from database import get_pool
+from services import catalog
 from i18n import get_locale
 
 
@@ -48,7 +49,7 @@ async def list_requirements(
     if active_only:
         conditions.append("active = true")
 
-    return await pool.fetch(
+    rows = await pool.fetch(
         f"""SELECT id, risk_level, article_ref,
                    COALESCE(NULLIF(title_i18n ->> $1::text, ''), requirement_title) AS requirement_title,
                    COALESCE(NULLIF(text_i18n  ->> $1::text, ''), requirement_text)  AS requirement_text,
@@ -71,6 +72,18 @@ async def list_requirements(
                 sort_order ASC""",
         *params,
     )
+    # Reguły zależne od profilu prawnego organizacji (055): wymaganie „nie dotyczy” znika, „może dotyczyć”
+    # (typ/wielkość nieustalone) zostaje z flagą org_profile_unknown.
+    org = await org_legal_profile()
+    out = []
+    for r in rows:
+        d = dict(r)
+        verdict = catalog.applies_to_org(d, org)
+        if verdict is False:
+            continue
+        d["org_profile_unknown"] = verdict is None
+        out.append(d)
+    return out
 
 
 async def insert_requirement(
@@ -156,3 +169,10 @@ async def delete_requirement(req_id: str):
     """Usuwa wymaganie po id."""
     pool = get_pool()
     await pool.execute("DELETE FROM ai_act_requirements WHERE id = $1", req_id)
+
+
+async def org_legal_profile() -> Optional[dict]:
+    """Profil prawny bieżącej organizacji (055); None poza kontekstem organizacji."""
+    row = await get_pool().fetchrow(
+        "SELECT entity_type, financial_institution, org_size FROM tenants WHERE id = current_tenant_id()")
+    return dict(row) if row else None

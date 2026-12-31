@@ -102,7 +102,7 @@ async def snapshot_system(system: Any, release_id: Optional[str]) -> dict[str, A
 
 # ── Różnice per system ────────────────────────────────────────────────────────────────────────────────────────
 
-def item_applies(item: Any, system: Any) -> bool:
+def item_applies(item: Any, system: Any, org: Optional[dict] = None) -> bool:
     """Czy pozycja wydania dotyczy systemu: jurysdykcja, poziom ryzyka (applies_when.risk_levels albo kolumna), reguły paszportu."""
     jur = _effective_jurisdictions(system)
     if item["jurisdiction"] != "EU" and item["jurisdiction"] not in jur:
@@ -114,6 +114,8 @@ def item_applies(item: Any, system: Any) -> bool:
         if risk not in levels:
             return False
     elif item["risk_level"] != risk:
+        return False
+    if catalog.applies_to_org({"applies_when": rule}, org) is False:   # „może dotyczyć” liczymy jak dotyczy
         return False
     return catalog.applies_to_system({"applies_when": rule}, dict(system))
 
@@ -144,8 +146,9 @@ async def apply_release_to_system(release: Any, items: list[Any], system: Any, f
     sid = str(system["id"])
     out: list[dict[str, Any]] = []
     shifted: list[str] = []
+    org = await compliance_repo.org_legal_profile()      # profil prawny organizacji (055)
     for item in items:
-        if not item_applies(item, system):
+        if not item_applies(item, system, org):
             continue
         kind = delta_kind(item, system)
         if kind is None:

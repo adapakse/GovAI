@@ -1,0 +1,51 @@
+{
+  "borderlineNote": "Il regolamento non definisce «autorità pubblica». I casi limite richiedono una valutazione giuridica individuale.",
+  "entityType": "Tipo di ente",
+  "entityTypeHint": "Determina la registrazione nella banca dati UE (art. 26, par. 8) e l’obbligo di valutazione d’impatto sui diritti fondamentali, FRIA (art. 27).",
+  "entityTypes": {
+    "body_governed_by_public_law": {
+      "desc": "Un organismo di diritto pubblico che non è un’autorità pubblica. Effettua la FRIA (art. 27); la registrazione dell’art. 26, par. 8, non lo riguarda.",
+      "label": "Organismo di diritto pubblico"
+    },
+    "private": {
+      "desc": "Un ente privato che non fornisce servizi pubblici. Di norma non si applicano né la registrazione dell’art. 26, par. 8, né la FRIA dell’art. 27.",
+      "label": "Ente privato"
+    },
+    "private_public_service": {
+      "desc": "Un ente privato che fornisce servizi pubblici. Effettua la FRIA (art. 27); la registrazione dell’art. 26, par. 8, non lo riguarda.",
+      "label": "Ente privato che fornisce servizi pubblici"
+    },
+    "public_authority": {
+      "desc": "Un’autorità pubblica. Registra i sistemi ad alto rischio nella banca dati UE (art. 26, par. 8; l’art. 49, par. 3, include le persone che agiscono per suo conto) ed effettua la FRIA (art. 27).",
+      "label": "Autorità pubblica"
+    },
+    "union_body": {
+      "desc": "Un’istituzione, organo o organismo dell’Unione. Registra i sistemi ad alto rischio nella banca dati UE (art. 26, par. 8).",
+      "label": "Istituzione, organo o organismo dell’Unione"
+    }
+  },
+  "financialInstitution": "Istituto finanziario",
+  "financialInstitutionHint": "Ente soggetto al diritto UE dei servizi finanziari (ad es. banca, assicurazione) — art. 26, par. 5 e 6, AI Act.",
+  "financialInstitutionShort": "istituto finanziario",
+  "missing": "Il profilo giuridico è incompleto. I requisiti che dipendono dal tipo di ente o dalla dimensione sono contrassegnati come «può applicarsi» finché non li imposti.",
+  "missingShort": "profilo incompleto",
+  "orgSize": "Dimensione",
+  "orgSizeHint": "Determina le agevolazioni per PMI e small mid-cap (artt. 11 e 63 dopo l’Omnibus).",
+  "sizes": {
+    "large": {
+      "desc": "Più grande di una small mid-cap. Le agevolazioni degli artt. 11 e 63 non si applicano.",
+      "label": "Grande organizzazione"
+    },
+    "small_mid_cap": {
+      "desc": "Small mid-cap ai sensi dell’Omnibus. Beneficia delle agevolazioni degli artt. 11 e 63.",
+      "label": "Small mid-cap"
+    },
+    "sme": {
+      "desc": "Micro, piccola o media impresa. Beneficia delle agevolazioni degli artt. 11 e 63.",
+      "label": "PMI"
+    }
+  },
+  "subtitle": "Tipo di ente, qualifica di istituto finanziario e dimensione determinano quali requisiti del catalogo si applicano all’organizzazione.",
+  "title": "Profilo giuridico dell’organizzazione",
+  "unset": "— non impostato —"
+}
