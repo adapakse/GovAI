@@ -20,6 +20,9 @@
     "body_thread_due": "The thread “{title}” is past its due date and awaits a reply.",
     "body_thread_new": "A thread “{title}” ({name}) is addressed to you. Reply in the panel.",
     "body_thread_reply": "There is a new reply in the thread “{title}”.",
+    "body_value": "“{title}” of the AI system “{name}” (value case or quarterly result) is awaiting Finance validation. Review the assumptions and figures in the panel: Value → Validations.",
+    "body_value_rejected": "Finance rejected “{title}” of the AI system “{name}”. The justification is on the system card (Value section); correct it and submit again.",
+    "body_value_validated": "Finance validated “{title}” of the AI system “{name}”. The figures now count in the portfolio and the management view.",
     "footer": "Automatic message from GOVai. It contains only release metadata and system names.",
     "link": "Panel: {url}",
     "subject_announced": "GOVai: upcoming regulatory changes — {jurisdiction}/{version}",
@@ -39,7 +42,10 @@
     "subject_technical": "GOVai: technical requirement changes — {jurisdiction}/{version}",
     "subject_thread_due": "GOVai: thread “{title}” is overdue",
     "subject_thread_new": "GOVai: new thread “{title}”",
-    "subject_thread_reply": "GOVai: reply in “{title}”"
+    "subject_thread_reply": "GOVai: reply in “{title}”",
+    "subject_value": "GOVai: business value to validate — {name}",
+    "subject_value_rejected": "GOVai: business value rejected — {name}",
+    "subject_value_validated": "GOVai: business value validated — {name}"
   },
   "errors": {
     "not_found": "No such notification."

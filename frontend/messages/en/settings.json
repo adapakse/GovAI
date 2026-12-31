@@ -35,6 +35,10 @@
     "security": {
       "desc": "Tokens, password hashing and PII detection thresholds.",
       "title": "Security"
+    },
+    "value": {
+      "desc": "Currency, EUR rate for model cost and portfolio matrix thresholds (value × risk).",
+      "title": "Business value"
     }
   },
   "history": {

@@ -11,7 +11,7 @@ import { LOCALES, LOCALE_NAMES } from '@/i18n/locales';
 // Tytuły i opisy kategorii: settings.categories.<cat>.title/desc
 const CATEGORY_ORDER = [
   'pricing', 'budget', 'oversight', 'intervals',
-  'models', 'security', 'pagination', 'compliance', 'i18n',
+  'models', 'security', 'pagination', 'compliance', 'value', 'i18n',
 ];
 
 // Parametr języka domyślnego — edytowany listą wyboru, po zapisie przeładowanie strony.

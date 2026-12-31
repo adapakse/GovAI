@@ -1,0 +1,20 @@
+{
+  "errors": {
+    "actual_not_found": "Quarterly result not found.",
+    "benefits_required": "Add at least one benefit before submitting for validation.",
+    "case_not_found": "Value case not found.",
+    "case_under_validation": "The case is awaiting Finance validation and cannot be changed now.",
+    "invalid_kind": "Unknown benefit, cost or recurrence type.",
+    "invalid_outcome": "The validation outcome must be “validated” or “rejected”.",
+    "invalid_period": "Period must be in YYYY-Qn format, e.g. 2026-Q4.",
+    "not_submitted": "This item is not awaiting validation.",
+    "nothing_to_delete": "There is no draft to delete.",
+    "nothing_to_submit": "There is no draft to submit.",
+    "org_unit_exists": "A unit with this code already exists.",
+    "org_unit_not_found": "Organisational unit not found.",
+    "period_validated": "This quarter is already validated and closed.",
+    "rejection_note_required": "A rejection requires a justification.",
+    "self_validation_forbidden": "Validation must be done by someone other than the submitter (two-person rule).",
+    "system_not_found": "AI system not found."
+  }
+}

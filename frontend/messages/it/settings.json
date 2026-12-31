@@ -35,6 +35,10 @@
     "security": {
       "desc": "Token, hashing delle password e soglie di rilevamento dei dati personali.",
       "title": "Sicurezza"
+    },
+    "value": {
+      "desc": "Valuta, tasso EUR per il costo dei modelli e soglie della matrice di portafoglio (valore × rischio).",
+      "title": "Valore di business"
     }
   },
   "history": {

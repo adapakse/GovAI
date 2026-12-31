@@ -20,6 +20,9 @@
     "body_thread_due": "Ветка «{title}» просрочена и ждёт ответа.",
     "body_thread_new": "Ветка «{title}» ({name}) адресована вам. Ответьте в панели.",
     "body_thread_reply": "В ветке «{title}» появился новый ответ.",
+    "body_value": "«{title}» системы ИИ «{name}» (обоснование ценности или квартальный результат) ожидает проверки финансовым отделом. Проверьте допущения и цифры в панели: Ценность → Проверки.",
+    "body_value_rejected": "Финансовый отдел отклонил «{title}» системы ИИ «{name}». Обоснование — в карточке системы (раздел «Ценность»); исправьте и отправьте снова.",
+    "body_value_validated": "Финансовый отдел подтвердил «{title}» системы ИИ «{name}». Цифры учитываются в портфеле и представлении правления.",
     "footer": "Автоматическое сообщение GOVai. Содержит только метаданные выпуска и названия систем.",
     "link": "Панель: {url}",
     "subject_announced": "GOVai: предстоящие изменения регулирования — {jurisdiction}/{version}",
@@ -39,7 +42,10 @@
     "subject_technical": "GOVai: изменения технических требований — {jurisdiction}/{version}",
     "subject_thread_due": "GOVai: срок ветки «{title}» истёк",
     "subject_thread_new": "GOVai: новая ветка «{title}»",
-    "subject_thread_reply": "GOVai: ответ в «{title}»"
+    "subject_thread_reply": "GOVai: ответ в «{title}»",
+    "subject_value": "GOVai: бизнес-ценность на проверку — {name}",
+    "subject_value_rejected": "GOVai: бизнес-ценность отклонена — {name}",
+    "subject_value_validated": "GOVai: бизнес-ценность подтверждена — {name}"
   },
   "errors": {
     "not_found": "Такого уведомления нет."

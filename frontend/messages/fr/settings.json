@@ -35,6 +35,10 @@
     "security": {
       "desc": "Jetons, hachage des mots de passe et seuils de détection des DCP.",
       "title": "Sécurité"
+    },
+    "value": {
+      "desc": "Devise, taux EUR pour le coût des modèles et seuils de la matrice du portefeuille (valeur × risque).",
+      "title": "Valeur métier"
     }
   },
   "history": {

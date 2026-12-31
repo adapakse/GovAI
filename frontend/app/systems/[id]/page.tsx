@@ -17,6 +17,7 @@ import LifecyclePanel, { StageBadge } from '@/components/LifecyclePanel';
 import AssessmentPanels from '@/components/AssessmentPanels';
 import DiscoveredResourcesPanel from '@/components/DiscoveredResourcesPanel';
 import ThreadPanel from '@/components/ThreadPanel';
+import ValuePanel from '@/components/ValuePanel';
 
 const INPUT = 'w-full bg-dark border border-blue/30 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-teal';
 const PANEL = 'bg-navy rounded-lg border border-blue/30';
@@ -275,6 +276,7 @@ export default function SystemDetailPage() {
       </div>
       <AssessmentPanels systemId={id} permissions={user?.permissions ?? []} />
       <DiscoveredResourcesPanel systemId={id} />
+      <ValuePanel systemId={id} />
       <ThreadPanel objectType="ai_system" objectId={id} />
       <LifecyclePanel systemId={id} canSubmit={!!user?.permissions?.includes('lifecycle.submit')} onChanged={load} />
     </div>

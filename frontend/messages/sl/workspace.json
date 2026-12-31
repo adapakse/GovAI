@@ -73,7 +73,9 @@
     "systems": "Sistemi UI",
     "systemsSub": "{high} visokega tveganja · {production} v produkciji",
     "validated": "Potrjene obveznosti",
-    "validatedSub": "{validated}/{declared} potrjenih · {gaps} vrzeli"
+    "validatedSub": "{validated}/{declared} potrjenih · {gaps} vrzeli",
+    "value": "Letna neto vrednost UI",
+    "valueSub": "{withCase}/{systems} sistemov s potrjeno vrednostjo · pospeši: {accelerate} · zadržano zaradi tveganja: {overrides} · za potrditev: {pending}"
   },
   "krisOk": "Vsi kazalniki v mejah.",
   "krisTitle": "Kazalniki tveganja zunaj meja",

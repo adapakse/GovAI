@@ -1,0 +1,20 @@
+{
+  "errors": {
+    "actual_not_found": "Quartalsergebnis nicht gefunden.",
+    "benefits_required": "Fügen Sie vor dem Einreichen mindestens einen Nutzen hinzu.",
+    "case_not_found": "Wert-Case nicht gefunden.",
+    "case_under_validation": "Der Case wartet auf die Validierung durch Finanzen und kann jetzt nicht geändert werden.",
+    "invalid_kind": "Unbekannte Nutzen-, Kosten- oder Wiederholungsart.",
+    "invalid_outcome": "Das Validierungsergebnis muss „validated“ oder „rejected“ sein.",
+    "invalid_period": "Zeitraum im Format JJJJ-Qn, z. B. 2026-Q4.",
+    "not_submitted": "Dieses Element wartet nicht auf Validierung.",
+    "nothing_to_delete": "Kein Entwurf zum Löschen vorhanden.",
+    "nothing_to_submit": "Kein Entwurf zum Einreichen vorhanden.",
+    "org_unit_exists": "Eine Einheit mit diesem Code existiert bereits.",
+    "org_unit_not_found": "Organisationseinheit nicht gefunden.",
+    "period_validated": "Dieses Quartal ist bereits validiert und abgeschlossen.",
+    "rejection_note_required": "Eine Ablehnung erfordert eine Begründung.",
+    "self_validation_forbidden": "Die Validierung muss durch eine andere Person als den Einreicher erfolgen (Vier-Augen-Prinzip).",
+    "system_not_found": "KI-System nicht gefunden."
+  }
+}

@@ -73,7 +73,9 @@
     "systems": "Sisteme AI",
     "systemsSub": "{high} cu risc ridicat · {production} în producție",
     "validated": "Obligații validate",
-    "validatedSub": "{validated}/{declared} validate · {gaps} lacune"
+    "validatedSub": "{validated}/{declared} validate · {gaps} lacune",
+    "value": "Valoarea netă anuală a IA",
+    "valueSub": "{withCase}/{systems} sisteme cu valoare validată · accelerează: {accelerate} · frânate de risc: {overrides} · de validat: {pending}"
   },
   "krisOk": "Toți indicatorii în limite.",
   "krisTitle": "Indicatori de risc în afara limitelor",

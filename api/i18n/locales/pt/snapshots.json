@@ -56,7 +56,11 @@
     "risks_open": "Riscos em aberto",
     "systems_high": "Sistemas de risco elevado",
     "systems_production": "Sistemas em produção",
-    "systems_total": "Sistemas de IA"
+    "systems_total": "Sistemas de IA",
+    "value_annual_net": "Valor líquido anual (validado)",
+    "value_realised_benefit": "Benefício realizado (trimestres validados)",
+    "value_risk_overrides": "Valor elevado travado por limites de risco",
+    "value_systems_without_case": "Sistemas sem caso de valor validado"
   },
   "labels": {
     "action_status": {
@@ -232,6 +236,23 @@
     "resolutions_note": "O registo de decisões no GOVai não substitui as deliberações dos órgãos; as deliberações formais permanecem na documentação da sociedade.",
     "risks_title": "Principais riscos",
     "stale": "sem contacto",
-    "systems_title": "Sistemas de IA"
+    "systems_title": "Sistemas de IA",
+    "value": {
+      "annual_benefit": "Benefícios anuais",
+      "annual_cost": "Custos anuais (pontuais distribuídos)",
+      "annual_net": "Valor líquido anual",
+      "model_usage_annual": "Custo anual de utilização dos modelos (informativo)",
+      "pending_validations": "Aguarda validação das Finanças",
+      "realised_benefit": "Benefício realizado (trimestres validados)",
+      "rec_accelerate": "Recomendação: acelerar",
+      "rec_control": "Recomendação: controlar",
+      "rec_reassess": "Recomendação: reavaliar",
+      "rec_stop": "Recomendação: parar",
+      "risk_overrides": "Valor elevado travado por limites de risco",
+      "with_validated_case": "Sistemas com caso validado",
+      "without_case": "Sistemas sem caso validado"
+    },
+    "value_disclaimer": "Estimativas de casos validados pelas Finanças; custo de utilização dos modelos a título informativo (do registo de auditoria, 90 dias anualizados). Os limites de risco prevalecem sobre o valor: um sistema com risco acima do limite nunca recebe a recomendação «acelerar».",
+    "value_title": "Valor de negócio ({currency})"
   }
 }

@@ -62,7 +62,10 @@
       "tests_failed": "{failed} casos de prueba de políticas fallan",
       "thread_due": "Hilo vencido: {title}",
       "thread_new": "Nuevo hilo: {title}",
-      "thread_reply": "Respuesta en el hilo: {title}"
+      "thread_reply": "Respuesta en el hilo: {title}",
+      "value": "Valor de negocio de «{name}» ({title}) por validar",
+      "value_rejected": "Finanzas ha rechazado «{name}» ({title})",
+      "value_validated": "Finanzas ha validado «{name}» ({title})"
     },
     "markAll": "Marcar todas como leídas",
     "markRead": "Marcar como leída",
@@ -83,7 +86,10 @@
       "provider_health": "{name}: estado cambiado según: {source}; error: {error}. La pasarela omite un proveedor no sano y conmuta el tráfico.",
       "risk": "{title}: nuevos requisitos críticos en producción o propuestas de revisión de clasificación ({total} cambios).",
       "technical": "{title}: cambios en requisitos técnicos ({total}).",
-      "thread": "Sobre: {name} · plazo {due}"
+      "thread": "Sobre: {name} · plazo {due}",
+      "value": "Revise los supuestos y cifras y valide o rechace con una justificación.",
+      "value_rejected": "La justificación está en la ficha del sistema — corríjalo y vuelva a enviarlo.",
+      "value_validated": "Las cifras pasan a la cartera y a la vista de la dirección."
     },
     "threads": "Hilos para mí",
     "title": "Notificaciones"

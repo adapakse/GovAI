@@ -20,6 +20,9 @@
     "body_thread_due": "Der Thread „{title}“ ist überfällig und wartet auf Antwort.",
     "body_thread_new": "Der Thread „{title}“ ({name}) ist an Sie gerichtet. Antworten Sie im Panel.",
     "body_thread_reply": "Im Thread „{title}“ gibt es eine neue Antwort.",
+    "body_value": "„{title}“ des KI-Systems „{name}“ (Wert-Case oder Quartalsergebnis) wartet auf die Validierung durch Finanzen. Prüfen Sie Annahmen und Zahlen im Panel: Wert → Validierungen.",
+    "body_value_rejected": "Finanzen hat „{title}“ des KI-Systems „{name}“ abgelehnt. Die Begründung steht auf der Systemkarte (Bereich Wert); korrigieren und erneut einreichen.",
+    "body_value_validated": "Finanzen hat „{title}“ des KI-Systems „{name}“ validiert. Die Zahlen fließen in das Portfolio und die Vorstandsansicht ein.",
     "footer": "Automatische Nachricht von GOVai. Sie enthält nur Ausgabemetadaten und Systemnamen.",
     "link": "Panel: {url}",
     "subject_announced": "GOVai: bevorstehende Rechtsänderungen — {jurisdiction}/{version}",
@@ -39,7 +42,10 @@
     "subject_technical": "GOVai: Änderungen technischer Anforderungen — {jurisdiction}/{version}",
     "subject_thread_due": "GOVai: Thread „{title}“ überfällig",
     "subject_thread_new": "GOVai: neuer Thread „{title}“",
-    "subject_thread_reply": "GOVai: Antwort in „{title}“"
+    "subject_thread_reply": "GOVai: Antwort in „{title}“",
+    "subject_value": "GOVai: Geschäftswert zur Validierung — {name}",
+    "subject_value_rejected": "GOVai: Geschäftswert abgelehnt — {name}",
+    "subject_value_validated": "GOVai: Geschäftswert validiert — {name}"
   },
   "errors": {
     "not_found": "Keine solche Benachrichtigung."

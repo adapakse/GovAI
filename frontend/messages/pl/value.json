@@ -1,0 +1,163 @@
+{
+  "actions": {
+    "cancel": "Anuluj",
+    "create": "Dodaj uzasadnienie",
+    "deleteDraft": "Usuń wersję roboczą",
+    "edit": "Edytuj",
+    "notePlaceholder": "Uwaga (przy odrzuceniu wymagana)",
+    "reject": "Odrzuć",
+    "rejectHint": "Odrzucenie wymaga uzasadnienia",
+    "saveDraft": "Zapisz wersję roboczą",
+    "submit": "Złóż do walidacji",
+    "validate": "Zwaliduj"
+  },
+  "actuals": {
+    "benefit": "Korzyść",
+    "cost": "Koszt",
+    "note": "Źródło / uwagi",
+    "period": "Kwartał",
+    "record": "Zapisz kwartał",
+    "status": "Status",
+    "title": "Wyniki rzeczywiste (kwartały)"
+  },
+  "benefitKinds": {
+    "additional_revenue": "Dodatkowy przychód",
+    "avoided_losses": "Uniknięte straty",
+    "cash_savings": "Oszczędności gotówkowe",
+    "released_capacity": "Uwolniony czas pracowników"
+  },
+  "costKinds": {
+    "development": "Wytworzenie i wdrożenie",
+    "infrastructure": "Infrastruktura",
+    "licences": "Licencje",
+    "other": "Inne",
+    "run_and_support": "Utrzymanie i wsparcie",
+    "staff": "Zespół"
+  },
+  "editor": {
+    "assumptions": "Założenia wyliczeń (wolumeny, stawki, źródła danych)",
+    "horizon": "Horyzont (lata)",
+    "modelUsageNote": "Kosztu użycia modeli nie wpisuj — GOVai liczy go z dziennika audytowego i pokazuje osobno.",
+    "newVersion": "Zmiana zwalidowanego uzasadnienia tworzy nową wersję — poprzednia obowiązuje do walidacji nowej.",
+    "noUnit": "— bez jednostki —",
+    "orgUnit": "Jednostka",
+    "summary": "Cel biznesowy w jednym zdaniu"
+  },
+  "kpi": {
+    "annualBenefit": "Korzyści rocznie",
+    "annualCost": "Koszty rocznie",
+    "annualNet": "Wartość netto rocznie",
+    "annualNetSub": "korzyści {benefit} − koszty {cost}",
+    "coverage": "Systemy ze zwalidowaną wartością",
+    "coverageSub": "{n} bez zwalidowanego uzasadnienia",
+    "modelUsage": "Koszt modeli rocznie",
+    "modelUsageSub": "informacyjnie, z dziennika audytowego",
+    "realised": "Zrealizowane (zwalidowane kwartały)",
+    "realisedSub": "koszty rzeczywiste {cost}"
+  },
+  "lines": {
+    "addBenefit": "Dodaj korzyść",
+    "addCost": "Dodaj koszt",
+    "amount": "Kwota",
+    "annual": "Rocznie",
+    "benefit": "Korzyść",
+    "benefits": "Korzyści",
+    "cost": "Koszt",
+    "costs": "Koszty",
+    "description": "Opis",
+    "hours": "{n} h rocznie",
+    "hoursPh": "godz./rok",
+    "kind": "Rodzaj"
+  },
+  "loading": "Ładowanie…",
+  "matrix": {
+    "hint": "Rekomendacja wynika z wartości i ryzyka. Odstępstwo od niej to decyzja zarządu w rejestrze decyzji — liczby się nie zmieniają.",
+    "override": "wartość wysoka, ale limit ryzyka",
+    "title": "Macierz portfela"
+  },
+  "metrics": {
+    "annualBenefit": "Korzyści rocznie",
+    "annualCost": "Koszt rocznie",
+    "annualNet": "Wartość netto rocznie",
+    "costSub": "w tym jednorazowe {oneOff} / {years} lat",
+    "months": "{n} mies.",
+    "payback": "Zwrot",
+    "roi": "ROI roczne"
+  },
+  "page": {
+    "subtitle": "Portfel systemów AI: wartość zwalidowana przez Finanse kontra ryzyko. Limity ryzyka wygrywają z wartością — ryzyko od {limit} pkt, incydent krytyczny albo krytyczne naruszenie KRI wykluczają „przyspiesz”. Wysoka wartość: ROI roczne od {roi}%.",
+    "title": "Wartość biznesowa AI"
+  },
+  "panel": {
+    "assumptions": "Założenia",
+    "awaiting": "Czeka na walidację Finansów (złożył(a): {name})",
+    "draftPending": "Wersja robocza v{version} nie jest jeszcze złożona — poniżej obowiązujące liczby.",
+    "empty": "Brak uzasadnienia biznesowego. Dodaj korzyści i koszty, a potem złóż do walidacji Finansów.",
+    "modelUsage": "Koszt użycia modeli (informacyjnie, poza walidacją): ok. {annual} rocznie — {eur90} w ostatnich 90 dniach z dziennika audytowego.",
+    "portfolio": "Portfel wartości",
+    "rejectedNote": "Odrzucone przez {name}: {note}",
+    "title": "Wartość biznesowa",
+    "validatedBy": "Zwalidowane przez {name}, {date}",
+    "validatedVersion": "obowiązuje zwalidowana wersja v{version}"
+  },
+  "quadrant": {
+    "accelerate": "wysoka wartość · ryzyko w limicie",
+    "control": "wysoka wartość · ryzyko ponad limit",
+    "reassess": "niska lub nieznana wartość · ryzyko w limicie",
+    "stop": "niska lub nieznana wartość · ryzyko ponad limit"
+  },
+  "reasons": {
+    "critical_incident": "incydent krytyczny",
+    "critical_kri": "krytyczne naruszenie KRI",
+    "risk_over_limit": "ryzyko ponad limit"
+  },
+  "rec": {
+    "accelerate": "Przyspiesz",
+    "control": "Kontroluj",
+    "reassess": "Oceń ponownie",
+    "stop": "Zatrzymaj"
+  },
+  "recurrence": {
+    "annual": "rocznie",
+    "one_off": "jednorazowo"
+  },
+  "status": {
+    "draft": "wersja robocza",
+    "pending": "do walidacji",
+    "rejected": "odrzucone",
+    "submitted": "do walidacji",
+    "validated": "zwalidowane"
+  },
+  "table": {
+    "decision": "Decyzja",
+    "decisionHint": "Decyzję o przyspieszeniu, kontroli lub zatrzymaniu zapisuje zarząd w rejestrze decyzji z powiązaniem z systemem; tu widać ostatnią.",
+    "net": "Netto rocznie",
+    "noCase": "bez zwalidowanego uzasadnienia",
+    "realised": "Zrealizowane netto",
+    "recommendation": "Rekomendacja",
+    "recordDecision": "zapisz decyzję",
+    "risk": "Ryzyko",
+    "roi": "ROI",
+    "system": "System AI",
+    "title": "Systemy",
+    "unit": "Jednostka",
+    "validatedV": "zwalidowane v{v}",
+    "withinLimits": "w limicie (maks. {score})"
+  },
+  "units": {
+    "add": "Dodaj jednostkę",
+    "code": "kod, np. retail",
+    "name": "nazwa jednostki",
+    "none": "bez jednostki",
+    "systems": "Systemy",
+    "title": "Jednostki organizacyjne",
+    "unit": "Jednostka"
+  },
+  "validations": {
+    "actual": "kwartał: korzyść {benefit}, koszt {cost} · zapisał(a) {name}",
+    "case": "uzasadnienie: netto {net} rocznie, ROI {roi}% · złożył(a) {name}",
+    "empty": "Nic nie czeka na walidację.",
+    "otherPerson": "waliduje inna osoba z Finansów",
+    "title": "Walidacje Finansów"
+  }
+}

@@ -28,7 +28,8 @@ _KPI_ORDER = ("systems_total", "systems_high", "systems_production", "risks_open
               "incidents_open", "incidents_critical", "incidents_material", "kri_breaches_open", "kri_critical",
               "board_questions_open", "opinions_dissent", "governance_decisions", "commitments_open", "commitments_overdue",
               "access_keys_overdue", "access_shared_keys", "access_keys_unused", "access_requests_pending",
-              "discovery_resources", "discovery_unmanaged", "discovery_monitored", "discovery_security_findings")
+              "discovery_resources", "discovery_unmanaged", "discovery_monitored", "discovery_security_findings",
+              "value_annual_net", "value_realised_benefit", "value_systems_without_case", "value_risk_overrides")
 
 
 def _s(name: str, **kw) -> ParagraphStyle:
@@ -280,6 +281,21 @@ def render(snap: dict[str, Any], *, org_name: str) -> bytes:
         rows.append([t("snapshots.kpi.discovery_security_findings"), _num(float(dis.get("security_findings") or 0))])
         el.append(_table(rows, [W*0.75, W*0.25], align_right_from=1))
         el.append(Paragraph(t("snapshots.pdf.discovery_disclaimer"), S["small"]))
+
+    # Wartość biznesowa (054): sumy portfela w walucie organizacji; rekomendacje (limity ryzyka wygrywają z wartością)
+    val = p.get("value")
+    if isinstance(val, dict):
+        cur = val.get("currency") or "EUR"
+        el.append(Paragraph(t("snapshots.pdf.value_title", currency=cur), S["h2"]))
+        rows = [[t("snapshots.pdf.cols.indicator"), t("snapshots.pdf.cols.current")]]
+        for key in ("annual_benefit", "annual_cost", "annual_net", "realised_benefit", "model_usage_annual"):
+            rows.append([t(f"snapshots.pdf.value.{key}"), _num(float(val.get(key) or 0))])
+        for key in ("with_validated_case", "without_case", "risk_overrides", "pending_validations"):
+            rows.append([t(f"snapshots.pdf.value.{key}"), _num(float(val.get(key) or 0))])
+        for rec, n in (val.get("by_recommendation") or {}).items():
+            rows.append([t(f"snapshots.pdf.value.rec_{rec}"), _num(float(n or 0))])
+        el.append(_table(rows, [W*0.75, W*0.25], align_right_from=1))
+        el.append(Paragraph(t("snapshots.pdf.value_disclaimer"), S["small"]))
 
     # Ład (047): pytania i odpowiedzi, opinie niezależne, decyzje i zobowiązania; dopisek o uchwałach
     gov = p.get("governance")

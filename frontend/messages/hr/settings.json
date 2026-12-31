@@ -35,6 +35,10 @@
     "security": {
       "desc": "Tokeni, hashiranje lozinki i pragovi otkrivanja osobnih podataka.",
       "title": "Sigurnost"
+    },
+    "value": {
+      "desc": "Valuta, tečaj EUR za trošak modela i pragovi matrice portfelja (vrijednost × rizik).",
+      "title": "Poslovna vrijednost"
     }
   },
   "history": {

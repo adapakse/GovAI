@@ -1,0 +1,163 @@
+{
+  "actions": {
+    "cancel": "Odustani",
+    "create": "Dodaj poslovno obrazloženje",
+    "deleteDraft": "Izbriši nacrt",
+    "edit": "Uredi",
+    "notePlaceholder": "Napomena (obvezna pri odbijanju)",
+    "reject": "Odbij",
+    "rejectHint": "Odbijanje zahtijeva obrazloženje",
+    "saveDraft": "Spremi nacrt",
+    "submit": "Podnesi na potvrdu",
+    "validate": "Potvrdi"
+  },
+  "actuals": {
+    "benefit": "Korist",
+    "cost": "Trošak",
+    "note": "Izvor / napomene",
+    "period": "Tromjesečje",
+    "record": "Spremi tromjesečje",
+    "status": "Status",
+    "title": "Stvarni rezultati (tromjesečja)"
+  },
+  "benefitKinds": {
+    "additional_revenue": "Dodatni prihod",
+    "avoided_losses": "Izbjegnuti gubici",
+    "cash_savings": "Novčane uštede",
+    "released_capacity": "Oslobođeni kapacitet zaposlenika"
+  },
+  "costKinds": {
+    "development": "Razvoj i uvođenje",
+    "infrastructure": "Infrastruktura",
+    "licences": "Licence",
+    "other": "Ostalo",
+    "run_and_support": "Rad i podrška",
+    "staff": "Osoblje"
+  },
+  "editor": {
+    "assumptions": "Pretpostavke izračuna (volumeni, stope, izvori podataka)",
+    "horizon": "Horizont (godine)",
+    "modelUsageNote": "Ne unosite trošak korištenja modela — GOVai ga izračunava iz revizijskog dnevnika i prikazuje zasebno.",
+    "newVersion": "Promjena potvrđenog obrazloženja stvara novu verziju — prethodna vrijedi do potvrde nove.",
+    "noUnit": "— bez jedinice —",
+    "orgUnit": "Jedinica",
+    "summary": "Poslovni cilj u jednoj rečenici"
+  },
+  "kpi": {
+    "annualBenefit": "Godišnje koristi",
+    "annualCost": "Godišnji troškovi",
+    "annualNet": "Godišnja neto vrijednost",
+    "annualNetSub": "koristi {benefit} − troškovi {cost}",
+    "coverage": "Sustavi s potvrđenom vrijednošću",
+    "coverageSub": "{n} bez potvrđenog obrazloženja",
+    "modelUsage": "Godišnji trošak modela",
+    "modelUsageSub": "informativno, iz revizijskog dnevnika",
+    "realised": "Ostvareno (potvrđena tromjesečja)",
+    "realisedSub": "stvarni troškovi {cost}"
+  },
+  "lines": {
+    "addBenefit": "Dodaj korist",
+    "addCost": "Dodaj trošak",
+    "amount": "Iznos",
+    "annual": "Godišnje",
+    "benefit": "Korist",
+    "benefits": "Koristi",
+    "cost": "Trošak",
+    "costs": "Troškovi",
+    "description": "Opis",
+    "hours": "{n} h godišnje",
+    "hoursPh": "sati/god.",
+    "kind": "Vrsta"
+  },
+  "loading": "Učitavanje…",
+  "matrix": {
+    "hint": "Preporuka proizlazi iz vrijednosti i rizika. Odstupanje od nje odluka je uprave u registru odluka — brojke se ne mijenjaju.",
+    "override": "visoka vrijednost, ali ograničenje rizika",
+    "title": "Matrica portfelja"
+  },
+  "metrics": {
+    "annualBenefit": "Godišnje koristi",
+    "annualCost": "Godišnji trošak",
+    "annualNet": "Godišnja neto vrijednost",
+    "costSub": "od toga jednokratno {oneOff} / {years} god.",
+    "months": "{n} mj.",
+    "payback": "Povrat",
+    "roi": "Godišnji ROI"
+  },
+  "page": {
+    "subtitle": "Portfelj sustava UI: vrijednost koju su potvrdile Financije u odnosu na rizik. Ograničenja rizika imaju prednost pred vrijednošću — rizik od {limit} bodova, kritični incident ili kritično kršenje KRI-ja isključuju »ubrzaj«. Visoka vrijednost: godišnji ROI od {roi} %.",
+    "title": "Poslovna vrijednost UI"
+  },
+  "panel": {
+    "assumptions": "Pretpostavke",
+    "awaiting": "Čeka potvrdu Financija (podnio/la {name})",
+    "draftPending": "Nacrt v{version} još nije podnesen — ispod su važeće brojke.",
+    "empty": "Poslovnog obrazloženja još nema. Dodajte koristi i troškove pa ih podnesite Financijama na potvrdu.",
+    "modelUsage": "Trošak korištenja modela (informativno, izvan potvrde): oko {annual} godišnje — {eur90} u zadnjih 90 dana iz revizijskog dnevnika.",
+    "portfolio": "Portfelj vrijednosti",
+    "rejectedNote": "Odbio/la {name}: {note}",
+    "title": "Poslovna vrijednost",
+    "validatedBy": "Potvrdio/la {name}, {date}",
+    "validatedVersion": "vrijedi potvrđena verzija v{version}"
+  },
+  "quadrant": {
+    "accelerate": "visoka vrijednost · rizik unutar ograničenja",
+    "control": "visoka vrijednost · rizik iznad ograničenja",
+    "reassess": "niska ili nepoznata vrijednost · rizik unutar ograničenja",
+    "stop": "niska ili nepoznata vrijednost · rizik iznad ograničenja"
+  },
+  "reasons": {
+    "critical_incident": "kritični incident",
+    "critical_kri": "kritično kršenje KRI-ja",
+    "risk_over_limit": "rizik iznad ograničenja"
+  },
+  "rec": {
+    "accelerate": "Ubrzaj",
+    "control": "Kontroliraj",
+    "reassess": "Ponovno procijeni",
+    "stop": "Zaustavi"
+  },
+  "recurrence": {
+    "annual": "godišnje",
+    "one_off": "jednokratno"
+  },
+  "status": {
+    "draft": "nacrt",
+    "pending": "za potvrdu",
+    "rejected": "odbijeno",
+    "submitted": "za potvrdu",
+    "validated": "potvrđeno"
+  },
+  "table": {
+    "decision": "Odluka",
+    "decisionHint": "Odluku o ubrzanju, kontroli ili zaustavljanju uprava bilježi u registru odluka uz poveznicu na sustav; ovdje je vidljiva posljednja.",
+    "net": "Neto godišnje",
+    "noCase": "bez potvrđenog obrazloženja",
+    "realised": "Ostvareno neto",
+    "recommendation": "Preporuka",
+    "recordDecision": "zabilježi odluku",
+    "risk": "Rizik",
+    "roi": "ROI",
+    "system": "Sustav UI",
+    "title": "Sustavi",
+    "unit": "Jedinica",
+    "validatedV": "potvrđeno v{v}",
+    "withinLimits": "unutar ograničenja (najv. {score})"
+  },
+  "units": {
+    "add": "Dodaj jedinicu",
+    "code": "kod, npr. retail",
+    "name": "naziv jedinice",
+    "none": "bez jedinice",
+    "systems": "Sustavi",
+    "title": "Organizacijske jedinice",
+    "unit": "Jedinica"
+  },
+  "validations": {
+    "actual": "tromjesečje: korist {benefit}, trošak {cost} · unio/la {name}",
+    "case": "obrazloženje: neto {net} godišnje, ROI {roi} % · podnio/la {name}",
+    "empty": "Ništa ne čeka potvrdu.",
+    "otherPerson": "potvrđuje druga osoba iz Financija",
+    "title": "Potvrde Financija"
+  }
+}

@@ -1,0 +1,163 @@
+{
+  "actions": {
+    "cancel": "Anulează",
+    "create": "Adaugă business case",
+    "deleteDraft": "Șterge ciorna",
+    "edit": "Editează",
+    "notePlaceholder": "Observație (obligatorie la respingere)",
+    "reject": "Respinge",
+    "rejectHint": "Respingerea necesită o justificare",
+    "saveDraft": "Salvează ciorna",
+    "submit": "Trimite spre validare",
+    "validate": "Validează"
+  },
+  "actuals": {
+    "benefit": "Beneficiu",
+    "cost": "Cost",
+    "note": "Sursă / observații",
+    "period": "Trimestru",
+    "record": "Salvează trimestrul",
+    "status": "Stare",
+    "title": "Rezultate reale (trimestre)"
+  },
+  "benefitKinds": {
+    "additional_revenue": "Venituri suplimentare",
+    "avoided_losses": "Pierderi evitate",
+    "cash_savings": "Economii de numerar",
+    "released_capacity": "Capacitate de personal eliberată"
+  },
+  "costKinds": {
+    "development": "Dezvoltare și implementare",
+    "infrastructure": "Infrastructură",
+    "licences": "Licențe",
+    "other": "Altele",
+    "run_and_support": "Operare și suport",
+    "staff": "Personal"
+  },
+  "editor": {
+    "assumptions": "Ipotezele calculului (volume, tarife, surse de date)",
+    "horizon": "Orizont (ani)",
+    "modelUsageNote": "Nu introduceți costul de utilizare a modelelor — GOVai îl calculează din jurnalul de audit și îl afișează separat.",
+    "newVersion": "Modificarea unui business case validat creează o versiune nouă — cea anterioară se aplică până la validarea celei noi.",
+    "noUnit": "— fără unitate —",
+    "orgUnit": "Unitate",
+    "summary": "Obiectivul de business într-o propoziție"
+  },
+  "kpi": {
+    "annualBenefit": "Beneficii anuale",
+    "annualCost": "Costuri anuale",
+    "annualNet": "Valoare netă anuală",
+    "annualNetSub": "beneficii {benefit} − costuri {cost}",
+    "coverage": "Sisteme cu valoare validată",
+    "coverageSub": "{n} fără business case validat",
+    "modelUsage": "Cost anual al modelelor",
+    "modelUsageSub": "informativ, din jurnalul de audit",
+    "realised": "Realizat (trimestre validate)",
+    "realisedSub": "costuri reale {cost}"
+  },
+  "lines": {
+    "addBenefit": "Adaugă beneficiu",
+    "addCost": "Adaugă cost",
+    "amount": "Sumă",
+    "annual": "Anual",
+    "benefit": "Beneficiu",
+    "benefits": "Beneficii",
+    "cost": "Cost",
+    "costs": "Costuri",
+    "description": "Descriere",
+    "hours": "{n} h pe an",
+    "hoursPh": "ore/an",
+    "kind": "Tip"
+  },
+  "loading": "Se încarcă…",
+  "matrix": {
+    "hint": "Recomandarea rezultă din valoare și risc. Abaterea de la ea este o decizie a conducerii în registrul deciziilor — cifrele nu se schimbă.",
+    "override": "valoare ridicată, dar limită de risc",
+    "title": "Matricea portofoliului"
+  },
+  "metrics": {
+    "annualBenefit": "Beneficii anuale",
+    "annualCost": "Cost anual",
+    "annualNet": "Valoare netă anuală",
+    "costSub": "din care unice {oneOff} / {years} ani",
+    "months": "{n} luni",
+    "payback": "Recuperare",
+    "roi": "ROI anual"
+  },
+  "page": {
+    "subtitle": "Portofoliul sistemelor de IA: valoare validată de Finanțe față de risc. Limitele de risc au prioritate față de valoare — un risc de la {limit} puncte, un incident critic sau o încălcare critică a KRI exclud „accelerează”. Valoare ridicată: ROI anual de la {roi}%.",
+    "title": "Valoarea de business a IA"
+  },
+  "panel": {
+    "assumptions": "Ipoteze",
+    "awaiting": "Așteaptă validarea Finanțelor (trimis de {name})",
+    "draftPending": "Ciorna v{version} nu a fost încă trimisă — mai jos, cifrele în vigoare.",
+    "empty": "Nu există încă un business case. Adăugați beneficii și costuri, apoi trimiteți-le spre validarea Finanțelor.",
+    "modelUsage": "Costul de utilizare a modelelor (informativ, în afara validării): circa {annual} pe an — {eur90} în ultimele 90 de zile din jurnalul de audit.",
+    "portfolio": "Portofoliul de valoare",
+    "rejectedNote": "Respins de {name}: {note}",
+    "title": "Valoare de business",
+    "validatedBy": "Validat de {name}, {date}",
+    "validatedVersion": "se aplică versiunea validată v{version}"
+  },
+  "quadrant": {
+    "accelerate": "valoare ridicată · risc în limită",
+    "control": "valoare ridicată · risc peste limită",
+    "reassess": "valoare scăzută sau necunoscută · risc în limită",
+    "stop": "valoare scăzută sau necunoscută · risc peste limită"
+  },
+  "reasons": {
+    "critical_incident": "incident critic",
+    "critical_kri": "încălcare critică a KRI",
+    "risk_over_limit": "risc peste limită"
+  },
+  "rec": {
+    "accelerate": "Accelerează",
+    "control": "Controlează",
+    "reassess": "Reevaluează",
+    "stop": "Oprește"
+  },
+  "recurrence": {
+    "annual": "anual",
+    "one_off": "unic"
+  },
+  "status": {
+    "draft": "ciornă",
+    "pending": "de validat",
+    "rejected": "respins",
+    "submitted": "de validat",
+    "validated": "validat"
+  },
+  "table": {
+    "decision": "Decizie",
+    "decisionHint": "Conducerea înregistrează decizia de a accelera, controla sau opri în registrul deciziilor, legată de sistem; aici apare ultima.",
+    "net": "Net anual",
+    "noCase": "fără business case validat",
+    "realised": "Net realizat",
+    "recommendation": "Recomandare",
+    "recordDecision": "înregistrează decizia",
+    "risk": "Risc",
+    "roi": "ROI",
+    "system": "Sistem de IA",
+    "title": "Sisteme",
+    "unit": "Unitate",
+    "validatedV": "validat v{v}",
+    "withinLimits": "în limită (max. {score})"
+  },
+  "units": {
+    "add": "Adaugă unitate",
+    "code": "cod, de ex. retail",
+    "name": "numele unității",
+    "none": "fără unitate",
+    "systems": "Sisteme",
+    "title": "Unități organizaționale",
+    "unit": "Unitate"
+  },
+  "validations": {
+    "actual": "trimestru: beneficiu {benefit}, cost {cost} · înregistrat de {name}",
+    "case": "business case: net {net} pe an, ROI {roi}% · trimis de {name}",
+    "empty": "Nimic nu așteaptă validarea.",
+    "otherPerson": "validează altă persoană din Finanțe",
+    "title": "Validări ale Finanțelor"
+  }
+}

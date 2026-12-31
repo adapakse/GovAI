@@ -62,7 +62,10 @@
       "tests_failed": "{failed} cazuri de test ale politicilor eșuează",
       "thread_due": "Termen depășit: {title}",
       "thread_new": "Fir nou: {title}",
-      "thread_reply": "Răspuns în fir: {title}"
+      "thread_reply": "Răspuns în fir: {title}",
+      "value": "Valoarea de business a „{name}” ({title}) de validat",
+      "value_rejected": "Finanțele au respins „{name}” ({title})",
+      "value_validated": "Finanțele au validat „{name}” ({title})"
     },
     "markAll": "Marchează toate ca citite",
     "markRead": "Marchează ca citită",
@@ -83,7 +86,10 @@
       "provider_health": "{name}: stare schimbată pe baza: {source}; eroare: {error}. Gateway-ul ocolește un furnizor nesănătos și comută traficul.",
       "risk": "{title}: cerințe critice noi în producție sau propuneri de revizuire a clasificării ({total} modificări).",
       "technical": "{title}: modificări ale cerințelor tehnice ({total}).",
-      "thread": "Privind: {name} · termen {due}"
+      "thread": "Privind: {name} · termen {due}",
+      "value": "Verificați ipotezele și cifrele, apoi validați sau respingeți cu justificare.",
+      "value_rejected": "Justificarea se află pe fișa sistemului — corectați și trimiteți din nou.",
+      "value_validated": "Cifrele intră în portofoliu și în vizualizarea conducerii."
     },
     "threads": "Fire pentru mine",
     "title": "Notificări"

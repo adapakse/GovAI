@@ -1,0 +1,20 @@
+{
+  "errors": {
+    "actual_not_found": "Résultat trimestriel introuvable.",
+    "benefits_required": "Ajoutez au moins un bénéfice avant de soumettre à validation.",
+    "case_not_found": "Dossier de valeur introuvable.",
+    "case_under_validation": "Le dossier attend la validation de la Finance et ne peut pas être modifié maintenant.",
+    "invalid_kind": "Type de bénéfice, de coût ou de récurrence inconnu.",
+    "invalid_outcome": "Le résultat de la validation doit être « validated » ou « rejected ».",
+    "invalid_period": "Période au format AAAA-Qn, p. ex. 2026-Q4.",
+    "not_submitted": "Cet élément n’attend pas de validation.",
+    "nothing_to_delete": "Aucun brouillon à supprimer.",
+    "nothing_to_submit": "Aucun brouillon à soumettre.",
+    "org_unit_exists": "Une unité avec ce code existe déjà.",
+    "org_unit_not_found": "Unité organisationnelle introuvable.",
+    "period_validated": "Ce trimestre est déjà validé et clôturé.",
+    "rejection_note_required": "Un rejet nécessite une justification.",
+    "self_validation_forbidden": "La validation doit être faite par une autre personne que l’auteur de la soumission (principe des quatre yeux).",
+    "system_not_found": "Système d’IA introuvable."
+  }
+}

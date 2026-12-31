@@ -73,7 +73,9 @@
     "systems": "Sistemi di IA",
     "systemsSub": "{high} ad alto rischio · {production} in produzione",
     "validated": "Obblighi convalidati",
-    "validatedSub": "{validated}/{declared} convalidati · {gaps} lacune"
+    "validatedSub": "{validated}/{declared} convalidati · {gaps} lacune",
+    "value": "Valore netto annuo dell’IA",
+    "valueSub": "{withCase}/{systems} sistemi con valore convalidato · accelerare: {accelerate} · frenati dal rischio: {overrides} · da convalidare: {pending}"
   },
   "krisOk": "Tutti gli indicatori nei limiti.",
   "krisTitle": "Indicatori di rischio fuori limite",

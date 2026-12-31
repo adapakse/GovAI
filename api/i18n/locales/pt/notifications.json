@@ -20,6 +20,9 @@
     "body_thread_due": "O tópico «{title}» passou o prazo e aguarda resposta.",
     "body_thread_new": "O tópico «{title}» ({name}) é-lhe dirigido. Responda no painel.",
     "body_thread_reply": "Há uma nova resposta no tópico «{title}».",
+    "body_value": "«{title}» do sistema de IA «{name}» (caso de valor ou resultado trimestral) aguarda validação das Finanças. Reveja os pressupostos e os números no painel: Valor → Validações.",
+    "body_value_rejected": "As Finanças rejeitaram «{title}» do sistema de IA «{name}». A justificação está na ficha do sistema (secção Valor); corrija e submeta novamente.",
+    "body_value_validated": "As Finanças validaram «{title}» do sistema de IA «{name}». Os números passam a contar na carteira e na vista da administração.",
     "footer": "Mensagem automática do GOVai. Contém apenas metadados da edição e nomes de sistemas.",
     "link": "Painel: {url}",
     "subject_announced": "GOVai: alterações regulamentares a chegar — {jurisdiction}/{version}",
@@ -39,7 +42,10 @@
     "subject_technical": "GOVai: alterações de requisitos técnicos — {jurisdiction}/{version}",
     "subject_thread_due": "GOVai: o tópico «{title}» está em atraso",
     "subject_thread_new": "GOVai: novo tópico «{title}»",
-    "subject_thread_reply": "GOVai: resposta em «{title}»"
+    "subject_thread_reply": "GOVai: resposta em «{title}»",
+    "subject_value": "GOVai: valor de negócio para validar — {name}",
+    "subject_value_rejected": "GOVai: valor de negócio rejeitado — {name}",
+    "subject_value_validated": "GOVai: valor de negócio validado — {name}"
   },
   "errors": {
     "not_found": "Notificação inexistente."
