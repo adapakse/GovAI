@@ -279,5 +279,11 @@ Opis: `docs/ai-discovery.md`. Domyślnie wyłączone — bez tych kroków 0.5.0 
    kubectl -n <namespace> exec govai-lgw-0 -- govai-lgw discover --dry-run
    ```
    Błąd `forbidden` przy zakresie = brak roli Reader; `credential_unavailable` = brak tożsamości w podzie.
+   **Wariant VM / Docker Compose** (paczka `govai-lgw-compose`): w `.env` odkomentuj `GOVAI_LGW_DISCOVERY=1` i
+   `GOVAI_LGW_DISCOVERY_SCOPES`; tożsamość — tożsamość zarządzana VM z rolą Reader (nic więcej nie ustawiasz) albo
+   aplikacja Entra (`AZURE_TENANT_ID`, `AZURE_CLIENT_ID`, `AZURE_CLIENT_SECRET`, rola Reader); potem
+   `docker compose up -d` i `docker compose exec lgw govai-lgw discover --dry-run`.
+   Od 0.5.1 bramka pobiera też **wdrożenia modeli** kont Azure OpenAI / AI Services osobnym odczytem ARM
+   (`…/deployments`, ta sama rola Reader) — Resource Graph ich nie indeksuje.
 5. W panelu GOVai: **Odkrywanie AI** → „Skanuj teraz” (albo poczekaj na harmonogram). NetworkPolicy: wyjście do
    `management.azure.com` i `login.microsoftonline.com` musi być dozwolone.
