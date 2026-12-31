@@ -56,7 +56,11 @@
     "risks_open": "Riscuri deschise",
     "systems_high": "Sisteme cu risc ridicat",
     "systems_production": "Sisteme în producție",
-    "systems_total": "Sisteme de IA"
+    "systems_total": "Sisteme de IA",
+    "value_annual_net": "Valoare netă anuală (validată)",
+    "value_realised_benefit": "Beneficiu realizat (trimestre validate)",
+    "value_risk_overrides": "Valoare ridicată frânată de limitele de risc",
+    "value_systems_without_case": "Sisteme fără caz de valoare validat"
   },
   "labels": {
     "action_status": {
@@ -232,6 +236,23 @@
     "resolutions_note": "Registrul deciziilor din GOVai nu înlocuiește hotărârile organelor; hotărârile formale rămân în documentația societății.",
     "risks_title": "Riscuri principale",
     "stale": "fără contact",
-    "systems_title": "Sisteme de IA"
+    "systems_title": "Sisteme de IA",
+    "value": {
+      "annual_benefit": "Beneficii anuale",
+      "annual_cost": "Costuri anuale (cele unice repartizate)",
+      "annual_net": "Valoare netă anuală",
+      "model_usage_annual": "Cost anual de utilizare a modelelor (informativ)",
+      "pending_validations": "În așteptarea validării Finanțelor",
+      "realised_benefit": "Beneficiu realizat (trimestre validate)",
+      "rec_accelerate": "Recomandare: accelerează",
+      "rec_control": "Recomandare: controlează",
+      "rec_reassess": "Recomandare: reevaluează",
+      "rec_stop": "Recomandare: oprește",
+      "risk_overrides": "Valoare ridicată frânată de limitele de risc",
+      "with_validated_case": "Sisteme cu caz validat",
+      "without_case": "Sisteme fără caz validat"
+    },
+    "value_disclaimer": "Estimări din cazurile validate de Finanțe; costul de utilizare a modelelor cu titlu informativ (din jurnalul de audit, 90 de zile anualizate). Limitele de risc au prioritate față de valoare: un sistem cu risc peste limită nu primește niciodată recomandarea „accelerează”.",
+    "value_title": "Valoare de business ({currency})"
   }
 }

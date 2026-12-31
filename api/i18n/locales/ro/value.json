@@ -1,0 +1,20 @@
+{
+  "errors": {
+    "actual_not_found": "Rezultatul trimestrial nu a fost găsit.",
+    "benefits_required": "Adăugați cel puțin un beneficiu înainte de a trimite spre validare.",
+    "case_not_found": "Cazul de valoare nu a fost găsit.",
+    "case_under_validation": "Cazul așteaptă validarea Finanțelor și nu poate fi modificat acum.",
+    "invalid_kind": "Tip de beneficiu, cost sau recurență necunoscut.",
+    "invalid_outcome": "Rezultatul validării trebuie să fie „validated” sau „rejected”.",
+    "invalid_period": "Perioadă în formatul AAAA-Qn, de ex. 2026-Q4.",
+    "not_submitted": "Acest element nu așteaptă validarea.",
+    "nothing_to_delete": "Nu există nicio ciornă de șters.",
+    "nothing_to_submit": "Nu există nicio ciornă de trimis.",
+    "org_unit_exists": "Există deja o unitate cu acest cod.",
+    "org_unit_not_found": "Unitatea organizațională nu a fost găsită.",
+    "period_validated": "Acest trimestru este deja validat și închis.",
+    "rejection_note_required": "Respingerea necesită o justificare.",
+    "self_validation_forbidden": "Validarea trebuie făcută de altă persoană decât cea care a trimis (regula celor două persoane).",
+    "system_not_found": "Sistemul de IA nu a fost găsit."
+  }
+}

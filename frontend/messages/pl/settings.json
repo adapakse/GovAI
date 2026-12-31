@@ -35,6 +35,10 @@
     "security": {
       "desc": "Tokeny, hashowanie haseł i progi wykrywania PII.",
       "title": "Bezpieczeństwo"
+    },
+    "value": {
+      "desc": "Waluta, kurs EUR dla kosztu modeli i progi macierzy portfela (wartość × ryzyko).",
+      "title": "Wartość biznesowa"
     }
   },
   "history": {

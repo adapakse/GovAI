@@ -8,6 +8,7 @@ from repositories import regulatory_llm_repository as llm_repo
 from repositories import incidents_repository as incidents_repo
 from repositories import kri_repository as kri_repo
 from repositories import workspace_repository as repo
+from services import value as value_svc
 from services.incidents import COMPLIANCE_KINDS, TECHNICAL_KINDS
 
 
@@ -67,6 +68,8 @@ async def build(kind: str) -> dict:
         out["kris"] = {**kr, "items": [k for k in kr["items"] if k["last_status"] == "critical"]}
         # ład (047): pytania rady do zarządu, decyzje zarządu, zobowiązania, opinie niezależne
         out["governance"] = await _governance()
+        # wartość biznesowa (054, CEO-01/03): portfel z rekomendacją; limity ryzyka wygrywają z wartością
+        out["value"] = await value_svc.workspace_summary()
     elif kind == "board":
         risks = await repo.risks_overview()
         actions = await repo.actions_overview()
@@ -87,4 +90,5 @@ async def build(kind: str) -> dict:
         out["kris"] = {k: v for k, v in (await kri_repo.overview()).items() if k != "items"}
         # BOARD-01..07 (047): pytania rady z odpowiedziami, opinie niezależne, decyzje i zobowiązania, komitety z pakietami
         out["governance"] = await _governance(aggregates_only=True)
+        out["value"] = await value_svc.workspace_summary(aggregates_only=True)   # tylko sumy, bez nazw systemów
     return out

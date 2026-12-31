@@ -62,7 +62,10 @@
       "tests_failed": "{failed} casos de teste de políticas a falhar",
       "thread_due": "Tópico em atraso: {title}",
       "thread_new": "Novo tópico: {title}",
-      "thread_reply": "Resposta no tópico: {title}"
+      "thread_reply": "Resposta no tópico: {title}",
+      "value": "Valor de negócio de «{name}» ({title}) para validar",
+      "value_rejected": "As Finanças rejeitaram «{name}» ({title})",
+      "value_validated": "As Finanças validaram «{name}» ({title})"
     },
     "markAll": "Marcar todas como lidas",
     "markRead": "Marcar como lida",
@@ -83,7 +86,10 @@
       "provider_health": "{name}: estado alterado com base em: {source}; erro: {error}. O gateway ignora um fornecedor doente e comuta o tráfego.",
       "risk": "{title}: novos requisitos críticos em produção ou propostas de revisão da classificação ({total} alterações).",
       "technical": "{title}: alterações de requisitos técnicos ({total}).",
-      "thread": "Sobre: {name} · prazo {due}"
+      "thread": "Sobre: {name} · prazo {due}",
+      "value": "Reveja os pressupostos e os números e valide ou rejeite com justificação.",
+      "value_rejected": "A justificação está na ficha do sistema — corrija e submeta novamente.",
+      "value_validated": "Os números passam a contar na carteira e na vista da administração."
     },
     "threads": "Tópicos para mim",
     "title": "Notificações"

@@ -30,8 +30,8 @@ migawkę bramek, więc stare wnioski nie tracą kontekstu).
 `POST /platform/tenants/{id}/demo/bank` — posiew zestawu „Meridian Bank" (scenariusz Ricardo przyjęty 21.12) w
 organizacji demonstracyjnej o profilu bank; `DELETE` usuwa posiane obiekty (`tenants.demo_dataset = 'bank'`):
 
-- 8 kont ról bankowych (`@meridian-bank.example`: właściciel biznesowy, CTO, compliance, CRO, CEO, Komitet Ryzyka,
-  rada, audyt wewnętrzny) — hasła generowane przy posiewie i zwracane **tylko w odpowiedzi** (panel pokazuje je raz);
+- 9 kont ról bankowych (`@meridian-bank.example`: właściciel biznesowy, CTO, compliance, CRO, CEO, Komitet Ryzyka,
+  rada, audyt wewnętrzny, Finanse) — hasła generowane przy posiewie i zwracane **tylko w odpowiedzi** (panel pokazuje je raz);
 - 5 systemów AI z agentami: ocena zdolności kredytowej (wysokie, produkcja), asystent obsługi klienta (ograniczone,
   produkcja), Copilot pracowniczy (minimalne, pilot), wykrywanie nadużyć (wysokie, w ocenie — wniosek o pilota
   z zatwierdzoną bramką klasyfikacji), autonomiczny agent back-office (ograniczone, zgłoszony);
@@ -68,6 +68,13 @@ payloadu, nie ze stanu bieżącego.
 W panelu: nagłówek widoku ma pole tytułu i przycisk „Zapisz migawkę”; na dole widoku panel „Migawki pakietu”
 z datą, autorem, liczbą zmienionych wskaźników i przyciskiem PDF. Pakiet rady zawiera wyłącznie agregaty
 (bez nazwisk i treści działań), tak jak sam widok rady.
+
+## Wartość biznesowa w widokach zarządu i rady (054)
+
+Widok `ceo` ma blok `value`: wartość netto rocznie ze zwalidowanych przypadków, zrealizowane korzyści, systemy bez
+uzasadnienia, liczby rekomendacji (przyspiesz / kontroluj / oceń ponownie / zatrzymaj) i systemy z wysoką wartością
+zablokowaną limitem ryzyka; lista systemów z rekomendacją. Widok `board` — te same sumy bez nazw systemów. Posiew
+banku dodaje przypadki wartości, kwartały i jednostki organizacyjne. Szczegóły: `docs/business-value.md`.
 
 ## Ład w widokach rady i zarządu (047)
 

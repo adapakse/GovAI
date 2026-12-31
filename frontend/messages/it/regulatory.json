@@ -62,7 +62,10 @@
       "tests_failed": "{failed} casi di test delle policy falliscono",
       "thread_due": "Discussione scaduta: {title}",
       "thread_new": "Nuova discussione: {title}",
-      "thread_reply": "Risposta nella discussione: {title}"
+      "thread_reply": "Risposta nella discussione: {title}",
+      "value": "Valore di business di «{name}» ({title}) da convalidare",
+      "value_rejected": "La Finanza ha respinto «{name}» ({title})",
+      "value_validated": "La Finanza ha convalidato «{name}» ({title})"
     },
     "markAll": "Segna tutte come lette",
     "markRead": "Segna come letta",
@@ -83,7 +86,10 @@
       "provider_health": "{name}: stato cambiato in base a: {source}; errore: {error}. Il gateway salta un fornitore non sano e sposta il traffico.",
       "risk": "{title}: nuovi requisiti critici in produzione o proposte di revisione della classificazione ({total} modifiche).",
       "technical": "{title}: modifiche ai requisiti tecnici ({total}).",
-      "thread": "Riguarda: {name} · scadenza {due}"
+      "thread": "Riguarda: {name} · scadenza {due}",
+      "value": "Verificare ipotesi e cifre, poi convalidare o respingere con motivazione.",
+      "value_rejected": "La motivazione è nella scheda del sistema — correggere e inviare di nuovo.",
+      "value_validated": "Le cifre entrano nel portafoglio e nella vista del vertice."
     },
     "threads": "Discussioni per me",
     "title": "Notifiche"

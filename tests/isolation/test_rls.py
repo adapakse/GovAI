@@ -189,6 +189,10 @@ INSERT_FOREIGN = {
     "integration_audit": ("INSERT INTO integration_audit (tenant_id, action, target_type) VALUES ($1, 'x', 'x')", ()),
     "integration_cursors": ("INSERT INTO integration_cursors (tenant_id, source, last_ts) VALUES ($1, 'x', NOW())", ()),
     "integration_watch": ("INSERT INTO integration_watch (tenant_id, key, state) VALUES ($1, 'x', 'x')", ()),
+    # wartość biznesowa (054)
+    "value_cases": ("INSERT INTO value_cases (tenant_id, system_id, version) VALUES ($1, (SELECT id FROM ai_systems LIMIT 1), 999)", ()),
+    "value_actuals": ("INSERT INTO value_actuals (tenant_id, system_id, period, benefit_amount, cost_amount) "
+                      "VALUES ($1, (SELECT id FROM ai_systems LIMIT 1), '2020-Q1', 0, 0)", ()),
 }
 
 

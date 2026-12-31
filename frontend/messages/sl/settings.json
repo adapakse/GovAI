@@ -35,6 +35,10 @@
     "security": {
       "desc": "Žetoni, zgoščevanje gesel in pragi zaznavanja PII.",
       "title": "Varnost"
+    },
+    "value": {
+      "desc": "Valuta, tečaj EUR za stroške modelov in pragovi matrike portfelja (vrednost × tveganje).",
+      "title": "Poslovna vrednost"
     }
   },
   "history": {

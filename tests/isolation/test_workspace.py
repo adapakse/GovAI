@@ -50,7 +50,7 @@ def test_profile_change_reseeds_templates_and_bank_demo_seed_reset(api, org_a, s
     r = api.post(f"/platform/tenants/{tid}/demo/bank", headers=auth(su))
     assert r.status_code == 201, r.text
     seeded = r.json()
-    assert len(seeded["accounts"]) == 8 and seeded["systems"] == 5 and len(seeded["system_ids"]) == 5
+    assert len(seeded["accounts"]) == 9 and seeded["systems"] == 5 and len(seeded["system_ids"]) == 5
     assert api.post(f"/platform/tenants/{tid}/demo/bank", headers=auth(su)).status_code == 409   # już posiane
     # konto CRO loguje się i widzi widok ryzyka z pięcioma systemami, bez danych organizacji A
     cro = next(a for a in seeded["accounts"] if a["role"] == "cro")
@@ -74,7 +74,7 @@ def test_profile_change_reseeds_templates_and_bank_demo_seed_reset(api, org_a, s
     # reset: kaskada po systemach usuwa dowody mimo braku DELETE dla roli aplikacji
     r = api.delete(f"/platform/tenants/{tid}/demo/bank", headers=auth(su))
     assert r.status_code == 200, r.text
-    assert r.json()["systems"] == 5 and r.json()["users"] == 8
+    assert r.json()["systems"] == 5 and r.json()["users"] == 9
     assert admin_val("SELECT COUNT(*) FROM evidence WHERE tenant_id = $1", uuid.UUID(tid)) == 0
     assert admin_val("SELECT demo_dataset FROM tenants WHERE id = $1", uuid.UUID(tid)) is None
     assert api.delete(f"/platform/tenants/{tid}/demo/bank", headers=auth(su)).status_code == 409

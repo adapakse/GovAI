@@ -20,6 +20,9 @@
     "body_thread_due": "Wątek „{title}” czeka na odpowiedź po terminie.",
     "body_thread_new": "Skierowano do Ciebie wątek „{title}” ({name}). Odpowiedz w panelu.",
     "body_thread_reply": "W wątku „{title}” pojawiła się nowa odpowiedź.",
+    "body_value": "Do walidacji Finansów czeka „{title}” systemu AI „{name}” (przypadek wartości albo wynik kwartału). Sprawdź założenia i liczby w panelu: Wartość → Walidacje.",
+    "body_value_rejected": "Finanse odrzuciły „{title}” systemu AI „{name}”. Uzasadnienie jest na karcie systemu (zakładka Wartość); popraw i złóż ponownie.",
+    "body_value_validated": "Finanse zwalidowały „{title}” systemu AI „{name}”. Liczby wchodzą do portfela i widoku Zarządu.",
     "footer": "Wiadomość automatyczna z GOVai. Treść zawiera tylko metadane wydania i nazwy systemów.",
     "link": "Panel: {url}",
     "subject_announced": "GOVai: nadchodzące zmiany przepisów — {jurisdiction}/{version}",
@@ -39,7 +42,10 @@
     "subject_technical": "GOVai: zmiany wymagań technicznych — {jurisdiction}/{version}",
     "subject_thread_due": "GOVai: termin wątku „{title}” minął",
     "subject_thread_new": "GOVai: nowy wątek „{title}”",
-    "subject_thread_reply": "GOVai: odpowiedź w wątku „{title}”"
+    "subject_thread_reply": "GOVai: odpowiedź w wątku „{title}”",
+    "subject_value": "GOVai: wartość biznesowa do walidacji — {name}",
+    "subject_value_rejected": "GOVai: wartość biznesowa odrzucona — {name}",
+    "subject_value_validated": "GOVai: wartość biznesowa zwalidowana — {name}"
   },
   "errors": {
     "not_found": "Nie ma takiego powiadomienia."

@@ -1,0 +1,163 @@
+{
+  "actions": {
+    "cancel": "Prekliči",
+    "create": "Dodaj poslovno utemeljitev",
+    "deleteDraft": "Izbriši osnutek",
+    "edit": "Uredi",
+    "notePlaceholder": "Opomba (obvezna pri zavrnitvi)",
+    "reject": "Zavrni",
+    "rejectHint": "Zavrnitev zahteva utemeljitev",
+    "saveDraft": "Shrani osnutek",
+    "submit": "Oddaj v potrditev",
+    "validate": "Potrdi"
+  },
+  "actuals": {
+    "benefit": "Korist",
+    "cost": "Strošek",
+    "note": "Vir / opombe",
+    "period": "Četrtletje",
+    "record": "Shrani četrtletje",
+    "status": "Stanje",
+    "title": "Dejanski rezultati (četrtletja)"
+  },
+  "benefitKinds": {
+    "additional_revenue": "Dodatni prihodki",
+    "avoided_losses": "Preprečene izgube",
+    "cash_savings": "Denarni prihranki",
+    "released_capacity": "Sproščene zmogljivosti zaposlenih"
+  },
+  "costKinds": {
+    "development": "Razvoj in uvedba",
+    "infrastructure": "Infrastruktura",
+    "licences": "Licence",
+    "other": "Drugo",
+    "run_and_support": "Delovanje in podpora",
+    "staff": "Kadri"
+  },
+  "editor": {
+    "assumptions": "Predpostavke izračuna (obseg, cene, viri podatkov)",
+    "horizon": "Obdobje (leta)",
+    "modelUsageNote": "Stroškov uporabe modelov ne vnašajte — GOVai jih izračuna iz revizijskega dnevnika in prikaže ločeno.",
+    "newVersion": "Sprememba potrjene utemeljitve ustvari novo različico — prejšnja velja do potrditve nove.",
+    "noUnit": "— brez enote —",
+    "orgUnit": "Enota",
+    "summary": "Poslovni cilj v enem stavku"
+  },
+  "kpi": {
+    "annualBenefit": "Letne koristi",
+    "annualCost": "Letni stroški",
+    "annualNet": "Letna neto vrednost",
+    "annualNetSub": "koristi {benefit} − stroški {cost}",
+    "coverage": "Sistemi s potrjeno vrednostjo",
+    "coverageSub": "{n} brez potrjene utemeljitve",
+    "modelUsage": "Letni stroški modelov",
+    "modelUsageSub": "informativno, iz revizijskega dnevnika",
+    "realised": "Realizirano (potrjena četrtletja)",
+    "realisedSub": "dejanski stroški {cost}"
+  },
+  "lines": {
+    "addBenefit": "Dodaj korist",
+    "addCost": "Dodaj strošek",
+    "amount": "Znesek",
+    "annual": "Letno",
+    "benefit": "Korist",
+    "benefits": "Koristi",
+    "cost": "Strošek",
+    "costs": "Stroški",
+    "description": "Opis",
+    "hours": "{n} h na leto",
+    "hoursPh": "ur/leto",
+    "kind": "Vrsta"
+  },
+  "loading": "Nalaganje …",
+  "matrix": {
+    "hint": "Priporočilo izhaja iz vrednosti in tveganja. Odstop od njega je odločitev uprave v registru odločitev — številke se ne spremenijo.",
+    "override": "visoka vrednost, a omejitev tveganja",
+    "title": "Matrika portfelja"
+  },
+  "metrics": {
+    "annualBenefit": "Letne koristi",
+    "annualCost": "Letni strošek",
+    "annualNet": "Letna neto vrednost",
+    "costSub": "od tega enkratni {oneOff} / {years} let",
+    "months": "{n} mes.",
+    "payback": "Povračilo",
+    "roi": "Letni ROI"
+  },
+  "page": {
+    "subtitle": "Portfelj sistemov UI: vrednost, ki so jo potrdile Finance, v primerjavi s tveganjem. Omejitve tveganja imajo prednost pred vrednostjo — tveganje od {limit} točk, kritičen incident ali kritična kršitev KRI izključijo »pospeši«. Visoka vrednost: letni ROI od {roi} %.",
+    "title": "Poslovna vrednost UI"
+  },
+  "panel": {
+    "assumptions": "Predpostavke",
+    "awaiting": "Čaka na potrditev Financ (oddal(a): {name})",
+    "draftPending": "Osnutek v{version} še ni oddan — spodaj veljavne številke.",
+    "empty": "Poslovne utemeljitve še ni. Dodajte koristi in stroške ter jih oddajte v potrditev Financam.",
+    "modelUsage": "Stroški uporabe modelov (informativno, zunaj potrditve): približno {annual} na leto — {eur90} v zadnjih 90 dneh iz revizijskega dnevnika.",
+    "portfolio": "Portfelj vrednosti",
+    "rejectedNote": "Zavrnil(a) {name}: {note}",
+    "title": "Poslovna vrednost",
+    "validatedBy": "Potrdil(a) {name}, {date}",
+    "validatedVersion": "velja potrjena različica v{version}"
+  },
+  "quadrant": {
+    "accelerate": "visoka vrednost · tveganje v omejitvi",
+    "control": "visoka vrednost · tveganje nad omejitvijo",
+    "reassess": "nizka ali neznana vrednost · tveganje v omejitvi",
+    "stop": "nizka ali neznana vrednost · tveganje nad omejitvijo"
+  },
+  "reasons": {
+    "critical_incident": "kritičen incident",
+    "critical_kri": "kritična kršitev KRI",
+    "risk_over_limit": "tveganje nad omejitvijo"
+  },
+  "rec": {
+    "accelerate": "Pospeši",
+    "control": "Nadzoruj",
+    "reassess": "Ponovno oceni",
+    "stop": "Ustavi"
+  },
+  "recurrence": {
+    "annual": "letno",
+    "one_off": "enkratno"
+  },
+  "status": {
+    "draft": "osnutek",
+    "pending": "za potrditev",
+    "rejected": "zavrnjeno",
+    "submitted": "za potrditev",
+    "validated": "potrjeno"
+  },
+  "table": {
+    "decision": "Odločitev",
+    "decisionHint": "Odločitev o pospešitvi, nadzoru ali ustavitvi uprava zapiše v register odločitev s povezavo na sistem; tukaj je vidna zadnja.",
+    "net": "Neto letno",
+    "noCase": "brez potrjene utemeljitve",
+    "realised": "Realizirano neto",
+    "recommendation": "Priporočilo",
+    "recordDecision": "zapiši odločitev",
+    "risk": "Tveganje",
+    "roi": "ROI",
+    "system": "Sistem UI",
+    "title": "Sistemi",
+    "unit": "Enota",
+    "validatedV": "potrjeno v{v}",
+    "withinLimits": "v omejitvi (najv. {score})"
+  },
+  "units": {
+    "add": "Dodaj enoto",
+    "code": "koda, npr. retail",
+    "name": "ime enote",
+    "none": "brez enote",
+    "systems": "Sistemi",
+    "title": "Organizacijske enote",
+    "unit": "Enota"
+  },
+  "validations": {
+    "actual": "četrtletje: korist {benefit}, strošek {cost} · vnesel(la) {name}",
+    "case": "utemeljitev: neto {net} na leto, ROI {roi} % · oddal(a) {name}",
+    "empty": "Nič ne čaka na potrditev.",
+    "otherPerson": "potrdi druga oseba iz Financ",
+    "title": "Potrditve Financ"
+  }
+}

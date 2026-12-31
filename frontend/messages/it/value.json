@@ -1,0 +1,163 @@
+{
+  "actions": {
+    "cancel": "Annulla",
+    "create": "Aggiungi business case",
+    "deleteDraft": "Elimina bozza",
+    "edit": "Modifica",
+    "notePlaceholder": "Nota (obbligatoria per il rifiuto)",
+    "reject": "Respingi",
+    "rejectHint": "Il rifiuto richiede una motivazione",
+    "saveDraft": "Salva bozza",
+    "submit": "Invia alla convalida",
+    "validate": "Convalida"
+  },
+  "actuals": {
+    "benefit": "Beneficio",
+    "cost": "Costo",
+    "note": "Fonte / note",
+    "period": "Trimestre",
+    "record": "Salva trimestre",
+    "status": "Stato",
+    "title": "Risultati effettivi (trimestri)"
+  },
+  "benefitKinds": {
+    "additional_revenue": "Ricavi aggiuntivi",
+    "avoided_losses": "Perdite evitate",
+    "cash_savings": "Risparmi monetari",
+    "released_capacity": "Capacità del personale liberata"
+  },
+  "costKinds": {
+    "development": "Sviluppo e avvio",
+    "infrastructure": "Infrastruttura",
+    "licences": "Licenze",
+    "other": "Altro",
+    "run_and_support": "Esercizio e supporto",
+    "staff": "Personale"
+  },
+  "editor": {
+    "assumptions": "Ipotesi di calcolo (volumi, tariffe, fonti dei dati)",
+    "horizon": "Orizzonte (anni)",
+    "modelUsageNote": "Non inserire il costo d’uso dei modelli — GOVai lo calcola dal registro di audit e lo mostra a parte.",
+    "newVersion": "Modificare un business case convalidato crea una nuova versione — la precedente vale fino alla convalida della nuova.",
+    "noUnit": "— nessuna unità —",
+    "orgUnit": "Unità",
+    "summary": "Obiettivo di business in una frase"
+  },
+  "kpi": {
+    "annualBenefit": "Benefici annui",
+    "annualCost": "Costi annui",
+    "annualNet": "Valore netto annuo",
+    "annualNetSub": "benefici {benefit} − costi {cost}",
+    "coverage": "Sistemi con valore convalidato",
+    "coverageSub": "{n} senza business case convalidato",
+    "modelUsage": "Costo annuo dei modelli",
+    "modelUsageSub": "informativo, dal registro di audit",
+    "realised": "Realizzato (trimestri convalidati)",
+    "realisedSub": "costi effettivi {cost}"
+  },
+  "lines": {
+    "addBenefit": "Aggiungi beneficio",
+    "addCost": "Aggiungi costo",
+    "amount": "Importo",
+    "annual": "Annuo",
+    "benefit": "Beneficio",
+    "benefits": "Benefici",
+    "cost": "Costo",
+    "costs": "Costi",
+    "description": "Descrizione",
+    "hours": "{n} h l’anno",
+    "hoursPh": "ore/anno",
+    "kind": "Tipo"
+  },
+  "loading": "Caricamento…",
+  "matrix": {
+    "hint": "La raccomandazione deriva da valore e rischio. Discostarsene è una decisione del vertice nel registro delle decisioni — le cifre non cambiano.",
+    "override": "valore elevato, ma limite di rischio",
+    "title": "Matrice di portafoglio"
+  },
+  "metrics": {
+    "annualBenefit": "Benefici annui",
+    "annualCost": "Costo annuo",
+    "annualNet": "Valore netto annuo",
+    "costSub": "di cui una tantum {oneOff} / {years} anni",
+    "months": "{n} mesi",
+    "payback": "Rientro",
+    "roi": "ROI annuo"
+  },
+  "page": {
+    "subtitle": "Portafoglio dei sistemi di IA: valore convalidato dalla Finanza rispetto al rischio. I limiti di rischio prevalgono sul valore — un rischio da {limit} punti, un incidente critico o una violazione critica di KRI escludono «accelerare». Valore elevato: ROI annuo da {roi}%.",
+    "title": "Valore di business dell’IA"
+  },
+  "panel": {
+    "assumptions": "Ipotesi",
+    "awaiting": "In attesa di convalida della Finanza (inviato da {name})",
+    "draftPending": "La bozza v{version} non è ancora stata inviata — sotto le cifre in vigore.",
+    "empty": "Nessun business case. Aggiungere benefici e costi, poi inviarli alla convalida della Finanza.",
+    "modelUsage": "Costo d’uso dei modelli (informativo, fuori convalida): circa {annual} l’anno — {eur90} negli ultimi 90 giorni dal registro di audit.",
+    "portfolio": "Portafoglio del valore",
+    "rejectedNote": "Respinto da {name}: {note}",
+    "title": "Valore di business",
+    "validatedBy": "Convalidato da {name}, {date}",
+    "validatedVersion": "vale la versione convalidata v{version}"
+  },
+  "quadrant": {
+    "accelerate": "valore elevato · rischio nei limiti",
+    "control": "valore elevato · rischio oltre il limite",
+    "reassess": "valore basso o ignoto · rischio nei limiti",
+    "stop": "valore basso o ignoto · rischio oltre il limite"
+  },
+  "reasons": {
+    "critical_incident": "incidente critico",
+    "critical_kri": "violazione critica di KRI",
+    "risk_over_limit": "rischio oltre il limite"
+  },
+  "rec": {
+    "accelerate": "Accelerare",
+    "control": "Controllare",
+    "reassess": "Rivalutare",
+    "stop": "Fermare"
+  },
+  "recurrence": {
+    "annual": "annuale",
+    "one_off": "una tantum"
+  },
+  "status": {
+    "draft": "bozza",
+    "pending": "da convalidare",
+    "rejected": "respinto",
+    "submitted": "da convalidare",
+    "validated": "convalidato"
+  },
+  "table": {
+    "decision": "Decisione",
+    "decisionHint": "La decisione di accelerare, controllare o fermare è registrata dal vertice nel registro delle decisioni, collegata al sistema; qui compare l’ultima.",
+    "net": "Netto annuo",
+    "noCase": "nessun business case convalidato",
+    "realised": "Netto realizzato",
+    "recommendation": "Raccomandazione",
+    "recordDecision": "registra decisione",
+    "risk": "Rischio",
+    "roi": "ROI",
+    "system": "Sistema di IA",
+    "title": "Sistemi",
+    "unit": "Unità",
+    "validatedV": "convalidato v{v}",
+    "withinLimits": "nei limiti (max {score})"
+  },
+  "units": {
+    "add": "Aggiungi unità",
+    "code": "codice, ad es. retail",
+    "name": "nome dell’unità",
+    "none": "senza unità",
+    "systems": "Sistemi",
+    "title": "Unità organizzative",
+    "unit": "Unità"
+  },
+  "validations": {
+    "actual": "trimestre: beneficio {benefit}, costo {cost} · registrato da {name}",
+    "case": "business case: netto {net} l’anno, ROI {roi}% · inviato da {name}",
+    "empty": "Nulla in attesa di convalida.",
+    "otherPerson": "convalida un’altra persona della Finanza",
+    "title": "Convalide della Finanza"
+  }
+}

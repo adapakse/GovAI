@@ -35,6 +35,10 @@
     "security": {
       "desc": "Tokenuri, hashing-ul parolelor și pragurile de detectare a datelor personale.",
       "title": "Securitate"
+    },
+    "value": {
+      "desc": "Moneda, cursul EUR pentru costul modelelor și pragurile matricei portofoliului (valoare × risc).",
+      "title": "Valoare de business"
     }
   },
   "history": {

@@ -62,7 +62,10 @@
       "tests_failed": "{failed} przypadków testowych polityk nie przechodzi",
       "thread_due": "Termin wątku minął: {title}",
       "thread_new": "Nowy wątek: {title}",
-      "thread_reply": "Odpowiedź w wątku: {title}"
+      "thread_reply": "Odpowiedź w wątku: {title}",
+      "value": "Wartość biznesowa „{name}” ({title}) do walidacji",
+      "value_rejected": "Finanse odrzuciły „{name}” ({title})",
+      "value_validated": "Finanse zwalidowały „{name}” ({title})"
     },
     "markAll": "Oznacz wszystkie jako przeczytane",
     "markRead": "Oznacz jako przeczytane",
@@ -83,7 +86,10 @@
       "provider_health": "{name}: stan zmieniony na podstawie: {source}; błąd: {error}. Bramka omija chorego dostawcę i przełącza ruch.",
       "risk": "{title}: nowe wymagania krytyczne w produkcji lub propozycje przeglądu klasyfikacji ({total} zmian).",
       "technical": "{title}: zmiany wymagań technicznych ({total}).",
-      "thread": "Dotyczy: {name} · termin {due}"
+      "thread": "Dotyczy: {name} · termin {due}",
+      "value": "Sprawdź założenia i liczby, a potem zwaliduj albo odrzuć z uzasadnieniem.",
+      "value_rejected": "Uzasadnienie na karcie systemu — popraw i złóż ponownie.",
+      "value_validated": "Liczby wchodzą do portfela i widoku Zarządu."
     },
     "threads": "Wątki do mnie",
     "title": "Powiadomienia"

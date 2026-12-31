@@ -196,6 +196,9 @@ async def reset() -> dict[str, int]:
                 n_systems += int(await conn.fetchval(
                     "WITH d AS (DELETE FROM ai_systems WHERE id = $1 RETURNING 1) SELECT COUNT(*) FROM d", s["id"],
                 ))
+            # jednostki organizacyjne Meridian (054) — tylko posiane (kod meridian-*), po usunięciu systemów
+            await conn.execute("UPDATE ai_systems SET org_unit_id = NULL WHERE org_unit_id IN (SELECT id FROM org_units WHERE code LIKE 'meridian-%')")
+            await conn.execute("DELETE FROM org_units WHERE code LIKE 'meridian-%'")
             n_users = await conn.fetchval(
                 f"WITH d AS (DELETE FROM users WHERE email LIKE '%@{USER_DOMAIN}' AND is_super_admin = false RETURNING 1) SELECT COUNT(*) FROM d",
             )

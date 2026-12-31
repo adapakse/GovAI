@@ -56,7 +56,11 @@
     "risks_open": "Otvoreni rizici",
     "systems_high": "Sustavi visokog rizika",
     "systems_production": "Sustavi u produkciji",
-    "systems_total": "Sustavi UI"
+    "systems_total": "Sustavi UI",
+    "value_annual_net": "Godišnja neto vrijednost (potvrđena)",
+    "value_realised_benefit": "Ostvarena korist (potvrđena tromjesečja)",
+    "value_risk_overrides": "Visoka vrijednost zadržana ograničenjima rizika",
+    "value_systems_without_case": "Sustavi bez potvrđenog slučaja vrijednosti"
   },
   "labels": {
     "action_status": {
@@ -232,6 +236,23 @@
     "resolutions_note": "Registar odluka u GOVai ne zamjenjuje odluke tijela; formalne odluke ostaju u dokumentaciji društva.",
     "risks_title": "Najveći rizici",
     "stale": "nema kontakta",
-    "systems_title": "Sustavi UI"
+    "systems_title": "Sustavi UI",
+    "value": {
+      "annual_benefit": "Godišnje koristi",
+      "annual_cost": "Godišnji troškovi (jednokratni raspoređeni)",
+      "annual_net": "Godišnja neto vrijednost",
+      "model_usage_annual": "Godišnji trošak korištenja modela (informativno)",
+      "pending_validations": "Čeka potvrdu Financija",
+      "realised_benefit": "Ostvarena korist (potvrđena tromjesečja)",
+      "rec_accelerate": "Preporuka: ubrzaj",
+      "rec_control": "Preporuka: kontroliraj",
+      "rec_reassess": "Preporuka: ponovno procijeni",
+      "rec_stop": "Preporuka: zaustavi",
+      "risk_overrides": "Visoka vrijednost zadržana ograničenjima rizika",
+      "with_validated_case": "Sustavi s potvrđenim slučajem",
+      "without_case": "Sustavi bez potvrđenog slučaja"
+    },
+    "value_disclaimer": "Procjene iz slučajeva koje su potvrdile Financije; trošak korištenja modela informativno (iz revizijskog dnevnika, 90 dana preračunato na godinu). Ograničenja rizika imaju prednost pred vrijednošću: sustav s rizikom iznad ograničenja nikada ne dobiva preporuku »ubrzaj«.",
+    "value_title": "Poslovna vrijednost ({currency})"
   }
 }

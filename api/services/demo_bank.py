@@ -15,6 +15,7 @@ from datetime import date, timedelta
 from repositories import ai_systems_repository as systems_repo
 from repositories import demo_bank_repository as repo
 from repositories import governance_repository as gov_repo
+from repositories import value_repository as value_repo
 from services import lifecycle as lc
 from services.auth_service import hash_password
 
@@ -30,6 +31,7 @@ USERS = [
     ("komitet.ryzyka", "Komitet Ryzyka", "risk_committee", "associate", "Zarząd"),
     ("rada.nadzorcza", "Rada Nadzorcza", "board", "reviewer", "Rada"),
     ("audyt.wewnetrzny", "Audyt Wewnętrzny", "internal_audit", "reviewer", "Audyt"),
+    ("tomasz.kaminski", "Tomasz Kamiński", "finance", "associate", "Finanse"),
 ]
 
 # Pięć systemów Meridian Bank (Ricardo). stage: etap cyklu życia po posiewie.
@@ -247,9 +249,69 @@ async def seed(tenant_id: str, created_by: str) -> dict:
     await gov_repo.insert_commitment({"title": "Raport z pilotu fraudów dla Komitetu Ryzyka", "decision_id": dec,
                                       "owner_user_id": cto, "due_date": today + timedelta(days=60), "created_by": ceo})
 
+    await _seed_value(systems, owner, users["finance"], today)
+
     # flagi cyklu życia przez funkcję SECURITY DEFINER (RLS na tenants nie pozwala roli aplikacji na UPDATE)
     await systems_repo.set_lifecycle_settings(tenant_id, True, True)
     return {"accounts": accounts, "system_ids": systems, **(await repo.counts())}
+
+
+# Jednostki organizacyjne Meridian (CEO-06): kod z prefiksem demo — reset usuwa tylko je
+ORG_UNITS = [("meridian-retail", "Bankowość detaliczna", ("credit", "assistant")),
+             ("meridian-ops", "Operacje i IT", ("copilot", "backoffice")),
+             ("meridian-security", "Bezpieczeństwo", ("fraud",))]
+
+
+def _quarter(d: date, back: int) -> str:
+    q = (d.month - 1) // 3 - back
+    y = d.year + q // 4
+    return f"{y}-Q{q % 4 + 1}"
+
+
+async def _seed_value(systems: dict[str, str], owner: str, finance: str, today: date) -> None:
+    """Wartość biznesowa (054): ocena kredytowa — wysoka wartość, ale ryzyko ponad limit (rekomendacja „kontroluj”),
+    dwa kwartały wyników (jeden zwalidowany, jeden czeka na Finanse); asystent klienta — zwalidowany, „przyspiesz”;
+    copilot bez przypadku („oceń ponownie”). Składa właścicielka biznesowa, waliduje Finanse (zasada dwóch osób)."""
+    unit_of: dict[str, str] = {}
+    for code, name, keys in ORG_UNITS:
+        uid = await value_repo.insert_org_unit(code, name) or next(
+            (str(u["id"]) for u in await value_repo.list_org_units() if u["code"] == code), None)
+        for k in keys:
+            unit_of[k] = uid
+    cases = {
+        "credit": dict(summary="Skrócenie czasu decyzji kredytowej z 2 dni do 4 godzin i mniej strat z niespłaconych kredytów.",
+                       assumptions="6 000 godzin analityków rocznie × 20 EUR; spadek strat kredytowych o 0,3 p.p. na portfelu 30 mln EUR.",
+                       benefits=[dict(kind="released_capacity", description="Czas analityków kredytowych", annual_amount=120000, hours_per_year=6000),
+                                 dict(kind="avoided_losses", description="Niższe straty z niespłaconych kredytów", annual_amount=90000),
+                                 dict(kind="cash_savings", description="Mniej zewnętrznych raportów kredytowych", annual_amount=30000)],
+                       costs=[dict(kind="licences", description="Licencja platformy modelu", amount=35000, recurrence="annual"),
+                              dict(kind="run_and_support", description="Utrzymanie i monitoring modelu", amount=25000, recurrence="annual"),
+                              dict(kind="infrastructure", description="Infrastruktura chmurowa", amount=10000, recurrence="annual"),
+                              dict(kind="development", description="Wdrożenie i walidacja modelu", amount=60000, recurrence="one_off")]),
+        "assistant": dict(summary="Odciążenie konsultantów infolinii i dodatkowa sprzedaż w czacie.",
+                          assumptions="35% rozmów obsłużonych bez konsultanta; konwersja oferty w czacie 0,4%.",
+                          benefits=[dict(kind="cash_savings", description="Mniej godzin konsultantów infolinii", annual_amount=180000),
+                                    dict(kind="additional_revenue", description="Sprzedaż produktów w czacie", annual_amount=40000)],
+                          costs=[dict(kind="licences", description="Licencja modelu językowego", amount=30000, recurrence="annual"),
+                                 dict(kind="run_and_support", description="Utrzymanie bazy wiedzy", amount=20000, recurrence="annual"),
+                                 dict(kind="development", description="Integracja z kanałami zdalnymi", amount=40000, recurrence="one_off")]),
+    }
+    for key, c in cases.items():
+        cid = await value_repo.save_case(systems[key], None, {"summary": c["summary"], "assumptions": c["assumptions"],
+                                                               "horizon_years": 3, "org_unit_set": True, "org_unit_id": unit_of.get(key)},
+                                         c["benefits"], c["costs"], owner)
+        await value_repo.submit_case(cid, owner)
+        await value_repo.decide_case(cid, "validated", finance, "Tomasz Kamiński", "Założenia zgodne z planem finansowym 2027.")
+    # wykrywanie nadużyć: szkic w przygotowaniu (bez linii); copilot i back-office: tylko jednostka, bez przypadku
+    await value_repo.save_case(systems["fraud"], None, {"summary": "Mniej strat z nadużyć kartowych — szacunek po pilocie.", "assumptions": None,
+                                                       "horizon_years": 3, "org_unit_set": True, "org_unit_id": unit_of.get("fraud")}, [], [], owner)
+    for key in ("copilot", "backoffice"):
+        await value_repo.set_org_unit(systems[key], unit_of.get(key))
+    prev, older = _quarter(today, 1), _quarter(today, 2)
+    a1 = await value_repo.upsert_actual(systems["credit"], older, 52000, 21000, "Pierwszy pełny kwartał produkcji.", owner)
+    if a1:
+        await value_repo.decide_actual(a1, "validated", finance, "Tomasz Kamiński", "Zgodne z raportem kontrolingu.")
+    await value_repo.upsert_actual(systems["credit"], prev, 61000, 23500, "Wzrost wolumenu wniosków; straty wg danych ryzyka.", owner)
 
 
 async def reset(tenant_id: str) -> dict:

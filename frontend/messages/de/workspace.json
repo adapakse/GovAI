@@ -73,7 +73,9 @@
     "systems": "KI-Systeme",
     "systemsSub": "{high} Hochrisiko · {production} in Produktion",
     "validated": "Validierte Pflichten",
-    "validatedSub": "{validated}/{declared} validiert · {gaps} Lücken"
+    "validatedSub": "{validated}/{declared} validiert · {gaps} Lücken",
+    "value": "Jährlicher Netto-KI-Wert",
+    "valueSub": "{withCase}/{systems} Systeme mit validiertem Wert · beschleunigen: {accelerate} · durch Risiko gebremst: {overrides} · zu validieren: {pending}"
   },
   "krisOk": "Alle Indikatoren im Rahmen.",
   "krisTitle": "Risikoindikatoren außerhalb der Grenzen",

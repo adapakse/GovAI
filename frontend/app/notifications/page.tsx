@@ -20,6 +20,8 @@ function targetOf(n: Notification): string {
   if (n.kind === 'provider.health') return '/providers';
   if (n.kind.startsWith('discovery.')) return '/discovery';
   if (n.kind === 'integration.disabled') return '/integrations';
+  if (n.kind === 'value.submitted' || n.kind === 'value.actual_submitted') return '/value';
+  if (n.kind === 'value.decided') return n.payload && (n.payload as Record<string, unknown>).system_id ? `/systems/${(n.payload as Record<string, unknown>).system_id}` : '/value';
   if (n.kind === 'policy.tests_failed') return '/policies';
   if (n.object_type === 'catalog_release' && n.object_id) return `/compliance/changes?release=${n.object_id}`;
   return '/compliance/changes';
@@ -50,6 +52,7 @@ export default function NotificationsPage() {
     if (n.kind === 'discovery.unmanaged' || n.kind === 'discovery.security') return t(`notifications.kinds.${n.kind === 'discovery.unmanaged' ? 'discovery_unmanaged' : 'discovery_security'}`, { name: String(p.name ?? '') });
     if (n.kind === 'policy.tests_failed') return t('notifications.kinds.tests_failed', { failed: Number(p.failed ?? 0) });
     if (n.kind === 'integration.disabled') return t('notifications.kinds.integration_disabled', { name: String(p.name ?? '') });
+    if (n.kind.startsWith('value.')) return t(`notifications.kinds.${n.kind === 'value.decided' ? String(p.audience ?? 'value_validated') : 'value'}`, { name: String(p.name ?? ''), title: String(p.title ?? '') });
     const key = n.kind === 'catalog.release_announced' ? 'announced' : 'applied';
     return t(`notifications.kinds.${key}`, { jurisdiction: String(p.jurisdiction ?? ''), version: String(p.version ?? '') });
   };

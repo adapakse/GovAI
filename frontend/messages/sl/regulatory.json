@@ -62,7 +62,10 @@
       "tests_failed": "{failed} testnih primerov pravilnikov ne uspe",
       "thread_due": "Nit po roku: {title}",
       "thread_new": "Nova nit: {title}",
-      "thread_reply": "Odgovor v niti: {title}"
+      "thread_reply": "Odgovor v niti: {title}",
+      "value": "Poslovna vrednost »{name}« ({title}) za potrditev",
+      "value_rejected": "Finance so zavrnile »{name}« ({title})",
+      "value_validated": "Finance so potrdile »{name}« ({title})"
     },
     "markAll": "Označi vse kot prebrano",
     "markRead": "Označi kot prebrano",
@@ -83,7 +86,10 @@
       "provider_health": "{name}: stanje spremenjeno na podlagi: {source}; napaka: {error}. Prehod preskoči nezdravega ponudnika in preusmeri promet.",
       "risk": "{title}: nove kritične zahteve v produkciji ali predlogi za pregled razvrstitve ({total} sprememb).",
       "technical": "{title}: spremembe tehničnih zahtev ({total}).",
-      "thread": "Zadeva: {name} · rok {due}"
+      "thread": "Zadeva: {name} · rok {due}",
+      "value": "Preverite predpostavke in številke ter potrdite ali zavrnite z utemeljitvijo.",
+      "value_rejected": "Utemeljitev je na kartici sistema — popravite in ponovno oddajte.",
+      "value_validated": "Številke se upoštevajo v portfelju in pogledu uprave."
     },
     "threads": "Niti zame",
     "title": "Obvestila"

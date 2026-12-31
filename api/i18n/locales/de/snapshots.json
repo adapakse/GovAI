@@ -56,7 +56,11 @@
     "risks_open": "Offene Risiken",
     "systems_high": "Hochrisiko-Systeme",
     "systems_production": "Systeme in Produktion",
-    "systems_total": "KI-Systeme"
+    "systems_total": "KI-Systeme",
+    "value_annual_net": "Jährlicher Nettowert (validiert)",
+    "value_realised_benefit": "Realisierter Nutzen (validierte Quartale)",
+    "value_risk_overrides": "Hoher Wert durch Risikolimits gebremst",
+    "value_systems_without_case": "Systeme ohne validierten Wert-Case"
   },
   "labels": {
     "action_status": {
@@ -232,6 +236,23 @@
     "resolutions_note": "Das Entscheidungsregister in GOVai ersetzt keine Beschlüsse der Organe; formelle Beschlüsse bleiben in den Unterlagen der Gesellschaft.",
     "risks_title": "Höchste Risiken",
     "stale": "kein Kontakt",
-    "systems_title": "KI-Systeme"
+    "systems_title": "KI-Systeme",
+    "value": {
+      "annual_benefit": "Jährlicher Nutzen",
+      "annual_cost": "Jährliche Kosten (einmalige verteilt)",
+      "annual_net": "Jährlicher Nettowert",
+      "model_usage_annual": "Jährliche Modellnutzungskosten (zur Information)",
+      "pending_validations": "Wartet auf Validierung durch Finanzen",
+      "realised_benefit": "Realisierter Nutzen (validierte Quartale)",
+      "rec_accelerate": "Empfehlung: beschleunigen",
+      "rec_control": "Empfehlung: kontrollieren",
+      "rec_reassess": "Empfehlung: neu bewerten",
+      "rec_stop": "Empfehlung: stoppen",
+      "risk_overrides": "Hoher Wert durch Risikolimits gebremst",
+      "with_validated_case": "Systeme mit validiertem Case",
+      "without_case": "Systeme ohne validierten Case"
+    },
+    "value_disclaimer": "Schätzungen aus von Finanzen validierten Cases; Modellnutzungskosten zur Information (aus dem Audit-Log, 90 Tage hochgerechnet). Risikolimits haben Vorrang vor dem Wert: Ein System mit Risiko über dem Limit erhält nie die Empfehlung „beschleunigen“.",
+    "value_title": "Geschäftswert ({currency})"
   }
 }

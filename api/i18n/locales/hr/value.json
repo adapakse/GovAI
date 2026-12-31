@@ -1,0 +1,20 @@
+{
+  "errors": {
+    "actual_not_found": "Tromjesečni rezultat nije pronađen.",
+    "benefits_required": "Dodajte barem jednu korist prije podnošenja na potvrdu.",
+    "case_not_found": "Slučaj vrijednosti nije pronađen.",
+    "case_under_validation": "Slučaj čeka potvrdu Financija i sada se ne može mijenjati.",
+    "invalid_kind": "Nepoznata vrsta koristi, troška ili ponavljanja.",
+    "invalid_outcome": "Ishod potvrde mora biti »validated« ili »rejected«.",
+    "invalid_period": "Razdoblje u obliku GGGG-Qn, npr. 2026-Q4.",
+    "not_submitted": "Ova stavka ne čeka potvrdu.",
+    "nothing_to_delete": "Nema nacrta za brisanje.",
+    "nothing_to_submit": "Nema nacrta za podnošenje.",
+    "org_unit_exists": "Jedinica s tim kodom već postoji.",
+    "org_unit_not_found": "Organizacijska jedinica nije pronađena.",
+    "period_validated": "Ovo tromjesečje već je potvrđeno i zatvoreno.",
+    "rejection_note_required": "Odbijanje zahtijeva obrazloženje.",
+    "self_validation_forbidden": "Potvrđuje osoba koja nije podnijela (načelo dviju osoba).",
+    "system_not_found": "Sustav UI nije pronađen."
+  }
+}

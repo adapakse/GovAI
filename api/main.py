@@ -16,6 +16,7 @@ from routers import tool_policies as tool_policies_router
 from routers import access as access_router
 from routers import discovery as discovery_router
 from routers import integrations as integrations_router
+from routers import value as value_router
 from routers import (
     agents, audit, auth, compliance, dashboard, demo, edge, gateways, oversight, platform,
     policies, providers, public, reports, settings as settings_router, usage, ai_systems, legal_sources, lifecycle, assessment, workspace, snapshots, threads, governance, notifications, regulatory as regulatory_router, catalog, incidents, kris,
@@ -180,6 +181,7 @@ app.include_router(integrations_router.router)  # /integrations — webhooki i S
 app.include_router(integrations_router.platform_router)  # /platform/integrations/run
 app.include_router(kris.platform_router)  # /platform/kris/run
 app.include_router(discovery_router.router)  # /discovery, /ai-systems/{id}/discovered-resources (052)
+app.include_router(value_router.router)  # /value, /ai-systems/{id}/value — wartość biznesowa (054)
 app.include_router(notifications.router)  # /notifications — skrzynka powiadomień (041)
 app.include_router(regulatory_router.router)  # /compliance/changes, /ai-systems/{id}/compliance/changes (041)
 app.include_router(catalog.router)  # /platform/catalog — wydania katalogu wymagań (040)

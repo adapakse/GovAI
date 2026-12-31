@@ -62,7 +62,10 @@
       "tests_failed": "{failed} Richtlinien-Testfälle schlagen fehl",
       "thread_due": "Thread überfällig: {title}",
       "thread_new": "Neuer Thread: {title}",
-      "thread_reply": "Antwort im Thread: {title}"
+      "thread_reply": "Antwort im Thread: {title}",
+      "value": "Geschäftswert von „{name}“ ({title}) zur Validierung",
+      "value_rejected": "Finanzen hat „{name}“ ({title}) abgelehnt",
+      "value_validated": "Finanzen hat „{name}“ ({title}) validiert"
     },
     "markAll": "Alle als gelesen markieren",
     "markRead": "Als gelesen markieren",
@@ -83,7 +86,10 @@
       "provider_health": "{name}: Zustand geändert auf Basis von: {source}; Fehler: {error}. Das Gateway überspringt einen ungesunden Anbieter und schaltet den Verkehr um.",
       "risk": "{title}: neue kritische Anforderungen in Produktion oder Vorschläge zur Klassifizierungsprüfung ({total} Änderungen).",
       "technical": "{title}: Änderungen technischer Anforderungen ({total}).",
-      "thread": "Betrifft: {name} · fällig {due}"
+      "thread": "Betrifft: {name} · fällig {due}",
+      "value": "Prüfen Sie Annahmen und Zahlen, dann validieren oder mit Begründung ablehnen.",
+      "value_rejected": "Die Begründung steht auf der Systemkarte — korrigieren und erneut einreichen.",
+      "value_validated": "Die Zahlen fließen in das Portfolio und die Vorstandsansicht ein."
     },
     "threads": "Threads für mich",
     "title": "Benachrichtigungen"

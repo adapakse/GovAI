@@ -56,7 +56,11 @@
     "risks_open": "Odprta tveganja",
     "systems_high": "Sistemi visokega tveganja",
     "systems_production": "Sistemi v produkciji",
-    "systems_total": "Sistemi UI"
+    "systems_total": "Sistemi UI",
+    "value_annual_net": "Letna neto vrednost (potrjena)",
+    "value_realised_benefit": "Realizirana korist (potrjena četrtletja)",
+    "value_risk_overrides": "Visoka vrednost, zadržana z omejitvami tveganja",
+    "value_systems_without_case": "Sistemi brez potrjenega primera vrednosti"
   },
   "labels": {
     "action_status": {
@@ -232,6 +236,23 @@
     "resolutions_note": "Register odločitev v GOVai ne nadomešča sklepov organov; formalni sklepi ostanejo v dokumentaciji družbe.",
     "risks_title": "Največja tveganja",
     "stale": "ni stika",
-    "systems_title": "Sistemi UI"
+    "systems_title": "Sistemi UI",
+    "value": {
+      "annual_benefit": "Letne koristi",
+      "annual_cost": "Letni stroški (enkratni porazdeljeni)",
+      "annual_net": "Letna neto vrednost",
+      "model_usage_annual": "Letni stroški uporabe modelov (informativno)",
+      "pending_validations": "Čaka na potrditev Financ",
+      "realised_benefit": "Realizirana korist (potrjena četrtletja)",
+      "rec_accelerate": "Priporočilo: pospeši",
+      "rec_control": "Priporočilo: nadzoruj",
+      "rec_reassess": "Priporočilo: ponovno oceni",
+      "rec_stop": "Priporočilo: ustavi",
+      "risk_overrides": "Visoka vrednost, zadržana z omejitvami tveganja",
+      "with_validated_case": "Sistemi s potrjenim primerom",
+      "without_case": "Sistemi brez potrjenega primera"
+    },
+    "value_disclaimer": "Ocene iz primerov, ki so jih potrdile Finance; stroški uporabe modelov informativno (iz revizijskega dnevnika, 90 dni preračunano na leto). Omejitve tveganja imajo prednost pred vrednostjo: sistem s tveganjem nad omejitvijo nikoli ne dobi priporočila »pospeši«.",
+    "value_title": "Poslovna vrednost ({currency})"
   }
 }

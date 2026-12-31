@@ -73,7 +73,9 @@
     "systems": "Systemy AI",
     "systemsSub": "{high} wysokiego ryzyka · {production} w produkcji",
     "validated": "Zwalidowane obowiązki",
-    "validatedSub": "{validated}/{declared} zwalidowanych · {gaps} luk"
+    "validatedSub": "{validated}/{declared} zwalidowanych · {gaps} luk",
+    "value": "Wartość netto AI rocznie",
+    "valueSub": "{withCase}/{systems} systemów ze zwalidowaną wartością · przyspiesz: {accelerate} · zablokowane ryzykiem: {overrides} · do walidacji: {pending}"
   },
   "krisOk": "Wszystkie wskaźniki w normie.",
   "krisTitle": "Wskaźniki ryzyka poza normą",

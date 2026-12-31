@@ -20,6 +20,9 @@
     "body_thread_due": "Le fil « {title} » a dépassé son échéance et attend une réponse.",
     "body_thread_new": "Le fil « {title} » ({name}) vous est adressé. Répondez dans le panneau.",
     "body_thread_reply": "Une nouvelle réponse a été publiée dans le fil « {title} ».",
+    "body_value": "« {title} » du système d’IA « {name} » (dossier de valeur ou résultat trimestriel) attend la validation de la Finance. Vérifiez les hypothèses et les chiffres dans le panneau : Valeur → Validations.",
+    "body_value_rejected": "La Finance a rejeté « {title} » du système d’IA « {name} ». La justification figure sur la fiche du système (section Valeur) ; corrigez et soumettez à nouveau.",
+    "body_value_validated": "La Finance a validé « {title} » du système d’IA « {name} ». Les chiffres entrent dans le portefeuille et la vue de la direction.",
     "footer": "Message automatique de GOVai. Il ne contient que les métadonnées de l’édition et les noms des systèmes.",
     "link": "Panneau : {url}",
     "subject_announced": "GOVai : changements réglementaires à venir — {jurisdiction}/{version}",
@@ -39,7 +42,10 @@
     "subject_technical": "GOVai : changements d’exigences techniques — {jurisdiction}/{version}",
     "subject_thread_due": "GOVai : fil « {title} » en retard",
     "subject_thread_new": "GOVai : nouveau fil « {title} »",
-    "subject_thread_reply": "GOVai : réponse dans « {title} »"
+    "subject_thread_reply": "GOVai : réponse dans « {title} »",
+    "subject_value": "GOVai : valeur métier à valider — {name}",
+    "subject_value_rejected": "GOVai : valeur métier rejetée — {name}",
+    "subject_value_validated": "GOVai : valeur métier validée — {name}"
   },
   "errors": {
     "not_found": "Notification introuvable."

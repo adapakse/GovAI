@@ -1,0 +1,20 @@
+{
+  "errors": {
+    "actual_not_found": "Nie znaleziono wyniku kwartału.",
+    "benefits_required": "Dodaj co najmniej jedną korzyść przed złożeniem do walidacji.",
+    "case_not_found": "Nie znaleziono przypadku wartości.",
+    "case_under_validation": "Przypadek czeka na walidację Finansów — nie można go teraz zmieniać.",
+    "invalid_kind": "Nieznany rodzaj korzyści, kosztu albo częstotliwości.",
+    "invalid_outcome": "Wynik walidacji musi być „validated” albo „rejected”.",
+    "invalid_period": "Okres w formacie RRRR-Qn, np. 2026-Q4.",
+    "not_submitted": "Ten element nie czeka na walidację.",
+    "nothing_to_delete": "Brak wersji roboczej do usunięcia.",
+    "nothing_to_submit": "Brak wersji roboczej do złożenia.",
+    "org_unit_exists": "Jednostka o tym kodzie już istnieje.",
+    "org_unit_not_found": "Nie znaleziono jednostki organizacyjnej.",
+    "period_validated": "Ten kwartał jest już zwalidowany i zamknięty.",
+    "rejection_note_required": "Odrzucenie wymaga uzasadnienia.",
+    "self_validation_forbidden": "Waliduje osoba inna niż składający (zasada dwóch osób).",
+    "system_not_found": "Nie znaleziono systemu AI."
+  }
+}

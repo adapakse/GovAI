@@ -73,7 +73,9 @@
     "systems": "AI sustavi",
     "systemsSub": "{high} visokog rizika · {production} u produkciji",
     "validated": "Validirane obveze",
-    "validatedSub": "{validated}/{declared} validiranih · {gaps} praznina"
+    "validatedSub": "{validated}/{declared} validiranih · {gaps} praznina",
+    "value": "Godišnja neto vrijednost UI",
+    "valueSub": "{withCase}/{systems} sustava s potvrđenom vrijednošću · ubrzaj: {accelerate} · zadržano rizikom: {overrides} · za potvrdu: {pending}"
   },
   "krisOk": "Svi pokazatelji u granicama.",
   "krisTitle": "Pokazatelji rizika izvan granica",

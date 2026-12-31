@@ -56,7 +56,11 @@
     "risks_open": "Rischi aperti",
     "systems_high": "Sistemi ad alto rischio",
     "systems_production": "Sistemi in produzione",
-    "systems_total": "Sistemi di IA"
+    "systems_total": "Sistemi di IA",
+    "value_annual_net": "Valore netto annuo (convalidato)",
+    "value_realised_benefit": "Beneficio realizzato (trimestri convalidati)",
+    "value_risk_overrides": "Valore elevato frenato dai limiti di rischio",
+    "value_systems_without_case": "Sistemi senza caso di valore convalidato"
   },
   "labels": {
     "action_status": {
@@ -232,6 +236,23 @@
     "resolutions_note": "Il registro delle decisioni in GOVai non sostituisce le delibere degli organi; le delibere formali restano nella documentazione societaria.",
     "risks_title": "Rischi principali",
     "stale": "nessun contatto",
-    "systems_title": "Sistemi di IA"
+    "systems_title": "Sistemi di IA",
+    "value": {
+      "annual_benefit": "Benefici annui",
+      "annual_cost": "Costi annui (una tantum ripartiti)",
+      "annual_net": "Valore netto annuo",
+      "model_usage_annual": "Costo annuo d’uso dei modelli (informativo)",
+      "pending_validations": "In attesa di convalida della Finanza",
+      "realised_benefit": "Beneficio realizzato (trimestri convalidati)",
+      "rec_accelerate": "Raccomandazione: accelerare",
+      "rec_control": "Raccomandazione: controllare",
+      "rec_reassess": "Raccomandazione: rivalutare",
+      "rec_stop": "Raccomandazione: fermare",
+      "risk_overrides": "Valore elevato frenato dai limiti di rischio",
+      "with_validated_case": "Sistemi con caso convalidato",
+      "without_case": "Sistemi senza caso convalidato"
+    },
+    "value_disclaimer": "Stime dai casi convalidati dalla Finanza; costo d’uso dei modelli a titolo informativo (dal registro di audit, 90 giorni su base annua). I limiti di rischio prevalgono sul valore: un sistema con rischio oltre il limite non riceve mai la raccomandazione «accelerare».",
+    "value_title": "Valore di business ({currency})"
   }
 }

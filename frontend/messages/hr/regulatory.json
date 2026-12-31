@@ -62,7 +62,10 @@
       "tests_failed": "{failed} testnih slučajeva politika ne prolazi",
       "thread_due": "Nit nakon roka: {title}",
       "thread_new": "Nova nit: {title}",
-      "thread_reply": "Odgovor u niti: {title}"
+      "thread_reply": "Odgovor u niti: {title}",
+      "value": "Poslovna vrijednost »{name}« ({title}) za potvrdu",
+      "value_rejected": "Financije su odbile »{name}« ({title})",
+      "value_validated": "Financije su potvrdile »{name}« ({title})"
     },
     "markAll": "Označi sve kao pročitano",
     "markRead": "Označi kao pročitano",
@@ -83,7 +86,10 @@
       "provider_health": "{name}: stanje promijenjeno na temelju: {source}; pogreška: {error}. Pristupnik preskače nezdravog pružatelja i prebacuje promet.",
       "risk": "{title}: novi kritični zahtjevi u produkciji ili prijedlozi preispitivanja klasifikacije ({total} promjena).",
       "technical": "{title}: promjene tehničkih zahtjeva ({total}).",
-      "thread": "Odnosi se na: {name} · rok {due}"
+      "thread": "Odnosi se na: {name} · rok {due}",
+      "value": "Provjerite pretpostavke i brojke, zatim potvrdite ili odbijte uz obrazloženje.",
+      "value_rejected": "Obrazloženje je na kartici sustava — ispravite i ponovno podnesite.",
+      "value_validated": "Brojke ulaze u portfelj i prikaz uprave."
     },
     "threads": "Niti za mene",
     "title": "Obavijesti"

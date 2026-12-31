@@ -73,7 +73,9 @@
     "systems": "Системы ИИ",
     "systemsSub": "{high} высокого риска · {production} в продуктиве",
     "validated": "Валидированные обязанности",
-    "validatedSub": "{validated}/{declared} валидировано · {gaps} пробелов"
+    "validatedSub": "{validated}/{declared} валидировано · {gaps} пробелов",
+    "value": "Чистая годовая ценность ИИ",
+    "valueSub": "{withCase}/{systems} систем с подтверждённой ценностью · ускорить: {accelerate} · сдержано риском: {overrides} · на проверку: {pending}"
   },
   "krisOk": "Все показатели в норме.",
   "krisTitle": "Показатели риска вне нормы",

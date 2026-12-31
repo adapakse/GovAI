@@ -73,7 +73,9 @@
     "systems": "AI systems",
     "systemsSub": "{high} high-risk · {production} in production",
     "validated": "Validated obligations",
-    "validatedSub": "{validated}/{declared} validated · {gaps} gaps"
+    "validatedSub": "{validated}/{declared} validated · {gaps} gaps",
+    "value": "Annual net AI value",
+    "valueSub": "{withCase}/{systems} systems with validated value · accelerate: {accelerate} · held back by risk: {overrides} · to validate: {pending}"
   },
   "krisOk": "All indicators within limits.",
   "krisTitle": "Risk indicators outside limits",
