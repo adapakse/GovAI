@@ -12,6 +12,7 @@
     "invalid_fetch_method": "Invalid fetch method (manual, rss, api).",
     "invalid_jurisdiction": "Jurisdiction is a two-letter code (EU, PL, …).",
     "invalid_key": "Requirement key: jurisdiction.lowercase_digits_underscores, e.g. eu.art_9.",
+    "invalid_org_rule": "Invalid organisation profile rule: entity_types (public_authority, body_governed_by_public_law, union_body, private_public_service, private), org_sizes (sme, small_mid_cap, large), financial_institution (true/false).",
     "invalid_relation_kind": "Invalid relation to the EU requirement.",
     "invalid_risk_level": "Invalid risk level.",
     "invalid_severity": "Invalid severity (critical, major, minor).",

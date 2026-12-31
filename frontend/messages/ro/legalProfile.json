@@ -1,0 +1,51 @@
+{
+  "borderlineNote": "Regulamentul nu definește „autoritatea publică”. Cazurile la limită necesită o evaluare juridică individuală.",
+  "entityType": "Tip de entitate",
+  "entityTypeHint": "Determină înregistrarea în baza de date a UE (art. 26 alin. (8)) și obligația de evaluare a impactului asupra drepturilor fundamentale, FRIA (art. 27).",
+  "entityTypes": {
+    "body_governed_by_public_law": {
+      "desc": "Un organism de drept public care nu este autoritate publică. Efectuează FRIA (art. 27); înregistrarea de la art. 26 alin. (8) nu îl vizează.",
+      "label": "Organism de drept public"
+    },
+    "private": {
+      "desc": "O entitate privată care nu furnizează servicii publice. În principiu, nu se aplică nici înregistrarea de la art. 26 alin. (8), nici FRIA de la art. 27.",
+      "label": "Entitate privată"
+    },
+    "private_public_service": {
+      "desc": "O entitate privată care furnizează servicii publice. Efectuează FRIA (art. 27); înregistrarea de la art. 26 alin. (8) nu o vizează.",
+      "label": "Entitate privată care furnizează servicii publice"
+    },
+    "public_authority": {
+      "desc": "O autoritate publică. Înregistrează sistemele cu grad ridicat de risc în baza de date a UE (art. 26 alin. (8); art. 49 alin. (3) include și persoanele care acționează în numele ei) și efectuează FRIA (art. 27).",
+      "label": "Autoritate publică"
+    },
+    "union_body": {
+      "desc": "O instituție, un organ, un oficiu sau o agenție a Uniunii. Înregistrează sistemele cu grad ridicat de risc în baza de date a UE (art. 26 alin. (8)).",
+      "label": "Instituție, organ, oficiu sau agenție a Uniunii"
+    }
+  },
+  "financialInstitution": "Instituție financiară",
+  "financialInstitutionHint": "Entitate supusă dreptului UE privind serviciile financiare (de ex. bancă, asigurător) — art. 26 alin. (5) și (6) din Regulamentul IA.",
+  "financialInstitutionShort": "instituție financiară",
+  "missing": "Profilul juridic este incomplet. Cerințele care depind de tipul de entitate sau de dimensiune sunt marcate „se poate aplica” până când le stabiliți.",
+  "missingShort": "profil incomplet",
+  "orgSize": "Dimensiune",
+  "orgSizeHint": "Determină facilitățile pentru IMM-uri și întreprinderile mici cu capitalizare medie (art. 11 și 63 după Omnibus).",
+  "sizes": {
+    "large": {
+      "desc": "Mai mare decât o small mid-cap. Facilitățile art. 11 și 63 nu se aplică.",
+      "label": "Organizație mare"
+    },
+    "small_mid_cap": {
+      "desc": "Small mid-cap în sensul Omnibus. Beneficiază de facilitățile art. 11 și 63.",
+      "label": "Întreprindere mică cu capitalizare medie"
+    },
+    "sme": {
+      "desc": "Microîntreprindere, întreprindere mică sau mijlocie. Beneficiază de facilitățile art. 11 și 63.",
+      "label": "IMM"
+    }
+  },
+  "subtitle": "Tipul de entitate, calitatea de instituție financiară și dimensiunea determină ce cerințe din catalog se aplică organizației.",
+  "title": "Profilul juridic al organizației",
+  "unset": "— nestabilit —"
+}

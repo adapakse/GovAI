@@ -36,6 +36,42 @@ Reguły `applies_when` poza poziomem ryzyka (`high_risk_basis`, `ai_act_role`) o
 tylko tam, gdzie paszport systemu ma te pola. Pozycje `informative` nie mają deklaracji i nie liczą się jako luki.
 Ocena agentów, raporty PDF i panel „Polityki” idą przez tę samą funkcję.
 
+### Profil prawny organizacji (migracja 055)
+
+Część obowiązków zależy od tego, **kim jest organizacja**, a nie od systemu (zgłoszenie kancelarii, memorandum
+31.12.2026, sekcje 3.2 i 6). Trzy pola w `tenants` (to nie `tenants.profile` — ten steruje szablonami ról):
+
+| Pole | Wartości | Po co |
+|---|---|---|
+| `entity_type` | `public_authority` (organ publiczny), `body_governed_by_public_law` (podmiot prawa publicznego), `union_body` (instytucja, organ lub jednostka UE), `private_public_service` (podmiot prywatny świadczący usługi publiczne), `private`; NULL = nieustalony | art. 26 ust. 8 — rejestracja w bazie UE: organy publiczne i instytucje/organy/jednostki UE (art. 49 ust. 3 dodaje osoby działające w ich imieniu); **nie** obejmuje podmiotów prywatnych świadczących usługi publiczne ani banków jako takich. Art. 27 — FRIA: podmioty prawa publicznego i podmioty prywatne świadczące usługi publiczne (organ publiczny traktujemy jako podmiot prawa publicznego). Rozporządzenie nie definiuje „organu publicznego” — przypadki graniczne wymagają oceny indywidualnej (dopisek w panelu). |
+| `financial_institution` | bool, domyślnie false | art. 26 ust. 5 i 6 (obowiązki spełniane w ramach prawa usług finansowych) |
+| `org_size` | `sme`, `small_mid_cap`, `large`; NULL = nieustalona | złagodzenia art. 11 i 63 dla MŚP i small mid-caps (Omnibus) |
+
+Ustawiają je: super-admin (`PATCH /platform/tenants/{id}`, wpis `tenant.legal_profile` w `platform_audit_log`) i sama
+organizacja (`GET/PATCH /organization/profile`, uprawnienie `settings.edit`, funkcja `set_tenant_legal_profile` —
+SECURITY DEFINER, bo `tenants` jest dla roli aplikacji tylko do odczytu). Każda zmiana trafia do historii ustawień
+organizacji (`app_settings_audit`, klucze `organization.*`). Pole pominięte w PATCH = bez zmian, `null` = wyczyszczenie.
+
+Nowe klucze `applies_when` (walidowane przy dodawaniu pozycji wydania — literówka = 400 `invalid_org_rule`):
+
+```json
+{"entity_types": ["public_authority", "union_body"]}                 // np. art. 26 ust. 8
+{"entity_types": ["public_authority", "body_governed_by_public_law", "private_public_service"]}   // np. art. 27
+{"financial_institution": true}                                        // np. art. 26 ust. 5–6 (wariant dla banków)
+{"org_sizes": ["sme", "small_mid_cap"]}                                // np. złagodzenia art. 11 / 63
+```
+
+Ocena w jednym miejscu: `services/catalog.applies_to_org` → `True` (dotyczy), `False` (nie dotyczy — wymaganie znika
+z listy organizacji, obowiązków systemów, raportów i różnic wydań), `None` (**może dotyczyć** — typ albo wielkość
+nieustalone: wymaganie zostaje widoczne z flagą `org_profile_unknown`, w panelu znaczek „może dotyczyć”; fail open jak
+dla paszportu). Filtr działa w `compliance_repository.list_requirements`, więc obejmuje wszystkie miejsca, które z niej
+korzystają; różnice wydań (`regulatory.item_applies`) i Prompt B dostają profil jawnie. `financial_institution` ma
+wartość zawsze (false), więc reguła `financial_institution: true` u organizacji bez flagi daje „nie dotyczy”.
+
+Treść wydań EU/1.0 i EU/2.0 **nie** została zmieniona — reguły dla art. 26 ust. 8 i art. 27 wejdą do katalogu po
+odpowiedzi kancelarii (nowe wydanie). Istniejące organizacje mają profil pusty (NULL/false/NULL) — do uzupełnienia
+(Worktrips, Gessel na PROD). Demo banku: `private` + instytucja finansowa + `large`.
+
 ## Publikacja (`POST /platform/catalog/releases/{id}/publish`, `reviewed_by` wymagane)
 
 Funkcja SQL `publish_catalog_release` (SECURITY DEFINER — jedyna operacja międzyorganizacyjna): poprzednie wydanie

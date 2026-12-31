@@ -102,6 +102,8 @@
       "informative": "informativ",
       "intro": "Cerințele decurg din nivelul de risc al sistemului. Proprietarul declară îndeplinirea, conformitatea validează, dovezile confirmă. Modificarea declarației resetează validarea.",
       "linkedEvidence": "Dovezi asociate",
+      "mayApply": "se poate aplica",
+      "mayApplyHint": "Cerința depinde de tipul de entitate sau de dimensiunea organizației, care nu sunt stabilite. Completați profilul juridic în setările organizației.",
       "needsRevalidation": "de revalidat",
       "noEvidence": "fără dovezi",
       "notePlaceholder": "Justificare / observații (opțional; obligatoriu la respingere)",

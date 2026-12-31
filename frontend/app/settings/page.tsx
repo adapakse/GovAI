@@ -6,6 +6,7 @@ import { api, Setting, SettingHistoryEntry } from '@/lib/api';
 import { useAuth } from '@/components/AuthProvider';
 import { useFormat } from '@/lib/format';
 import PlatformBadge from '@/components/PlatformBadge';
+import { OrganizationLegalProfileSection } from '@/components/LegalProfileFields';
 import { LOCALES, LOCALE_NAMES } from '@/i18n/locales';
 
 // Tytuły i opisy kategorii: settings.categories.<cat>.title/desc
@@ -307,6 +308,9 @@ export default function SettingsPage() {
           </div>
         )}
       </div>
+
+      {/* 055: profil prawny organizacji — steruje regułami zastosowania wymagań katalogu */}
+      <OrganizationLegalProfileSection canEdit={(user?.permissions ?? []).includes('settings.edit')} />
 
       {!canEdit && (
         <div className="bg-navy border border-orange-700/40 rounded-lg px-5 py-3 text-sm text-orange-300/90">

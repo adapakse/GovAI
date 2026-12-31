@@ -12,6 +12,7 @@
     "invalid_fetch_method": "Nevažeći način dohvaćanja (manual, rss, api).",
     "invalid_jurisdiction": "Jurisdikcija je dvoslovni kod (EU, PL, …).",
     "invalid_key": "Ključ zahtjeva: jurisdikcija.mala_slova_znamenke_podvlake, npr. eu.art_9.",
+    "invalid_org_rule": "Nevaljano pravilo profila organizacije: entity_types (public_authority, body_governed_by_public_law, union_body, private_public_service, private), org_sizes (sme, small_mid_cap, large), financial_institution (true/false).",
     "invalid_relation_kind": "Nevažeći odnos prema zahtjevu EU-a.",
     "invalid_risk_level": "Nevažeća razina rizika.",
     "invalid_severity": "Nevažeća težina (critical, major, minor).",

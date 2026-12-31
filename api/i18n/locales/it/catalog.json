@@ -12,6 +12,7 @@
     "invalid_fetch_method": "Metodo di acquisizione non valido (manual, rss, api).",
     "invalid_jurisdiction": "La giurisdizione è un codice di due lettere (EU, PL, …).",
     "invalid_key": "Chiave del requisito: giurisdizione.minuscole_cifre_underscore, es. eu.art_9.",
+    "invalid_org_rule": "Regola del profilo dell’organizzazione non valida: entity_types (public_authority, body_governed_by_public_law, union_body, private_public_service, private), org_sizes (sme, small_mid_cap, large), financial_institution (true/false).",
     "invalid_relation_kind": "Relazione con il requisito UE non valida.",
     "invalid_risk_level": "Livello di rischio non valido.",
     "invalid_severity": "Gravità non valida (critical, major, minor).",

@@ -102,6 +102,8 @@
       "informative": "informatif",
       "intro": "Les exigences découlent du niveau de risque du système. Le propriétaire déclare la conformité, la conformité valide, les preuves confirment. Modifier une déclaration réinitialise la validation.",
       "linkedEvidence": "Preuves liées",
+      "mayApply": "peut s’appliquer",
+      "mayApplyHint": "L’exigence dépend du type d’entité ou de la taille de l’organisation, non définis. Complétez le profil juridique dans les paramètres de l’organisation.",
       "needsRevalidation": "à revalider",
       "noEvidence": "aucune preuve",
       "notePlaceholder": "Justification / notes (facultatif ; requis en cas de rejet)",

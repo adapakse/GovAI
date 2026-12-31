@@ -92,6 +92,11 @@ class TenantUpdate(BaseModel):
     # organizacja demonstracyjna (symulator, posiew danych)
     is_demo: Optional[bool] = None
     jurisdictions: Optional[list[str]] = None
+    # profil prawny (055): null czyści wartość (nieustalony); pole pominięte = bez zmian
+    entity_type: Optional[Literal["public_authority", "body_governed_by_public_law", "union_body",
+                                  "private_public_service", "private"]] = None
+    financial_institution: Optional[bool] = None
+    org_size: Optional[Literal["sme", "small_mid_cap", "large"]] = None
 
     @field_validator("name")
     @classmethod
@@ -221,8 +226,14 @@ async def update_tenant(tenant_id: str, body: TenantUpdate, user: CurrentUser = 
                 jurisdictions = _validate_jurisdictions(body.jurisdictions) or ["EU"]
             except ValueError as exc:
                 raise HTTPException(400, str(exc)) from exc
+        legal = {k: getattr(body, k) for k in ("entity_type", "financial_institution", "org_size")
+                 if k in body.model_fields_set and not (k == "financial_institution" and body.financial_institution is None)}
+        if legal:
+            await platform_repo.set_legal_profile(str(existing["id"]), legal, user.id)
+            await _audit(user, "tenant.legal_profile", str(existing["id"]), {
+                "slug": existing["slug"], "changes": legal, "previous": {k: existing[k] for k in legal}})
         if body.name is None and body.status is None and body.profile is None and body.is_demo is None and jurisdictions is None:
-            return _tenant_dict(existing)
+            return _tenant_dict(await platform_repo.tenant_by_id(str(existing["id"])) if legal else existing)
         row = await platform_repo.update_tenant(str(existing["id"]), body.name, body.status, body.profile, body.is_demo, jurisdictions)
         changes = {k: v for k, v in (("name", body.name), ("status", body.status), ("profile", body.profile), ("is_demo", body.is_demo),
                                      ("jurisdictions", jurisdictions)) if v is not None}

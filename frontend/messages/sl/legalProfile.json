@@ -1,0 +1,51 @@
+{
+  "borderlineNote": "Uredba ne opredeljuje pojma »javni organ«. Mejni primeri zahtevajo posamično pravno presojo.",
+  "entityType": "Vrsta subjekta",
+  "entityTypeHint": "Določa registracijo v podatkovni zbirki EU (člen 26(8)) in obveznost ocene učinka na temeljne pravice, FRIA (člen 27).",
+  "entityTypes": {
+    "body_governed_by_public_law": {
+      "desc": "Oseba javnega prava, ki ni javni organ. Izvede FRIA (člen 27); registracija iz člena 26(8) je ne zajema.",
+      "label": "Oseba javnega prava"
+    },
+    "private": {
+      "desc": "Zasebni subjekt, ki ne opravlja javnih storitev. Praviloma zanj ne veljata ne registracija iz člena 26(8) ne FRIA iz člena 27.",
+      "label": "Zasebni subjekt"
+    },
+    "private_public_service": {
+      "desc": "Zasebni subjekt, ki opravlja javne storitve. Izvede FRIA (člen 27); registracija iz člena 26(8) ga ne zajema.",
+      "label": "Zasebni subjekt, ki opravlja javne storitve"
+    },
+    "public_authority": {
+      "desc": "Javni organ. Registrira sisteme visokega tveganja v podatkovni zbirki EU (člen 26(8); člen 49(3) zajema tudi osebe, ki delujejo v njegovem imenu) in izvede FRIA (člen 27).",
+      "label": "Javni organ"
+    },
+    "union_body": {
+      "desc": "Institucija, organ, urad ali agencija Unije. Registrira sisteme visokega tveganja v podatkovni zbirki EU (člen 26(8)).",
+      "label": "Institucija, organ, urad ali agencija Unije"
+    }
+  },
+  "financialInstitution": "Finančna institucija",
+  "financialInstitutionHint": "Subjekt, za katerega velja pravo EU o finančnih storitvah (npr. banka, zavarovalnica) — člen 26(5) in (6) Akta o UI.",
+  "financialInstitutionShort": "finančna institucija",
+  "missing": "Pravni profil ni popoln. Zahteve, ki so odvisne od vrste subjekta ali velikosti, so označene z »lahko velja«, dokler jih ne določite.",
+  "missingShort": "profil nepopoln",
+  "orgSize": "Velikost",
+  "orgSizeHint": "Določa olajšave za MSP in mala podjetja s srednjo tržno kapitalizacijo (člena 11 in 63 po Omnibusu).",
+  "sizes": {
+    "large": {
+      "desc": "Večja od small mid-cap. Olajšave iz členov 11 in 63 ne veljajo.",
+      "label": "Velika organizacija"
+    },
+    "small_mid_cap": {
+      "desc": "Small mid-cap v smislu Omnibusa. Uživa olajšave iz členov 11 in 63.",
+      "label": "Malo podjetje s srednjo tržno kapitalizacijo"
+    },
+    "sme": {
+      "desc": "Mikro, malo ali srednje podjetje. Uživa olajšave iz členov 11 in 63.",
+      "label": "MSP"
+    }
+  },
+  "subtitle": "Vrsta subjekta, status finančne institucije in velikost določajo, katere zahteve kataloga veljajo za organizacijo.",
+  "title": "Pravni profil organizacije",
+  "unset": "— ni določeno —"
+}

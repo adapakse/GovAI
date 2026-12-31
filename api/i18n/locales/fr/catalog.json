@@ -12,6 +12,7 @@
     "invalid_fetch_method": "Méthode d’obtention invalide (manual, rss, api).",
     "invalid_jurisdiction": "La juridiction est un code à deux lettres (EU, PL, …).",
     "invalid_key": "Clé d’exigence : juridiction.minuscules_chiffres_soulignés, p. ex. eu.art_9.",
+    "invalid_org_rule": "Règle de profil d’organisation invalide : entity_types (public_authority, body_governed_by_public_law, union_body, private_public_service, private), org_sizes (sme, small_mid_cap, large), financial_institution (true/false).",
     "invalid_relation_kind": "Relation avec l’exigence UE invalide.",
     "invalid_risk_level": "Niveau de risque invalide.",
     "invalid_severity": "Gravité invalide (critical, major, minor).",

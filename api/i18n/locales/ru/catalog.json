@@ -12,6 +12,7 @@
     "invalid_fetch_method": "Недопустимый способ получения (manual, rss, api).",
     "invalid_jurisdiction": "Юрисдикция — двухбуквенный код (EU, PL, …).",
     "invalid_key": "Ключ требования: юрисдикция.строчные_цифры_подчёркивания, напр. eu.art_9.",
+    "invalid_org_rule": "Недопустимое правило профиля организации: entity_types (public_authority, body_governed_by_public_law, union_body, private_public_service, private), org_sizes (sme, small_mid_cap, large), financial_institution (true/false).",
     "invalid_relation_kind": "Недопустимая связь с требованием ЕС.",
     "invalid_risk_level": "Недопустимый уровень риска.",
     "invalid_severity": "Недопустимая серьёзность (critical, major, minor).",

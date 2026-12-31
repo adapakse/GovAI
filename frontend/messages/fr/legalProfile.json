@@ -1,0 +1,51 @@
+{
+  "borderlineNote": "Le règlement ne définit pas l’« autorité publique ». Les cas limites nécessitent une évaluation juridique individuelle.",
+  "entityType": "Type d’entité",
+  "entityTypeHint": "Détermine l’enregistrement dans la base de données de l’UE (art. 26, par. 8) et l’obligation d’analyse d’impact sur les droits fondamentaux, FRIA (art. 27).",
+  "entityTypes": {
+    "body_governed_by_public_law": {
+      "desc": "Un organisme de droit public qui n’est pas une autorité publique. Réalise la FRIA (art. 27) ; l’enregistrement de l’art. 26, par. 8, ne le vise pas.",
+      "label": "Organisme de droit public"
+    },
+    "private": {
+      "desc": "Une entité privée qui ne fournit pas de services publics. En principe, ni l’enregistrement de l’art. 26, par. 8, ni la FRIA de l’art. 27 ne s’appliquent.",
+      "label": "Entité privée"
+    },
+    "private_public_service": {
+      "desc": "Une entité privée fournissant des services publics. Réalise la FRIA (art. 27) ; l’enregistrement de l’art. 26, par. 8, ne la vise pas.",
+      "label": "Entité privée fournissant des services publics"
+    },
+    "public_authority": {
+      "desc": "Une autorité publique. Enregistre les systèmes à haut risque dans la base de données de l’UE (art. 26, par. 8 ; l’art. 49, par. 3, vise aussi les personnes agissant pour son compte) et réalise la FRIA (art. 27).",
+      "label": "Autorité publique"
+    },
+    "union_body": {
+      "desc": "Une institution, un organe ou un organisme de l’Union. Enregistre les systèmes à haut risque dans la base de données de l’UE (art. 26, par. 8).",
+      "label": "Institution, organe ou organisme de l’Union"
+    }
+  },
+  "financialInstitution": "Établissement financier",
+  "financialInstitutionHint": "Entité soumise au droit de l’Union sur les services financiers (p. ex. banque, assureur) — art. 26, par. 5 et 6, du règlement sur l’IA.",
+  "financialInstitutionShort": "établissement financier",
+  "missing": "Le profil juridique est incomplet. Les exigences qui dépendent du type d’entité ou de la taille sont marquées « peut s’appliquer » tant que vous ne les avez pas définis.",
+  "missingShort": "profil incomplet",
+  "orgSize": "Taille",
+  "orgSizeHint": "Détermine les allègements pour les PME et les petites entreprises de taille intermédiaire (art. 11 et 63 après l’Omnibus).",
+  "sizes": {
+    "large": {
+      "desc": "Plus grande qu’une small mid-cap. Les allègements des art. 11 et 63 ne s’appliquent pas.",
+      "label": "Grande organisation"
+    },
+    "small_mid_cap": {
+      "desc": "Small mid-cap au sens de l’Omnibus. Bénéficie des allègements des art. 11 et 63.",
+      "label": "Petite entreprise de taille intermédiaire"
+    },
+    "sme": {
+      "desc": "Micro, petite ou moyenne entreprise. Bénéficie des allègements des art. 11 et 63.",
+      "label": "PME"
+    }
+  },
+  "subtitle": "Le type d’entité, la qualité d’établissement financier et la taille déterminent les exigences du catalogue applicables à l’organisation.",
+  "title": "Profil juridique de l’organisation",
+  "unset": "— non défini —"
+}

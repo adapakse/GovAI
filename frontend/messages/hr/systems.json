@@ -102,6 +102,8 @@
       "informative": "informativno",
       "intro": "Zahtjevi proizlaze iz razine rizika sustava. Vlasnik izjavljuje ispunjenje, usklađenost validira, dokazi potvrđuju. Promjena izjave poništava validaciju.",
       "linkedEvidence": "Povezani dokazi",
+      "mayApply": "može se primjenjivati",
+      "mayApplyHint": "Zahtjev ovisi o vrsti subjekta ili veličini organizacije, koje nisu određene. Dopunite pravni profil u postavkama organizacije.",
       "needsRevalidation": "za ponovnu potvrdu",
       "noEvidence": "nema dokaza",
       "notePlaceholder": "Obrazloženje / napomene (neobavezno; obavezno pri odbijanju)",

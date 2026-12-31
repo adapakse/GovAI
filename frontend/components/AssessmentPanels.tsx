@@ -150,6 +150,7 @@ function ObligationRow({ o, open, onToggle, evidence, canDeclare, canValidate, n
             {o.upcoming && o.effective_from && <span className="text-[10px] px-1.5 py-0.5 rounded border border-blue-700 text-blue-300 bg-blue-900/20 font-normal">{t('obligations.upcoming', { date: fmt.date(o.effective_from) })}</span>}
             {o.needs_revalidation && <span className="text-[10px] px-1.5 py-0.5 rounded border border-orange-700 text-orange-300 bg-orange-900/20 font-normal">{t('obligations.needsRevalidation')}</span>}
             {o.informative && <span className="text-[10px] px-1.5 py-0.5 rounded border border-mgray/40 text-mgray font-normal">{t('obligations.informative')}</span>}
+            {o.org_profile_unknown && <span title={t('obligations.mayApplyHint')} className="text-[10px] px-1.5 py-0.5 rounded border border-yellow-700 text-yellow-300 bg-yellow-900/20 font-normal">{t('obligations.mayApply')}</span>}
           </div>
           <div className="text-xs text-mgray"><span className={SEVERITY_STYLE[o.severity]}>{t(`severity.${o.severity}`)}</span> · {t('obligations.deadlineDays', { days: o.deadline_days })}</div>
         </td>

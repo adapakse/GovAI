@@ -106,6 +106,7 @@ async def obligations(system_id: str, user: CurrentUser = Depends(get_current_us
             "addressee": r["addressee"], "informative": r["informative"], "upcoming": r["upcoming"],
             "effective_from": r["effective_from"].isoformat() if r["effective_from"] else None,
             "needs_revalidation": False,
+            "org_profile_unknown": bool(r.get("org_profile_unknown")),   # 055: może dotyczyć — typ/wielkość organizacji nieustalone
             "obligation_id": None,          # 047: wątki przy obowiązku (jest tylko po deklaracji)
             "declared_status": None, "declared_note": None, "declared_by_name": None, "declared_at": None, "declared_source": None,
             "validation_status": "pending", "validation_note": None, "validated_by_name": None, "validated_at": None,

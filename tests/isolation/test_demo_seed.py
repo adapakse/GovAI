@@ -22,6 +22,9 @@ def _demo_org_token(api, super_org, make_tenant) -> tuple[str, str]:
     assert r.status_code == 200, r.text
     r = api.post(f"/platform/tenants/{tid}/demo/bank", headers=auth(su))
     assert r.status_code == 201, r.text
+    # 055: bank demo — podmiot prywatny, instytucja finansowa, duża organizacja
+    row = next(x for x in api.get("/platform/tenants", headers=auth(su)).json() if x["id"] == tid)
+    assert (row["entity_type"], row["financial_institution"], row["org_size"]) == ("private", True, "large")
     r = api.post("/auth/login", json={"email": t["admin"]["email"], "password": t["temporary_password"]})
     assert r.status_code == 200, r.text
     token = r.json()["access_token"]

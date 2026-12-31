@@ -1,0 +1,51 @@
+{
+  "borderlineNote": "O regulamento não define «autoridade pública». Os casos-limite exigem uma avaliação jurídica individual.",
+  "entityType": "Tipo de entidade",
+  "entityTypeHint": "Determina o registo na base de dados da UE (artigo 26.º, n.º 8) e a obrigação de avaliação de impacto nos direitos fundamentais, FRIA (artigo 27.º).",
+  "entityTypes": {
+    "body_governed_by_public_law": {
+      "desc": "Um organismo de direito público que não é autoridade pública. Realiza a FRIA (artigo 27.º); o registo do artigo 26.º, n.º 8, não o abrange.",
+      "label": "Organismo de direito público"
+    },
+    "private": {
+      "desc": "Uma entidade privada que não presta serviços públicos. Em regra, não se aplicam o registo do artigo 26.º, n.º 8, nem a FRIA do artigo 27.º.",
+      "label": "Entidade privada"
+    },
+    "private_public_service": {
+      "desc": "Uma entidade privada que presta serviços públicos. Realiza a FRIA (artigo 27.º); o registo do artigo 26.º, n.º 8, não a abrange.",
+      "label": "Entidade privada que presta serviços públicos"
+    },
+    "public_authority": {
+      "desc": "Uma autoridade pública. Regista os sistemas de risco elevado na base de dados da UE (artigo 26.º, n.º 8; o artigo 49.º, n.º 3, abrange também quem atua em seu nome) e realiza a FRIA (artigo 27.º).",
+      "label": "Autoridade pública"
+    },
+    "union_body": {
+      "desc": "Uma instituição, órgão ou organismo da União. Regista os sistemas de risco elevado na base de dados da UE (artigo 26.º, n.º 8).",
+      "label": "Instituição, órgão ou organismo da União"
+    }
+  },
+  "financialInstitution": "Instituição financeira",
+  "financialInstitutionHint": "Entidade sujeita ao direito da UE em matéria de serviços financeiros (p. ex., banco, seguradora) — artigo 26.º, n.ºs 5 e 6, do Regulamento IA.",
+  "financialInstitutionShort": "instituição financeira",
+  "missing": "O perfil jurídico está incompleto. Os requisitos que dependem do tipo de entidade ou da dimensão ficam marcados como «pode aplicar-se» até os definir.",
+  "missingShort": "perfil incompleto",
+  "orgSize": "Dimensão",
+  "orgSizeHint": "Determina os regimes simplificados para PME e pequenas empresas de média capitalização (artigos 11.º e 63.º após o Omnibus).",
+  "sizes": {
+    "large": {
+      "desc": "Maior do que uma small mid-cap. Os regimes simplificados dos artigos 11.º e 63.º não se aplicam.",
+      "label": "Grande organização"
+    },
+    "small_mid_cap": {
+      "desc": "Small mid-cap na aceção do Omnibus. Beneficia dos regimes simplificados dos artigos 11.º e 63.º.",
+      "label": "Pequena empresa de média capitalização"
+    },
+    "sme": {
+      "desc": "Micro, pequena ou média empresa. Beneficia dos regimes simplificados dos artigos 11.º e 63.º.",
+      "label": "PME"
+    }
+  },
+  "subtitle": "O tipo de entidade, o estatuto de instituição financeira e a dimensão determinam que requisitos do catálogo se aplicam à organização.",
+  "title": "Perfil jurídico da organização",
+  "unset": "— não definido —"
+}

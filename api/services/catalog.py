@@ -21,6 +21,9 @@ EDITABLE_STATUSES = ("draft", "in_review")
 SOURCE_KINDS = ("regulation", "amending_regulation", "consolidated_text", "national_act", "implementing_act",
                 "authority_notice", "commentary")
 FETCH_METHODS = ("manual", "rss", "api")
+# Profil prawny organizacji (055) — klucze applies_when: entity_types, financial_institution, org_sizes
+ENTITY_TYPES = ("public_authority", "body_governed_by_public_law", "union_body", "private_public_service", "private")
+ORG_SIZES = ("sme", "small_mid_cap", "large")
 _JURISDICTION = re.compile(r"^[A-Z]{2}$")
 _KEY = re.compile(r"^[a-z]{2}\.[a-z0-9_]{1,80}$")
 
@@ -42,6 +45,49 @@ def key_from_ref(jurisdiction: str, article_ref: str) -> str:
     table = str.maketrans("ąćęłńóśźżĄĆĘŁŃÓŚŹŻ", "acelnoszzACELNOSZZ")
     slug = re.sub(r"[^a-z0-9]+", "_", article_ref.translate(table).lower()).strip("_")
     return f"{jurisdiction.lower()}.{slug}"
+
+
+def valid_org_rule(rule: Any) -> bool:
+    """Klucze profilu organizacji w applies_when (055): literówka w wartości ukryłaby wymaganie po cichu."""
+    if rule is None:
+        return True
+    if not isinstance(rule, dict):
+        return False
+    types = rule.get("entity_types")
+    if types is not None and not (isinstance(types, list) and all(x in ENTITY_TYPES for x in types)):
+        return False
+    sizes = rule.get("org_sizes")
+    if sizes is not None and not (isinstance(sizes, list) and all(x in ORG_SIZES for x in sizes)):
+        return False
+    fin = rule.get("financial_institution")
+    return fin is None or isinstance(fin, bool)
+
+
+def applies_to_org(requirement: dict[str, Any], org: Optional[dict[str, Any]]) -> Optional[bool]:
+    """Reguły zastosowania zależne od organizacji (055): applies_when.entity_types (lista typów podmiotu),
+    financial_institution (bool), org_sizes (lista wielkości). True = dotyczy, False = nie dotyczy,
+    None = może dotyczyć (organizacja nie ustaliła typu/wielkości) — fail open na widoczność, jak dla paszportu.
+    org None (np. tryb platformy) = bez oceny (True)."""
+    rule = requirement.get("applies_when") or {}
+    if not isinstance(rule, dict) or org is None:
+        return True
+    unknown = False
+    types = rule.get("entity_types")
+    if isinstance(types, list) and types:
+        if org.get("entity_type") is None:
+            unknown = True
+        elif org["entity_type"] not in types:
+            return False
+    fin = rule.get("financial_institution")
+    if isinstance(fin, bool) and bool(org.get("financial_institution")) != fin:
+        return False
+    sizes = rule.get("org_sizes")
+    if isinstance(sizes, list) and sizes:
+        if org.get("org_size") is None:
+            unknown = True
+        elif org["org_size"] not in sizes:
+            return False
+    return None if unknown else True
 
 
 def applies_to_system(requirement: dict[str, Any], system: Optional[dict[str, Any]]) -> bool:

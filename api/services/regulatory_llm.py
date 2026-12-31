@@ -29,6 +29,7 @@ from datetime import date
 from typing import Any, Optional
 
 from config import settings
+from repositories import compliance_repository as compliance_repo
 from services import catalog, regulatory, settings_service
 from services.llm_client import anthropic_client
 
@@ -345,7 +346,8 @@ def enforce_rules(raw_items: list[dict[str, Any]], release_items: list[Any], det
 
 
 async def remap_system(release: Any, release_items: list[Any], system: Any, obligations: dict[str, Any], evidence: list[Any]) -> tuple[list[dict[str, Any]], dict[str, Any]]:
-    deterministic = {i["requirement_key"] for i in release_items if regulatory.item_applies(i, system)}
+    org = await compliance_repo.org_legal_profile()      # profil prawny organizacji (055)
+    deterministic = {i["requirement_key"] for i in release_items if regulatory.item_applies(i, system, org)}
     user = (f"WYDANIE: {release['jurisdiction']}/{release['version']} — {release['title']}\nPOZYCJE WYDANIA (różnica):\n"
             f"{_release_items_text(release_items)}\n\nCZĘŚĆ DETERMINISTYCZNA (pozycje, które według reguł DOTYCZĄ systemu): "
             f"{', '.join(sorted(deterministic)) or '(żadna)'}\n\nPASZPORT SYSTEMU:\n{_passport_text(system, obligations, evidence, release_items)}")

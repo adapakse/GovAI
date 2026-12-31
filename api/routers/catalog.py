@@ -168,6 +168,8 @@ def _check_item_enums(b: ItemBody) -> None:
         raise _err("invalid_severity")
     if b.requirement_key is not None and not catalog.valid_key(b.requirement_key):
         raise _err("invalid_key")
+    if not catalog.valid_org_rule(b.applies_when):
+        raise _err("invalid_org_rule")
 
 
 # ── Wydania ───────────────────────────────────────────────────────────────────
