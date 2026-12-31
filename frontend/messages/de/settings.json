@@ -35,6 +35,10 @@
     "security": {
       "desc": "Tokens, Passwort-Hashing und Schwellenwerte für die Erkennung personenbezogener Daten.",
       "title": "Sicherheit"
+    },
+    "value": {
+      "desc": "Währung, EUR-Kurs für Modellkosten und Schwellen der Portfoliomatrix (Wert × Risiko).",
+      "title": "Geschäftswert"
     }
   },
   "history": {

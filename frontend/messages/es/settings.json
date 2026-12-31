@@ -35,6 +35,10 @@
     "security": {
       "desc": "Tokens, hash de contraseñas y umbrales de detección de datos personales.",
       "title": "Seguridad"
+    },
+    "value": {
+      "desc": "Moneda, tipo de cambio EUR para el coste de modelos y umbrales de la matriz de cartera (valor × riesgo).",
+      "title": "Valor de negocio"
     }
   },
   "history": {

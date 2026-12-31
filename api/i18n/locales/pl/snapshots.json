@@ -56,7 +56,11 @@
     "risks_open": "Otwarte ryzyka",
     "systems_high": "Systemy wysokiego ryzyka",
     "systems_production": "Systemy w produkcji",
-    "systems_total": "Systemy AI"
+    "systems_total": "Systemy AI",
+    "value_annual_net": "Wartość netto rocznie (zwalidowana)",
+    "value_realised_benefit": "Korzyść zrealizowana (zwalidowane kwartały)",
+    "value_risk_overrides": "Wysoka wartość zablokowana limitem ryzyka",
+    "value_systems_without_case": "Systemy bez zwalidowanego przypadku wartości"
   },
   "labels": {
     "action_status": {
@@ -232,6 +236,23 @@
     "resolutions_note": "Rejestr decyzji w GOVai nie zastępuje uchwał organów; formalne uchwały pozostają w dokumentacji spółki.",
     "risks_title": "Najwyższe ryzyka",
     "stale": "brak kontaktu",
-    "systems_title": "Systemy AI"
+    "systems_title": "Systemy AI",
+    "value": {
+      "annual_benefit": "Korzyści roczne",
+      "annual_cost": "Koszty roczne (z rozłożonymi jednorazowymi)",
+      "annual_net": "Wartość netto rocznie",
+      "model_usage_annual": "Koszt użycia modeli rocznie (informacyjnie)",
+      "pending_validations": "Czeka na walidację Finansów",
+      "realised_benefit": "Korzyść zrealizowana (zwalidowane kwartały)",
+      "rec_accelerate": "Rekomendacja: przyspiesz",
+      "rec_control": "Rekomendacja: kontroluj",
+      "rec_reassess": "Rekomendacja: oceń ponownie",
+      "rec_stop": "Rekomendacja: zatrzymaj",
+      "risk_overrides": "Wysoka wartość zablokowana limitem ryzyka",
+      "with_validated_case": "Systemy ze zwalidowanym przypadkiem",
+      "without_case": "Systemy bez zwalidowanego przypadku"
+    },
+    "value_disclaimer": "Szacunki z przypadków zwalidowanych przez Finanse; koszt użycia modeli informacyjnie (z dziennika audytowego, 90 dni w skali roku). Limity ryzyka wygrywają z wartością: system z ryzykiem ponad limit nie dostaje rekomendacji „przyspiesz”.",
+    "value_title": "Wartość biznesowa ({currency})"
   }
 }

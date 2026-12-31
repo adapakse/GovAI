@@ -17,6 +17,7 @@ const NAV = [
   { href: '/incidents', label: 'incidents', icon: <OversightIcon /> },
   { href: '/kris',      label: 'kris', icon: <ReportsIcon /> },
   { href: '/committees', label: 'committees', icon: <UsersIcon /> },
+  { href: '/value',     label: 'value', icon: <ReportsIcon /> },
   { href: '/decisions', label: 'decisions', icon: <PoliciesIcon /> },
   { href: '/threads',   label: 'threads', icon: <OversightIcon /> },
   { href: '/audit',     label: 'audit', icon: <AuditIcon /> },
@@ -50,6 +51,8 @@ const ADMIN_NAV: { href: string; label: string; icon: React.ReactNode; access: N
 ];
 
 const WORKSPACE_KINDS = ['cro', 'compliance', 'cto', 'ceo', 'board'] as const;
+// Wartość biznesowa (054) — uprawnienia odczytu jak w API (services/value.py READ_PERMISSIONS)
+const VALUE_READ = ['value.manage', 'value.validate', 'decisions.record', 'risk.accept', 'risk.assess', 'internal_audit.read'];
 
 // Strony bez paska bocznego
 const NO_SIDEBAR = ['/login', '/change-password'];
@@ -147,7 +150,7 @@ export default function Sidebar() {
             <div className="mx-4 my-2 border-t border-blue/20" />
           </div>
         )}
-        {NAV.map(({ href, icon, label }) => {
+        {NAV.filter(({ href }) => href !== '/value' || VALUE_READ.some(p => (user?.permissions ?? []).includes(p))).map(({ href, icon, label }) => {
           const active = path === href || path.startsWith(href + '/');
           const badge = href === '/oversight' ? pendingCount : href === '/notifications' ? unreadCount : 0;
           const showBadge = badge > 0;

@@ -56,7 +56,11 @@
     "risks_open": "Risques ouverts",
     "systems_high": "Systèmes à haut risque",
     "systems_production": "Systèmes en production",
-    "systems_total": "Systèmes d’IA"
+    "systems_total": "Systèmes d’IA",
+    "value_annual_net": "Valeur nette annuelle (validée)",
+    "value_realised_benefit": "Bénéfice réalisé (trimestres validés)",
+    "value_risk_overrides": "Valeur élevée freinée par les limites de risque",
+    "value_systems_without_case": "Systèmes sans dossier de valeur validé"
   },
   "labels": {
     "action_status": {
@@ -232,6 +236,23 @@
     "resolutions_note": "Le registre des décisions de GOVai ne remplace pas les délibérations des organes ; les délibérations formelles restent dans la documentation de la société.",
     "risks_title": "Principaux risques",
     "stale": "aucun contact",
-    "systems_title": "Systèmes d’IA"
+    "systems_title": "Systèmes d’IA",
+    "value": {
+      "annual_benefit": "Bénéfices annuels",
+      "annual_cost": "Coûts annuels (ponctuels répartis)",
+      "annual_net": "Valeur nette annuelle",
+      "model_usage_annual": "Coût annuel d’utilisation des modèles (indicatif)",
+      "pending_validations": "En attente de validation par la Finance",
+      "realised_benefit": "Bénéfice réalisé (trimestres validés)",
+      "rec_accelerate": "Recommandation : accélérer",
+      "rec_control": "Recommandation : contrôler",
+      "rec_reassess": "Recommandation : réévaluer",
+      "rec_stop": "Recommandation : arrêter",
+      "risk_overrides": "Valeur élevée freinée par les limites de risque",
+      "with_validated_case": "Systèmes avec dossier validé",
+      "without_case": "Systèmes sans dossier validé"
+    },
+    "value_disclaimer": "Estimations issues des dossiers validés par la Finance ; coût d’utilisation des modèles à titre indicatif (journal d’audit, 90 jours annualisés). Les limites de risque priment sur la valeur : un système dont le risque dépasse la limite ne reçoit jamais la recommandation « accélérer ».",
+    "value_title": "Valeur métier ({currency})"
   }
 }

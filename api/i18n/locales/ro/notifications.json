@@ -20,6 +20,9 @@
     "body_thread_due": "Firul „{title}” a depășit termenul și așteaptă un răspuns.",
     "body_thread_new": "Firul „{title}” ({name}) vă este adresat. Răspundeți în panou.",
     "body_thread_reply": "În firul „{title}” a apărut un răspuns nou.",
+    "body_value": "„{title}” al sistemului de IA „{name}” (caz de valoare sau rezultat trimestrial) așteaptă validarea Finanțelor. Verificați ipotezele și cifrele în panou: Valoare → Validări.",
+    "body_value_rejected": "Finanțele au respins „{title}” al sistemului de IA „{name}”. Justificarea se află pe fișa sistemului (secțiunea Valoare); corectați și trimiteți din nou.",
+    "body_value_validated": "Finanțele au validat „{title}” al sistemului de IA „{name}”. Cifrele intră în portofoliu și în vizualizarea conducerii.",
     "footer": "Mesaj automat din GOVai. Conține doar metadatele ediției și numele sistemelor.",
     "link": "Panou: {url}",
     "subject_announced": "GOVai: modificări de reglementare viitoare — {jurisdiction}/{version}",
@@ -39,7 +42,10 @@
     "subject_technical": "GOVai: modificări ale cerințelor tehnice — {jurisdiction}/{version}",
     "subject_thread_due": "GOVai: termenul firului „{title}” a expirat",
     "subject_thread_new": "GOVai: fir nou „{title}”",
-    "subject_thread_reply": "GOVai: răspuns în „{title}”"
+    "subject_thread_reply": "GOVai: răspuns în „{title}”",
+    "subject_value": "GOVai: valoare de business de validat — {name}",
+    "subject_value_rejected": "GOVai: valoare de business respinsă — {name}",
+    "subject_value_validated": "GOVai: valoare de business validată — {name}"
   },
   "errors": {
     "not_found": "Nu există o astfel de notificare."

@@ -1,0 +1,20 @@
+{
+  "errors": {
+    "actual_not_found": "Resultado trimestral no encontrado.",
+    "benefits_required": "Añada al menos un beneficio antes de enviar a validación.",
+    "case_not_found": "Caso de valor no encontrado.",
+    "case_under_validation": "El caso está pendiente de validación por Finanzas y no puede modificarse ahora.",
+    "invalid_kind": "Tipo de beneficio, coste o recurrencia desconocido.",
+    "invalid_outcome": "El resultado de la validación debe ser «validated» o «rejected».",
+    "invalid_period": "Periodo en formato AAAA-Qn, p. ej. 2026-Q4.",
+    "not_submitted": "Este elemento no está pendiente de validación.",
+    "nothing_to_delete": "No hay ningún borrador que eliminar.",
+    "nothing_to_submit": "No hay ningún borrador que enviar.",
+    "org_unit_exists": "Ya existe una unidad con este código.",
+    "org_unit_not_found": "Unidad organizativa no encontrada.",
+    "period_validated": "Este trimestre ya está validado y cerrado.",
+    "rejection_note_required": "El rechazo requiere una justificación.",
+    "self_validation_forbidden": "La validación debe hacerla una persona distinta de quien envía (regla de dos personas).",
+    "system_not_found": "Sistema de IA no encontrado."
+  }
+}

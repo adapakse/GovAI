@@ -93,6 +93,15 @@ Tożsamości agentów (051) nie dodają uprawnień: poświadczenia (rotacja, zaw
 tożsamości obciążeń) — `api_keys.manage`; wnioski o rozszerzenie dostępu (aktywacja klucza agenta produkcyjnego,
 nowe modele, łagodniejszy tryb PII) zatwierdza `tools.approve` (osoba inna niż autor). Szczegóły: `docs/agent-identities.md`.
 
+## Wartość biznesowa (054)
+
+`value.manage` — przypadek wartości systemu AI (korzyści, koszty, wersje), wyniki kwartałów, jednostki
+organizacyjne; `value.validate` — walidacja przypadków i kwartałów przez Finanse (zawsze osoba inna niż składający,
+poza organizacją demo z dopuszczoną samoakceptacją). Szablony: partner kancelarii — oba; bank: właściciel biznesowy —
+`value.manage`, nowa rola **Finanse / kontroling** (`finance`) — `value.validate`, `audit.read`, `threads.post`.
+Odczyt portfela mają też `decisions.record`, `risk.accept`, `risk.assess`, `internal_audit.read`.
+Szczegóły: `docs/business-value.md`.
+
 ## Integracje (053)
 
 `integrations.manage` — webhooki zdarzeń (odbiorcy, sekrety podpisu, historia dostarczeń, ponowienia) i konektor

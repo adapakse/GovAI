@@ -62,6 +62,10 @@ TOOLS_APPROVE = "tools.approve"
 # integracje (053): webhooki zdarzeń i konektory SIEM
 INTEGRATIONS_MANAGE = "integrations.manage"
 
+# wartość biznesowa (054): przypadki wartości i wyniki rzeczywiste; walidacja Finansów (druga osoba)
+VALUE_MANAGE = "value.manage"
+VALUE_VALIDATE = "value.validate"
+
 
 async def load_user_permissions(user_id: str) -> frozenset[str]:
     """Uprawnienia użytkownika — wołane w platform_db() przy weryfikacji tokenu (przed kontekstem organizacji).

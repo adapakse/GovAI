@@ -20,6 +20,9 @@
     "body_thread_due": "El hilo «{title}» ha vencido y espera respuesta.",
     "body_thread_new": "El hilo «{title}» ({name}) está dirigido a ti. Responde en el panel.",
     "body_thread_reply": "Hay una nueva respuesta en el hilo «{title}».",
+    "body_value": "«{title}» del sistema de IA «{name}» (caso de valor o resultado trimestral) está pendiente de validación por Finanzas. Revise los supuestos y cifras en el panel: Valor → Validaciones.",
+    "body_value_rejected": "Finanzas ha rechazado «{title}» del sistema de IA «{name}». La justificación está en la ficha del sistema (sección Valor); corríjalo y vuelva a enviarlo.",
+    "body_value_validated": "Finanzas ha validado «{title}» del sistema de IA «{name}». Las cifras pasan a la cartera y a la vista de la dirección.",
     "footer": "Mensaje automático de GOVai. Solo contiene metadatos de la versión y nombres de sistemas.",
     "link": "Panel: {url}",
     "subject_announced": "GOVai: próximos cambios normativos — {jurisdiction}/{version}",
@@ -39,7 +42,10 @@
     "subject_technical": "GOVai: cambios en requisitos técnicos — {jurisdiction}/{version}",
     "subject_thread_due": "GOVai: el hilo «{title}» ha vencido",
     "subject_thread_new": "GOVai: nuevo hilo «{title}»",
-    "subject_thread_reply": "GOVai: respuesta en «{title}»"
+    "subject_thread_reply": "GOVai: respuesta en «{title}»",
+    "subject_value": "GOVai: valor de negocio por validar — {name}",
+    "subject_value_rejected": "GOVai: valor de negocio rechazado — {name}",
+    "subject_value_validated": "GOVai: valor de negocio validado — {name}"
   },
   "errors": {
     "not_found": "No existe esa notificación."

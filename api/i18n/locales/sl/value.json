@@ -1,0 +1,20 @@
+{
+  "errors": {
+    "actual_not_found": "Četrtletnega rezultata ni mogoče najti.",
+    "benefits_required": "Pred oddajo v potrditev dodajte vsaj eno korist.",
+    "case_not_found": "Primera vrednosti ni mogoče najti.",
+    "case_under_validation": "Primer čaka na potrditev Financ in ga zdaj ni mogoče spreminjati.",
+    "invalid_kind": "Neznana vrsta koristi, stroška ali ponavljanja.",
+    "invalid_outcome": "Izid potrditve mora biti »validated« ali »rejected«.",
+    "invalid_period": "Obdobje v obliki LLLL-Qn, npr. 2026-Q4.",
+    "not_submitted": "Ta element ne čaka na potrditev.",
+    "nothing_to_delete": "Ni osnutka za brisanje.",
+    "nothing_to_submit": "Ni osnutka za oddajo.",
+    "org_unit_exists": "Enota s to kodo že obstaja.",
+    "org_unit_not_found": "Organizacijske enote ni mogoče najti.",
+    "period_validated": "To četrtletje je že potrjeno in zaprto.",
+    "rejection_note_required": "Zavrnitev zahteva utemeljitev.",
+    "self_validation_forbidden": "Potrdi oseba, ki ni oddala (načelo dveh oseb).",
+    "system_not_found": "Sistema UI ni mogoče najti."
+  }
+}

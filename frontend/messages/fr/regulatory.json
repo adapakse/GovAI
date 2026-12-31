@@ -62,7 +62,10 @@
       "tests_failed": "{failed} cas de test de politiques échouent",
       "thread_due": "Fil en retard : {title}",
       "thread_new": "Nouveau fil : {title}",
-      "thread_reply": "Réponse dans le fil : {title}"
+      "thread_reply": "Réponse dans le fil : {title}",
+      "value": "Valeur métier de « {name} » ({title}) à valider",
+      "value_rejected": "La Finance a rejeté « {name} » ({title})",
+      "value_validated": "La Finance a validé « {name} » ({title})"
     },
     "markAll": "Tout marquer comme lu",
     "markRead": "Marquer comme lu",
@@ -83,7 +86,10 @@
       "provider_health": "{name} : état modifié d’après : {source} ; erreur : {error}. La passerelle ignore un fournisseur défaillant et bascule le trafic.",
       "risk": "{title} : nouvelles exigences critiques en production ou propositions de revue de classification ({total} changements).",
       "technical": "{title} : changements d’exigences techniques ({total}).",
-      "thread": "Concerne : {name} · échéance {due}"
+      "thread": "Concerne : {name} · échéance {due}",
+      "value": "Vérifiez les hypothèses et les chiffres, puis validez ou rejetez avec une justification.",
+      "value_rejected": "La justification figure sur la fiche du système — corrigez et soumettez à nouveau.",
+      "value_validated": "Les chiffres entrent dans le portefeuille et la vue de la direction."
     },
     "threads": "Fils pour moi",
     "title": "Notifications"

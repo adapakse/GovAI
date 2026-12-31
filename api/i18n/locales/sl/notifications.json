@@ -20,6 +20,9 @@
     "body_thread_due": "Nit »{title}« je po roku in čaka na odgovor.",
     "body_thread_new": "Nit »{title}« ({name}) je naslovljena na vas. Odgovorite v nadzorni plošči.",
     "body_thread_reply": "V niti »{title}« je nov odgovor.",
+    "body_value": "»{title}« sistema UI »{name}« (primer vrednosti ali četrtletni rezultat) čaka na potrditev Financ. Preverite predpostavke in številke v plošči: Vrednost → Potrditve.",
+    "body_value_rejected": "Finance so zavrnile »{title}« sistema UI »{name}«. Utemeljitev je na kartici sistema (razdelek Vrednost); popravite in ponovno oddajte.",
+    "body_value_validated": "Finance so potrdile »{title}« sistema UI »{name}«. Številke se upoštevajo v portfelju in pogledu uprave.",
     "footer": "Samodejno sporočilo iz GOVai. Vsebuje le metapodatke izdaje in imena sistemov.",
     "link": "Panel: {url}",
     "subject_announced": "GOVai: prihajajoče regulativne spremembe — {jurisdiction}/{version}",
@@ -39,7 +42,10 @@
     "subject_technical": "GOVai: spremembe tehničnih zahtev — {jurisdiction}/{version}",
     "subject_thread_due": "GOVai: rok niti »{title}« je potekel",
     "subject_thread_new": "GOVai: nova nit »{title}«",
-    "subject_thread_reply": "GOVai: odgovor v »{title}«"
+    "subject_thread_reply": "GOVai: odgovor v »{title}«",
+    "subject_value": "GOVai: poslovna vrednost za potrditev — {name}",
+    "subject_value_rejected": "GOVai: poslovna vrednost zavrnjena — {name}",
+    "subject_value_validated": "GOVai: poslovna vrednost potrjena — {name}"
   },
   "errors": {
     "not_found": "Takega obvestila ni."

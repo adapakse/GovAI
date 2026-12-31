@@ -35,6 +35,10 @@
     "security": {
       "desc": "Tokens, hashing de palavras-passe e limiares de deteção de PII.",
       "title": "Segurança"
+    },
+    "value": {
+      "desc": "Moeda, taxa EUR para o custo dos modelos e limiares da matriz da carteira (valor × risco).",
+      "title": "Valor de negócio"
     }
   },
   "history": {

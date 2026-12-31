@@ -1,0 +1,163 @@
+{
+  "actions": {
+    "cancel": "Annuler",
+    "create": "Ajouter un business case",
+    "deleteDraft": "Supprimer le brouillon",
+    "edit": "Modifier",
+    "notePlaceholder": "Remarque (obligatoire pour rejeter)",
+    "reject": "Rejeter",
+    "rejectHint": "Un rejet nécessite une justification",
+    "saveDraft": "Enregistrer le brouillon",
+    "submit": "Soumettre à validation",
+    "validate": "Valider"
+  },
+  "actuals": {
+    "benefit": "Bénéfice",
+    "cost": "Coût",
+    "note": "Source / remarques",
+    "period": "Trimestre",
+    "record": "Enregistrer le trimestre",
+    "status": "Statut",
+    "title": "Résultats réels (trimestres)"
+  },
+  "benefitKinds": {
+    "additional_revenue": "Revenus supplémentaires",
+    "avoided_losses": "Pertes évitées",
+    "cash_savings": "Économies de trésorerie",
+    "released_capacity": "Capacité du personnel libérée"
+  },
+  "costKinds": {
+    "development": "Développement et déploiement",
+    "infrastructure": "Infrastructure",
+    "licences": "Licences",
+    "other": "Autre",
+    "run_and_support": "Exploitation et support",
+    "staff": "Personnel"
+  },
+  "editor": {
+    "assumptions": "Hypothèses de calcul (volumes, tarifs, sources de données)",
+    "horizon": "Horizon (années)",
+    "modelUsageNote": "Ne saisissez pas le coût d’utilisation des modèles — GOVai le calcule à partir du journal d’audit et l’affiche séparément.",
+    "newVersion": "Modifier un business case validé crée une nouvelle version — la précédente s’applique jusqu’à la validation de la nouvelle.",
+    "noUnit": "— aucune unité —",
+    "orgUnit": "Unité",
+    "summary": "Objectif métier en une phrase"
+  },
+  "kpi": {
+    "annualBenefit": "Bénéfices annuels",
+    "annualCost": "Coûts annuels",
+    "annualNet": "Valeur nette annuelle",
+    "annualNetSub": "bénéfices {benefit} − coûts {cost}",
+    "coverage": "Systèmes à valeur validée",
+    "coverageSub": "{n} sans business case validé",
+    "modelUsage": "Coût annuel des modèles",
+    "modelUsageSub": "indicatif, d’après le journal d’audit",
+    "realised": "Réalisé (trimestres validés)",
+    "realisedSub": "coûts réels {cost}"
+  },
+  "lines": {
+    "addBenefit": "Ajouter un bénéfice",
+    "addCost": "Ajouter un coût",
+    "amount": "Montant",
+    "annual": "Annuel",
+    "benefit": "Bénéfice",
+    "benefits": "Bénéfices",
+    "cost": "Coût",
+    "costs": "Coûts",
+    "description": "Description",
+    "hours": "{n} h par an",
+    "hoursPh": "heures/an",
+    "kind": "Type"
+  },
+  "loading": "Chargement…",
+  "matrix": {
+    "hint": "La recommandation découle de la valeur et du risque. S’en écarter est une décision de la direction dans le registre des décisions — les chiffres ne changent pas.",
+    "override": "valeur élevée, mais limite de risque",
+    "title": "Matrice du portefeuille"
+  },
+  "metrics": {
+    "annualBenefit": "Bénéfices annuels",
+    "annualCost": "Coût annuel",
+    "annualNet": "Valeur nette annuelle",
+    "costSub": "dont ponctuels {oneOff} / {years} ans",
+    "months": "{n} mois",
+    "payback": "Retour",
+    "roi": "ROI annuel"
+  },
+  "page": {
+    "subtitle": "Portefeuille des systèmes d’IA : valeur validée par la Finance face au risque. Les limites de risque priment sur la valeur — un risque à partir de {limit} points, un incident critique ou un dépassement critique de KRI excluent « accélérer ». Valeur élevée : ROI annuel à partir de {roi} %.",
+    "title": "Valeur métier de l’IA"
+  },
+  "panel": {
+    "assumptions": "Hypothèses",
+    "awaiting": "En attente de validation par la Finance (soumis par {name})",
+    "draftPending": "Le brouillon v{version} n’est pas encore soumis — ci-dessous les chiffres en vigueur.",
+    "empty": "Pas encore de business case. Ajoutez bénéfices et coûts, puis soumettez-les à la validation de la Finance.",
+    "modelUsage": "Coût d’utilisation des modèles (indicatif, hors validation) : environ {annual} par an — {eur90} sur les 90 derniers jours selon le journal d’audit.",
+    "portfolio": "Portefeuille de valeur",
+    "rejectedNote": "Rejeté par {name} : {note}",
+    "title": "Valeur métier",
+    "validatedBy": "Validé par {name}, {date}",
+    "validatedVersion": "la version validée v{version} s’applique"
+  },
+  "quadrant": {
+    "accelerate": "valeur élevée · risque dans les limites",
+    "control": "valeur élevée · risque au-delà de la limite",
+    "reassess": "valeur faible ou inconnue · risque dans les limites",
+    "stop": "valeur faible ou inconnue · risque au-delà de la limite"
+  },
+  "reasons": {
+    "critical_incident": "incident critique",
+    "critical_kri": "dépassement critique de KRI",
+    "risk_over_limit": "risque au-delà de la limite"
+  },
+  "rec": {
+    "accelerate": "Accélérer",
+    "control": "Contrôler",
+    "reassess": "Réévaluer",
+    "stop": "Arrêter"
+  },
+  "recurrence": {
+    "annual": "annuel",
+    "one_off": "ponctuel"
+  },
+  "status": {
+    "draft": "brouillon",
+    "pending": "à valider",
+    "rejected": "rejeté",
+    "submitted": "à valider",
+    "validated": "validé"
+  },
+  "table": {
+    "decision": "Décision",
+    "decisionHint": "La direction enregistre la décision d’accélérer, de contrôler ou d’arrêter dans le registre des décisions, liée au système ; la dernière apparaît ici.",
+    "net": "Net annuel",
+    "noCase": "aucun business case validé",
+    "realised": "Net réalisé",
+    "recommendation": "Recommandation",
+    "recordDecision": "enregistrer une décision",
+    "risk": "Risque",
+    "roi": "ROI",
+    "system": "Système d’IA",
+    "title": "Systèmes",
+    "unit": "Unité",
+    "validatedV": "validé v{v}",
+    "withinLimits": "dans les limites (max {score})"
+  },
+  "units": {
+    "add": "Ajouter une unité",
+    "code": "code, p. ex. retail",
+    "name": "nom de l’unité",
+    "none": "sans unité",
+    "systems": "Systèmes",
+    "title": "Unités organisationnelles",
+    "unit": "Unité"
+  },
+  "validations": {
+    "actual": "trimestre : bénéfice {benefit}, coût {cost} · saisi par {name}",
+    "case": "business case : net {net} par an, ROI {roi} % · soumis par {name}",
+    "empty": "Rien n’attend de validation.",
+    "otherPerson": "validé par une autre personne de la Finance",
+    "title": "Validations de la Finance"
+  }
+}

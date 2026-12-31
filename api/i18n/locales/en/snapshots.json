@@ -56,7 +56,11 @@
     "risks_open": "Open risks",
     "systems_high": "High-risk systems",
     "systems_production": "Systems in production",
-    "systems_total": "AI systems"
+    "systems_total": "AI systems",
+    "value_annual_net": "Annual net value (validated)",
+    "value_realised_benefit": "Realised benefit (validated quarters)",
+    "value_risk_overrides": "High value held back by risk limits",
+    "value_systems_without_case": "Systems without a validated value case"
   },
   "labels": {
     "action_status": {
@@ -232,6 +236,23 @@
     "resolutions_note": "The GOVai decision register does not replace resolutions of corporate bodies; formal resolutions remain in the company records.",
     "risks_title": "Top risks",
     "stale": "no contact",
-    "systems_title": "AI systems"
+    "systems_title": "AI systems",
+    "value": {
+      "annual_benefit": "Annual benefits",
+      "annual_cost": "Annual costs (one-off costs spread)",
+      "annual_net": "Annual net value",
+      "model_usage_annual": "Annual model usage cost (for information)",
+      "pending_validations": "Awaiting Finance validation",
+      "realised_benefit": "Realised benefit (validated quarters)",
+      "rec_accelerate": "Recommendation: accelerate",
+      "rec_control": "Recommendation: control",
+      "rec_reassess": "Recommendation: reassess",
+      "rec_stop": "Recommendation: stop",
+      "risk_overrides": "High value held back by risk limits",
+      "with_validated_case": "Systems with a validated case",
+      "without_case": "Systems without a validated case"
+    },
+    "value_disclaimer": "Estimates from cases validated by Finance; model usage cost shown for information (from the audit log, 90 days annualised). Risk limits override value: a system with risk above the limit never gets the “accelerate” recommendation.",
+    "value_title": "Business value ({currency})"
   }
 }

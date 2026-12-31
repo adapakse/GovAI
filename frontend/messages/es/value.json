@@ -1,0 +1,163 @@
+{
+  "actions": {
+    "cancel": "Cancelar",
+    "create": "Añadir caso de negocio",
+    "deleteDraft": "Eliminar borrador",
+    "edit": "Editar",
+    "notePlaceholder": "Nota (obligatoria para rechazar)",
+    "reject": "Rechazar",
+    "rejectHint": "El rechazo requiere una justificación",
+    "saveDraft": "Guardar borrador",
+    "submit": "Enviar a validación",
+    "validate": "Validar"
+  },
+  "actuals": {
+    "benefit": "Beneficio",
+    "cost": "Coste",
+    "note": "Fuente / notas",
+    "period": "Trimestre",
+    "record": "Guardar trimestre",
+    "status": "Estado",
+    "title": "Resultados reales (trimestres)"
+  },
+  "benefitKinds": {
+    "additional_revenue": "Ingresos adicionales",
+    "avoided_losses": "Pérdidas evitadas",
+    "cash_savings": "Ahorro en efectivo",
+    "released_capacity": "Capacidad del personal liberada"
+  },
+  "costKinds": {
+    "development": "Desarrollo e implantación",
+    "infrastructure": "Infraestructura",
+    "licences": "Licencias",
+    "other": "Otros",
+    "run_and_support": "Operación y soporte",
+    "staff": "Personal"
+  },
+  "editor": {
+    "assumptions": "Supuestos del cálculo (volúmenes, tarifas, fuentes de datos)",
+    "horizon": "Horizonte (años)",
+    "modelUsageNote": "No introduzca el coste de uso de modelos — GOVai lo calcula a partir del registro de auditoría y lo muestra aparte.",
+    "newVersion": "Modificar un caso de negocio validado crea una nueva versión — la anterior rige hasta que se valide la nueva.",
+    "noUnit": "— sin unidad —",
+    "orgUnit": "Unidad",
+    "summary": "Objetivo de negocio en una frase"
+  },
+  "kpi": {
+    "annualBenefit": "Beneficios anuales",
+    "annualCost": "Costes anuales",
+    "annualNet": "Valor neto anual",
+    "annualNetSub": "beneficios {benefit} − costes {cost}",
+    "coverage": "Sistemas con valor validado",
+    "coverageSub": "{n} sin caso de negocio validado",
+    "modelUsage": "Coste anual de modelos",
+    "modelUsageSub": "informativo, del registro de auditoría",
+    "realised": "Realizado (trimestres validados)",
+    "realisedSub": "costes reales {cost}"
+  },
+  "lines": {
+    "addBenefit": "Añadir beneficio",
+    "addCost": "Añadir coste",
+    "amount": "Importe",
+    "annual": "Anual",
+    "benefit": "Beneficio",
+    "benefits": "Beneficios",
+    "cost": "Coste",
+    "costs": "Costes",
+    "description": "Descripción",
+    "hours": "{n} h al año",
+    "hoursPh": "horas/año",
+    "kind": "Tipo"
+  },
+  "loading": "Cargando…",
+  "matrix": {
+    "hint": "La recomendación resulta del valor y del riesgo. Apartarse de ella es una decisión de la dirección en el registro de decisiones — las cifras no cambian.",
+    "override": "valor alto, pero límite de riesgo",
+    "title": "Matriz de cartera"
+  },
+  "metrics": {
+    "annualBenefit": "Beneficios anuales",
+    "annualCost": "Coste anual",
+    "annualNet": "Valor neto anual",
+    "costSub": "incl. puntuales {oneOff} / {years} años",
+    "months": "{n} meses",
+    "payback": "Recuperación",
+    "roi": "ROI anual"
+  },
+  "page": {
+    "subtitle": "Cartera de sistemas de IA: valor validado por Finanzas frente al riesgo. Los límites de riesgo prevalecen sobre el valor — un riesgo desde {limit} puntos, un incidente crítico o una infracción crítica de KRI excluyen «acelerar». Valor alto: ROI anual desde el {roi} %.",
+    "title": "Valor de negocio de la IA"
+  },
+  "panel": {
+    "assumptions": "Supuestos",
+    "awaiting": "Pendiente de validación por Finanzas (enviado por {name})",
+    "draftPending": "El borrador v{version} aún no se ha enviado — abajo, las cifras vigentes.",
+    "empty": "Aún no hay caso de negocio. Añada beneficios y costes y envíelos a validación de Finanzas.",
+    "modelUsage": "Coste de uso de modelos (informativo, fuera de la validación): unos {annual} al año — {eur90} en los últimos 90 días según el registro de auditoría.",
+    "portfolio": "Cartera de valor",
+    "rejectedNote": "Rechazado por {name}: {note}",
+    "title": "Valor de negocio",
+    "validatedBy": "Validado por {name}, {date}",
+    "validatedVersion": "rige la versión validada v{version}"
+  },
+  "quadrant": {
+    "accelerate": "valor alto · riesgo dentro del límite",
+    "control": "valor alto · riesgo por encima del límite",
+    "reassess": "valor bajo o desconocido · riesgo dentro del límite",
+    "stop": "valor bajo o desconocido · riesgo por encima del límite"
+  },
+  "reasons": {
+    "critical_incident": "incidente crítico",
+    "critical_kri": "infracción crítica de KRI",
+    "risk_over_limit": "riesgo por encima del límite"
+  },
+  "rec": {
+    "accelerate": "Acelerar",
+    "control": "Controlar",
+    "reassess": "Reevaluar",
+    "stop": "Detener"
+  },
+  "recurrence": {
+    "annual": "anual",
+    "one_off": "puntual"
+  },
+  "status": {
+    "draft": "borrador",
+    "pending": "por validar",
+    "rejected": "rechazado",
+    "submitted": "por validar",
+    "validated": "validado"
+  },
+  "table": {
+    "decision": "Decisión",
+    "decisionHint": "La dirección registra la decisión de acelerar, controlar o detener en el registro de decisiones, vinculada al sistema; aquí se ve la última.",
+    "net": "Neto anual",
+    "noCase": "sin caso de negocio validado",
+    "realised": "Neto realizado",
+    "recommendation": "Recomendación",
+    "recordDecision": "registrar decisión",
+    "risk": "Riesgo",
+    "roi": "ROI",
+    "system": "Sistema de IA",
+    "title": "Sistemas",
+    "unit": "Unidad",
+    "validatedV": "validado v{v}",
+    "withinLimits": "dentro del límite (máx. {score})"
+  },
+  "units": {
+    "add": "Añadir unidad",
+    "code": "código, p. ej. retail",
+    "name": "nombre de la unidad",
+    "none": "sin unidad",
+    "systems": "Sistemas",
+    "title": "Unidades organizativas",
+    "unit": "Unidad"
+  },
+  "validations": {
+    "actual": "trimestre: beneficio {benefit}, coste {cost} · registrado por {name}",
+    "case": "caso de negocio: neto {net} al año, ROI {roi} % · enviado por {name}",
+    "empty": "Nada pendiente de validación.",
+    "otherPerson": "valida otra persona de Finanzas",
+    "title": "Validaciones de Finanzas"
+  }
+}

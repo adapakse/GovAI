@@ -20,6 +20,9 @@
     "body_thread_due": "La discussione «{title}» è scaduta e attende una risposta.",
     "body_thread_new": "La discussione «{title}» ({name}) è indirizzata a te. Rispondi nel pannello.",
     "body_thread_reply": "Nella discussione «{title}» c’è una nuova risposta.",
+    "body_value": "«{title}» del sistema di IA «{name}» (caso di valore o risultato trimestrale) è in attesa di convalida da parte della Finanza. Verificare ipotesi e cifre nel pannello: Valore → Convalide.",
+    "body_value_rejected": "La Finanza ha respinto «{title}» del sistema di IA «{name}». La motivazione è nella scheda del sistema (sezione Valore); correggere e inviare di nuovo.",
+    "body_value_validated": "La Finanza ha convalidato «{title}» del sistema di IA «{name}». Le cifre entrano nel portafoglio e nella vista del vertice.",
     "footer": "Messaggio automatico di GOVai. Contiene solo metadati della release e nomi dei sistemi.",
     "link": "Pannello: {url}",
     "subject_announced": "GOVai: modifiche normative in arrivo — {jurisdiction}/{version}",
@@ -39,7 +42,10 @@
     "subject_technical": "GOVai: modifiche ai requisiti tecnici — {jurisdiction}/{version}",
     "subject_thread_due": "GOVai: discussione «{title}» scaduta",
     "subject_thread_new": "GOVai: nuova discussione «{title}»",
-    "subject_thread_reply": "GOVai: risposta in «{title}»"
+    "subject_thread_reply": "GOVai: risposta in «{title}»",
+    "subject_value": "GOVai: valore di business da convalidare — {name}",
+    "subject_value_rejected": "GOVai: valore di business respinto — {name}",
+    "subject_value_validated": "GOVai: valore di business convalidato — {name}"
   },
   "errors": {
     "not_found": "Notifica inesistente."

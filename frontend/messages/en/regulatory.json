@@ -62,7 +62,10 @@
       "tests_failed": "{failed} policy test cases failing",
       "thread_due": "Thread overdue: {title}",
       "thread_new": "New thread: {title}",
-      "thread_reply": "Reply in thread: {title}"
+      "thread_reply": "Reply in thread: {title}",
+      "value": "Business value of “{name}” ({title}) to validate",
+      "value_rejected": "Finance rejected “{name}” ({title})",
+      "value_validated": "Finance validated “{name}” ({title})"
     },
     "markAll": "Mark all as read",
     "markRead": "Mark as read",
@@ -83,7 +86,10 @@
       "provider_health": "{name}: state changed based on: {source}; error: {error}. The gateway skips an unhealthy provider and fails traffic over.",
       "risk": "{title}: new critical requirements in production or classification review proposals ({total} changes).",
       "technical": "{title}: technical requirement changes ({total}).",
-      "thread": "About: {name} · due {due}"
+      "thread": "About: {name} · due {due}",
+      "value": "Review the assumptions and figures, then validate or reject with a justification.",
+      "value_rejected": "The justification is on the system card — correct it and submit again.",
+      "value_validated": "The figures now count in the portfolio and the management view."
     },
     "threads": "Threads for me",
     "title": "Notifications"

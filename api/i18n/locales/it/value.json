@@ -1,0 +1,20 @@
+{
+  "errors": {
+    "actual_not_found": "Risultato trimestrale non trovato.",
+    "benefits_required": "Aggiungere almeno un beneficio prima di inviare per la convalida.",
+    "case_not_found": "Caso di valore non trovato.",
+    "case_under_validation": "Il caso è in attesa di convalida da parte della Finanza e ora non può essere modificato.",
+    "invalid_kind": "Tipo di beneficio, costo o ricorrenza sconosciuto.",
+    "invalid_outcome": "L’esito della convalida deve essere «validated» o «rejected».",
+    "invalid_period": "Periodo nel formato AAAA-Qn, ad es. 2026-Q4.",
+    "not_submitted": "Questo elemento non è in attesa di convalida.",
+    "nothing_to_delete": "Nessuna bozza da eliminare.",
+    "nothing_to_submit": "Nessuna bozza da inviare.",
+    "org_unit_exists": "Esiste già un’unità con questo codice.",
+    "org_unit_not_found": "Unità organizzativa non trovata.",
+    "period_validated": "Questo trimestre è già convalidato e chiuso.",
+    "rejection_note_required": "Il rifiuto richiede una motivazione.",
+    "self_validation_forbidden": "La convalida deve essere effettuata da una persona diversa da chi ha inviato (principio dei quattro occhi).",
+    "system_not_found": "Sistema di IA non trovato."
+  }
+}

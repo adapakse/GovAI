@@ -73,7 +73,9 @@
     "systems": "Sistemas de IA",
     "systemsSub": "{high} de alto riesgo · {production} en producción",
     "validated": "Obligaciones validadas",
-    "validatedSub": "{validated}/{declared} validadas · {gaps} brechas"
+    "validatedSub": "{validated}/{declared} validadas · {gaps} brechas",
+    "value": "Valor neto anual de la IA",
+    "valueSub": "{withCase}/{systems} sistemas con valor validado · acelerar: {accelerate} · frenados por riesgo: {overrides} · por validar: {pending}"
   },
   "krisOk": "Todos los indicadores dentro de límites.",
   "krisTitle": "Indicadores de riesgo fuera de límites",

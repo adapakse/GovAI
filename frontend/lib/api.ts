@@ -481,6 +481,7 @@ export interface WorkspaceEvidence { current: number; awaiting_review: number; e
 export interface WorkspaceGateway { calls: { total: number; blocked: number; budget_blocked: number; lifecycle_blocked: number; errors: number; cost_eur: number; pii_detected: number; days: number }; gateways?: { id: string; name: string; status: string; gateway_version: string | null; last_seen_at: string | null; outbox_pending: number | null; stale: boolean }[]; agents?: { active: number; suspended: number; quarantined: number; budget_block: number }; oversight_pending: number }
 export interface Workspace {
   governance?: Governance;
+  value?: ValueWorkspace;
   kind: WorkspaceKind;
   systems: { total: number; by_stage: Record<string, number>; by_risk: Record<string, number> };
   approvals?: WorkspaceApproval[]; approvals_pending?: number;
@@ -867,6 +868,65 @@ export interface AccessRequest {
 export type DiscoveryCoverage = 'unmanaged' | 'known' | 'monitored' | 'controlled';
 export type DiscoveryStatus = 'new' | 'linked' | 'ignored' | 'gone';
 export interface DiscoveredDeployment { name: string; model: string | null; version: string | null; format: string | null; sku: string | null; capacity: number | null }
+// ── Wartość biznesowa (054; CEO-02/03) ─────────────────────────────────────────────────────────────────────
+export type ValueBenefitKind = 'cash_savings' | 'released_capacity' | 'additional_revenue' | 'avoided_losses';
+export type ValueCostKind = 'licences' | 'development' | 'run_and_support' | 'staff' | 'infrastructure' | 'other';
+export type ValueRecommendation = 'accelerate' | 'control' | 'reassess' | 'stop';
+export interface ValueBenefitLine { kind: ValueBenefitKind; description: string; annual_amount: number; hours_per_year?: number | null }
+export interface ValueCostLine { kind: ValueCostKind; description: string; amount: number; recurrence: 'one_off' | 'annual' }
+export interface ValueMetrics {
+  annual_benefit: number; annual_recurring_cost: number; one_off_cost: number; annual_cost: number; annual_net: number;
+  roi_pct: number | null; payback_months: number | null; benefit_by_kind: Record<ValueBenefitKind, number>;
+  horizon_years: number; horizon_net: number;
+}
+export interface ValueCase {
+  id: string; system_id: string; system_name?: string; version: number; status: 'draft' | 'submitted' | 'validated' | 'rejected';
+  summary: string | null; assumptions: string | null; horizon_years: number; created_at: string; updated_at: string;
+  submitted_by: string | null; submitted_by_name: string | null; submitted_at: string | null;
+  validated_by: string | null; validated_by_name: string | null; validated_at: string | null; validation_note: string | null;
+  benefits: ValueBenefitLine[]; costs: ValueCostLine[]; metrics: ValueMetrics;
+}
+export interface ValueActual {
+  id: string; system_id: string; system_name?: string; period: string; benefit_amount: number; cost_amount: number; note: string | null;
+  status: 'pending' | 'validated' | 'rejected'; recorded_by: string | null; recorded_by_name: string | null; recorded_at: string;
+  validated_by_name: string | null; validated_at: string | null; validation_note: string | null;
+}
+export interface ValueModelUsage { cost_eur_90d: number; annual_eur: number; annual: number }
+export interface SystemValue {
+  system_id: string; system_name: string; currency: string; org_unit_id: string | null;
+  current: ValueCase | null; validated: ValueCase | null;
+  versions: { id: string; version: number; status: ValueCase['status']; created_at: string; validated_at: string | null; validated_by_name: string | null }[];
+  actuals: ValueActual[]; model_usage: ValueModelUsage; can_manage: boolean; can_validate: boolean;
+}
+export interface ValuePortfolioItem {
+  system_id: string; name: string; lifecycle_stage: string; risk_tier: string | null; org_unit_id: string | null; org_unit_name: string | null;
+  validated_version: number | null; latest_version: number | null; latest_status: ValueCase['status'] | null;
+  metrics: ValueMetrics | null; max_risk_score: number; risks_over_limit: number; critical_incidents: number; critical_kri_breaches: number;
+  model_usage: ValueModelUsage; actuals: { benefit: number; cost: number; quarters: number } | null;
+  last_decision: { id: string; seq: number; title: string } | null;
+  value_level: 'high' | 'low' | 'unknown'; risk_level: 'high' | 'within_limits'; recommendation: ValueRecommendation;
+  risk_override: boolean; reasons: string[];
+}
+export interface ValueSummary {
+  systems: number; with_validated_case: number; without_case: number; annual_benefit: number; annual_cost: number; annual_net: number;
+  model_usage_annual: number; realised_benefit: number; realised_cost: number; risk_overrides: number;
+  by_recommendation: Record<ValueRecommendation, number>;
+}
+export interface ValuePortfolio {
+  currency: string; risk_score_limit: number; high_roi_pct: number; items: ValuePortfolioItem[]; summary: ValueSummary;
+  by_org_unit: { org_unit_id: string | null; name: string | null; systems: number; annual_benefit: number; annual_cost: number; annual_net: number }[];
+  can_manage: boolean; can_validate: boolean; can_decide: boolean;
+}
+export interface ValueWorkspace extends ValueSummary {
+  currency: string; pending_validations: number;
+  items?: { system_id: string; name: string; recommendation: ValueRecommendation; risk_override: boolean; value_level: string; risk_level: string; annual_net: number | null; roi_pct: number | null }[];
+}
+export interface OrgUnit { id: string; code: string; name: string; parent_id: string | null }
+export interface ValueCaseInput {
+  summary?: string | null; assumptions?: string | null; horizon_years: number; benefits: ValueBenefitLine[]; costs: ValueCostLine[];
+  org_unit_id?: string | null; set_org_unit?: boolean;
+}
+
 export interface DiscoveredResource {
   id: string; source: 'azure'; resource_id: string; resource_type: string; kind: string | null; name: string;
   location: string | null; subscription_id: string | null; resource_group: string | null; endpoint: string | null;
@@ -944,6 +1004,20 @@ export interface IntegrationsOverview {
 }
 
 export const api = {
+  value: {
+    forSystem: (systemId: string) => get<SystemValue>(`/ai-systems/${systemId}/value`),
+    save: (systemId: string, body: ValueCaseInput) => put<ValueCase>(`/ai-systems/${systemId}/value`, body),
+    submit: (systemId: string) => post<ValueCase>(`/ai-systems/${systemId}/value/submit`),
+    deleteDraft: (systemId: string) => del<void>(`/ai-systems/${systemId}/value/draft`),
+    recordActual: (systemId: string, body: { period: string; benefit_amount: number; cost_amount: number; note?: string | null }) =>
+      post<ValueActual>(`/ai-systems/${systemId}/value/actuals`, body),
+    decideCase: (caseId: string, outcome: 'validated' | 'rejected', note?: string) => post<ValueCase>(`/value/cases/${caseId}/decision`, { outcome, note }),
+    decideActual: (actualId: string, outcome: 'validated' | 'rejected', note?: string) => post<ValueActual>(`/value/actuals/${actualId}/decision`, { outcome, note }),
+    validations: () => get<{ currency: string; cases: ValueCase[]; actuals: ValueActual[]; can_validate: boolean }>('/value/validations'),
+    portfolio: () => get<ValuePortfolio>('/value/portfolio'),
+    orgUnits: () => get<OrgUnit[]>('/value/org-units'),
+    createOrgUnit: (code: string, name: string) => post<OrgUnit>('/value/org-units', { code, name }),
+  },
   discovery: {
     overview: () => get<DiscoveryOverview>('/discovery'),
     resource: (id: string) => get<DiscoveredResource>(`/discovery/resources/${id}`),

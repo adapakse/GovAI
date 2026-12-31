@@ -1,0 +1,163 @@
+{
+  "actions": {
+    "cancel": "Cancel",
+    "create": "Add business case",
+    "deleteDraft": "Delete draft",
+    "edit": "Edit",
+    "notePlaceholder": "Note (required to reject)",
+    "reject": "Reject",
+    "rejectHint": "A rejection requires a justification",
+    "saveDraft": "Save draft",
+    "submit": "Submit for validation",
+    "validate": "Validate"
+  },
+  "actuals": {
+    "benefit": "Benefit",
+    "cost": "Cost",
+    "note": "Source / notes",
+    "period": "Quarter",
+    "record": "Save quarter",
+    "status": "Status",
+    "title": "Actual results (quarters)"
+  },
+  "benefitKinds": {
+    "additional_revenue": "Additional revenue",
+    "avoided_losses": "Avoided losses",
+    "cash_savings": "Cash savings",
+    "released_capacity": "Released staff capacity"
+  },
+  "costKinds": {
+    "development": "Development and rollout",
+    "infrastructure": "Infrastructure",
+    "licences": "Licences",
+    "other": "Other",
+    "run_and_support": "Run and support",
+    "staff": "Staff"
+  },
+  "editor": {
+    "assumptions": "Calculation assumptions (volumes, rates, data sources)",
+    "horizon": "Horizon (years)",
+    "modelUsageNote": "Do not enter model usage cost — GOVai calculates it from the audit log and shows it separately.",
+    "newVersion": "Changing a validated business case creates a new version — the previous one applies until the new one is validated.",
+    "noUnit": "— no unit —",
+    "orgUnit": "Unit",
+    "summary": "Business goal in one sentence"
+  },
+  "kpi": {
+    "annualBenefit": "Annual benefits",
+    "annualCost": "Annual costs",
+    "annualNet": "Annual net value",
+    "annualNetSub": "benefits {benefit} − costs {cost}",
+    "coverage": "Systems with validated value",
+    "coverageSub": "{n} without a validated business case",
+    "modelUsage": "Annual model cost",
+    "modelUsageSub": "for information, from the audit log",
+    "realised": "Realised (validated quarters)",
+    "realisedSub": "actual costs {cost}"
+  },
+  "lines": {
+    "addBenefit": "Add benefit",
+    "addCost": "Add cost",
+    "amount": "Amount",
+    "annual": "Annual",
+    "benefit": "Benefit",
+    "benefits": "Benefits",
+    "cost": "Cost",
+    "costs": "Costs",
+    "description": "Description",
+    "hours": "{n} h a year",
+    "hoursPh": "hours/year",
+    "kind": "Type"
+  },
+  "loading": "Loading…",
+  "matrix": {
+    "hint": "The recommendation follows from value and risk. Departing from it is a management decision in the decision register — the figures do not change.",
+    "override": "high value, but risk limit",
+    "title": "Portfolio matrix"
+  },
+  "metrics": {
+    "annualBenefit": "Annual benefits",
+    "annualCost": "Annual cost",
+    "annualNet": "Annual net value",
+    "costSub": "incl. one-off {oneOff} / {years} years",
+    "months": "{n} months",
+    "payback": "Payback",
+    "roi": "Annual ROI"
+  },
+  "page": {
+    "subtitle": "AI system portfolio: value validated by Finance versus risk. Risk limits override value — a risk of {limit} points or more, a critical incident or a critical KRI breach rules out “accelerate”. High value: annual ROI of {roi}% or more.",
+    "title": "AI business value"
+  },
+  "panel": {
+    "assumptions": "Assumptions",
+    "awaiting": "Awaiting Finance validation (submitted by {name})",
+    "draftPending": "Draft v{version} has not been submitted yet — the figures below still apply.",
+    "empty": "No business case yet. Add benefits and costs, then submit them for Finance validation.",
+    "modelUsage": "Model usage cost (for information, outside validation): about {annual} a year — {eur90} in the last 90 days from the audit log.",
+    "portfolio": "Value portfolio",
+    "rejectedNote": "Rejected by {name}: {note}",
+    "title": "Business value",
+    "validatedBy": "Validated by {name}, {date}",
+    "validatedVersion": "validated version v{version} applies"
+  },
+  "quadrant": {
+    "accelerate": "high value · risk within limits",
+    "control": "high value · risk above limit",
+    "reassess": "low or unknown value · risk within limits",
+    "stop": "low or unknown value · risk above limit"
+  },
+  "reasons": {
+    "critical_incident": "critical incident",
+    "critical_kri": "critical KRI breach",
+    "risk_over_limit": "risk above limit"
+  },
+  "rec": {
+    "accelerate": "Accelerate",
+    "control": "Control",
+    "reassess": "Reassess",
+    "stop": "Stop"
+  },
+  "recurrence": {
+    "annual": "annual",
+    "one_off": "one-off"
+  },
+  "status": {
+    "draft": "draft",
+    "pending": "awaiting validation",
+    "rejected": "rejected",
+    "submitted": "awaiting validation",
+    "validated": "validated"
+  },
+  "table": {
+    "decision": "Decision",
+    "decisionHint": "Management records the decision to accelerate, control or stop in the decision register, linked to the system; the latest one is shown here.",
+    "net": "Annual net",
+    "noCase": "no validated business case",
+    "realised": "Realised net",
+    "recommendation": "Recommendation",
+    "recordDecision": "record decision",
+    "risk": "Risk",
+    "roi": "ROI",
+    "system": "AI system",
+    "title": "Systems",
+    "unit": "Unit",
+    "validatedV": "validated v{v}",
+    "withinLimits": "within limits (max {score})"
+  },
+  "units": {
+    "add": "Add unit",
+    "code": "code, e.g. retail",
+    "name": "unit name",
+    "none": "no unit",
+    "systems": "Systems",
+    "title": "Organisational units",
+    "unit": "Unit"
+  },
+  "validations": {
+    "actual": "quarter: benefit {benefit}, cost {cost} · recorded by {name}",
+    "case": "business case: net {net} a year, ROI {roi}% · submitted by {name}",
+    "empty": "Nothing is awaiting validation.",
+    "otherPerson": "validated by another person in Finance",
+    "title": "Finance validations"
+  }
+}
