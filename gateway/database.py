@@ -42,6 +42,8 @@ async def init_pool() -> None:
         min_size=min(2, settings.db_pool_max),
         max_size=settings.db_pool_max,   # DB_POOL_MAX (domyślnie 10)
         command_timeout=5,
+        # Bezczynne połączenie (ponad minutę) jest zamykane — sieć do VM danych potrafi je po cichu zerwać
+        max_inactive_connection_lifetime=60,
     )
     logger.info("Pula połączeń z bazą danych zainicjalizowana")
 

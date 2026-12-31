@@ -51,6 +51,9 @@ async def init_pool() -> None:
         # Raporty z narracją LLM trzymają połączenie (transakcja żądania) dłużej
         # niż zwykłe zapytanie — limit dotyczy pojedynczego polecenia SQL.
         command_timeout=30,
+        # Połączenie bezczynne dłużej niż minutę jest zamykane i otwierane na nowo przy potrzebie — sieć do VM danych
+        # potrafi po cichu zerwać bezczynne połączenie, a pierwsze zapytanie czekało wtedy na timeout TCP.
+        max_inactive_connection_lifetime=60,
         init=_init_connection,
     )
     logger.info("Pula połączeń API zainicjalizowana")
