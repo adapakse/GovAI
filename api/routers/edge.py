@@ -288,6 +288,10 @@ async def post_events(batch: EventsBatch, gw: GatewayContext = Depends(signed_ga
     return {"imported": imported, "skipped_duplicates": skipped, "gaps": gaps, "last_seq": max(s for _, s in seen)}
 
 
+# Limit publikacji zdarzeń live feed (Redis pub/sub); live feed jest pomocniczy
+LIVE_PUBLISH_TIMEOUT_S = 3
+
+
 def _count_gaps(previous: Optional[int], seqs: list[int]) -> int:
     gaps = 0
     expected = (previous or 0) + 1
@@ -297,6 +301,15 @@ def _count_gaps(previous: Optional[int], seqs: list[int]) -> int:
         if s >= expected:
             expected = s + 1
     return gaps
+
+
+async def _publish_quietly(redis, channel: str, payload: str) -> None:
+    """Live feed jest pomocniczy: publikacja ma limit czasu, a błąd trafia do logu zamiast w porzucone zadanie."""
+    import asyncio
+    try:
+        await asyncio.wait_for(redis.publish(channel, payload), timeout=LIVE_PUBLISH_TIMEOUT_S)
+    except Exception as exc:
+        logger.warning("Live feed: nie opublikowano zdarzenia LGW (%s)", type(exc).__name__)
 
 
 def _publish_live(tenant_id: str, events: list[EdgeEvent]) -> None:
@@ -313,7 +326,7 @@ def _publish_live(tenant_id: str, events: list[EdgeEvent]) -> None:
                               "call_id": str(e.event_id), "policy_id": e.policy_id, "model_used": e.model_used,
                               "cost_eur": e.cost_eur, "latency_ms": e.latency_ms, "event_type": e.event_type,
                               "source": "lgw"})
-        asyncio.create_task(redis.publish(f"tenant:{tenant_id}:{channel}", payload))
+        asyncio.create_task(_publish_quietly(redis, f"tenant:{tenant_id}:{channel}", payload))
 
 
 # ── Heartbeat ──────────────────────────────────────────────────────────────────

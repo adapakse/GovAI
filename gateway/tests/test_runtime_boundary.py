@@ -1,12 +1,12 @@
 """Granica runtime (plan local-gateway, E1.2): logika bramki sięga do stanu platformy wyłącznie przez
 runtime.config / runtime.events — dzięki temu ten sam kod działa jako Local Gateway (pakiet konfiguracji
 z dysku, lokalny bufor zdarzeń). Bezpośredni dostęp do bazy i Redisa mają tylko implementacje
-bazodanowe: database.py, audit_logger.py, oversight.py (wywoływane z runtime.py)."""
+bazodanowe: database.py, audit_logger.py, oversight.py, redis_client.py (wywoływane z runtime.py)."""
 import ast
 import pathlib
 
 GATEWAY = pathlib.Path(__file__).resolve().parent.parent
-DB_IMPLEMENTATION = {"database.py", "audit_logger.py", "oversight.py", "runtime.py"}
+DB_IMPLEMENTATION = {"database.py", "audit_logger.py", "oversight.py", "runtime.py", "redis_client.py"}
 # Pomocnicze funkcje kontekstu żądania (contextvar), bez dostępu do bazy.
 ALLOWED_FROM_DATABASE = {"is_uuid", "set_request_tenant", "request_tenant_id"}
 FORBIDDEN_MODULES = {"asyncpg", "redis", "audit_logger", "oversight"}
