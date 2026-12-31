@@ -219,12 +219,33 @@ export async function apiLogin(email: string, password: string): Promise<LoginRe
   return r.json();
 }
 
+// Odświeżenie sesji wstrzymuje wszystkie żądania panelu (ensureFreshToken), więc ma limit czasu i jedną ponowną
+// próbę: zawieszone połączenie po bezczynności nie może zablokować panelu na minuty.
+const REFRESH_TIMEOUT_MS = 15_000;
+
+async function postRefresh(refresh_token: string): Promise<Response> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), REFRESH_TIMEOUT_MS);
+  try {
+    return await fetch(`${API}/auth/refresh`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ refresh_token }),
+      signal: controller.signal,
+    });
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 export async function apiRefresh(refresh_token: string): Promise<{ access_token: string }> {
-  const r = await fetch(`${API}/auth/refresh`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ refresh_token }),
-  });
+  let r: Response;
+  try {
+    r = await postRefresh(refresh_token);
+  } catch {
+    // limit czasu albo błąd sieci — jedna ponowna próba na nowym połączeniu
+    r = await postRefresh(refresh_token);
+  }
   if (!r.ok) throw new Error(`POST /auth/refresh → ${r.status}`);
   return r.json();
 }

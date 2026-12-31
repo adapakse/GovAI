@@ -4,7 +4,6 @@ import re
 from contextlib import asynccontextmanager
 from typing import Optional
 
-import redis.asyncio as aioredis
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -22,6 +21,7 @@ from routers import (
     policies, providers, public, reports, settings as settings_router, usage, ai_systems, legal_sources, lifecycle, assessment, workspace, snapshots, threads, governance, notifications, regulatory as regulatory_router, catalog, incidents, kris,
 )
 from routers.dashboard import set_redis
+from services.redis_client import create_redis
 from services import budget_alerts, integrations, kri, kv, oversight_ttl, regulatory, settings_service
 
 logging.basicConfig(
@@ -65,7 +65,7 @@ async def lifespan(app: FastAPI):
     await init_pool()
     await settings_service.load()
 
-    redis = await aioredis.from_url(settings.redis_url, decode_responses=True)
+    redis = await create_redis(settings.redis_url)
     set_redis(redis)
     kv.set_client(redis)
 

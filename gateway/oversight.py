@@ -8,6 +8,7 @@ from uuid import uuid4
 import redis.asyncio as aioredis
 
 import app_settings
+from redis_client import create_redis
 from config import settings
 from database import platform_conn, tenant_conn
 from i18n import t
@@ -17,11 +18,13 @@ from models import AgentRecord
 logger = logging.getLogger(__name__)
 
 _redis: Optional[aioredis.Redis] = None
+# Limit publikacji powiadomień pub/sub (pulpit organizacji); powiadomienie jest pomocnicze
+PUBLISH_TIMEOUT_S = 3
 
 
 async def init_redis() -> None:
     global _redis
-    _redis = await aioredis.from_url(settings.redis_url, decode_responses=True)
+    _redis = await create_redis(settings.redis_url)
     logger.info("Połączenie z Redis zainicjalizowane")
 
 
@@ -85,19 +88,25 @@ async def push_oversight_task(
             agent.tenant_id,
         )
 
-    # Powiadomienie dla pulpitu organizacji przez Redis pub/sub
-    redis = get_redis()
-    await redis.publish(
-        tenant_channel(agent.tenant_id, "oversight:pending"),
-        json.dumps({
-            "oversight_id": oversight_id,
-            "agent_id": agent.id,
-            "agent_name": agent.name,
-            "risk_level": agent.risk_level,
-            "task_id": task_id,
-            "ttl_expires_at": ttl_expires_at.isoformat(),
-        }),
-    )
+    # Powiadomienie dla pulpitu organizacji przez Redis pub/sub. Zadanie jest już w bazie, więc powiadomienie
+    # ma limit czasu i jego błąd tylko logujemy — nie może wstrzymać ani zepsuć odpowiedzi dla agenta.
+    try:
+        await asyncio.wait_for(
+            get_redis().publish(
+                tenant_channel(agent.tenant_id, "oversight:pending"),
+                json.dumps({
+                    "oversight_id": oversight_id,
+                    "agent_id": agent.id,
+                    "agent_name": agent.name,
+                    "risk_level": agent.risk_level,
+                    "task_id": task_id,
+                    "ttl_expires_at": ttl_expires_at.isoformat(),
+                }),
+            ),
+            timeout=PUBLISH_TIMEOUT_S,
+        )
+    except Exception as exc:
+        logger.warning("Nadzór: nie powiadomiono pulpitu o zadaniu %s (%s)", oversight_id, type(exc).__name__)
 
     logger.info(
         "Zadanie nadzoru utworzone: oversight_id=%s agent=%s",
